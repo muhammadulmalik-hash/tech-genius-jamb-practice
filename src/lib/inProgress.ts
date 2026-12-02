@@ -27,6 +27,10 @@ export interface InProgressSession {
   current: number;
   /** When the session started (ms since epoch) — the mock timer is a fixed deadline from here. */
   startedAt: number;
+  /** Indexes of the subject sections the student has submitted (closed for good). */
+  finishedSections?: number[];
+  /** The section being worked on, or null while the student is choosing the next subject. */
+  activeSection?: number | null;
 }
 
 export function inProgressKey(sessionKey: string): string {
@@ -72,7 +76,27 @@ export function loadInProgress(
     )
       return null;
     if (typeof s.startedAt !== "number") return null;
-    return s as InProgressSession;
+    // Section progress is new — a save from before it exists loads
+    // with nothing finished and no active section recorded (the
+    // room resumes in the section the student was on). A bad value
+    // here never nukes the whole save, it just falls back.
+    const sectionCount = s.exam.sections.length;
+    const finishedSections = Array.isArray(s.finishedSections)
+      ? s.finishedSections.filter(
+          (i): i is number =>
+            typeof i === "number" && Number.isInteger(i) && i >= 0 && i < sectionCount,
+        )
+      : [];
+    const activeSection =
+      typeof s.activeSection === "number" &&
+      Number.isInteger(s.activeSection) &&
+      s.activeSection >= 0 &&
+      s.activeSection < sectionCount
+        ? s.activeSection
+        : s.activeSection === null
+          ? null
+          : undefined;
+    return { ...(s as InProgressSession), finishedSections, activeSection };
   } catch {
     return null;
   }

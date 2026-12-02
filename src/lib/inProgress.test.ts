@@ -57,6 +57,8 @@ function makeSession(): InProgressSession {
     order: [2, 0, 1],
     current: 1,
     startedAt: 1700000000000,
+    finishedSections: [],
+    activeSection: 0,
   };
 }
 
@@ -95,6 +97,23 @@ describe("in-progress session storage", () => {
       JSON.stringify({ ...makeSession(), exam: null }),
     );
     expect(loadInProgress(storage, "no-exam")).toBeNull();
+  });
+
+  it("loads a save from before section progress, with nothing finished", () => {
+    const storage = memoryStorage();
+    const session = makeSession();
+    const oldSession = {
+      exam: session.exam,
+      answers: session.answers,
+      order: session.order,
+      current: session.current,
+      startedAt: session.startedAt,
+    };
+    storage.setItem("tg-jamb-in-progress:old-save", JSON.stringify(oldSession));
+    const loaded = loadInProgress(storage, "old-save");
+    expect(loaded).not.toBeNull();
+    expect(loaded?.finishedSections).toEqual([]);
+    expect(loaded?.activeSection).toBeUndefined();
   });
 
   it("clearing drops the saved session so a later visit starts fresh", () => {
