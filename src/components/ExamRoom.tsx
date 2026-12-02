@@ -1,10 +1,12 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState } from "react";
+import Link from "next/link";
 import { useRouter } from "next/navigation";
 import {
   createSubmitOnce,
   formatDuration,
+  paywallReached,
   questionDisplayOrder,
   questionNavigator,
   scoreExam,
@@ -12,6 +14,12 @@ import {
   type AssembledExam,
   type ExamResult,
 } from "@/lib/jamb";
+import {
+  clearInProgress,
+  loadInProgress,
+  saveInProgress,
+} from "@/lib/inProgress";
+import { formatNaira } from "@/lib/pricing";
 import { directionFor } from "@/lib/rtl";
 import { setExamActive } from "@/lib/examLock";
 import LabBackground from "@/components/LabBackground";
@@ -26,7 +34,7 @@ export interface StoredResult {
   savedToAccount?: boolean;
 }
 
-type Stage = "ready" | "taking";
+type Stage = "ready" | "taking" | "paywall";
 
 /**
  * The exam room, shared by the mock exam and practice by subject.
@@ -46,17 +54,34 @@ type Stage = "ready" | "taking";
  *   is set, the attempt is ALSO saved to the student's account
  *   (POST /api/attempts) for their progress history; the session
  *   result still shows even if that save fails.
+ * - `subscribed`: whether the student has an active subscription.
+ *   Without one, the first 10 answers are free; on the 10th answer
+ *   the test pauses at the paywall and the student must subscribe
+ *   to continue. A subscriber is never stopped.
+ * - `sessionKey`: the identity of this test (subjects, timing,
+ *   shuffle). The in-progress session — the assembled exam, the
+ *   answers, the order, the position and the start time — is saved
+ *   to sessionStorage under it, so a student who leaves to pay and
+ *   comes back resumes THIS test from where they stopped, with no
+ *   answer lost. The save is cleared when the test is submitted.
+ * - `priceNgn`: the monthly price, shown only on the paywall.
  */
 export default function ExamRoom({
   exam,
   shuffle,
   autoSubmitOnLeave,
   persist,
+  subscribed,
+  sessionKey,
+  priceNgn,
 }: {
   exam: AssembledExam;
   shuffle: boolean;
   autoSubmitOnLeave: boolean;
   persist?: boolean;
+  subscribed: boolean;
+  sessionKey: string;
+  priceNgn: number;
 }) {
   const router = useRouter();
   const [stage, setStage] = useState<Stage>("ready");
@@ -67,13 +92,21 @@ export default function ExamRoom({
   // reshuffles during the attempt.
   const [order, setOrder] = useState<number[] | null>(null);
   const [current, setCurrent] = useState(0);
-  // The question navigator (numbered buttons) — open by default; the
+  // The numbered navigator (numbered buttons) — open by default; the
   // student can hide it to get it out of the way.
   const [navOpen, setNavOpen] = useState(true);
   const [secondsLeft, setSecondsLeft] = useState(0);
   // True when this attempt was submitted automatically because the
   // student closed, minimised or left the page.
   const [autoSubmitted, setAutoSubmitted] = useState(false);
+  // The exam actually being taken: the saved one when resuming a
+  // session, otherwise the freshly assembled exam from the page.
+  const [restoredExam, setRestoredExam] = useState<AssembledExam | null>(null);
+  const effectiveExam = restoredExam ?? exam;
+  // False until the first client-side check for a saved session has
+  // run — the room shows a loading note until then, so a resumed
+  // test never flashes the wrong ready screen first.
+  const [booted, setBooted] = useState(false);
   const startedAtRef = useRef<number>(0);
   // One submit slot per attempt, shared by the normal submit, the
   // timer submit and the auto-submit, so an attempt is never
@@ -83,19 +116,72 @@ export default function ExamRoom({
   const questionRef = useRef<HTMLDivElement | null>(null);
   const answersRef = useRef<(number | null)[]>([]);
   const examRef = useRef<AssembledExam | null>(null);
+  // Mirrors the paywall stage for the leave handlers, which run
+  // outside React state: leaving to pay must NOT auto-submit.
+  const paywallRef = useRef(false);
 
   useEffect(() => {
     answersRef.current = answers;
   }, [answers]);
 
   useEffect(() => {
-    examRef.current = exam;
-  }, [exam]);
+    examRef.current = effectiveExam;
+  }, [effectiveExam]);
+
+  useEffect(() => {
+    paywallRef.current = stage === "paywall";
+  }, [stage]);
+
+  // Resume a saved session for this exact test, if there is one:
+  // the student left to subscribe (or left a practice session) and
+  // has come back. With 10 answers already given and no active
+  // subscription, they land straight back at the paywall — there is
+  // no way to answer an 11th question without paying.
+  // This MUST run in an effect: sessionStorage exists only in the
+  // browser, so the restore cannot happen during render (the server
+  // render has no storage to read). The loading gate above means
+  // the one extra render is invisible.
+  /* eslint-disable react-hooks/set-state-in-effect -- client-only restore, see above */
+  useEffect(() => {
+    const saved = loadInProgress(sessionStorage, sessionKey);
+    if (saved) {
+      setRestoredExam(saved.exam);
+      setOrder(saved.order);
+      setAnswers(saved.answers);
+      setCurrent(saved.current);
+      startedAtRef.current = saved.startedAt;
+      const answered = saved.answers.filter((a) => a !== null).length;
+      if (paywallReached(answered, subscribed)) {
+        paywallRef.current = true;
+        setStage("paywall");
+      } else {
+        setStage("taking");
+      }
+    }
+    setBooted(true);
+    // Runs once, on mount: the saved session belongs to this visit.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+  /* eslint-enable react-hooks/set-state-in-effect */
+
+  // Keep the in-progress session saved as the student answers, so
+  // leaving to pay (or leaving a practice session) loses nothing.
+  useEffect(() => {
+    if (!booted || (stage !== "taking" && stage !== "paywall") || !order) return;
+    saveInProgress(sessionStorage, sessionKey, {
+      exam: effectiveExam,
+      answers,
+      order,
+      current,
+      startedAt: startedAtRef.current,
+    });
+  }, [answers, order, current, stage, booted, sessionKey, effectiveExam]);
 
   // While the session is going, the site header locks its
   // navigation (logo and page links become plain text). The flag
   // clears when the session ends or this page unmounts, so
-  // navigation always comes back.
+  // navigation always comes back. At the paywall the header is
+  // UNLOCKED — the student has to leave for the subscribe page.
   useEffect(() => {
     setExamActive(stage === "taking");
     return () => setExamActive(false);
@@ -105,6 +191,9 @@ export default function ExamRoom({
     async (finalAnswers: (number | null)[], wasAuto: boolean) => {
       const examNow = examRef.current;
       if (!examNow || !submitterRef.current.tryClaim()) return;
+      // The test is done — drop the saved session so a later visit
+      // starts a fresh test instead of resuming this one.
+      clearInProgress(sessionStorage, sessionKey);
       const result = scoreExam(examNow, finalAnswers);
       result.autoSubmitted = wasAuto;
       const stored: StoredResult = { result, exam: examNow };
@@ -129,14 +218,16 @@ export default function ExamRoom({
       }
       router.push("/results");
     },
-    [router, persist],
+    [router, persist, sessionKey],
   );
 
   // Submit this attempt automatically, with the answers given so
   // far, because the student closed, minimised, switched away from
   // or otherwise left the page. Fires at most once per attempt.
+  // Never fires at the paywall: leaving to subscribe is not
+  // leaving the test, and the saved session is what brings them back.
   const fireAutoSubmit = useCallback(() => {
-    if (!autoSubmitOnLeave) return;
+    if (!autoSubmitOnLeave || paywallRef.current) return;
     setAutoSubmitted(true);
     finish(answersRef.current, true);
   }, [autoSubmitOnLeave, finish]);
@@ -171,14 +262,31 @@ export default function ExamRoom({
 
   function startSession() {
     startedAtRef.current = Date.now();
-    if (exam.durationMin !== null) setSecondsLeft(exam.durationMin * 60);
+    if (effectiveExam.durationMin !== null) setSecondsLeft(effectiveExam.durationMin * 60);
     // Shuffle once, here, when the student starts — each student
     // gets their own random order, and it stays fixed for the whole
     // attempt. When shuffling is off this is the assembled order.
-    setOrder(questionDisplayOrder(exam.questions.length, shuffle));
-    setAnswers(Array(exam.questions.length).fill(null));
+    setOrder(questionDisplayOrder(effectiveExam.questions.length, shuffle));
+    setAnswers(Array(effectiveExam.questions.length).fill(null));
     setCurrent(0);
     setStage("taking");
+  }
+
+  // Record one answer. On the 10th free answer the test pauses at
+  // the paywall — the student must subscribe to answer any more.
+  // The progress save above runs on the new answers, so nothing is
+  // lost when they leave to pay.
+  function chooseAnswer(optionIndex: number) {
+    const next = answers.map((a, i) => (i === displayIndex ? optionIndex : a));
+    setAnswers(next);
+    const answered = next.filter((a) => a !== null).length;
+    if (paywallReached(answered, subscribed)) {
+      // Set the flag at once, not only on the next render: the
+      // student could close the tab in the same instant, and the
+      // leave handler must already know not to auto-submit.
+      paywallRef.current = true;
+      setStage("paywall");
+    }
   }
 
   // Jump to a numbered question from the navigator. On a small
@@ -193,10 +301,12 @@ export default function ExamRoom({
 
   // Countdown — submits itself when time runs out. The deadline is
   // fixed at start time, so a slow tab or a paused interval cannot
-  // stretch it.
+  // stretch it. The deadline keeps running while the student is at
+  // the paywall (they cannot answer meanwhile); on return, the
+  // remaining time is what is left of the original 2 hours.
   useEffect(() => {
-    if (stage !== "taking" || !exam || exam.durationMin === null) return;
-    const endsAt = startedAtRef.current + exam.durationMin * 60 * 1000;
+    if (stage !== "taking" || !effectiveExam || effectiveExam.durationMin === null) return;
+    const endsAt = startedAtRef.current + effectiveExam.durationMin * 60 * 1000;
     const tick = () => {
       const left = Math.max(0, Math.ceil((endsAt - Date.now()) / 1000));
       setSecondsLeft(left);
@@ -206,7 +316,7 @@ export default function ExamRoom({
     const timer = setInterval(tick, 1000);
     return () => clearInterval(timer);
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [stage, exam]);
+  }, [stage, effectiveExam]);
 
   const answeredCount = answers.filter((a) => a !== null).length;
   // The original question shown at the current display position.
@@ -218,18 +328,40 @@ export default function ExamRoom({
   // in the order they were given (shuffled or assembled), with the
   // question they are on and the ones they have answered marked.
   const navEntries = questionNavigator(
-    order ?? exam.questions.map((_, i) => i),
+    order ?? effectiveExam.questions.map((_, i) => i),
     current,
     answers,
   );
-  const currentQuestion = exam.questions[displayIndex];
+  const currentQuestion = effectiveExam.questions[displayIndex];
   const currentSubject = currentQuestion ? subjectBySlug(currentQuestion.subject) : undefined;
+  // Where the student comes back to after paying: this exact test,
+  // with its subjects, shuffle and timing in the address. The saved
+  // session in sessionStorage is what restores the same questions
+  // and answers — the address only has to bring them to this page.
+  const returnUrl =
+    typeof window === "undefined"
+      ? "/mock"
+      : `${window.location.pathname}${window.location.search}`;
+
+  if (!booted) {
+    return (
+      <div>
+        <LabBackground />
+        <div className="page-heading-panel">
+          <h1 className="page-title">{effectiveExam.title}</h1>
+        </div>
+        <div className="card mt-6">
+          <p className="text-sm text-slate-600">Loading your test…</p>
+        </div>
+      </div>
+    );
+  }
 
   return (
     <div>
       <LabBackground />
       <div className="page-heading-panel">
-        <h1 className="page-title">{exam.title}</h1>
+        <h1 className="page-title">{effectiveExam.title}</h1>
       </div>
 
       {stage === "ready" && (
@@ -237,25 +369,25 @@ export default function ExamRoom({
           <dl className="mt-1 grid gap-3 text-sm sm:grid-cols-3">
             <div>
               <dt className="text-xs font-semibold uppercase tracking-wide text-slate-500">Questions</dt>
-              <dd className="font-bold">{exam.questions.length}</dd>
+              <dd className="font-bold">{effectiveExam.questions.length}</dd>
             </div>
             <div>
               <dt className="text-xs font-semibold uppercase tracking-wide text-slate-500">Time</dt>
               <dd className="font-bold">
-                {exam.durationMin === null
+                {effectiveExam.durationMin === null
                   ? "Untimed"
-                  : `${exam.durationMin} minutes`}
+                  : `${effectiveExam.durationMin} minutes`}
               </dd>
             </div>
             <div>
               <dt className="text-xs font-semibold uppercase tracking-wide text-slate-500">Subjects</dt>
               <dd className="font-bold">
-                {exam.sections.map((s) => subjectBySlug(s.subject)?.name).join(" · ")}
+                {effectiveExam.sections.map((s) => subjectBySlug(s.subject)?.name).join(" · ")}
               </dd>
             </div>
           </dl>
 
-          {exam.mode === "mock" && (
+          {effectiveExam.mode === "mock" && (
             <div className="alert alert-warn mt-4" role="alert">
               <p className="font-bold">Do not leave this page once you start.</p>
               <p className="mt-1">
@@ -265,7 +397,7 @@ export default function ExamRoom({
               </p>
             </div>
           )}
-          {exam.mode === "practice" && (
+          {effectiveExam.mode === "practice" && (
             <p className="alert alert-info mt-4">
               Practise at your own pace — your answers are marked when you submit, with an
               explanation for each question. Your result is saved to your account.
@@ -277,13 +409,44 @@ export default function ExamRoom({
             </p>
           )}
           <button type="button" onClick={startSession} className="btn btn-primary mt-4">
-            Start {exam.mode === "mock" ? "mock exam" : "practice"}
-            {exam.durationMin !== null ? ` — ${exam.durationMin} minutes` : ""}
+            Start {effectiveExam.mode === "mock" ? "mock exam" : "practice"}
+            {effectiveExam.durationMin !== null ? ` — ${effectiveExam.durationMin} minutes` : ""}
           </button>
           <p className="mt-2 text-xs text-slate-500">
-            {exam.durationMin !== null
+            {effectiveExam.durationMin !== null
               ? "Once you start, the timer runs until you submit or time runs out."
               : "There is no timer — submit whenever you are ready."}
+          </p>
+        </div>
+      )}
+
+      {stage === "paywall" && (
+        <div className="card mt-6">
+          <p className="eyebrow">Full usage</p>
+          <h2 className="section-title mt-1">You have used your 10 free answers</h2>
+          <p className="mt-3 text-sm leading-relaxed text-slate-600">
+            Subscribe for full usage — {formatNaira(priceNgn)} per month — to keep answering this{" "}
+            {effectiveExam.mode === "mock" ? "mock exam" : "practice session"}. Your first 10
+            answers are saved, and you will pick up from where you stopped.
+          </p>
+          <div className="mt-4 flex flex-wrap gap-3">
+            <Link
+              href={`/subscribe?next=${encodeURIComponent(returnUrl)}`}
+              className="btn btn-primary"
+            >
+              Subscribe for full usage — {formatNaira(priceNgn)}/month
+            </Link>
+            <button
+              type="button"
+              onClick={() => window.location.reload()}
+              className="btn btn-secondary"
+            >
+              I have subscribed — continue
+            </button>
+          </div>
+          <p className="mt-3 text-xs text-slate-500">
+            Your answers are saved on this device. After paying you come back to this test and
+            carry on — nothing you have answered is lost.
           </p>
         </div>
       )}
@@ -292,13 +455,13 @@ export default function ExamRoom({
         <div className="mt-6">
           <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl bg-gradient-to-r from-tg-blue-deep to-tg-blue px-5 py-3.5 text-white shadow-[var(--shadow-card)]">
             <div>
-              <p className="text-sm font-bold">{exam.title}</p>
+              <p className="text-sm font-bold">{effectiveExam.title}</p>
               <p className="text-xs text-tg-mist">
-                Question {current + 1} of {exam.questions.length} · {answeredCount} answered
+                Question {current + 1} of {effectiveExam.questions.length} · {answeredCount} answered
                 {currentSubject ? ` · ${currentSubject.name}` : ""}
               </p>
             </div>
-            {exam.durationMin !== null && (
+            {effectiveExam.durationMin !== null && (
               <p
                 className={`font-mono text-2xl font-extrabold tabular-nums ${secondsLeft < 60 ? "text-red-300" : ""}`}
               >
@@ -330,7 +493,7 @@ export default function ExamRoom({
                 </button>
               </div>
               <p className="mt-1 text-xs text-slate-500">
-                {answeredCount} of {exam.questions.length} answered
+                {answeredCount} of {effectiveExam.questions.length} answered
               </p>
               {navOpen && (
                 <>
@@ -399,9 +562,7 @@ export default function ExamRoom({
                         type="radio"
                         name={`q-${current}`}
                         checked={answers[displayIndex] === oi}
-                        onChange={() =>
-                          setAnswers((prev) => prev.map((a, i) => (i === displayIndex ? oi : a)))
-                        }
+                        onChange={() => chooseAnswer(oi)}
                         className="mt-1 h-4 w-4 accent-tg-blue"
                       />
                       <div className="flex min-w-0 flex-1 gap-2">
@@ -424,10 +585,10 @@ export default function ExamRoom({
                 >
                   ← Previous
                 </button>
-                {current < exam.questions.length - 1 ? (
+                {current < effectiveExam.questions.length - 1 ? (
                   <button
                     type="button"
-                    onClick={() => setCurrent((c) => Math.min(exam.questions.length - 1, c + 1))}
+                    onClick={() => setCurrent((c) => Math.min(effectiveExam.questions.length - 1, c + 1))}
                     className="btn btn-primary"
                   >
                     Next →
@@ -438,7 +599,7 @@ export default function ExamRoom({
                     onClick={() => finish(answers, autoSubmitted)}
                     className="btn btn-primary"
                   >
-                    Submit {exam.mode === "mock" ? "mock exam" : "practice"}
+                    Submit {effectiveExam.mode === "mock" ? "mock exam" : "practice"}
                   </button>
                 )}
               </div>

@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 
-export default function SubscribeButton({ label }: { label: string }) {
+export default function SubscribeButton({ label, next }: { label: string; next?: string }) {
   const [error, setError] = useState("");
   const [loading, setLoading] = useState(false);
 
@@ -10,7 +10,11 @@ export default function SubscribeButton({ label }: { label: string }) {
     setError("");
     setLoading(true);
     try {
-      const res = await fetch("/api/subscribe/initialize", { method: "POST" });
+      const res = await fetch("/api/subscribe/initialize", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: next ? JSON.stringify({ next }) : undefined,
+      });
       const data = (await res.json().catch(() => ({}))) as {
         authorizationUrl?: string;
         error?: string;

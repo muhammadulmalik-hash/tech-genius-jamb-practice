@@ -4,6 +4,7 @@ import SignOutButton from "@/components/SignOutButton";
 import { requireUser } from "@/lib/gating";
 import { prisma } from "@/lib/prisma";
 import { getLatestSubscription } from "@/lib/subscription";
+import { formatNaira, getMonthlyPriceNgn } from "@/lib/pricing";
 import { subjectBySlug } from "@/lib/jamb";
 
 export const metadata: Metadata = {
@@ -84,6 +85,9 @@ export default async function AccountPage() {
               })}
               .
             </p>
+            <p className="mt-3 text-sm text-slate-600">
+              Full usage is on — answer every question in every mock exam and practice session.
+            </p>
             <div className="mt-4 flex flex-wrap gap-3">
               <Link href="/mock" className="btn btn-primary">
                 Take a mock exam
@@ -102,19 +106,26 @@ export default async function AccountPage() {
                 month: "long",
                 year: "numeric",
               })}
-              . Renew to keep practising.
+              .
+            </p>
+            <p className="mt-3 text-sm leading-relaxed text-slate-600">
+              You still get 10 free answers on each new test. Renew for full usage — unlimited
+              questions on every mock exam and practice session — for{" "}
+              {formatNaira(getMonthlyPriceNgn())} per month.
             </p>
             <Link href="/subscribe" className="btn btn-primary mt-4">
-              Renew — ₦3,000 per month
+              Renew for full usage — {formatNaira(getMonthlyPriceNgn())} per month
             </Link>
           </>
         ) : (
           <>
-            <p className="mt-3 text-sm text-slate-600">
-              You have no subscription yet. Subscribe for ₦3,000 per month to start practising.
+            <p className="mt-3 text-sm leading-relaxed text-slate-600">
+              Every test starts with 10 free answers. Subscribe for full usage — unlimited
+              questions on every mock exam and practice session — for{" "}
+              {formatNaira(getMonthlyPriceNgn())} per month.
             </p>
             <Link href="/subscribe" className="btn btn-primary mt-4">
-              Subscribe — ₦3,000 per month
+              Subscribe for full usage — {formatNaira(getMonthlyPriceNgn())} per month
             </Link>
           </>
         )}

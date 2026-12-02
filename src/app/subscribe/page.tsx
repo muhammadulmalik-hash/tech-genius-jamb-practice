@@ -7,12 +7,22 @@ import { formatNaira, getMonthlyPriceNgn } from "@/lib/pricing";
 import { getPaystackSecretKey } from "@/lib/paystack";
 import { pageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = pageMetadata({
-  title: "Subscribe — ₦3,000/Month JAMB Practice | Tech Genius",
-  description:
-    "Subscribe to Tech Genius JAMB Practice for ₦3,000 per month: full 180-question mock exams and practice by subject, with your progress saved to your account.",
-  path: "/subscribe",
-});
+/**
+ * The subscribe page is NOT a public page: it is reached only
+ * from the dashboard and the mid-test paywall, so it is kept out
+ * of search results and out of the sitemap (see PUBLIC_PAGES in
+ * ./lib/seo). The price appears here — and on the paywall — and
+ * nowhere else on the site.
+ */
+export const metadata: Metadata = {
+  ...pageMetadata({
+    title: "Subscribe — ₦3,000/Month JAMB Practice | Tech Genius",
+    description:
+      "Subscribe to Tech Genius JAMB Practice for ₦3,000 per month: full 180-question mock exams and practice by subject, with your progress saved to your account.",
+    path: "/subscribe",
+  }),
+  robots: { index: false, follow: false },
+};
 
 export default async function SubscribePage({
   searchParams,
@@ -58,7 +68,7 @@ export default async function SubscribePage({
           </div>
           <p className="mt-4 text-sm text-slate-600">Want to renew early?</p>
           {paymentsReady ? (
-            <SubscribeButton label={`Renew — ${formatNaira(price)} for 30 days`} />
+            <SubscribeButton label={`Renew — ${formatNaira(price)} for 30 days`} next={next} />
           ) : (
             <p className="alert alert-warn mt-4">
               Payments are not set up yet — try again later.
@@ -101,7 +111,7 @@ export default async function SubscribePage({
           )}
           {paymentsReady ? (
             <>
-              <SubscribeButton label={`Pay ${formatNaira(price)} with Paystack`} />
+              <SubscribeButton label={`Pay ${formatNaira(price)} with Paystack`} next={next} />
               <p className="mt-2 text-xs text-slate-500">
                 Charged in Naira. Your access starts only after the payment is verified — you
                 will be taken back here once it is confirmed.

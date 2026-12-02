@@ -3,6 +3,7 @@ import Link from "next/link";
 import { requireUser } from "@/lib/gating";
 import { createPaystackClient, getPaystackSecretKey } from "@/lib/paystack";
 import { grantSubscriptionFromPayment } from "@/lib/subscription";
+import { isSafeReturnPath } from "@/lib/returnPath";
 
 export const metadata: Metadata = {
   title: "Payment Complete | Tech Genius JAMB Practice",
@@ -15,15 +16,21 @@ export const metadata: Metadata = {
  * subscription is granted only when that verification confirms a
  * successful ₦3,000 Naira payment. Reaching this page alone never
  * grants access.
+ *
+ * The `next` in the address is where the student goes back to —
+ * the test they were in when they hit the paywall. Only a test
+ * page (/mock or /practice) is accepted; anything else falls back
+ * to /mock.
  */
 export default async function SubscribeSuccessPage({
   searchParams,
 }: {
-  searchParams: Promise<{ reference?: string }>;
+  searchParams: Promise<{ reference?: string; next?: string }>;
 }) {
   const params = await searchParams;
   const user = await requireUser("/subscribe/success");
   const reference = params.reference ?? "";
+  const next = isSafeReturnPath(params.next) ? params.next : "/mock";
   const secretKey = getPaystackSecretKey();
 
   let state: { ok: boolean; message: string; endsAt?: string; already?: boolean } = {
@@ -80,7 +87,10 @@ export default async function SubscribeSuccessPage({
               </p>
             )}
             <div className="mt-4 flex flex-wrap gap-3">
-              <Link href="/mock" className="btn btn-primary">
+              <Link href={next} className="btn btn-primary">
+                {next.startsWith("/mock") ? "Continue your mock exam" : "Continue your practice"}
+              </Link>
+              <Link href="/mock" className="btn btn-secondary">
                 Take a mock exam
               </Link>
               <Link href="/practice" className="btn btn-secondary">
@@ -100,7 +110,10 @@ export default async function SubscribeSuccessPage({
               </p>
             )}
             <div className="mt-4 flex flex-wrap gap-3">
-              <Link href="/subscribe" className="btn btn-primary">
+              <Link
+                href={`/subscribe?next=${encodeURIComponent(next)}`}
+                className="btn btn-primary"
+              >
                 Try again
               </Link>
               <Link href="/account" className="btn btn-secondary">

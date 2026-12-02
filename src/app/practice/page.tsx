@@ -4,7 +4,9 @@ import ExamRoom from "@/components/ExamRoom";
 import { PRACTICE_SEO, pageMetadata } from "@/lib/seo";
 import { SUBJECTS, assemblePractice, subjectBySlug, type SubjectSlug } from "@/lib/jamb";
 import { loadQuestionBank } from "@/lib/questions";
-import { requireSubscription } from "@/lib/gating";
+import { requireUser } from "@/lib/gating";
+import { hasActiveSubscription } from "@/lib/subscription";
+import { getMonthlyPriceNgn } from "@/lib/pricing";
 
 export const metadata: Metadata = pageMetadata(PRACTICE_SEO);
 
@@ -20,9 +22,11 @@ export default async function PracticePage({
   searchParams: Promise<{ subject?: string; timed?: string; shuffle?: string }>;
 }) {
   const params = await searchParams;
-  // Practice is locked without an active subscription — the student
-  // is sent to subscribe (or to sign in first) and comes back here.
-  await requireSubscription("/practice");
+  // The test starts free: only an account is needed. Whether the
+  // student is subscribed decides what happens after 10 answers —
+  // the exam room shows the paywall then (see components/ExamRoom).
+  const { id: userId } = await requireUser("/practice");
+  const subscribed = await hasActiveSubscription(userId);
   const slug = params.subject ?? "";
   const subject = subjectBySlug(slug);
 
@@ -66,6 +70,10 @@ export default async function PracticePage({
     timed,
     shuffle,
   });
+  // The identity of this test: the same subject, timing and shuffle
+  // pick up the same saved session, so a student who leaves to pay
+  // and comes back resumes this exact session.
+  const sessionKey = `practice:${subject.slug}:timed=${timed ? 1 : 0}:shuffle=${shuffle ? 1 : 0}`;
 
   return (
     <div>
@@ -75,7 +83,15 @@ export default async function PracticePage({
         {timed ? ", timed at 1 minute per question" : ", untimed"}. Your answers are marked when
         you submit, with an explanation for each question.
       </p>
-      <ExamRoom exam={exam} shuffle={shuffle} autoSubmitOnLeave={false} persist />
+      <ExamRoom
+        exam={exam}
+        shuffle={shuffle}
+        autoSubmitOnLeave={false}
+        persist
+        subscribed={subscribed}
+        sessionKey={sessionKey}
+        priceNgn={getMonthlyPriceNgn()}
+      />
       <p className="mt-4 text-center text-xs text-slate-500">
         <Link href="/practice" className="font-bold text-tg-blue underline">
           Choose another subject

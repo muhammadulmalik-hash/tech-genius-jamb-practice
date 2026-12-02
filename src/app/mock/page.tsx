@@ -5,7 +5,9 @@ import MockPicker from "@/components/MockPicker";
 import { MOCK_SEO, pageMetadata } from "@/lib/seo";
 import { MOCK_QUESTION_COUNT, assembleMockAvailable, subjectBySlug, type SubjectSlug } from "@/lib/jamb";
 import { loadAllBanks } from "@/lib/questions";
-import { requireSubscription } from "@/lib/gating";
+import { requireUser } from "@/lib/gating";
+import { hasActiveSubscription } from "@/lib/subscription";
+import { getMonthlyPriceNgn } from "@/lib/pricing";
 
 export const metadata: Metadata = pageMetadata(MOCK_SEO);
 
@@ -14,9 +16,11 @@ export default async function MockPage({
 }: {
   searchParams: Promise<{ subjects?: string; shuffle?: string; pick?: string }>;
 }) {
-  // Practice is locked without an active subscription — the student
-  // is sent to subscribe (or to sign in first) and comes back here.
-  const { user } = await requireSubscription("/mock");
+  // The test starts free: only an account is needed. Whether the
+  // student is subscribed decides what happens after 10 answers —
+  // the exam room shows the paywall then (see components/ExamRoom).
+  const user = await requireUser("/mock");
+  const subscribed = await hasActiveSubscription(user.id);
   const params = await searchParams;
   const banks = await loadAllBanks();
   const bankCounts: Record<string, number> = Object.fromEntries(
@@ -101,6 +105,10 @@ export default async function MockPage({
 
   const exam = assembleMockAvailable(subjects, banks, shuffle);
   const full = exam.questions.length === MOCK_QUESTION_COUNT;
+  // The identity of this test: the same subjects and shuffle pick
+  // up the same saved session, so a student who leaves to pay and
+  // comes back resumes this exact test.
+  const sessionKey = `mock:${subjects.join(",")}:shuffle=${shuffle ? 1 : 0}`;
 
   return (
     <div>
@@ -111,7 +119,15 @@ export default async function MockPage({
           total out of 400 — and becomes the full mock automatically as the bank fills.
         </p>
       )}
-      <ExamRoom exam={exam} shuffle={shuffle} autoSubmitOnLeave persist />
+      <ExamRoom
+        exam={exam}
+        shuffle={shuffle}
+        autoSubmitOnLeave
+        persist
+        subscribed={subscribed}
+        sessionKey={sessionKey}
+        priceNgn={getMonthlyPriceNgn()}
+      />
       <p className="mt-4 text-center text-xs text-slate-500">
         Your subjects: {subjects.map((s) => subjectBySlug(s)?.name ?? s).join(" · ")}.{" "}
         <Link href="/mock?pick=1" className="font-bold text-tg-blue underline">

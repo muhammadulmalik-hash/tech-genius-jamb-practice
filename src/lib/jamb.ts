@@ -64,6 +64,20 @@ export const MOCK_DURATION_MIN = 120;
 export const MOCK_TOTAL_SCORE = 400;
 /** A subject is scored out of 100. */
 export const SUBJECT_TOTAL_SCORE = 100;
+/**
+ * Free answers per test attempt: anyone may answer the first 10
+ * questions of a mock or practice session without a subscription.
+ * On the 10th answer the test pauses and the subscription is
+ * required to continue — see paywallReached. A subscriber is never
+ * stopped. An expired subscriber starting a new test gets the same
+ * 10 free answers, then must renew.
+ */
+export const FREE_ANSWERS = 10;
+
+/** True when this student has used the free answers and must subscribe to continue. */
+export function paywallReached(answeredCount: number, subscribed: boolean): boolean {
+  return !subscribed && answeredCount >= FREE_ANSWERS;
+}
 
 /**
  * One practice question, exactly as stored in

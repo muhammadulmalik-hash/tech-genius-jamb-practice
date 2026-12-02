@@ -6,8 +6,6 @@ import { FAQ_ITEMS, HOME_SEO, faqJsonLd, pageMetadata, softwareApplicationJsonLd
 import { SUBJECTS } from "@/lib/jamb";
 import { loadAllBanks } from "@/lib/questions";
 import { getCurrentUser } from "@/lib/auth";
-import { getActiveSubscription } from "@/lib/subscription";
-import { formatNaira, getMonthlyPriceNgn } from "@/lib/pricing";
 
 export const metadata: Metadata = pageMetadata(HOME_SEO);
 
@@ -17,8 +15,6 @@ export default async function HomePage() {
     SUBJECTS.map((s) => [s.slug, banks[s.slug].length]),
   );
   const user = await getCurrentUser();
-  const subscribed = user ? await getActiveSubscription(user.id) : null;
-  const price = getMonthlyPriceNgn();
 
   return (
     <div>
@@ -27,7 +23,7 @@ export default async function HomePage() {
 
       {/* Hero */}
       <section className="hero-gradient rounded-3xl px-6 py-10 text-white shadow-[var(--shadow-hero)] sm:px-10 sm:py-14">
-        <p className="eyebrow !text-sky-200">JAMB CBT practice — ₦3,000/month</p>
+        <p className="eyebrow !text-sky-200">JAMB CBT practice</p>
         <h1 className="mt-2 max-w-2xl text-3xl font-extrabold leading-tight tracking-tight sm:text-4xl">
           Practise JAMB the way you will sit it.
         </h1>
@@ -37,13 +33,9 @@ export default async function HomePage() {
           auto-selected from your course, and your progress is saved to your account.
         </p>
         <div className="mt-6 flex flex-wrap gap-3">
-          {subscribed ? (
+          {user ? (
             <Link href="/mock" className="btn bg-white !text-tg-blue-deep hover:bg-tg-mist">
               Take a mock exam
-            </Link>
-          ) : user ? (
-            <Link href="/subscribe" className="btn bg-white !text-tg-blue-deep hover:bg-tg-mist">
-              Subscribe — {formatNaira(price)}/month
             </Link>
           ) : (
             <Link href="/signup" className="btn bg-white !text-tg-blue-deep hover:bg-tg-mist">
@@ -65,32 +57,9 @@ export default async function HomePage() {
       <section id="mock-exam" className="card mt-8 scroll-mt-24">
         <p className="eyebrow">Mock exam</p>
         <h2 className="section-title mt-1">Sit a full JAMB mock — 180 questions, 2 hours</h2>
-        {subscribed ? (
-          <div className="mt-4">
-            <MockPicker bankCounts={bankCounts} />
-          </div>
-        ) : (
-          <div className="mt-4">
-            <p className="text-sm leading-relaxed text-slate-600">
-              Mock exams are for subscribers. Create an account, pick your course, and subscribe
-              for {formatNaira(price)} per month.
-            </p>
-            <div className="mt-3 flex flex-wrap gap-3">
-              {user ? (
-                <Link href="/subscribe" className="btn btn-primary">
-                  Subscribe — {formatNaira(price)}/month
-                </Link>
-              ) : (
-                <Link href="/signup" className="btn btn-primary">
-                  Create your account
-                </Link>
-              )}
-              <Link href="/onboarding" className="btn btn-secondary">
-                Pick my course
-              </Link>
-            </div>
-          </div>
-        )}
+        <div className="mt-4">
+          <MockPicker bankCounts={bankCounts} />
+        </div>
       </section>
 
       {/* Practice by subject */}
@@ -118,11 +87,11 @@ export default async function HomePage() {
       {/* How it works */}
       <section className="card mt-8">
         <p className="eyebrow">How it works</p>
-        <h2 className="section-title mt-1">Four steps, then practise</h2>
+        <h2 className="section-title mt-1">Three steps, then practise</h2>
         <ol className="mt-4 space-y-3 text-sm leading-relaxed text-slate-700">
           <li>
             <strong className="text-tg-blue-deep">1. Create your account.</strong> Email and
-            password — your profile, subscription and progress live in your account.
+            password — your profile, course and progress live in your account.
           </li>
           <li>
             <strong className="text-tg-blue-deep">2. Pick your course.</strong>{" "}
@@ -130,13 +99,8 @@ export default async function HomePage() {
             the subjects you should practise.
           </li>
           <li>
-            <strong className="text-tg-blue-deep">3. Subscribe — {formatNaira(price)} per month.</strong>{" "}
-            Pay with Paystack, in Naira. Your access starts once the payment is verified.
-          </li>
-          <li>
-            <strong className="text-tg-blue-deep">4. Practise while subscribed.</strong> Full
-            180-question mocks and practice by subject, with your scores saved. When your month
-            ends, renew to continue.
+            <strong className="text-tg-blue-deep">3. Start practising.</strong> Full
+            180-question mocks and practice by subject, with your scores saved.
           </li>
         </ol>
       </section>

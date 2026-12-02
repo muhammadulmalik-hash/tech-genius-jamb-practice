@@ -47,9 +47,6 @@ export default async function RootLayout({ children }: { children: ReactNode }) 
                 <Link href="/practice" className="transition-colors hover:text-tg-blue-deep">
                   Practise by subject
                 </Link>
-                <Link href="/subscribe" className="transition-colors hover:text-tg-blue-deep">
-                  Subscribe — ₦3,000/month
-                </Link>
                 <Link href="/" className="transition-colors hover:text-tg-blue-deep">
                   Home
                 </Link>

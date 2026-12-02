@@ -1,30 +1,21 @@
 /**
  * Page gating, for server components.
  *
- * - `requireUser`: the page needs an account — otherwise the
- *   student is sent to sign in, and comes back afterwards.
- * - `requireSubscription`: the page needs an active subscription —
- *   otherwise the student is sent to subscribe (or to sign in
- *   first). Practice is locked without an active subscription;
- *   when it expires, the subscribe page is the renew prompt.
+ * `requireUser`: the page needs an account — otherwise the
+ * student is sent to sign in, and comes back afterwards.
+ *
+ * There is deliberately no subscription gate here any more: the
+ * test starts free, and the subscription is asked for only after
+ * the student has answered 10 questions (see FREE_ANSWERS in
+ * ./jamb and the paywall in components/ExamRoom). The dashboard
+ * is where a student subscribes up front for full usage.
  */
 
 import { redirect } from "next/navigation";
 import { getCurrentUser, type SessionUser } from "./auth";
-import { getActiveSubscription, type ActiveSubscription } from "./subscription";
 
 export async function requireUser(next: string): Promise<SessionUser> {
   const user = await getCurrentUser();
   if (!user) redirect(`/signin?next=${encodeURIComponent(next)}`);
   return user;
-}
-
-export async function requireSubscription(next: string): Promise<{
-  user: SessionUser;
-  subscription: ActiveSubscription;
-}> {
-  const user = await requireUser(next);
-  const subscription = await getActiveSubscription(user.id);
-  if (!subscription) redirect(`/subscribe?next=${encodeURIComponent(next)}`);
-  return { user, subscription };
 }

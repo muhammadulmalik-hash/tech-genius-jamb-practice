@@ -34,14 +34,14 @@ export type SeoPage = {
 export const HOME_SEO: SeoPage = {
   title: "JAMB CBT Practice — Free Mock Exams & Questions | Tech Genius",
   description:
-    "JAMB CBT practice for ₦3,000/month: sit a full 180-question mock exam in 2 hours, or practise one subject at a time. Original practice questions in JAMB style, scored out of 400.",
+    "JAMB CBT practice: sit a full 180-question mock exam in 2 hours, or practise one subject at a time. Original practice questions in JAMB style, scored out of 400.",
   path: "/",
 };
 
 export const MOCK_SEO: SeoPage = {
   title: "JAMB Mock Exam — 180 Questions, 2 Hours | Tech Genius",
   description:
-    "Take a JAMB mock exam: English plus any 3 subjects, 180 questions in 2 hours, scored out of 400 like the real JAMB. ₦3,000 per month, with your progress saved.",
+    "Take a JAMB mock exam: English plus any 3 subjects, 180 questions in 2 hours, scored out of 400 like the real JAMB, with your progress saved.",
   path: "/mock",
 };
 
@@ -52,17 +52,13 @@ export const PRACTICE_SEO: SeoPage = {
   path: "/practice",
 };
 
-export const SUBSCRIBE_SEO: SeoPage = {
-  title: "Subscribe — ₦3,000/Month JAMB Practice | Tech Genius",
-  description:
-    "Subscribe to Tech Genius JAMB Practice for ₦3,000 per month: full 180-question mock exams and practice by subject, with your progress saved to your account.",
-  path: "/subscribe",
-};
-
-/** Every public, indexable page on the site. Account pages and the
- * results page are deliberately not here: they only show one
- * student's own data and have nothing a search engine should index. */
-export const PUBLIC_PAGES: SeoPage[] = [HOME_SEO, MOCK_SEO, PRACTICE_SEO, SUBSCRIBE_SEO];
+/** Every public, indexable page on the site. Account pages, the
+ * subscribe page and the results page are deliberately not here:
+ * the subscribe page is reached only from the dashboard and the
+ * mid-test paywall, and account and results pages only show one
+ * student's own data — none of them has anything a search engine
+ * should index. */
+export const PUBLIC_PAGES: SeoPage[] = [HOME_SEO, MOCK_SEO, PRACTICE_SEO];
 
 /**
  * Build the full Next.js metadata for a public page: title, description,
@@ -109,17 +105,12 @@ export const FAQ_ITEMS: { question: string; answer: string }[] = [
   {
     question: "What is Tech Genius JAMB Practice?",
     answer:
-      "Tech Genius JAMB Practice is a website for practising for the JAMB UTME. You create an account, pick your course, subscribe for ₦3,000 per month, and then sit full mock exams — English plus any 3 subjects, 180 questions in 2 hours, scored out of 400 like the real JAMB — or practise one subject at a time with answers and explanations.",
+      "Tech Genius JAMB Practice is a website for practising for the JAMB UTME. You create an account, pick your course, and then sit full mock exams — English plus any 3 subjects, 180 questions in 2 hours, scored out of 400 like the real JAMB — or practise one subject at a time with answers and explanations.",
   },
   {
     question: "Are these real past JAMB questions?",
     answer:
       "No. Every question on this site is an original practice question written in JAMB style, covering the NERDC syllabus. They are not past JAMB papers and are never presented as such — they are for practice only.",
-  },
-  {
-    question: "How much does it cost?",
-    answer:
-      "₦3,000 per month, paid with Paystack in Naira. One payment gives you 30 days of practice — mock exams and practice by subject, with your progress saved to your account. When the month ends, you renew to continue; you are never charged again unless you pay.",
   },
   {
     question: "How does the JAMB mock exam work?",
@@ -140,11 +131,6 @@ export const FAQ_ITEMS: { question: string; answer: string }[] = [
     question: "What happens if I close the mock exam page?",
     answer:
       "The mock exam submits itself automatically if the page is closed, minimised, or left during the exam, with the answers you have given so far. Your result still shows, marked as submitted automatically, and it is saved to your account. Practice by subject is untimed and is never auto-submitted.",
-  },
-  {
-    question: "What happens when my subscription expires?",
-    answer:
-      "Practice locks until you renew. Your account, profile and past results stay saved, and a new payment of ₦3,000 gives you another 30 days from the payment date.",
   },
 ];
 
@@ -184,8 +170,9 @@ export function webSiteJsonLd(): Record<string, unknown> {
 }
 
 /**
- * The product: a web-based educational application, ₦3,000/month.
- * Rendered on the homepage. No ratings or reviews are claimed —
+ * The product: a web-based educational application. Rendered on
+ * the homepage. No price is listed here — the subscription is
+ * never advertised publicly. No ratings or reviews are claimed —
  * none exist.
  */
 export function softwareApplicationJsonLd(): Record<string, unknown> {
@@ -197,15 +184,6 @@ export function softwareApplicationJsonLd(): Record<string, unknown> {
     operatingSystem: "Web",
     url: `${SITE_URL}/`,
     description: HOME_SEO.description,
-    offers: {
-      "@type": "Offer",
-      url: `${SITE_URL}/subscribe`,
-      price: "3000",
-      priceCurrency: "NGN",
-      availability: "https://schema.org/InStock",
-      areaServed: "NG",
-      description: "Monthly subscription: ₦3,000 per month for JAMB mock exams and practice by subject.",
-    },
   };
 }
 

@@ -14,7 +14,7 @@ export default function SignInPage() {
         <h1 className="page-title">Sign in</h1>
       </div>
       <p className="mt-4 max-w-xl text-sm leading-relaxed text-slate-600">
-        Welcome back — your profile, subscription and progress are waiting.
+        Welcome back — your profile, course and progress are waiting.
       </p>
       <div className="max-w-xl">
         <Suspense fallback={<div className="card mt-6"><p className="text-sm text-slate-500">Loading…</p></div>}>

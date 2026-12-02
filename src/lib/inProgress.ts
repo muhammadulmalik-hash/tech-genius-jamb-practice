@@ -1,0 +1,88 @@
+/**
+ * An in-progress mock or practice session, kept in the browser's
+ * sessionStorage so a test survives the subscription round-trip:
+ * the student answers 10 questions, goes to subscribe and pays,
+ * and comes back to the SAME test — same questions, same order,
+ * same answers, same timer start — from question 11.
+ *
+ * Why sessionStorage, and why the whole exam: the questions for a
+ * shuffled test are picked at random when the page loads, so a
+ * fresh visit would assemble a DIFFERENT test. Saving the assembled
+ * exam (not just the answers) is what makes the resume exact.
+ * sessionStorage is per-tab, and the whole pay-then-return flow
+ * happens in the same tab, so it is always there on return.
+ * Anything unreadable is treated as no saved session — the student
+ * just starts a fresh test.
+ */
+
+import type { AssembledExam } from "./jamb";
+
+export interface InProgressSession {
+  exam: AssembledExam;
+  /** Chosen option index per question, null when unanswered. */
+  answers: (number | null)[];
+  /** Display order: order[pos] is the question shown at position pos + 1. */
+  order: number[];
+  /** Display position the student was on. */
+  current: number;
+  /** When the session started (ms since epoch) — the mock timer is a fixed deadline from here. */
+  startedAt: number;
+}
+
+export function inProgressKey(sessionKey: string): string {
+  return `tg-jamb-in-progress:${sessionKey}`;
+}
+
+/** Save the session. Never throws: a full or unavailable store just means no resume. */
+export function saveInProgress(
+  storage: Storage,
+  sessionKey: string,
+  session: InProgressSession,
+): void {
+  try {
+    storage.setItem(inProgressKey(sessionKey), JSON.stringify(session));
+  } catch {
+    // sessionStorage full or unavailable — the test continues, it just won't resume.
+  }
+}
+
+/** The saved session for this test, or null when there is none or it is not usable. */
+export function loadInProgress(
+  storage: Storage,
+  sessionKey: string,
+): InProgressSession | null {
+  let raw: string | null;
+  try {
+    raw = storage.getItem(inProgressKey(sessionKey));
+  } catch {
+    return null;
+  }
+  if (!raw) return null;
+  try {
+    const data = JSON.parse(raw) as unknown;
+    if (!data || typeof data !== "object") return null;
+    const s = data as Partial<InProgressSession>;
+    if (!s.exam || !Array.isArray(s.exam.questions) || s.exam.questions.length === 0) return null;
+    if (!Array.isArray(s.answers) || s.answers.length !== s.exam.questions.length) return null;
+    if (!Array.isArray(s.order) || s.order.length !== s.exam.questions.length) return null;
+    if (
+      typeof s.current !== "number" ||
+      s.current < 0 ||
+      s.current >= s.exam.questions.length
+    )
+      return null;
+    if (typeof s.startedAt !== "number") return null;
+    return s as InProgressSession;
+  } catch {
+    return null;
+  }
+}
+
+/** Drop the saved session — called when the test is submitted, so a later visit starts fresh. */
+export function clearInProgress(storage: Storage, sessionKey: string): void {
+  try {
+    storage.removeItem(inProgressKey(sessionKey));
+  } catch {
+    // Nothing to clear, or the store is unavailable.
+  }
+}

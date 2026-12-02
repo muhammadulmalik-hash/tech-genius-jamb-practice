@@ -91,7 +91,7 @@ export default function OnboardingForm({
         setError(data.error ?? "Could not save your choices.");
         return;
       }
-      router.push("/subscribe");
+      router.push("/mock");
       router.refresh();
     } catch {
       setError("Could not save your choices — check your connection and try again.");
@@ -244,7 +244,7 @@ export default function OnboardingForm({
         {saving
           ? "Saving…"
           : ready
-            ? "Save and continue to subscription"
+            ? "Save and start practising"
             : "Pick 3 subjects to continue"}
       </button>
     </div>

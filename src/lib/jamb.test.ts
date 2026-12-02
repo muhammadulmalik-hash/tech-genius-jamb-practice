@@ -5,9 +5,11 @@ import {
   assemblePractice,
   createSubmitOnce,
   formatDuration,
+  FREE_ANSWERS,
   MOCK_DURATION_MIN,
   MOCK_QUESTION_COUNT,
   MOCK_TOTAL_SCORE,
+  paywallReached,
   pickQuestions,
   questionDisplayOrder,
   questionNavigator,
@@ -299,5 +301,23 @@ describe("createSubmitOnce", () => {
     const slot = createSubmitOnce();
     expect(slot.tryClaim()).toBe(true);
     expect(slot.tryClaim()).toBe(false);
+  });
+});
+
+describe("free answers gate", () => {
+  it("the free allowance is 10 answers per test attempt", () => {
+    expect(FREE_ANSWERS).toBe(10);
+  });
+
+  it("lets anyone answer the first 10 questions", () => {
+    expect(paywallReached(0, false)).toBe(false);
+    expect(paywallReached(9, false)).toBe(false);
+    expect(paywallReached(10, false)).toBe(true);
+    expect(paywallReached(180, false)).toBe(true);
+  });
+
+  it("never stops a subscriber, however many questions they answer", () => {
+    expect(paywallReached(10, true)).toBe(false);
+    expect(paywallReached(180, true)).toBe(false);
   });
 });

@@ -1,6 +1,8 @@
 import { NextResponse } from "next/server";
 import { prisma } from "@/lib/prisma";
 import { getCurrentUser } from "@/lib/auth";
+import { FREE_ANSWERS } from "@/lib/jamb";
+import { hasActiveSubscription } from "@/lib/subscription";
 
 function unavailable() {
   return NextResponse.json(
@@ -17,6 +19,13 @@ function unavailable() {
  * is only ever saved to the signed-in student's own account.
  * Body: { result, exam } — the same stored result the results page
  * reads from sessionStorage.
+ *
+ * The free-answers rule is enforced here as well as in the exam
+ * room: a student without an active subscription may only save a
+ * session with at most 10 answered questions. The exam room stops
+ * them answering an 11th; this stops a tampered client saving a
+ * full session it never paid for. A short session (10 or fewer
+ * answers) always saves.
  */
 export async function POST(request: Request) {
   if (!prisma) return unavailable();
@@ -57,6 +66,13 @@ export async function POST(request: Request) {
   const subjects = result.subjects as { subject?: unknown; correct?: unknown; total?: unknown; score?: unknown }[];
   if (subjects.some((s) => typeof s.subject !== "string" || typeof s.correct !== "number" || typeof s.total !== "number" || typeof s.score !== "number")) {
     return NextResponse.json({ error: "Invalid attempt." }, { status: 400 });
+  }
+  const answeredCount = (result.answers as unknown[]).filter((a) => a !== null).length;
+  if (answeredCount > FREE_ANSWERS && !(await hasActiveSubscription(user.id))) {
+    return NextResponse.json(
+      { error: "Subscribe for full usage to save a session with more than 10 answered questions." },
+      { status: 402 },
+    );
   }
   const correct = subjects.reduce((sum, s) => sum + (s.correct as number), 0);
   const total = subjects.reduce((sum, s) => sum + (s.total as number), 0);
