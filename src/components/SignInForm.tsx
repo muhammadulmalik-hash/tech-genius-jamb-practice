@@ -79,6 +79,10 @@ export default function SignInForm() {
           Create one
         </Link>
       </p>
+      <p className="mt-3 text-xs leading-relaxed text-slate-500">
+        One account stays signed in on one device at a time. Signing in here signs you out
+        anywhere else.
+      </p>
     </div>
   );
 }

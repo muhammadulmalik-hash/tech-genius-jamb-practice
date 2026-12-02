@@ -102,13 +102,23 @@ export async function getCurrentUser(): Promise<SessionUser | null> {
   };
 }
 
-/** Create a session row and set its cookie. Returns the user id. */
+/** Create a session row and set its cookie. Returns the user id.
+ * One account holds at most one active session: signing in ends any
+ * session the account already has, so the other device is logged out
+ * and cannot keep using the account. A student who signs in on a
+ * new device is signed out everywhere else at once. */
 export async function createSession(userId: string): Promise<void> {
   if (!prisma) throw new Error("Account storage is not set up yet (DATABASE_URL is missing).");
   const { token, tokenHash } = newSessionToken();
-  await prisma.session.create({
-    data: { userId, tokenHash, expiresAt: sessionExpiry() },
-  });
+  // End every session this account already has, then open the new
+  // one, in a single transaction — the account is never left with
+  // two sessions at once.
+  await prisma.$transaction([
+    prisma.session.deleteMany({ where: { userId } }),
+    prisma.session.create({
+      data: { userId, tokenHash, expiresAt: sessionExpiry() },
+    }),
+  ]);
   const store = await cookies();
   store.set(SESSION_COOKIE, token, {
     httpOnly: true,

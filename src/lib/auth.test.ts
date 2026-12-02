@@ -1,4 +1,4 @@
-import { describe, expect, it } from "vitest";
+import { describe, expect, it, vi } from "vitest";
 import {
   hashPassword,
   hashSessionToken,
@@ -8,6 +8,23 @@ import {
   normaliseEmail,
   verifyPassword,
 } from "./auth";
+
+vi.mock("./prisma", () => {
+  const deleteMany = vi.fn().mockResolvedValue({ count: 1 });
+  const create = vi.fn().mockResolvedValue({});
+  const $transaction = vi.fn(async (ops: unknown[]) => {
+    // Run the queued operations in order, as a transaction would.
+    for (const op of ops) await op;
+    return [];
+  });
+  return {
+    prisma: { session: { deleteMany, create }, $transaction },
+  };
+});
+
+vi.mock("next/headers", () => ({
+  cookies: vi.fn(async () => ({ set: vi.fn(), get: vi.fn(), delete: vi.fn() })),
+}));
 
 describe("passwords", () => {
   it("requires at least 12 characters", () => {
@@ -51,5 +68,28 @@ describe("session tokens", () => {
     expect(a.token).not.toBe(b.token);
     expect(hashSessionToken(a.token)).toBe(a.tokenHash);
     expect(a.tokenHash).toHaveLength(64);
+  });
+});
+
+describe("single session per account", () => {
+  it("signing in ends every session the account already has, before opening the new one", async () => {
+    const { prisma } = await import("./prisma");
+    const { createSession } = await import("./auth");
+    await createSession("user-1");
+    const deleteMany = prisma!.session.deleteMany as unknown as {
+      mock: { calls: unknown[][]; invocationCallOrder: number[] };
+    };
+    const create = prisma!.session.create as unknown as {
+      mock: { calls: unknown[][]; invocationCallOrder: number[] };
+    };
+    // The old sessions are cleared for this user only.
+    expect(deleteMany.mock.calls).toEqual([[{ where: { userId: "user-1" } }]]);
+    // A new session row is opened for the same user.
+    expect(create.mock.calls).toHaveLength(1);
+    expect(create.mock.calls[0][0]).toMatchObject({ data: { userId: "user-1" } });
+    // The clear runs before the new session is created.
+    expect(deleteMany.mock.invocationCallOrder[0]).toBeLessThan(
+      create.mock.invocationCallOrder[0],
+    );
   });
 });
