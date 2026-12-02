@@ -2338,5 +2338,1305 @@
     ],
     "answer": 3,
     "explanation": "P(red twice) = 0.4 x 0.4 = 0.16."
+  },
+  {
+    "answer": 0,
+    "explanation": "37 = 32 + 4 + 1 = 2^5 + 2^2 + 2^0, which is 100101 in base 2.",
+    "id": "mat-181",
+    "options": [
+      "100101",
+      "101001",
+      "100011",
+      "110101"
+    ],
+    "question": "Convert 37 in base 10 to base 2.",
+    "topic": "Number Bases and Modular Arithmetic"
+  },
+  {
+    "answer": 1,
+    "explanation": "52 in base 7 = 37 and 24 in base 7 = 18. 37 - 18 = 19, and 19 = 2 x 7 + 5, which is 25 in base 7.",
+    "id": "mat-182",
+    "options": [
+      "26",
+      "25",
+      "24",
+      "35"
+    ],
+    "question": "Evaluate 52 in base 7 minus 24 in base 7, giving the answer in base 7.",
+    "topic": "Number Bases and Modular Arithmetic"
+  },
+  {
+    "answer": 2,
+    "explanation": "43 - 11 = 32. 32 divided by 6 is 5 remainder 2, so (43 - 11) mod 6 = 2.",
+    "id": "mat-183",
+    "options": [
+      "4",
+      "3",
+      "2",
+      "0"
+    ],
+    "question": "Find (43 - 11) mod 6.",
+    "topic": "Number Bases and Modular Arithmetic"
+  },
+  {
+    "answer": 3,
+    "explanation": "11011 in base 2 = 16 + 8 + 0 + 2 + 1 = 27 in base 10.",
+    "id": "mat-184",
+    "options": [
+      "25",
+      "29",
+      "23",
+      "27"
+    ],
+    "question": "Convert 11011 in base 2 to base 10.",
+    "topic": "Number Bases and Modular Arithmetic"
+  },
+  {
+    "answer": 0,
+    "explanation": "23 in base 4 = 11 and 13 in base 4 = 7. 11 + 7 = 18, and 18 = 16 + 2, which is 102 in base 4.",
+    "id": "mat-185",
+    "options": [
+      "102",
+      "101",
+      "112",
+      "100"
+    ],
+    "question": "Find the sum of 23 in base 4 and 13 in base 4, giving the answer in base 4.",
+    "topic": "Number Bases and Modular Arithmetic"
+  },
+  {
+    "answer": 1,
+    "explanation": "2/5 + 3/10 = 4/10 + 3/10 = 7/10.",
+    "id": "mat-186",
+    "options": [
+      "5/10",
+      "7/10",
+      "6/15",
+      "1"
+    ],
+    "question": "Evaluate 2/5 + 3/10.",
+    "topic": "Fractions, Decimals, Approximations and Percentages"
+  },
+  {
+    "answer": 2,
+    "explanation": "0.125 = 125/1000. Dividing the numerator and denominator by 125 gives 1/8.",
+    "id": "mat-187",
+    "options": [
+      "1/4",
+      "1/5",
+      "1/8",
+      "1/10"
+    ],
+    "question": "Express 0.125 as a fraction in its lowest terms.",
+    "topic": "Fractions, Decimals, Approximations and Percentages"
+  },
+  {
+    "answer": 3,
+    "explanation": "Profit = N10,000 - N8,000 = N2,000. Percentage profit = 2000/8000 x 100% = 25%.",
+    "id": "mat-188",
+    "options": [
+      "20%",
+      "30%",
+      "15%",
+      "25%"
+    ],
+    "question": "A trader buys an article for N8,000 and sells it for N10,000. Find the percentage profit.",
+    "topic": "Fractions, Decimals, Approximations and Percentages"
+  },
+  {
+    "answer": 0,
+    "explanation": "Simple interest = PRT/100 = 15000 x 8 x 2 / 100 = N2,400.",
+    "id": "mat-189",
+    "options": [
+      "N2,400",
+      "N2,000",
+      "N2,800",
+      "N1,200"
+    ],
+    "question": "Find the simple interest on N15,000 at 8% per annum for 2 years.",
+    "topic": "Fractions, Decimals, Approximations and Percentages"
+  },
+  {
+    "answer": 1,
+    "explanation": "3^4 / 3^2 = 3^(4-2) = 3^2 = 9.",
+    "id": "mat-190",
+    "options": [
+      "3",
+      "9",
+      "27",
+      "81"
+    ],
+    "question": "Simplify 3^4 / 3^2.",
+    "topic": "Indices, Logarithms and Surds"
+  },
+  {
+    "answer": 2,
+    "explanation": "log3 x = 4 means x = 3^4 = 81.",
+    "id": "mat-191",
+    "options": [
+      "12",
+      "27",
+      "81",
+      "64"
+    ],
+    "question": "If log3 x = 4, find x.",
+    "topic": "Indices, Logarithms and Surds"
+  },
+  {
+    "answer": 3,
+    "explanation": "sqrt(98) = sqrt(49 x 2) = 7 sqrt(2).",
+    "id": "mat-192",
+    "options": [
+      "7 sqrt(3)",
+      "9 sqrt(2)",
+      "14 sqrt(2)",
+      "7 sqrt(2)"
+    ],
+    "question": "Simplify sqrt(98).",
+    "topic": "Indices, Logarithms and Surds"
+  },
+  {
+    "answer": 0,
+    "explanation": "125 = 5^3, so 5^x = 5^3 and x = 3.",
+    "id": "mat-193",
+    "options": [
+      "3",
+      "5",
+      "4",
+      "2"
+    ],
+    "question": "Solve for x: 5^x = 125.",
+    "topic": "Indices, Logarithms and Surds"
+  },
+  {
+    "answer": 1,
+    "explanation": "64 = 2^6, so log2 64 = 6.",
+    "id": "mat-194",
+    "options": [
+      "5",
+      "6",
+      "8",
+      "4"
+    ],
+    "question": "Evaluate log2 64.",
+    "topic": "Indices, Logarithms and Surds"
+  },
+  {
+    "answer": 2,
+    "explanation": "n(A union B) = n(A) + n(B) - n(A intersect B) = 20 + 14 - 6 = 28.",
+    "id": "mat-195",
+    "options": [
+      "34",
+      "26",
+      "28",
+      "40"
+    ],
+    "question": "If n(A) = 20, n(B) = 14 and n(A intersect B) = 6, find n(A union B).",
+    "topic": "Sets"
+  },
+  {
+    "answer": 3,
+    "explanation": "Students playing at least one game = 28 + 20 - 10 = 38. Those playing neither = 45 - 38 = 7.",
+    "id": "mat-196",
+    "options": [
+      "5",
+      "9",
+      "12",
+      "7"
+    ],
+    "question": "In a class of 45 students, 28 play football, 20 play volleyball and 10 play both. How many play neither game?",
+    "topic": "Sets"
+  },
+  {
+    "answer": 0,
+    "explanation": "A' = {2, 4, 6, 8, 10}, which has 5 elements, so n(A') = 5.",
+    "id": "mat-197",
+    "options": [
+      "5",
+      "4",
+      "6",
+      "10"
+    ],
+    "question": "If U = {1, 2, 3, 4, 5, 6, 7, 8, 9, 10} and A = {1, 3, 5, 7, 9}, find n(A').",
+    "topic": "Sets"
+  },
+  {
+    "answer": 1,
+    "explanation": "A union B contains every element in A or B: {1, 2, 3, 4, 6, 8}.",
+    "id": "mat-198",
+    "options": [
+      "{2, 4}",
+      "{1, 2, 3, 4, 6, 8}",
+      "{1, 2, 3, 4}",
+      "{6, 8}"
+    ],
+    "question": "If A = {2, 4, 6, 8} and B = {1, 2, 3, 4}, find A union B.",
+    "topic": "Sets"
+  },
+  {
+    "answer": 2,
+    "explanation": "(x - 2)(x - 4) = x^2 - 4x - 2x + 8 = x^2 - 6x + 8.",
+    "id": "mat-199",
+    "options": [
+      "x^2 + 6x + 8",
+      "x^2 - 6x - 8",
+      "x^2 - 6x + 8",
+      "x^2 - 2x + 8"
+    ],
+    "question": "Expand (x - 2)(x - 4).",
+    "topic": "Polynomials"
+  },
+  {
+    "answer": 3,
+    "explanation": "x^2 - 16 is a difference of two squares: x^2 - 4^2 = (x - 4)(x + 4).",
+    "id": "mat-200",
+    "options": [
+      "(x - 8)(x + 2)",
+      "(x - 4)(x - 4)",
+      "(x + 4)(x + 4)",
+      "(x - 4)(x + 4)"
+    ],
+    "question": "Factorise x^2 - 16.",
+    "topic": "Polynomials"
+  },
+  {
+    "answer": 0,
+    "explanation": "f(2) = 2^2 + 2(2) - 3 = 4 + 4 - 3 = 5.",
+    "id": "mat-201",
+    "options": [
+      "5",
+      "3",
+      "7",
+      "-1"
+    ],
+    "question": "If f(x) = x^2 + 2x - 3, find f(2).",
+    "topic": "Polynomials"
+  },
+  {
+    "answer": 1,
+    "explanation": "x^2 + 3x - 10 = (x + 5)(x - 2) = 0, so x = 2 or x = -5.",
+    "id": "mat-202",
+    "options": [
+      "x = 5 or x = -2",
+      "x = 2 or x = -5",
+      "x = 2 or x = 5",
+      "x = -2 or x = -5"
+    ],
+    "question": "Solve x^2 + 3x - 10 = 0.",
+    "topic": "Polynomials"
+  },
+  {
+    "answer": 2,
+    "explanation": "For x^2 - 7x + 12 = 0, the product of the roots is c/a = 12/1 = 12 (the roots are 3 and 4).",
+    "id": "mat-203",
+    "options": [
+      "7",
+      "3",
+      "12",
+      "4"
+    ],
+    "question": "Find the product of the roots of the equation x^2 - 7x + 12 = 0.",
+    "topic": "Polynomials"
+  },
+  {
+    "answer": 3,
+    "explanation": "y = kx, so 15 = 5k and k = 3. When x = 9, y = 3 x 9 = 27.",
+    "id": "mat-204",
+    "options": [
+      "45",
+      "18",
+      "21",
+      "27"
+    ],
+    "question": "If y varies directly as x and y = 15 when x = 5, find y when x = 9.",
+    "topic": "Variation"
+  },
+  {
+    "answer": 0,
+    "explanation": "y = k/x, so 8 = k/3 and k = 24. When y = 6, 6 = 24/x, so x = 4.",
+    "id": "mat-205",
+    "options": [
+      "4",
+      "6",
+      "12",
+      "2"
+    ],
+    "question": "If y varies inversely as x and y = 8 when x = 3, find x when y = 6.",
+    "topic": "Variation"
+  },
+  {
+    "answer": 1,
+    "explanation": "y = kxz, so 36 = k x 3 x 4 and k = 3. When x = 5 and z = 2, y = 3 x 5 x 2 = 30.",
+    "id": "mat-206",
+    "options": [
+      "36",
+      "30",
+      "24",
+      "60"
+    ],
+    "question": "y varies jointly as x and z. If y = 36 when x = 3 and z = 4, find y when x = 5 and z = 2.",
+    "topic": "Variation"
+  },
+  {
+    "answer": 2,
+    "explanation": "The job needs 8 x 12 = 96 man-days. With 6 men, the time is 96/6 = 16 days.",
+    "id": "mat-207",
+    "options": [
+      "9 days",
+      "12 days",
+      "16 days",
+      "18 days"
+    ],
+    "question": "The number of days to build a wall varies inversely as the number of workers. If 8 workers take 12 days, how long will 6 workers take?",
+    "topic": "Variation"
+  },
+  {
+    "answer": 3,
+    "explanation": "4x - 7 < 13 gives 4x < 20, so x < 5.",
+    "id": "mat-208",
+    "options": [
+      "x > 5",
+      "x < 3",
+      "x > 3",
+      "x < 5"
+    ],
+    "question": "Solve 4x - 7 < 13.",
+    "topic": "Inequalities"
+  },
+  {
+    "answer": 0,
+    "explanation": "2x + 1 >= 9 gives 2x >= 8, so x >= 4.",
+    "id": "mat-209",
+    "options": [
+      "x >= 4",
+      "x > 4",
+      "x <= 4",
+      "x >= 3"
+    ],
+    "question": "Solve 2x + 1 >= 9.",
+    "topic": "Inequalities"
+  },
+  {
+    "answer": 1,
+    "explanation": "The integers from -2 up to but not including 3 are -2, -1, 0, 1, 2.",
+    "id": "mat-210",
+    "options": [
+      "-1, 0, 1, 2",
+      "-2, -1, 0, 1, 2",
+      "-2, -1, 0, 1",
+      "-2, -1, 0, 1, 2, 3"
+    ],
+    "question": "Find the integer values of x satisfying -2 <= x < 3.",
+    "topic": "Inequalities"
+  },
+  {
+    "answer": 2,
+    "explanation": "x^2 - 5x + 6 = (x - 2)(x - 3). The product is positive when x < 2 or x > 3.",
+    "id": "mat-211",
+    "options": [
+      "2 < x < 3",
+      "x > 2",
+      "x < 2 or x > 3",
+      "x < 3"
+    ],
+    "question": "Solve x^2 - 5x + 6 > 0.",
+    "topic": "Inequalities"
+  },
+  {
+    "answer": 3,
+    "explanation": "a = 2, d = 4. The 12th term = a + 11d = 2 + 44 = 46.",
+    "id": "mat-212",
+    "options": [
+      "42",
+      "50",
+      "38",
+      "46"
+    ],
+    "question": "Find the 12th term of the arithmetic progression 2, 6, 10, 14, ...",
+    "topic": "Progression"
+  },
+  {
+    "answer": 0,
+    "explanation": "a = 1, d = 3. S8 = 8/2 x (2 x 1 + 7 x 3) = 4 x 23 = 92.",
+    "id": "mat-213",
+    "options": [
+      "92",
+      "88",
+      "96",
+      "84"
+    ],
+    "question": "Find the sum of the first 8 terms of the arithmetic progression 1, 4, 7, ...",
+    "topic": "Progression"
+  },
+  {
+    "answer": 1,
+    "explanation": "a = 5, r = 2. The 7th term = 5 x 2^6 = 5 x 64 = 320.",
+    "id": "mat-214",
+    "options": [
+      "160",
+      "320",
+      "640",
+      "80"
+    ],
+    "question": "Find the 7th term of the geometric progression 5, 10, 20, 40, ...",
+    "topic": "Progression"
+  },
+  {
+    "answer": 2,
+    "explanation": "S = a/(1 - r), so 36 = 24/(1 - r). Then 1 - r = 24/36 = 2/3, so r = 1/3.",
+    "id": "mat-215",
+    "options": [
+      "2/3",
+      "1/2",
+      "1/3",
+      "1/4"
+    ],
+    "question": "The sum to infinity of a geometric progression is 36 and the first term is 24. Find the common ratio.",
+    "topic": "Progression"
+  },
+  {
+    "answer": 3,
+    "explanation": "2 * 3 = 2 + 3 + 2 x 3 = 2 + 3 + 6 = 11.",
+    "id": "mat-216",
+    "options": [
+      "6",
+      "5",
+      "10",
+      "11"
+    ],
+    "question": "If a * b = a + b + ab, find 2 * 3.",
+    "topic": "Binary Operations"
+  },
+  {
+    "answer": 0,
+    "explanation": "7 * 5 = 2(7) - 5 = 14 - 5 = 9.",
+    "id": "mat-217",
+    "options": [
+      "9",
+      "19",
+      "4",
+      "14"
+    ],
+    "question": "If x * y = 2x - y, find 7 * 5.",
+    "topic": "Binary Operations"
+  },
+  {
+    "answer": 1,
+    "explanation": "4 # 3 = 4^2 - 3 = 16 - 3 = 13.",
+    "id": "mat-218",
+    "options": [
+      "7",
+      "13",
+      "19",
+      "12"
+    ],
+    "question": "If a # b = a^2 - b, find 4 # 3.",
+    "topic": "Binary Operations"
+  },
+  {
+    "answer": 2,
+    "explanation": "9 * 6 = (9 + 6)/3 = 15/3 = 5.",
+    "id": "mat-219",
+    "options": [
+      "3",
+      "6",
+      "5",
+      "15"
+    ],
+    "question": "If a * b = (a + b)/3, find 9 * 6.",
+    "topic": "Binary Operations"
+  },
+  {
+    "answer": 3,
+    "explanation": "Determinant = 4 x 2 - 1 x 3 = 8 - 3 = 5.",
+    "id": "mat-220",
+    "options": [
+      "11",
+      "2",
+      "7",
+      "5"
+    ],
+    "question": "Find the determinant of the 2 x 2 matrix [[4, 1], [3, 2]].",
+    "topic": "Matrices and Determinants"
+  },
+  {
+    "answer": 0,
+    "explanation": "A - B = [[1 - 5, 3 - 1], [2 - 0, 4 - 2]] = [[-4, 2], [2, 2]].",
+    "id": "mat-221",
+    "options": [
+      "[[-4, 2], [2, 2]]",
+      "[[6, 4], [2, 6]]",
+      "[[-4, 4], [2, 2]]",
+      "[[4, -2], [-2, -2]]"
+    ],
+    "question": "If A = [[1, 3], [2, 4]] and B = [[5, 1], [0, 2]], find A - B.",
+    "topic": "Matrices and Determinants"
+  },
+  {
+    "answer": 1,
+    "explanation": "The determinant is 4. The inverse is (1/4) x [[4, 0], [0, 1]] = [[1, 0], [0, 1/4]].",
+    "id": "mat-222",
+    "options": [
+      "[[4, 0], [0, 1]]",
+      "[[1, 0], [0, 1/4]]",
+      "[[1/4, 0], [0, 1]]",
+      "[[1, 0], [0, 4]]"
+    ],
+    "question": "Find the inverse of the 2 x 2 matrix [[1, 0], [0, 4]].",
+    "topic": "Matrices and Determinants"
+  },
+  {
+    "answer": 2,
+    "explanation": "A^2 = [[2 x 2 + 0 x 1, 2 x 0 + 0 x 3], [1 x 2 + 3 x 1, 1 x 0 + 3 x 3]] = [[4, 0], [5, 9]].",
+    "id": "mat-223",
+    "options": [
+      "[[4, 0], [2, 9]]",
+      "[[2, 0], [1, 9]]",
+      "[[4, 0], [5, 9]]",
+      "[[4, 0], [3, 6]]"
+    ],
+    "question": "If A = [[2, 0], [1, 3]], find A^2.",
+    "topic": "Matrices and Determinants"
+  },
+  {
+    "answer": 3,
+    "explanation": "The sum of the interior angles of a polygon with n sides is (n - 2) x 180 degrees. For a pentagon, (5 - 2) x 180 = 540 degrees.",
+    "id": "mat-224",
+    "options": [
+      "360 degrees",
+      "720 degrees",
+      "450 degrees",
+      "540 degrees"
+    ],
+    "question": "Find the sum of the interior angles of a pentagon.",
+    "topic": "Euclidean Geometry"
+  },
+  {
+    "answer": 0,
+    "explanation": "Number of sides = 360 / exterior angle = 360/45 = 8.",
+    "id": "mat-225",
+    "options": [
+      "8",
+      "6",
+      "10",
+      "9"
+    ],
+    "question": "Each exterior angle of a regular polygon is 45 degrees. How many sides does the polygon have?",
+    "topic": "Euclidean Geometry"
+  },
+  {
+    "answer": 1,
+    "explanation": "The angles in a triangle add up to 180 degrees, so angle R = 180 - 40 - 75 = 65 degrees.",
+    "id": "mat-226",
+    "options": [
+      "60 degrees",
+      "65 degrees",
+      "70 degrees",
+      "55 degrees"
+    ],
+    "question": "In triangle PQR, angle P = 40 degrees and angle Q = 75 degrees. Find angle R.",
+    "topic": "Euclidean Geometry"
+  },
+  {
+    "answer": 2,
+    "explanation": "The angle at the circumference is half the angle at the centre subtended by the same chord: 84/2 = 42 degrees.",
+    "id": "mat-227",
+    "options": [
+      "84 degrees",
+      "168 degrees",
+      "42 degrees",
+      "21 degrees"
+    ],
+    "question": "The angle at the centre of a circle is 84 degrees. Find the angle at the circumference subtended by the same chord.",
+    "topic": "Euclidean Geometry"
+  },
+  {
+    "answer": 3,
+    "explanation": "Area = length x width = 12 x 7 = 84 cm^2.",
+    "id": "mat-228",
+    "options": [
+      "72 cm^2",
+      "96 cm^2",
+      "60 cm^2",
+      "84 cm^2"
+    ],
+    "question": "Find the area of a rectangle of length 12 cm and width 7 cm.",
+    "topic": "Mensuration"
+  },
+  {
+    "answer": 0,
+    "explanation": "Volume = pi x r^2 x h = 3.14 x 9 x 8 = 226.08 cm^3.",
+    "id": "mat-229",
+    "options": [
+      "226.08 cm^3",
+      "226.8 cm^3",
+      "150.72 cm^3",
+      "75.36 cm^3"
+    ],
+    "question": "Find the volume of a cylinder of radius 3 cm and height 8 cm, taking pi = 3.14.",
+    "topic": "Mensuration"
+  },
+  {
+    "answer": 1,
+    "explanation": "Area = 1/2 x base x height = 1/2 x 10 x 6 = 30 cm^2.",
+    "id": "mat-230",
+    "options": [
+      "60 cm^2",
+      "30 cm^2",
+      "16 cm^2",
+      "36 cm^2"
+    ],
+    "question": "Find the area of a triangle with base 10 cm and height 6 cm.",
+    "topic": "Mensuration"
+  },
+  {
+    "answer": 2,
+    "explanation": "Volume of a sphere = 4/3 x pi x r^3 = 4/3 x 3.14 x 27 = 4 x 3.14 x 9 = 113.04 cm^3.",
+    "id": "mat-231",
+    "options": [
+      "84.78 cm^3",
+      "150.72 cm^3",
+      "113.04 cm^3",
+      "101.78 cm^3"
+    ],
+    "question": "A sphere has radius 3 cm. Find its volume, taking pi = 3.14.",
+    "topic": "Mensuration"
+  },
+  {
+    "answer": 3,
+    "explanation": "Total surface area of a cube = 6 x side^2 = 6 x 36 = 216 cm^2.",
+    "id": "mat-232",
+    "options": [
+      "108 cm^2",
+      "144 cm^2",
+      "180 cm^2",
+      "216 cm^2"
+    ],
+    "question": "Find the total surface area of a cube of side 6 cm.",
+    "topic": "Mensuration"
+  },
+  {
+    "answer": 0,
+    "explanation": "Points at the same distance from two parallel lines lie on the line parallel to both and midway between them.",
+    "id": "mat-233",
+    "options": [
+      "line parallel to both lines and midway between them",
+      "perpendicular bisector",
+      "circle",
+      "line through one of the lines"
+    ],
+    "question": "The locus of points equidistant from two parallel lines is a",
+    "topic": "Loci"
+  },
+  {
+    "answer": 1,
+    "explanation": "A point 2 cm from a straight line lies on one of the two lines parallel to it, 2 cm away on either side.",
+    "id": "mat-234",
+    "options": [
+      "a circle of radius 2 cm",
+      "two lines parallel to the given line, 2 cm from it on either side",
+      "a single line parallel to the given line",
+      "the perpendicular bisector"
+    ],
+    "question": "A point moves so that it is always 2 cm from a straight line. The locus of the point is",
+    "topic": "Loci"
+  },
+  {
+    "answer": 2,
+    "explanation": "The centre stays a fixed distance (the radius, 4 cm) above the line, so it traces a straight line parallel to the given line, 4 cm from it.",
+    "id": "mat-235",
+    "options": [
+      "circle of radius 4 cm",
+      "parabola",
+      "straight line parallel to the given line, 4 cm from it",
+      "straight line perpendicular to the given line"
+    ],
+    "question": "The locus of the centre of a circle of radius 4 cm which rolls along a straight line is a",
+    "topic": "Loci"
+  },
+  {
+    "answer": 3,
+    "explanation": "A line through the centre of a circle cuts the circle at two opposite points, one on each side of the centre.",
+    "id": "mat-236",
+    "options": [
+      "one point",
+      "three points",
+      "no point",
+      "two points"
+    ],
+    "question": "A straight line through the centre of a circle of radius 3 cm meets the circle at",
+    "topic": "Loci"
+  },
+  {
+    "answer": 0,
+    "explanation": "Distance = sqrt(8^2 + 15^2) = sqrt(64 + 225) = sqrt(289) = 17 units.",
+    "id": "mat-237",
+    "options": [
+      "17 units",
+      "15 units",
+      "23 units",
+      "7 units"
+    ],
+    "question": "Find the distance between the points (0, 0) and (8, 15).",
+    "topic": "Coordinate Geometry"
+  },
+  {
+    "answer": 1,
+    "explanation": "Gradient = (12 - 4)/(3 - (-1)) = 8/4 = 2.",
+    "id": "mat-238",
+    "options": [
+      "1",
+      "2",
+      "4",
+      "-2"
+    ],
+    "question": "Find the gradient of the line joining (-1, 4) and (3, 12).",
+    "topic": "Coordinate Geometry"
+  },
+  {
+    "answer": 2,
+    "explanation": "Midpoint = ((2 + 10)/2, (8 + 4)/2) = (6, 6).",
+    "id": "mat-239",
+    "options": [
+      "(6, 2)",
+      "(5, 6)",
+      "(6, 6)",
+      "(6, 12)"
+    ],
+    "question": "Find the midpoint of the line joining (2, 8) and (10, 4).",
+    "topic": "Coordinate Geometry"
+  },
+  {
+    "answer": 3,
+    "explanation": "Using y = mx + c with m = -3 and c = 5, the equation is y = -3x + 5.",
+    "id": "mat-240",
+    "options": [
+      "y = 3x + 5",
+      "y = -3x - 5",
+      "y = 3x - 5",
+      "y = -3x + 5"
+    ],
+    "question": "Find the equation of the line with gradient -3 passing through (0, 5).",
+    "topic": "Coordinate Geometry"
+  },
+  {
+    "answer": 0,
+    "explanation": "Set x = 0: 3y = 9, so y = 3. The y-intercept is 3.",
+    "id": "mat-241",
+    "options": [
+      "3",
+      "9",
+      "2",
+      "-3"
+    ],
+    "question": "Find the y-intercept of the line 2x + 3y = 9.",
+    "topic": "Coordinate Geometry"
+  },
+  {
+    "answer": 1,
+    "explanation": "tan x = 1 and x is acute, so x = 45 degrees.",
+    "id": "mat-242",
+    "options": [
+      "30 degrees",
+      "45 degrees",
+      "60 degrees",
+      "90 degrees"
+    ],
+    "question": "If tan x = 1 and x is acute, find x.",
+    "topic": "Trigonometry"
+  },
+  {
+    "answer": 2,
+    "explanation": "cos 0 degrees = 1.",
+    "id": "mat-243",
+    "options": [
+      "0",
+      "1/2",
+      "1",
+      "sqrt(3)/2"
+    ],
+    "question": "Find cos 0 degrees.",
+    "topic": "Trigonometry"
+  },
+  {
+    "answer": 3,
+    "explanation": "Height = 13 x sin 30 degrees = 13 x 1/2 = 6.5 m.",
+    "id": "mat-244",
+    "options": [
+      "13 m",
+      "11.26 m",
+      "7.5 m",
+      "6.5 m"
+    ],
+    "question": "A ladder 13 m long leans against a wall, making an angle of 30 degrees with the ground. How high up the wall does it reach?",
+    "topic": "Trigonometry"
+  },
+  {
+    "answer": 0,
+    "explanation": "sin 60 degrees = sqrt(3)/2.",
+    "id": "mat-245",
+    "options": [
+      "sqrt(3)/2",
+      "1/2",
+      "1",
+      "sqrt(2)/2"
+    ],
+    "question": "Evaluate sin 60 degrees.",
+    "topic": "Trigonometry"
+  },
+  {
+    "answer": 1,
+    "explanation": "If sin x = 12/13, the adjacent side is 5 (5-12-13 triangle), so cos x = 5/13 and tan x = 12/5.",
+    "id": "mat-246",
+    "options": [
+      "5/12",
+      "12/5",
+      "13/12",
+      "12/13"
+    ],
+    "question": "If sin x = 12/13 and x is acute, find tan x.",
+    "topic": "Trigonometry"
+  },
+  {
+    "answer": 2,
+    "explanation": "Differentiating x^5 gives 5x^4.",
+    "id": "mat-247",
+    "options": [
+      "x^4",
+      "5x^5",
+      "5x^4",
+      "4x^5"
+    ],
+    "question": "If y = x^5, find dy/dx.",
+    "topic": "Differentiation"
+  },
+  {
+    "answer": 3,
+    "explanation": "dy/dx = 12x^2 - 2.",
+    "id": "mat-248",
+    "options": [
+      "12x^2 + 2",
+      "4x^2 - 2",
+      "12x - 2",
+      "12x^2 - 2"
+    ],
+    "question": "Find dy/dx if y = 4x^3 - 2x.",
+    "topic": "Differentiation"
+  },
+  {
+    "answer": 0,
+    "explanation": "The derivative of cos x is -sin x.",
+    "id": "mat-249",
+    "options": [
+      "-sin x",
+      "sin x",
+      "-cos x",
+      "cos x"
+    ],
+    "question": "Find the derivative of cos x with respect to x.",
+    "topic": "Differentiation"
+  },
+  {
+    "answer": 1,
+    "explanation": "dy/dx = 4x + 3. At x = 1, dy/dx = 4 + 3 = 7.",
+    "id": "mat-250",
+    "options": [
+      "5",
+      "7",
+      "9",
+      "4"
+    ],
+    "question": "If y = 2x^2 + 3x, find dy/dx at x = 1.",
+    "topic": "Differentiation"
+  },
+  {
+    "answer": 2,
+    "explanation": "y' = 3x^2, so the second derivative y'' = 6x.",
+    "id": "mat-251",
+    "options": [
+      "3x^2",
+      "6x^2",
+      "6x",
+      "3x"
+    ],
+    "question": "Find the second derivative of y = x^3.",
+    "topic": "Differentiation"
+  },
+  {
+    "answer": 3,
+    "explanation": "dy/dx = 2x - 3. At x = 2, the gradient is 4 - 3 = 1.",
+    "id": "mat-252",
+    "options": [
+      "4",
+      "-1",
+      "7",
+      "1"
+    ],
+    "question": "Find the gradient of the curve y = x^2 - 3x at x = 2.",
+    "topic": "Application of Differentiation"
+  },
+  {
+    "answer": 0,
+    "explanation": "dy/dx = 2x - 8 = 0 gives x = 4. Then y = 16 - 32 + 15 = -1, so the minimum value is -1.",
+    "id": "mat-253",
+    "options": [
+      "-1",
+      "15",
+      "1",
+      "-15"
+    ],
+    "question": "The function y = x^2 - 8x + 15 has a minimum value of",
+    "topic": "Application of Differentiation"
+  },
+  {
+    "answer": 1,
+    "explanation": "Velocity = ds/dt = 6t + 2. When t = 3, the velocity is 18 + 2 = 20.",
+    "id": "mat-254",
+    "options": [
+      "18",
+      "20",
+      "22",
+      "11"
+    ],
+    "question": "If s = 3t^2 + 2t, find the velocity ds/dt when t = 3.",
+    "topic": "Application of Differentiation"
+  },
+  {
+    "answer": 2,
+    "explanation": "dy/dx = 2x + 6 = 0 gives x = -3. Then y = 9 - 18 + 5 = -4, so the stationary point is (-3, -4).",
+    "id": "mat-255",
+    "options": [
+      "(-3, 4)",
+      "(3, -4)",
+      "(-3, -4)",
+      "(3, 4)"
+    ],
+    "question": "Find the stationary point of y = x^2 + 6x + 5.",
+    "topic": "Application of Differentiation"
+  },
+  {
+    "answer": 3,
+    "explanation": "The integral of 3x^2 is x^3 + C.",
+    "id": "mat-256",
+    "options": [
+      "3x^3 + C",
+      "x^2 + C",
+      "6x + C",
+      "x^3 + C"
+    ],
+    "question": "Evaluate the integral of 3x^2 dx.",
+    "topic": "Integration"
+  },
+  {
+    "answer": 0,
+    "explanation": "The integral of x is x^2/2. From 0 to 3 this is 9/2 - 0 = 9/2.",
+    "id": "mat-257",
+    "options": [
+      "9/2",
+      "9",
+      "3",
+      "4"
+    ],
+    "question": "Evaluate the integral from 0 to 3 of x dx.",
+    "topic": "Integration"
+  },
+  {
+    "answer": 1,
+    "explanation": "The integral of sin x is -cos x + C.",
+    "id": "mat-258",
+    "options": [
+      "cos x + C",
+      "-cos x + C",
+      "sin x + C",
+      "-sin x + C"
+    ],
+    "question": "Evaluate the integral of sin x dx.",
+    "topic": "Integration"
+  },
+  {
+    "answer": 2,
+    "explanation": "The integral of 1 is x. From 2 to 4 this is 4 - 2 = 2.",
+    "id": "mat-259",
+    "options": [
+      "4",
+      "6",
+      "2",
+      "1"
+    ],
+    "question": "Evaluate the integral from 2 to 4 of 1 dx.",
+    "topic": "Integration"
+  },
+  {
+    "answer": 3,
+    "explanation": "Fraction = 108/360 = 3/10.",
+    "id": "mat-260",
+    "options": [
+      "1/3",
+      "1/4",
+      "2/5",
+      "3/10"
+    ],
+    "question": "In a pie chart, a sector of 108 degrees represents what fraction of the data?",
+    "topic": "Representation of Data"
+  },
+  {
+    "answer": 0,
+    "explanation": "Total frequency = 4 + 6 + 10 = 20.",
+    "id": "mat-261",
+    "options": [
+      "20",
+      "15",
+      "25",
+      "30"
+    ],
+    "question": "A frequency table shows 4 students scored 5 marks, 6 scored 10 marks and 10 scored 15 marks. Find the total frequency.",
+    "topic": "Representation of Data"
+  },
+  {
+    "answer": 1,
+    "explanation": "Each cm of height represents 40/8 = 5. A bar of height 5 cm represents 5 x 5 = 25.",
+    "id": "mat-262",
+    "options": [
+      "20",
+      "25",
+      "32",
+      "15"
+    ],
+    "question": "In a bar chart, a bar of height 8 cm represents a frequency of 40. What frequency does a bar of height 5 cm represent?",
+    "topic": "Representation of Data"
+  },
+  {
+    "answer": 2,
+    "explanation": "The remaining sector = 360 - (150 + 120 + 60) = 360 - 330 = 30 degrees.",
+    "id": "mat-263",
+    "options": [
+      "60 degrees",
+      "45 degrees",
+      "30 degrees",
+      "90 degrees"
+    ],
+    "question": "A pie chart has sectors of 150 degrees, 120 degrees and 60 degrees. What is the angle of the remaining sector?",
+    "topic": "Representation of Data"
+  },
+  {
+    "answer": 3,
+    "explanation": "Mean = (6 + 8 + 10 + 12 + 14 + 16)/6 = 66/6 = 11.",
+    "id": "mat-264",
+    "options": [
+      "10",
+      "12",
+      "9",
+      "11"
+    ],
+    "question": "Find the mean of 6, 8, 10, 12, 14, 16.",
+    "topic": "Measures of Location"
+  },
+  {
+    "answer": 0,
+    "explanation": "In order: 4, 5, 7, 9, 12. The middle value is 7.",
+    "id": "mat-265",
+    "options": [
+      "7",
+      "9",
+      "5",
+      "12"
+    ],
+    "question": "Find the median of 9, 4, 7, 12, 5.",
+    "topic": "Measures of Location"
+  },
+  {
+    "answer": 1,
+    "explanation": "The four numbers add up to 4 x 9 = 36. The fourth number is 36 - 7 - 10 - 12 = 7.",
+    "id": "mat-266",
+    "options": [
+      "9",
+      "7",
+      "5",
+      "8"
+    ],
+    "question": "The mean of four numbers is 9. Three of them are 7, 10 and 12. Find the fourth number.",
+    "topic": "Measures of Location"
+  },
+  {
+    "answer": 2,
+    "explanation": "5 occurs 3 times, more often than any other number, so the mode is 5.",
+    "id": "mat-267",
+    "options": [
+      "8",
+      "3",
+      "5",
+      "7"
+    ],
+    "question": "Find the mode of 5, 8, 5, 3, 8, 5, 7.",
+    "topic": "Measures of Location"
+  },
+  {
+    "answer": 3,
+    "explanation": "Range = highest - lowest = 22 - 6 = 16.",
+    "id": "mat-268",
+    "options": [
+      "22",
+      "14",
+      "6",
+      "16"
+    ],
+    "question": "Find the range of the data 15, 8, 22, 11, 19, 6.",
+    "topic": "Measures of Dispersion"
+  },
+  {
+    "answer": 0,
+    "explanation": "The mean is 4. The deviations are -2 and 2, whose squares are 4 and 4. Variance = (4 + 4)/2 = 4.",
+    "id": "mat-269",
+    "options": [
+      "4",
+      "2",
+      "8",
+      "1"
+    ],
+    "question": "Find the variance of 2 and 6.",
+    "topic": "Measures of Dispersion"
+  },
+  {
+    "answer": 1,
+    "explanation": "Variance = (standard deviation)^2 = 5^2 = 25.",
+    "id": "mat-270",
+    "options": [
+      "5",
+      "25",
+      "10",
+      "2.5"
+    ],
+    "question": "If the standard deviation of a set of numbers is 5, find the variance.",
+    "topic": "Measures of Dispersion"
+  },
+  {
+    "answer": 2,
+    "explanation": "The mean is 7. The absolute deviations are 3, 1, 1 and 3, which add up to 8. Mean deviation = 8/4 = 2.",
+    "id": "mat-271",
+    "options": [
+      "3",
+      "1",
+      "2",
+      "4"
+    ],
+    "question": "Find the mean deviation of 4, 6, 8, 10 about the mean.",
+    "topic": "Measures of Dispersion"
+  },
+  {
+    "answer": 3,
+    "explanation": "5 people in a row can be arranged in 5! = 5 x 4 x 3 x 2 x 1 = 120 ways.",
+    "id": "mat-272",
+    "options": [
+      "25",
+      "60",
+      "24",
+      "120"
+    ],
+    "question": "In how many ways can 5 people be arranged in a row?",
+    "topic": "Permutation and Combination"
+  },
+  {
+    "answer": 0,
+    "explanation": "8C2 = 8 x 7 / (2 x 1) = 28.",
+    "id": "mat-273",
+    "options": [
+      "28",
+      "16",
+      "56",
+      "64"
+    ],
+    "question": "Find the number of ways of choosing 2 items from 8 items.",
+    "topic": "Permutation and Combination"
+  },
+  {
+    "answer": 1,
+    "explanation": "9P2 = 9 x 8 = 72.",
+    "id": "mat-274",
+    "options": [
+      "81",
+      "72",
+      "18",
+      "36"
+    ],
+    "question": "Find the value of 9P2 (permutations of 9 taken 2 at a time).",
+    "topic": "Permutation and Combination"
+  },
+  {
+    "answer": 2,
+    "explanation": "BOOK has 4 letters with O repeated twice: 4!/2! = 24/2 = 12 arrangements.",
+    "id": "mat-275",
+    "options": [
+      "24",
+      "6",
+      "12",
+      "8"
+    ],
+    "question": "In how many ways can the letters of the word BOOK be arranged?",
+    "topic": "Permutation and Combination"
+  },
+  {
+    "answer": 3,
+    "explanation": "The numbers greater than 4 are 5 and 6, so the probability is 2/6 = 1/3.",
+    "id": "mat-276",
+    "options": [
+      "1/2",
+      "1/6",
+      "2/3",
+      "1/3"
+    ],
+    "question": "A fair die is thrown once. What is the probability of getting a number greater than 4?",
+    "topic": "Probability"
+  },
+  {
+    "answer": 0,
+    "explanation": "There are 3 yellow balls out of 8 in total, so the probability is 3/8.",
+    "id": "mat-277",
+    "options": [
+      "3/8",
+      "5/8",
+      "3/5",
+      "1/3"
+    ],
+    "question": "A bag contains 5 green balls and 3 yellow balls. A ball is picked at random. What is the probability it is yellow?",
+    "topic": "Probability"
+  },
+  {
+    "answer": 1,
+    "explanation": "The outcomes are HH, HT, TH, TT. Exactly one head occurs in HT and TH, so the probability is 2/4 = 1/2.",
+    "id": "mat-278",
+    "options": [
+      "1/4",
+      "1/2",
+      "3/4",
+      "1"
+    ],
+    "question": "Two fair coins are tossed. What is the probability of getting exactly one head?",
+    "topic": "Probability"
+  },
+  {
+    "answer": 2,
+    "explanation": "There are 26 red cards in a pack of 52, so the probability is 26/52 = 1/2.",
+    "id": "mat-279",
+    "options": [
+      "1/4",
+      "1/3",
+      "1/2",
+      "1/13"
+    ],
+    "question": "A card is drawn at random from a standard pack of 52 cards. What is the probability that it is a red card?",
+    "topic": "Probability"
+  },
+  {
+    "answer": 3,
+    "explanation": "P(no rain) = 1 - P(rain) = 1 - 0.3 = 0.7.",
+    "id": "mat-280",
+    "options": [
+      "0.3",
+      "0.03",
+      "1.3",
+      "0.7"
+    ],
+    "question": "The probability that it rains on a given day is 0.3. What is the probability that it does not rain?",
+    "topic": "Probability"
   }
 ]

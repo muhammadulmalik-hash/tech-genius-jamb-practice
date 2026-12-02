@@ -2338,5 +2338,1305 @@
     ],
     "answer": 3,
     "explanation": "Cover crops shield the soil surface from the impact of rain and the force of wind, reduce erosion, and add humus to the soil when they rot."
+  },
+  {
+    "id": "geo-181",
+    "topic": "The Earth and the Solar System",
+    "question": "The Earth is slightly flattened at the poles and bulges at the Equator mainly because",
+    "options": [
+      "it spins on its axis",
+      "it is tilted at 23.5 degrees",
+      "it revolves around the Sun",
+      "the Moon pulls it towards the Earth"
+    ],
+    "answer": 0,
+    "explanation": "As the Earth spins, centrifugal force flings matter outwards at the Equator, so the planet is an oblate spheroid — wider at the Equator and flattened at the poles."
+  },
+  {
+    "id": "geo-182",
+    "topic": "The Earth and the Solar System",
+    "question": "Which of the following is a direct effect of the revolution of the Earth around the Sun?",
+    "options": [
+      "day and night",
+      "the seasons",
+      "the tides",
+      "the phases of the Moon"
+    ],
+    "answer": 1,
+    "explanation": "The Earth's yearly journey around the Sun, combined with the tilt of its axis, gives the changing seasons; day and night come from rotation, not revolution."
+  },
+  {
+    "id": "geo-183",
+    "topic": "The Earth and the Solar System",
+    "question": "The Moon shines at night mainly because it",
+    "options": [
+      "produces its own light",
+      "is very close to the Sun",
+      "reflects sunlight",
+      "burns with hot gases"
+    ],
+    "answer": 2,
+    "explanation": "The Moon has no light of its own; it is visible because its surface reflects the light of the Sun towards the Earth."
+  },
+  {
+    "id": "geo-184",
+    "topic": "The Earth and the Solar System",
+    "question": "An eclipse of the Sun occurs when",
+    "options": [
+      "the Earth passes between the Sun and the Moon",
+      "the Moon moves into the Earth's shadow",
+      "the Earth moves farthest from the Sun",
+      "the Moon passes between the Sun and the Earth"
+    ],
+    "answer": 3,
+    "explanation": "A solar eclipse happens when the Moon comes between the Sun and the Earth, so the Moon's shadow falls on part of the Earth's surface."
+  },
+  {
+    "id": "geo-185",
+    "topic": "The Earth and the Solar System",
+    "question": "The Tropic of Cancer is the line of latitude at",
+    "options": [
+      "23.5°S",
+      "23.5°N",
+      "66.5°N",
+      "0°"
+    ],
+    "answer": 1,
+    "explanation": "The Tropic of Cancer is 23.5° north of the Equator; it is the farthest north the Sun is ever directly overhead, on 21 June."
+  },
+  {
+    "id": "geo-186",
+    "topic": "Latitude, Longitude and Time Zones",
+    "question": "If the local time at Greenwich (0°) is 10:00, what is the local time at a town on longitude 45°E?",
+    "options": [
+      "11:00",
+      "07:00",
+      "13:00",
+      "16:00"
+    ],
+    "answer": 2,
+    "explanation": "Each degree of longitude is 4 minutes, so 45° × 4 minutes = 180 minutes = 3 hours. The town is east of Greenwich, so it is 3 hours ahead: 10:00 + 3 hours = 13:00."
+  },
+  {
+    "id": "geo-187",
+    "topic": "Latitude, Longitude and Time Zones",
+    "question": "The difference in local time between two places is caused mainly by the difference in their",
+    "options": [
+      "latitude",
+      "altitude",
+      "distance from the sea",
+      "longitude"
+    ],
+    "answer": 3,
+    "explanation": "Local time depends on longitude, because the Earth turns 15° every hour; latitude affects climate and day length, not time."
+  },
+  {
+    "id": "geo-188",
+    "topic": "Latitude, Longitude and Time Zones",
+    "question": "A place is on longitude 60°W. If the time at Greenwich is 18:00, the local time at the place is",
+    "options": [
+      "14:00",
+      "22:00",
+      "10:00",
+      "02:00"
+    ],
+    "answer": 0,
+    "explanation": "60° × 4 minutes = 240 minutes = 4 hours. The place is west of Greenwich, so it is 4 hours behind: 18:00 − 4 hours = 14:00."
+  },
+  {
+    "id": "geo-189",
+    "topic": "Latitude, Longitude and Time Zones",
+    "question": "The International Date Line is crossed when travelling across the",
+    "options": [
+      "Equator",
+      "Prime Meridian",
+      "180° meridian",
+      "Tropic of Cancer"
+    ],
+    "answer": 2,
+    "explanation": "The International Date Line follows roughly the 180° meridian in the Pacific; crossing it changes the calendar day by one."
+  },
+  {
+    "id": "geo-190",
+    "topic": "Latitude, Longitude and Time Zones",
+    "question": "When it is 12:00 noon at Greenwich, the local time at a place 30°W is",
+    "options": [
+      "14:00",
+      "08:00",
+      "12:00",
+      "10:00"
+    ],
+    "answer": 3,
+    "explanation": "30° × 4 minutes = 120 minutes = 2 hours. The place is west of Greenwich, so it is 2 hours behind noon: 12:00 − 2 hours = 10:00."
+  },
+  {
+    "id": "geo-191",
+    "topic": "Map Work — Scale, Direction and Contours",
+    "question": "On a map of scale 1:100,000, a distance of 3 cm on the map represents how far on the ground?",
+    "options": [
+      "3 km",
+      "0.3 km",
+      "30 km",
+      "300 m"
+    ],
+    "answer": 0,
+    "explanation": "3 cm × 100,000 = 300,000 cm on the ground. Since 100,000 cm = 1 km, 300,000 cm = 3 km."
+  },
+  {
+    "id": "geo-192",
+    "topic": "Map Work — Scale, Direction and Contours",
+    "question": "On a topographical map, contour lines that form closed loops with values increasing towards the centre show",
+    "options": [
+      "a valley",
+      "a hill",
+      "a depression",
+      "a cliff"
+    ],
+    "answer": 1,
+    "explanation": "Rising values towards the centre of closed contours mean the ground rises to a peak, which is a hill; falling values would show a depression."
+  },
+  {
+    "id": "geo-193",
+    "topic": "Map Work — Scale, Direction and Contours",
+    "question": "A bearing of 180° points in the direction of",
+    "options": [
+      "north",
+      "east",
+      "west",
+      "south"
+    ],
+    "answer": 3,
+    "explanation": "Bearings are measured clockwise from north: 0° is north, 90° is east, 180° is south and 270° is west."
+  },
+  {
+    "id": "geo-194",
+    "topic": "Map Work — Scale, Direction and Contours",
+    "question": "On a topographical map, a river valley is shown by contour lines that form",
+    "options": [
+      "a V shape pointing upstream",
+      "concentric circles",
+      "straight parallel lines",
+      "a U shape pointing downstream"
+    ],
+    "answer": 0,
+    "explanation": "The contours bend into a V where a valley cuts through them, and the point of the V faces upstream, towards higher ground."
+  },
+  {
+    "id": "geo-195",
+    "topic": "Map Work — Scale, Direction and Contours",
+    "question": "A map has a scale of 1 cm to 5 km. A lake measures 2.5 cm by 2 cm on the map. Its area on the ground is",
+    "options": [
+      "25 km²",
+      "125 km²",
+      "50 km²",
+      "250 km²"
+    ],
+    "answer": 1,
+    "explanation": "On the ground the lake is 2.5 × 5 km = 12.5 km long and 2 × 5 km = 10 km wide, so its area is 12.5 × 10 = 125 km²."
+  },
+  {
+    "id": "geo-196",
+    "topic": "Weather — Elements and Instruments",
+    "question": "The instrument used to measure atmospheric pressure is the",
+    "options": [
+      "hygrometer",
+      "anemometer",
+      "barometer",
+      "thermometer"
+    ],
+    "answer": 2,
+    "explanation": "A barometer measures air pressure; a hygrometer measures humidity, an anemometer measures wind speed and a thermometer measures temperature."
+  },
+  {
+    "id": "geo-197",
+    "topic": "Weather — Elements and Instruments",
+    "question": "A wind vane is used to show",
+    "options": [
+      "wind direction",
+      "wind speed",
+      "air pressure",
+      "rainfall"
+    ],
+    "answer": 0,
+    "explanation": "A wind vane turns to point into the wind, showing the direction from which the wind blows; wind speed is measured with an anemometer."
+  },
+  {
+    "id": "geo-198",
+    "topic": "Weather — Elements and Instruments",
+    "question": "The wet-and-dry bulb thermometer is used to measure",
+    "options": [
+      "rainfall",
+      "relative humidity",
+      "temperature",
+      "sunshine"
+    ],
+    "answer": 1,
+    "explanation": "The difference between the wet and dry bulb readings shows how much water vapour the air holds, which gives the relative humidity."
+  },
+  {
+    "id": "geo-199",
+    "topic": "Weather — Elements and Instruments",
+    "question": "Frost forms when",
+    "options": [
+      "water vapour condenses on a warm surface",
+      "rain falls on a cold surface",
+      "water vapour freezes on a surface below 0°C",
+      "dew evaporates quickly"
+    ],
+    "answer": 2,
+    "explanation": "Frost is water vapour that changes straight into ice crystals on a surface whose temperature is below freezing point (0°C)."
+  },
+  {
+    "id": "geo-200",
+    "topic": "Weather — Elements and Instruments",
+    "question": "Clouds are formed mainly when",
+    "options": [
+      "cold air sinks and warms",
+      "the wind blows strongly",
+      "the Sun heats the ground directly",
+      "warm air rises, cools and condenses"
+    ],
+    "answer": 3,
+    "explanation": "Warm moist air rises, cools as it goes up, and its water vapour condenses around tiny dust particles to form cloud droplets."
+  },
+  {
+    "id": "geo-201",
+    "topic": "Climate — Types and Factors",
+    "question": "The main factor that makes the climate of the British Isles milder than that of Labrador at the same latitude is the",
+    "options": [
+      "Equator",
+      "North Atlantic Drift",
+      "high mountains",
+      "trade winds"
+    ],
+    "answer": 1,
+    "explanation": "The warm North Atlantic Drift carries heat from the tropics to the British Isles, so their winters are much milder than Labrador's at the same latitude."
+  },
+  {
+    "id": "geo-202",
+    "topic": "Climate — Types and Factors",
+    "question": "Which of the following is a characteristic of the savanna climate?",
+    "options": [
+      "rain all year round",
+      "very cold winters",
+      "a distinct wet and dry season",
+      "no grass, only trees"
+    ],
+    "answer": 2,
+    "explanation": "The savanna climate has one rainy season and one long dry season each year, with tall grasses and scattered trees."
+  },
+  {
+    "id": "geo-203",
+    "topic": "Climate — Types and Factors",
+    "question": "The climate of a place near the sea is moderated because water",
+    "options": [
+      "heats and cools quickly",
+      "is always cold",
+      "absorbs no heat",
+      "heats and cools slowly"
+    ],
+    "answer": 3,
+    "explanation": "Water heats up and cools down slowly, so coastal places have small ranges of temperature, while places far inland heat and cool quickly."
+  },
+  {
+    "id": "geo-204",
+    "topic": "Climate — Types and Factors",
+    "question": "The steppe climate is found mainly in the",
+    "options": [
+      "middle latitudes",
+      "equatorial belt",
+      "polar regions",
+      "Mediterranean coast"
+    ],
+    "answer": 0,
+    "explanation": "Steppes are the temperate grasslands of the middle latitudes, such as the Eurasian steppe and the North American prairies."
+  },
+  {
+    "id": "geo-205",
+    "topic": "Climate — Types and Factors",
+    "question": "Which of the following places would have the smallest annual range of temperature?",
+    "options": [
+      "a place in the interior of a continent",
+      "a place in the desert",
+      "a place on the Equator",
+      "a place in the high latitudes"
+    ],
+    "answer": 2,
+    "explanation": "Places on the Equator receive nearly the same amount of sunshine all year, so their temperature changes very little between seasons."
+  },
+  {
+    "id": "geo-206",
+    "topic": "The Atmosphere — Pressure, Winds and Rainfall",
+    "question": "The Westerlies blow from",
+    "options": [
+      "the Equator towards the poles",
+      "the poles towards the Equator",
+      "the Doldrums towards the Horse Latitudes",
+      "the subtropical high-pressure belts towards the subpolar low-pressure belts"
+    ],
+    "answer": 3,
+    "explanation": "The Westerlies blow from the subtropical high-pressure belts (about 30°) towards the subpolar low-pressure belts (about 60°) in both hemispheres."
+  },
+  {
+    "id": "geo-207",
+    "topic": "The Atmosphere — Pressure, Winds and Rainfall",
+    "question": "A sea breeze blows during the day because",
+    "options": [
+      "the land heats faster than the sea, so air rises over the land and cool air flows in from the sea",
+      "the sea heats faster than the land",
+      "the wind always blows from the sea",
+      "the land cools faster than the sea"
+    ],
+    "answer": 0,
+    "explanation": "Land warms faster than water, so air over the land rises and cooler, heavier air from the sea flows in to replace it — that is the sea breeze."
+  },
+  {
+    "id": "geo-208",
+    "topic": "The Atmosphere — Pressure, Winds and Rainfall",
+    "question": "The Monsoon winds that bring rain to West Africa blow mainly from the",
+    "options": [
+      "north-east",
+      "south-west",
+      "north-west",
+      "south-east"
+    ],
+    "answer": 1,
+    "explanation": "The south-west monsoon blows in from the Atlantic Ocean, carrying moist air that gives West Africa its rainy season."
+  },
+  {
+    "id": "geo-209",
+    "topic": "The Atmosphere — Pressure, Winds and Rainfall",
+    "question": "The Inter-Tropical Convergence Zone (ITCZ) moves north and south across West Africa following the",
+    "options": [
+      "shape of the coast",
+      "prevailing winds",
+      "rotation of the Earth",
+      "position of the Sun"
+    ],
+    "answer": 3,
+    "explanation": "The ITCZ follows the Sun's overhead position as it moves between the tropics, so it shifts north in the northern summer and south in the northern winter."
+  },
+  {
+    "id": "geo-210",
+    "topic": "The Atmosphere — Pressure, Winds and Rainfall",
+    "question": "An anticyclone is a region of",
+    "options": [
+      "high pressure with air sinking",
+      "low pressure with air rising",
+      "heavy rainfall",
+      "strong winds from the west"
+    ],
+    "answer": 0,
+    "explanation": "An anticyclone is a high-pressure system in which air sinks and spreads outwards, usually bringing dry, settled weather."
+  },
+  {
+    "id": "geo-211",
+    "topic": "Landforms — Folding, Faulting and Volcanicity",
+    "question": "A syncline is",
+    "options": [
+      "an upfold",
+      "a downfold",
+      "a crack in the rock",
+      "a volcanic cone"
+    ],
+    "answer": 1,
+    "explanation": "In folded rocks, an upfold is an anticline and a downfold is a syncline, where the rock layers dip inwards towards the centre."
+  },
+  {
+    "id": "geo-212",
+    "topic": "Landforms — Folding, Faulting and Volcanicity",
+    "question": "Lava that cools and solidifies underground forms",
+    "options": [
+      "basalt",
+      "sandstone",
+      "granite",
+      "limestone"
+    ],
+    "answer": 2,
+    "explanation": "Magma that cools slowly deep underground forms coarse-grained igneous rock such as granite; lava cooling on the surface forms fine-grained basalt."
+  },
+  {
+    "id": "geo-213",
+    "topic": "Landforms — Folding, Faulting and Volcanicity",
+    "question": "The Jos Plateau in Nigeria was formed mainly by",
+    "options": [
+      "volcanic activity",
+      "folding",
+      "faulting",
+      "erosion"
+    ],
+    "answer": 0,
+    "explanation": "The Jos Plateau is a highland built up by volcanic eruptions and younger granite intrusions, which raised it above the surrounding plains."
+  },
+  {
+    "id": "geo-214",
+    "topic": "Landforms — Folding, Faulting and Volcanicity",
+    "question": "A fault is formed when",
+    "options": [
+      "rocks are folded",
+      "rocks break and move along a crack",
+      "lava cools on the surface",
+      "rocks are weathered"
+    ],
+    "answer": 1,
+    "explanation": "When rocks are put under great strain they may break, and the two sides move past each other along the break — that break is a fault."
+  },
+  {
+    "id": "geo-215",
+    "topic": "Landforms — Folding, Faulting and Volcanicity",
+    "question": "The Atlas Mountains of North Africa are an example of",
+    "options": [
+      "volcanic mountains",
+      "block mountains",
+      "fold mountains",
+      "residual mountains"
+    ],
+    "answer": 2,
+    "explanation": "The Atlas Mountains were formed when the African and Eurasian plates collided and folded the rocks, making them fold mountains like the Himalayas."
+  },
+  {
+    "id": "geo-216",
+    "topic": "Weathering and Erosion",
+    "question": "Hydration is a form of chemical weathering in which",
+    "options": [
+      "rocks are split by ice",
+      "acids dissolve limestone",
+      "oxygen combines with iron",
+      "minerals absorb water and expand"
+    ],
+    "answer": 3,
+    "explanation": "In hydration, minerals take in water and swell, which weakens the rock and helps it break apart."
+  },
+  {
+    "id": "geo-217",
+    "topic": "Weathering and Erosion",
+    "question": "Abrasion in a river is the wearing away of the river bed and banks by",
+    "options": [
+      "the force of the water alone",
+      "the load carried by the river",
+      "chemical action",
+      "the river's speed alone"
+    ],
+    "answer": 1,
+    "explanation": "Abrasion happens when the sand, pebbles and boulders a river carries scrape and grind against its bed and banks."
+  },
+  {
+    "id": "geo-218",
+    "topic": "Weathering and Erosion",
+    "question": "Which of the following is a form of mass movement?",
+    "options": [
+      "a sand dune",
+      "a delta",
+      "a landslide",
+      "a waterfall"
+    ],
+    "answer": 2,
+    "explanation": "A landslide is soil and rock sliding downhill under gravity — a mass movement — while dunes, deltas and waterfalls are formed by deposition or erosion."
+  },
+  {
+    "id": "geo-219",
+    "topic": "Weathering and Erosion",
+    "question": "Exfoliation is most effective in regions with",
+    "options": [
+      "heavy rainfall all year",
+      "permanent frost",
+      "thick vegetation",
+      "a large daily range of temperature"
+    ],
+    "answer": 3,
+    "explanation": "In hot deserts the rock heats and expands by day and cools and contracts by night; the repeated change peels off thin layers, which is exfoliation."
+  },
+  {
+    "id": "geo-220",
+    "topic": "Weathering and Erosion",
+    "question": "Solution is a form of chemical weathering that affects mainly",
+    "options": [
+      "limestone",
+      "granite",
+      "sandstone",
+      "basalt"
+    ],
+    "answer": 0,
+    "explanation": "Rainwater containing carbon dioxide dissolves limestone and other carbonate rocks, which is why limestone areas develop caves and swallow holes."
+  },
+  {
+    "id": "geo-221",
+    "topic": "River and Coastal Landforms",
+    "question": "A gorge is a",
+    "options": [
+      "wide flat valley",
+      "lake formed by a river",
+      "deep narrow valley with steep sides",
+      "flat plain at a river mouth"
+    ],
+    "answer": 2,
+    "explanation": "A gorge is a deep, narrow valley with steep rocky sides, cut by a river in its upper course where it erodes downwards."
+  },
+  {
+    "id": "geo-222",
+    "topic": "River and Coastal Landforms",
+    "question": "Longshore drift is the movement of beach material",
+    "options": [
+      "up and down the beach",
+      "out to sea",
+      "from the sea to the land",
+      "along the coast in the direction of the prevailing wind"
+    ],
+    "answer": 3,
+    "explanation": "Waves usually reach the shore at an angle, so they drag sand and pebbles along the beach in the direction the wind blows — this is longshore drift."
+  },
+  {
+    "id": "geo-223",
+    "topic": "River and Coastal Landforms",
+    "question": "A bay is formed where the coast is made of",
+    "options": [
+      "soft rock",
+      "hard rock",
+      "sand only",
+      "coral"
+    ],
+    "answer": 0,
+    "explanation": "Soft rock is worn away faster than hard rock, so the sea cuts a curved hollow — a bay — into the soft rock, leaving the hard rock as headlands."
+  },
+  {
+    "id": "geo-224",
+    "topic": "River and Coastal Landforms",
+    "question": "The load carried by a river in solution is",
+    "options": [
+      "sand and gravel",
+      "dissolved minerals",
+      "large boulders",
+      "floating logs"
+    ],
+    "answer": 1,
+    "explanation": "Minerals dissolved in the river water, such as calcium carbonate, are carried invisibly in solution; sand and gravel are carried by traction and saltation."
+  },
+  {
+    "id": "geo-225",
+    "topic": "River and Coastal Landforms",
+    "question": "A flood plain is formed mainly by",
+    "options": [
+      "erosion in the upper course",
+      "the action of waves",
+      "the cutting of a meander",
+      "deposition of silt when a river overflows its banks"
+    ],
+    "answer": 3,
+    "explanation": "Each time a river floods, it drops a thin layer of silt over the land beside it; over many years these layers build up a flat flood plain."
+  },
+  {
+    "id": "geo-226",
+    "topic": "Soils",
+    "question": "The A-horizon of a soil profile is also called the",
+    "options": [
+      "topsoil",
+      "subsoil",
+      "parent material",
+      "bedrock"
+    ],
+    "answer": 0,
+    "explanation": "The A-horizon is the dark topsoil, rich in humus and living things, where most plant roots grow."
+  },
+  {
+    "id": "geo-227",
+    "topic": "Soils",
+    "question": "Sandy soil is poor for farming mainly because it",
+    "options": [
+      "holds too much water",
+      "has large particles and drains water quickly, losing nutrients",
+      "is too sticky",
+      "has no air"
+    ],
+    "answer": 1,
+    "explanation": "Sandy soil has large grains with big air spaces, so water and dissolved nutrients drain through it quickly and crops go short of both."
+  },
+  {
+    "id": "geo-228",
+    "topic": "Soils",
+    "question": "Which of the following improves soil fertility?",
+    "options": [
+      "overgrazing",
+      "continuous cropping without rest",
+      "adding manure",
+      "removing all plant cover"
+    ],
+    "answer": 2,
+    "explanation": "Manure adds plant nutrients and humus to the soil, improving its structure and fertility; the other practices wear the soil out."
+  },
+  {
+    "id": "geo-229",
+    "topic": "Soils",
+    "question": "Gully erosion is most severe in areas where",
+    "options": [
+      "the soil is bare and the slope is steep",
+      "the land is flat and covered with grass",
+      "there is no rainfall",
+      "the soil is rich in humus"
+    ],
+    "answer": 0,
+    "explanation": "Bare soil on a steep slope lets rainwater run off fast and cut deep channels, which is why gullies are worst on bare, sloping land."
+  },
+  {
+    "id": "geo-230",
+    "topic": "Soils",
+    "question": "The soil type that is sticky when wet and cracks when dry is",
+    "options": [
+      "sandy soil",
+      "clay soil",
+      "loamy soil",
+      "peaty soil"
+    ],
+    "answer": 1,
+    "explanation": "Clay soil has tiny particles that stick together when wet and shrink and crack as they dry, unlike sandy or loamy soils."
+  },
+  {
+    "id": "geo-231",
+    "topic": "Vegetation Types and Distribution",
+    "question": "The main reason tropical rainforests have many layers of vegetation is that",
+    "options": [
+      "the trees are all the same height",
+      "the soil is very poor",
+      "the climate is hot and wet all year, so plants grow at many levels",
+      "there is little rainfall"
+    ],
+    "answer": 2,
+    "explanation": "With heat and rain all year, plants grow at every level — tall emergents, canopy, understorey and ground layer — forming the layered rainforest."
+  },
+  {
+    "id": "geo-232",
+    "topic": "Vegetation Types and Distribution",
+    "question": "The Sahel vegetation, found south of the Sahara, is mainly",
+    "options": [
+      "dense forest",
+      "tall trees with broad leaves",
+      "mangrove swamp",
+      "short grass and scattered thorny shrubs"
+    ],
+    "answer": 3,
+    "explanation": "The Sahel is a dry belt with a short rainy season, so its vegetation is short grass with scattered thorny shrubs and acacia trees."
+  },
+  {
+    "id": "geo-233",
+    "topic": "Vegetation Types and Distribution",
+    "question": "Which of the following is a characteristic of Mediterranean vegetation?",
+    "options": [
+      "trees that lose their leaves in winter",
+      "evergreen shrubs with thick, waxy leaves",
+      "tall grasses",
+      "needle-leaved trees"
+    ],
+    "answer": 1,
+    "explanation": "Mediterranean shrubs such as maquis stay green all year and have small, thick, waxy leaves that cut water loss during the long dry summer."
+  },
+  {
+    "id": "geo-234",
+    "topic": "Vegetation Types and Distribution",
+    "question": "The prairies of North America are an example of",
+    "options": [
+      "tropical grassland",
+      "desert",
+      "temperate grassland",
+      "coniferous forest"
+    ],
+    "answer": 2,
+    "explanation": "Prairies are the temperate grasslands of the middle latitudes; tropical grasslands are the savannas, found nearer the Equator."
+  },
+  {
+    "id": "geo-235",
+    "topic": "Vegetation Types and Distribution",
+    "question": "In Nigeria, the vegetation changes from forest in the south to savanna in the north mainly because",
+    "options": [
+      "temperature increases from south to north",
+      "the soil changes",
+      "the land rises to the north",
+      "rainfall decreases from south to north"
+    ],
+    "answer": 3,
+    "explanation": "Rainfall is heavy in the south and falls steadily towards the north, so forest gives way to Guinea savanna, then Sudan savanna and finally Sahel."
+  },
+  {
+    "id": "geo-236",
+    "topic": "Water Resources — Rivers, Lakes and Oceans",
+    "question": "The River Nile flows into the",
+    "options": [
+      "Mediterranean Sea",
+      "Atlantic Ocean",
+      "Indian Ocean",
+      "Red Sea"
+    ],
+    "answer": 0,
+    "explanation": "The Nile flows north through Egypt and empties into the Mediterranean Sea through its delta."
+  },
+  {
+    "id": "geo-237",
+    "topic": "Water Resources — Rivers, Lakes and Oceans",
+    "question": "Ocean currents are caused mainly by",
+    "options": [
+      "the Moon's gravity",
+      "the shape of the coast",
+      "prevailing winds and the rotation of the Earth",
+      "the depth of the ocean"
+    ],
+    "answer": 2,
+    "explanation": "Prevailing winds drag the surface water along, and the Earth's rotation (the Coriolis effect) bends the currents into their great circular patterns."
+  },
+  {
+    "id": "geo-238",
+    "topic": "Water Resources — Rivers, Lakes and Oceans",
+    "question": "A lake formed in the crater of an extinct volcano is called a",
+    "options": [
+      "rift valley lake",
+      "ox-bow lake",
+      "man-made lake",
+      "crater lake"
+    ],
+    "answer": 3,
+    "explanation": "When a volcanic crater fills with rainwater it becomes a crater lake, such as Lake Toba in Indonesia."
+  },
+  {
+    "id": "geo-239",
+    "topic": "Water Resources — Rivers, Lakes and Oceans",
+    "question": "The tides are caused mainly by the gravitational pull of the",
+    "options": [
+      "Moon and the Sun",
+      "Sun only",
+      "Earth only",
+      "stars"
+    ],
+    "answer": 0,
+    "explanation": "The Moon's gravity pulls the ocean water towards it, and the Sun adds a smaller pull; together they produce the regular rise and fall of the tides."
+  },
+  {
+    "id": "geo-240",
+    "topic": "Water Resources — Rivers, Lakes and Oceans",
+    "question": "The largest lake in Africa is",
+    "options": [
+      "Lake Chad",
+      "Lake Victoria",
+      "Lake Tanganyika",
+      "Lake Malawi"
+    ],
+    "answer": 1,
+    "explanation": "Lake Victoria, shared by Uganda, Kenya and Tanzania, is the largest lake in Africa by surface area."
+  },
+  {
+    "id": "geo-241",
+    "topic": "Population — Distribution, Density and Growth",
+    "question": "A country has a population of 45,000,000 and a land area of 150,000 km². Its population density is",
+    "options": [
+      "30 per km²",
+      "3,000 per km²",
+      "150 per km²",
+      "300 per km²"
+    ],
+    "answer": 3,
+    "explanation": "Population density = population ÷ area = 45,000,000 ÷ 150,000 = 300 people per km²."
+  },
+  {
+    "id": "geo-242",
+    "topic": "Population — Distribution, Density and Growth",
+    "question": "The crude birth rate is the number of live births per",
+    "options": [
+      "1,000 people per year",
+      "100 people per year",
+      "10,000 people per year",
+      "100,000 people per year"
+    ],
+    "answer": 0,
+    "explanation": "The crude birth rate counts live births in a year for every 1,000 people in the population."
+  },
+  {
+    "id": "geo-243",
+    "topic": "Population — Distribution, Density and Growth",
+    "question": "A population pyramid with a narrow base and a wide middle shows",
+    "options": [
+      "a high birth rate",
+      "an ageing population with a low birth rate",
+      "a rapidly growing population",
+      "a very young population"
+    ],
+    "answer": 1,
+    "explanation": "A narrow base means few children are being born, while the wide middle shows many adults — the sign of an ageing population with a low birth rate."
+  },
+  {
+    "id": "geo-244",
+    "topic": "Population — Distribution, Density and Growth",
+    "question": "If a country's population grows at 2% per year, it will double in about",
+    "options": [
+      "70 years",
+      "14 years",
+      "35 years",
+      "20 years"
+    ],
+    "answer": 2,
+    "explanation": "Doubling time is about 70 ÷ growth rate, so 70 ÷ 2 = 35 years."
+  },
+  {
+    "id": "geo-245",
+    "topic": "Population — Distribution, Density and Growth",
+    "question": "Emigration from a country",
+    "options": [
+      "decreases its population",
+      "increases its population",
+      "has no effect on its population",
+      "increases its birth rate"
+    ],
+    "answer": 0,
+    "explanation": "Emigration is people leaving a country to live elsewhere, so it reduces the population of the country they leave."
+  },
+  {
+    "id": "geo-246",
+    "topic": "Settlement and Urbanisation",
+    "question": "A nucleated settlement is one in which houses are",
+    "options": [
+      "scattered widely",
+      "clustered closely around a central point",
+      "built in a straight line",
+      "built on hilltops only"
+    ],
+    "answer": 1,
+    "explanation": "In a nucleated settlement the houses cluster tightly around a centre such as a market, church or well."
+  },
+  {
+    "id": "geo-247",
+    "topic": "Settlement and Urbanisation",
+    "question": "The main reason many towns grow up at river crossings is that",
+    "options": [
+      "rivers are easy to build on",
+      "the land is flat",
+      "the river provides water and the crossing is a meeting point for routes",
+      "the river prevents flooding"
+    ],
+    "answer": 2,
+    "explanation": "A river crossing is where routes meet and where water is at hand, so traders and travellers gather there and a town grows."
+  },
+  {
+    "id": "geo-248",
+    "topic": "Settlement and Urbanisation",
+    "question": "A dormitory town is a settlement where most people",
+    "options": [
+      "work in the town itself",
+      "are retired",
+      "work on farms",
+      "live but travel daily to work in a nearby city"
+    ],
+    "answer": 3,
+    "explanation": "A dormitory town is mainly a residential place; its people commute each day to work in a nearby larger city."
+  },
+  {
+    "id": "geo-249",
+    "topic": "Settlement and Urbanisation",
+    "question": "Which of the following is a pull factor attracting people to cities?",
+    "options": [
+      "lack of jobs in the village",
+      "better job opportunities and services in the city",
+      "poor harvests",
+      "land shortage in the village"
+    ],
+    "answer": 1,
+    "explanation": "Pull factors attract people to a place; better jobs, schools and hospitals in the city pull migrants in, while the others push them out of the village."
+  },
+  {
+    "id": "geo-250",
+    "topic": "Settlement and Urbanisation",
+    "question": "The central business district (CBD) of a town is the area where",
+    "options": [
+      "most people live",
+      "factories are located",
+      "most shops, offices and banks are found",
+      "the poorest people live"
+    ],
+    "answer": 2,
+    "explanation": "The CBD is the busy commercial heart of a town, with its shops, offices, banks and markets, and very few people live there."
+  },
+  {
+    "id": "geo-251",
+    "topic": "Agriculture",
+    "question": "The main food crop of the Igbo people of south-eastern Nigeria is",
+    "options": [
+      "millet",
+      "sorghum",
+      "wheat",
+      "yam"
+    ],
+    "answer": 3,
+    "explanation": "Yam is the staple food crop of south-eastern Nigeria and is celebrated in the New Yam festival; millet and sorghum are northern crops."
+  },
+  {
+    "id": "geo-252",
+    "topic": "Agriculture",
+    "question": "Terracing is a farming method used mainly on",
+    "options": [
+      "steep hillsides",
+      "flat plains",
+      "river deltas",
+      "deserts"
+    ],
+    "answer": 0,
+    "explanation": "On steep hillsides, farmers cut flat steps (terraces) into the slope so that soil and water are held instead of washing away."
+  },
+  {
+    "id": "geo-253",
+    "topic": "Agriculture",
+    "question": "Which of the following is a leguminous crop that adds nitrogen to the soil?",
+    "options": [
+      "maize",
+      "yam",
+      "groundnut",
+      "cassava"
+    ],
+    "answer": 2,
+    "explanation": "Groundnut is a legume; bacteria in its root nodules take nitrogen from the air and fix it in the soil, enriching it for the next crop."
+  },
+  {
+    "id": "geo-254",
+    "topic": "Agriculture",
+    "question": "The main reason for keeping livestock and growing crops together (mixed farming) is that",
+    "options": [
+      "the animals eat the crops",
+      "it needs no labour",
+      "the land is too small",
+      "the animals provide manure and the crops provide feed"
+    ],
+    "answer": 3,
+    "explanation": "In mixed farming the two sides help each other: the animals supply manure for the crops, and the crops supply feed and bedding for the animals."
+  },
+  {
+    "id": "geo-255",
+    "topic": "Agriculture",
+    "question": "Cocoa is grown in Nigeria mainly in the",
+    "options": [
+      "south-west",
+      "far north",
+      "north-east",
+      "Jos Plateau"
+    ],
+    "answer": 0,
+    "explanation": "Cocoa needs a hot, wet climate and rich soil, which it finds in the forest zone of south-western Nigeria, around Ondo and Oyo States."
+  },
+  {
+    "id": "geo-256",
+    "topic": "Industry and Manufacturing",
+    "question": "Which of the following is a footloose industry?",
+    "options": [
+      "a cement factory",
+      "an electronics assembly plant",
+      "a sawmill",
+      "an oil refinery"
+    ],
+    "answer": 1,
+    "explanation": "A footloose industry uses light, valuable materials and little power, so it can locate almost anywhere; electronics assembly is the classic example."
+  },
+  {
+    "id": "geo-257",
+    "topic": "Industry and Manufacturing",
+    "question": "The main raw material for the iron and steel industry is",
+    "options": [
+      "limestone",
+      "coal",
+      "bauxite",
+      "iron ore"
+    ],
+    "answer": 3,
+    "explanation": "Iron and steel are made by smelting iron ore in a blast furnace; limestone and coal are also used, but iron ore is the main raw material."
+  },
+  {
+    "id": "geo-258",
+    "topic": "Industry and Manufacturing",
+    "question": "A major problem facing industries in Nigeria is",
+    "options": [
+      "inadequate and unreliable power supply",
+      "too much rainfall",
+      "too many workers",
+      "lack of raw materials"
+    ],
+    "answer": 0,
+    "explanation": "Frequent power cuts force many Nigerian factories to run expensive generators, which raises costs and limits production."
+  },
+  {
+    "id": "geo-259",
+    "topic": "Industry and Manufacturing",
+    "question": "The location of a sugar factory near sugarcane farms is mainly because sugarcane is",
+    "options": [
+      "light and easy to carry",
+      "bulky and loses weight quickly after harvest",
+      "grown everywhere",
+      "very cheap"
+    ],
+    "answer": 1,
+    "explanation": "Sugarcane is bulky and loses its sugar content soon after cutting, so it must be processed quickly and near where it is grown."
+  },
+  {
+    "id": "geo-260",
+    "topic": "Industry and Manufacturing",
+    "question": "Which of the following industries is an example of a primary industry?",
+    "options": [
+      "car manufacturing",
+      "banking",
+      "farming",
+      "teaching"
+    ],
+    "answer": 2,
+    "explanation": "Primary industries take raw materials directly from nature — farming, fishing and mining — while manufacturing is secondary and banking is tertiary."
+  },
+  {
+    "id": "geo-261",
+    "topic": "Transport, Communication and Trade",
+    "question": "The main advantage of road transport over rail transport is that it",
+    "options": [
+      "gives door-to-door service",
+      "carries heavier loads",
+      "is faster over long distances",
+      "uses less fuel"
+    ],
+    "answer": 0,
+    "explanation": "Roads reach almost every house and farm, so a lorry can load at the farm and deliver straight to the buyer — a door-to-door service rail cannot give."
+  },
+  {
+    "id": "geo-262",
+    "topic": "Transport, Communication and Trade",
+    "question": "The Suez Canal shortens the sea journey between",
+    "options": [
+      "Africa and America",
+      "Europe and Asia",
+      "Asia and Australia",
+      "Europe and America"
+    ],
+    "answer": 1,
+    "explanation": "The Suez Canal joins the Mediterranean to the Red Sea, cutting the voyage between Europe and Asia by thousands of kilometres."
+  },
+  {
+    "id": "geo-263",
+    "topic": "Transport, Communication and Trade",
+    "question": "A country's visible exports are",
+    "options": [
+      "services sold abroad",
+      "money sent home by citizens abroad",
+      "goods sold abroad",
+      "loans from other countries"
+    ],
+    "answer": 2,
+    "explanation": "Visible trade is trade in goods you can see and touch; services such as banking and transport are invisible trade."
+  },
+  {
+    "id": "geo-264",
+    "topic": "Transport, Communication and Trade",
+    "question": "The main seaport serving the eastern part of Nigeria is",
+    "options": [
+      "Lagos",
+      "Calabar",
+      "Warri",
+      "Port Harcourt"
+    ],
+    "answer": 3,
+    "explanation": "Port Harcourt, on the Bonny River, is the main seaport of eastern Nigeria, handling oil, goods and passengers for the region."
+  },
+  {
+    "id": "geo-265",
+    "topic": "Transport, Communication and Trade",
+    "question": "Pipelines are best suited for transporting",
+    "options": [
+      "passengers",
+      "liquids and gases",
+      "heavy machinery",
+      "perishable food"
+    ],
+    "answer": 1,
+    "explanation": "Pipelines move liquids and gases such as crude oil, gas and water cheaply and continuously over long distances."
+  },
+  {
+    "id": "geo-266",
+    "topic": "Mining and Power",
+    "question": "Columbite is mined in Nigeria mainly on the",
+    "options": [
+      "Niger Delta",
+      "Sokoto plains",
+      "Jos Plateau",
+      "Chad Basin"
+    ],
+    "answer": 2,
+    "explanation": "Columbite, the ore of niobium, is mined on the Jos Plateau alongside tin, in the same old mining fields around Jos and Bukuru."
+  },
+  {
+    "id": "geo-267",
+    "topic": "Mining and Power",
+    "question": "Which of the following is a non-renewable source of energy?",
+    "options": [
+      "wind",
+      "geothermal",
+      "solar",
+      "coal"
+    ],
+    "answer": 3,
+    "explanation": "Coal took millions of years to form and cannot be replaced once used up, so it is non-renewable; wind, geothermal and solar energy are renewed naturally."
+  },
+  {
+    "id": "geo-268",
+    "topic": "Mining and Power",
+    "question": "The main use of limestone in Nigeria is in the manufacture of",
+    "options": [
+      "cement",
+      "steel",
+      "glass",
+      "fertiliser"
+    ],
+    "answer": 0,
+    "explanation": "Limestone is the main raw material for cement, quarried at places such as Ewekoro and Ashaka for Nigeria's cement factories."
+  },
+  {
+    "id": "geo-269",
+    "topic": "Mining and Power",
+    "question": "Thermal power stations in Nigeria use mainly",
+    "options": [
+      "water",
+      "wind",
+      "gas",
+      "the Sun"
+    ],
+    "answer": 2,
+    "explanation": "Nigeria's thermal power stations, such as those at Egbin and Afam, burn natural gas from the Niger Delta to generate electricity."
+  },
+  {
+    "id": "geo-270",
+    "topic": "Mining and Power",
+    "question": "Bauxite is the main ore of",
+    "options": [
+      "iron",
+      "copper",
+      "tin",
+      "aluminium"
+    ],
+    "answer": 3,
+    "explanation": "Bauxite is the ore from which aluminium is extracted; it is mined in large quantities in countries such as Guinea and Australia."
+  },
+  {
+    "id": "geo-271",
+    "topic": "Nigeria — Relief, Drainage, Climate and Vegetation",
+    "question": "The Udi Hills are located in",
+    "options": [
+      "Enugu State",
+      "Kano State",
+      "Lagos State",
+      "Borno State"
+    ],
+    "answer": 0,
+    "explanation": "The Udi Hills, part of the Udi-Nsukka plateau, stand in Enugu State in south-eastern Nigeria."
+  },
+  {
+    "id": "geo-272",
+    "topic": "Nigeria — Relief, Drainage, Climate and Vegetation",
+    "question": "The River Sokoto is a tributary of the River",
+    "options": [
+      "Benue",
+      "Niger",
+      "Cross",
+      "Ogun"
+    ],
+    "answer": 1,
+    "explanation": "The River Sokoto flows south-east and joins the River Niger near Sokoto town, so it is a tributary of the Niger."
+  },
+  {
+    "id": "geo-273",
+    "topic": "Nigeria — Relief, Drainage, Climate and Vegetation",
+    "question": "The wettest part of Nigeria, with over 3,000 mm of rainfall a year, is the",
+    "options": [
+      "Sokoto area",
+      "Jos Plateau",
+      "Chad Basin",
+      "Niger Delta"
+    ],
+    "answer": 3,
+    "explanation": "The Niger Delta, on the coast where the moist south-west monsoon first meets the land, receives over 3,000 mm of rain a year."
+  },
+  {
+    "id": "geo-274",
+    "topic": "Nigeria — Relief, Drainage, Climate and Vegetation",
+    "question": "The Jos Plateau has a cooler climate than the surrounding lowlands mainly because of its",
+    "options": [
+      "altitude",
+      "latitude",
+      "distance from the sea",
+      "vegetation"
+    ],
+    "answer": 0,
+    "explanation": "Temperature falls about 6.5°C for every 1,000 m of height, so the high Jos Plateau is cooler than the lowlands around it."
+  },
+  {
+    "id": "geo-275",
+    "topic": "Nigeria — Relief, Drainage, Climate and Vegetation",
+    "question": "The main river that drains the Chad Basin in Nigeria is the",
+    "options": [
+      "River Niger",
+      "River Yobe",
+      "River Benue",
+      "River Ogun"
+    ],
+    "answer": 1,
+    "explanation": "The River Yobe (Komadugu Yobe) flows north-east across the Chad Basin and ends in Lake Chad."
+  },
+  {
+    "id": "geo-276",
+    "topic": "Environmental Problems and Conservation",
+    "question": "Soil conservation is the practice of",
+    "options": [
+      "using up the soil quickly",
+      "removing the topsoil",
+      "protecting the soil from loss and keeping it fertile",
+      "planting only one crop"
+    ],
+    "answer": 2,
+    "explanation": "Soil conservation means protecting the soil from erosion and keeping it fertile through methods such as cover cropping, terracing and manuring."
+  },
+  {
+    "id": "geo-277",
+    "topic": "Environmental Problems and Conservation",
+    "question": "The ozone layer is important because it",
+    "options": [
+      "absorbs harmful ultraviolet rays from the Sun",
+      "causes rainfall",
+      "produces oxygen",
+      "keeps the Earth warm"
+    ],
+    "answer": 0,
+    "explanation": "The ozone layer in the stratosphere absorbs most of the Sun's harmful ultraviolet rays, protecting living things on Earth."
+  },
+  {
+    "id": "geo-278",
+    "topic": "Environmental Problems and Conservation",
+    "question": "One way of reducing the effect of gully erosion is to",
+    "options": [
+      "cut down trees",
+      "build check dams and plant grass",
+      "plough up and down the slope",
+      "remove all vegetation"
+    ],
+    "answer": 1,
+    "explanation": "Check dams slow the water running down a gully, and grass binds the soil, so together they stop the gully from growing deeper."
+  },
+  {
+    "id": "geo-279",
+    "topic": "Environmental Problems and Conservation",
+    "question": "Acid rain is caused mainly by",
+    "options": [
+      "carbon dioxide from breathing",
+      "dust from the Harmattan",
+      "sulphur dioxide and nitrogen oxides from burning fossil fuels",
+      "water vapour from the sea"
+    ],
+    "answer": 2,
+    "explanation": "Burning coal and oil releases sulphur dioxide and nitrogen oxides, which mix with rainwater to form weak acids that fall as acid rain."
+  },
+  {
+    "id": "geo-280",
+    "topic": "Environmental Problems and Conservation",
+    "question": "A national park is an area set aside mainly to",
+    "options": [
+      "build factories",
+      "grow cash crops",
+      "mine minerals",
+      "protect wildlife and natural vegetation"
+    ],
+    "answer": 3,
+    "explanation": "A national park is protected land where wildlife and natural vegetation are preserved and hunting, farming and mining are not allowed."
   }
 ]

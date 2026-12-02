@@ -2338,5 +2338,1305 @@
     ],
     "question": "An electric kettle rated 2000 W, 220 V is used to boil water. Calculate the current it draws from the supply.",
     "topic": "Electrical Energy and Power"
+  },
+  {
+    "id": "phy-181",
+    "topic": "Measurements and Units",
+    "question": "Which of the following is a derived quantity?",
+    "options": [
+      "Length",
+      "Mass",
+      "Area",
+      "Time"
+    ],
+    "answer": 2,
+    "explanation": "Area is derived from length multiplied by length, while mass, length and time are fundamental quantities."
+  },
+  {
+    "id": "phy-182",
+    "topic": "Measurements and Units",
+    "question": "The S.I. unit of pressure is the",
+    "options": [
+      "pascal",
+      "newton",
+      "joule",
+      "watt"
+    ],
+    "answer": 0,
+    "explanation": "Pressure is measured in pascals (Pa); the newton is the unit of force, the joule of energy and the watt of power."
+  },
+  {
+    "id": "phy-183",
+    "topic": "Measurements and Units",
+    "question": "A measurement of 0.0045 m expressed in standard form is",
+    "options": [
+      "4.5 x 10^3 m",
+      "4.5 x 10^-2 m",
+      "45 x 10^-3 m",
+      "4.5 x 10^-3 m"
+    ],
+    "answer": 3,
+    "explanation": "0.0045 = 4.5 x 10^-3, since the decimal point moves three places to the right."
+  },
+  {
+    "id": "phy-184",
+    "topic": "Scalars and Vectors; Measurement, Position, Distance and Displacement",
+    "question": "Which of the following is a scalar quantity?",
+    "options": [
+      "Acceleration",
+      "Energy",
+      "Momentum",
+      "Force"
+    ],
+    "answer": 1,
+    "explanation": "Energy has magnitude only, so it is a scalar; acceleration, momentum and force all have direction as well."
+  },
+  {
+    "id": "phy-185",
+    "topic": "Scalars and Vectors; Measurement, Position, Distance and Displacement",
+    "question": "Two forces of 6 N and 8 N act at right angles to each other. What is the magnitude of their resultant?",
+    "options": [
+      "14 N",
+      "10 N",
+      "2 N",
+      "48 N"
+    ],
+    "answer": 1,
+    "explanation": "Resultant = sqrt(6^2 + 8^2) = sqrt(100) = 10 N."
+  },
+  {
+    "id": "phy-186",
+    "topic": "Scalars and Vectors; Measurement, Position, Distance and Displacement",
+    "question": "A vector quantity is fully described by its",
+    "options": [
+      "unit only",
+      "magnitude only",
+      "direction only",
+      "magnitude and direction"
+    ],
+    "answer": 3,
+    "explanation": "A vector needs both a magnitude and a direction to be fully described."
+  },
+  {
+    "id": "phy-187",
+    "topic": "Gravitational Field",
+    "question": "A mass of 12 kg has a weight on Earth of (take g = 10 m/s^2)",
+    "options": [
+      "120 N",
+      "12 N",
+      "1.2 N",
+      "1200 N"
+    ],
+    "answer": 0,
+    "explanation": "Weight = mg = 12 x 10 = 120 N."
+  },
+  {
+    "id": "phy-188",
+    "topic": "Gravitational Field",
+    "question": "The acceleration due to gravity is greatest at the",
+    "options": [
+      "centre of the Earth",
+      "equator",
+      "poles",
+      "top of a mountain"
+    ],
+    "answer": 2,
+    "explanation": "g is greatest at the poles because the Earth is flattened there, so the poles are closer to the centre of the Earth."
+  },
+  {
+    "id": "phy-189",
+    "topic": "Gravitational Field",
+    "question": "If the mass of the Earth were doubled while its radius stayed the same, the acceleration due to gravity would",
+    "options": [
+      "become four times as large",
+      "halve",
+      "stay the same",
+      "double"
+    ],
+    "answer": 3,
+    "explanation": "g = GM/R^2, so doubling M while R stays the same doubles g."
+  },
+  {
+    "id": "phy-190",
+    "topic": "Equilibrium of Forces",
+    "question": "A body is in stable equilibrium when its centre of gravity is",
+    "options": [
+      "at its highest position",
+      "at its lowest position",
+      "outside the body",
+      "at the point of support"
+    ],
+    "answer": 1,
+    "explanation": "In stable equilibrium the centre of gravity is at its lowest, so a small displacement raises it and gravity restores the body."
+  },
+  {
+    "id": "phy-191",
+    "topic": "Equilibrium of Forces",
+    "question": "Two forces of 5 N and 12 N act at right angles on a body. For the body to remain in equilibrium, a third force of magnitude",
+    "options": [
+      "17 N",
+      "7 N",
+      "13 N",
+      "60 N"
+    ],
+    "answer": 2,
+    "explanation": "The resultant of the two forces is sqrt(5^2 + 12^2) = 13 N, so an equal and opposite force of 13 N is needed."
+  },
+  {
+    "id": "phy-192",
+    "topic": "Equilibrium of Forces",
+    "question": "The centre of gravity of a uniform rod lies at its",
+    "options": [
+      "mid-point",
+      "one end",
+      "quarter point",
+      "point of suspension"
+    ],
+    "answer": 0,
+    "explanation": "For a uniform rod the centre of gravity is at its geometric centre, the mid-point."
+  },
+  {
+    "id": "phy-193",
+    "topic": "Friction",
+    "question": "A block of mass 4 kg rests on a horizontal surface. If the coefficient of static friction is 0.5, what horizontal force is needed to just move the block? Take g = 10 m/s^2.",
+    "options": [
+      "20 N",
+      "40 N",
+      "8 N",
+      "2 N"
+    ],
+    "answer": 0,
+    "explanation": "Limiting friction = coefficient x normal reaction = 0.5 x (4 x 10) = 20 N."
+  },
+  {
+    "id": "phy-194",
+    "topic": "Friction",
+    "question": "Which of the following increases friction between two surfaces?",
+    "options": [
+      "Polishing the surfaces",
+      "Lubricating the surfaces",
+      "Roughening the surfaces",
+      "Streamlining the body"
+    ],
+    "answer": 2,
+    "explanation": "Rough surfaces interlock more, increasing friction; lubrication and polishing reduce it."
+  },
+  {
+    "id": "phy-195",
+    "topic": "Friction",
+    "question": "The coefficient of friction between two surfaces depends on the",
+    "options": [
+      "area of contact",
+      "nature of the surfaces in contact",
+      "speed of the body",
+      "mass of the body"
+    ],
+    "answer": 1,
+    "explanation": "The coefficient of friction depends only on the nature of the surfaces; it is independent of the area of contact."
+  },
+  {
+    "id": "phy-196",
+    "topic": "Liquids At Rest",
+    "question": "A body of volume 0.05 m^3 is fully immersed in a liquid of density 800 kg/m^3. Calculate the upthrust on it (g = 10 m/s^2).",
+    "options": [
+      "800 N",
+      "40 N",
+      "500 N",
+      "400 N"
+    ],
+    "answer": 3,
+    "explanation": "Upthrust = density x volume x g = 800 x 0.05 x 10 = 400 N."
+  },
+  {
+    "id": "phy-197",
+    "topic": "Liquids At Rest",
+    "question": "A hydrometer is used to measure the",
+    "options": [
+      "pressure of a gas",
+      "density of a solid",
+      "relative density of a liquid",
+      "viscosity of a liquid"
+    ],
+    "answer": 2,
+    "explanation": "A hydrometer floats in a liquid and measures its relative density (specific gravity)."
+  },
+  {
+    "id": "phy-198",
+    "topic": "Liquids At Rest",
+    "question": "A body floats in a liquid when its weight is",
+    "options": [
+      "zero",
+      "greater than the upthrust",
+      "less than the weight of the liquid",
+      "equal to the upthrust"
+    ],
+    "answer": 3,
+    "explanation": "A body floats when its weight equals the upthrust, which is the weight of the liquid it displaces."
+  },
+  {
+    "id": "phy-199",
+    "topic": "Temperature and Its Measurement",
+    "question": "Convert -10 degrees Celsius to kelvin.",
+    "options": [
+      "283 K",
+      "263 K",
+      "273 K",
+      "253 K"
+    ],
+    "answer": 1,
+    "explanation": "T(K) = T(degrees C) + 273 = -10 + 273 = 263 K."
+  },
+  {
+    "id": "phy-200",
+    "topic": "Temperature and Its Measurement",
+    "question": "Which of the following is a thermometric property?",
+    "options": [
+      "Volume of a liquid",
+      "Mass of a body",
+      "Density of water",
+      "Colour of a metal"
+    ],
+    "answer": 0,
+    "explanation": "A thermometric property changes with temperature; the volume of a liquid in a thermometer is one."
+  },
+  {
+    "id": "phy-201",
+    "topic": "Temperature and Its Measurement",
+    "question": "A faulty thermometer reads 2 degrees C in melting ice and 102 degrees C in steam. What is the true temperature when it reads 52 degrees C?",
+    "options": [
+      "52 degrees C",
+      "50 degrees C",
+      "54 degrees C",
+      "48 degrees C"
+    ],
+    "answer": 1,
+    "explanation": "True temperature = (52 - 2)/(102 - 2) x 100 = 50 degrees C."
+  },
+  {
+    "id": "phy-202",
+    "topic": "Thermal Expansion",
+    "question": "A metal rod of length 3 m expands by 0.003 m when its temperature rises by 40 K. Calculate its linear expansivity.",
+    "options": [
+      "2.5 x 10^-5 /K",
+      "2.5 x 10^-4 /K",
+      "1.2 x 10^-4 /K",
+      "4.0 x 10^-5 /K"
+    ],
+    "answer": 0,
+    "explanation": "Linear expansivity = change in length / (original length x temperature rise) = 0.003/(3 x 40) = 2.5 x 10^-5 /K."
+  },
+  {
+    "id": "phy-203",
+    "topic": "Thermal Expansion",
+    "question": "The linear expansivity of a metal is 2 x 10^-5 /K. By how much will a 5 m rod of the metal expand when heated through 100 K?",
+    "options": [
+      "1.0 m",
+      "0.1 m",
+      "0.001 m",
+      "0.01 m"
+    ],
+    "answer": 3,
+    "explanation": "Change in length = expansivity x length x temperature rise = 2 x 10^-5 x 5 x 100 = 0.01 m."
+  },
+  {
+    "id": "phy-204",
+    "topic": "Thermal Expansion",
+    "question": "A bimetallic strip is used in a thermostat because the two metals",
+    "options": [
+      "are good conductors of heat",
+      "have the same expansivity",
+      "expand by different amounts when heated",
+      "melt at the same temperature"
+    ],
+    "answer": 2,
+    "explanation": "The two metals have different expansivities, so the strip bends when heated and can open or close a circuit."
+  },
+  {
+    "id": "phy-205",
+    "topic": "Vapours",
+    "question": "The boiling point of a liquid increases when the",
+    "options": [
+      "liquid is in a wider vessel",
+      "pressure above the liquid decreases",
+      "liquid is stirred",
+      "pressure above the liquid increases"
+    ],
+    "answer": 3,
+    "explanation": "Raising the pressure above a liquid raises its boiling point; lowering the pressure lowers it."
+  },
+  {
+    "id": "phy-206",
+    "topic": "Vapours",
+    "question": "Dew forms on grass at night because the temperature of the air falls below the",
+    "options": [
+      "freezing point",
+      "boiling point",
+      "dew point",
+      "steam point"
+    ],
+    "answer": 2,
+    "explanation": "When air cools to its dew point, water vapour condenses into dew."
+  },
+  {
+    "id": "phy-207",
+    "topic": "Vapours",
+    "question": "The relative humidity of air is 60%. This means that the air contains",
+    "options": [
+      "60% of the water vapour needed to saturate it at that temperature",
+      "60 g of water vapour",
+      "60% oxygen",
+      "60% of the maximum pressure"
+    ],
+    "answer": 0,
+    "explanation": "Relative humidity is the ratio of the actual vapour content to the saturation content at the same temperature, expressed as a percentage."
+  },
+  {
+    "id": "phy-208",
+    "topic": "Structure of Matter and Kinetic Theory",
+    "question": "Which of the following is a property of gases according to the kinetic theory?",
+    "options": [
+      "The molecules are fixed in position",
+      "The molecules move randomly",
+      "The molecules attract each other strongly",
+      "The molecules have fixed volume"
+    ],
+    "answer": 1,
+    "explanation": "Gas molecules move randomly in all directions; strong attraction and fixed positions are properties of solids."
+  },
+  {
+    "id": "phy-209",
+    "topic": "Structure of Matter and Kinetic Theory",
+    "question": "The pressure of a gas is caused by the",
+    "options": [
+      "collisions of its molecules with the walls of the container",
+      "weight of the gas",
+      "attraction between molecules",
+      "temperature of the container"
+    ],
+    "answer": 0,
+    "explanation": "Gas pressure arises from molecules colliding with the walls of the container."
+  },
+  {
+    "id": "phy-210",
+    "topic": "Structure of Matter and Kinetic Theory",
+    "question": "When a gas is heated at constant volume, its pressure increases because the molecules",
+    "options": [
+      "occupy more space",
+      "become larger",
+      "attract each other more",
+      "move faster and hit the walls more often and harder"
+    ],
+    "answer": 3,
+    "explanation": "Heating increases molecular speed, so collisions with the walls are more frequent and more forceful."
+  },
+  {
+    "id": "phy-211",
+    "topic": "Heat Transfer",
+    "question": "Which of the following is the best conductor of heat?",
+    "options": [
+      "Glass",
+      "Wood",
+      "Copper",
+      "Water"
+    ],
+    "answer": 2,
+    "explanation": "Copper is a metal with free electrons and conducts heat far better than wood, glass or water."
+  },
+  {
+    "id": "phy-212",
+    "topic": "Heat Transfer",
+    "question": "Heat is transferred through a metal rod mainly by",
+    "options": [
+      "convection",
+      "conduction",
+      "radiation",
+      "evaporation"
+    ],
+    "answer": 1,
+    "explanation": "In solids, heat travels by conduction from molecule to molecule."
+  },
+  {
+    "id": "phy-213",
+    "topic": "Heat Transfer",
+    "question": "A vacuum flask keeps a liquid hot because the vacuum between its walls prevents heat loss by",
+    "options": [
+      "evaporation only",
+      "radiation only",
+      "conduction and convection",
+      "conduction only"
+    ],
+    "answer": 2,
+    "explanation": "The vacuum stops conduction and convection; the silvered walls reduce loss by radiation."
+  },
+  {
+    "id": "phy-214",
+    "topic": "Light Energy",
+    "question": "A lunar eclipse occurs when the",
+    "options": [
+      "Moon is between the Sun and the Earth",
+      "Earth is between the Sun and the Moon",
+      "Sun is between the Earth and the Moon",
+      "Moon is at its farthest from the Earth"
+    ],
+    "answer": 1,
+    "explanation": "A lunar eclipse happens when the Earth casts its shadow on the Moon."
+  },
+  {
+    "id": "phy-215",
+    "topic": "Light Energy",
+    "question": "The image formed by a pinhole camera is",
+    "options": [
+      "inverted and diminished",
+      "upright and enlarged",
+      "inverted and enlarged",
+      "upright and diminished"
+    ],
+    "answer": 0,
+    "explanation": "A pinhole camera forms an inverted image, usually smaller than the object."
+  },
+  {
+    "id": "phy-216",
+    "topic": "Light Energy",
+    "question": "Which of the following is an opaque body?",
+    "options": [
+      "A lens",
+      "A glass window",
+      "Clear water",
+      "A brick wall"
+    ],
+    "answer": 3,
+    "explanation": "A brick wall does not transmit light; glass, water and a lens transmit it."
+  },
+  {
+    "id": "phy-217",
+    "topic": "Optical Instruments",
+    "question": "The magnifying power of a simple microscope is greatest when the image is formed at the",
+    "options": [
+      "far point of the eye",
+      "near point of the eye",
+      "focal point of the lens",
+      "centre of the lens"
+    ],
+    "answer": 1,
+    "explanation": "Maximum magnification occurs when the image is at the near point (25 cm), where the eye sees it largest."
+  },
+  {
+    "id": "phy-218",
+    "topic": "Optical Instruments",
+    "question": "A compound microscope uses",
+    "options": [
+      "one convex and one concave lens",
+      "two concave lenses",
+      "two convex lenses",
+      "a convex lens and a mirror"
+    ],
+    "answer": 2,
+    "explanation": "A compound microscope has a convex objective lens and a convex eyepiece."
+  },
+  {
+    "id": "phy-219",
+    "topic": "Optical Instruments",
+    "question": "Long sight (hypermetropia) is corrected with a",
+    "options": [
+      "plane mirror",
+      "concave lens",
+      "cylindrical lens",
+      "convex lens"
+    ],
+    "answer": 3,
+    "explanation": "Long sight is corrected with a converging (convex) lens, which brings the image forward onto the retina."
+  },
+  {
+    "id": "phy-220",
+    "topic": "Magnets and Magnetic Fields",
+    "question": "The magnetic field around a straight current-carrying conductor is",
+    "options": [
+      "circular",
+      "straight",
+      "square",
+      "triangular"
+    ],
+    "answer": 0,
+    "explanation": "The field lines around a straight wire form concentric circles."
+  },
+  {
+    "id": "phy-221",
+    "topic": "Magnets and Magnetic Fields",
+    "question": "Which of the following is a magnetic material?",
+    "options": [
+      "Brass",
+      "Copper",
+      "Aluminium",
+      "Iron"
+    ],
+    "answer": 3,
+    "explanation": "Iron is ferromagnetic; copper, aluminium and brass are not attracted to a magnet."
+  },
+  {
+    "id": "phy-222",
+    "topic": "Magnets and Magnetic Fields",
+    "question": "The neutral points in a magnetic field are points where the",
+    "options": [
+      "resultant magnetic field is zero",
+      "field is strongest",
+      "field is uniform",
+      "field lines cross"
+    ],
+    "answer": 0,
+    "explanation": "At a neutral point the field of the magnet exactly cancels the Earth's field, so the resultant is zero."
+  },
+  {
+    "id": "phy-223",
+    "topic": "Force on a Current-Carrying Conductor in a Magnetic Field",
+    "question": "A conductor of length 0.4 m carries a current of 5 A at right angles to a magnetic field of flux density 0.3 T. Calculate the force on it.",
+    "options": [
+      "6 N",
+      "0.6 N",
+      "0.06 N",
+      "60 N"
+    ],
+    "answer": 1,
+    "explanation": "F = BIl = 0.3 x 5 x 0.4 = 0.6 N."
+  },
+  {
+    "id": "phy-224",
+    "topic": "Force on a Current-Carrying Conductor in a Magnetic Field",
+    "question": "The direction of the force on a current-carrying conductor in a magnetic field is given by",
+    "options": [
+      "Lenz's law",
+      "Fleming's right-hand rule",
+      "Fleming's left-hand rule",
+      "Ohm's law"
+    ],
+    "answer": 2,
+    "explanation": "Fleming's left-hand rule gives the direction of the force (the motor effect); the right-hand rule is for induced current."
+  },
+  {
+    "id": "phy-225",
+    "topic": "Force on a Current-Carrying Conductor in a Magnetic Field",
+    "question": "The force on a current-carrying conductor in a magnetic field is zero when the conductor is",
+    "options": [
+      "parallel to the field",
+      "perpendicular to the field",
+      "at 45 degrees to the field",
+      "moving through the field"
+    ],
+    "answer": 0,
+    "explanation": "F = BIl sin(theta), and sin(theta) = 0 when theta = 0, so a conductor parallel to the field feels no force."
+  },
+  {
+    "id": "phy-226",
+    "topic": "Electromagnetic Induction",
+    "question": "A coil of 200 turns has a magnetic flux of 0.02 Wb through it. If the flux changes to zero in 0.1 s, calculate the induced e.m.f.",
+    "options": [
+      "4 V",
+      "40 V",
+      "400 V",
+      "0.4 V"
+    ],
+    "answer": 1,
+    "explanation": "E = N x change in flux / time = 200 x 0.02 / 0.1 = 40 V."
+  },
+  {
+    "id": "phy-227",
+    "topic": "Electromagnetic Induction",
+    "question": "An a.c. generator produces an alternating e.m.f. because the coil",
+    "options": [
+      "is made of copper",
+      "is stationary in a magnetic field",
+      "rotates in a magnetic field",
+      "has many turns"
+    ],
+    "answer": 2,
+    "explanation": "Rotating the coil changes the flux through it continuously, inducing an alternating e.m.f."
+  },
+  {
+    "id": "phy-228",
+    "topic": "Electromagnetic Induction",
+    "question": "Which of the following increases the induced e.m.f. in a coil?",
+    "options": [
+      "Moving the magnet more slowly",
+      "Decreasing the number of turns",
+      "Using a weaker magnet",
+      "Increasing the rate of change of flux"
+    ],
+    "answer": 3,
+    "explanation": "Induced e.m.f. is proportional to the rate of change of flux linkage, so a faster change gives a larger e.m.f."
+  },
+  {
+    "id": "phy-229",
+    "topic": "Simple A.C. Circuits",
+    "question": "The peak value of an alternating current is 14 A. What is its r.m.s. value?",
+    "options": [
+      "28 A",
+      "7 A",
+      "10 A",
+      "20 A"
+    ],
+    "answer": 2,
+    "explanation": "I_rms = I_peak/sqrt(2) = 14/1.414, which is about 10 A."
+  },
+  {
+    "id": "phy-230",
+    "topic": "Simple A.C. Circuits",
+    "question": "In a purely capacitive a.c. circuit, the current",
+    "options": [
+      "is zero",
+      "lags the voltage by 90 degrees",
+      "is in phase with the voltage",
+      "leads the voltage by 90 degrees"
+    ],
+    "answer": 3,
+    "explanation": "In a capacitor the current leads the voltage by 90 degrees, a quarter of a cycle."
+  },
+  {
+    "id": "phy-231",
+    "topic": "Simple A.C. Circuits",
+    "question": "The impedance of a series R-L circuit is given by",
+    "options": [
+      "Z = sqrt(R^2 + X_L^2)",
+      "Z = R + X_L",
+      "Z = R - X_L",
+      "Z = sqrt(R^2 - X_L^2)"
+    ],
+    "answer": 0,
+    "explanation": "For a series R-L circuit, Z^2 = R^2 + X_L^2."
+  },
+  {
+    "id": "phy-232",
+    "topic": "Elementary Modern Physics",
+    "question": "A radioactive sample has an initial activity of 800 counts per second. If its half-life is 2 days, what is its activity after 6 days?",
+    "options": [
+      "200 counts per second",
+      "100 counts per second",
+      "400 counts per second",
+      "50 counts per second"
+    ],
+    "answer": 1,
+    "explanation": "6 days is 3 half-lives, so the activity halves three times: 800 to 400 to 200 to 100 counts per second."
+  },
+  {
+    "id": "phy-233",
+    "topic": "Elementary Modern Physics",
+    "question": "The energy of a photon of frequency 5 x 10^14 Hz is (Planck's constant h = 6.6 x 10^-34 J s)",
+    "options": [
+      "3.3 x 10^-20 J",
+      "3.3 x 10^-19 J",
+      "6.6 x 10^-19 J",
+      "1.32 x 10^-19 J"
+    ],
+    "answer": 1,
+    "explanation": "E = hf = 6.6 x 10^-34 x 5 x 10^14 = 3.3 x 10^-19 J."
+  },
+  {
+    "id": "phy-234",
+    "topic": "Elementary Modern Physics",
+    "question": "Which of the following is a property of cathode rays?",
+    "options": [
+      "They are electromagnetic waves",
+      "They have no charge",
+      "They travel at the speed of light",
+      "They are deflected by electric and magnetic fields"
+    ],
+    "answer": 3,
+    "explanation": "Cathode rays are streams of electrons, so they are deflected by electric and magnetic fields."
+  },
+  {
+    "id": "phy-235",
+    "topic": "Introductory Electronics",
+    "question": "An n-type semiconductor is formed by doping a pure semiconductor with an impurity having",
+    "options": [
+      "four valence electrons",
+      "three valence electrons",
+      "five valence electrons",
+      "two valence electrons"
+    ],
+    "answer": 2,
+    "explanation": "A pentavalent impurity (five valence electrons) gives an n-type semiconductor; a trivalent impurity gives p-type."
+  },
+  {
+    "id": "phy-236",
+    "topic": "Introductory Electronics",
+    "question": "A transistor can be used as a",
+    "options": [
+      "switch and amplifier",
+      "rectifier only",
+      "capacitor",
+      "resistor"
+    ],
+    "answer": 0,
+    "explanation": "A transistor can act as a switch and as an amplifier of current."
+  },
+  {
+    "id": "phy-237",
+    "topic": "Introductory Electronics",
+    "question": "In a light-emitting diode (LED), electrical energy is converted to",
+    "options": [
+      "mechanical energy",
+      "heat energy only",
+      "sound energy",
+      "light energy"
+    ],
+    "answer": 3,
+    "explanation": "An LED converts electrical energy directly into light when current flows through it."
+  },
+  {
+    "id": "phy-238",
+    "topic": "Introduction to Fibre Optics and Lasers",
+    "question": "The core of an optical fibre has a refractive index",
+    "options": [
+      "less than that of the cladding",
+      "greater than that of the cladding",
+      "equal to that of the cladding",
+      "of zero"
+    ],
+    "answer": 1,
+    "explanation": "The core has a higher refractive index than the cladding, so light is totally internally reflected along the fibre."
+  },
+  {
+    "id": "phy-239",
+    "topic": "Introduction to Fibre Optics and Lasers",
+    "question": "Which of the following is an application of optical fibres?",
+    "options": [
+      "Endoscopy",
+      "X-ray imaging",
+      "Radio broadcasting",
+      "Microwave cooking"
+    ],
+    "answer": 0,
+    "explanation": "Optical fibres carry light into the body in endoscopes; the others do not use fibres."
+  },
+  {
+    "id": "phy-240",
+    "topic": "Introduction to Fibre Optics and Lasers",
+    "question": "Laser light differs from ordinary light because it is",
+    "options": [
+      "unpolarised",
+      "incoherent and polychromatic",
+      "coherent and monochromatic",
+      "of low intensity"
+    ],
+    "answer": 2,
+    "explanation": "Laser light is coherent (waves in phase) and monochromatic (one wavelength)."
+  },
+  {
+    "id": "phy-241",
+    "topic": "Motion",
+    "question": "A car moving at 20 m/s decelerates uniformly to rest in 5 s. Calculate the distance covered.",
+    "options": [
+      "50 m",
+      "100 m",
+      "25 m",
+      "10 m"
+    ],
+    "answer": 0,
+    "explanation": "Distance = (u + v)/2 x t = (20 + 0)/2 x 5 = 50 m."
+  },
+  {
+    "id": "phy-242",
+    "topic": "Motion",
+    "question": "The area under a velocity-time graph represents",
+    "options": [
+      "force",
+      "acceleration",
+      "distance covered",
+      "momentum"
+    ],
+    "answer": 2,
+    "explanation": "The area under a velocity-time graph is the displacement (distance covered); the slope gives the acceleration."
+  },
+  {
+    "id": "phy-243",
+    "topic": "Work, Energy and Power",
+    "question": "A body of mass 10 kg is dropped from a height of 5 m. Calculate its velocity just before hitting the ground. Take g = 10 m/s^2.",
+    "options": [
+      "25 m/s",
+      "5 m/s",
+      "50 m/s",
+      "10 m/s"
+    ],
+    "answer": 3,
+    "explanation": "v^2 = 2gh = 2 x 10 x 5 = 100, so v = 10 m/s."
+  },
+  {
+    "id": "phy-244",
+    "topic": "Work, Energy and Power",
+    "question": "A pump lifts 200 kg of water through a height of 8 m in 10 s. Calculate its power output. Take g = 10 m/s^2.",
+    "options": [
+      "160 W",
+      "1600 W",
+      "16,000 W",
+      "800 W"
+    ],
+    "answer": 1,
+    "explanation": "Power = mgh/t = 200 x 10 x 8 / 10 = 1600 W."
+  },
+  {
+    "id": "phy-245",
+    "topic": "Simple Machines",
+    "question": "A machine has a velocity ratio of 6 and an efficiency of 80%. Calculate its mechanical advantage.",
+    "options": [
+      "6.0",
+      "7.5",
+      "4.8",
+      "0.8"
+    ],
+    "answer": 2,
+    "explanation": "MA = efficiency x VR = 0.8 x 6 = 4.8."
+  },
+  {
+    "id": "phy-246",
+    "topic": "Simple Machines",
+    "question": "The velocity ratio of a single movable pulley is",
+    "options": [
+      "2",
+      "1",
+      "3",
+      "4"
+    ],
+    "answer": 0,
+    "explanation": "A single movable pulley has a velocity ratio of 2, because the load moves half the distance the effort moves."
+  },
+  {
+    "id": "phy-247",
+    "topic": "Elasticity",
+    "question": "A wire of length 2 m and cross-sectional area 1 x 10^-6 m^2 has a Young's modulus of 2 x 10^11 N/m^2. Calculate the force needed to extend it by 0.001 m.",
+    "options": [
+      "200 N",
+      "100 N",
+      "50 N",
+      "400 N"
+    ],
+    "answer": 1,
+    "explanation": "F = YAe/L = 2 x 10^11 x 1 x 10^-6 x 0.001 / 2 = 100 N."
+  },
+  {
+    "id": "phy-248",
+    "topic": "Elasticity",
+    "question": "The point on a load-extension graph beyond which the material does not return to its original length when the load is removed is the",
+    "options": [
+      "proportional limit",
+      "breaking point",
+      "yield point",
+      "elastic limit"
+    ],
+    "answer": 3,
+    "explanation": "Beyond the elastic limit the deformation becomes permanent."
+  },
+  {
+    "id": "phy-249",
+    "topic": "Pressure",
+    "question": "Calculate the pressure due to a water column 5 m high. Density of water = 1000 kg/m^3, g = 10 m/s^2.",
+    "options": [
+      "5000 Pa",
+      "50,000 Pa",
+      "500,000 Pa",
+      "50 Pa"
+    ],
+    "answer": 1,
+    "explanation": "P = height x density x g = 5 x 1000 x 10 = 50,000 Pa."
+  },
+  {
+    "id": "phy-250",
+    "topic": "Pressure",
+    "question": "A hydraulic jack has a small piston of area 0.05 m^2 and a large piston of area 0.5 m^2. A force of 40 N applied to the small piston gives a force on the large piston of",
+    "options": [
+      "400 N",
+      "40 N",
+      "200 N",
+      "800 N"
+    ],
+    "answer": 0,
+    "explanation": "F2 = F1 x A2/A1 = 40 x 0.5/0.05 = 400 N."
+  },
+  {
+    "id": "phy-251",
+    "topic": "Quantity of Heat",
+    "question": "Calculate the heat required to raise the temperature of 3 kg of water by 15 K. Specific heat capacity of water = 4200 J/kg K.",
+    "options": [
+      "1,890,000 J",
+      "18,900 J",
+      "189,000 J",
+      "63,000 J"
+    ],
+    "answer": 2,
+    "explanation": "Q = mc x change in temperature = 3 x 4200 x 15 = 189,000 J."
+  },
+  {
+    "id": "phy-252",
+    "topic": "Quantity of Heat",
+    "question": "A metal of mass 0.5 kg is heated and its temperature rises by 40 K when 8000 J of heat is supplied. Calculate its specific heat capacity.",
+    "options": [
+      "1600 J/kg K",
+      "800 J/kg K",
+      "200 J/kg K",
+      "400 J/kg K"
+    ],
+    "answer": 3,
+    "explanation": "c = Q/(m x change in temperature) = 8000/(0.5 x 40) = 400 J/kg K."
+  },
+  {
+    "id": "phy-253",
+    "topic": "Change of State",
+    "question": "Calculate the heat required to vapourise 0.5 kg of water at 100 degrees C. Specific latent heat of vapourisation of water = 2.26 x 10^6 J/kg.",
+    "options": [
+      "2.26 x 10^6 J",
+      "1.13 x 10^5 J",
+      "4.52 x 10^6 J",
+      "1.13 x 10^6 J"
+    ],
+    "answer": 3,
+    "explanation": "Q = mL = 0.5 x 2.26 x 10^6 = 1.13 x 10^6 J."
+  },
+  {
+    "id": "phy-254",
+    "topic": "Change of State",
+    "question": "The temperature at which a solid changes to a liquid is its",
+    "options": [
+      "freezing point",
+      "boiling point",
+      "melting point",
+      "dew point"
+    ],
+    "answer": 2,
+    "explanation": "The melting point is the temperature at which a solid turns into a liquid."
+  },
+  {
+    "id": "phy-255",
+    "topic": "Gas Laws",
+    "question": "A fixed mass of gas at 200 kPa occupies 3 m^3 at 300 K. At constant volume, what is its pressure at 450 K?",
+    "options": [
+      "200 kPa",
+      "300 kPa",
+      "450 kPa",
+      "150 kPa"
+    ],
+    "answer": 1,
+    "explanation": "P1/T1 = P2/T2, so P2 = 200 x 450/300 = 300 kPa."
+  },
+  {
+    "id": "phy-256",
+    "topic": "Gas Laws",
+    "question": "A gas occupies 5 m^3 at a pressure of 120 kPa and a temperature of 300 K. Calculate its volume at 240 kPa and 600 K.",
+    "options": [
+      "5 m^3",
+      "10 m^3",
+      "2.5 m^3",
+      "20 m^3"
+    ],
+    "answer": 0,
+    "explanation": "P1V1/T1 = P2V2/T2, so V2 = 120 x 5 x 600/(240 x 300) = 5 m^3."
+  },
+  {
+    "id": "phy-257",
+    "topic": "Waves",
+    "question": "A wave has a wavelength of 2 m and a period of 0.5 s. Calculate its speed.",
+    "options": [
+      "4 m/s",
+      "1 m/s",
+      "2 m/s",
+      "8 m/s"
+    ],
+    "answer": 0,
+    "explanation": "v = wavelength/period = 2/0.5 = 4 m/s."
+  },
+  {
+    "id": "phy-258",
+    "topic": "Waves",
+    "question": "Which of the following waves can travel through a vacuum?",
+    "options": [
+      "Seismic waves",
+      "Sound waves",
+      "Water waves",
+      "Electromagnetic waves"
+    ],
+    "answer": 3,
+    "explanation": "Electromagnetic waves need no medium; sound, water and seismic waves all need a medium."
+  },
+  {
+    "id": "phy-259",
+    "topic": "Propagation of Sound Waves",
+    "question": "An echo is heard 4 s after a sound is made. If the speed of sound in air is 340 m/s, how far away is the reflecting surface?",
+    "options": [
+      "1360 m",
+      "680 m",
+      "340 m",
+      "170 m"
+    ],
+    "answer": 1,
+    "explanation": "Distance = v x t / 2 = 340 x 4 / 2 = 680 m."
+  },
+  {
+    "id": "phy-260",
+    "topic": "Propagation of Sound Waves",
+    "question": "The speed of sound in a solid is greater than in air because the solid is",
+    "options": [
+      "at a higher temperature",
+      "less dense",
+      "more elastic and denser",
+      "a better conductor of heat"
+    ],
+    "answer": 2,
+    "explanation": "Sound travels faster in solids because their particles are closer together and the material is more elastic."
+  },
+  {
+    "id": "phy-261",
+    "topic": "Characteristics of Sound Waves",
+    "question": "The frequency of a note is 256 Hz. Calculate its period.",
+    "options": [
+      "0.00039 s",
+      "0.039 s",
+      "0.0039 s",
+      "0.39 s"
+    ],
+    "answer": 2,
+    "explanation": "T = 1/f = 1/256, which is about 0.0039 s."
+  },
+  {
+    "id": "phy-262",
+    "topic": "Characteristics of Sound Waves",
+    "question": "A tuning fork of frequency 512 Hz produces sound in air of speed 340 m/s. Calculate the wavelength of the sound.",
+    "options": [
+      "0.33 m",
+      "0.66 m",
+      "1.32 m",
+      "0.15 m"
+    ],
+    "answer": 1,
+    "explanation": "Wavelength = v/f = 340/512, which is about 0.66 m."
+  },
+  {
+    "id": "phy-263",
+    "topic": "Reflection of Light at Plane and Curved Surfaces",
+    "question": "An object is placed 20 cm in front of a plane mirror. How far is the image from the mirror?",
+    "options": [
+      "0 cm",
+      "40 cm",
+      "10 cm",
+      "20 cm"
+    ],
+    "answer": 3,
+    "explanation": "In a plane mirror the image is as far behind the mirror as the object is in front, so 20 cm."
+  },
+  {
+    "id": "phy-264",
+    "topic": "Reflection of Light at Plane and Curved Surfaces",
+    "question": "A concave mirror of focal length 10 cm forms an image of an object placed 30 cm from the mirror. Find the image distance.",
+    "options": [
+      "15 cm",
+      "20 cm",
+      "10 cm",
+      "30 cm"
+    ],
+    "answer": 0,
+    "explanation": "1/v = 1/f - 1/u = 1/10 - 1/30 = 2/30, so v = 15 cm."
+  },
+  {
+    "id": "phy-265",
+    "topic": "Refraction of Light Through Plane and Curved Surfaces",
+    "question": "A ray of light passes from air into water with an angle of incidence of 50 degrees and an angle of refraction of 35 degrees. Calculate the refractive index of the water.",
+    "options": [
+      "1.50",
+      "1.33",
+      "1.20",
+      "1.00"
+    ],
+    "answer": 1,
+    "explanation": "n = sin i / sin r = sin 50 degrees / sin 35 degrees = 0.766/0.574, which is about 1.33."
+  },
+  {
+    "id": "phy-266",
+    "topic": "Refraction of Light Through Plane and Curved Surfaces",
+    "question": "The refractive index of a medium is 1.5. Calculate its critical angle.",
+    "options": [
+      "30 degrees",
+      "48 degrees",
+      "42 degrees",
+      "60 degrees"
+    ],
+    "answer": 2,
+    "explanation": "sin C = 1/n = 1/1.5 = 0.667, so C is about 42 degrees."
+  },
+  {
+    "id": "phy-267",
+    "topic": "Dispersion of Light and Colours",
+    "question": "Which colour of light has the shortest wavelength in the visible spectrum?",
+    "options": [
+      "Violet",
+      "Red",
+      "Green",
+      "Yellow"
+    ],
+    "answer": 0,
+    "explanation": "Violet has the shortest wavelength (about 400 nm) and red the longest (about 700 nm)."
+  },
+  {
+    "id": "phy-268",
+    "topic": "Dispersion of Light and Colours",
+    "question": "The splitting of white light into its component colours is called",
+    "options": [
+      "reflection",
+      "diffraction",
+      "refraction",
+      "dispersion"
+    ],
+    "answer": 3,
+    "explanation": "Dispersion is the splitting of white light into a spectrum."
+  },
+  {
+    "id": "phy-269",
+    "topic": "Electrostatics",
+    "question": "Two point charges of 3 microC and 6 microC are 0.3 m apart in air. Calculate the force between them. Take k = 9 x 10^9 N m^2/C^2.",
+    "options": [
+      "180 N",
+      "18 N",
+      "0.18 N",
+      "1.8 N"
+    ],
+    "answer": 3,
+    "explanation": "F = kQ1Q2/r^2 = 9 x 10^9 x 3 x 10^-6 x 6 x 10^-6 / 0.09 = 1.8 N."
+  },
+  {
+    "id": "phy-270",
+    "topic": "Electrostatics",
+    "question": "The electric field strength at a point is 200 N/C. What is the force on a charge of 0.05 C placed at that point?",
+    "options": [
+      "10 N",
+      "4 N",
+      "4000 N",
+      "0.01 N"
+    ],
+    "answer": 0,
+    "explanation": "F = EQ = 200 x 0.05 = 10 N."
+  },
+  {
+    "id": "phy-271",
+    "topic": "Capacitors",
+    "question": "A capacitor of capacitance 6 microF is charged to a potential difference of 30 V. Calculate the charge stored.",
+    "options": [
+      "36 microC",
+      "5 microC",
+      "180 microC",
+      "1800 microC"
+    ],
+    "answer": 2,
+    "explanation": "Q = CV = 6 x 30 = 180 microC."
+  },
+  {
+    "id": "phy-272",
+    "topic": "Capacitors",
+    "question": "Two capacitors of 3 microF and 6 microF are connected in parallel. Find the total capacitance.",
+    "options": [
+      "2 microF",
+      "9 microF",
+      "18 microF",
+      "3 microF"
+    ],
+    "answer": 1,
+    "explanation": "In parallel, C = C1 + C2 = 3 + 6 = 9 microF."
+  },
+  {
+    "id": "phy-273",
+    "topic": "Electric Cells",
+    "question": "A cell of e.m.f. 3 V and internal resistance 1 ohm supplies a current of 1.5 A to an external resistor. Calculate the terminal potential difference.",
+    "options": [
+      "1.5 V",
+      "3 V",
+      "4.5 V",
+      "0.5 V"
+    ],
+    "answer": 0,
+    "explanation": "V = E - Ir = 3 - 1.5 x 1 = 1.5 V."
+  },
+  {
+    "id": "phy-274",
+    "topic": "Electric Cells",
+    "question": "The internal resistance of a cell is the resistance offered by the",
+    "options": [
+      "external circuit",
+      "electrolyte and electrodes of the cell",
+      "connecting wires",
+      "load resistor"
+    ],
+    "answer": 1,
+    "explanation": "Internal resistance comes from the electrolyte and electrodes inside the cell."
+  },
+  {
+    "id": "phy-275",
+    "topic": "Current Electricity",
+    "question": "Three resistors of 2 ohms, 4 ohms and 4 ohms are connected in parallel. Find their combined resistance.",
+    "options": [
+      "4 ohms",
+      "10 ohms",
+      "2 ohms",
+      "1 ohm"
+    ],
+    "answer": 3,
+    "explanation": "1/R = 1/2 + 1/4 + 1/4 = 1, so R = 1 ohm."
+  },
+  {
+    "id": "phy-276",
+    "topic": "Current Electricity",
+    "question": "A wire of length 2 m and cross-sectional area 0.5 mm^2 has a resistivity of 2 x 10^-8 ohm m. Calculate its resistance.",
+    "options": [
+      "8 ohms",
+      "0.8 ohm",
+      "0.08 ohm",
+      "0.008 ohm"
+    ],
+    "answer": 2,
+    "explanation": "R = resistivity x length / area = 2 x 10^-8 x 2 / (0.5 x 10^-6) = 0.08 ohm."
+  },
+  {
+    "id": "phy-277",
+    "topic": "Electrical Energy and Power",
+    "question": "Calculate the energy consumed by a 100 W bulb in 10 hours.",
+    "options": [
+      "0.1 kWh",
+      "10 kWh",
+      "1 kWh",
+      "100 kWh"
+    ],
+    "answer": 2,
+    "explanation": "Energy = power x time = 100 W x 10 h = 1000 Wh = 1 kWh."
+  },
+  {
+    "id": "phy-278",
+    "topic": "Electrical Energy and Power",
+    "question": "A current of 2 A flows through a 5 ohm resistor. Calculate the heat produced in 20 s.",
+    "options": [
+      "100 J",
+      "200 J",
+      "40 J",
+      "400 J"
+    ],
+    "answer": 3,
+    "explanation": "H = I^2Rt = 2^2 x 5 x 20 = 400 J."
+  },
+  {
+    "id": "phy-279",
+    "topic": "Conduction of Electricity Through Liquids and Gases",
+    "question": "The electrochemical equivalent of copper is 3.3 x 10^-7 kg/C. What mass of copper is deposited by a charge of 2000 C?",
+    "options": [
+      "6.6 x 10^-3 kg",
+      "6.6 x 10^-4 kg",
+      "1.65 x 10^-10 kg",
+      "3.3 x 10^-4 kg"
+    ],
+    "answer": 1,
+    "explanation": "m = ZQ = 3.3 x 10^-7 x 2000 = 6.6 x 10^-4 kg."
+  },
+  {
+    "id": "phy-280",
+    "topic": "Conduction of Electricity Through Liquids and Gases",
+    "question": "A gas in a discharge tube becomes conducting when it is",
+    "options": [
+      "ionised",
+      "compressed",
+      "heated to its boiling point",
+      "cooled"
+    ],
+    "answer": 0,
+    "explanation": "A gas conducts only when it is ionised, producing free electrons and ions."
   }
 ]
