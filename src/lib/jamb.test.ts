@@ -66,16 +66,16 @@ describe("subjects", () => {
 });
 
 describe("the real question banks", () => {
-  it("loads all 11 subjects: 220 English, 180 per other subject (and growing)", async () => {
+  it("loads all 11 subjects: 320 English, 280 per other subject (and growing)", async () => {
     const { loadAllBanks } = await import("./questions");
     const banks = await loadAllBanks();
     expect(Object.keys(banks).sort()).toEqual(SUBJECTS.map((s) => s.slug).sort());
-    // At least the batch-001 size: the banks grow toward the 3000
+    // At least the batch-002 size: the banks grow toward the 3000
     // target, so this asserts a floor, not an exact count, so the
     // next batch does not break it.
-    expect(banks.english.length).toBeGreaterThanOrEqual(220);
+    expect(banks.english.length).toBeGreaterThanOrEqual(320);
     for (const slug of SUBJECTS.slice(1)) {
-      expect(banks[slug.slug].length).toBeGreaterThanOrEqual(180);
+      expect(banks[slug.slug].length).toBeGreaterThanOrEqual(280);
     }
   });
 
