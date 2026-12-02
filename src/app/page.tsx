@@ -47,11 +47,6 @@ export default async function HomePage() {
             Practise by subject
           </Link>
         </div>
-        <p className="mt-5 max-w-2xl text-sm leading-relaxed text-sky-100">
-          <strong className="text-white">Original practice questions, not past papers.</strong>{" "}
-          Every question here was written for practice in JAMB style, covering the NERDC syllabus.
-          They are not real past JAMB questions and are never presented as such.
-        </p>
       </section>
 
       {/* Mock exam setup */}
