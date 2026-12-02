@@ -14,7 +14,7 @@ export const metadata: Metadata = pageMetadata(MOCK_SEO);
 export default async function MockPage({
   searchParams,
 }: {
-  searchParams: Promise<{ subjects?: string; shuffle?: string; pick?: string }>;
+  searchParams: Promise<{ subjects?: string; pick?: string }>;
 }) {
   // The test starts free: only an account is needed. Whether the
   // student is subscribed decides what happens after 10 answers —
@@ -57,7 +57,9 @@ export default async function MockPage({
     .map((s) => s.trim())
     .filter((s): s is SubjectSlug => subjectBySlug(s) !== undefined && s !== "english");
   const subjects = chosen.length === 3 && new Set(chosen).size === 3 ? chosen : saved;
-  const shuffle = params.shuffle === "1";
+  // The questions are always mixed up — every student gets a
+  // different order. There is no shuffle switch anywhere.
+  const shuffle = true;
 
   // No subjects yet — send the student to onboarding to pick their
   // course (or pick subjects manually there).
