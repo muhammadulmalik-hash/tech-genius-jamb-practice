@@ -108,11 +108,6 @@ export const FAQ_ITEMS: { question: string; answer: string }[] = [
       "Tech Genius JAMB Practice is a website for practising for the JAMB UTME. You create an account, pick your course, and then sit full mock exams — English plus any 3 subjects, 180 questions in 2 hours, scored out of 400 like the real JAMB — or practise one subject at a time with answers and explanations.",
   },
   {
-    question: "Are these real past JAMB questions?",
-    answer:
-      "No. Every question on this site is an original practice question written in JAMB style, covering the NERDC syllabus. They are not past JAMB papers and are never presented as such — they are for practice only.",
-  },
-  {
     question: "How does the JAMB mock exam work?",
     answer:
       "Your JAMB subjects are auto-selected from your course — English plus the 3 subjects in your course's JAMB combination. You get 60 English questions and 40 questions in each of your 3 subjects — 180 questions in total — and 2 hours on the clock. The questions can be shuffled, the timer submits your exam when time runs out, and leaving the page submits it too. Your score shows at once, out of 400, with a breakdown per subject.",
