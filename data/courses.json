@@ -5,15 +5,21 @@
       "english",
       "mathematics",
       "economics",
-      "commerce"
+      "principles-of-accounts"
     ],
     "olevel": [
       "English Language",
       "Mathematics",
       "Economics",
-      "Commerce",
+      "Principles of Accounts",
       "Government"
-    ]
+    ],
+    "alternatives": {
+      "principles-of-accounts": [
+        "government",
+        "geography"
+      ]
+    }
   },
   {
     "course": "Accounting",
@@ -21,15 +27,21 @@
       "english",
       "mathematics",
       "economics",
-      "commerce"
+      "principles-of-accounts"
     ],
     "olevel": [
       "English Language",
       "Mathematics",
       "Economics",
-      "Commerce",
+      "Principles of Accounts",
       "Government"
-    ]
+    ],
+    "alternatives": {
+      "principles-of-accounts": [
+        "government",
+        "geography"
+      ]
+    }
   },
   {
     "course": "Actuarial Science",
@@ -37,7 +49,7 @@
       "english",
       "mathematics",
       "economics",
-      "commerce"
+      "statistics"
     ],
     "olevel": [
       "English Language",
@@ -56,7 +68,16 @@
         ],
         "listings": 1
       }
-    ]
+    ],
+    "alternatives": {
+      "statistics": [
+        "physics",
+        "chemistry",
+        "geography",
+        "government",
+        "principles-of-accounts"
+      ]
+    }
   },
   {
     "course": "Adult Education",
@@ -83,7 +104,12 @@
         ],
         "listings": 7
       }
-    ]
+    ],
+    "alternatives": {
+      "mathematics": [
+        "biology"
+      ]
+    }
   },
   {
     "course": "Adult Education / Political Science and Public Administration",
@@ -238,7 +264,12 @@
         ],
         "listings": 9
       }
-    ]
+    ],
+    "alternatives": {
+      "mathematics": [
+        "economics"
+      ]
+    }
   },
   {
     "course": "Agricultural Economics and Extension",
@@ -265,7 +296,12 @@
         ],
         "listings": 1
       }
-    ]
+    ],
+    "alternatives": {
+      "economics": [
+        "mathematics"
+      ]
+    }
   },
   {
     "course": "Agricultural Economics and Farm Management",
@@ -452,7 +488,12 @@
         ],
         "listings": 29
       }
-    ]
+    ],
+    "alternatives": {
+      "agricultural-science": [
+        "mathematics"
+      ]
+    }
   },
   {
     "course": "Agriculture and Resource Economics",
@@ -559,7 +600,12 @@
         ],
         "listings": 27
       }
-    ]
+    ],
+    "alternatives": {
+      "agricultural-science": [
+        "mathematics"
+      ]
+    }
   },
   {
     "course": "Animal and Environmental Biology",
@@ -770,7 +816,7 @@
       "english",
       "mathematics",
       "economics",
-      "commerce"
+      "government"
     ],
     "olevel": [
       "English Language",
@@ -778,7 +824,12 @@
       "Economics",
       "Commerce",
       "Government"
-    ]
+    ],
+    "alternatives": {
+      "government": [
+        "geography"
+      ]
+    }
   },
   {
     "course": "Banking and Finance",
@@ -786,7 +837,7 @@
       "english",
       "mathematics",
       "economics",
-      "commerce"
+      "principles-of-accounts"
     ],
     "olevel": [
       "English Language",
@@ -794,7 +845,13 @@
       "Economics",
       "Commerce",
       "Government"
-    ]
+    ],
+    "alternatives": {
+      "principles-of-accounts": [
+        "government",
+        "geography"
+      ]
+    }
   },
   {
     "course": "Biochemistry",
@@ -949,7 +1006,12 @@
         ],
         "listings": 1
       }
-    ]
+    ],
+    "alternatives": {
+      "chemistry": [
+        "economics"
+      ]
+    }
   },
   {
     "course": "Business Administration",
@@ -957,7 +1019,7 @@
       "english",
       "mathematics",
       "economics",
-      "commerce"
+      "government"
     ],
     "olevel": [
       "English Language",
@@ -965,7 +1027,13 @@
       "Economics",
       "Commerce",
       "Government"
-    ]
+    ],
+    "alternatives": {
+      "government": [
+        "geography",
+        "principles-of-accounts"
+      ]
+    }
   },
   {
     "course": "Business Education",
@@ -973,7 +1041,7 @@
       "english",
       "mathematics",
       "economics",
-      "commerce"
+      "government"
     ],
     "olevel": [
       "English Language",
@@ -981,7 +1049,13 @@
       "Economics",
       "Commerce",
       "Government"
-    ]
+    ],
+    "alternatives": {
+      "government": [
+        "geography",
+        "principles-of-accounts"
+      ]
+    }
   },
   {
     "course": "Business Management",
@@ -989,7 +1063,7 @@
       "english",
       "mathematics",
       "economics",
-      "commerce"
+      "government"
     ],
     "olevel": [
       "English Language",
@@ -997,7 +1071,13 @@
       "Economics",
       "Commerce",
       "Government"
-    ]
+    ],
+    "alternatives": {
+      "government": [
+        "geography",
+        "principles-of-accounts"
+      ]
+    }
   },
   {
     "course": "Chemical Engineering",
@@ -1296,7 +1376,12 @@
         ],
         "listings": 1
       }
-    ]
+    ],
+    "alternatives": {
+      "sociology": [
+        "mathematics"
+      ]
+    }
   },
   {
     "course": "Crop Production",
@@ -1371,7 +1456,12 @@
         ],
         "listings": 23
       }
-    ]
+    ],
+    "alternatives": {
+      "agricultural-science": [
+        "mathematics"
+      ]
+    }
   },
   {
     "course": "Crop, Soil and Pest Management",
@@ -1547,7 +1637,13 @@
       "Economics",
       "Government",
       "Commerce"
-    ]
+    ],
+    "alternatives": {
+      "government": [
+        "geography",
+        "literature"
+      ]
+    }
   },
   {
     "course": "Economics Education",
@@ -1894,7 +1990,12 @@
         ],
         "listings": 8
       }
-    ]
+    ],
+    "alternatives": {
+      "history": [
+        "literature"
+      ]
+    }
   },
   {
     "course": "Education and Religious Studies",
@@ -1985,7 +2086,12 @@
         ],
         "listings": 7
       }
-    ]
+    ],
+    "alternatives": {
+      "mathematics": [
+        "literature"
+      ]
+    }
   },
   {
     "course": "Electrical Engineering",
@@ -2153,7 +2259,7 @@
       "english",
       "mathematics",
       "economics",
-      "commerce"
+      "government"
     ],
     "olevel": [
       "English Language",
@@ -2161,7 +2267,13 @@
       "Economics",
       "Commerce",
       "Government"
-    ]
+    ],
+    "alternatives": {
+      "government": [
+        "geography",
+        "principles-of-accounts"
+      ]
+    }
   },
   {
     "course": "Entrepreneurship Management",
@@ -2169,7 +2281,7 @@
       "english",
       "mathematics",
       "economics",
-      "commerce"
+      "government"
     ],
     "olevel": [
       "English Language",
@@ -2177,7 +2289,13 @@
       "Economics",
       "Commerce",
       "Government"
-    ]
+    ],
+    "alternatives": {
+      "government": [
+        "geography",
+        "principles-of-accounts"
+      ]
+    }
   },
   {
     "course": "Environmental Health Science",
@@ -2281,7 +2399,7 @@
       "english",
       "mathematics",
       "economics",
-      "commerce"
+      "government"
     ],
     "olevel": [
       "English Language",
@@ -2289,7 +2407,12 @@
       "Economics",
       "Commerce",
       "Government"
-    ]
+    ],
+    "alternatives": {
+      "government": [
+        "geography"
+      ]
+    }
   },
   {
     "course": "Fine Arts",
@@ -2364,7 +2487,12 @@
         ],
         "listings": 1
       }
-    ]
+    ],
+    "alternatives": {
+      "physics": [
+        "mathematics"
+      ]
+    }
   },
   {
     "course": "Fisheries and Aquaculture",
@@ -2434,7 +2562,12 @@
         ],
         "listings": 14
       }
-    ]
+    ],
+    "alternatives": {
+      "physics": [
+        "mathematics"
+      ]
+    }
   },
   {
     "course": "Forensic Science",
@@ -2477,7 +2610,12 @@
         ],
         "listings": 1
       }
-    ]
+    ],
+    "alternatives": {
+      "physics": [
+        "mathematics"
+      ]
+    }
   },
   {
     "course": "Forestry and Wildlife Management",
@@ -3040,7 +3178,7 @@
       "english",
       "mathematics",
       "economics",
-      "commerce"
+      "government"
     ],
     "olevel": [
       "English Language",
@@ -3048,7 +3186,13 @@
       "Economics",
       "Commerce",
       "Government"
-    ]
+    ],
+    "alternatives": {
+      "government": [
+        "geography",
+        "statistics"
+      ]
+    }
   },
   {
     "course": "Insurance and Actuarial Science",
@@ -3056,7 +3200,7 @@
       "english",
       "mathematics",
       "economics",
-      "commerce"
+      "statistics"
     ],
     "olevel": [
       "English Language",
@@ -3064,7 +3208,16 @@
       "Economics",
       "Commerce",
       "Government"
-    ]
+    ],
+    "alternatives": {
+      "statistics": [
+        "physics",
+        "chemistry",
+        "geography",
+        "government",
+        "principles-of-accounts"
+      ]
+    }
   },
   {
     "course": "Integrated Science Education",
@@ -3266,7 +3419,12 @@
         ],
         "listings": 7
       }
-    ]
+    ],
+    "alternatives": {
+      "crs": [
+        "economics"
+      ]
+    }
   },
   {
     "course": "Local Government and Development Studies",
@@ -3322,7 +3480,7 @@
       "english",
       "mathematics",
       "economics",
-      "commerce"
+      "government"
     ],
     "olevel": [
       "English Language",
@@ -3330,7 +3488,12 @@
       "Economics",
       "Commerce",
       "Government"
-    ]
+    ],
+    "alternatives": {
+      "government": [
+        "geography"
+      ]
+    }
   },
   {
     "course": "Management and Accounting",
@@ -3338,7 +3501,7 @@
       "english",
       "mathematics",
       "economics",
-      "commerce"
+      "principles-of-accounts"
     ],
     "olevel": [
       "English Language",
@@ -3346,7 +3509,13 @@
       "Economics",
       "Commerce",
       "Government"
-    ]
+    ],
+    "alternatives": {
+      "principles-of-accounts": [
+        "government",
+        "geography"
+      ]
+    }
   },
   {
     "course": "Marine Economics and Finance",
@@ -3418,7 +3587,7 @@
       "english",
       "mathematics",
       "economics",
-      "commerce"
+      "government"
     ],
     "olevel": [
       "English Language",
@@ -3426,7 +3595,12 @@
       "Economics",
       "Commerce",
       "Government"
-    ]
+    ],
+    "alternatives": {
+      "government": [
+        "geography"
+      ]
+    }
   },
   {
     "course": "Mass Communication",
@@ -3978,7 +4152,7 @@
       "english",
       "government",
       "economics",
-      "commerce"
+      "geography"
     ],
     "olevel": [
       "English Language",
@@ -4006,7 +4180,12 @@
         ],
         "listings": 25
       }
-    ]
+    ],
+    "alternatives": {
+      "geography": [
+        "literature"
+      ]
+    }
   },
   {
     "course": "Portuguese",
@@ -4046,7 +4225,7 @@
       "english",
       "mathematics",
       "economics",
-      "commerce"
+      "government"
     ],
     "olevel": [
       "English Language",
@@ -4054,7 +4233,12 @@
       "Economics",
       "Commerce",
       "Government"
-    ]
+    ],
+    "alternatives": {
+      "government": [
+        "geography"
+      ]
+    }
   },
   {
     "course": "Psychology",
@@ -4436,7 +4620,7 @@
       "english",
       "mathematics",
       "economics",
-      "commerce"
+      "principles-of-accounts"
     ],
     "olevel": [
       "English Language",
@@ -4444,7 +4628,13 @@
       "Economics",
       "Commerce",
       "Government"
-    ]
+    ],
+    "alternatives": {
+      "principles-of-accounts": [
+        "government",
+        "geography"
+      ]
+    }
   },
   {
     "course": "Teacher Education Science",
@@ -4551,7 +4741,12 @@
         ],
         "listings": 16
       }
-    ]
+    ],
+    "alternatives": {
+      "history": [
+        "economics"
+      ]
+    }
   },
   {
     "course": "Theatre and Film Arts",

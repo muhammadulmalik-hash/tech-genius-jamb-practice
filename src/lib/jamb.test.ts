@@ -39,7 +39,7 @@ function makeBank(prefix: string, n: number): PracticeQuestion[] {
 }
 
 describe("subjects", () => {
-  it("covers the 8 launch subjects with English first", () => {
+  it("covers the 11 subjects with English first", () => {
     expect(SUBJECTS.map((s) => s.slug)).toEqual([
       "english",
       "mathematics",
@@ -49,12 +49,49 @@ describe("subjects", () => {
       "economics",
       "government",
       "literature",
+      "geography",
+      "principles-of-accounts",
+      "statistics",
     ]);
   });
 
   it("targets 120 English and 80 per other subject", () => {
     expect(SUBJECTS.find((s) => s.slug === "english")?.bankTarget).toBe(120);
     for (const s of SUBJECTS.slice(1)) expect(s.bankTarget).toBe(80);
+  });
+
+  it("gives every non-English subject 40 questions in a mock", () => {
+    for (const s of SUBJECTS.slice(1)) expect(s.mockCount).toBe(40);
+    expect(SUBJECTS.find((s) => s.slug === "english")?.mockCount).toBe(60);
+  });
+});
+
+describe("the real question banks", () => {
+  it("loads all 11 subjects: 120 English, 80 per other subject", async () => {
+    const { loadAllBanks } = await import("./questions");
+    const banks = await loadAllBanks();
+    expect(Object.keys(banks).sort()).toEqual(SUBJECTS.map((s) => s.slug).sort());
+    expect(banks.english).toHaveLength(120);
+    for (const slug of SUBJECTS.slice(1)) {
+      expect(banks[slug.slug]).toHaveLength(80);
+    }
+  });
+
+  it("assembles a full mock with the new subjects", async () => {
+    const { loadAllBanks } = await import("./questions");
+    const banks = await loadAllBanks();
+    const mock = assembleMock(["mathematics", "geography", "statistics"], banks, false);
+    expect(mock.questions).toHaveLength(180);
+    expect(mock.sections.map((s) => s.subject)).toEqual([
+      "english",
+      "mathematics",
+      "geography",
+      "statistics",
+    ]);
+    const practice = assemblePractice("principles-of-accounts", banks["principles-of-accounts"], {
+      count: 40,
+    });
+    expect(practice.questions).toHaveLength(40);
   });
 });
 

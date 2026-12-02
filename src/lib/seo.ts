@@ -48,7 +48,7 @@ export const MOCK_SEO: SeoPage = {
 export const PRACTICE_SEO: SeoPage = {
   title: "JAMB Practice Questions by Subject | Tech Genius",
   description:
-    "Practise JAMB questions by subject — English, Mathematics, Physics, Chemistry, Biology, Economics, Government or Literature — with answers and explanations.",
+    "Practise JAMB questions by subject — English, Mathematics, Physics, Chemistry, Biology, Economics, Government, Literature, Geography, Principles of Accounts or Statistics — with answers and explanations.",
   path: "/practice",
 };
 

@@ -18,11 +18,18 @@
  *     "olevel":["English Language","Mathematics","Biology","Chemistry","Physics"]}]
  *
  * `jambSubjects` uses slugs: english, mathematics, physics,
- * chemistry, biology, economics, government, literature for the 8
- * launch subjects; other subjects use a lowercase slug (e.g.
+ * chemistry, biology, economics, government, literature, geography,
+ * principles-of-accounts, statistics for the 11 subjects with a
+ * question bank; other subjects use a lowercase slug (e.g.
  * "commerce", "agricultural-science", "crs"). A combination
  * subject with no question bank yet is shown honestly as not yet
  * available — the student picks a replacement.
+ *
+ * `alternatives` records the JAMB-accepted alternatives for the
+ * variable subject slot(s), keyed by the default subject in that
+ * slot: `{"principles-of-accounts": ["government", "geography"]}`
+ * means the Principles of Accounts slot may instead be Government
+ * or Geography. Only subjects with a question bank are ever listed.
  *
  * `variants` lists genuinely different subject combinations some
  * universities use for the same course (with their counts).
@@ -42,6 +49,10 @@ export interface CourseEntry {
   jambSubjects: string[];
   /** The typical compulsory O-level subjects for the course. */
   olevel: string[];
+  /** JAMB-accepted alternatives for the variable subject slot(s),
+   * keyed by the default subject in that slot. Only subjects with a
+   * question bank are ever listed. */
+  alternatives?: Record<string, string[]>;
   /** Genuinely different combinations some universities use. */
   variants?: CourseVariant[];
 }
@@ -56,7 +67,6 @@ const OTHER_SUBJECT_NAMES: Record<string, string> = {
   german: "German",
   portuguese: "Portuguese",
   history: "History",
-  geography: "Geography",
   commerce: "Commerce",
   accounting: "Accounting",
   crs: "Christian Religious Studies",
@@ -94,6 +104,36 @@ export function validateCourseEntry(entry: unknown, where: string): CourseEntry 
   if (!Array.isArray(e.olevel) || e.olevel.length === 0 || e.olevel.some((s) => !str(s))) {
     throw new Error(`${where}: olevel must be a non-empty list of subject names.`);
   }
+  let alternatives: Record<string, string[]> | undefined;
+  if (e.alternatives !== undefined) {
+    if (
+      !e.alternatives ||
+      typeof e.alternatives !== "object" ||
+      Array.isArray(e.alternatives) ||
+      Object.entries(e.alternatives as Record<string, unknown>).some(([slot, alts]) => {
+        // The slot must be one of this course's non-English subjects.
+        if (!str(slot) || slot === "english" || !(e.jambSubjects as string[]).includes(slot)) {
+          return true;
+        }
+        if (!Array.isArray(alts) || alts.length === 0) return true;
+        return (alts as unknown[]).some(
+          (a) =>
+            !str(a) ||
+            // Only subjects with a question bank are ever offered.
+            !hasQuestionBank(a as string) ||
+            // An alternative must differ from its own slot and from
+            // every other slot's subject — a subject cannot be
+            // picked twice.
+            (e.jambSubjects as string[]).includes(a as string),
+        );
+      })
+    ) {
+      throw new Error(
+        `${where}: alternatives must list, per non-English subject slot, banked subjects that are not part of the combination.`,
+      );
+    }
+    alternatives = e.alternatives as Record<string, string[]>;
+  }
   let variants: CourseVariant[] | undefined;
   if (e.variants !== undefined) {
     if (
@@ -117,6 +157,7 @@ export function validateCourseEntry(entry: unknown, where: string): CourseEntry 
     course: e.course as string,
     jambSubjects: e.jambSubjects as string[],
     olevel: e.olevel as string[],
+    ...(alternatives ? { alternatives } : {}),
     ...(variants ? { variants } : {}),
   };
 }
@@ -167,4 +208,100 @@ export function splitAvailableSubjects(jambSubjects: string[]): {
     (hasQuestionBank(slug) ? available : unavailable).push(slug);
   }
   return { available, unavailable };
+}
+
+/** One non-English subject slot of a course's JAMB combination. */
+export interface CourseSubjectSlot {
+  /** The brochure-standard subject for this slot. */
+  defaultSlug: string;
+  /**
+   * Banked subjects the student may choose for this slot: the
+   * default first (when it has a question bank), then the listed
+   * alternatives. Empty when the default has no bank and no
+   * alternative is banked — the student then picks any banked
+   * subject for this slot (a "free" slot).
+   */
+  options: string[];
+  /** True when the slot offers a real choice (more than one option). */
+  hasChoice: boolean;
+  /** True when the slot has no banked option at all. */
+  free: boolean;
+}
+
+/**
+ * The three non-English slots of a course's combination, in order.
+ * English is compulsory and fixed — it is not a slot.
+ */
+export function courseSubjectSlots(entry: CourseEntry): CourseSubjectSlot[] {
+  return entry.jambSubjects
+    .filter((slug) => slug !== "english")
+    .map((defaultSlug) => {
+      const alts = entry.alternatives?.[defaultSlug] ?? [];
+      const options = [
+        ...(hasQuestionBank(defaultSlug) ? [defaultSlug] : []),
+        ...alts.filter((s) => hasQuestionBank(s) && s !== defaultSlug),
+      ];
+      const unique = [...new Set(options)];
+      return {
+        defaultSlug,
+        options: unique,
+        hasChoice: unique.length > 1,
+        free: unique.length === 0,
+      };
+    });
+}
+
+/**
+ * Validate a student's final subject selection for a course.
+ * Returns an error message, or null when the selection is valid.
+ *
+ * English + exactly 3 other subjects, each with a question bank,
+ * and each non-English subject must belong to its slot: the slot's
+ * default, or one of the slot's listed alternatives. A free slot
+ * (default with no bank and no banked alternative) accepts any
+ * banked subject not used by another slot. A course outside the
+ * table accepts any 3 banked subjects besides English.
+ */
+export function validateChosenSubjects(
+  entry: CourseEntry | undefined,
+  chosen: string[],
+): string | null {
+  if (!Array.isArray(chosen) || chosen.length !== 4) {
+    return "Pick English plus 3 other subjects.";
+  }
+  if (new Set(chosen).size !== 4) {
+    return "Pick 4 different subjects.";
+  }
+  if (!chosen.includes("english")) {
+    return "English is compulsory — it must be one of your subjects.";
+  }
+  const others = chosen.filter((s) => s !== "english");
+  for (const slug of others) {
+    if (!hasQuestionBank(slug)) {
+      return "Choose subjects from the ones available to practise.";
+    }
+  }
+  if (!entry) return null;
+  const slots = courseSubjectSlots(entry);
+  // Each slot must be satisfied by a different chosen subject.
+  // Three slots, so a small backtracking match is enough.
+  const used = new Set<string>();
+  const match = (i: number): boolean => {
+    if (i >= slots.length) return used.size === others.length;
+    const slot = slots[i];
+    // A free slot takes any remaining chosen subject.
+    const candidates = slot.options.length > 0 ? slot.options : others;
+    for (const slug of candidates) {
+      if (others.includes(slug) && !used.has(slug)) {
+        used.add(slug);
+        if (match(i + 1)) return true;
+        used.delete(slug);
+      }
+    }
+    return false;
+  };
+  if (!match(0)) {
+    return "Choose one of the JAMB-accepted options shown for each subject.";
+  }
+  return null;
 }

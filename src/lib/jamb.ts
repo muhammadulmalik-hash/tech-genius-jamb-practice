@@ -26,7 +26,10 @@ export type SubjectSlug =
   | "biology"
   | "economics"
   | "government"
-  | "literature";
+  | "literature"
+  | "geography"
+  | "principles-of-accounts"
+  | "statistics";
 
 export interface Subject {
   slug: SubjectSlug;
@@ -46,6 +49,9 @@ export const SUBJECTS: Subject[] = [
   { slug: "economics", name: "Economics", mockCount: 40, bankTarget: 80 },
   { slug: "government", name: "Government", mockCount: 40, bankTarget: 80 },
   { slug: "literature", name: "Literature in English", mockCount: 40, bankTarget: 80 },
+  { slug: "geography", name: "Geography", mockCount: 40, bankTarget: 80 },
+  { slug: "principles-of-accounts", name: "Principles of Accounts", mockCount: 40, bankTarget: 80 },
+  { slug: "statistics", name: "Statistics", mockCount: 40, bankTarget: 80 },
 ];
 
 export const ENGLISH: Subject = SUBJECTS[0];
