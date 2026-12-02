@@ -2,7 +2,9 @@
 
 import { useState } from "react";
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 import { RESULT_STORAGE_KEY, type StoredResult } from "@/components/ExamRoom";
+import { MISTAKES_STORAGE_KEY, wrongQuestions, type StoredMistakes } from "@/lib/mistakes";
 import { directionFor } from "@/lib/rtl";
 import { subjectBySlug } from "@/lib/jamb";
 
@@ -18,6 +20,7 @@ import { subjectBySlug } from "@/lib/jamb";
  * correct answer, the student's answer, and the explanation.
  */
 export default function ResultsPage() {
+  const router = useRouter();
   const [stored] = useState<StoredResult | null | undefined>(() => {
     if (typeof window === "undefined") return undefined;
     try {
@@ -65,6 +68,13 @@ export default function ResultsPage() {
   const questionTotal = result.subjects.reduce((sum, s) => sum + s.total, 0);
   const percent =
     questionTotal > 0 ? Math.round((correctTotal / questionTotal) * 100) : 0;
+  const wrong = wrongQuestions(exam, result.answers);
+
+  function startRetry() {
+    const storedMistakes: StoredMistakes = { questions: wrong, attemptTitle: result.title };
+    sessionStorage.setItem(MISTAKES_STORAGE_KEY, JSON.stringify(storedMistakes));
+    router.push("/practice/mistakes");
+  }
 
   return (
     <div>
@@ -97,6 +107,11 @@ export default function ResultsPage() {
               : "This result is kept only in this browser session."}
         </p>
         <div className="mt-4 flex flex-wrap justify-center gap-3">
+          {wrong.length > 0 && (
+            <button type="button" className="btn btn-accent" onClick={startRetry}>
+              Retry the questions you got wrong ({wrong.length})
+            </button>
+          )}
           <Link href="/mock" className="btn btn-primary">
             Take another mock
           </Link>

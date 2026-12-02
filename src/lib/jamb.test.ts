@@ -10,6 +10,7 @@ import {
   MOCK_QUESTION_COUNT,
   MOCK_TOTAL_SCORE,
   paywallReached,
+  pickBalancedQuestions,
   pickQuestions,
   questionDisplayOrder,
   questionNavigator,
@@ -36,6 +37,35 @@ function makeQuestion(id: string, answer = 0): PracticeQuestion {
 
 function makeBank(prefix: string, n: number): PracticeQuestion[] {
   return Array.from({ length: n }, (_, i) => makeQuestion(`${prefix}-${i + 1}`, i % 4));
+}
+
+function makeTopicQuestion(id: string, topic: string, answer = 0): PracticeQuestion {
+  return {
+    id,
+    topic,
+    question: `Question ${id}?`,
+    options: ["A", "B", "C", "D"],
+    answer,
+    explanation: "Because.",
+  };
+}
+
+/** A bank with `n` questions per topic, topics in the order listed. */
+function makeTopicBank(prefix: string, counts: [string, number][]): PracticeQuestion[] {
+  const bank: PracticeQuestion[] = [];
+  for (const [topic, n] of counts) {
+    for (let i = 0; i < n; i += 1) {
+      bank.push(makeTopicQuestion(`${prefix}-${topic}-${i + 1}`, topic, bank.length % 4));
+    }
+  }
+  return bank;
+}
+
+/** How many questions each topic got, from a picked list. */
+function perTopic(picked: PracticeQuestion[]): Map<string, number> {
+  const counts = new Map<string, number>();
+  for (const q of picked) counts.set(q.topic, (counts.get(q.topic) ?? 0) + 1);
+  return counts;
 }
 
 describe("subjects", () => {
@@ -160,6 +190,112 @@ describe("pickQuestions", () => {
 
   it("throws when the bank is too small", () => {
     expect(() => pickQuestions(makeBank("q", 2), 5, false)).toThrow("are needed");
+  });
+});
+
+describe("pickBalancedQuestions", () => {
+  it("covers every topic evenly when not shuffling", () => {
+    const bank = makeTopicBank("q", [
+      ["Algebra", 10],
+      ["Geometry", 10],
+      ["Trig", 10],
+    ]);
+    const picked = pickBalancedQuestions(bank, 10, false);
+    expect(picked).toHaveLength(10);
+    // 10 across 3 topics: 4, 3, 3 — every topic present, and no
+    // topic is ever more than one question ahead of another.
+    expect([...perTopic(picked).values()].sort((a, b) => b - a)).toEqual([4, 3, 3]);
+  });
+
+  it("draws from every topic in a mock, in every subject", () => {
+    const banks = {
+      english: makeTopicBank("eng", [
+        ["Lexis", 20],
+        ["Comprehension", 20],
+        ["Oral", 20],
+      ]),
+      mathematics: makeTopicBank("mat", [
+        ["Algebra", 20],
+        ["Geometry", 20],
+        ["Trig", 20],
+      ]),
+      physics: makeTopicBank("phy", [
+        ["Mechanics", 20],
+        ["Waves", 20],
+        ["Electricity", 20],
+      ]),
+      chemistry: makeTopicBank("che", [
+        ["Organic", 20],
+        ["Inorganic", 20],
+        ["Physical", 20],
+      ]),
+    };
+    const mock = assembleMock(["mathematics", "physics", "chemistry"], banks, false);
+    for (const section of mock.sections) {
+      expect(new Set(section.questions.map((q) => q.topic)).size).toBe(3);
+    }
+  });
+
+  it("never gives a topic more than ceil(count / T) + 1 questions", () => {
+    const bank = makeTopicBank("q", [
+      ["A", 10],
+      ["B", 10],
+      ["C", 10],
+      ["D", 10],
+    ]);
+    for (const count of [1, 5, 10, 11, 15, 20, 39, 40]) {
+      const picked = pickBalancedQuestions(bank, count, false);
+      expect(picked).toHaveLength(count);
+      const max = Math.max(...perTopic(picked).values());
+      expect(max).toBeLessThanOrEqual(Math.ceil(count / 4) + 1);
+    }
+  });
+
+  it("takes a short topic's questions and still reaches the count", () => {
+    // Topic A holds only 2 questions but its even share would be 4;
+    // the shortfall goes to B and C, and the total is still 12.
+    const bank = makeTopicBank("q", [
+      ["A", 2],
+      ["B", 10],
+      ["C", 10],
+    ]);
+    const picked = pickBalancedQuestions(bank, 12, false);
+    expect(picked).toHaveLength(12);
+    const counts = perTopic(picked);
+    expect(counts.get("A")).toBe(2);
+    expect(counts.get("B")).toBe(5);
+    expect(counts.get("C")).toBe(5);
+  });
+
+  it("interleaves topics when shuffling, and is deterministic with a fixed random", () => {
+    const bank = makeTopicBank("q", [
+      ["A", 10],
+      ["B", 10],
+      ["C", 10],
+    ]);
+    const first = pickBalancedQuestions(bank, 9, true, () => 0.5);
+    const second = pickBalancedQuestions(bank, 9, true, () => 0.5);
+    expect(first.map((q) => q.id)).toEqual(second.map((q) => q.id));
+    // The topics are mixed up, not in three blocks: count the runs
+    // of one topic after another — a grouped order has 3, this has 9.
+    let runs = 0;
+    let prev = "";
+    for (const q of first) {
+      if (q.topic !== prev) {
+        runs += 1;
+        prev = q.topic;
+      }
+    }
+    expect(runs).toBeGreaterThan(3);
+    // A different shuffle draws differently.
+    const other = pickBalancedQuestions(bank, 9, true, () => 0.1);
+    expect(other.map((q) => q.id)).not.toEqual(first.map((q) => q.id));
+  });
+
+  it("throws when the bank is too small", () => {
+    expect(() => pickBalancedQuestions(makeTopicBank("q", [["A", 2]]), 5, false)).toThrow(
+      "are needed",
+    );
   });
 });
 

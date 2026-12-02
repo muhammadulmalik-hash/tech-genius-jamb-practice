@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import SignOutButton from "@/components/SignOutButton";
+import RetryMistakesButton from "@/components/RetryMistakesButton";
 import { requireUser } from "@/lib/gating";
 import { prisma } from "@/lib/prisma";
 import { getLatestSubscription } from "@/lib/subscription";
@@ -183,8 +184,11 @@ export default async function AccountPage() {
                     })}
                   </span>
                 </span>
-                <span className="font-bold">
-                  {a.totalScore}/{a.totalPossible} ({a.correct}/{a.total} correct)
+                <span className="flex flex-wrap items-center gap-3">
+                  <span className="font-bold">
+                    {a.totalScore}/{a.totalPossible} ({a.correct}/{a.total} correct)
+                  </span>
+                  {a.correct < a.total && <RetryMistakesButton attemptId={a.id} />}
                 </span>
               </li>
             ))}

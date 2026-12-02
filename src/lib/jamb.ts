@@ -198,6 +198,89 @@ export function pickQuestions(
 }
 
 /**
+ * Pick `count` questions so every topic in the bank is covered
+ * evenly — a mock or practice session samples the whole syllabus
+ * instead of landing, by chance, with fifteen questions on one
+ * topic and none on another.
+ *
+ * Each topic gets floor(count / T) questions, and the first
+ * (count % T) topics get one more, so no topic is ever more than
+ * one question ahead of another. A topic with fewer questions than
+ * its share gives the shortfall back, and it is handed out one at a
+ * time, round-robin, to the topics that still have questions to
+ * spare, until all `count` are placed. When shuffling, each topic's
+ * share is drawn from a shuffle of that topic (see pickQuestions),
+ * and the final order is shuffled again so the topics are
+ * interleaved instead of running in blocks. Without shuffling, each
+ * topic's share is taken in bank order, topics in the order they
+ * first appear — fully deterministic. Throws when the bank is too
+ * small, exactly like pickQuestions.
+ */
+export function pickBalancedQuestions(
+  bank: PracticeQuestion[],
+  count: number,
+  shuffle: boolean,
+  random: () => number = Math.random,
+): PracticeQuestion[] {
+  if (bank.length < count) {
+    throw new Error(`The question bank has ${bank.length} questions but ${count} are needed.`);
+  }
+  // Group by topic, keeping the order each topic first appears.
+  const byTopic = new Map<string, PracticeQuestion[]>();
+  for (const q of bank) {
+    const list = byTopic.get(q.topic);
+    if (list) list.push(q);
+    else byTopic.set(q.topic, [q]);
+  }
+  const topics = [...byTopic.keys()];
+  const topicCount = topics.length;
+  // Even allocation: floor(count / T) each, one extra for the first
+  // (count % T) topics.
+  const base = Math.floor(count / topicCount);
+  const extra = count % topicCount;
+  const allocation = new Map<string, number>();
+  topics.forEach((topic, i) => allocation.set(topic, base + (i < extra ? 1 : 0)));
+  // A topic with fewer questions than its share gives the shortfall
+  // back; hand it out one at a time to topics with spare questions.
+  let shortfall = 0;
+  for (const topic of topics) {
+    const have = byTopic.get(topic)!.length;
+    const want = allocation.get(topic)!;
+    if (want > have) {
+      shortfall += want - have;
+      allocation.set(topic, have);
+    }
+  }
+  while (shortfall > 0) {
+    let placed = false;
+    for (const topic of topics) {
+      if (shortfall === 0) break;
+      const have = byTopic.get(topic)!.length;
+      const want = allocation.get(topic)!;
+      if (want < have) {
+        allocation.set(topic, want + 1);
+        shortfall -= 1;
+        placed = true;
+      }
+    }
+    // The bank holds `count` questions in total, so there is always
+    // spare capacity while a shortfall remains; this only guards
+    // against an endless loop if that ever stops being true.
+    if (!placed) break;
+  }
+  const picked = topics.flatMap((topic) =>
+    pickQuestions(byTopic.get(topic)!, allocation.get(topic)!, shuffle, random),
+  );
+  if (!shuffle) return picked;
+  // Shuffle the final order so the topics are interleaved.
+  for (let i = picked.length - 1; i > 0; i -= 1) {
+    const j = Math.floor(random() * (i + 1));
+    [picked[i], picked[j]] = [picked[j], picked[i]];
+  }
+  return picked;
+}
+
+/**
  * Assemble a full mock: English (60) + each chosen subject (40),
  * 180 questions in subject order — English first, then the three
  * chosen subjects in the order picked. `banks` maps each subject
@@ -225,7 +308,7 @@ export function assembleMock(
     const bank = banks[slug];
     if (!subject) throw new Error(`Unknown subject: ${slug}.`);
     if (!bank) throw new Error(`No question bank loaded for ${subject.name}.`);
-    const questions = pickQuestions(bank, subject.mockCount, shuffle, random).map((q) => ({
+    const questions = pickBalancedQuestions(bank, subject.mockCount, shuffle, random).map((q) => ({
       ...q,
       subject: slug,
     }));
@@ -270,7 +353,7 @@ export function assembleMockAvailable(
     if (!subject) throw new Error(`Unknown subject: ${slug}.`);
     if (!bank || bank.length === 0) throw new Error(`No question bank loaded for ${subject.name}.`);
     const count = Math.min(subject.mockCount, bank.length);
-    const questions = pickQuestions(bank, count, shuffle, random).map((q) => ({
+    const questions = pickBalancedQuestions(bank, count, shuffle, random).map((q) => ({
       ...q,
       subject: slug,
     }));
@@ -302,10 +385,12 @@ export function assemblePractice(
   if (!subject) throw new Error(`Unknown subject: ${slug}.`);
   if (!bank || bank.length === 0) throw new Error(`No question bank loaded for ${subject.name}.`);
   const count = Math.min(options.count ?? bank.length, bank.length);
-  const questions = pickQuestions(bank, count, options.shuffle ?? false, random).map((q) => ({
-    ...q,
-    subject: slug,
-  }));
+  const questions = pickBalancedQuestions(bank, count, options.shuffle ?? false, random).map(
+    (q) => ({
+      ...q,
+      subject: slug,
+    }),
+  );
   return {
     mode: "practice",
     title: `${subject.name} Practice`,
