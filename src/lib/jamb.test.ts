@@ -303,13 +303,38 @@ describe("scoring", () => {
 
 describe("questionDisplayOrder", () => {
   it("returns the assembled order when shuffling is off", () => {
-    expect(questionDisplayOrder(5, false)).toEqual([0, 1, 2, 3, 4]);
+    expect(questionDisplayOrder([5], false)).toEqual([0, 1, 2, 3, 4]);
   });
 
   it("returns a permutation when shuffling is on, deterministic with a fixed random", () => {
-    const order = questionDisplayOrder(5, true, () => 0.5);
+    const order = questionDisplayOrder([5], true, () => 0.5);
     expect([...order].sort((a, b) => a - b)).toEqual([0, 1, 2, 3, 4]);
-    expect(questionDisplayOrder(5, true, () => 0.5)).toEqual(order);
+    expect(questionDisplayOrder([5], true, () => 0.5)).toEqual(order);
+  });
+
+  it("returns the assembled order across sections when shuffling is off", () => {
+    expect(questionDisplayOrder([3, 2], false)).toEqual([0, 1, 2, 3, 4]);
+  });
+
+  it("shuffles only inside each section, never across subjects", () => {
+    const order = questionDisplayOrder([3, 2], true, () => 0.5);
+    expect([...order.slice(0, 3)].sort((a, b) => a - b)).toEqual([0, 1, 2]);
+    expect([...order.slice(3)].sort((a, b) => a - b)).toEqual([3, 4]);
+    expect(questionDisplayOrder([3, 2], true, () => 0.5)).toEqual(order);
+  });
+
+  it("keeps a full mock's subjects in their own sections", () => {
+    // English 60, then three 40-question subjects — a question never
+    // leaves its subject, so the first 60 display positions hold
+    // only English questions, the next 40 only the second subject,
+    // and so on.
+    const order = questionDisplayOrder([60, 40, 40, 40], true, () => 0.5);
+    expect(order).toHaveLength(180);
+    const sectionOf = (originalIndex: number) =>
+      originalIndex < 60 ? 0 : originalIndex < 100 ? 1 : originalIndex < 140 ? 2 : 3;
+    order.forEach((originalIndex, pos) => {
+      expect(sectionOf(originalIndex)).toBe(sectionOf(pos));
+    });
   });
 });
 

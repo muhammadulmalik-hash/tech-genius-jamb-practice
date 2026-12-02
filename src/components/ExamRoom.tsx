@@ -40,9 +40,10 @@ type Stage = "ready" | "taking" | "paywall";
  * The exam room, shared by the mock exam and practice by subject.
  *
  * - `shuffle`: shuffle the question order once when the session
- *   starts (each student gets their own random order; answers stay
- *   tracked by the original question, so scoring and review always
- *   use the assembled order).
+ *   starts — only inside each subject, so English questions stay in
+ *   the English section and each student gets their own random order
+ *   within every subject; answers stay tracked by the original
+ *   question, so scoring and review always use the assembled order.
  * - `autoSubmitOnLeave`: only the timed mock — closing, minimising
  *   or leaving the page submits with the answers given so far.
  *   Practice sessions are never auto-submitted.
@@ -263,10 +264,17 @@ export default function ExamRoom({
   function startSession() {
     startedAtRef.current = Date.now();
     if (effectiveExam.durationMin !== null) setSecondsLeft(effectiveExam.durationMin * 60);
-    // Shuffle once, here, when the student starts — each student
-    // gets their own random order, and it stays fixed for the whole
-    // attempt. When shuffling is off this is the assembled order.
-    setOrder(questionDisplayOrder(effectiveExam.questions.length, shuffle));
+    // Shuffle once, here, when the student starts — inside each
+    // subject only, so English stays first and the other subjects
+    // follow one after the other, each with its own random order.
+    // It stays fixed for the whole attempt. When shuffling is off
+    // this is the assembled order.
+    setOrder(
+      questionDisplayOrder(
+        effectiveExam.sections.map((s) => s.questions.length),
+        shuffle,
+      ),
+    );
     setAnswers(Array(effectiveExam.questions.length).fill(null));
     setCurrent(0);
     setStage("taking");
@@ -324,14 +332,73 @@ export default function ExamRoom({
   // sees); `displayIndex` is the assembled question number, which is
   // what answers are recorded against.
   const displayIndex = order ? order[current] : current;
-  // The numbered navigator for this student: display numbers 1..N
-  // in the order they were given (shuffled or assembled), with the
-  // question they are on and the ones they have answered marked.
-  const navEntries = questionNavigator(
-    order ?? effectiveExam.questions.map((_, i) => i),
-    current,
-    answers,
+  // The subject sections, in the order they run — English first,
+  // then the other subjects one after the other. Each section holds
+  // a contiguous run of display positions, because the display order
+  // only shuffles inside a section, never across one.
+  const sectionRanges = effectiveExam.sections.map((section, i) => ({
+    subject: section.subject,
+    start: effectiveExam.sections
+      .slice(0, i)
+      .reduce((sum, s) => sum + s.questions.length, 0),
+    length: section.questions.length,
+  }));
+  const currentSectionIndex = Math.max(
+    0,
+    sectionRanges.findIndex(
+      (r) => current >= r.start && current < r.start + r.length,
+    ),
   );
+  const currentSection = sectionRanges[currentSectionIndex] ?? {
+    subject: effectiveExam.sections[0]?.subject ?? "english",
+    start: 0,
+    length: effectiveExam.questions.length,
+  };
+  // The question number inside this subject (1..N in the section),
+  // which is what the student sees on the question and the navigator.
+  const withinSection = current - currentSection.start;
+  // How many the student has answered in each section, for the
+  // section tabs.
+  const sectionAnswered = sectionRanges.map((range) => {
+    if (!order) return 0;
+    let n = 0;
+    for (let pos = range.start; pos < range.start + range.length; pos += 1) {
+      if (answers[order[pos]] != null) n += 1;
+    }
+    return n;
+  });
+  // Jump to a subject section: the first unanswered question in it,
+  // or its first question when all are answered. The section tabs
+  // use this; the Previous/Next buttons still walk the whole exam.
+  function goToSection(sectionIndex: number) {
+    const range = sectionRanges[sectionIndex];
+    if (!range || !order) return;
+    for (let pos = range.start; pos < range.start + range.length; pos += 1) {
+      if (answers[order[pos]] == null) {
+        setCurrent(pos);
+        questionRef.current?.scrollIntoView({ behavior: "smooth", block: "nearest" });
+        return;
+      }
+    }
+    setCurrent(range.start);
+    questionRef.current?.scrollIntoView({ behavior: "smooth", block: "nearest" });
+  }
+  // The numbered navigator shows only the section the student is
+  // in, numbered 1..N inside that subject — the section tabs switch
+  // subjects. `displayPosition` is offset back to the whole exam so
+  // jumping still lands on the right question.
+  const navEntries = questionNavigator(
+    order
+      ? order.slice(currentSection.start, currentSection.start + currentSection.length)
+      : effectiveExam.questions
+          .map((_, i) => i)
+          .slice(currentSection.start, currentSection.start + currentSection.length),
+    withinSection,
+    answers,
+  ).map((entry) => ({
+    ...entry,
+    displayPosition: entry.displayPosition + currentSection.start,
+  }));
   const currentQuestion = effectiveExam.questions[displayIndex];
   const currentSubject = currentQuestion ? subjectBySlug(currentQuestion.subject) : undefined;
   // Where the student comes back to after paying: this exact test,
@@ -452,8 +519,9 @@ export default function ExamRoom({
             <div>
               <p className="text-sm font-bold">{effectiveExam.title}</p>
               <p className="text-xs text-tg-mist">
-                Question {current + 1} of {effectiveExam.questions.length} · {answeredCount} answered
-                {currentSubject ? ` · ${currentSubject.name}` : ""}
+                Question {withinSection + 1} of {currentSection.length}
+                {currentSubject ? ` · ${currentSubject.name}` : ""} · {answeredCount} of{" "}
+                {effectiveExam.questions.length} answered
               </p>
             </div>
             {effectiveExam.durationMin !== null && (
@@ -464,6 +532,30 @@ export default function ExamRoom({
               </p>
             )}
           </div>
+          {effectiveExam.sections.length > 1 && (
+            <div className="mt-4 flex flex-wrap gap-2" role="tablist" aria-label="Subjects">
+              {sectionRanges.map((range, i) => {
+                const subject = subjectBySlug(range.subject);
+                const active = i === currentSectionIndex;
+                return (
+                  <button
+                    key={range.subject}
+                    type="button"
+                    role="tab"
+                    aria-selected={active}
+                    onClick={() => goToSection(i)}
+                    className={`rounded-full border px-4 py-2 text-sm font-bold transition-colors ${
+                      active
+                        ? "border-tg-blue bg-tg-blue text-white"
+                        : "border-slate-300 bg-white text-slate-700 hover:border-tg-blue"
+                    }`}
+                  >
+                    {subject?.name ?? range.subject} · {sectionAnswered[i] ?? 0}/{range.length}
+                  </button>
+                );
+              })}
+            </div>
+          )}
           {autoSubmitOnLeave && (
             <p className="alert alert-warn mt-3 text-xs font-semibold">
               Do not close, minimise or leave this page — leaving submits your mock exam
@@ -477,7 +569,9 @@ export default function ExamRoom({
               className="card p-4 sm:p-4 lg:order-2 lg:sticky lg:top-20 lg:w-60 lg:shrink-0"
             >
               <div className="flex items-center justify-between gap-2">
-                <h2 className="text-sm font-bold text-tg-blue-deep">Questions</h2>
+                <h2 className="text-sm font-bold text-tg-blue-deep">
+                  Questions{currentSubject ? ` — ${currentSubject.name}` : ""}
+                </h2>
                 <button
                   type="button"
                   onClick={() => setNavOpen((o) => !o)}
@@ -488,7 +582,8 @@ export default function ExamRoom({
                 </button>
               </div>
               <p className="mt-1 text-xs text-slate-500">
-                {answeredCount} of {effectiveExam.questions.length} answered
+                {sectionAnswered[currentSectionIndex] ?? 0} of {currentSection.length} answered
+                {currentSubject ? ` in ${currentSubject.name}` : ""}
               </p>
               {navOpen && (
                 <>
@@ -498,9 +593,9 @@ export default function ExamRoom({
                         key={entry.displayPosition}
                         type="button"
                         onClick={() => goToQuestion(entry.displayPosition)}
-                        aria-label={`Go to question ${entry.displayNumber}`}
+                        aria-label={`Go to question ${entry.displayNumber}${currentSubject ? ` in ${currentSubject.name}` : ""}`}
                         aria-current={entry.state === "current" ? "true" : undefined}
-                        title={`Question ${entry.displayNumber}`}
+                        title={`Question ${entry.displayNumber}${currentSubject ? ` · ${currentSubject.name}` : ""}`}
                         className={`flex h-10 items-center justify-center rounded-lg border text-sm font-bold transition-colors ${
                           entry.state === "current"
                             ? "border-tg-blue bg-tg-blue text-white"
@@ -534,7 +629,7 @@ export default function ExamRoom({
             <div className="min-w-0 flex-1 lg:order-1">
               <div ref={questionRef} className="card">
                 <h2 className="text-lg font-extrabold tracking-tight text-tg-blue-deep">
-                  Question {current + 1}.
+                  Question {withinSection + 1}.
                 </h2>
                 <p className="mt-1 text-xs font-semibold uppercase tracking-wide text-slate-500">
                   {currentSubject?.name}

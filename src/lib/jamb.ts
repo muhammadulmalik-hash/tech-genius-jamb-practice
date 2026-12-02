@@ -371,23 +371,33 @@ export function scoreExam(exam: AssembledExam, answers: (number | null)[]): Exam
 /**
  * The order a student sees the questions in, as original question
  * indexes: position `order[pos]` is the question shown at display
- * number `pos + 1`. When shuffling is off, that is the assembled
- * order, 0, 1, 2, … When it is on, it is a Fisher–Yates shuffle,
- * so each student gets a different random order. Answers are
- * tracked by the ORIGINAL question index, never by the display
- * position, so scoring and review always use the assembled order.
- * `random` is injectable so tests can use a fixed sequence.
+ * number `pos + 1`. `sectionLengths` is how many questions each
+ * subject section holds, in the order the sections run — English
+ * first, then the other subjects one after the other. When shuffling
+ * is off, that is the assembled order, 0, 1, 2, … When it is on, each
+ * section is Fisher–Yates shuffled on its own: the questions inside
+ * one subject are mixed up, but a question never leaves its subject
+ * — English questions stay in the English section, and so on.
+ * Answers are tracked by the ORIGINAL question index, never by the
+ * display position, so scoring and review always use the assembled
+ * order. `random` is injectable so tests can use a fixed sequence.
  */
 export function questionDisplayOrder(
-  count: number,
+  sectionLengths: number[],
   shuffle: boolean,
   random: () => number = Math.random,
 ): number[] {
-  const order = Array.from({ length: Math.max(0, count) }, (_, i) => i);
+  const total = sectionLengths.reduce((sum, n) => sum + Math.max(0, n), 0);
+  const order = Array.from({ length: total }, (_, i) => i);
   if (!shuffle) return order;
-  for (let i = order.length - 1; i > 0; i -= 1) {
-    const j = Math.floor(random() * (i + 1));
-    [order[i], order[j]] = [order[j], order[i]];
+  let start = 0;
+  for (const length of sectionLengths) {
+    const n = Math.max(0, length);
+    for (let i = start + n - 1; i > start; i -= 1) {
+      const j = start + Math.floor(random() * (i - start + 1));
+      [order[i], order[j]] = [order[j], order[i]];
+    }
+    start += n;
   }
   return order;
 }
