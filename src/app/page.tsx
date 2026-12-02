@@ -2,7 +2,8 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import JsonLd from "@/components/JsonLd";
 import MockPicker from "@/components/MockPicker";
-import { FAQ_ITEMS, HOME_SEO, faqJsonLd, pageMetadata, softwareApplicationJsonLd } from "@/lib/seo";
+import FaqAccordion from "@/components/FaqAccordion";
+import { HOME_SEO, faqJsonLd, pageMetadata, softwareApplicationJsonLd } from "@/lib/seo";
 import { SUBJECTS } from "@/lib/jamb";
 import { loadAllBanks } from "@/lib/questions";
 import { getCurrentUser } from "@/lib/auth";
@@ -106,16 +107,11 @@ export default async function HomePage() {
       </section>
 
       {/* FAQ */}
-      <section className="card mt-8">
+      <section className="mt-8">
         <p className="eyebrow">Questions</p>
         <h2 className="section-title mt-1">Frequently asked questions</h2>
-        <div className="mt-4 space-y-4">
-          {FAQ_ITEMS.map((item) => (
-            <div key={item.question}>
-              <h3 className="text-sm font-bold text-tg-blue-deep">{item.question}</h3>
-              <p className="mt-1 text-sm leading-relaxed text-slate-600">{item.answer}</p>
-            </div>
-          ))}
+        <div className="mt-4">
+          <FaqAccordion />
         </div>
       </section>
     </div>
