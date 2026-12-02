@@ -55,9 +55,8 @@ describe("subjects", () => {
     ]);
   });
 
-  it("targets 120 English and 80 per other subject", () => {
-    expect(SUBJECTS.find((s) => s.slug === "english")?.bankTarget).toBe(120);
-    for (const s of SUBJECTS.slice(1)) expect(s.bankTarget).toBe(80);
+  it("targets 3000 questions per subject", () => {
+    for (const s of SUBJECTS) expect(s.bankTarget).toBe(3000);
   });
 
   it("gives every non-English subject 40 questions in a mock", () => {
@@ -67,13 +66,16 @@ describe("subjects", () => {
 });
 
 describe("the real question banks", () => {
-  it("loads all 11 subjects: 120 English, 80 per other subject", async () => {
+  it("loads all 11 subjects: 220 English, 180 per other subject (and growing)", async () => {
     const { loadAllBanks } = await import("./questions");
     const banks = await loadAllBanks();
     expect(Object.keys(banks).sort()).toEqual(SUBJECTS.map((s) => s.slug).sort());
-    expect(banks.english).toHaveLength(120);
+    // At least the batch-001 size: the banks grow toward the 3000
+    // target, so this asserts a floor, not an exact count, so the
+    // next batch does not break it.
+    expect(banks.english.length).toBeGreaterThanOrEqual(220);
     for (const slug of SUBJECTS.slice(1)) {
-      expect(banks[slug.slug]).toHaveLength(80);
+      expect(banks[slug.slug].length).toBeGreaterThanOrEqual(180);
     }
   });
 
@@ -137,10 +139,23 @@ describe("pickQuestions", () => {
     expect(pickQuestions(bank, 3, false).map((q) => q.id)).toEqual(["q-1", "q-2", "q-3"]);
   });
 
-  it("shuffles to a permutation of the first N", () => {
+  it("draws a random sample from the whole bank when shuffling, not just the first N", () => {
     const bank = makeBank("q", 10);
     const picked = pickQuestions(bank, 5, true, () => 0.5);
-    expect(picked.map((q) => q.id).sort()).toEqual(["q-1", "q-2", "q-3", "q-4", "q-5"]);
+    expect(picked).toHaveLength(5);
+    // All five are distinct questions.
+    expect(new Set(picked.map((q) => q.id)).size).toBe(5);
+    // The sample reaches beyond the first five in the bank — with a
+    // 10-question bank and a 5-question draw, a first-N-only pick
+    // could never include q-6..q-10.
+    expect(picked.some((q) => Number(q.id.slice(2)) > 5)).toBe(true);
+  });
+
+  it("draws a different sample for a different shuffle", () => {
+    const bank = makeBank("q", 10);
+    const a = pickQuestions(bank, 5, true, () => 0.5).map((q) => q.id);
+    const b = pickQuestions(bank, 5, true, () => 0.1).map((q) => q.id);
+    expect(a).not.toEqual(b);
   });
 
   it("throws when the bank is too small", () => {

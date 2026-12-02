@@ -41,17 +41,17 @@ export interface Subject {
 }
 
 export const SUBJECTS: Subject[] = [
-  { slug: "english", name: "English Language", mockCount: 60, bankTarget: 120 },
-  { slug: "mathematics", name: "Mathematics", mockCount: 40, bankTarget: 80 },
-  { slug: "physics", name: "Physics", mockCount: 40, bankTarget: 80 },
-  { slug: "chemistry", name: "Chemistry", mockCount: 40, bankTarget: 80 },
-  { slug: "biology", name: "Biology", mockCount: 40, bankTarget: 80 },
-  { slug: "economics", name: "Economics", mockCount: 40, bankTarget: 80 },
-  { slug: "government", name: "Government", mockCount: 40, bankTarget: 80 },
-  { slug: "literature", name: "Literature in English", mockCount: 40, bankTarget: 80 },
-  { slug: "geography", name: "Geography", mockCount: 40, bankTarget: 80 },
-  { slug: "principles-of-accounts", name: "Principles of Accounts", mockCount: 40, bankTarget: 80 },
-  { slug: "statistics", name: "Statistics", mockCount: 40, bankTarget: 80 },
+  { slug: "english", name: "English Language", mockCount: 60, bankTarget: 3000 },
+  { slug: "mathematics", name: "Mathematics", mockCount: 40, bankTarget: 3000 },
+  { slug: "physics", name: "Physics", mockCount: 40, bankTarget: 3000 },
+  { slug: "chemistry", name: "Chemistry", mockCount: 40, bankTarget: 3000 },
+  { slug: "biology", name: "Biology", mockCount: 40, bankTarget: 3000 },
+  { slug: "economics", name: "Economics", mockCount: 40, bankTarget: 3000 },
+  { slug: "government", name: "Government", mockCount: 40, bankTarget: 3000 },
+  { slug: "literature", name: "Literature in English", mockCount: 40, bankTarget: 3000 },
+  { slug: "geography", name: "Geography", mockCount: 40, bankTarget: 3000 },
+  { slug: "principles-of-accounts", name: "Principles of Accounts", mockCount: 40, bankTarget: 3000 },
+  { slug: "statistics", name: "Statistics", mockCount: 40, bankTarget: 3000 },
 ];
 
 export const ENGLISH: Subject = SUBJECTS[0];
@@ -182,13 +182,19 @@ export function pickQuestions(
   if (bank.length < count) {
     throw new Error(`The question bank has ${bank.length} questions but ${count} are needed.`);
   }
-  const picked = bank.slice(0, count);
-  if (!shuffle) return picked;
-  for (let i = picked.length - 1; i > 0; i -= 1) {
+  // Without shuffling, take the first `count` in bank order.
+  if (!shuffle) return bank.slice(0, count);
+  // With shuffling, draw a random sample from the WHOLE bank: shuffle
+  // a copy of the bank (Fisher–Yates), then take the first `count`.
+  // This is what makes a large bank useful — every mock draws a
+  // different set of questions from anywhere in the bank, instead of
+  // always the first `count` in a different order.
+  const shuffled = [...bank];
+  for (let i = shuffled.length - 1; i > 0; i -= 1) {
     const j = Math.floor(random() * (i + 1));
-    [picked[i], picked[j]] = [picked[j], picked[i]];
+    [shuffled[i], shuffled[j]] = [shuffled[j], shuffled[i]];
   }
-  return picked;
+  return shuffled.slice(0, count);
 }
 
 /**

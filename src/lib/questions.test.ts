@@ -5,7 +5,9 @@ describe("loadAllBanks", () => {
   it("loads all 11 subjects with the full bank each", async () => {
     const banks = await loadAllBanks();
     expect(Object.keys(banks)).toHaveLength(11);
-    expect(banks.english.length).toBe(120);
+    // Floors, not exact counts: the banks grow toward the 3000
+    // target, so the next batch must not break this test.
+    expect(banks.english.length).toBeGreaterThanOrEqual(220);
     for (const slug of [
       "mathematics",
       "physics",
@@ -18,7 +20,7 @@ describe("loadAllBanks", () => {
       "principles-of-accounts",
       "statistics",
     ] as const) {
-      expect(banks[slug].length).toBe(80);
+      expect(banks[slug].length).toBeGreaterThanOrEqual(180);
     }
   });
 

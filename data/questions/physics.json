@@ -1038,5 +1038,1305 @@
     ],
     "answer": 0,
     "explanation": "Laser light is coherent (waves in phase) and monochromatic (a single wavelength), and travels as a narrow beam."
+  },
+  {
+    "answer": 0,
+    "explanation": "Q = It = 0.5 x 20 = 10 C.",
+    "id": "phy-081",
+    "options": [
+      "10 C",
+      "40 C",
+      "0.025 C",
+      "5 C"
+    ],
+    "question": "A current of 0.5 A flows through a resistor for 20 s. Calculate the quantity of charge that flows.",
+    "topic": "Current Electricity"
+  },
+  {
+    "answer": 1,
+    "explanation": "By Ohm's law, V = IR = 3 x 8 = 24 V.",
+    "id": "phy-082",
+    "options": [
+      "11 V",
+      "24 V",
+      "5 V",
+      "2.7 V"
+    ],
+    "question": "A wire of resistance 8 ohms carries a current of 3 A. Calculate the potential difference across it.",
+    "topic": "Current Electricity"
+  },
+  {
+    "answer": 2,
+    "explanation": "1/R = 1/3 + 1/6 = 3/6, so R = 2 ohms.",
+    "id": "phy-083",
+    "options": [
+      "9 ohms",
+      "1.5 ohms",
+      "2 ohms",
+      "18 ohms"
+    ],
+    "question": "Two resistors of 3 ohms and 6 ohms are connected in parallel. Find their combined resistance.",
+    "topic": "Current Electricity"
+  },
+  {
+    "answer": 3,
+    "explanation": "Resistance depends on length, cross-sectional area, material and temperature; for an ohmic conductor it does not depend on the applied potential difference.",
+    "id": "phy-084",
+    "options": [
+      "the length of the wire",
+      "the cross-sectional area",
+      "the temperature",
+      "the potential difference across it"
+    ],
+    "question": "The resistance of a metallic wire does NOT depend on",
+    "topic": "Current Electricity"
+  },
+  {
+    "answer": 0,
+    "explanation": "Total resistance R = 2 + 3 + 5 = 10 ohms, so I = V/R = 20/10 = 2 A.",
+    "id": "phy-085",
+    "options": [
+      "2 A",
+      "0.5 A",
+      "20 A",
+      "10 A"
+    ],
+    "question": "Three resistors of 2 ohms, 3 ohms and 5 ohms are connected in series across a 20 V supply. Calculate the current in the circuit.",
+    "topic": "Current Electricity"
+  },
+  {
+    "answer": 1,
+    "explanation": "V = E - Ir = 2 - (2 x 0.5) = 1 V.",
+    "id": "phy-086",
+    "options": [
+      "2 V",
+      "1 V",
+      "3 V",
+      "0.5 V"
+    ],
+    "question": "A cell of e.m.f. 2 V and internal resistance 0.5 ohm supplies a current of 2 A to an external resistor. Calculate the terminal potential difference.",
+    "topic": "Electric Cells"
+  },
+  {
+    "answer": 2,
+    "explanation": "Hydrogen bubbles collect on the copper plate, insulating it and reducing the current; this defect is called polarisation.",
+    "id": "phy-087",
+    "options": [
+      "impurities in the zinc plate",
+      "the acid being too weak",
+      "hydrogen bubbles on the copper plate",
+      "the plates touching each other"
+    ],
+    "question": "Polarisation in a simple voltaic cell is caused by",
+    "topic": "Electric Cells"
+  },
+  {
+    "answer": 3,
+    "explanation": "The e.m.f. is the potential difference across the terminals when no current is being drawn (open circuit).",
+    "id": "phy-088",
+    "options": [
+      "current it delivers to a circuit",
+      "potential difference when it is short-circuited",
+      "resistance of the electrolyte",
+      "potential difference across its terminals on open circuit"
+    ],
+    "question": "The e.m.f. of a cell is defined as the",
+    "topic": "Electric Cells"
+  },
+  {
+    "answer": 0,
+    "explanation": "I = E/(R + r) = 12/(4 + 2) = 12/6 = 2 A.",
+    "id": "phy-089",
+    "options": [
+      "2 A",
+      "3 A",
+      "6 A",
+      "0.5 A"
+    ],
+    "question": "A battery of e.m.f. 12 V and internal resistance 2 ohms is connected to a 4 ohm resistor. Find the current in the circuit.",
+    "topic": "Electric Cells"
+  },
+  {
+    "answer": 1,
+    "explanation": "In series, e.m.f.s add: E = 1.5 + 1.5 = 3 V.",
+    "id": "phy-090",
+    "options": [
+      "0.75 V",
+      "3 V",
+      "1.5 V",
+      "4.5 V"
+    ],
+    "question": "Two cells, each of e.m.f. 1.5 V, are connected in series. What is the total e.m.f.?",
+    "topic": "Electric Cells"
+  },
+  {
+    "answer": 2,
+    "explanation": "Q = CV = 5 x 10 = 50 microC.",
+    "id": "phy-091",
+    "options": [
+      "0.5 microC",
+      "2 microC",
+      "50 microC",
+      "500 microC"
+    ],
+    "question": "A capacitor of 5 microF is charged to a potential difference of 10 V. Calculate the charge stored.",
+    "topic": "Capacitors"
+  },
+  {
+    "answer": 3,
+    "explanation": "In series, 1/C = 1/4 + 1/4 = 1/2, so C = 2 microF.",
+    "id": "phy-092",
+    "options": [
+      "8 microF",
+      "16 microF",
+      "1 microF",
+      "2 microF"
+    ],
+    "question": "Two capacitors of 4 microF and 4 microF are connected in series. Find the total capacitance.",
+    "topic": "Capacitors"
+  },
+  {
+    "answer": 0,
+    "explanation": "E = 1/2 C V^2 = 0.5 x 20 x 10^-6 x 100 = 1 x 10^-3 J.",
+    "id": "phy-093",
+    "options": [
+      "1 x 10^-3 J",
+      "2 x 10^-3 J",
+      "1 x 10^-2 J",
+      "1 x 10^-4 J"
+    ],
+    "question": "The energy stored in a capacitor of capacitance 20 microF charged to a potential difference of 10 V is",
+    "topic": "Capacitors"
+  },
+  {
+    "answer": 1,
+    "explanation": "C = epsilon A/d, so a larger plate area A gives a larger capacitance.",
+    "id": "phy-094",
+    "options": [
+      "Increasing the distance between the plates",
+      "Increasing the area of the plates",
+      "Decreasing the area of the plates",
+      "Reducing the dielectric constant"
+    ],
+    "question": "Which change increases the capacitance of a parallel plate capacitor?",
+    "topic": "Capacitors"
+  },
+  {
+    "answer": 2,
+    "explanation": "In series the total capacitance is 2 microF (1/C = 1/6 + 1/3), so the charge is Q = CV = 2 x 9 = 18 microC, the same on each capacitor.",
+    "id": "phy-095",
+    "options": [
+      "54 microC",
+      "27 microC",
+      "18 microC",
+      "6 microC"
+    ],
+    "question": "A 6 microF capacitor and a 3 microF capacitor are connected in series across a 9 V supply. Calculate the charge on the 6 microF capacitor.",
+    "topic": "Capacitors"
+  },
+  {
+    "answer": 3,
+    "explanation": "From Hooke's law, F = ke = 200 x 0.05 = 10 N.",
+    "id": "phy-096",
+    "options": [
+      "4 N",
+      "1000 N",
+      "40 N",
+      "10 N"
+    ],
+    "question": "A spring of force constant 200 N/m is stretched by 0.05 m. Calculate the force that stretches it.",
+    "topic": "Elasticity"
+  },
+  {
+    "answer": 0,
+    "explanation": "E = 1/2 k e^2 = 0.5 x 100 x 0.01 = 0.5 J.",
+    "id": "phy-097",
+    "options": [
+      "0.5 J",
+      "1 J",
+      "5 J",
+      "10 J"
+    ],
+    "question": "The elastic potential energy stored in a spring of force constant 100 N/m stretched by 0.1 m is",
+    "topic": "Elasticity"
+  },
+  {
+    "answer": 1,
+    "explanation": "e = FL/(AE) = (80 x 4)/(2 x 10^-6 x 2 x 10^11) = 320/400000 = 8 x 10^-4 m = 0.8 mm.",
+    "id": "phy-098",
+    "options": [
+      "0.4 mm",
+      "0.8 mm",
+      "1.6 mm",
+      "8 mm"
+    ],
+    "question": "A wire of length 4 m and cross-sectional area 2 x 10^-6 m^2 is stretched by a force of 80 N. If Young's modulus of the material is 2 x 10^11 N/m^2, calculate the extension of the wire.",
+    "topic": "Elasticity"
+  },
+  {
+    "answer": 2,
+    "explanation": "Beyond the elastic limit the deformation becomes permanent, so the material does not return to its original shape when the force is removed.",
+    "id": "phy-099",
+    "options": [
+      "returns fully to its original length when the force is removed",
+      "still obeys Hooke's law",
+      "does not return to its original shape",
+      "has a constant Young's modulus"
+    ],
+    "question": "Beyond the elastic limit, a material",
+    "topic": "Elasticity"
+  },
+  {
+    "answer": 3,
+    "explanation": "k = F/e = 20/0.04 = 500 N/m, so F = ke = 500 x 0.1 = 50 N.",
+    "id": "phy-100",
+    "options": [
+      "30 N",
+      "40 N",
+      "80 N",
+      "50 N"
+    ],
+    "question": "A force of 20 N produces an extension of 0.04 m in a spring. What force produces an extension of 0.1 m in the same spring?",
+    "topic": "Elasticity"
+  },
+  {
+    "answer": 0,
+    "explanation": "Q = mL = 0.2 x 2.26 x 10^6 = 4.52 x 10^5 J.",
+    "id": "phy-101",
+    "options": [
+      "4.52 x 10^5 J",
+      "1.13 x 10^5 J",
+      "2.26 x 10^5 J",
+      "9.04 x 10^5 J"
+    ],
+    "question": "Calculate the heat required to vapourise 0.2 kg of water at 100 degrees C. Specific latent heat of vapourisation of water = 2.26 x 10^6 J/kg.",
+    "topic": "Change of State"
+  },
+  {
+    "answer": 1,
+    "explanation": "A liquid boils when its saturated vapour pressure equals the pressure above it, so a lower pressure means a lower boiling point.",
+    "id": "phy-102",
+    "options": [
+      "atmospheric pressure increases",
+      "atmospheric pressure decreases",
+      "water is pure",
+      "container is covered"
+    ],
+    "question": "The boiling point of water decreases when the",
+    "topic": "Change of State"
+  },
+  {
+    "answer": 2,
+    "explanation": "Q = mL = 0.1 x 3.36 x 10^5 = 3.36 x 10^4 J.",
+    "id": "phy-103",
+    "options": [
+      "3.36 x 10^3 J",
+      "3.36 x 10^6 J",
+      "3.36 x 10^4 J",
+      "3.36 x 10^5 J"
+    ],
+    "question": "A block of ice of mass 0.1 kg at 0 degrees C is melted completely. How much heat is needed? Specific latent heat of fusion of ice = 3.36 x 10^5 J/kg.",
+    "topic": "Change of State"
+  },
+  {
+    "answer": 3,
+    "explanation": "Evaporation happens at the surface of a liquid at any temperature, unlike boiling, which happens at one fixed temperature.",
+    "id": "phy-104",
+    "options": [
+      "only at the boiling point",
+      "only at 0 degrees C",
+      "only in a vacuum",
+      "at all temperatures"
+    ],
+    "question": "Evaporation takes place",
+    "topic": "Change of State"
+  },
+  {
+    "answer": 0,
+    "explanation": "Evaporation takes latent heat from the surroundings, producing a cooling effect; condensation and freezing release heat.",
+    "id": "phy-105",
+    "options": [
+      "Evaporation",
+      "Condensation",
+      "Freezing",
+      "Sublimation of a solid into a gas in a closed vessel"
+    ],
+    "question": "Which of the following cools the surroundings?",
+    "topic": "Change of State"
+  },
+  {
+    "answer": 1,
+    "explanation": "Wavelength = v/f = 340/170 = 2 m.",
+    "id": "phy-106",
+    "options": [
+      "0.5 m",
+      "2 m",
+      "57800 m",
+      "510 m"
+    ],
+    "question": "The speed of sound in air is 340 m/s. A sound of frequency 170 Hz has a wavelength of",
+    "topic": "Propagation of Sound Waves"
+  },
+  {
+    "answer": 2,
+    "explanation": "Sound is a mechanical wave: it needs particles of a medium to vibrate, and a vacuum has none.",
+    "id": "phy-107",
+    "options": [
+      "it travels too fast",
+      "it is absorbed by glass",
+      "there are no particles to vibrate",
+      "its frequency is too low"
+    ],
+    "question": "Sound cannot travel through a vacuum because",
+    "topic": "Propagation of Sound Waves"
+  },
+  {
+    "answer": 3,
+    "explanation": "The sound travels to the cliff and back: t = 2d/v = (2 x 170)/340 = 1 s.",
+    "id": "phy-108",
+    "options": [
+      "0.5 s",
+      "2 s",
+      "0.25 s",
+      "1 s"
+    ],
+    "question": "A man stands 170 m from a cliff and claps his hands. If the speed of sound in air is 340 m/s, the echo is heard after",
+    "topic": "Propagation of Sound Waves"
+  },
+  {
+    "answer": 0,
+    "explanation": "The speed of sound in a gas rises with temperature; at constant temperature it does not change with pressure.",
+    "id": "phy-109",
+    "options": [
+      "temperature rises",
+      "pressure falls at constant temperature",
+      "density increases at constant temperature",
+      "air becomes still"
+    ],
+    "question": "The speed of sound in air increases when the",
+    "topic": "Propagation of Sound Waves"
+  },
+  {
+    "answer": 1,
+    "explanation": "Wavelength = v/f = 1500/500 = 3 m.",
+    "id": "phy-110",
+    "options": [
+      "0.33 m",
+      "3 m",
+      "750 m",
+      "30 m"
+    ],
+    "question": "A sound wave of frequency 500 Hz travels in a medium at a speed of 1500 m/s. Calculate its wavelength.",
+    "topic": "Propagation of Sound Waves"
+  },
+  {
+    "answer": 2,
+    "explanation": "Loudness is determined by the amplitude of the vibration: a larger amplitude gives a louder sound.",
+    "id": "phy-111",
+    "options": [
+      "frequency",
+      "wavelength",
+      "amplitude",
+      "speed"
+    ],
+    "question": "The loudness of a sound depends on its",
+    "topic": "Characteristics of Sound Waves"
+  },
+  {
+    "answer": 3,
+    "explanation": "Period T = 1/f = 1/440 = 2.27 x 10^-3 s.",
+    "id": "phy-112",
+    "options": [
+      "440 s",
+      "0.44 s",
+      "2.27 s",
+      "2.27 x 10^-3 s"
+    ],
+    "question": "A note of frequency 440 Hz is sounded. Calculate its period.",
+    "topic": "Characteristics of Sound Waves"
+  },
+  {
+    "answer": 0,
+    "explanation": "For a closed pipe the first overtone is the third harmonic, whose wavelength is 4L/3 = (4 x 0.25)/3 = 0.33 m.",
+    "id": "phy-113",
+    "options": [
+      "0.33 m",
+      "1 m",
+      "0.5 m",
+      "0.75 m"
+    ],
+    "question": "The first overtone of a closed pipe of length 0.25 m has a wavelength of",
+    "topic": "Characteristics of Sound Waves"
+  },
+  {
+    "answer": 1,
+    "explanation": "Beat frequency = difference of the two frequencies = 260 - 256 = 4 Hz.",
+    "id": "phy-114",
+    "options": [
+      "516 Hz",
+      "4 Hz",
+      "2 Hz",
+      "8 Hz"
+    ],
+    "question": "Two notes of frequencies 256 Hz and 260 Hz are sounded together. Calculate the beat frequency.",
+    "topic": "Characteristics of Sound Waves"
+  },
+  {
+    "answer": 2,
+    "explanation": "Timbre (quality) comes from the overtones present with the fundamental note; notes of the same pitch from different instruments sound different because their overtones differ.",
+    "id": "phy-115",
+    "options": [
+      "its amplitude",
+      "its frequency",
+      "the number and strength of its overtones",
+      "its speed in air"
+    ],
+    "question": "The quality (timbre) of a musical note is determined by",
+    "topic": "Characteristics of Sound Waves"
+  },
+  {
+    "answer": 3,
+    "explanation": "Violet light is refracted most because it has the shortest wavelength and the lowest speed in glass; red is refracted least.",
+    "id": "phy-116",
+    "options": [
+      "Red",
+      "Yellow",
+      "Green",
+      "Violet"
+    ],
+    "question": "Which colour of light is deviated most by a glass prism?",
+    "topic": "Dispersion of Light and Colours"
+  },
+  {
+    "answer": 0,
+    "explanation": "v = c/n = (3 x 10^8)/1.5 = 2 x 10^8 m/s.",
+    "id": "phy-117",
+    "options": [
+      "2 x 10^8 m/s",
+      "4.5 x 10^8 m/s",
+      "1.5 x 10^8 m/s",
+      "3 x 10^8 m/s"
+    ],
+    "question": "The speed of light in a medium of refractive index 1.5 is about",
+    "topic": "Dispersion of Light and Colours"
+  },
+  {
+    "answer": 1,
+    "explanation": "Sunlight is dispersed into its colours as it enters a raindrop, totally internally reflected at the back of the drop, and dispersed again as it leaves.",
+    "id": "phy-118",
+    "options": [
+      "reflection only",
+      "dispersion and total internal reflection in raindrops",
+      "diffraction by clouds",
+      "scattering by dust"
+    ],
+    "question": "A rainbow is formed by",
+    "topic": "Dispersion of Light and Colours"
+  },
+  {
+    "answer": 2,
+    "explanation": "The primary colours of light are red, green and blue; yellow is a secondary colour made by mixing red and green light.",
+    "id": "phy-119",
+    "options": [
+      "Red",
+      "Green",
+      "Yellow",
+      "Blue"
+    ],
+    "question": "Which of the following is NOT a primary colour of light?",
+    "topic": "Dispersion of Light and Colours"
+  },
+  {
+    "answer": 3,
+    "explanation": "f = c/lambda = (3 x 10^8)/(700 x 10^-9) = 4.3 x 10^14 Hz.",
+    "id": "phy-120",
+    "options": [
+      "2.1 x 10^14 Hz",
+      "4.3 x 10^15 Hz",
+      "2.3 x 10^-7 Hz",
+      "4.3 x 10^14 Hz"
+    ],
+    "question": "The wavelength of red light in a vacuum is about 700 nm. Calculate its frequency.",
+    "topic": "Dispersion of Light and Colours"
+  },
+  {
+    "answer": 0,
+    "explanation": "At the cathode, positive ions gain electrons and are discharged; gaining electrons is reduction.",
+    "id": "phy-121",
+    "options": [
+      "reduction takes place",
+      "oxidation takes place",
+      "a gas is always evolved",
+      "the anode dissolves"
+    ],
+    "question": "In electrolysis, the cathode is the electrode at which",
+    "topic": "Conduction of Electricity Through Liquids and Gases"
+  },
+  {
+    "answer": 1,
+    "explanation": "Q = It = 2 x (5 x 60) = 2 x 300 = 600 C.",
+    "id": "phy-122",
+    "options": [
+      "10 C",
+      "600 C",
+      "150 C",
+      "60 C"
+    ],
+    "question": "A current of 2 A flows through an electrolyte for 5 minutes. Calculate the quantity of charge passed.",
+    "topic": "Conduction of Electricity Through Liquids and Gases"
+  },
+  {
+    "answer": 2,
+    "explanation": "Lead(II) bromide is an ionic solid: its ions are fixed in the solid but free to move when molten, so it conducts only when molten.",
+    "id": "phy-123",
+    "options": [
+      "Copper",
+      "Graphite",
+      "Lead(II) bromide",
+      "Diamond"
+    ],
+    "question": "Which of the following conducts electricity in the molten state but not in the solid state?",
+    "topic": "Conduction of Electricity Through Liquids and Gases"
+  },
+  {
+    "answer": 3,
+    "explanation": "The electrochemical equivalent is the mass of a substance liberated by 1 coulomb of charge passing through the electrolyte.",
+    "id": "phy-124",
+    "options": [
+      "a current of 1 A for 1 hour",
+      "a potential difference of 1 V for 1 second",
+      "a current of 10 A",
+      "the passage of 1 coulomb of charge"
+    ],
+    "question": "The electrochemical equivalent of a substance is the mass liberated by",
+    "topic": "Conduction of Electricity Through Liquids and Gases"
+  },
+  {
+    "answer": 0,
+    "explanation": "The high voltage ionises the gas, producing free electrons and ions that carry the current, and the discharge glows.",
+    "id": "phy-125",
+    "options": [
+      "it becomes ionised and conducts",
+      "it is heated to white heat",
+      "it reacts with the electrodes",
+      "it becomes a liquid"
+    ],
+    "question": "A discharge tube glows when a high voltage is applied across it because the gas",
+    "topic": "Conduction of Electricity Through Liquids and Gases"
+  },
+  {
+    "answer": 1,
+    "explanation": "Retardation = (20 - 0)/4 = 5 m/s^2.",
+    "id": "phy-126",
+    "options": [
+      "80 m/s^2",
+      "5 m/s^2",
+      "4 m/s^2",
+      "16 m/s^2"
+    ],
+    "question": "A body moving at 20 m/s is brought to rest in 4 s with uniform retardation. Calculate the retardation.",
+    "topic": "Motion"
+  },
+  {
+    "answer": 2,
+    "explanation": "Total distance = 120 + 60 = 180 km; total time = 2 + 1 = 3 h; average speed = 180/3 = 60 km/h.",
+    "id": "phy-127",
+    "options": [
+      "90 km/h",
+      "120 km/h",
+      "60 km/h",
+      "180 km/h"
+    ],
+    "question": "A train travels 120 km in 2 hours and then 60 km in 1 hour. Calculate its average speed.",
+    "topic": "Motion"
+  },
+  {
+    "answer": 3,
+    "explanation": "At the maximum height v = 0, so h = u^2/(2g) = 900/20 = 45 m.",
+    "id": "phy-128",
+    "options": [
+      "90 m",
+      "60 m",
+      "30 m",
+      "45 m"
+    ],
+    "question": "A ball is thrown vertically upward with a velocity of 30 m/s. Calculate the maximum height reached. Take g = 10 m/s^2.",
+    "topic": "Motion"
+  },
+  {
+    "answer": 0,
+    "explanation": "The gradient of a velocity-time graph is change in velocity over time, which is acceleration; the area under it is displacement.",
+    "id": "phy-129",
+    "options": [
+      "acceleration",
+      "displacement",
+      "distance",
+      "speed"
+    ],
+    "question": "The slope of a velocity-time graph gives the",
+    "topic": "Motion"
+  },
+  {
+    "answer": 1,
+    "explanation": "s = ut + 1/2 a t^2 = (15 x 4) + (0.5 x 3 x 16) = 60 + 24 = 84 m.",
+    "id": "phy-130",
+    "options": [
+      "60 m",
+      "84 m",
+      "72 m",
+      "108 m"
+    ],
+    "question": "A car moving at 15 m/s accelerates uniformly at 3 m/s^2 for 4 s. Calculate the distance covered.",
+    "topic": "Motion"
+  },
+  {
+    "answer": 2,
+    "explanation": "Work = mgh = 5 x 10 x 4 = 200 J.",
+    "id": "phy-131",
+    "options": [
+      "20 J",
+      "100 J",
+      "200 J",
+      "800 J"
+    ],
+    "question": "A body of mass 5 kg is lifted through a vertical height of 4 m. Calculate the work done against gravity. Take g = 10 m/s^2.",
+    "topic": "Work, Energy and Power"
+  },
+  {
+    "answer": 3,
+    "explanation": "Kinetic energy = 1/2 m v^2 = 0.5 x 2 x 9 = 9 J.",
+    "id": "phy-132",
+    "options": [
+      "6 J",
+      "18 J",
+      "3 J",
+      "9 J"
+    ],
+    "question": "A ball of mass 2 kg moving with a velocity of 3 m/s has a kinetic energy of",
+    "topic": "Work, Energy and Power"
+  },
+  {
+    "answer": 0,
+    "explanation": "Power = work/time = mgh/t = (100 x 10 x 10)/20 = 500 W.",
+    "id": "phy-133",
+    "options": [
+      "500 W",
+      "50 W",
+      "1000 W",
+      "200 W"
+    ],
+    "question": "A motor lifts 100 kg of water through a height of 10 m in 20 s. Calculate its power output. Take g = 10 m/s^2.",
+    "topic": "Work, Energy and Power"
+  },
+  {
+    "answer": 1,
+    "explanation": "Elastic potential energy is the energy stored in a stretched or compressed spring; kinetic, sound and light energy are not potential energy.",
+    "id": "phy-134",
+    "options": [
+      "Kinetic energy",
+      "Elastic potential energy",
+      "Sound energy",
+      "Light energy"
+    ],
+    "question": "Which of the following is a form of potential energy?",
+    "topic": "Work, Energy and Power"
+  },
+  {
+    "answer": 2,
+    "explanation": "Work = Fd cos theta = 50 x 10 x cos 60 degrees = 500 x 0.5 = 250 J.",
+    "id": "phy-135",
+    "options": [
+      "500 J",
+      "433 J",
+      "250 J",
+      "50 J"
+    ],
+    "question": "A force of 50 N acts at 60 degrees to the direction of motion and moves a body through 10 m. Calculate the work done.",
+    "topic": "Work, Energy and Power"
+  },
+  {
+    "answer": 3,
+    "explanation": "Mechanical advantage = efficiency x velocity ratio = 0.75 x 4 = 3.",
+    "id": "phy-136",
+    "options": [
+      "5.33",
+      "1.5",
+      "4",
+      "3"
+    ],
+    "question": "A pulley system has a velocity ratio of 4 and an efficiency of 75%. Calculate its mechanical advantage.",
+    "topic": "Simple Machines"
+  },
+  {
+    "answer": 0,
+    "explanation": "Velocity ratio = length/height = 5/2 = 2.5.",
+    "id": "phy-137",
+    "options": [
+      "2.5",
+      "0.4",
+      "10",
+      "7"
+    ],
+    "question": "The velocity ratio of an inclined plane of length 5 m and height 2 m is",
+    "topic": "Simple Machines"
+  },
+  {
+    "answer": 1,
+    "explanation": "Velocity ratio = 2 x pi x R/pitch = (2 x 3.14 x 40)/0.5 = 502.7, about 503.",
+    "id": "phy-138",
+    "options": [
+      "80",
+      "503",
+      "251",
+      "1006"
+    ],
+    "question": "A screw jack has a pitch of 0.5 cm and a handle of length 40 cm. Calculate its velocity ratio. Take pi = 3.14.",
+    "topic": "Simple Machines"
+  },
+  {
+    "answer": 2,
+    "explanation": "Friction always wastes part of the work put in as heat, so the useful work out is always less than the work in and efficiency is always below 100%.",
+    "id": "phy-139",
+    "options": [
+      "the load is always greater than the effort",
+      "the velocity ratio is fixed",
+      "some of the work input is always lost to friction",
+      "machines are made of metal"
+    ],
+    "question": "The efficiency of a machine can never exceed 100% because",
+    "topic": "Simple Machines"
+  },
+  {
+    "answer": 3,
+    "explanation": "Velocity ratio = radius of wheel/radius of axle = 30/5 = 6.",
+    "id": "phy-140",
+    "options": [
+      "0.17",
+      "150",
+      "35",
+      "6"
+    ],
+    "question": "A wheel and axle has a wheel radius of 30 cm and an axle radius of 5 cm. Calculate its velocity ratio.",
+    "topic": "Simple Machines"
+  },
+  {
+    "answer": 0,
+    "explanation": "Pressure = force/area = 60/0.5 = 120 Pa.",
+    "id": "phy-141",
+    "options": [
+      "120 Pa",
+      "30 Pa",
+      "60 Pa",
+      "12 Pa"
+    ],
+    "question": "A force of 60 N acts on an area of 0.5 m^2. Calculate the pressure exerted.",
+    "topic": "Pressure"
+  },
+  {
+    "answer": 1,
+    "explanation": "Pressure in a liquid at a depth h is rho g h, so it increases with depth and does not depend on the shape or volume of the container.",
+    "id": "phy-142",
+    "options": [
+      "surface area",
+      "depth",
+      "volume of the container",
+      "temperature only"
+    ],
+    "question": "The pressure in a liquid increases with",
+    "topic": "Pressure"
+  },
+  {
+    "answer": 2,
+    "explanation": "By Pascal's principle, F2 = F1 x (A2/A1) = 20 x (0.5/0.01) = 20 x 50 = 1000 N.",
+    "id": "phy-143",
+    "options": [
+      "200 N",
+      "500 N",
+      "1000 N",
+      "50 N"
+    ],
+    "question": "A hydraulic press has pistons of areas 0.01 m^2 and 0.5 m^2. A force of 20 N is applied to the small piston. Calculate the force on the large piston.",
+    "topic": "Pressure"
+  },
+  {
+    "answer": 3,
+    "explanation": "A barometer measures atmospheric pressure; a manometer measures the pressure of an enclosed gas.",
+    "id": "phy-144",
+    "options": [
+      "manometer",
+      "hydrometer",
+      "thermometer",
+      "barometer"
+    ],
+    "question": "Atmospheric pressure is measured with a",
+    "topic": "Pressure"
+  },
+  {
+    "answer": 0,
+    "explanation": "P = rho g h = 13600 x 10 x 0.76 = 103360 Pa = 1.03 x 10^5 Pa.",
+    "id": "phy-145",
+    "options": [
+      "1.03 x 10^5 Pa",
+      "1.03 x 10^4 Pa",
+      "7.6 x 10^4 Pa",
+      "1.36 x 10^6 Pa"
+    ],
+    "question": "The pressure at the base of a column of mercury 0.76 m high is (density of mercury = 13600 kg/m^3, g = 10 m/s^2)",
+    "topic": "Pressure"
+  },
+  {
+    "answer": 1,
+    "explanation": "Q = mc x change in T = 0.5 x 400 x 60 = 12000 J.",
+    "id": "phy-146",
+    "options": [
+      "1200 J",
+      "12000 J",
+      "120000 J",
+      "24000 J"
+    ],
+    "question": "How much heat is needed to raise the temperature of 0.5 kg of copper from 20 degrees C to 80 degrees C? Specific heat capacity of copper = 400 J/kg K.",
+    "topic": "Quantity of Heat"
+  },
+  {
+    "answer": 2,
+    "explanation": "Heat needed Q = mc x change in T = 2 x 4200 x 21 = 176400 J. Time = Q/power = 176400/500 = 353 s.",
+    "id": "phy-147",
+    "options": [
+      "42 s",
+      "176 s",
+      "353 s",
+      "840 s"
+    ],
+    "question": "A 500 W heater is used to heat 2 kg of water. How long will it take to raise the temperature of the water by 21 K? Specific heat capacity of water = 4200 J/kg K.",
+    "topic": "Quantity of Heat"
+  },
+  {
+    "answer": 3,
+    "explanation": "Heat capacity is the heat needed to raise the whole body by 1 K, and it equals mass x specific heat capacity.",
+    "id": "phy-148",
+    "options": [
+      "the heat required to raise 1 kg of it by 1 K",
+      "the heat required to melt it",
+      "the heat required to raise it by 100 K",
+      "the heat required to raise its temperature by 1 K"
+    ],
+    "question": "The heat capacity of a body is",
+    "topic": "Quantity of Heat"
+  },
+  {
+    "answer": 0,
+    "explanation": "Heat lost by the hot water = heat gained by the cold water, so the final temperature is (50 x 80 + 50 x 20)/100 = 50 degrees C.",
+    "id": "phy-149",
+    "options": [
+      "50 degrees C",
+      "60 degrees C",
+      "40 degrees C",
+      "30 degrees C"
+    ],
+    "question": "50 g of water at 80 degrees C is mixed with 50 g of water at 20 degrees C. Calculate the final temperature of the mixture.",
+    "topic": "Quantity of Heat"
+  },
+  {
+    "answer": 1,
+    "explanation": "Heat capacity = mass x specific heat capacity = 2 x 900 = 1800 J/K.",
+    "id": "phy-150",
+    "options": [
+      "450 J/K",
+      "1800 J/K",
+      "900 J/K",
+      "3600 J/K"
+    ],
+    "question": "The specific heat capacity of aluminium is 900 J/kg K. Calculate the heat capacity of a 2 kg block of aluminium.",
+    "topic": "Quantity of Heat"
+  },
+  {
+    "answer": 2,
+    "explanation": "At constant pressure, V2 = V1 x (T2/T1) = 2 x (600/300) = 4 m^3.",
+    "id": "phy-151",
+    "options": [
+      "1 m^3",
+      "2 m^3",
+      "4 m^3",
+      "6 m^3"
+    ],
+    "question": "A gas occupies 2 m^3 at 300 K. At constant pressure, what is its volume at 600 K?",
+    "topic": "Gas Laws"
+  },
+  {
+    "answer": 3,
+    "explanation": "At constant volume, pressure is directly proportional to absolute temperature (pressure law).",
+    "id": "phy-152",
+    "options": [
+      "mass",
+      "volume",
+      "density",
+      "absolute temperature"
+    ],
+    "question": "At constant volume, the pressure of a fixed mass of gas is directly proportional to its",
+    "topic": "Gas Laws"
+  },
+  {
+    "answer": 0,
+    "explanation": "Convert to kelvin: T1 = 300 K and T2 = 400 K. At constant pressure, V2 = 3 x (400/300) = 4 m^3.",
+    "id": "phy-153",
+    "options": [
+      "4 m^3",
+      "9 m^3",
+      "12 m^3",
+      "3 m^3"
+    ],
+    "question": "A gas at 27 degrees C has a volume of 3 m^3. At constant pressure, what is its volume at 127 degrees C?",
+    "topic": "Gas Laws"
+  },
+  {
+    "answer": 1,
+    "explanation": "For a fixed mass of gas, P1V1/T1 = P2V2/T2 combines Boyle's law and Charles' law.",
+    "id": "phy-154",
+    "options": [
+      "P1V1 = P2V2",
+      "P1V1/T1 = P2V2/T2",
+      "PV = constant",
+      "V/T = constant"
+    ],
+    "question": "Which equation relates the pressure, volume and temperature of a fixed mass of gas?",
+    "topic": "Gas Laws"
+  },
+  {
+    "answer": 2,
+    "explanation": "At constant volume, P2 = P1 x (T2/T1) = 100 x (600/300) = 200 kPa.",
+    "id": "phy-155",
+    "options": [
+      "50 kPa",
+      "150 kPa",
+      "200 kPa",
+      "300 kPa"
+    ],
+    "question": "A fixed mass of gas at 100 kPa and 300 K is heated to 600 K at constant volume. Calculate the new pressure.",
+    "topic": "Gas Laws"
+  },
+  {
+    "answer": 3,
+    "explanation": "Period T = 1/f = 1/20 = 0.05 s.",
+    "id": "phy-156",
+    "options": [
+      "20 s",
+      "0.2 s",
+      "0.5 s",
+      "0.05 s"
+    ],
+    "question": "A wave of frequency 20 Hz has a period of",
+    "topic": "Waves"
+  },
+  {
+    "answer": 0,
+    "explanation": "v = f x wavelength = 25 x 0.4 = 10 m/s.",
+    "id": "phy-157",
+    "options": [
+      "10 m/s",
+      "62.5 m/s",
+      "0.016 m/s",
+      "100 m/s"
+    ],
+    "question": "The distance between two successive crests of a wave is 0.4 m and its frequency is 25 Hz. Calculate the wave speed.",
+    "topic": "Waves"
+  },
+  {
+    "answer": 1,
+    "explanation": "In a wave on a stretched string the particles vibrate at right angles to the direction of travel, so it is transverse; sound is longitudinal.",
+    "id": "phy-158",
+    "options": [
+      "Sound in air",
+      "A wave on a stretched string",
+      "A compression wave in a spring",
+      "An ultrasound wave in water"
+    ],
+    "question": "Which of the following is a transverse wave?",
+    "topic": "Waves"
+  },
+  {
+    "answer": 2,
+    "explanation": "Amplitude is the maximum displacement of a particle from its rest position.",
+    "id": "phy-159",
+    "options": [
+      "distance between two crests",
+      "number of waves per second",
+      "maximum displacement from the rest position",
+      "distance travelled in one second"
+    ],
+    "question": "The amplitude of a wave is the",
+    "topic": "Waves"
+  },
+  {
+    "answer": 3,
+    "explanation": "Frequency f = 10/2 = 5 Hz, so speed v = f x wavelength = 5 x 0.05 = 0.25 m/s.",
+    "id": "phy-160",
+    "options": [
+      "1 m/s",
+      "0.1 m/s",
+      "2.5 m/s",
+      "0.25 m/s"
+    ],
+    "question": "A ripple tank produces 10 waves in 2 s. If the wavelength of the waves is 0.05 m, calculate the speed of the waves.",
+    "topic": "Waves"
+  },
+  {
+    "answer": 0,
+    "explanation": "The image forms as far behind the mirror as the object is in front, so the object-image distance is 15 + 15 = 30 cm.",
+    "id": "phy-161",
+    "options": [
+      "30 cm",
+      "15 cm",
+      "7.5 cm",
+      "45 cm"
+    ],
+    "question": "An object is placed 15 cm in front of a plane mirror. How far is the image from the object?",
+    "topic": "Reflection of Light at Plane and Curved Surfaces"
+  },
+  {
+    "answer": 1,
+    "explanation": "Focal length = radius of curvature/2 = 20/2 = 10 cm.",
+    "id": "phy-162",
+    "options": [
+      "40 cm",
+      "10 cm",
+      "20 cm",
+      "5 cm"
+    ],
+    "question": "A concave mirror has a radius of curvature of 20 cm. Calculate its focal length.",
+    "topic": "Reflection of Light at Plane and Curved Surfaces"
+  },
+  {
+    "answer": 2,
+    "explanation": "At the centre of curvature, the image is formed at the same place as the object: real, inverted and the same size.",
+    "id": "phy-163",
+    "options": [
+      "virtual and magnified",
+      "real and diminished",
+      "real, inverted and the same size",
+      "virtual and diminished"
+    ],
+    "question": "An object is placed at the centre of curvature of a concave mirror. The image formed is",
+    "topic": "Reflection of Light at Plane and Curved Surfaces"
+  },
+  {
+    "answer": 3,
+    "explanation": "A convex mirror diverges light, giving a smaller, upright image over a wide area, so the driver sees more of the road behind.",
+    "id": "phy-164",
+    "options": [
+      "it magnifies the image",
+      "it forms a real image",
+      "it gives an inverted image",
+      "it gives a wide field of view"
+    ],
+    "question": "A convex mirror is used as a driving mirror because it",
+    "topic": "Reflection of Light at Plane and Curved Surfaces"
+  },
+  {
+    "answer": 0,
+    "explanation": "1/v = 1/f - 1/u = 1/6 - 1/12 = 1/12, so v = 12 cm. Magnification m = v/u = 12/12 = 1.",
+    "id": "phy-165",
+    "options": [
+      "1",
+      "0.5",
+      "2",
+      "6"
+    ],
+    "question": "An object 6 cm tall is placed 12 cm in front of a concave mirror of focal length 6 cm. Calculate the magnification of the image.",
+    "topic": "Reflection of Light at Plane and Curved Surfaces"
+  },
+  {
+    "answer": 1,
+    "explanation": "sin c = 1/n = 1/1.33 = 0.752, so the critical angle c is about 49 degrees.",
+    "id": "phy-166",
+    "options": [
+      "41 degrees",
+      "49 degrees",
+      "33 degrees",
+      "90 degrees"
+    ],
+    "question": "A ray of light passes from water of refractive index 1.33 into air. Calculate the critical angle.",
+    "topic": "Refraction of Light Through Plane and Curved Surfaces"
+  },
+  {
+    "answer": 2,
+    "explanation": "Refractive index = real depth/apparent depth = 2/1.5 = 1.33.",
+    "id": "phy-167",
+    "options": [
+      "0.75",
+      "3",
+      "1.33",
+      "2.67"
+    ],
+    "question": "The apparent depth of a pool of real depth 2 m is 1.5 m. Calculate the refractive index of the water.",
+    "topic": "Refraction of Light Through Plane and Curved Surfaces"
+  },
+  {
+    "answer": 3,
+    "explanation": "Total internal reflection happens only when light travels from a denser medium to a less dense medium at an angle of incidence greater than the critical angle.",
+    "id": "phy-168",
+    "options": [
+      "air to glass",
+      "a less dense medium to a denser medium",
+      "a vacuum to air",
+      "a denser medium to a less dense medium at an angle greater than the critical angle"
+    ],
+    "question": "Total internal reflection occurs when light travels from",
+    "topic": "Refraction of Light Through Plane and Curved Surfaces"
+  },
+  {
+    "answer": 0,
+    "explanation": "Power = 1/f = 1/(-0.25) = -4 dioptres; the negative sign shows it is a diverging lens.",
+    "id": "phy-169",
+    "options": [
+      "-4 dioptres",
+      "4 dioptres",
+      "-0.25 dioptres",
+      "0.25 dioptres"
+    ],
+    "question": "A lens has a focal length of -0.25 m. Calculate its power.",
+    "topic": "Refraction of Light Through Plane and Curved Surfaces"
+  },
+  {
+    "answer": 1,
+    "explanation": "1/v = 1/f - 1/u = 1/10 - 1/30 = 2/30, so v = 15 cm.",
+    "id": "phy-170",
+    "options": [
+      "7.5 cm",
+      "15 cm",
+      "20 cm",
+      "30 cm"
+    ],
+    "question": "An object is placed 30 cm from a converging lens of focal length 10 cm. Find the image distance.",
+    "topic": "Refraction of Light Through Plane and Curved Surfaces"
+  },
+  {
+    "answer": 2,
+    "explanation": "F = k q1 q2/r^2 = (9 x 10^9 x 4 x 10^-6 x 2 x 10^-6)/0.04 = 0.072/0.04 = 1.8 N.",
+    "id": "phy-171",
+    "options": [
+      "0.18 N",
+      "18 N",
+      "1.8 N",
+      "3.6 N"
+    ],
+    "question": "Two point charges of 4 microC and 2 microC are 0.2 m apart in air. Calculate the force between them. Take k = 9 x 10^9 N m^2/C^2.",
+    "topic": "Electrostatics"
+  },
+  {
+    "answer": 3,
+    "explanation": "E = kQ/r^2 = (9 x 10^9 x 5 x 10^-6)/0.25 = 45000/0.25 = 1.8 x 10^5 N/C.",
+    "id": "phy-172",
+    "options": [
+      "9 x 10^4 N/C",
+      "4.5 x 10^4 N/C",
+      "3.6 x 10^5 N/C",
+      "1.8 x 10^5 N/C"
+    ],
+    "question": "The electric field strength 0.5 m from a point charge of 5 microC is (k = 9 x 10^9 N m^2/C^2)",
+    "topic": "Electrostatics"
+  },
+  {
+    "answer": 0,
+    "explanation": "Work = QV = 2 x 12 = 24 J.",
+    "id": "phy-173",
+    "options": [
+      "24 J",
+      "6 J",
+      "14 J",
+      "10 J"
+    ],
+    "question": "A charge of 2 C is moved through a potential difference of 12 V. Calculate the work done.",
+    "topic": "Electrostatics"
+  },
+  {
+    "answer": 1,
+    "explanation": "Like charges repel each other while unlike charges attract.",
+    "id": "phy-174",
+    "options": [
+      "attract each other",
+      "repel each other",
+      "have no effect on each other",
+      "neutralise each other"
+    ],
+    "question": "Like charges",
+    "topic": "Electrostatics"
+  },
+  {
+    "answer": 2,
+    "explanation": "V = kQ/r = (9 x 10^9 x 1 x 10^-6)/0.1 = 9000/0.1 = 9 x 10^4 V.",
+    "id": "phy-175",
+    "options": [
+      "9 x 10^3 V",
+      "9 x 10^5 V",
+      "9 x 10^4 V",
+      "9 x 10^2 V"
+    ],
+    "question": "The electric potential at a point 0.1 m from a charge of 1 microC is (k = 9 x 10^9 N m^2/C^2)",
+    "topic": "Electrostatics"
+  },
+  {
+    "answer": 3,
+    "explanation": "Energy = power x time = 60 x 5 = 300 Wh = 0.3 kWh.",
+    "id": "phy-176",
+    "options": [
+      "12 Wh",
+      "300 kWh",
+      "0.012 kWh",
+      "0.3 kWh"
+    ],
+    "question": "Calculate the energy consumed by a 60 W bulb in 5 hours.",
+    "topic": "Electrical Energy and Power"
+  },
+  {
+    "answer": 0,
+    "explanation": "Energy = 2 kW x 3 h = 6 kWh. Cost = 6 x 50 kobo = 300 kobo = 3 naira.",
+    "id": "phy-177",
+    "options": [
+      "3 naira",
+      "6 naira",
+      "30 naira",
+      "300 naira"
+    ],
+    "question": "A 240 V, 2 kW heater is used for 3 hours. Calculate the cost of the energy used at 50 kobo per kWh.",
+    "topic": "Electrical Energy and Power"
+  },
+  {
+    "answer": 1,
+    "explanation": "Power can be written as P = IV = I^2 R = V^2/R; IR^2 and V^2 I are not power.",
+    "id": "phy-178",
+    "options": [
+      "V/R only",
+      "I^2 R",
+      "I R^2",
+      "V^2 I"
+    ],
+    "question": "The power dissipated in a resistor can be calculated from",
+    "topic": "Electrical Energy and Power"
+  },
+  {
+    "answer": 2,
+    "explanation": "Heat = I^2 R t = 16 x 3 x 10 = 480 J.",
+    "id": "phy-179",
+    "options": [
+      "120 J",
+      "360 J",
+      "480 J",
+      "1200 J"
+    ],
+    "question": "A current of 4 A flows through a 3 ohm resistor. Calculate the heat produced in 10 s.",
+    "topic": "Electrical Energy and Power"
+  },
+  {
+    "answer": 3,
+    "explanation": "I = P/V = 2000/220 = 9.1 A.",
+    "id": "phy-180",
+    "options": [
+      "4.4 A",
+      "0.11 A",
+      "440 A",
+      "9.1 A"
+    ],
+    "question": "An electric kettle rated 2000 W, 220 V is used to boil water. Calculate the current it draws from the supply.",
+    "topic": "Electrical Energy and Power"
   }
 ]

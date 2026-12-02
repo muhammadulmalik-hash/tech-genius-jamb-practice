@@ -1038,5 +1038,1305 @@
     ],
     "answer": 1,
     "explanation": "The atmosphere is about 78% nitrogen and 21% oxygen by volume."
+  },
+  {
+    "id": "che-081",
+    "topic": "Separation of Mixtures and Purification of Chemical Substances",
+    "question": "Which apparatus is used to separate two immiscible liquids?",
+    "options": [
+      "Liebig condenser",
+      "Filter funnel",
+      "Retort",
+      "Separating funnel"
+    ],
+    "answer": 3,
+    "explanation": "A separating funnel lets the denser liquid run off from the tap while the lighter liquid stays above it."
+  },
+  {
+    "id": "che-082",
+    "topic": "Separation of Mixtures and Purification of Chemical Substances",
+    "question": "Fractional distillation separates liquids on the basis of a difference in their",
+    "options": [
+      "melting points",
+      "solubilities",
+      "densities",
+      "boiling points"
+    ],
+    "answer": 3,
+    "explanation": "In fractional distillation the liquid with the lower boiling point boils off first and is condensed separately."
+  },
+  {
+    "id": "che-083",
+    "topic": "Separation of Mixtures and Purification of Chemical Substances",
+    "question": "A mixture of ammonium chloride and sodium chloride can best be separated by",
+    "options": [
+      "sublimation",
+      "crystallisation",
+      "decantation",
+      "filtration"
+    ],
+    "answer": 0,
+    "explanation": "Ammonium chloride sublimes on gentle heating and collects on a cold surface, leaving the sodium chloride behind."
+  },
+  {
+    "id": "che-084",
+    "topic": "Separation of Mixtures and Purification of Chemical Substances",
+    "question": "The purity of a solid can be tested by determining its",
+    "options": [
+      "density",
+      "melting point",
+      "boiling point",
+      "colour"
+    ],
+    "answer": 1,
+    "explanation": "A pure solid melts sharply at a fixed temperature, while an impure solid melts over a range of temperatures."
+  },
+  {
+    "id": "che-085",
+    "topic": "Separation of Mixtures and Purification of Chemical Substances",
+    "question": "Which of the following is used to dry ammonia gas?",
+    "options": [
+      "Calcium chloride",
+      "Fused calcium oxide",
+      "Phosphorus(V) oxide",
+      "Concentrated tetraoxosulphate(VI) acid"
+    ],
+    "answer": 1,
+    "explanation": "Ammonia is a base, so it reacts with acidic drying agents; fused calcium oxide is basic and does not react with it."
+  },
+  {
+    "id": "che-086",
+    "topic": "Separation of Mixtures and Purification of Chemical Substances",
+    "question": "In paper chromatography, a spot travels 4 cm while the solvent front travels 10 cm. The Rf value of the spot is",
+    "options": [
+      "2.5",
+      "4.0",
+      "0.04",
+      "0.4"
+    ],
+    "answer": 3,
+    "explanation": "Rf = distance moved by the spot / distance moved by the solvent front = 4/10 = 0.4."
+  },
+  {
+    "id": "che-087",
+    "topic": "Chemical Combination",
+    "question": "How many atoms are in 0.5 mol of oxygen gas, O2? [Avogadro constant = 6.02 x 10^23]",
+    "options": [
+      "1.20 x 10^24",
+      "6.02 x 10^23",
+      "3.01 x 10^23",
+      "1.51 x 10^23"
+    ],
+    "answer": 1,
+    "explanation": "0.5 mol of O2 contains 0.5 x 6.02 x 10^23 molecules, and each molecule has 2 atoms, giving 6.02 x 10^23 atoms."
+  },
+  {
+    "id": "che-088",
+    "topic": "Chemical Combination",
+    "question": "What is the mass of 2 moles of calcium trioxocarbonate(IV), CaCO3? [Ca = 40, C = 12, O = 16]",
+    "options": [
+      "200 g",
+      "150 g",
+      "100 g",
+      "50 g"
+    ],
+    "answer": 0,
+    "explanation": "The molar mass of CaCO3 is 40 + 12 + 48 = 100 g/mol, so 2 moles weigh 2 x 100 = 200 g."
+  },
+  {
+    "id": "che-089",
+    "topic": "Chemical Combination",
+    "question": "What is the percentage of nitrogen in ammonium trioxonitrate(V), NH4NO3? [N = 14, H = 1, O = 16]",
+    "options": [
+      "35%",
+      "70%",
+      "17.5%",
+      "28%"
+    ],
+    "answer": 0,
+    "explanation": "The molar mass of NH4NO3 is 80 and it contains 28 g of nitrogen, so the percentage is 28/80 x 100 = 35%."
+  },
+  {
+    "id": "che-090",
+    "topic": "Chemical Combination",
+    "question": "What volume of carbon(IV) oxide at s.t.p. is produced when 10 g of CaCO3 reacts with excess dilute hydrochloric acid? [CaCO3 = 100, molar volume = 22.4 dm3]",
+    "options": [
+      "4.48 dm3",
+      "1.12 dm3",
+      "2.24 dm3",
+      "22.4 dm3"
+    ],
+    "answer": 2,
+    "explanation": "10 g of CaCO3 is 0.1 mol and produces 0.1 mol of CO2, which occupies 0.1 x 22.4 = 2.24 dm3 at s.t.p."
+  },
+  {
+    "id": "che-091",
+    "topic": "Chemical Combination",
+    "question": "A compound contains 27.3% carbon and 72.7% oxygen. Its empirical formula is [C = 12, O = 16]",
+    "options": [
+      "C2O",
+      "CO2",
+      "C2O3",
+      "CO"
+    ],
+    "answer": 1,
+    "explanation": "Moles: C = 27.3/12 = 2.28, O = 72.7/16 = 4.54; the ratio is 1:2, so the empirical formula is CO2."
+  },
+  {
+    "id": "che-092",
+    "topic": "Chemical Combination",
+    "question": "According to Gay-Lussac's law, 2 volumes of hydrogen combine with 1 volume of oxygen to form 2 volumes of steam. What volume of steam is formed from 40 cm3 of hydrogen?",
+    "options": [
+      "10 cm3",
+      "80 cm3",
+      "40 cm3",
+      "20 cm3"
+    ],
+    "answer": 2,
+    "explanation": "The volume ratio of hydrogen to steam is 2:2, so 40 cm3 of hydrogen gives 40 cm3 of steam."
+  },
+  {
+    "id": "che-093",
+    "topic": "Kinetic Theory of Matter and Gas Laws",
+    "question": "At constant temperature, if the pressure on a fixed mass of gas is doubled, its volume",
+    "options": [
+      "is quartered",
+      "is halved",
+      "doubles",
+      "is unchanged"
+    ],
+    "answer": 1,
+    "explanation": "By Boyle's law, pressure and volume are inversely proportional at constant temperature, so doubling the pressure halves the volume."
+  },
+  {
+    "id": "che-094",
+    "topic": "Kinetic Theory of Matter and Gas Laws",
+    "question": "A gas occupies 200 cm3 at 27 degrees Celsius. If the pressure is kept constant, what volume will it occupy at 327 degrees Celsius?",
+    "options": [
+      "400 cm3",
+      "800 cm3",
+      "200 cm3",
+      "100 cm3"
+    ],
+    "answer": 0,
+    "explanation": "By Charles' law, V1/T1 = V2/T2, so V2 = 200 x 600/300 = 400 cm3 (temperatures in kelvin: 300 K and 600 K)."
+  },
+  {
+    "id": "che-095",
+    "topic": "Kinetic Theory of Matter and Gas Laws",
+    "question": "Which of the following gases diffuses fastest at the same temperature and pressure?",
+    "options": [
+      "Oxygen",
+      "Nitrogen",
+      "Hydrogen",
+      "Helium"
+    ],
+    "answer": 2,
+    "explanation": "By Graham's law, the rate of diffusion is inversely proportional to the square root of the molar mass; hydrogen is the lightest gas."
+  },
+  {
+    "id": "che-096",
+    "topic": "Kinetic Theory of Matter and Gas Laws",
+    "question": "A gas occupies 500 cm3 at a pressure of 2 atm. What volume will it occupy at 1 atm if the temperature is kept constant?",
+    "options": [
+      "2000 cm3",
+      "250 cm3",
+      "1000 cm3",
+      "500 cm3"
+    ],
+    "answer": 2,
+    "explanation": "By Boyle's law, P1V1 = P2V2, so V2 = 2 x 500/1 = 1000 cm3."
+  },
+  {
+    "id": "che-097",
+    "topic": "Kinetic Theory of Matter and Gas Laws",
+    "question": "The temperature at which the volume of a gas theoretically becomes zero is",
+    "options": [
+      "-273 degrees Celsius",
+      "-100 degrees Celsius",
+      "273 degrees Celsius",
+      "0 degrees Celsius"
+    ],
+    "answer": 0,
+    "explanation": "Absolute zero is -273 degrees Celsius (0 K), the temperature at which the volume of an ideal gas becomes zero."
+  },
+  {
+    "id": "che-098",
+    "topic": "Kinetic Theory of Matter and Gas Laws",
+    "question": "The molar mass of a gas whose vapour density is 14 is",
+    "options": [
+      "14 g/mol",
+      "56 g/mol",
+      "7 g/mol",
+      "28 g/mol"
+    ],
+    "answer": 3,
+    "explanation": "Molar mass = 2 x vapour density = 2 x 14 = 28 g/mol."
+  },
+  {
+    "id": "che-099",
+    "topic": "Atomic Structure and Bonding",
+    "question": "How many electrons are in the iron(II) ion, Fe2+? [Fe = 26]",
+    "options": [
+      "23",
+      "28",
+      "26",
+      "24"
+    ],
+    "answer": 3,
+    "explanation": "A neutral iron atom has 26 electrons; the Fe2+ ion has lost 2 electrons, leaving 24."
+  },
+  {
+    "id": "che-100",
+    "topic": "Atomic Structure and Bonding",
+    "question": "Which subatomic particle has negligible mass and a negative charge?",
+    "options": [
+      "Proton",
+      "Neutron",
+      "Electron",
+      "Alpha particle"
+    ],
+    "answer": 2,
+    "explanation": "The electron carries a negative charge and its mass is about 1/1840 of a proton, so it is negligible."
+  },
+  {
+    "id": "che-101",
+    "topic": "Atomic Structure and Bonding",
+    "question": "Isotopes of the same element differ in their number of",
+    "options": [
+      "protons",
+      "neutrons",
+      "shells",
+      "electrons"
+    ],
+    "answer": 1,
+    "explanation": "Isotopes have the same number of protons but different numbers of neutrons, so they have different mass numbers."
+  },
+  {
+    "id": "che-102",
+    "topic": "Atomic Structure and Bonding",
+    "question": "The type of chemical bond in sodium chloride is",
+    "options": [
+      "covalent",
+      "hydrogen",
+      "metallic",
+      "ionic"
+    ],
+    "answer": 3,
+    "explanation": "Sodium transfers an electron to chlorine, forming Na+ and Cl- ions held together by electrostatic attraction, which is an ionic bond."
+  },
+  {
+    "id": "che-103",
+    "topic": "Atomic Structure and Bonding",
+    "question": "Which of the following molecules contains a double covalent bond?",
+    "options": [
+      "CO2",
+      "CH4",
+      "NH3",
+      "H2"
+    ],
+    "answer": 0,
+    "explanation": "In carbon(IV) oxide, O=C=O, each oxygen atom shares two pairs of electrons with the carbon atom, giving double bonds."
+  },
+  {
+    "id": "che-104",
+    "topic": "Atomic Structure and Bonding",
+    "question": "The electronic configuration of the magnesium ion, Mg2+, is [Mg = 12]",
+    "options": [
+      "2,8,1",
+      "2,7",
+      "2,8,2",
+      "2,8"
+    ],
+    "answer": 3,
+    "explanation": "A magnesium atom is 2,8,2; losing its 2 outer electrons to form Mg2+ leaves the stable octet 2,8."
+  },
+  {
+    "id": "che-105",
+    "topic": "Acids, Bases and Salts",
+    "question": "Which of the following is a dibasic acid?",
+    "options": [
+      "Tetraoxosulphate(VI) acid",
+      "Hydrochloric acid",
+      "Trioxonitrate(V) acid",
+      "Ethanoic acid"
+    ],
+    "answer": 0,
+    "explanation": "Tetraoxosulphate(VI) acid, H2SO4, has two replaceable hydrogen atoms per molecule, so it is dibasic."
+  },
+  {
+    "id": "che-106",
+    "topic": "Acids, Bases and Salts",
+    "question": "The pH of a neutral solution at 25 degrees Celsius is",
+    "options": [
+      "7",
+      "1",
+      "0",
+      "14"
+    ],
+    "answer": 0,
+    "explanation": "At 25 degrees Celsius a neutral solution has equal hydrogen and hydroxide ion concentrations, giving pH 7."
+  },
+  {
+    "id": "che-107",
+    "topic": "Acids, Bases and Salts",
+    "question": "The pOH of a solution whose hydroxide ion concentration is 0.01 mol/dm3 is",
+    "options": [
+      "10",
+      "0.01",
+      "12",
+      "2"
+    ],
+    "answer": 3,
+    "explanation": "pOH = -log[OH-] = -log(0.01) = 2."
+  },
+  {
+    "id": "che-108",
+    "topic": "Acids, Bases and Salts",
+    "question": "Which of the following salts can be prepared by the direct combination of its elements?",
+    "options": [
+      "Sodium trioxonitrate(V)",
+      "Sodium tetraoxosulphate(VI)",
+      "Sodium chloride",
+      "Sodium trioxocarbonate(IV)"
+    ],
+    "answer": 2,
+    "explanation": "Sodium chloride is formed directly when sodium burns in chlorine gas: 2Na + Cl2 -> 2NaCl."
+  },
+  {
+    "id": "che-109",
+    "topic": "Acids, Bases and Salts",
+    "question": "20 cm3 of 0.5 mol/dm3 sodium hydroxide exactly neutralises 25 cm3 of hydrochloric acid. The concentration of the acid is",
+    "options": [
+      "0.5 mol/dm3",
+      "0.4 mol/dm3",
+      "0.2 mol/dm3",
+      "0.8 mol/dm3"
+    ],
+    "answer": 1,
+    "explanation": "Moles of NaOH = 0.5 x 20/1000 = 0.01 mol; the 1:1 reaction gives 0.01 mol of HCl in 25 cm3, so its concentration is 0.01/0.025 = 0.4 mol/dm3."
+  },
+  {
+    "id": "che-110",
+    "topic": "Acids, Bases and Salts",
+    "question": "Which indicator is most suitable for a titration between a weak acid and a strong base?",
+    "options": [
+      "Methyl orange",
+      "Phenolphthalein",
+      "Litmus",
+      "Universal indicator"
+    ],
+    "answer": 1,
+    "explanation": "Phenolphthalein changes colour in the alkaline range (pH 8.3-10), which matches the end point of a weak acid-strong base titration."
+  },
+  {
+    "id": "che-111",
+    "topic": "Oxidation and Reduction",
+    "question": "What is the oxidation number of chromium in K2Cr2O7?",
+    "options": [
+      "+4",
+      "+3",
+      "+2",
+      "+6"
+    ],
+    "answer": 3,
+    "explanation": "2(+1) + 2x + 7(-2) = 0 gives 2x = 12, so the oxidation number of chromium is +6."
+  },
+  {
+    "id": "che-112",
+    "topic": "Oxidation and Reduction",
+    "question": "In the reaction Fe2O3 + 3CO -> 2Fe + 3CO2, the reducing agent is",
+    "options": [
+      "Fe2O3",
+      "CO2",
+      "Fe",
+      "CO"
+    ],
+    "answer": 3,
+    "explanation": "Carbon(II) oxide removes oxygen from iron(III) oxide, so it is oxidised and acts as the reducing agent."
+  },
+  {
+    "id": "che-113",
+    "topic": "Oxidation and Reduction",
+    "question": "Which of the following is a reduction process?",
+    "options": [
+      "Loss of electrons",
+      "Gain of electrons",
+      "Increase in oxidation number",
+      "Loss of hydrogen"
+    ],
+    "answer": 1,
+    "explanation": "Reduction is the gain of electrons by a species; loss of electrons or gain of oxygen is oxidation."
+  },
+  {
+    "id": "che-114",
+    "topic": "Oxidation and Reduction",
+    "question": "What is the oxidation number of nitrogen in nitrogen(IV) oxide, NO2?",
+    "options": [
+      "+4",
+      "-4",
+      "+2",
+      "+5"
+    ],
+    "answer": 0,
+    "explanation": "x + 2(-2) = 0 gives x = +4, so nitrogen has oxidation number +4 in NO2."
+  },
+  {
+    "id": "che-115",
+    "topic": "Oxidation and Reduction",
+    "question": "A substance that causes another substance to lose electrons is called an",
+    "options": [
+      "reducing agent",
+      "catalyst",
+      "oxidising agent",
+      "electrolyte"
+    ],
+    "answer": 2,
+    "explanation": "An oxidising agent accepts electrons from another substance, causing that substance to lose electrons and be oxidised."
+  },
+  {
+    "id": "che-116",
+    "topic": "Oxidation and Reduction",
+    "question": "In the reaction CuO + H2 -> Cu + H2O, copper(II) oxide is the",
+    "options": [
+      "oxidising agent",
+      "catalyst",
+      "dehydrating agent",
+      "reducing agent"
+    ],
+    "answer": 0,
+    "explanation": "Copper(II) oxide loses oxygen to hydrogen, so it is reduced and acts as the oxidising agent."
+  },
+  {
+    "id": "che-117",
+    "topic": "Electrolysis",
+    "question": "During the electrolysis of concentrated sodium chloride solution (brine), the gas liberated at the anode is",
+    "options": [
+      "oxygen",
+      "hydrogen",
+      "chlorine",
+      "sodium"
+    ],
+    "answer": 2,
+    "explanation": "In concentrated brine, chloride ions are discharged at the anode in preference to hydroxide ions, giving chlorine gas."
+  },
+  {
+    "id": "che-118",
+    "topic": "Electrolysis",
+    "question": "What mass of silver is deposited by 9650 C of electricity? [Ag = 108, 1 Faraday = 96500 C]",
+    "options": [
+      "1.08 g",
+      "108 g",
+      "10.8 g",
+      "21.6 g"
+    ],
+    "answer": 2,
+    "explanation": "96500 C deposits 108 g of silver, so 9650 C (0.1 Faraday) deposits 0.1 x 108 = 10.8 g."
+  },
+  {
+    "id": "che-119",
+    "topic": "Electrolysis",
+    "question": "Which of the following is used as the electrolyte in a dry cell?",
+    "options": [
+      "Ammonium chloride paste",
+      "Dilute tetraoxosulphate(VI) acid",
+      "Copper(II) tetraoxosulphate(VI) solution",
+      "Sodium hydroxide solution"
+    ],
+    "answer": 0,
+    "explanation": "A dry cell uses a moist paste of ammonium chloride as its electrolyte."
+  },
+  {
+    "id": "che-120",
+    "topic": "Electrolysis",
+    "question": "In the electrolysis of molten aluminium oxide, aluminium is discharged at the",
+    "options": [
+      "neither electrode",
+      "cathode",
+      "both electrodes",
+      "anode"
+    ],
+    "answer": 1,
+    "explanation": "Aluminium ions, Al3+, are positively charged and move to the cathode, where they gain electrons to form aluminium metal."
+  },
+  {
+    "id": "che-121",
+    "topic": "Electrolysis",
+    "question": "A voltameter is used to measure the",
+    "options": [
+      "resistance",
+      "voltage",
+      "electric current",
+      "quantity of electricity"
+    ],
+    "answer": 3,
+    "explanation": "A voltameter measures the quantity of electricity passed by the mass of substance deposited or gas liberated during electrolysis."
+  },
+  {
+    "id": "che-122",
+    "topic": "Electrolysis",
+    "question": "When a spoon is electroplated with silver, the spoon is made the",
+    "options": [
+      "electrolyte",
+      "cathode",
+      "anode",
+      "salt bridge"
+    ],
+    "answer": 1,
+    "explanation": "The article to be plated is the cathode, so silver ions are discharged onto its surface."
+  },
+  {
+    "id": "che-123",
+    "topic": "Non-Metals and Their Compounds",
+    "question": "Which of the following gases is used to bleach wood pulp?",
+    "options": [
+      "Carbon(IV) oxide",
+      "Oxygen",
+      "Nitrogen",
+      "Chlorine"
+    ],
+    "answer": 3,
+    "explanation": "Chlorine bleaches by oxidation; in water it forms chloric(I) acid, which oxidises coloured materials to colourless ones."
+  },
+  {
+    "id": "che-124",
+    "topic": "Non-Metals and Their Compounds",
+    "question": "The gas evolved when concentrated tetraoxosulphate(VI) acid is added to sodium chloride is",
+    "options": [
+      "Hydrogen",
+      "Chlorine",
+      "Sulphur(IV) oxide",
+      "Hydrogen chloride"
+    ],
+    "answer": 3,
+    "explanation": "Concentrated H2SO4 displaces the more volatile hydrogen chloride from sodium chloride: NaCl + H2SO4 -> NaHSO4 + HCl."
+  },
+  {
+    "id": "che-125",
+    "topic": "Non-Metals and Their Compounds",
+    "question": "Ammonia gas is collected by",
+    "options": [
+      "downward displacement of air",
+      "upward displacement of air",
+      "downward displacement of water",
+      "collection over water"
+    ],
+    "answer": 0,
+    "explanation": "Ammonia is less dense than air and very soluble in water, so it is collected by downward displacement of air."
+  },
+  {
+    "id": "che-126",
+    "topic": "Non-Metals and Their Compounds",
+    "question": "Which of the following oxides is amphoteric?",
+    "options": [
+      "Carbon(IV) oxide",
+      "Sodium oxide",
+      "Sulphur(IV) oxide",
+      "Aluminium oxide"
+    ],
+    "answer": 3,
+    "explanation": "Aluminium oxide reacts with both acids and bases, which makes it amphoteric."
+  },
+  {
+    "id": "che-127",
+    "topic": "Non-Metals and Their Compounds",
+    "question": "The brown gas formed when copper reacts with concentrated trioxonitrate(V) acid is",
+    "options": [
+      "Ammonia",
+      "Nitrogen(IV) oxide",
+      "Dinitrogen(I) oxide",
+      "Nitrogen(II) oxide"
+    ],
+    "answer": 1,
+    "explanation": "Concentrated HNO3 oxidises copper, giving nitrogen(IV) oxide, NO2, which is a brown gas."
+  },
+  {
+    "id": "che-128",
+    "topic": "Non-Metals and Their Compounds",
+    "question": "Sulphur burns in air with a",
+    "options": [
+      "blue flame",
+      "green flame",
+      "yellow flame",
+      "colourless flame"
+    ],
+    "answer": 0,
+    "explanation": "Sulphur burns in air with a pale blue flame, forming sulphur(IV) oxide."
+  },
+  {
+    "id": "che-129",
+    "topic": "Metals and Their Compounds",
+    "question": "Which of the following metals is a liquid at room temperature?",
+    "options": [
+      "Aluminium",
+      "Sodium",
+      "Mercury",
+      "Iron"
+    ],
+    "answer": 2,
+    "explanation": "Mercury is the only metal that is liquid at room temperature."
+  },
+  {
+    "id": "che-130",
+    "topic": "Metals and Their Compounds",
+    "question": "The most abundant metal in the earth's crust is",
+    "options": [
+      "aluminium",
+      "calcium",
+      "sodium",
+      "iron"
+    ],
+    "answer": 0,
+    "explanation": "Aluminium is the most abundant metal in the earth's crust, making up about 8% of it."
+  },
+  {
+    "id": "che-131",
+    "topic": "Metals and Their Compounds",
+    "question": "Which method protects iron from rusting by sacrificial protection?",
+    "options": [
+      "Tin-plating",
+      "Galvanising",
+      "Greasing",
+      "Painting"
+    ],
+    "answer": 1,
+    "explanation": "Galvanising coats iron with zinc; zinc is more reactive and corrodes first, protecting the iron even when the coating is scratched."
+  },
+  {
+    "id": "che-132",
+    "topic": "Metals and Their Compounds",
+    "question": "The ore from which aluminium is extracted is",
+    "options": [
+      "bauxite",
+      "cassiterite",
+      "galena",
+      "haematite"
+    ],
+    "answer": 0,
+    "explanation": "Bauxite is hydrated aluminium oxide, the main ore of aluminium."
+  },
+  {
+    "id": "che-133",
+    "topic": "Metals and Their Compounds",
+    "question": "Which of the following metals reacts violently with cold water?",
+    "options": [
+      "Copper",
+      "Zinc",
+      "Potassium",
+      "Magnesium"
+    ],
+    "answer": 2,
+    "explanation": "Potassium is a very reactive Group I metal; it reacts violently with cold water, giving potassium hydroxide and hydrogen, and the hydrogen catches fire."
+  },
+  {
+    "id": "che-134",
+    "topic": "Metals and Their Compounds",
+    "question": "The colour of the flame test for sodium is",
+    "options": [
+      "brick red",
+      "lilac",
+      "green",
+      "golden yellow"
+    ],
+    "answer": 3,
+    "explanation": "Sodium compounds give a persistent golden yellow colour in a non-luminous flame."
+  },
+  {
+    "id": "che-135",
+    "topic": "Organic Compounds",
+    "question": "The IUPAC name of CH3CH2CH2OH is",
+    "options": [
+      "butanol",
+      "propan-1-ol",
+      "ethanol",
+      "propan-2-ol"
+    ],
+    "answer": 1,
+    "explanation": "The compound has a three-carbon chain with the -OH group on the first carbon, so it is propan-1-ol."
+  },
+  {
+    "id": "che-136",
+    "topic": "Organic Compounds",
+    "question": "Which of the following is an unsaturated hydrocarbon?",
+    "options": [
+      "Methane",
+      "Butane",
+      "Ethene",
+      "Propane"
+    ],
+    "answer": 2,
+    "explanation": "Ethene, C2H4, contains a carbon-carbon double bond, so it is unsaturated; the others are saturated alkanes."
+  },
+  {
+    "id": "che-137",
+    "topic": "Organic Compounds",
+    "question": "The general formula of alkenes is",
+    "options": [
+      "CnH2n+2",
+      "CnH2n",
+      "CnH2n-2",
+      "CnH2n+1"
+    ],
+    "answer": 1,
+    "explanation": "Alkenes have one carbon-carbon double bond, which removes two hydrogen atoms from the alkane formula, giving CnH2n."
+  },
+  {
+    "id": "che-138",
+    "topic": "Organic Compounds",
+    "question": "The products of the complete combustion of methane are",
+    "options": [
+      "carbon(IV) oxide and water",
+      "carbon and water",
+      "carbon(IV) oxide and hydrogen",
+      "carbon(II) oxide and hydrogen"
+    ],
+    "answer": 0,
+    "explanation": "Complete combustion of methane in excess oxygen gives carbon(IV) oxide and water: CH4 + 2O2 -> CO2 + 2H2O."
+  },
+  {
+    "id": "che-139",
+    "topic": "Organic Compounds",
+    "question": "Which of the following hydrocarbons undergoes an addition reaction?",
+    "options": [
+      "Methane",
+      "Propane",
+      "Ethene",
+      "Ethane"
+    ],
+    "answer": 2,
+    "explanation": "Ethene has a double bond, so it can add bromine, hydrogen or water across the bond; saturated alkanes cannot."
+  },
+  {
+    "id": "che-140",
+    "topic": "Organic Compounds",
+    "question": "The functional group in carboxylic acids is",
+    "options": [
+      "-CO-",
+      "-OH",
+      "-COOH",
+      "-CHO"
+    ],
+    "answer": 2,
+    "explanation": "Carboxylic acids contain the carboxyl group, -COOH, which gives them their acidic properties."
+  },
+  {
+    "id": "che-141",
+    "topic": "Nuclear Chemistry",
+    "question": "A radioactive sample of mass 80 g has a half-life of 5 days. What mass remains after 15 days?",
+    "options": [
+      "20 g",
+      "40 g",
+      "5 g",
+      "10 g"
+    ],
+    "answer": 3,
+    "explanation": "15 days is 3 half-lives, so the mass halves three times: 80 -> 40 -> 20 -> 10 g."
+  },
+  {
+    "id": "che-142",
+    "topic": "Nuclear Chemistry",
+    "question": "Which of the following radiations is stopped by a sheet of paper?",
+    "options": [
+      "X-ray",
+      "Gamma",
+      "Alpha",
+      "Beta"
+    ],
+    "answer": 2,
+    "explanation": "Alpha particles are heavy and slow, so they are stopped by a sheet of paper or a few centimetres of air."
+  },
+  {
+    "id": "che-143",
+    "topic": "Nuclear Chemistry",
+    "question": "The atomic number of an element decreases by 2 and its mass number by 4 when it emits",
+    "options": [
+      "an alpha particle",
+      "a neutron",
+      "a beta particle",
+      "a gamma ray"
+    ],
+    "answer": 0,
+    "explanation": "An alpha particle is a helium nucleus (2 protons, 2 neutrons), so emitting one lowers the atomic number by 2 and the mass number by 4."
+  },
+  {
+    "id": "che-144",
+    "topic": "Nuclear Chemistry",
+    "question": "Carbon-14 dating is used to determine the age of",
+    "options": [
+      "rocks",
+      "once-living organic materials",
+      "stars",
+      "metals"
+    ],
+    "answer": 1,
+    "explanation": "Carbon-14 is taken up by living things and decays after death, so its remaining amount dates bones, wood and other organic remains."
+  },
+  {
+    "id": "che-145",
+    "topic": "Nuclear Chemistry",
+    "question": "The energy source of the sun is",
+    "options": [
+      "radioactive decay",
+      "nuclear fission",
+      "combustion",
+      "nuclear fusion"
+    ],
+    "answer": 3,
+    "explanation": "In the sun, hydrogen nuclei fuse to form helium, releasing enormous amounts of energy."
+  },
+  {
+    "id": "che-146",
+    "topic": "Solubility",
+    "question": "The solubility of sodium chloride at 25 degrees Celsius is 36 g per 100 g of water. What mass of salt dissolves in 50 g of water at the same temperature?",
+    "options": [
+      "36 g",
+      "18 g",
+      "9 g",
+      "72 g"
+    ],
+    "answer": 1,
+    "explanation": "50 g of water dissolves half of 36 g, which is 18 g."
+  },
+  {
+    "id": "che-147",
+    "topic": "Solubility",
+    "question": "Which of the following salts is insoluble in water?",
+    "options": [
+      "Barium tetraoxosulphate(VI)",
+      "Potassium trioxonitrate(V)",
+      "Sodium chloride",
+      "Ammonium chloride"
+    ],
+    "answer": 0,
+    "explanation": "Barium tetraoxosulphate(VI), BaSO4, is insoluble in water; most chlorides, nitrates and ammonium salts dissolve."
+  },
+  {
+    "id": "che-148",
+    "topic": "Solubility",
+    "question": "The solubility of gases in water decreases with",
+    "options": [
+      "stirring",
+      "a decrease in temperature",
+      "an increase in pressure",
+      "an increase in temperature"
+    ],
+    "answer": 3,
+    "explanation": "Gases dissolve less readily as the water gets warmer, because the gas molecules gain energy and escape."
+  },
+  {
+    "id": "che-149",
+    "topic": "Solubility",
+    "question": "If the solubility of potassium trioxonitrate(V) at 30 degrees Celsius is 46 g per 100 g of water, a solution of 40 g of the salt in 100 g of water at 30 degrees Celsius is",
+    "options": [
+      "saturated",
+      "concentrated",
+      "unsaturated",
+      "supersaturated"
+    ],
+    "answer": 2,
+    "explanation": "The solution holds less than the 46 g that can dissolve, so it is unsaturated and more salt could still dissolve."
+  },
+  {
+    "id": "che-150",
+    "topic": "Solubility",
+    "question": "What is the mass of solute in 200 cm3 of 0.5 mol/dm3 sodium chloride solution? [Na = 23, Cl = 35.5]",
+    "options": [
+      "11.7 g",
+      "5.85 g",
+      "2.93 g",
+      "58.5 g"
+    ],
+    "answer": 1,
+    "explanation": "Moles = 0.5 x 200/1000 = 0.1 mol; mass = 0.1 x 58.5 = 5.85 g."
+  },
+  {
+    "id": "che-151",
+    "topic": "Environmental Pollution",
+    "question": "Which of the following is a greenhouse gas?",
+    "options": [
+      "Carbon(IV) oxide",
+      "Oxygen",
+      "Argon",
+      "Nitrogen"
+    ],
+    "answer": 0,
+    "explanation": "Carbon(IV) oxide traps heat in the atmosphere, contributing to the greenhouse effect; nitrogen, oxygen and argon do not."
+  },
+  {
+    "id": "che-152",
+    "topic": "Environmental Pollution",
+    "question": "The main cause of global warming is the increase in",
+    "options": [
+      "greenhouse gases",
+      "dust",
+      "oxygen",
+      "nitrogen"
+    ],
+    "answer": 0,
+    "explanation": "Rising levels of greenhouse gases such as carbon(IV) oxide and methane trap more heat and warm the earth."
+  },
+  {
+    "id": "che-153",
+    "topic": "Environmental Pollution",
+    "question": "Which of the following is biodegradable?",
+    "options": [
+      "Paper",
+      "Nylon",
+      "Plastic",
+      "Glass"
+    ],
+    "answer": 0,
+    "explanation": "Paper is made from plant fibres and is broken down by micro-organisms; plastic, glass and nylon are not."
+  },
+  {
+    "id": "che-154",
+    "topic": "Environmental Pollution",
+    "question": "Eutrophication of water bodies is caused by an excess of",
+    "options": [
+      "tetraoxosulphates(VI)",
+      "nitrates and phosphates",
+      "carbonates",
+      "chlorides"
+    ],
+    "answer": 1,
+    "explanation": "Nitrates and phosphates from fertilisers cause rapid algal growth, which depletes the oxygen in the water when the algae die."
+  },
+  {
+    "id": "che-155",
+    "topic": "Environmental Pollution",
+    "question": "The gas released from car exhausts that causes photochemical smog is",
+    "options": [
+      "methane",
+      "carbon(II) oxide",
+      "nitrogen(IV) oxide",
+      "sulphur(IV) oxide"
+    ],
+    "answer": 2,
+    "explanation": "Nitrogen(IV) oxide from vehicle exhausts reacts with sunlight and hydrocarbons to form photochemical smog."
+  },
+  {
+    "id": "che-156",
+    "topic": "Energy Changes",
+    "question": "The heat of neutralisation of a strong acid and a strong base is approximately",
+    "options": [
+      "-13 kJ/mol",
+      "0 kJ/mol",
+      "+57 kJ/mol",
+      "-57 kJ/mol"
+    ],
+    "answer": 3,
+    "explanation": "Neutralisation of a strong acid by a strong base releases about 57 kJ per mole of water formed, so delta H is about -57 kJ/mol."
+  },
+  {
+    "id": "che-157",
+    "topic": "Energy Changes",
+    "question": "For the reaction N2 + 3H2 -> 2NH3, delta H = -92 kJ/mol. How much heat is released when 2 moles of ammonia are formed?",
+    "options": [
+      "92 kJ",
+      "276 kJ",
+      "184 kJ",
+      "46 kJ"
+    ],
+    "answer": 0,
+    "explanation": "The equation as written forms 2 moles of ammonia and releases 92 kJ, so 2 moles of ammonia release 92 kJ."
+  },
+  {
+    "id": "che-158",
+    "topic": "Energy Changes",
+    "question": "The standard enthalpy change of formation of an element in its standard state is",
+    "options": [
+      "positive",
+      "negative",
+      "100 kJ/mol",
+      "zero"
+    ],
+    "answer": 3,
+    "explanation": "By definition, the enthalpy of formation of an element in its most stable form is zero."
+  },
+  {
+    "id": "che-159",
+    "topic": "Energy Changes",
+    "question": "When ammonium trioxonitrate(V) dissolves in water, the temperature of the water",
+    "options": [
+      "rises",
+      "stays the same",
+      "falls",
+      "doubles"
+    ],
+    "answer": 2,
+    "explanation": "Dissolving ammonium trioxonitrate(V) is endothermic, so it absorbs heat from the water and the temperature falls."
+  },
+  {
+    "id": "che-160",
+    "topic": "Energy Changes",
+    "question": "Hess's law states that the enthalpy change of a reaction is independent of",
+    "options": [
+      "the route taken",
+      "temperature",
+      "the catalyst used",
+      "pressure"
+    ],
+    "answer": 0,
+    "explanation": "Hess's law says the total enthalpy change depends only on the initial and final states, not on the path between them."
+  },
+  {
+    "id": "che-161",
+    "topic": "Rates of Chemical Reaction",
+    "question": "The rate of a chemical reaction is measured as the",
+    "options": [
+      "change in temperature per unit time",
+      "change in mass per unit time",
+      "change in volume per unit time",
+      "change in concentration per unit time"
+    ],
+    "answer": 3,
+    "explanation": "The rate of a reaction is the change in concentration of a reactant or product per unit time."
+  },
+  {
+    "id": "che-162",
+    "topic": "Rates of Chemical Reaction",
+    "question": "As a rough rule, the rate of a chemical reaction doubles when the temperature rises by",
+    "options": [
+      "1 degree Celsius",
+      "50 degrees Celsius",
+      "10 degrees Celsius",
+      "100 degrees Celsius"
+    ],
+    "answer": 2,
+    "explanation": "A rise of about 10 degrees Celsius roughly doubles the rate of most reactions, because more particles have energy above the activation energy."
+  },
+  {
+    "id": "che-163",
+    "topic": "Rates of Chemical Reaction",
+    "question": "A catalyst is not used up in a reaction because it",
+    "options": [
+      "does not take part in the reaction",
+      "is insoluble",
+      "takes part and is regenerated",
+      "is present in excess"
+    ],
+    "answer": 2,
+    "explanation": "A catalyst provides an alternative pathway and is regenerated at the end of the reaction, so its amount is unchanged."
+  },
+  {
+    "id": "che-164",
+    "topic": "Rates of Chemical Reaction",
+    "question": "The reaction between zinc and dilute hydrochloric acid is fastest when the zinc is in the form of",
+    "options": [
+      "a powder",
+      "a block",
+      "a rod",
+      "a foil"
+    ],
+    "answer": 0,
+    "explanation": "Powdered zinc has the largest surface area, so more zinc atoms are exposed to the acid and the reaction is fastest."
+  },
+  {
+    "id": "che-165",
+    "topic": "Rates of Chemical Reaction",
+    "question": "The minimum energy that colliding particles must have before they can react is the",
+    "options": [
+      "bond energy",
+      "potential energy",
+      "kinetic energy",
+      "activation energy"
+    ],
+    "answer": 3,
+    "explanation": "Activation energy is the energy barrier that particles must overcome for a collision to result in a reaction."
+  },
+  {
+    "id": "che-166",
+    "topic": "Chemical Equilibria",
+    "question": "The equilibrium constant of a reaction is affected only by a change in",
+    "options": [
+      "temperature",
+      "catalyst",
+      "pressure",
+      "concentration"
+    ],
+    "answer": 0,
+    "explanation": "Only temperature changes the value of the equilibrium constant; pressure, concentration and catalysts do not."
+  },
+  {
+    "id": "che-167",
+    "topic": "Chemical Equilibria",
+    "question": "For the equilibrium H2(g) + I2(g) <=> 2HI(g), an increase in pressure will have",
+    "options": [
+      "shifted the equilibrium to the left",
+      "shifted the equilibrium to the right",
+      "no effect on the position of equilibrium",
+      "increased the equilibrium constant"
+    ],
+    "answer": 2,
+    "explanation": "There are two moles of gas on each side, so a change in pressure cannot favour either side."
+  },
+  {
+    "id": "che-168",
+    "topic": "Chemical Equilibria",
+    "question": "A catalyst in a reversible reaction",
+    "options": [
+      "shifts the equilibrium to the left",
+      "increases the yield of products",
+      "does not change the position of equilibrium",
+      "shifts the equilibrium to the right"
+    ],
+    "answer": 2,
+    "explanation": "A catalyst speeds up the forward and reverse reactions equally, so equilibrium is reached faster but its position is unchanged."
+  },
+  {
+    "id": "che-169",
+    "topic": "Chemical Equilibria",
+    "question": "For the equilibrium CaCO3(s) <=> CaO(s) + CO2(g), an increase in pressure will",
+    "options": [
+      "increase the equilibrium constant",
+      "have no effect",
+      "shift the equilibrium to the right",
+      "shift the equilibrium to the left"
+    ],
+    "answer": 3,
+    "explanation": "The forward reaction produces one mole of gas while the reverse consumes it, so higher pressure favours the side with fewer gas moles, the left."
+  },
+  {
+    "id": "che-170",
+    "topic": "Chemical Equilibria",
+    "question": "In the Haber process, a pressure of about 200 atm is used in order to",
+    "options": [
+      "prevent poisoning of the catalyst",
+      "increase the rate of reaction only",
+      "reduce the cost of production",
+      "increase the yield of ammonia"
+    ],
+    "answer": 3,
+    "explanation": "The forward reaction, N2 + 3H2 -> 2NH3, reduces the number of gas moles from 4 to 2, so high pressure shifts the equilibrium towards ammonia."
+  },
+  {
+    "id": "che-171",
+    "topic": "Chemistry and Industry",
+    "question": "The Contact process is used for the manufacture of",
+    "options": [
+      "ammonia",
+      "trioxonitrate(V) acid",
+      "hydrochloric acid",
+      "tetraoxosulphate(VI) acid"
+    ],
+    "answer": 3,
+    "explanation": "The Contact process oxidises sulphur(IV) oxide to sulphur(VI) oxide and hydrates it to make tetraoxosulphate(VI) acid."
+  },
+  {
+    "id": "che-172",
+    "topic": "Chemistry and Industry",
+    "question": "The catalyst used in the Contact process is",
+    "options": [
+      "nickel",
+      "platinum",
+      "vanadium(V) oxide",
+      "iron"
+    ],
+    "answer": 2,
+    "explanation": "Vanadium(V) oxide catalyses the oxidation of sulphur(IV) oxide to sulphur(VI) oxide in the Contact process."
+  },
+  {
+    "id": "che-173",
+    "topic": "Chemistry and Industry",
+    "question": "Limestone is added during the extraction of iron in the blast furnace in order to",
+    "options": [
+      "oxidise the impurities",
+      "remove silica as slag",
+      "reduce the iron ore",
+      "provide heat"
+    ],
+    "answer": 1,
+    "explanation": "Limestone decomposes to calcium oxide, which combines with silica to form calcium silicate slag, which floats off the molten iron."
+  },
+  {
+    "id": "che-174",
+    "topic": "Chemistry and Industry",
+    "question": "The main raw materials for the manufacture of soap are",
+    "options": [
+      "fats and oils",
+      "limestone",
+      "coal",
+      "crude oil"
+    ],
+    "answer": 0,
+    "explanation": "Soap is made by the alkaline hydrolysis of fats and oils, which are esters of glycerol and fatty acids."
+  },
+  {
+    "id": "che-175",
+    "topic": "Chemistry and Industry",
+    "question": "The fractional distillation of crude oil is carried out in a",
+    "options": [
+      "retort",
+      "blast furnace",
+      "condenser",
+      "fractionating column"
+    ],
+    "answer": 3,
+    "explanation": "Crude oil is heated and its vapour rises through a fractionating column, condensing at different levels according to boiling point."
+  },
+  {
+    "id": "che-176",
+    "topic": "Astronomical Chemistry",
+    "question": "The planet closest to the sun is",
+    "options": [
+      "Earth",
+      "Venus",
+      "Mercury",
+      "Mars"
+    ],
+    "answer": 2,
+    "explanation": "Mercury is the first planet from the sun, at an average distance of about 58 million kilometres."
+  },
+  {
+    "id": "che-177",
+    "topic": "Astronomical Chemistry",
+    "question": "The layer of the atmosphere in which weather occurs is the",
+    "options": [
+      "mesosphere",
+      "thermosphere",
+      "troposphere",
+      "stratosphere"
+    ],
+    "answer": 2,
+    "explanation": "The troposphere is the lowest layer of the atmosphere, where clouds form and weather happens."
+  },
+  {
+    "id": "che-178",
+    "topic": "Astronomical Chemistry",
+    "question": "The gas that makes up about 78% of the air is",
+    "options": [
+      "nitrogen",
+      "carbon(IV) oxide",
+      "argon",
+      "oxygen"
+    ],
+    "answer": 0,
+    "explanation": "Nitrogen makes up about 78% of the air by volume, oxygen about 21% and argon about 1%."
+  },
+  {
+    "id": "che-179",
+    "topic": "Astronomical Chemistry",
+    "question": "The ozone layer is found in the",
+    "options": [
+      "exosphere",
+      "stratosphere",
+      "troposphere",
+      "mesosphere"
+    ],
+    "answer": 1,
+    "explanation": "The ozone layer sits in the stratosphere, where it absorbs harmful ultraviolet radiation from the sun."
+  },
+  {
+    "id": "che-180",
+    "topic": "Astronomical Chemistry",
+    "question": "The force that keeps the planets in orbit around the sun is",
+    "options": [
+      "friction",
+      "gravity",
+      "inertia",
+      "magnetism"
+    ],
+    "answer": 1,
+    "explanation": "The sun's gravitational pull holds the planets in their orbits."
   }
 ]
