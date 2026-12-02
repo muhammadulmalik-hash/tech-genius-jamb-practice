@@ -19,7 +19,7 @@ export const metadata: Metadata = pageMetadata(PRACTICE_SEO);
 export default async function PracticePage({
   searchParams,
 }: {
-  searchParams: Promise<{ subject?: string; timed?: string; shuffle?: string }>;
+  searchParams: Promise<{ subject?: string; timed?: string }>;
 }) {
   const params = await searchParams;
   // The test starts free: only an account is needed. Whether the
@@ -65,7 +65,9 @@ export default async function PracticePage({
 
   const bank = await loadQuestionBank(subject.slug as SubjectSlug);
   const timed = params.timed === "1";
-  const shuffle = params.shuffle === "1";
+  // The questions are always mixed up — every student gets a
+  // different order. There is no shuffle switch anywhere.
+  const shuffle = true;
   const exam = assemblePractice(subject.slug as SubjectSlug, bank, {
     timed,
     shuffle,

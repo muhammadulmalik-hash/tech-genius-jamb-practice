@@ -6,14 +6,14 @@ import { SUBJECTS } from "@/lib/jamb";
 
 /**
  * The mock-exam setup: English is compulsory, so the student picks
- * exactly 3 of the other 10 subjects, optionally shuffles the
- * questions, and starts. The choice travels in the address
- * (/mock?subjects=...), so it can be shared and bookmarked.
+ * exactly 3 of the other 10 subjects and starts. The questions are
+ * always mixed up — every student gets a different order. The choice
+ * travels in the address (/mock?subjects=...), so it can be shared
+ * and bookmarked.
  */
 export default function MockPicker({ bankCounts }: { bankCounts: Record<string, number> }) {
   const choices = SUBJECTS.filter((s) => s.slug !== "english");
   const [picked, setPicked] = useState<string[]>(["mathematics", "physics", "chemistry"]);
-  const [shuffle, setShuffle] = useState(true);
 
   function toggle(slug: string) {
     setPicked((prev) =>
@@ -26,7 +26,7 @@ export default function MockPicker({ bankCounts }: { bankCounts: Record<string, 
   }
 
   const ready = picked.length === 3;
-  const href = `/mock?subjects=${picked.join(",")}${shuffle ? "&shuffle=1" : ""}`;
+  const href = `/mock?subjects=${picked.join(",")}`;
 
   return (
     <div>
@@ -58,15 +58,6 @@ export default function MockPicker({ bankCounts }: { bankCounts: Record<string, 
           );
         })}
       </div>
-      <label className="mt-4 flex cursor-pointer items-center gap-2 text-sm font-semibold text-slate-700">
-        <input
-          type="checkbox"
-          checked={shuffle}
-          onChange={(e) => setShuffle(e.target.checked)}
-          className="h-4 w-4 accent-tg-blue"
-        />
-        Shuffle the questions (a different order for each student)
-      </label>
       {ready ? (
         <Link href={href} className="btn btn-primary mt-4">
           Start mock exam — 2 hours
