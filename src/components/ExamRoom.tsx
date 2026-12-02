@@ -44,6 +44,11 @@ type Stage = "ready" | "taking" | "paywall";
  *   the English section and each student gets their own random order
  *   within every subject; answers stay tracked by the original
  *   question, so scoring and review always use the assembled order.
+ * - Subjects run one after the other, English first. While one
+ *   subject is open the others are locked; submitting a subject
+ *   closes it for good, and the student then picks which of the
+ *   subjects left to start next. Submitting the last subject
+ *   submits the whole exam.
  * - `autoSubmitOnLeave`: only the timed mock — closing, minimising
  *   or leaving the page submits with the answers given so far.
  *   Practice sessions are never auto-submitted.
@@ -93,13 +98,20 @@ export default function ExamRoom({
   // reshuffles during the attempt.
   const [order, setOrder] = useState<number[] | null>(null);
   const [current, setCurrent] = useState(0);
+  // Subject sections the student has submitted — closed for good,
+  // they cannot go back to them. And the section being worked on
+  // right now, or null while the student is choosing which subject
+  // to start next. English (section 0) is always first.
+  const [finishedSections, setFinishedSections] = useState<number[]>([]);
+  const [activeSection, setActiveSection] = useState<number | null>(null);
+  // The submit-subject button asks twice: one tap arms it, the next
+  // submits. Submitting a subject closes it, so a stray tap must
+  // never do it.
+  const [confirmSubmitSection, setConfirmSubmitSection] = useState(false);
   // The numbered navigator (numbered buttons) — open by default; the
   // student can hide it to get it out of the way.
   const [navOpen, setNavOpen] = useState(true);
   const [secondsLeft, setSecondsLeft] = useState(0);
-  // True when this attempt was submitted automatically because the
-  // student closed, minimised or left the page.
-  const [autoSubmitted, setAutoSubmitted] = useState(false);
   // The exam actually being taken: the saved one when resuming a
   // session, otherwise the freshly assembled exam from the page.
   const [restoredExam, setRestoredExam] = useState<AssembledExam | null>(null);
@@ -151,6 +163,24 @@ export default function ExamRoom({
       setAnswers(saved.answers);
       setCurrent(saved.current);
       startedAtRef.current = saved.startedAt;
+      setFinishedSections(saved.finishedSections ?? []);
+      if (typeof saved.activeSection === "number" || saved.activeSection === null) {
+        setActiveSection(saved.activeSection);
+      } else {
+        // A save from before subjects were locked: resume in the
+        // section the student was on.
+        let start = 0;
+        let idx = 0;
+        for (let i = 0; i < saved.exam.sections.length; i += 1) {
+          const len = saved.exam.sections[i].questions.length;
+          if (saved.current >= start && saved.current < start + len) {
+            idx = i;
+            break;
+          }
+          start += len;
+        }
+        setActiveSection(idx);
+      }
       const answered = saved.answers.filter((a) => a !== null).length;
       if (paywallReached(answered, subscribed)) {
         paywallRef.current = true;
@@ -175,8 +205,10 @@ export default function ExamRoom({
       order,
       current,
       startedAt: startedAtRef.current,
+      finishedSections,
+      activeSection,
     });
-  }, [answers, order, current, stage, booted, sessionKey, effectiveExam]);
+  }, [answers, order, current, stage, booted, sessionKey, effectiveExam, finishedSections, activeSection]);
 
   // While the session is going, the site header locks its
   // navigation (logo and page links become plain text). The flag
@@ -229,7 +261,6 @@ export default function ExamRoom({
   // leaving the test, and the saved session is what brings them back.
   const fireAutoSubmit = useCallback(() => {
     if (!autoSubmitOnLeave || paywallRef.current) return;
-    setAutoSubmitted(true);
     finish(answersRef.current, true);
   }, [autoSubmitOnLeave, finish]);
 
@@ -276,6 +307,11 @@ export default function ExamRoom({
       ),
     );
     setAnswers(Array(effectiveExam.questions.length).fill(null));
+    // English first — the other subjects open one after the other,
+    // each only once the one before it is submitted.
+    setFinishedSections([]);
+    setActiveSection(0);
+    setConfirmSubmitSection(false);
     setCurrent(0);
     setStage("taking");
   }
@@ -287,6 +323,9 @@ export default function ExamRoom({
   function chooseAnswer(optionIndex: number) {
     const next = answers.map((a, i) => (i === displayIndex ? optionIndex : a));
     setAnswers(next);
+    // Answering disarms a half-tapped submit, so a stray tap from
+    // before never closes the subject.
+    setConfirmSubmitSection(false);
     const answered = next.filter((a) => a !== null).length;
     if (paywallReached(answered, subscribed)) {
       // Set the flag at once, not only on the next render: the
@@ -343,12 +382,14 @@ export default function ExamRoom({
       .reduce((sum, s) => sum + s.questions.length, 0),
     length: section.questions.length,
   }));
-  const currentSectionIndex = Math.max(
-    0,
-    sectionRanges.findIndex(
-      (r) => current >= r.start && current < r.start + r.length,
-    ),
-  );
+  const currentSectionIndex =
+    activeSection ??
+    Math.max(
+      0,
+      sectionRanges.findIndex(
+        (r) => current >= r.start && current < r.start + r.length,
+      ),
+    );
   const currentSection = sectionRanges[currentSectionIndex] ?? {
     subject: effectiveExam.sections[0]?.subject ?? "english",
     start: 0,
@@ -367,12 +408,15 @@ export default function ExamRoom({
     }
     return n;
   });
-  // Jump to a subject section: the first unanswered question in it,
-  // or its first question when all are answered. The section tabs
-  // use this; the Previous/Next buttons still walk the whole exam.
-  function goToSection(sectionIndex: number) {
+  // Start a subject section: it becomes the one open section, at
+  // its first unanswered question (or its first question when all
+  // are answered). The other subjects stay locked until this one is
+  // submitted.
+  function startSection(sectionIndex: number) {
     const range = sectionRanges[sectionIndex];
     if (!range || !order) return;
+    setActiveSection(sectionIndex);
+    setConfirmSubmitSection(false);
     for (let pos = range.start; pos < range.start + range.length; pos += 1) {
       if (answers[order[pos]] == null) {
         setCurrent(pos);
@@ -382,6 +426,35 @@ export default function ExamRoom({
     }
     setCurrent(range.start);
     questionRef.current?.scrollIntoView({ behavior: "smooth", block: "nearest" });
+  }
+  // Jump to a subject section. A submitted section is closed for
+  // good, and a not-yet-started one is locked while another subject
+  // is open — the student only ever has one subject open at a time,
+  // and picks the next one once the open one is submitted.
+  function goToSection(sectionIndex: number) {
+    if (finishedSections.includes(sectionIndex)) return;
+    if (activeSection !== null && sectionIndex !== activeSection) return;
+    startSection(sectionIndex);
+  }
+  // Submit the open subject: it closes for good. With no subjects
+  // left, that submits the whole exam. With one left, it opens
+  // straight away; with more than one, the student picks the next
+  // subject to start.
+  function submitSection() {
+    if (activeSection === null || !order) return;
+    const finished = [...finishedSections, activeSection];
+    setFinishedSections(finished);
+    setConfirmSubmitSection(false);
+    const remaining = sectionRanges.map((_, i) => i).filter((i) => !finished.includes(i));
+    if (remaining.length === 0) {
+      finish(answers, false);
+      return;
+    }
+    if (remaining.length === 1) {
+      startSection(remaining[0]);
+      return;
+    }
+    setActiveSection(null);
   }
   // The numbered navigator shows only the section the student is
   // in, numbered 1..N inside that subject — the section tabs switch
@@ -513,15 +586,24 @@ export default function ExamRoom({
         </div>
       )}
 
-      {stage === "taking" && currentQuestion && (
+      {stage === "taking" && (
         <div className="mt-6">
           <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl bg-gradient-to-r from-tg-blue-deep to-tg-blue px-5 py-3.5 text-white shadow-[var(--shadow-card)]">
             <div>
               <p className="text-sm font-bold">{effectiveExam.title}</p>
               <p className="text-xs text-tg-mist">
-                Question {withinSection + 1} of {currentSection.length}
-                {currentSubject ? ` · ${currentSubject.name}` : ""} · {answeredCount} of{" "}
-                {effectiveExam.questions.length} answered
+                {activeSection === null ? (
+                  <>
+                    Choose your next subject · {answeredCount} of{" "}
+                    {effectiveExam.questions.length} answered
+                  </>
+                ) : (
+                  <>
+                    Question {withinSection + 1} of {currentSection.length}
+                    {currentSubject ? ` · ${currentSubject.name}` : ""} · {answeredCount} of{" "}
+                    {effectiveExam.questions.length} answered
+                  </>
+                )}
               </p>
             </div>
             {effectiveExam.durationMin !== null && (
@@ -536,21 +618,35 @@ export default function ExamRoom({
             <div className="mt-4 flex flex-wrap gap-2" role="tablist" aria-label="Subjects">
               {sectionRanges.map((range, i) => {
                 const subject = subjectBySlug(range.subject);
-                const active = i === currentSectionIndex;
+                const isFinished = finishedSections.includes(i);
+                const isActive = i === activeSection;
+                // A finished subject is closed; a not-yet-started one
+                // is locked while another subject is open. After a
+                // subject is submitted, the ones left are free to
+                // start — the student picks the next one.
+                const canStart = !isFinished && (activeSection === null || isActive);
+                const label = isFinished
+                  ? `${subject?.name ?? range.subject} · Submitted`
+                  : `${subject?.name ?? range.subject} · ${sectionAnswered[i] ?? 0}/${range.length}`;
                 return (
                   <button
                     key={range.subject}
                     type="button"
                     role="tab"
-                    aria-selected={active}
+                    aria-selected={isActive}
+                    disabled={!canStart}
                     onClick={() => goToSection(i)}
                     className={`rounded-full border px-4 py-2 text-sm font-bold transition-colors ${
-                      active
+                      isActive
                         ? "border-tg-blue bg-tg-blue text-white"
-                        : "border-slate-300 bg-white text-slate-700 hover:border-tg-blue"
+                        : isFinished
+                          ? "border-slate-300 bg-slate-100 text-slate-400"
+                          : canStart
+                            ? "border-slate-300 bg-white text-slate-700 hover:border-tg-blue"
+                            : "border-slate-200 bg-slate-50 text-slate-400"
                     }`}
                   >
-                    {subject?.name ?? range.subject} · {sectionAnswered[i] ?? 0}/{range.length}
+                    {label}
                   </button>
                 );
               })}
@@ -563,7 +659,34 @@ export default function ExamRoom({
             </p>
           )}
 
-          <div className="mt-4 flex flex-col gap-4 lg:flex-row lg:items-start">
+          {activeSection === null ? (
+            <div className="card mt-4">
+              <h2 className="text-lg font-extrabold tracking-tight text-tg-blue-deep">
+                {finishedSections.length > 0
+                  ? `${subjectBySlug(sectionRanges[finishedSections[finishedSections.length - 1]]?.subject ?? "english")?.name ?? "Subject"} submitted.`
+                  : "Choose your next subject"}
+              </h2>
+              <p className="mt-1 text-sm text-slate-600">
+                Pick the subject to start next. Once you start one, the others stay locked until
+                you submit it — and a submitted subject is closed for good.
+              </p>
+              <div className="mt-4 flex flex-wrap gap-3">
+                {sectionRanges.map((range, i) =>
+                  finishedSections.includes(i) ? null : (
+                    <button
+                      key={range.subject}
+                      type="button"
+                      onClick={() => goToSection(i)}
+                      className="btn btn-primary"
+                    >
+                      Start {subjectBySlug(range.subject)?.name ?? range.subject}
+                    </button>
+                  ),
+                )}
+              </div>
+            </div>
+          ) : currentQuestion ? (
+            <div className="mt-4 flex flex-col gap-4 lg:flex-row lg:items-start">
             <aside
               aria-label="Question navigator"
               className="card p-4 sm:p-4 lg:order-2 lg:sticky lg:top-20 lg:w-60 lg:shrink-0"
@@ -669,35 +792,44 @@ export default function ExamRoom({
               <div className="mt-4 flex flex-wrap items-center justify-between gap-3">
                 <button
                   type="button"
-                  onClick={() => setCurrent((c) => Math.max(0, c - 1))}
-                  disabled={current === 0}
+                  onClick={() => setCurrent((c) => Math.max(currentSection.start, c - 1))}
+                  disabled={withinSection === 0}
                   className="btn btn-secondary"
                 >
                   ← Previous
                 </button>
-                {current < effectiveExam.questions.length - 1 ? (
-                  <button
-                    type="button"
-                    onClick={() => setCurrent((c) => Math.min(effectiveExam.questions.length - 1, c + 1))}
-                    className="btn btn-primary"
-                  >
-                    Next →
-                  </button>
-                ) : (
-                  <button
-                    type="button"
-                    onClick={() => finish(answers, autoSubmitted)}
-                    className="btn btn-primary"
-                  >
-                    Submit {effectiveExam.mode === "mock" ? "mock exam" : "practice"}
-                  </button>
-                )}
+                <button
+                  type="button"
+                  onClick={() =>
+                    setCurrent((c) =>
+                      Math.min(currentSection.start + currentSection.length - 1, c + 1),
+                    )
+                  }
+                  disabled={withinSection >= currentSection.length - 1}
+                  className="btn btn-primary"
+                >
+                  Next →
+                </button>
               </div>
+              <button
+                type="button"
+                onClick={() => {
+                  if (confirmSubmitSection) submitSection();
+                  else setConfirmSubmitSection(true);
+                }}
+                className="btn btn-accent btn-block mt-3"
+              >
+                {confirmSubmitSection
+                  ? `Tap again to submit ${currentSubject?.name ?? "this subject"} — you can't go back`
+                  : `Submit ${currentSubject?.name ?? "this subject"}`}
+              </button>
               <p className="mt-3 text-xs text-slate-500">
-                Unanswered questions count as wrong. Submitting cannot be undone.
+                Unanswered questions count as wrong. Submitting a subject closes it — you
+                can&apos;t go back to it.
               </p>
             </div>
           </div>
+        ) : null}
         </div>
       )}
     </div>
