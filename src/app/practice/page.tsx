@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import ExamRoom from "@/components/ExamRoom";
-import TargetScore from "@/components/TargetScore";
 import { PRACTICE_SEO, pageMetadata } from "@/lib/seo";
 import { SUBJECTS, assemblePractice, subjectBySlug, type SubjectSlug } from "@/lib/jamb";
 import { loadQuestionBank } from "@/lib/questions";
@@ -23,7 +22,7 @@ export default async function PracticePage({
   const params = await searchParams;
   // Practice is locked without an active subscription — the student
   // is sent to subscribe (or to sign in first) and comes back here.
-  const { user } = await requireSubscription("/practice");
+  await requireSubscription("/practice");
   const slug = params.subject ?? "";
   const subject = subjectBySlug(slug);
 
@@ -34,7 +33,6 @@ export default async function PracticePage({
         <div className="page-heading-panel">
           <h1 className="page-title">Practise by subject</h1>
         </div>
-        <TargetScore course={user.course} />
         <p className="mt-4 max-w-2xl text-sm leading-relaxed text-slate-600">
           Pick a subject and practise with answers and explanations. Untimed by default, or timed
           at 1 minute per question. Nothing is saved anywhere.
@@ -71,7 +69,6 @@ export default async function PracticePage({
 
   return (
     <div>
-      <TargetScore course={user.course} />
       <p className="alert alert-info mb-4">
         {subject.name} practice — {exam.questions.length} question
         {exam.questions.length === 1 ? "" : "s"}

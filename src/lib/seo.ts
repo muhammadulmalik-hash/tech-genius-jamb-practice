@@ -126,9 +126,9 @@ export const FAQ_ITEMS: { question: string; answer: string }[] = [
       "Each subject is scored out of 100, exactly like the real JAMB: English has 60 questions and each other subject has 40, so one correct answer is worth about 1.67 marks in English and 2.5 marks in every other subject. The four subject scores add up to a total out of 400.",
   },
   {
-    question: "What score should I aim for?",
+    question: "How do I pick my JAMB subjects?",
     answer:
-      "When you pick your course, we show you the minimum score to beat for it — a general guide drawn from the most recent published cut-off marks for that course, always with its admission year, so you can see how fresh the number is. Real cut-offs vary by institution and year, so this is not an official departmental cut-off. We also show the compulsory O-level subjects and the JAMB subject combination, and auto-select your practice subjects. If your course is not listed yet, you pick your subjects manually.",
+      "Pick your aspiring course when you register and your JAMB subjects are auto-selected from the course's JAMB combination — English plus the 3 subjects for that course. We also show you the compulsory O-level subjects for the course. If your course is not listed yet, you pick your subjects manually.",
   },
   {
     question: "What happens if I close the mock exam page?",

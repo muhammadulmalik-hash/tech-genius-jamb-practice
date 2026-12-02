@@ -3,7 +3,6 @@ import { loadCourses } from "./courses.server";
 import {
   findCourse,
   listCourses,
-  MIN_SCORE_GUIDE,
   splitAvailableSubjects,
   subjectDisplayName,
   validateCourseEntry,
@@ -16,9 +15,6 @@ function makeEntry(overrides: Partial<CourseEntry> = {}): CourseEntry {
     course: "Medicine and Surgery",
     jambSubjects: ["english", "biology", "chemistry", "physics"],
     olevel: ["English Language", "Mathematics", "Biology", "Chemistry", "Physics"],
-    minScore: 180,
-    minScoreYear: 2026,
-    minScoreBasis: 65,
     ...overrides,
   };
 }
@@ -26,13 +22,12 @@ function makeEntry(overrides: Partial<CourseEntry> = {}): CourseEntry {
 describe("validateCourseEntry", () => {
   it("accepts a well-formed entry, with optional fields missing", () => {
     expect(() => validateCourseEntry(makeEntry(), "x")).not.toThrow();
-    const { variants: _v, note: _n, ...minimal } = makeEntry();
+    const { variants: _v, ...minimal } = makeEntry();
     void _v;
-    void _n;
     expect(() => validateCourseEntry(minimal, "x")).not.toThrow();
   });
 
-  it("rejects a missing course, a bad combination and a bad score", () => {
+  it("rejects a missing course and a bad combination", () => {
     expect(() => validateCourseEntry({ ...makeEntry(), course: "" }, "x")).toThrow("course");
     expect(() => validateCourseEntry({ ...makeEntry(), jambSubjects: ["english", "biology"] }, "x")).toThrow(
       "jambSubjects",
@@ -43,15 +38,10 @@ describe("validateCourseEntry", () => {
     expect(
       () => validateCourseEntry({ ...makeEntry(), jambSubjects: ["english", "biology", "biology", "physics"] }, "x"),
     ).toThrow("jambSubjects");
-    expect(() => validateCourseEntry({ ...makeEntry(), minScore: 99 }, "x")).toThrow("minScore");
-    expect(() => validateCourseEntry({ ...makeEntry(), minScore: 401 }, "x")).toThrow("minScore");
-    expect(() => validateCourseEntry({ ...makeEntry(), minScoreBasis: -1 }, "x")).toThrow("minScoreBasis");
   });
 
   it("rejects duplicate course names in a file", () => {
-    expect(() =>
-      validateCoursesFile([makeEntry(), makeEntry({ minScore: 200 })]),
-    ).toThrow("duplicate course");
+    expect(() => validateCoursesFile([makeEntry(), makeEntry()])).toThrow("duplicate course");
   });
 });
 
@@ -62,22 +52,23 @@ describe("lookups", () => {
       course: "Law",
       jambSubjects: ["english", "literature", "government", "economics"],
       olevel: ["English Language", "Literature in English", "Mathematics"],
-      minScore: 160,
-      minScoreBasis: 107,
     }),
     makeEntry({
       course: "Political Science",
       jambSubjects: ["english", "government", "economics", "commerce"],
       olevel: ["English Language", "Mathematics", "Government", "Economics", "Commerce"],
-      minScore: 160,
-      minScoreBasis: 129,
       variants: [{ jambSubjects: ["english", "government", "economics", "literature"], listings: 56 }],
     }),
   ];
 
   it("lists courses and finds one by name, case-insensitively", () => {
     expect(listCourses(courses)).toEqual(["Medicine and Surgery", "Law", "Political Science"]);
-    expect(findCourse(courses, "Law")?.minScore).toBe(160);
+    expect(findCourse(courses, "Law")?.jambSubjects).toEqual([
+      "english",
+      "literature",
+      "government",
+      "economics",
+    ]);
     expect(findCourse(courses, "law")?.course).toBe("Law");
     expect(findCourse(courses, "Dentistry")).toBeUndefined();
   });
@@ -95,11 +86,6 @@ describe("lookups", () => {
     expect(subjectDisplayName("agricultural-science")).toBe("Agricultural Science");
     expect(subjectDisplayName("some-new-subject")).toBe("Some New Subject");
   });
-
-  it("labels the score as a general guide, never an official cut-off", () => {
-    expect(MIN_SCORE_GUIDE).toContain("General guide");
-    expect(MIN_SCORE_GUIDE).toContain("not an official departmental cut-off");
-  });
 });
 
 describe("the real course table", () => {
@@ -111,22 +97,33 @@ describe("the real course table", () => {
       expect(c.jambSubjects).toHaveLength(4);
       expect(c.jambSubjects[0]).toBe("english");
       expect(new Set(c.jambSubjects).size).toBe(4);
-      expect(c.minScore).toBeGreaterThanOrEqual(100);
-      expect(c.minScore).toBeLessThanOrEqual(400);
-      expect([2025, 2026]).toContain(c.minScoreYear);
-      expect(c.minScoreBasis).toBeGreaterThanOrEqual(0);
       expect(c.olevel.length).toBeGreaterThan(0);
+      // Each entry carries only the course, its combination, its
+      // O-level subjects, and optionally its variants.
+      expect(Object.keys(c).filter((k) => k !== "variants").sort()).toEqual([
+        "course",
+        "jambSubjects",
+        "olevel",
+      ]);
     }
   });
 
   it("spot-checks the big courses against the derivation", async () => {
     const courses = await loadCourses();
     const med = findCourse(courses, "Medicine and Surgery");
-    expect(med?.minScore).toBe(180);
-    expect(med?.minScoreBasis).toBe(65);
     expect(med?.jambSubjects).toEqual(["english", "biology", "chemistry", "physics"]);
-    expect(findCourse(courses, "Law")?.minScore).toBe(160);
-    expect(findCourse(courses, "Nursing Science")?.minScore).toBe(170);
+    expect(findCourse(courses, "Law")?.jambSubjects).toEqual([
+      "english",
+      "literature",
+      "government",
+      "economics",
+    ]);
+    expect(findCourse(courses, "Nursing Science")?.jambSubjects).toEqual([
+      "english",
+      "biology",
+      "chemistry",
+      "physics",
+    ]);
     // Political Science: the standard combination uses Commerce, with
     // Literature as the recorded alternative at other universities.
     const pol = findCourse(courses, "Political Science");
@@ -137,41 +134,10 @@ describe("the real course table", () => {
       "economics",
       "literature",
     ]);
-    expect(pol?.note).toContain("Literature instead of Commerce");
   });
 
-  it("courses with no published cut-off fall back to the national minimum, plainly", async () => {
+  it("24 courses record genuinely different subject combinations", async () => {
     const courses = await loadCourses();
-    const fallbacks = courses.filter((c) => c.minScoreBasis === 0);
-    expect(fallbacks).toHaveLength(17);
-    expect(fallbacks.map((c) => c.course).sort()).toEqual([
-      "Agricultural Economics and Farm Management",
-      "Environmental Health Science",
-      "Film Production",
-      "Geophysics",
-      "Health Education",
-      "Igbo",
-      "Journalism",
-      "Logistics and Transport Management",
-      "Management Technology",
-      "Maritime Management",
-      "Material and Metallurgical Engineering",
-      "Molecular Biology",
-      "Plant Science",
-      "Science Education",
-      "Sports Science",
-      "Water Resources Engineering",
-      "Water Resources Management",
-    ]);
-    for (const c of fallbacks) {
-      expect(c.minScore).toBe(150);
-      expect(c.note).toContain("No published cut-off found for this course");
-      expect(c.note).toContain("national minimum for universities (150)");
-    }
-  });
-
-  it("264 courses have a researched general score from published cut-offs", async () => {
-    const courses = await loadCourses();
-    expect(courses.filter((c) => c.minScoreBasis > 0)).toHaveLength(264);
+    expect(courses.filter((c) => c.variants && c.variants.length > 0)).toHaveLength(24);
   });
 });

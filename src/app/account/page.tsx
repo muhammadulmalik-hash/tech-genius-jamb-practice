@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import SignOutButton from "@/components/SignOutButton";
-import TargetScore from "@/components/TargetScore";
 import { requireUser } from "@/lib/gating";
 import { prisma } from "@/lib/prisma";
 import { getLatestSubscription } from "@/lib/subscription";
@@ -71,8 +70,6 @@ export default async function AccountPage() {
           <SignOutButton />
         </div>
       </div>
-
-      <TargetScore course={user.course} />
 
       <div className="card mt-6">
         <h2 className="section-title">Subscription</h2>

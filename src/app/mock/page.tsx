@@ -2,7 +2,6 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import ExamRoom from "@/components/ExamRoom";
 import MockPicker from "@/components/MockPicker";
-import TargetScore from "@/components/TargetScore";
 import { MOCK_SEO, pageMetadata } from "@/lib/seo";
 import { MOCK_QUESTION_COUNT, assembleMockAvailable, subjectBySlug, type SubjectSlug } from "@/lib/jamb";
 import { loadAllBanks } from "@/lib/questions";
@@ -105,7 +104,6 @@ export default async function MockPage({
 
   return (
     <div>
-      <TargetScore course={user.course} />
       {!full && (
         <p className="alert alert-info mb-4">
           The question bank is still growing: this mock has {exam.questions.length} of the full{" "}

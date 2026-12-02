@@ -19,10 +19,9 @@ export default async function OnboardingPage() {
       <p className="mt-4 max-w-2xl text-sm leading-relaxed text-slate-600">
         {courses.length > 0 ? (
           <>
-            Pick your aspiring course and we show you the minimum score to beat for it, the
-            compulsory O-level subjects and the JAMB subject combination — then set up your
-            practice subjects automatically. {courses.length} courses listed. If yours is not
-            listed yet, pick your subjects manually.
+            Pick your aspiring course and we show you the compulsory O-level subjects and the JAMB
+            subject combination — then set up your practice subjects automatically. {courses.length}{" "}
+            courses listed. If yours is not listed yet, pick your subjects manually.
           </>
         ) : (
           <>

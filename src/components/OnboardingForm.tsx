@@ -4,7 +4,6 @@ import { useMemo, useState } from "react";
 import { useRouter } from "next/navigation";
 import {
   findCourse,
-  MIN_SCORE_GUIDE,
   splitAvailableSubjects,
   subjectDisplayName,
   type CourseEntry,
@@ -13,11 +12,10 @@ import { SUBJECTS } from "@/lib/jamb";
 
 /**
  * Onboarding: the student picks their aspiring course, sees the
- * minimum score to beat for it, the compulsory O-level subjects and
- * the JAMB combination, and the platform auto-selects the JAMB
- * subjects to practise. When the course is not in the table, the
- * flow says so plainly and the student picks subjects manually
- * instead.
+ * compulsory O-level subjects and the JAMB combination, and the
+ * platform auto-selects the JAMB subjects to practise. When the
+ * course is not in the table, the flow says so plainly and the
+ * student picks subjects manually instead.
  */
 export default function OnboardingForm({
   courses,
@@ -126,8 +124,8 @@ export default function OnboardingForm({
     <div>
       <div className="card mt-6">
         <p className="text-sm text-slate-600">
-          Tell us the course you want to study. We will show you the score to beat for it and set
-          up the JAMB subjects you should practise.
+          Tell us the course you want to study. We will set up the JAMB subjects you should
+          practise.
         </p>
 
         <label className="field-label mt-4">
@@ -160,31 +158,12 @@ export default function OnboardingForm({
 
           <div className="mt-4 rounded-xl bg-tg-mist px-4 py-3">
             <p className="text-xs font-semibold uppercase tracking-wide text-slate-500">
-              Minimum score to beat
-            </p>
-            <p className="mt-1 text-2xl font-extrabold text-tg-blue-deep">
-              {courseEntry.minScore}{" "}
-              <span className="text-base font-bold text-slate-500">out of 400</span>
-            </p>
-            <p className="mt-1 text-xs text-slate-600">
-              {MIN_SCORE_GUIDE} ({courseEntry.minScoreYear} admission year
-              {courseEntry.minScoreBasis > 0
-                ? `, drawn from ${courseEntry.minScoreBasis} published cut-off${courseEntry.minScoreBasis === 1 ? "" : "s"}`
-                : ""}
-              ).
-            </p>
-          </div>
-
-          <div className="mt-4 rounded-xl bg-tg-mist px-4 py-3">
-            <p className="text-xs font-semibold uppercase tracking-wide text-slate-500">
               Compulsory O-level subjects
             </p>
             <p className="mt-1 text-sm font-semibold text-tg-blue-deep">
               {courseEntry.olevel.join(", ")}
             </p>
           </div>
-
-          {courseEntry.note && <p className="alert alert-warn mt-4">{courseEntry.note}</p>}
 
           <h3 className="mt-4 text-sm font-bold text-tg-blue-deep">
             Your JAMB subjects for this course

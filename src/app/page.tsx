@@ -5,7 +5,6 @@ import MockPicker from "@/components/MockPicker";
 import { FAQ_ITEMS, HOME_SEO, faqJsonLd, pageMetadata, softwareApplicationJsonLd } from "@/lib/seo";
 import { SUBJECTS } from "@/lib/jamb";
 import { loadAllBanks } from "@/lib/questions";
-import { loadCourses } from "@/lib/courses.server";
 import { getCurrentUser } from "@/lib/auth";
 import { getActiveSubscription } from "@/lib/subscription";
 import { formatNaira, getMonthlyPriceNgn } from "@/lib/pricing";
@@ -17,8 +16,6 @@ export default async function HomePage() {
   const bankCounts: Record<string, number> = Object.fromEntries(
     SUBJECTS.map((s) => [s.slug, banks[s.slug].length]),
   );
-  const courses = await loadCourses();
-  const courseCount = courses.length;
   const user = await getCurrentUser();
   const subscribed = user ? await getActiveSubscription(user.id) : null;
   const price = getMonthlyPriceNgn();
@@ -118,21 +115,6 @@ export default async function HomePage() {
         </div>
       </section>
 
-      {/* Score to beat */}
-      <section className="card mt-8">
-        <p className="eyebrow">Your target score</p>
-        <h2 className="section-title mt-1">Know the score to beat</h2>
-        <p className="mt-2 text-sm leading-relaxed text-slate-600">
-          Pick your course and we show you the minimum score to beat for it — a general guide
-          drawn from published cut-off marks for that course, always with its admission year —
-          plus the compulsory O-level subjects and the JAMB subject combination, then set up your
-          practice subjects automatically. {courseCount} courses listed.
-        </p>
-        <Link href="/onboarding" className="btn btn-secondary mt-4">
-          Find my course
-        </Link>
-      </section>
-
       {/* How it works */}
       <section className="card mt-8">
         <p className="eyebrow">How it works</p>
@@ -144,8 +126,8 @@ export default async function HomePage() {
           </li>
           <li>
             <strong className="text-tg-blue-deep">2. Pick your course.</strong>{" "}
-            We show you the score to beat, the compulsory O-level subjects and the JAMB combination,
-            and auto-select the subjects you should practise.
+            We show you the compulsory O-level subjects and the JAMB combination, and auto-select
+            the subjects you should practise.
           </li>
           <li>
             <strong className="text-tg-blue-deep">3. Subscribe — {formatNaira(price)} per month.</strong>{" "}

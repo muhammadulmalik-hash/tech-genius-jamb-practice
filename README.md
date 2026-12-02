@@ -1,9 +1,8 @@
 # Tech Genius JAMB Practice
 
 JAMB CBT practice as a paid monthly subscription: a student creates an
-account, picks an aspiring course, sees the minimum score to beat for
-that course, gets their JAMB subjects auto-selected, subscribes for
-**₦3,000/month** through Paystack, and practises while subscribed.
+account, picks an aspiring course, gets their JAMB subjects auto-selected,
+subscribes for **₦3,000/month** through Paystack, and practises while subscribed.
 Progress is stored in the account.
 
 - Full JAMB mock: English + any 3 subjects, 180 questions, 2 hours,
@@ -34,17 +33,13 @@ The bank lives as JSON files, one per subject, in `data/questions/`
 
 ## Courses
 
-`data/courses.json` — one row per JAMB course (382 courses): the
-standard JAMB subject combination, the typical compulsory O-level
-subjects, and a general minimum score to beat. Derived from the
-archived institution data with `scripts/derive-courses.py` (see
-`data/courses.README.md` for the derivation rules and the yearly
-update path). The score is the 75th percentile of the published
-cut-off marks for the course, rounded up to the nearest 10 and
-floored at the JAMB national minimum — a general guide, never an
-official departmental cut-off; the site always labels it as such,
-with its admission year. If a course is not in the table yet, the
-flow says so plainly and the student picks subjects manually.
+`data/courses.json` — one row per JAMB course (281 courses): the
+standard JAMB subject combination and the typical compulsory O-level
+subjects. Derived from the archived institution data with
+`scripts/derive-courses.py` (see `data/courses.README.md` for the
+derivation rules and the yearly update path). If a
+course is not in the table yet, the flow says so plainly and the
+student picks subjects manually.
 
 The per-institution dataset the table was derived from
 (`data/requirements/*.json`, 10,080 entries) is archived under
