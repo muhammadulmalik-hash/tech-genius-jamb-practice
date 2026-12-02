@@ -820,8 +820,8 @@ export default function ExamRoom({
                 className="btn btn-accent btn-block mt-3"
               >
                 {confirmSubmitSection
-                  ? `Tap again to submit ${currentSubject?.name ?? "this subject"} — you can't go back`
-                  : `Submit ${currentSubject?.name ?? "this subject"}`}
+                  ? "Tap again to submit"
+                  : "Submit"}
               </button>
               <p className="mt-3 text-xs text-slate-500">
                 Unanswered questions count as wrong. Submitting a subject closes it — you
