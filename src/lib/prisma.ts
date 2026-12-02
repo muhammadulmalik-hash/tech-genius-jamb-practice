@@ -11,12 +11,17 @@ function createClient(): PrismaClient | null {
   // only 10 connections in total, and under a burst Vercel runs many
   // instances at once — an unbounded pool (the pg default is 10 per
   // instance) blows the limit and every query fails with P2037.
-  // A small per-instance pool, a short wait for a free connection
-  // (fail fast instead of hanging ~30 s in the queue), and quick
-  // release of idle connections keep a burst survivable.
+  // One connection per instance lets ten instances each hold one
+  // instead of five holding two: no request here ever needs two
+  // connections at once (queries run one after another, and a
+  // transaction holds a single connection), so a burst spreads
+  // across more instances instead of queueing behind a few.
+  // A short wait for a free connection (fail fast instead of
+  // hanging ~30 s in the queue) and quick release of idle
+  // connections keep a burst survivable.
   const pool = new Pool({
     connectionString: url,
-    max: 2,
+    max: 1,
     connectionTimeoutMillis: 5000,
     idleTimeoutMillis: 10000,
   });

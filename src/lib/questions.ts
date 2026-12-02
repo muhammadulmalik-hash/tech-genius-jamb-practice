@@ -29,23 +29,34 @@ export async function loadQuestionBank(slug: SubjectSlug): Promise<PracticeQuest
   return questions;
 }
 
-/** Load and validate every subject's bank file. */
-export async function loadAllBanks(): Promise<Record<SubjectSlug, PracticeQuestion[]>> {
-  const slugs: SubjectSlug[] = [
-    "english",
-    "mathematics",
-    "physics",
-    "chemistry",
-    "biology",
-    "economics",
-    "government",
-    "literature",
-    "geography",
-    "principles-of-accounts",
-    "statistics",
-  ];
-  const entries = await Promise.all(
-    slugs.map(async (slug) => [slug, await loadQuestionBank(slug)] as const),
-  );
-  return Object.fromEntries(entries) as Record<SubjectSlug, PracticeQuestion[]>;
+/** Load and validate every subject's bank file.
+ * The banks are static — they change only when the site is
+ * redeployed — so the parsed result is cached in memory after the
+ * first load. Without this, every mock and homepage load re-read,
+ * re-parsed and re-validated all 11 files (880 questions), which
+ * is the slowest part of starting a test when many students load
+ * the page at once. One serverless instance parses them once. */
+let allBanksCache: Promise<Record<SubjectSlug, PracticeQuestion[]>> | null = null;
+export function loadAllBanks(): Promise<Record<SubjectSlug, PracticeQuestion[]>> {
+  if (!allBanksCache) {
+    const slugs: SubjectSlug[] = [
+      "english",
+      "mathematics",
+      "physics",
+      "chemistry",
+      "biology",
+      "economics",
+      "government",
+      "literature",
+      "geography",
+      "principles-of-accounts",
+      "statistics",
+    ];
+    allBanksCache = Promise.all(
+      slugs.map(async (slug) => [slug, await loadQuestionBank(slug)] as const),
+    ).then(
+      (entries) => Object.fromEntries(entries) as Record<SubjectSlug, PracticeQuestion[]>,
+    );
+  }
+  return allBanksCache;
 }
