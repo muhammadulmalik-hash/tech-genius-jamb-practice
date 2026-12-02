@@ -1,0 +1,303 @@
+import { describe, expect, it } from "vitest";
+import {
+  assembleMock,
+  assembleMockAvailable,
+  assemblePractice,
+  createSubmitOnce,
+  formatDuration,
+  MOCK_DURATION_MIN,
+  MOCK_QUESTION_COUNT,
+  MOCK_TOTAL_SCORE,
+  pickQuestions,
+  questionDisplayOrder,
+  questionNavigator,
+  scoreExam,
+  scoreSubject,
+  SUBJECTS,
+  validateQuestion,
+  validateQuestionBank,
+  type AssembledExam,
+  type ExamSection,
+  type PracticeQuestion,
+} from "./jamb";
+
+function makeQuestion(id: string, answer = 0): PracticeQuestion {
+  return {
+    id,
+    topic: "Test Topic",
+    question: `Question ${id}?`,
+    options: ["A", "B", "C", "D"],
+    answer,
+    explanation: "Because.",
+  };
+}
+
+function makeBank(prefix: string, n: number): PracticeQuestion[] {
+  return Array.from({ length: n }, (_, i) => makeQuestion(`${prefix}-${i + 1}`, i % 4));
+}
+
+describe("subjects", () => {
+  it("covers the 8 launch subjects with English first", () => {
+    expect(SUBJECTS.map((s) => s.slug)).toEqual([
+      "english",
+      "mathematics",
+      "physics",
+      "chemistry",
+      "biology",
+      "economics",
+      "government",
+      "literature",
+    ]);
+  });
+
+  it("targets 120 English and 80 per other subject", () => {
+    expect(SUBJECTS.find((s) => s.slug === "english")?.bankTarget).toBe(120);
+    for (const s of SUBJECTS.slice(1)) expect(s.bankTarget).toBe(80);
+  });
+});
+
+describe("validateQuestion", () => {
+  it("accepts a well-formed question", () => {
+    expect(() => validateQuestion(makeQuestion("x-1"), "x.json")).not.toThrow();
+  });
+
+  it("accepts a question with no explanation", () => {
+    const q = makeQuestion("x-1");
+    delete q.explanation;
+    expect(() => validateQuestion(q, "x.json")).not.toThrow();
+  });
+
+  it("rejects fewer than four options", () => {
+    const q = { ...makeQuestion("x-1"), options: ["A", "B", "C"] as unknown as [string, string, string, string] };
+    expect(() => validateQuestion(q, "x.json")).toThrow("four options");
+  });
+
+  it("rejects an out-of-range answer index", () => {
+    expect(() => validateQuestion({ ...makeQuestion("x-1"), answer: 4 }, "x.json")).toThrow(
+      "one correct option",
+    );
+  });
+
+  it("rejects a missing topic", () => {
+    expect(() => validateQuestion({ ...makeQuestion("x-1"), topic: " " }, "x.json")).toThrow("topic");
+  });
+});
+
+describe("validateQuestionBank", () => {
+  it("rejects an empty bank and duplicate ids", () => {
+    expect(() => validateQuestionBank([], "x.json")).toThrow("empty");
+    expect(() => validateQuestionBank([makeQuestion("x-1"), makeQuestion("x-1")], "x.json")).toThrow(
+      "duplicate",
+    );
+  });
+});
+
+describe("pickQuestions", () => {
+  it("takes the first N in bank order when not shuffling", () => {
+    const bank = makeBank("q", 10);
+    expect(pickQuestions(bank, 3, false).map((q) => q.id)).toEqual(["q-1", "q-2", "q-3"]);
+  });
+
+  it("shuffles to a permutation of the first N", () => {
+    const bank = makeBank("q", 10);
+    const picked = pickQuestions(bank, 5, true, () => 0.5);
+    expect(picked.map((q) => q.id).sort()).toEqual(["q-1", "q-2", "q-3", "q-4", "q-5"]);
+  });
+
+  it("throws when the bank is too small", () => {
+    expect(() => pickQuestions(makeBank("q", 2), 5, false)).toThrow("are needed");
+  });
+});
+
+describe("assembleMock", () => {
+  const banks = {
+    english: makeBank("eng", 120),
+    mathematics: makeBank("mat", 80),
+    physics: makeBank("phy", 80),
+    chemistry: makeBank("che", 80),
+    biology: makeBank("bio", 80),
+    economics: makeBank("eco", 80),
+    government: makeBank("gov", 80),
+    literature: makeBank("lit", 80),
+  };
+
+  it("assembles 180 questions: 60 English + 40 each of 3 subjects", () => {
+    const exam = assembleMock(["mathematics", "physics", "chemistry"], banks, false);
+    expect(exam.questions.length).toBe(MOCK_QUESTION_COUNT);
+    expect(exam.sections.map((s) => [s.subject, s.questions.length])).toEqual([
+      ["english", 60],
+      ["mathematics", 40],
+      ["physics", 40],
+      ["chemistry", 40],
+    ]);
+    expect(exam.durationMin).toBe(MOCK_DURATION_MIN);
+    expect(exam.mode).toBe("mock");
+  });
+
+  it("tags every question with its subject", () => {
+    const exam = assembleMock(["biology", "economics", "government"], banks, false);
+    expect(exam.questions.slice(0, 60).every((q) => q.subject === "english")).toBe(true);
+    expect(exam.questions.slice(60, 100).every((q) => q.subject === "biology")).toBe(true);
+  });
+
+  it("rejects fewer or more than 3 chosen subjects", () => {
+    expect(() => assembleMock(["mathematics", "physics"], banks, false)).toThrow("exactly 3");
+    expect(
+      () => assembleMock(["mathematics", "physics", "chemistry", "biology"], banks, false),
+    ).toThrow("exactly 3");
+  });
+
+  it("rejects a repeated subject and English as a choice", () => {
+    expect(() => assembleMock(["mathematics", "mathematics", "physics"], banks, false)).toThrow(
+      "different",
+    );
+    expect(() => assembleMock(["english", "mathematics", "physics"], banks, false)).toThrow(
+      "compulsory",
+    );
+  });
+
+  it("throws when a bank is too small for its mock count", () => {
+    const small = { ...banks, physics: makeBank("phy", 5) };
+    expect(() => assembleMock(["mathematics", "physics", "chemistry"], small, false)).toThrow(
+      "are needed",
+    );
+  });
+});
+
+describe("assembleMockAvailable", () => {
+  it("assembles a short mock from small banks, in subject order", () => {
+    const small = {
+      english: makeBank("eng", 5),
+      mathematics: makeBank("mat", 5),
+      physics: makeBank("phy", 5),
+      chemistry: makeBank("che", 5),
+    };
+    const exam = assembleMockAvailable(["mathematics", "physics", "chemistry"], small, false);
+    expect(exam.questions.length).toBe(20);
+    expect(exam.sections.map((s) => s.questions.length)).toEqual([5, 5, 5, 5]);
+    expect(exam.durationMin).toBe(MOCK_DURATION_MIN);
+  });
+
+  it("grows to the full 180 once the banks are full", () => {
+    const full = {
+      english: makeBank("eng", 120),
+      mathematics: makeBank("mat", 80),
+      physics: makeBank("phy", 80),
+      chemistry: makeBank("che", 80),
+    };
+    const exam = assembleMockAvailable(["mathematics", "physics", "chemistry"], full, false);
+    expect(exam.questions.length).toBe(MOCK_QUESTION_COUNT);
+  });
+});
+
+describe("assemblePractice", () => {
+  it("uses the whole bank by default, untimed", () => {
+    const exam = assemblePractice("physics", makeBank("phy", 5), {});
+    expect(exam.questions.length).toBe(5);
+    expect(exam.durationMin).toBeNull();
+    expect(exam.mode).toBe("practice");
+  });
+
+  it("caps at the requested count and times at 1 minute per question", () => {
+    const exam = assemblePractice("physics", makeBank("phy", 10), { count: 4, timed: true });
+    expect(exam.questions.length).toBe(4);
+    expect(exam.durationMin).toBe(4);
+  });
+});
+
+describe("scoring", () => {
+  it("scores a subject out of 100, scaled and rounded", () => {
+    expect(scoreSubject(60, 60)).toBe(100);
+    expect(scoreSubject(30, 60)).toBe(50);
+    expect(scoreSubject(20, 40)).toBe(50);
+    expect(scoreSubject(1, 60)).toBe(2); // 100/60 rounds to 2
+    expect(scoreSubject(0, 40)).toBe(0);
+  });
+
+  function fakeExam(): AssembledExam {
+    const sections: ExamSection[] = [
+      { subject: "english" as const, questions: makeBank("eng", 60).map((q) => ({ ...q, subject: "english" as const })) },
+      { subject: "mathematics" as const, questions: makeBank("mat", 40).map((q) => ({ ...q, subject: "mathematics" as const })) },
+      { subject: "physics" as const, questions: makeBank("phy", 40).map((q) => ({ ...q, subject: "physics" as const })) },
+      { subject: "chemistry" as const, questions: makeBank("che", 40).map((q) => ({ ...q, subject: "chemistry" as const })) },
+    ];
+    return {
+      mode: "mock",
+      title: "JAMB Mock Exam",
+      durationMin: 120,
+      sections,
+      questions: sections.flatMap((s) => s.questions),
+    };
+  }
+
+  it("scores a perfect mock 400/400 and an empty mock 0/400", () => {
+    const exam = fakeExam();
+    const allCorrect = exam.questions.map((q) => q.answer);
+    expect(scoreExam(exam, allCorrect).totalScore).toBe(MOCK_TOTAL_SCORE);
+    expect(scoreExam(exam, allCorrect).totalPossible).toBe(MOCK_TOTAL_SCORE);
+    const none = exam.questions.map(() => null);
+    expect(scoreExam(exam, none).totalScore).toBe(0);
+  });
+
+  it("gives the per-subject breakdown out of 100 each", () => {
+    const exam = fakeExam();
+    // Answer everything in English correctly, nothing elsewhere.
+    const answers = exam.questions.map((q, i) => (i < 60 ? q.answer : null));
+    const result = scoreExam(exam, answers);
+    expect(result.subjects.map((s) => [s.subject, s.correct, s.score])).toEqual([
+      ["english", 60, 100],
+      ["mathematics", 0, 0],
+      ["physics", 0, 0],
+      ["chemistry", 0, 0],
+    ]);
+    expect(result.totalScore).toBe(100);
+  });
+
+  it("counts a wrong option and an unanswered question as 0", () => {
+    const exam = fakeExam();
+    const answers = exam.questions.map((q, i) => (i === 0 ? (q.answer + 1) % 4 : i === 1 ? null : q.answer));
+    const result = scoreExam(exam, answers);
+    expect(result.subjects[0].correct).toBe(58);
+    expect(result.subjects[0].score).toBe(97); // 58 * 100 / 60 = 96.67 -> 97
+  });
+});
+
+describe("questionDisplayOrder", () => {
+  it("returns the assembled order when shuffling is off", () => {
+    expect(questionDisplayOrder(5, false)).toEqual([0, 1, 2, 3, 4]);
+  });
+
+  it("returns a permutation when shuffling is on, deterministic with a fixed random", () => {
+    const order = questionDisplayOrder(5, true, () => 0.5);
+    expect([...order].sort((a, b) => a - b)).toEqual([0, 1, 2, 3, 4]);
+    expect(questionDisplayOrder(5, true, () => 0.5)).toEqual(order);
+  });
+});
+
+describe("questionNavigator", () => {
+  it("marks current, answered and unanswered in display order", () => {
+    const entries = questionNavigator([2, 0, 1], 1, [0, null, 2]);
+    expect(entries.map((e) => [e.displayNumber, e.originalIndex, e.state])).toEqual([
+      [1, 2, "answered"],
+      [2, 0, "current"],
+      [3, 1, "unanswered"],
+    ]);
+  });
+});
+
+describe("formatDuration", () => {
+  it("formats seconds as m:ss", () => {
+    expect(formatDuration(7200)).toBe("120:00");
+    expect(formatDuration(61)).toBe("1:01");
+    expect(formatDuration(59)).toBe("0:59");
+    expect(formatDuration(0)).toBe("0:00");
+  });
+});
+
+describe("createSubmitOnce", () => {
+  it("claims exactly once", () => {
+    const slot = createSubmitOnce();
+    expect(slot.tryClaim()).toBe(true);
+    expect(slot.tryClaim()).toBe(false);
+  });
+});

@@ -1,0 +1,454 @@
+"use client";
+
+import { useCallback, useEffect, useRef, useState } from "react";
+import { useRouter } from "next/navigation";
+import {
+  createSubmitOnce,
+  formatDuration,
+  questionDisplayOrder,
+  questionNavigator,
+  scoreExam,
+  subjectBySlug,
+  type AssembledExam,
+  type ExamResult,
+} from "@/lib/jamb";
+import { directionFor } from "@/lib/rtl";
+import { setExamActive } from "@/lib/examLock";
+import LabBackground from "@/components/LabBackground";
+
+/** sessionStorage key for the finished attempt (result + questions, for review). */
+export const RESULT_STORAGE_KEY = "tg-jamb-result";
+
+export interface StoredResult {
+  result: ExamResult;
+  exam: AssembledExam;
+  /** True when the attempt was also saved to the student's account. */
+  savedToAccount?: boolean;
+}
+
+type Stage = "ready" | "taking";
+
+/**
+ * The exam room, shared by the mock exam and practice by subject.
+ *
+ * - `shuffle`: shuffle the question order once when the session
+ *   starts (each student gets their own random order; answers stay
+ *   tracked by the original question, so scoring and review always
+ *   use the assembled order).
+ * - `autoSubmitOnLeave`: only the timed mock — closing, minimising
+ *   or leaving the page submits with the answers given so far.
+ *   Practice sessions are never auto-submitted.
+ * - A timed session counts down from a fixed deadline, so a slow
+ *   tab cannot stretch it, and submits itself when time runs out.
+ * - On submit the result is scored in the browser and stored in
+ *   sessionStorage only — nothing is sent to a server or stored
+ *   anywhere — and the student is taken to /results. When `persist`
+ *   is set, the attempt is ALSO saved to the student's account
+ *   (POST /api/attempts) for their progress history; the session
+ *   result still shows even if that save fails.
+ */
+export default function ExamRoom({
+  exam,
+  shuffle,
+  autoSubmitOnLeave,
+  persist,
+}: {
+  exam: AssembledExam;
+  shuffle: boolean;
+  autoSubmitOnLeave: boolean;
+  persist?: boolean;
+}) {
+  const router = useRouter();
+  const [stage, setStage] = useState<Stage>("ready");
+  const [answers, setAnswers] = useState<(number | null)[]>([]);
+  // The order this student sees the questions in, as original
+  // question indexes: order[pos] is the question shown at display
+  // number pos + 1. Fixed once when the session starts — it never
+  // reshuffles during the attempt.
+  const [order, setOrder] = useState<number[] | null>(null);
+  const [current, setCurrent] = useState(0);
+  // The question navigator (numbered buttons) — open by default; the
+  // student can hide it to get it out of the way.
+  const [navOpen, setNavOpen] = useState(true);
+  const [secondsLeft, setSecondsLeft] = useState(0);
+  // True when this attempt was submitted automatically because the
+  // student closed, minimised or left the page.
+  const [autoSubmitted, setAutoSubmitted] = useState(false);
+  const startedAtRef = useRef<number>(0);
+  // One submit slot per attempt, shared by the normal submit, the
+  // timer submit and the auto-submit, so an attempt is never
+  // submitted twice — not even when the student closes the tab a
+  // moment after pressing Submit.
+  const submitterRef = useRef(createSubmitOnce());
+  const questionRef = useRef<HTMLDivElement | null>(null);
+  const answersRef = useRef<(number | null)[]>([]);
+  const examRef = useRef<AssembledExam | null>(null);
+
+  useEffect(() => {
+    answersRef.current = answers;
+  }, [answers]);
+
+  useEffect(() => {
+    examRef.current = exam;
+  }, [exam]);
+
+  // While the session is going, the site header locks its
+  // navigation (logo and page links become plain text). The flag
+  // clears when the session ends or this page unmounts, so
+  // navigation always comes back.
+  useEffect(() => {
+    setExamActive(stage === "taking");
+    return () => setExamActive(false);
+  }, [stage]);
+
+  const finish = useCallback(
+    async (finalAnswers: (number | null)[], wasAuto: boolean) => {
+      const examNow = examRef.current;
+      if (!examNow || !submitterRef.current.tryClaim()) return;
+      const result = scoreExam(examNow, finalAnswers);
+      result.autoSubmitted = wasAuto;
+      const stored: StoredResult = { result, exam: examNow };
+      if (persist) {
+        try {
+          const res = await fetch("/api/attempts", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify(stored),
+            keepalive: true,
+          });
+          stored.savedToAccount = res.ok;
+        } catch {
+          stored.savedToAccount = false;
+        }
+      }
+      try {
+        sessionStorage.setItem(RESULT_STORAGE_KEY, JSON.stringify(stored));
+      } catch {
+        // sessionStorage full or unavailable — the results page will
+        // say the result could not be kept and offer a fresh start.
+      }
+      router.push("/results");
+    },
+    [router, persist],
+  );
+
+  // Submit this attempt automatically, with the answers given so
+  // far, because the student closed, minimised, switched away from
+  // or otherwise left the page. Fires at most once per attempt.
+  const fireAutoSubmit = useCallback(() => {
+    if (!autoSubmitOnLeave) return;
+    setAutoSubmitted(true);
+    finish(answersRef.current, true);
+  }, [autoSubmitOnLeave, finish]);
+
+  // Leaving a timed mock while it is still going submits the
+  // answers given so far. Minimising, switching tabs or apps, and
+  // locking the screen hide the page; closing, refreshing or
+  // navigating away unloads it. No leave-confirmation prompt is
+  // shown: the submit is automatic, and a prompt the student could
+  // cancel would conflict with a submit that already fired.
+  useEffect(() => {
+    if (stage !== "taking" || !autoSubmitOnLeave) return;
+    const onHidden = () => {
+      if (document.visibilityState === "hidden") fireAutoSubmit();
+    };
+    const onBeforeUnload = () => fireAutoSubmit();
+    const onPageHide = () => fireAutoSubmit();
+    document.addEventListener("visibilitychange", onHidden);
+    window.addEventListener("beforeunload", onBeforeUnload);
+    window.addEventListener("pagehide", onPageHide);
+    return () => {
+      document.removeEventListener("visibilitychange", onHidden);
+      window.removeEventListener("beforeunload", onBeforeUnload);
+      window.removeEventListener("pagehide", onPageHide);
+      // Leaving by the back button or an in-app link unmounts this
+      // page; the submit slot guards against a second submit after
+      // a normal or timed-out submit.
+      fireAutoSubmit();
+    };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [stage, autoSubmitOnLeave]);
+
+  function startSession() {
+    startedAtRef.current = Date.now();
+    if (exam.durationMin !== null) setSecondsLeft(exam.durationMin * 60);
+    // Shuffle once, here, when the student starts — each student
+    // gets their own random order, and it stays fixed for the whole
+    // attempt. When shuffling is off this is the assembled order.
+    setOrder(questionDisplayOrder(exam.questions.length, shuffle));
+    setAnswers(Array(exam.questions.length).fill(null));
+    setCurrent(0);
+    setStage("taking");
+  }
+
+  // Jump to a numbered question from the navigator. On a small
+  // screen the navigator sits above the question, so bring the
+  // question into view; "nearest" scrolls only as far as needed,
+  // so on a wide screen — where the question is already visible —
+  // nothing moves.
+  function goToQuestion(displayPosition: number) {
+    setCurrent(displayPosition);
+    questionRef.current?.scrollIntoView({ behavior: "smooth", block: "nearest" });
+  }
+
+  // Countdown — submits itself when time runs out. The deadline is
+  // fixed at start time, so a slow tab or a paused interval cannot
+  // stretch it.
+  useEffect(() => {
+    if (stage !== "taking" || !exam || exam.durationMin === null) return;
+    const endsAt = startedAtRef.current + exam.durationMin * 60 * 1000;
+    const tick = () => {
+      const left = Math.max(0, Math.ceil((endsAt - Date.now()) / 1000));
+      setSecondsLeft(left);
+      if (left <= 0) finish(answersRef.current, false);
+    };
+    tick();
+    const timer = setInterval(tick, 1000);
+    return () => clearInterval(timer);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [stage, exam]);
+
+  const answeredCount = answers.filter((a) => a !== null).length;
+  // The original question shown at the current display position.
+  // `current` is the display number (1..N in the order this student
+  // sees); `displayIndex` is the assembled question number, which is
+  // what answers are recorded against.
+  const displayIndex = order ? order[current] : current;
+  // The numbered navigator for this student: display numbers 1..N
+  // in the order they were given (shuffled or assembled), with the
+  // question they are on and the ones they have answered marked.
+  const navEntries = questionNavigator(
+    order ?? exam.questions.map((_, i) => i),
+    current,
+    answers,
+  );
+  const currentQuestion = exam.questions[displayIndex];
+  const currentSubject = currentQuestion ? subjectBySlug(currentQuestion.subject) : undefined;
+
+  return (
+    <div>
+      <LabBackground />
+      <div className="page-heading-panel">
+        <h1 className="page-title">{exam.title}</h1>
+      </div>
+
+      {stage === "ready" && (
+        <div className="card mt-6">
+          <dl className="mt-1 grid gap-3 text-sm sm:grid-cols-3">
+            <div>
+              <dt className="text-xs font-semibold uppercase tracking-wide text-slate-500">Questions</dt>
+              <dd className="font-bold">{exam.questions.length}</dd>
+            </div>
+            <div>
+              <dt className="text-xs font-semibold uppercase tracking-wide text-slate-500">Time</dt>
+              <dd className="font-bold">
+                {exam.durationMin === null
+                  ? "Untimed"
+                  : `${exam.durationMin} minutes`}
+              </dd>
+            </div>
+            <div>
+              <dt className="text-xs font-semibold uppercase tracking-wide text-slate-500">Subjects</dt>
+              <dd className="font-bold">
+                {exam.sections.map((s) => subjectBySlug(s.subject)?.name).join(" · ")}
+              </dd>
+            </div>
+          </dl>
+
+          {exam.mode === "mock" && (
+            <div className="alert alert-warn mt-4" role="alert">
+              <p className="font-bold">Do not leave this page once you start.</p>
+              <p className="mt-1">
+                Do not close, minimise, switch tabs or leave this page while you are writing. If
+                you do, your mock exam will be submitted automatically with the answers you have
+                given so far, and you will not be able to continue.
+              </p>
+            </div>
+          )}
+          {exam.mode === "practice" && (
+            <p className="alert alert-info mt-4">
+              Practise at your own pace — your answers are marked when you submit, with an
+              explanation for each question. Your result is saved to your account.
+            </p>
+          )}
+          {shuffle && (
+            <p className="mt-2 text-xs text-slate-500">
+              The questions will appear in a different order for each student.
+            </p>
+          )}
+          <button type="button" onClick={startSession} className="btn btn-primary mt-4">
+            Start {exam.mode === "mock" ? "mock exam" : "practice"}
+            {exam.durationMin !== null ? ` — ${exam.durationMin} minutes` : ""}
+          </button>
+          <p className="mt-2 text-xs text-slate-500">
+            {exam.durationMin !== null
+              ? "Once you start, the timer runs until you submit or time runs out."
+              : "There is no timer — submit whenever you are ready."}
+          </p>
+        </div>
+      )}
+
+      {stage === "taking" && currentQuestion && (
+        <div className="mt-6">
+          <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl bg-gradient-to-r from-tg-blue-deep to-tg-blue px-5 py-3.5 text-white shadow-[var(--shadow-card)]">
+            <div>
+              <p className="text-sm font-bold">{exam.title}</p>
+              <p className="text-xs text-tg-mist">
+                Question {current + 1} of {exam.questions.length} · {answeredCount} answered
+                {currentSubject ? ` · ${currentSubject.name}` : ""}
+              </p>
+            </div>
+            {exam.durationMin !== null && (
+              <p
+                className={`font-mono text-2xl font-extrabold tabular-nums ${secondsLeft < 60 ? "text-red-300" : ""}`}
+              >
+                {formatDuration(secondsLeft)}
+              </p>
+            )}
+          </div>
+          {autoSubmitOnLeave && (
+            <p className="alert alert-warn mt-3 text-xs font-semibold">
+              Do not close, minimise or leave this page — leaving submits your mock exam
+              automatically with the answers you have given so far.
+            </p>
+          )}
+
+          <div className="mt-4 flex flex-col gap-4 lg:flex-row lg:items-start">
+            <aside
+              aria-label="Question navigator"
+              className="card p-4 sm:p-4 lg:order-2 lg:sticky lg:top-20 lg:w-60 lg:shrink-0"
+            >
+              <div className="flex items-center justify-between gap-2">
+                <h2 className="text-sm font-bold text-tg-blue-deep">Questions</h2>
+                <button
+                  type="button"
+                  onClick={() => setNavOpen((o) => !o)}
+                  aria-expanded={navOpen}
+                  className="text-xs font-bold text-tg-blue underline"
+                >
+                  {navOpen ? "Hide" : "Show"}
+                </button>
+              </div>
+              <p className="mt-1 text-xs text-slate-500">
+                {answeredCount} of {exam.questions.length} answered
+              </p>
+              {navOpen && (
+                <>
+                  <div className="mt-3 grid max-h-80 grid-cols-8 gap-1.5 overflow-y-auto pr-1 sm:grid-cols-10 lg:grid-cols-5">
+                    {navEntries.map((entry) => (
+                      <button
+                        key={entry.displayPosition}
+                        type="button"
+                        onClick={() => goToQuestion(entry.displayPosition)}
+                        aria-label={`Go to question ${entry.displayNumber}`}
+                        aria-current={entry.state === "current" ? "true" : undefined}
+                        title={`Question ${entry.displayNumber}`}
+                        className={`flex h-10 items-center justify-center rounded-lg border text-sm font-bold transition-colors ${
+                          entry.state === "current"
+                            ? "border-tg-blue bg-tg-blue text-white"
+                            : entry.state === "answered"
+                              ? "border-tg-blue bg-tg-mist text-tg-blue-deep"
+                              : "border-slate-300 bg-white text-slate-700 hover:border-tg-blue"
+                        }`}
+                      >
+                        {entry.displayNumber}
+                      </button>
+                    ))}
+                  </div>
+                  <div className="mt-3 flex flex-wrap gap-x-3 gap-y-1 text-xs text-slate-500">
+                    <span className="flex items-center gap-1">
+                      <span className="inline-block h-3 w-3 rounded-sm border border-tg-blue bg-tg-blue" />
+                      You are here
+                    </span>
+                    <span className="flex items-center gap-1">
+                      <span className="inline-block h-3 w-3 rounded-sm border border-tg-blue bg-tg-mist" />
+                      Answered
+                    </span>
+                    <span className="flex items-center gap-1">
+                      <span className="inline-block h-3 w-3 rounded-sm border border-slate-300 bg-white" />
+                      Not answered
+                    </span>
+                  </div>
+                </>
+              )}
+            </aside>
+
+            <div className="min-w-0 flex-1 lg:order-1">
+              <div ref={questionRef} className="card">
+                <h2 className="text-lg font-extrabold tracking-tight text-tg-blue-deep">
+                  Question {current + 1}.
+                </h2>
+                <p className="mt-1 text-xs font-semibold uppercase tracking-wide text-slate-500">
+                  {currentSubject?.name}
+                  {currentQuestion.topic ? ` · ${currentQuestion.topic}` : ""}
+                </p>
+                <p className="mt-3 text-[15px] leading-relaxed" dir={directionFor(currentQuestion.question)}>
+                  {currentQuestion.question}
+                </p>
+                <div className="mt-4 space-y-2">
+                  {currentQuestion.options.map((opt, oi) => (
+                    <label
+                      key={oi}
+                      className={`flex cursor-pointer items-start gap-3 rounded-xl border px-4 py-3.5 text-sm transition-colors ${
+                        answers[displayIndex] === oi
+                          ? "border-tg-blue bg-tg-mist font-semibold shadow-[inset_0_0_0_1px_var(--tg-blue)]"
+                          : "border-slate-300 hover:border-tg-blue"
+                      }`}
+                    >
+                      <input
+                        type="radio"
+                        name={`q-${current}`}
+                        checked={answers[displayIndex] === oi}
+                        onChange={() =>
+                          setAnswers((prev) => prev.map((a, i) => (i === displayIndex ? oi : a)))
+                        }
+                        className="mt-1 h-4 w-4 accent-tg-blue"
+                      />
+                      <div className="flex min-w-0 flex-1 gap-2">
+                        <strong className="shrink-0">{String.fromCharCode(65 + oi)}.</strong>
+                        <span className="min-w-0 flex-1" dir={directionFor(opt)}>
+                          {opt}
+                        </span>
+                      </div>
+                    </label>
+                  ))}
+                </div>
+              </div>
+
+              <div className="mt-4 flex flex-wrap items-center justify-between gap-3">
+                <button
+                  type="button"
+                  onClick={() => setCurrent((c) => Math.max(0, c - 1))}
+                  disabled={current === 0}
+                  className="btn btn-secondary"
+                >
+                  ← Previous
+                </button>
+                {current < exam.questions.length - 1 ? (
+                  <button
+                    type="button"
+                    onClick={() => setCurrent((c) => Math.min(exam.questions.length - 1, c + 1))}
+                    className="btn btn-primary"
+                  >
+                    Next →
+                  </button>
+                ) : (
+                  <button
+                    type="button"
+                    onClick={() => finish(answers, autoSubmitted)}
+                    className="btn btn-primary"
+                  >
+                    Submit {exam.mode === "mock" ? "mock exam" : "practice"}
+                  </button>
+                )}
+              </div>
+              <p className="mt-3 text-xs text-slate-500">
+                Unanswered questions count as wrong. Submitting cannot be undone.
+              </p>
+            </div>
+          </div>
+        </div>
+      )}
+    </div>
+  );
+}

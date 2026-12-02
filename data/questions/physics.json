@@ -1,0 +1,1042 @@
+[
+  {
+    "id": "phy-001",
+    "topic": "Measurements and Units",
+    "question": "Which of the following is a fundamental quantity in physics?",
+    "options": [
+      "Mass",
+      "Force",
+      "Velocity",
+      "Density"
+    ],
+    "answer": 0,
+    "explanation": "Mass is one of the fundamental quantities (length, mass, time, electric current, temperature, luminous intensity, amount of substance). Force, velocity and density are derived quantities."
+  },
+  {
+    "id": "phy-002",
+    "topic": "Measurements and Units",
+    "question": "The S.I. unit of force is the",
+    "options": [
+      "newton",
+      "joule",
+      "watt",
+      "pascal"
+    ],
+    "answer": 0,
+    "explanation": "Force is measured in newtons (N); the joule is energy, the watt is power and the pascal is pressure."
+  },
+  {
+    "id": "phy-003",
+    "topic": "Scalars and Vectors; Measurement, Position, Distance and Displacement",
+    "question": "Which of the following is a vector quantity?",
+    "options": [
+      "Displacement",
+      "Speed",
+      "Distance",
+      "Time"
+    ],
+    "answer": 0,
+    "explanation": "Displacement has both magnitude and direction, so it is a vector. Speed, distance and time are scalars."
+  },
+  {
+    "id": "phy-004",
+    "topic": "Scalars and Vectors; Measurement, Position, Distance and Displacement",
+    "question": "A man walks 3 km east and then 4 km north. What is the magnitude of his displacement from his starting point?",
+    "options": [
+      "5 km",
+      "7 km",
+      "1 km",
+      "12 km"
+    ],
+    "answer": 0,
+    "explanation": "Displacement = sqrt(3^2 + 4^2) = sqrt(25) = 5 km."
+  },
+  {
+    "id": "phy-005",
+    "topic": "Motion",
+    "question": "A car accelerates uniformly from rest at 2 m/s^2 for 5 s. What is its final velocity?",
+    "options": [
+      "10 m/s",
+      "5 m/s",
+      "7 m/s",
+      "2 m/s"
+    ],
+    "answer": 0,
+    "explanation": "v = u + at = 0 + 2 x 5 = 10 m/s."
+  },
+  {
+    "id": "phy-006",
+    "topic": "Motion",
+    "question": "A stone is dropped from rest and falls for 3 s. Taking g = 10 m/s^2, how far does it fall?",
+    "options": [
+      "45 m",
+      "30 m",
+      "15 m",
+      "90 m"
+    ],
+    "answer": 0,
+    "explanation": "s = ut + (1/2)gt^2 = 0 + 0.5 x 10 x 9 = 45 m."
+  },
+  {
+    "id": "phy-007",
+    "topic": "Gravitational Field",
+    "question": "The acceleration due to gravity on the Moon is about one-sixth of that on Earth. A mass of 60 kg on Earth has a weight on the Moon of about (take g = 10 m/s^2 on Earth)",
+    "options": [
+      "100 N",
+      "600 N",
+      "60 N",
+      "10 N"
+    ],
+    "answer": 0,
+    "explanation": "Weight on Earth = 60 x 10 = 600 N. On the Moon it is 600/6 = 100 N. (The mass stays 60 kg.)"
+  },
+  {
+    "id": "phy-008",
+    "topic": "Gravitational Field",
+    "question": "Which of the following is true about mass and weight?",
+    "options": [
+      "Mass is constant but weight varies with location",
+      "Weight is constant but mass varies with location",
+      "Both mass and weight are constant everywhere",
+      "Mass is zero in space but weight is not"
+    ],
+    "answer": 0,
+    "explanation": "Mass is the amount of matter in a body and does not change with location; weight = mg and changes because g varies."
+  },
+  {
+    "id": "phy-009",
+    "topic": "Equilibrium of Forces",
+    "question": "For a body to be in equilibrium under the action of coplanar forces, the",
+    "options": [
+      "vector sum of the forces must be zero",
+      "sum of the forces must be maximum",
+      "body must be moving at constant speed only",
+      "forces must all act at one point only"
+    ],
+    "answer": 0,
+    "explanation": "Equilibrium requires the resultant (vector sum) of all forces to be zero, so there is no net force and no net moment."
+  },
+  {
+    "id": "phy-010",
+    "topic": "Equilibrium of Forces",
+    "question": "A uniform metre rule is balanced at its 50 cm mark by a 2 N weight hung at the 20 cm mark and a weight W hung at the 80 cm mark. Find W.",
+    "options": [
+      "2 N",
+      "1 N",
+      "3 N",
+      "4 N"
+    ],
+    "answer": 0,
+    "explanation": "Take moments about the pivot: 2 x (50 - 20) = W x (80 - 50), so 60 = 30W and W = 2 N."
+  },
+  {
+    "id": "phy-011",
+    "topic": "Friction",
+    "question": "The coefficient of limiting friction between a block and a surface is 0.4. If the normal reaction is 50 N, find the limiting frictional force.",
+    "options": [
+      "20 N",
+      "12.5 N",
+      "125 N",
+      "200 N"
+    ],
+    "answer": 0,
+    "explanation": "F = mu x R = 0.4 x 50 = 20 N."
+  },
+  {
+    "id": "phy-012",
+    "topic": "Friction",
+    "question": "Which of the following reduces friction?",
+    "options": [
+      "Using lubricants",
+      "Increasing the roughness of the surfaces",
+      "Increasing the normal reaction",
+      "Using a heavier load"
+    ],
+    "answer": 0,
+    "explanation": "Lubricants separate the surfaces with a fluid film and reduce friction; roughness, larger normal reaction and heavier loads increase it."
+  },
+  {
+    "id": "phy-013",
+    "topic": "Work, Energy and Power",
+    "question": "A force of 20 N moves a body through 5 m in the direction of the force. Calculate the work done.",
+    "options": [
+      "100 J",
+      "25 J",
+      "4 J",
+      "1000 J"
+    ],
+    "answer": 0,
+    "explanation": "Work = force x distance = 20 x 5 = 100 J."
+  },
+  {
+    "id": "phy-014",
+    "topic": "Work, Energy and Power",
+    "question": "A machine does 600 J of work in 10 s. Calculate its power.",
+    "options": [
+      "60 W",
+      "6 W",
+      "6000 W",
+      "600 W"
+    ],
+    "answer": 0,
+    "explanation": "Power = work/time = 600/10 = 60 W."
+  },
+  {
+    "id": "phy-015",
+    "topic": "Simple Machines",
+    "question": "A machine has a mechanical advantage of 4 and a velocity ratio of 5. Calculate its efficiency.",
+    "options": [
+      "80%",
+      "125%",
+      "20%",
+      "90%"
+    ],
+    "answer": 0,
+    "explanation": "Efficiency = (M.A./V.R.) x 100% = (4/5) x 100% = 80%."
+  },
+  {
+    "id": "phy-016",
+    "topic": "Simple Machines",
+    "question": "Which of the following is a first-class lever?",
+    "options": [
+      "A crowbar",
+      "A wheelbarrow",
+      "A pair of sugar tongs",
+      "A nutcracker"
+    ],
+    "answer": 0,
+    "explanation": "In a first-class lever the fulcrum is between the load and the effort, as in a crowbar. A wheelbarrow and nutcracker are second-class; sugar tongs are third-class."
+  },
+  {
+    "id": "phy-017",
+    "topic": "Elasticity",
+    "question": "A force of 10 N extends a spring by 0.2 m. Calculate the spring constant.",
+    "options": [
+      "50 N/m",
+      "2 N/m",
+      "5 N/m",
+      "200 N/m"
+    ],
+    "answer": 0,
+    "explanation": "From Hooke's law F = ke, k = F/e = 10/0.2 = 50 N/m."
+  },
+  {
+    "id": "phy-018",
+    "topic": "Elasticity",
+    "question": "Young's modulus is defined as",
+    "options": [
+      "stress/strain",
+      "strain/stress",
+      "force/area",
+      "extension/original length"
+    ],
+    "answer": 0,
+    "explanation": "Young's modulus E = stress/strain, where stress = force/area and strain = extension/original length."
+  },
+  {
+    "id": "phy-019",
+    "topic": "Pressure",
+    "question": "Calculate the pressure exerted by a force of 100 N acting on an area of 2 m^2.",
+    "options": [
+      "50 Pa",
+      "200 Pa",
+      "102 Pa",
+      "98 Pa"
+    ],
+    "answer": 0,
+    "explanation": "Pressure = force/area = 100/2 = 50 Pa."
+  },
+  {
+    "id": "phy-020",
+    "topic": "Pressure",
+    "question": "The pressure at a depth of 10 m in water of density 1000 kg/m^3 is (take g = 10 m/s^2)",
+    "options": [
+      "100,000 Pa",
+      "10,000 Pa",
+      "1,000 Pa",
+      "1,000,000 Pa"
+    ],
+    "answer": 0,
+    "explanation": "P = rho g h = 1000 x 10 x 10 = 100,000 Pa."
+  },
+  {
+    "id": "phy-021",
+    "topic": "Liquids At Rest",
+    "question": "A body of volume 0.02 m^3 is fully immersed in water of density 1000 kg/m^3. Calculate the upthrust on it (g = 10 m/s^2).",
+    "options": [
+      "200 N",
+      "20 N",
+      "2 N",
+      "2000 N"
+    ],
+    "answer": 0,
+    "explanation": "Upthrust = weight of displaced water = rho V g = 1000 x 0.02 x 10 = 200 N."
+  },
+  {
+    "id": "phy-022",
+    "topic": "Liquids At Rest",
+    "question": "Archimedes' principle states that when a body is immersed in a fluid, the upthrust is equal to the",
+    "options": [
+      "weight of the fluid displaced",
+      "weight of the body",
+      "volume of the body",
+      "density of the fluid"
+    ],
+    "answer": 0,
+    "explanation": "Archimedes' principle: the upthrust equals the weight of the fluid displaced by the body."
+  },
+  {
+    "id": "phy-023",
+    "topic": "Temperature and Its Measurement",
+    "question": "Convert 27 degrees Celsius to kelvin.",
+    "options": [
+      "300 K",
+      "273 K",
+      "327 K",
+      "27 K"
+    ],
+    "answer": 0,
+    "explanation": "T(K) = T(C) + 273 = 27 + 273 = 300 K."
+  },
+  {
+    "id": "phy-024",
+    "topic": "Temperature and Its Measurement",
+    "question": "The fixed points used to calibrate a thermometer are the",
+    "options": [
+      "ice point and steam point",
+      "freezing point of mercury and boiling point of alcohol",
+      "melting point of ice and melting point of wax",
+      "boiling point of water and freezing point of oil"
+    ],
+    "answer": 0,
+    "explanation": "Thermometers are calibrated using the ice point (0 degrees C) and the steam point (100 degrees C)."
+  },
+  {
+    "id": "phy-025",
+    "topic": "Quantity of Heat",
+    "question": "Calculate the heat required to raise the temperature of 2 kg of water by 10 K. Specific heat capacity of water = 4200 J/kg K.",
+    "options": [
+      "84,000 J",
+      "8,400 J",
+      "840,000 J",
+      "42,000 J"
+    ],
+    "answer": 0,
+    "explanation": "Q = mc delta T = 2 x 4200 x 10 = 84,000 J."
+  },
+  {
+    "id": "phy-026",
+    "topic": "Quantity of Heat",
+    "question": "The specific heat capacity of a substance is the heat required to raise the temperature of",
+    "options": [
+      "1 kg of the substance by 1 K",
+      "1 g of the substance by 1 K",
+      "the substance by 100 K",
+      "1 kg of the substance by 100 K"
+    ],
+    "answer": 0,
+    "explanation": "Specific heat capacity is the heat needed to raise 1 kg of a substance by 1 K (1 degree Celsius)."
+  },
+  {
+    "id": "phy-027",
+    "topic": "Change of State",
+    "question": "Calculate the heat required to melt 0.5 kg of ice at 0 degrees C. Specific latent heat of fusion of ice = 336,000 J/kg.",
+    "options": [
+      "168,000 J",
+      "672,000 J",
+      "336,000 J",
+      "84,000 J"
+    ],
+    "answer": 0,
+    "explanation": "Q = mL = 0.5 x 336,000 = 168,000 J."
+  },
+  {
+    "id": "phy-028",
+    "topic": "Change of State",
+    "question": "During melting, the temperature of a pure substance remains constant because the heat supplied is used to",
+    "options": [
+      "overcome the forces between the molecules",
+      "raise the temperature of the solid",
+      "increase the kinetic energy of the molecules",
+      "expand the solid"
+    ],
+    "answer": 0,
+    "explanation": "At the melting point the heat (latent heat) breaks the bonds holding the molecules in the solid lattice, so temperature does not rise until melting is complete."
+  },
+  {
+    "id": "phy-029",
+    "topic": "Thermal Expansion",
+    "question": "A metal rod of length 2 m expands by 0.002 m when its temperature rises by 50 K. Calculate its linear expansivity.",
+    "options": [
+      "2 x 10^-5 /K",
+      "4 x 10^-5 /K",
+      "1 x 10^-5 /K",
+      "2 x 10^-4 /K"
+    ],
+    "answer": 0,
+    "explanation": "alpha = delta L/(L x delta T) = 0.002/(2 x 50) = 0.002/100 = 2 x 10^-5 /K."
+  },
+  {
+    "id": "phy-030",
+    "topic": "Thermal Expansion",
+    "question": "Why are gaps left between rails on a railway track?",
+    "options": [
+      "To allow for expansion on hot days",
+      "To reduce friction",
+      "To allow rain water to drain",
+      "To make the track lighter"
+    ],
+    "answer": 0,
+    "explanation": "The rails expand when hot; gaps give them room to expand without buckling."
+  },
+  {
+    "id": "phy-031",
+    "topic": "Gas Laws",
+    "question": "A gas at constant temperature has a volume of 4 m^3 at a pressure of 100 kPa. What is its volume at a pressure of 200 kPa?",
+    "options": [
+      "2 m^3",
+      "8 m^3",
+      "1 m^3",
+      "4 m^3"
+    ],
+    "answer": 0,
+    "explanation": "By Boyle's law P1V1 = P2V2, so V2 = 100 x 4 / 200 = 2 m^3."
+  },
+  {
+    "id": "phy-032",
+    "topic": "Gas Laws",
+    "question": "The absolute zero of temperature is",
+    "options": [
+      "-273 degrees C",
+      "0 degrees C",
+      "273 degrees C",
+      "-100 degrees C"
+    ],
+    "answer": 0,
+    "explanation": "Absolute zero is 0 K, which is -273 degrees C."
+  },
+  {
+    "id": "phy-033",
+    "topic": "Vapours",
+    "question": "A vapour is said to be saturated when it is in",
+    "options": [
+      "dynamic equilibrium with its liquid",
+      "contact with air only",
+      "a sealed container at high pressure",
+      "a vacuum"
+    ],
+    "answer": 0,
+    "explanation": "A saturated vapour is in dynamic equilibrium with its liquid: as many molecules leave the liquid as return to it."
+  },
+  {
+    "id": "phy-034",
+    "topic": "Vapours",
+    "question": "Relative humidity is defined as the ratio of the",
+    "options": [
+      "saturated vapour pressure at the dew point to the saturated vapour pressure at the air temperature",
+      "vapour pressure to the atmospheric pressure",
+      "dew point to the air temperature",
+      "mass of water vapour to the mass of dry air"
+    ],
+    "answer": 0,
+    "explanation": "Relative humidity = (S.V.P. at dew point / S.V.P. at air temperature) x 100%."
+  },
+  {
+    "id": "phy-035",
+    "topic": "Structure of Matter and Kinetic Theory",
+    "question": "Brownian motion provides evidence for the",
+    "options": [
+      "kinetic theory of matter",
+      "wave theory of light",
+      "existence of electrons",
+      "law of conservation of energy"
+    ],
+    "answer": 0,
+    "explanation": "The random motion of smoke particles in air (Brownian motion) is caused by collisions with invisible air molecules, supporting the kinetic theory."
+  },
+  {
+    "id": "phy-036",
+    "topic": "Structure of Matter and Kinetic Theory",
+    "question": "Which of the following is a correct assumption of the kinetic theory of gases?",
+    "options": [
+      "Gas molecules move randomly and collide elastically",
+      "Gas molecules are at rest at all temperatures",
+      "Gas molecules attract each other strongly",
+      "The volume of gas molecules is large compared with the container"
+    ],
+    "answer": 0,
+    "explanation": "Kinetic theory assumes molecules move randomly in straight lines and collide elastically with each other and the walls."
+  },
+  {
+    "id": "phy-037",
+    "topic": "Heat Transfer",
+    "question": "Heat is transferred through a vacuum by",
+    "options": [
+      "radiation",
+      "conduction",
+      "convection",
+      "evaporation"
+    ],
+    "answer": 0,
+    "explanation": "Radiation needs no material medium, so it can cross a vacuum; conduction and convection need matter."
+  },
+  {
+    "id": "phy-038",
+    "topic": "Heat Transfer",
+    "question": "A black surface, compared with a shiny surface at the same temperature, is a",
+    "options": [
+      "better absorber and better emitter of radiation",
+      "better absorber but worse emitter",
+      "worse absorber but better emitter",
+      "worse absorber and worse emitter"
+    ],
+    "answer": 0,
+    "explanation": "A dull black surface is both a good absorber and a good emitter of thermal radiation; a shiny surface is poor at both."
+  },
+  {
+    "id": "phy-039",
+    "topic": "Waves",
+    "question": "A wave has a frequency of 50 Hz and a wavelength of 6 m. Calculate its speed.",
+    "options": [
+      "300 m/s",
+      "56 m/s",
+      "44 m/s",
+      "8.3 m/s"
+    ],
+    "answer": 0,
+    "explanation": "v = f lambda = 50 x 6 = 300 m/s."
+  },
+  {
+    "id": "phy-040",
+    "topic": "Waves",
+    "question": "Which of the following is a longitudinal wave?",
+    "options": [
+      "Sound wave",
+      "Light wave",
+      "Water wave on the surface",
+      "Radio wave"
+    ],
+    "answer": 0,
+    "explanation": "In a sound wave the particles vibrate parallel to the direction of travel, so it is longitudinal. Light and radio waves are transverse."
+  },
+  {
+    "id": "phy-041",
+    "topic": "Propagation of Sound Waves",
+    "question": "Sound travels fastest in",
+    "options": [
+      "solids",
+      "liquids",
+      "gases",
+      "a vacuum"
+    ],
+    "answer": 0,
+    "explanation": "Sound needs a material medium and travels fastest in solids, where particles are closest together, then liquids, then gases; it cannot travel in a vacuum."
+  },
+  {
+    "id": "phy-042",
+    "topic": "Propagation of Sound Waves",
+    "question": "An echo is heard 2 s after a sound is made. If the speed of sound in air is 340 m/s, how far away is the reflecting surface?",
+    "options": [
+      "340 m",
+      "680 m",
+      "170 m",
+      "85 m"
+    ],
+    "answer": 0,
+    "explanation": "The sound travels to the surface and back: 2d = v t = 340 x 2 = 680, so d = 340 m."
+  },
+  {
+    "id": "phy-043",
+    "topic": "Characteristics of Sound Waves",
+    "question": "The pitch of a musical note depends on its",
+    "options": [
+      "frequency",
+      "amplitude",
+      "loudness",
+      "quality"
+    ],
+    "answer": 0,
+    "explanation": "Pitch is determined by frequency: a higher frequency gives a higher-pitched note. Loudness depends on amplitude."
+  },
+  {
+    "id": "phy-044",
+    "topic": "Characteristics of Sound Waves",
+    "question": "The frequency of the first harmonic (fundamental) of a string of length 0.5 m with wave speed 200 m/s is",
+    "options": [
+      "200 Hz",
+      "100 Hz",
+      "400 Hz",
+      "50 Hz"
+    ],
+    "answer": 0,
+    "explanation": "For a string, f1 = v/(2L) = 200/(2 x 0.5) = 200 Hz."
+  },
+  {
+    "id": "phy-045",
+    "topic": "Light Energy",
+    "question": "Light travels in a vacuum at a speed of about",
+    "options": [
+      "3 x 10^8 m/s",
+      "3 x 10^6 m/s",
+      "340 m/s",
+      "1.5 x 10^8 m/s"
+    ],
+    "answer": 0,
+    "explanation": "The speed of light in a vacuum is approximately 3 x 10^8 m/s."
+  },
+  {
+    "id": "phy-046",
+    "topic": "Light Energy",
+    "question": "A solar eclipse occurs when the",
+    "options": [
+      "Moon comes between the Sun and the Earth",
+      "Earth comes between the Sun and the Moon",
+      "Sun comes between the Earth and the Moon",
+      "Moon is in the Earth's shadow at night"
+    ],
+    "answer": 0,
+    "explanation": "A solar eclipse happens when the Moon passes between the Sun and the Earth, casting its shadow on the Earth."
+  },
+  {
+    "id": "phy-047",
+    "topic": "Reflection of Light at Plane and Curved Surfaces",
+    "question": "A ray of light strikes a plane mirror at an angle of incidence of 30 degrees. What is the angle of reflection?",
+    "options": [
+      "30 degrees",
+      "60 degrees",
+      "90 degrees",
+      "15 degrees"
+    ],
+    "answer": 0,
+    "explanation": "By the law of reflection, angle of reflection = angle of incidence = 30 degrees."
+  },
+  {
+    "id": "phy-048",
+    "topic": "Reflection of Light at Plane and Curved Surfaces",
+    "question": "An object is placed 10 cm in front of a concave mirror of focal length 5 cm. Find the image distance.",
+    "options": [
+      "10 cm",
+      "5 cm",
+      "20 cm",
+      "15 cm"
+    ],
+    "answer": 0,
+    "explanation": "1/f = 1/u + 1/v, so 1/5 = 1/10 + 1/v, giving 1/v = 1/10 and v = 10 cm."
+  },
+  {
+    "id": "phy-049",
+    "topic": "Refraction of Light Through Plane and Curved Surfaces",
+    "question": "A ray of light passes from air into glass with an angle of incidence of 60 degrees and an angle of refraction of 35 degrees. Find the refractive index of the glass.",
+    "options": [
+      "1.51",
+      "1.22",
+      "0.66",
+      "1.73"
+    ],
+    "answer": 0,
+    "explanation": "n = sin i / sin r = sin 60 / sin 35 = 0.866/0.574 = 1.51."
+  },
+  {
+    "id": "phy-050",
+    "topic": "Refraction of Light Through Plane and Curved Surfaces",
+    "question": "The critical angle for a medium is 42 degrees. What is the refractive index of the medium?",
+    "options": [
+      "1.49",
+      "0.67",
+      "1.42",
+      "2.00"
+    ],
+    "answer": 0,
+    "explanation": "n = 1/sin c = 1/sin 42 = 1/0.669 = 1.49."
+  },
+  {
+    "id": "phy-051",
+    "topic": "Optical Instruments",
+    "question": "The power of a lens of focal length 0.5 m is",
+    "options": [
+      "2 dioptres",
+      "0.5 dioptres",
+      "5 dioptres",
+      "20 dioptres"
+    ],
+    "answer": 0,
+    "explanation": "Power = 1/f = 1/0.5 = 2 dioptres."
+  },
+  {
+    "id": "phy-052",
+    "topic": "Optical Instruments",
+    "question": "Short sight (myopia) is corrected with a",
+    "options": [
+      "concave (diverging) lens",
+      "convex (converging) lens",
+      "cylindrical lens",
+      "plane mirror"
+    ],
+    "answer": 0,
+    "explanation": "In myopia the image forms in front of the retina; a concave lens diverges the rays so the image forms on the retina."
+  },
+  {
+    "id": "phy-053",
+    "topic": "Dispersion of Light and Colours",
+    "question": "Dispersion of white light by a glass prism occurs because",
+    "options": [
+      "different colours have different speeds in glass",
+      "white light is absorbed by the glass",
+      "the prism reflects different colours",
+      "glass is opaque to white light"
+    ],
+    "answer": 0,
+    "explanation": "Each colour travels at a slightly different speed in glass, so each is refracted by a different amount and the colours separate."
+  },
+  {
+    "id": "phy-054",
+    "topic": "Dispersion of Light and Colours",
+    "question": "Which of the following is a component of the electromagnetic spectrum with the longest wavelength?",
+    "options": [
+      "Radio waves",
+      "Infrared radiation",
+      "Ultraviolet radiation",
+      "X-rays"
+    ],
+    "answer": 0,
+    "explanation": "Radio waves have the longest wavelength (and lowest frequency) in the electromagnetic spectrum."
+  },
+  {
+    "id": "phy-055",
+    "topic": "Electrostatics",
+    "question": "Two charges of 2 microC and 3 microC are 0.1 m apart in air. The force between them is about (k = 9 x 10^9 N m^2/C^2)",
+    "options": [
+      "5.4 N",
+      "54 N",
+      "0.54 N",
+      "540 N"
+    ],
+    "answer": 0,
+    "explanation": "F = k q1 q2 / r^2 = 9e9 x 2e-6 x 3e-6 / 0.01 = 9e9 x 6e-12 / 0.01 = 0.054/0.01 = 5.4 N."
+  },
+  {
+    "id": "phy-056",
+    "topic": "Electrostatics",
+    "question": "The electric field intensity at a point is defined as the",
+    "options": [
+      "force per unit positive charge at the point",
+      "work done per unit charge",
+      "charge per unit area",
+      "potential difference per unit distance"
+    ],
+    "answer": 0,
+    "explanation": "Electric field intensity E = F/q, the force experienced by a unit positive charge placed at the point."
+  },
+  {
+    "id": "phy-057",
+    "topic": "Capacitors",
+    "question": "A capacitor of capacitance 10 microF is charged to a potential difference of 20 V. Calculate the charge stored.",
+    "options": [
+      "200 microC",
+      "2 microC",
+      "0.5 microC",
+      "2000 microC"
+    ],
+    "answer": 0,
+    "explanation": "Q = CV = 10 x 20 = 200 microC."
+  },
+  {
+    "id": "phy-058",
+    "topic": "Capacitors",
+    "question": "Two capacitors of 2 microF and 3 microF are connected in parallel. Find the total capacitance.",
+    "options": [
+      "5 microF",
+      "1.2 microF",
+      "6 microF",
+      "0.6 microF"
+    ],
+    "answer": 0,
+    "explanation": "In parallel, capacitances add: C = 2 + 3 = 5 microF."
+  },
+  {
+    "id": "phy-059",
+    "topic": "Electric Cells",
+    "question": "Local action in a simple voltaic cell is caused by",
+    "options": [
+      "impurities in the zinc plate",
+      "hydrogen bubbles on the copper plate",
+      "the acid being too concentrated",
+      "the plates being too close together"
+    ],
+    "answer": 0,
+    "explanation": "Impurities in the zinc set up tiny local cells on the plate, wasting the zinc; this defect is called local action."
+  },
+  {
+    "id": "phy-060",
+    "topic": "Electric Cells",
+    "question": "The Daniell cell is an improvement on the simple voltaic cell because it",
+    "options": [
+      "reduces polarisation",
+      "increases local action",
+      "uses only one liquid",
+      "has no e.m.f."
+    ],
+    "answer": 0,
+    "explanation": "The Daniell cell uses copper sulfate solution around the copper plate, so hydrogen is not deposited on it and polarisation is greatly reduced."
+  },
+  {
+    "id": "phy-061",
+    "topic": "Current Electricity",
+    "question": "Calculate the current through a resistor of 10 ohms when a potential difference of 20 V is applied across it.",
+    "options": [
+      "2 A",
+      "0.5 A",
+      "200 A",
+      "10 A"
+    ],
+    "answer": 0,
+    "explanation": "By Ohm's law, I = V/R = 20/10 = 2 A."
+  },
+  {
+    "id": "phy-062",
+    "topic": "Current Electricity",
+    "question": "Two resistors of 4 ohms and 6 ohms are connected in series. Find the total resistance.",
+    "options": [
+      "10 ohms",
+      "2.4 ohms",
+      "24 ohms",
+      "1 ohm"
+    ],
+    "answer": 0,
+    "explanation": "In series, resistances add: R = 4 + 6 = 10 ohms."
+  },
+  {
+    "id": "phy-063",
+    "topic": "Electrical Energy and Power",
+    "question": "Calculate the power dissipated in a 5 ohm resistor carrying a current of 2 A.",
+    "options": [
+      "20 W",
+      "10 W",
+      "50 W",
+      "40 W"
+    ],
+    "answer": 0,
+    "explanation": "P = I^2 R = 4 x 5 = 20 W."
+  },
+  {
+    "id": "phy-064",
+    "topic": "Electrical Energy and Power",
+    "question": "An electric heater rated 1000 W is used for 2 hours. How many kilowatt-hours of energy does it consume?",
+    "options": [
+      "2 kWh",
+      "0.5 kWh",
+      "2000 kWh",
+      "20 kWh"
+    ],
+    "answer": 0,
+    "explanation": "Energy = power x time = 1 kW x 2 h = 2 kWh."
+  },
+  {
+    "id": "phy-065",
+    "topic": "Magnets and Magnetic Fields",
+    "question": "Which material is best for making a permanent magnet?",
+    "options": [
+      "Steel",
+      "Soft iron",
+      "Copper",
+      "Aluminium"
+    ],
+    "answer": 0,
+    "explanation": "Steel retains its magnetism well, so it is used for permanent magnets; soft iron loses its magnetism easily and is used for temporary magnets."
+  },
+  {
+    "id": "phy-066",
+    "topic": "Magnets and Magnetic Fields",
+    "question": "The angle of dip at the magnetic equator is",
+    "options": [
+      "0 degrees",
+      "90 degrees",
+      "45 degrees",
+      "180 degrees"
+    ],
+    "answer": 0,
+    "explanation": "At the magnetic equator the Earth's magnetic field is horizontal, so the angle of dip is 0 degrees."
+  },
+  {
+    "id": "phy-067",
+    "topic": "Force on a Current-Carrying Conductor in a Magnetic Field",
+    "question": "A straight conductor of length 0.5 m carries a current of 4 A at right angles to a magnetic field of flux density 0.2 T. Calculate the force on the conductor.",
+    "options": [
+      "0.4 N",
+      "0.1 N",
+      "1.6 N",
+      "4 N"
+    ],
+    "answer": 0,
+    "explanation": "F = B I L = 0.2 x 4 x 0.5 = 0.4 N."
+  },
+  {
+    "id": "phy-068",
+    "topic": "Force on a Current-Carrying Conductor in a Magnetic Field",
+    "question": "A galvanometer is converted to an ammeter by connecting a",
+    "options": [
+      "low resistance (shunt) in parallel with it",
+      "high resistance in series with it",
+      "low resistance in series with it",
+      "high resistance in parallel with it"
+    ],
+    "answer": 0,
+    "explanation": "A low-resistance shunt in parallel carries most of the current, so the galvanometer measures only a small fraction and the combination reads large currents."
+  },
+  {
+    "id": "phy-069",
+    "topic": "Electromagnetic Induction",
+    "question": "A transformer has 100 turns in its primary coil and 500 turns in its secondary coil. If the primary voltage is 20 V, find the secondary voltage.",
+    "options": [
+      "100 V",
+      "4 V",
+      "25 V",
+      "500 V"
+    ],
+    "answer": 0,
+    "explanation": "Vs/Vp = Ns/Np, so Vs = 20 x 500/100 = 100 V."
+  },
+  {
+    "id": "phy-070",
+    "topic": "Electromagnetic Induction",
+    "question": "Lenz's law is a consequence of the law of conservation of",
+    "options": [
+      "energy",
+      "charge",
+      "momentum",
+      "mass"
+    ],
+    "answer": 0,
+    "explanation": "Lenz's law (induced current opposes the change producing it) follows from conservation of energy: otherwise energy would be created from nothing."
+  },
+  {
+    "id": "phy-071",
+    "topic": "Simple A.C. Circuits",
+    "question": "The r.m.s. value of an alternating voltage with peak value 220 V is about",
+    "options": [
+      "156 V",
+      "220 V",
+      "311 V",
+      "110 V"
+    ],
+    "answer": 0,
+    "explanation": "Vrms = Vpeak/sqrt(2) = 220/1.414 = 156 V."
+  },
+  {
+    "id": "phy-072",
+    "topic": "Simple A.C. Circuits",
+    "question": "In a series R-L-C circuit at resonance, the impedance is",
+    "options": [
+      "equal to the resistance",
+      "zero",
+      "infinite",
+      "equal to the inductive reactance"
+    ],
+    "answer": 0,
+    "explanation": "At resonance XL = XC, so they cancel and the impedance is a minimum, equal to R."
+  },
+  {
+    "id": "phy-073",
+    "topic": "Conduction of Electricity Through Liquids and Gases",
+    "question": "In electrolysis, the mass of a substance liberated at an electrode is proportional to the",
+    "options": [
+      "quantity of charge passed",
+      "voltage applied only",
+      "temperature of the electrolyte",
+      "size of the electrode"
+    ],
+    "answer": 0,
+    "explanation": "Faraday's first law of electrolysis: the mass liberated is proportional to the quantity of charge (current x time) passed."
+  },
+  {
+    "id": "phy-074",
+    "topic": "Conduction of Electricity Through Liquids and Gases",
+    "question": "Which of the following is an electrolyte?",
+    "options": [
+      "Dilute sulfuric acid",
+      "Pure water",
+      "Kerosene",
+      "Benzene"
+    ],
+    "answer": 0,
+    "explanation": "Dilute sulfuric acid contains free ions and conducts electricity, so it is an electrolyte; pure water, kerosene and benzene are poor conductors."
+  },
+  {
+    "id": "phy-075",
+    "topic": "Elementary Modern Physics",
+    "question": "The half-life of a radioactive sample is 5 days. What fraction of the original sample remains after 15 days?",
+    "options": [
+      "1/8",
+      "1/3",
+      "1/5",
+      "1/15"
+    ],
+    "answer": 0,
+    "explanation": "15 days is 3 half-lives, so the fraction remaining is (1/2)^3 = 1/8."
+  },
+  {
+    "id": "phy-076",
+    "topic": "Elementary Modern Physics",
+    "question": "In the photoelectric effect, increasing the intensity of the incident light (at fixed frequency) increases the",
+    "options": [
+      "number of photoelectrons emitted per second",
+      "maximum kinetic energy of the photoelectrons",
+      "stopping potential",
+      "work function of the metal"
+    ],
+    "answer": 0,
+    "explanation": "Higher intensity means more photons per second, so more photoelectrons are emitted per second; the maximum kinetic energy depends on frequency, not intensity."
+  },
+  {
+    "id": "phy-077",
+    "topic": "Introductory Electronics",
+    "question": "A p-type semiconductor is formed by doping a pure semiconductor with an impurity having",
+    "options": [
+      "three valence electrons",
+      "five valence electrons",
+      "four valence electrons",
+      "one valence electron"
+    ],
+    "answer": 0,
+    "explanation": "A trivalent impurity (three valence electrons) creates holes, which are the majority carriers in a p-type semiconductor."
+  },
+  {
+    "id": "phy-078",
+    "topic": "Introductory Electronics",
+    "question": "A diode conducts current mainly in",
+    "options": [
+      "one direction only",
+      "both directions equally",
+      "no direction",
+      "the reverse direction only"
+    ],
+    "answer": 0,
+    "explanation": "A diode allows current to flow freely in the forward direction and blocks it (except for a tiny leakage) in the reverse direction."
+  },
+  {
+    "id": "phy-079",
+    "topic": "Introduction to Fibre Optics and Lasers",
+    "question": "Light travels through an optical fibre by",
+    "options": [
+      "total internal reflection",
+      "refraction only",
+      "diffraction",
+      "scattering"
+    ],
+    "answer": 0,
+    "explanation": "Light entering the fibre at a suitable angle is repeatedly totally internally reflected at the core-cladding boundary and so travels along the fibre."
+  },
+  {
+    "id": "phy-080",
+    "topic": "Introduction to Fibre Optics and Lasers",
+    "question": "Which of the following is a property of laser light?",
+    "options": [
+      "It is coherent and monochromatic",
+      "It is incoherent and spreads widely",
+      "It has many wavelengths mixed together",
+      "It cannot travel in a straight line"
+    ],
+    "answer": 0,
+    "explanation": "Laser light is coherent (waves in phase) and monochromatic (a single wavelength), and travels as a narrow beam."
+  }
+]

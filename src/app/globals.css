@@ -1,0 +1,233 @@
+@import "tailwindcss";
+
+:root {
+  color-scheme: light;
+  --tg-blue: #1287e4;
+  --tg-blue-deep: #0b5ea8;
+  --tg-blue-dark: #084e7e;
+  --tg-cream: #fff7ed;
+  --tg-mist: #e8f3fd;
+  --tg-orange: #da491f;
+  --tg-orange-deep: #b93a16;
+  --tg-ink: #0f2340;
+  --tg-page: #f6f9fc;
+  --shadow-card: 0 1px 2px rgb(15 35 64 / 0.05), 0 1px 3px rgb(15 35 64 / 0.04);
+  --shadow-lift: 0 8px 24px rgb(15 35 64 / 0.08);
+  --shadow-hero: 0 24px 60px rgb(8 78 126 / 0.28);
+}
+
+@theme inline {
+  --color-tg-blue: var(--tg-blue);
+  --color-tg-blue-deep: var(--tg-blue-deep);
+  --color-tg-blue-dark: var(--tg-blue-dark);
+  --color-tg-cream: var(--tg-cream);
+  --color-tg-mist: var(--tg-mist);
+  --color-tg-orange: var(--tg-orange);
+  --color-tg-orange-deep: var(--tg-orange-deep);
+  --color-tg-ink: var(--tg-ink);
+  --font-sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto,
+    "Helvetica Neue", Arial, sans-serif;
+}
+
+html,
+body {
+  overflow-x: clip;
+}
+
+body {
+  background-color: var(--tg-page);
+  color: #1f2430;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ---------- Shared design system ---------- */
+
+@layer components {
+  /* Cards — the single card style used across every page. */
+  .card {
+    @apply rounded-2xl border border-slate-200/90 bg-white p-5 shadow-[var(--shadow-card)] sm:p-6;
+  }
+  /* Card without padding — for tables and accordions, where the
+     rows carry their own spacing. */
+  .card-flush {
+    @apply overflow-hidden rounded-2xl border border-slate-200/90 bg-white shadow-[var(--shadow-card)];
+  }
+
+  /* Buttons — one style per intent, used everywhere. All are at
+     least 44px tall for comfortable touch use. */
+  .btn {
+    @apply inline-flex min-h-11 cursor-pointer items-center justify-center gap-2 rounded-xl px-5 py-3 text-sm font-bold transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-tg-blue disabled:cursor-not-allowed disabled:opacity-50;
+  }
+  .btn-primary {
+    @apply bg-tg-blue text-white shadow-sm hover:bg-[#0f7ccb];
+  }
+  .btn-secondary {
+    @apply bg-white text-tg-blue-deep shadow-[inset_0_0_0_1px_var(--tg-blue)] hover:bg-tg-mist;
+  }
+  .btn-accent {
+    @apply bg-tg-orange text-white shadow-sm hover:bg-tg-orange-deep;
+  }
+  .btn-ghost {
+    @apply text-tg-blue-deep hover:bg-tg-mist;
+  }
+  .btn-sm {
+    @apply min-h-9 rounded-lg px-3 py-1.5 text-xs;
+  }
+  .btn-block {
+    @apply w-full;
+  }
+
+  /* Form fields — one input style everywhere. */
+  .field {
+    @apply mt-1 w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-[15px] text-slate-900 transition placeholder:text-slate-400 focus:border-tg-blue focus:outline-none focus:ring-2 focus:ring-tg-blue/25;
+  }
+  .field-label {
+    @apply block text-sm font-semibold text-slate-700;
+  }
+
+  /* Notices — one style per tone, used for errors, success and hints. */
+  .alert {
+    @apply rounded-xl border px-4 py-3 text-sm;
+  }
+  .alert-error {
+    @apply border-red-200 bg-red-50 text-red-800;
+  }
+  .alert-ok {
+    @apply border-green-200 bg-green-50 text-green-900;
+  }
+  .alert-warn {
+    @apply border-amber-200 bg-amber-50 text-amber-900;
+  }
+  .alert-info {
+    @apply border-tg-blue/30 bg-tg-mist text-tg-blue-deep;
+  }
+
+  /* Small uppercase eyebrow label used above headings. */
+  .eyebrow {
+    @apply text-xs font-bold uppercase tracking-[0.14em] text-tg-blue;
+  }
+
+  /* Page and section headings. */
+  .page-title {
+    @apply text-2xl font-extrabold tracking-tight text-tg-blue-deep sm:text-[1.75rem];
+  }
+  .section-title {
+    @apply text-lg font-bold tracking-tight text-tg-blue-deep;
+  }
+
+  /* Status pill with a dot — Active / Off on the manage page. */
+  .badge {
+    @apply inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-xs font-bold;
+  }
+  .badge-ok {
+    @apply bg-green-100 text-green-800;
+  }
+  .badge-off {
+    @apply bg-red-100 text-red-800;
+  }
+  .badge-dot {
+    @apply inline-block h-1.5 w-1.5 rounded-full bg-current;
+  }
+
+  /* Small spinning loader shown next to "loading…" text. */
+  .spinner {
+    @apply inline-block h-4 w-4 animate-spin rounded-full border-2 border-slate-200 border-t-tg-blue align-[-2px];
+  }
+}
+
+/* Rich question content — typed in, or pasted from Microsoft Word. */
+.rich-content ul {
+  list-style: disc;
+  padding-left: 1.25rem;
+  margin: 0.25rem 0;
+}
+.rich-content ol {
+  list-style: decimal;
+  padding-left: 1.25rem;
+  margin: 0.25rem 0;
+}
+/* Arabic (right-to-left) questions: lists pad on the right instead. */
+.rich-content[dir="rtl"] ul,
+.rich-content[dir="rtl"] ol {
+  padding-left: 0;
+  padding-right: 1.25rem;
+}
+.rich-content p {
+  margin: 0.25rem 0;
+}
+.rich-content img {
+  max-width: 100%;
+  height: auto;
+  max-height: 16rem;
+  border-radius: 0.75rem;
+}
+.rich-content table {
+  border-collapse: collapse;
+  margin: 0.25rem 0;
+}
+.rich-content th,
+.rich-content td {
+  border: 1px solid #cbd5e1;
+  padding: 0.25rem 0.5rem;
+}
+.rich-content a {
+  color: #1287e4;
+  text-decoration: underline;
+}
+
+/* Rich-text editor box. */
+.rich-editor {
+  min-height: 5rem;
+  outline: none;
+}
+.rich-editor:empty::before {
+  content: attr(data-placeholder);
+  color: #94a3b8;
+  pointer-events: none;
+}
+.rich-editor img {
+  max-width: 100%;
+  height: auto;
+  max-height: 12rem;
+}
+.rich-editor:focus {
+  border-color: #1287e4;
+  box-shadow: 0 0 0 3px rgb(18 135 228 / 0.18);
+}
+
+/* Computer-lab photo background for the Create and Take a Test pages.
+   A fixed, full-page layer (cover, centred) behind everything on those
+   pages. The photo is shown at full strength, with no overlay, fade or
+   darkening. All text on these pages sits on solid white cards, or is
+   dark bold text on the solid heading panel below. */
+.page-lab-bg {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background-image: url("/images/computer-lab.jpg");
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+}
+
+/* Solid backdrop for the page headings on the lab-photo pages.
+   The photo is shown at full strength (no overlay), so the headings
+   sit on this solid cream panel instead of directly on the photo. */
+.page-heading-panel {
+  width: fit-content;
+  max-width: 100%;
+  background-color: var(--tg-cream);
+  border: 1px solid rgb(0 0 0 / 0.06);
+  border-radius: 1rem;
+  padding: 1rem 1.25rem;
+  box-shadow: var(--shadow-lift);
+}
+
+/* Premium hero gradient — deep blue to brand blue, with a soft
+   radial highlight at the top. */
+.hero-gradient {
+  background:
+    radial-gradient(60% 90% at 50% 0%, rgb(255 255 255 / 0.16), rgb(255 255 255 / 0) 60%),
+    linear-gradient(135deg, #084e7e 0%, #0b5ea8 48%, #1287e4 100%);
+}

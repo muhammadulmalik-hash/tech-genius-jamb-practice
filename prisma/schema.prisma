@@ -1,0 +1,115 @@
+// Tech Genius JAMB Practice — accounts, subscriptions, payments, progress.
+//
+// A student signs up with email + password, picks an aspiring course,
+// subscribes for ₦3,000/month through Paystack, and practises while
+// subscribed. Progress (mock and practice attempts) is stored per account.
+//
+// Access is NEVER granted from the browser: the subscription is
+// created only after the server verifies the Paystack payment
+// (see src/lib/subscription.ts).
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+/// A student account: email + password (scrypt hash, see
+/// src/lib/auth.ts). The aspiration profile — course and the JAMB
+/// subjects to practise — is set in onboarding from
+/// data/courses.json, or picked manually.
+model User {
+  id           String   @id @default(cuid())
+  email        String   @unique
+  name         String
+  passwordHash String
+  course       String?
+  /// JAMB subject slugs to practise, e.g. ["english","biology",
+  /// "chemistry","physics"]. Auto-selected from the course's JAMB
+  /// combination, or picked manually.
+  jambSubjects String[] @default([])
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+
+  sessions      Session[]
+  subscriptions Subscription[]
+  payments      Payment[]
+  attempts      Attempt[]
+}
+
+/// One signed-in session: the token itself lives only in the
+/// student's httpOnly cookie; only its SHA-256 hash is stored here.
+model Session {
+  id        String   @id @default(cuid())
+  userId    String
+  tokenHash String   @unique
+  expiresAt DateTime
+  createdAt DateTime @default(now())
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+}
+
+/// One month of access. Created only after a verified Paystack
+/// payment (see src/lib/subscription.ts). Renewal extends from the
+/// payment date: endsAt is paidAt + 30 days.
+model Subscription {
+  id        String   @id @default(cuid())
+  userId    String
+  startsAt  DateTime
+  endsAt    DateTime
+  createdAt DateTime @default(now())
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId, endsAt])
+}
+
+/// One Paystack payment. `reference` is unique, so the same payment
+/// can never grant access twice — the grant is idempotent on it.
+model Payment {
+  id         String    @id @default(cuid())
+  userId     String
+  reference  String    @unique
+  amountKobo Int
+  currency   String    @default("NGN")
+  status     String    @default("initialized")
+  paidAt     DateTime?
+  createdAt  DateTime  @default(now())
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+}
+
+/// One finished mock or practice session, kept for the student's
+/// progress history. `questions` holds the questions (with correct
+/// answers and explanations) so a review stays right even if the
+/// bank changes later.
+model Attempt {
+  id            String   @id @default(cuid())
+  userId        String
+  mode          String
+  title         String
+  subjects      String[]
+  totalScore    Int
+  totalPossible Int
+  correct       Int
+  total         Int
+  /// Per-subject {subject, correct, total, score}.
+  breakdown     Json
+  /// Chosen option index per question, null when unanswered.
+  answers       Json
+  /// The questions as taken.
+  questions     Json
+  autoSubmitted Boolean  @default(false)
+  createdAt     DateTime @default(now())
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId, createdAt])
+}

@@ -1,0 +1,129 @@
+import type { Metadata } from "next";
+import Link from "next/link";
+import ExamRoom from "@/components/ExamRoom";
+import MockPicker from "@/components/MockPicker";
+import TargetScore from "@/components/TargetScore";
+import { MOCK_SEO, pageMetadata } from "@/lib/seo";
+import { MOCK_QUESTION_COUNT, assembleMockAvailable, subjectBySlug, type SubjectSlug } from "@/lib/jamb";
+import { loadAllBanks } from "@/lib/questions";
+import { requireSubscription } from "@/lib/gating";
+
+export const metadata: Metadata = pageMetadata(MOCK_SEO);
+
+export default async function MockPage({
+  searchParams,
+}: {
+  searchParams: Promise<{ subjects?: string; shuffle?: string; pick?: string }>;
+}) {
+  // Practice is locked without an active subscription — the student
+  // is sent to subscribe (or to sign in first) and comes back here.
+  const { user } = await requireSubscription("/mock");
+  const params = await searchParams;
+  const banks = await loadAllBanks();
+  const bankCounts: Record<string, number> = Object.fromEntries(
+    Object.entries(banks).map(([slug, questions]) => [slug, questions.length]),
+  );
+
+  // ?pick=1 shows the subject picker even when the student already
+  // has subjects saved (the "choose different subjects" link).
+  if (params.pick === "1") {
+    return (
+      <div>
+        <div className="page-heading-panel">
+          <h1 className="page-title">JAMB mock exam</h1>
+        </div>
+        <div className="card mt-6">
+          <p className="text-sm text-slate-600">
+            English plus any 3 subjects, 180 questions in 2 hours, scored out of 400 — like the
+            real JAMB.
+          </p>
+          <div className="mt-4">
+            <MockPicker bankCounts={bankCounts} />
+          </div>
+        </div>
+      </div>
+    );
+  }
+
+  // The student's own subjects come first: the JAMB combination
+  // auto-selected from their course. A ?subjects=
+  // choice in the address overrides them for this mock.
+  const saved = user.jambSubjects.filter((s): s is SubjectSlug => s !== "english");
+  const chosen = (params.subjects ?? "")
+    .split(",")
+    .map((s) => s.trim())
+    .filter((s): s is SubjectSlug => subjectBySlug(s) !== undefined && s !== "english");
+  const subjects = chosen.length === 3 && new Set(chosen).size === 3 ? chosen : saved;
+  const shuffle = params.shuffle === "1";
+
+  // No subjects yet — send the student to onboarding to pick their
+  // course (or pick subjects manually there).
+  if (subjects.length !== 3 || new Set(subjects).size !== 3) {
+    return (
+      <div>
+        <div className="page-heading-panel">
+          <h1 className="page-title">JAMB mock exam</h1>
+        </div>
+        <div className="card mt-6">
+          <p className="text-sm leading-relaxed text-slate-600">
+            Your JAMB subjects are not set yet. Pick your course and we will auto-select them —
+            or pick your subjects manually.
+          </p>
+          <Link href="/onboarding" className="btn btn-primary mt-4">
+            Pick my course
+          </Link>
+        </div>
+      </div>
+    );
+  }
+
+  // A saved subject with no question bank yet cannot be sat — the
+  // student picks a replacement instead of meeting a dead end.
+  const missing = subjects.filter((s) => (banks[s]?.length ?? 0) === 0);
+  if (missing.length > 0) {
+    return (
+      <div>
+        <div className="page-heading-panel">
+          <h1 className="page-title">JAMB mock exam</h1>
+        </div>
+        <div className="card mt-6">
+          <p className="alert alert-warn">
+            {missing.map((s) => subjectBySlug(s)?.name ?? s).join(", ")} in your JAMB combination{" "}
+            {missing.length === 1 ? "has" : "have"} no practice questions yet. Pick a replacement
+            subject below for this mock.
+          </p>
+          <div className="mt-4">
+            <MockPicker bankCounts={bankCounts} />
+          </div>
+        </div>
+      </div>
+    );
+  }
+
+  const exam = assembleMockAvailable(subjects, banks, shuffle);
+  const full = exam.questions.length === MOCK_QUESTION_COUNT;
+
+  return (
+    <div>
+      <TargetScore course={user.course} />
+      {!full && (
+        <p className="alert alert-info mb-4">
+          The question bank is still growing: this mock has {exam.questions.length} of the full{" "}
+          {MOCK_QUESTION_COUNT} questions. It is scored the same way — each subject out of 100,
+          total out of 400 — and becomes the full mock automatically as the bank fills.
+        </p>
+      )}
+      <ExamRoom exam={exam} shuffle={shuffle} autoSubmitOnLeave persist />
+      <p className="mt-4 text-center text-xs text-slate-500">
+        Your subjects: {subjects.map((s) => subjectBySlug(s)?.name ?? s).join(" · ")}.{" "}
+        <Link href="/mock?pick=1" className="font-bold text-tg-blue underline">
+          Choose different subjects
+        </Link>
+        {" · "}
+        <Link href="/onboarding" className="font-bold text-tg-blue underline">
+          Change my course
+        </Link>
+      </p>
+    </div>
+  );
+}

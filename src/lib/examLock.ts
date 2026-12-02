@@ -1,0 +1,47 @@
+/**
+ * Exam-active signal: while a student is taking a test, the test page
+ * marks the document with a `data-exam-active` attribute, and the site
+ * header watches it and locks its navigation (see SiteHeader). The flag
+ * is cleared as soon as the test ends — submitted, timed out, or
+ * auto-submitted — or when the test page unmounts, so navigation
+ * always comes back. Safe to import on the server: every function
+ * no-ops when there is no document.
+ */
+
+/** Attribute on <html> while a test is in progress. */
+export const EXAM_ACTIVE_ATTRIBUTE = "data-exam-active";
+
+/** Window event fired whenever the flag is set or cleared. */
+export const EXAM_ACTIVE_EVENT = "exam-active-change";
+
+export function isExamActive(): boolean {
+  if (typeof document === "undefined") return false;
+  return document.documentElement.hasAttribute(EXAM_ACTIVE_ATTRIBUTE);
+}
+
+export function setExamActive(active: boolean): void {
+  if (typeof document === "undefined") return;
+  const el = document.documentElement;
+  if (el.hasAttribute(EXAM_ACTIVE_ATTRIBUTE) === active) return;
+  if (active) {
+    el.setAttribute(EXAM_ACTIVE_ATTRIBUTE, "");
+  } else {
+    el.removeAttribute(EXAM_ACTIVE_ATTRIBUTE);
+  }
+  if (typeof window !== "undefined") {
+    window.dispatchEvent(
+      new CustomEvent(EXAM_ACTIVE_EVENT, { detail: { active } }),
+    );
+  }
+}
+
+/** Calls `listener` on every set/clear. Returns an unsubscribe function. */
+export function subscribeExamActive(listener: (active: boolean) => void): () => void {
+  if (typeof window === "undefined") return () => {};
+  const handler = (event: Event) => {
+    const detail = (event as CustomEvent<{ active?: unknown }>).detail;
+    if (typeof detail?.active === "boolean") listener(detail.active);
+  };
+  window.addEventListener(EXAM_ACTIVE_EVENT, handler);
+  return () => window.removeEventListener(EXAM_ACTIVE_EVENT, handler);
+}

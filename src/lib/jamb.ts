@@ -1,0 +1,432 @@
+/**
+ * Tech Genius JAMB Practice — the exam engine.
+ *
+ * A free JAMB practice platform. No database, no accounts, no
+ * payments: the question bank lives as JSON files
+ * (data/questions/<subject>.json) and a mock or practice session
+ * runs entirely in the student's browser, with results shown
+ * instantly and kept only for that session.
+ *
+ * Real JAMB format: English (compulsory) + any 3 subjects,
+ * 180 questions, 2 hours, scored out of 400 — each subject is
+ * scored out of 100 (English 60 questions, each other subject
+ * 40 questions), so one correct answer is worth 100/60 in
+ * English and 100/40 (2.5) in every other subject.
+ *
+ * All questions are ORIGINAL practice questions written in JAMB
+ * style, covering the NERDC syllabus. They are never presented
+ * as real past JAMB papers — the site says so plainly.
+ */
+
+export type SubjectSlug =
+  | "english"
+  | "mathematics"
+  | "physics"
+  | "chemistry"
+  | "biology"
+  | "economics"
+  | "government"
+  | "literature";
+
+export interface Subject {
+  slug: SubjectSlug;
+  name: string;
+  /** Questions in a full mock for this subject. */
+  mockCount: number;
+  /** Target size of the full question bank. */
+  bankTarget: number;
+}
+
+export const SUBJECTS: Subject[] = [
+  { slug: "english", name: "English Language", mockCount: 60, bankTarget: 120 },
+  { slug: "mathematics", name: "Mathematics", mockCount: 40, bankTarget: 80 },
+  { slug: "physics", name: "Physics", mockCount: 40, bankTarget: 80 },
+  { slug: "chemistry", name: "Chemistry", mockCount: 40, bankTarget: 80 },
+  { slug: "biology", name: "Biology", mockCount: 40, bankTarget: 80 },
+  { slug: "economics", name: "Economics", mockCount: 40, bankTarget: 80 },
+  { slug: "government", name: "Government", mockCount: 40, bankTarget: 80 },
+  { slug: "literature", name: "Literature in English", mockCount: 40, bankTarget: 80 },
+];
+
+export const ENGLISH: Subject = SUBJECTS[0];
+
+export function subjectBySlug(slug: string): Subject | undefined {
+  return SUBJECTS.find((s) => s.slug === slug);
+}
+
+/** A full JAMB mock: English + exactly 3 other subjects. */
+export const MOCK_SUBJECT_COUNT = 3;
+/** Questions in a full mock: 60 English + 3 x 40. */
+export const MOCK_QUESTION_COUNT = 180;
+/** A full mock runs for 2 hours. */
+export const MOCK_DURATION_MIN = 120;
+/** Maximum JAMB score: 4 subjects x 100. */
+export const MOCK_TOTAL_SCORE = 400;
+/** A subject is scored out of 100. */
+export const SUBJECT_TOTAL_SCORE = 100;
+
+/**
+ * One practice question, exactly as stored in
+ * data/questions/<subject>.json:
+ *
+ *   [{"id":"eng-001","topic":"Comprehension",
+ *     "question":"...","options":["...","...","...","..."],
+ *     "answer":0,"explanation":"..."}]
+ *
+ * `answer` is the 0-based index of the correct option.
+ * `explanation` is optional but encouraged — it is shown when the
+ * student reviews their answers. `topic` must match a NERDC
+ * syllabus topic for the subject.
+ */
+export interface PracticeQuestion {
+  id: string;
+  topic: string;
+  question: string;
+  options: [string, string, string, string];
+  answer: number;
+  explanation?: string;
+}
+
+/** A question inside an assembled exam, tagged with its subject. */
+export interface ExamQuestion extends PracticeQuestion {
+  subject: SubjectSlug;
+}
+
+/** One subject's slice of an assembled exam. */
+export interface ExamSection {
+  subject: SubjectSlug;
+  questions: ExamQuestion[];
+}
+
+/** An assembled mock or practice exam. */
+export interface AssembledExam {
+  /** "mock" = full 180-question JAMB format; "practice" = one subject. */
+  mode: "mock" | "practice";
+  title: string;
+  durationMin: number | null;
+  sections: ExamSection[];
+  questions: ExamQuestion[];
+}
+
+/** Validate one stored question. Throws with a plain message. */
+export function validateQuestion(q: PracticeQuestion, file: string): void {
+  if (!q || typeof q !== "object") throw new Error(`${file}: a question is not an object.`);
+  if (!q.id || typeof q.id !== "string") throw new Error(`${file}: a question has no id.`);
+  if (!q.topic || typeof q.topic !== "string" || !q.topic.trim()) {
+    throw new Error(`${file} (${q.id}): a question has no NERDC topic.`);
+  }
+  if (!q.question || typeof q.question !== "string" || !q.question.trim()) {
+    throw new Error(`${file} (${q.id}): a question has no text.`);
+  }
+  if (q.question.length > 2000) throw new Error(`${file} (${q.id}): a question is too long.`);
+  if (
+    !Array.isArray(q.options) ||
+    q.options.length !== 4 ||
+    q.options.some((o) => typeof o !== "string" || !o.trim() || o.length > 500)
+  ) {
+    throw new Error(`${file} (${q.id}): every question needs four options (A–D).`);
+  }
+  if (!Number.isInteger(q.answer) || q.answer < 0 || q.answer > 3) {
+    throw new Error(`${file} (${q.id}): every question needs one correct option.`);
+  }
+  if (q.explanation !== undefined && typeof q.explanation !== "string") {
+    throw new Error(`${file} (${q.id}): the explanation must be text.`);
+  }
+}
+
+/** Validate a whole subject file: every question, and no duplicate ids. */
+export function validateQuestionBank(questions: PracticeQuestion[], file: string): void {
+  if (!Array.isArray(questions) || questions.length === 0) {
+    throw new Error(`${file}: the question bank is empty.`);
+  }
+  const seen = new Set<string>();
+  for (const q of questions) {
+    validateQuestion(q, file);
+    if (seen.has(q.id)) throw new Error(`${file}: duplicate question id ${q.id}.`);
+    seen.add(q.id);
+  }
+}
+
+/**
+ * Pick `count` questions from a bank, in bank order unless
+ * `shuffle` is set — then a Fisher–Yates shuffle with an
+ * injectable `random` so tests can use a fixed sequence.
+ * Throws when the bank is too small.
+ */
+export function pickQuestions(
+  bank: PracticeQuestion[],
+  count: number,
+  shuffle: boolean,
+  random: () => number = Math.random,
+): PracticeQuestion[] {
+  if (bank.length < count) {
+    throw new Error(`The question bank has ${bank.length} questions but ${count} are needed.`);
+  }
+  const picked = bank.slice(0, count);
+  if (!shuffle) return picked;
+  for (let i = picked.length - 1; i > 0; i -= 1) {
+    const j = Math.floor(random() * (i + 1));
+    [picked[i], picked[j]] = [picked[j], picked[i]];
+  }
+  return picked;
+}
+
+/**
+ * Assemble a full mock: English (60) + each chosen subject (40),
+ * 180 questions in subject order — English first, then the three
+ * chosen subjects in the order picked. `banks` maps each subject
+ * slug to its loaded question bank. Throws when the choice is not
+ * exactly 3 subjects other than English, or a bank is too small.
+ */
+export function assembleMock(
+  chosen: SubjectSlug[],
+  banks: Record<string, PracticeQuestion[]>,
+  shuffle: boolean,
+  random: () => number = Math.random,
+): AssembledExam {
+  if (chosen.length !== MOCK_SUBJECT_COUNT) {
+    throw new Error(`A JAMB mock needs exactly ${MOCK_SUBJECT_COUNT} subjects besides English.`);
+  }
+  if (new Set(chosen).size !== chosen.length) {
+    throw new Error("Choose three different subjects.");
+  }
+  if (chosen.includes("english")) {
+    throw new Error("English is compulsory — pick three other subjects.");
+  }
+  const slugs: SubjectSlug[] = ["english", ...chosen];
+  const sections: ExamSection[] = slugs.map((slug) => {
+    const subject = subjectBySlug(slug);
+    const bank = banks[slug];
+    if (!subject) throw new Error(`Unknown subject: ${slug}.`);
+    if (!bank) throw new Error(`No question bank loaded for ${subject.name}.`);
+    const questions = pickQuestions(bank, subject.mockCount, shuffle, random).map((q) => ({
+      ...q,
+      subject: slug,
+    }));
+    return { subject: slug, questions };
+  });
+  return {
+    mode: "mock",
+    title: "JAMB Mock Exam",
+    durationMin: MOCK_DURATION_MIN,
+    sections,
+    questions: sections.flatMap((s) => s.questions),
+  };
+}
+
+/**
+ * Assemble a mock from the questions available right now: English
+ * up to 60, each chosen subject up to 40. While the bank is still
+ * being filled this is a short mock, clearly labelled with its
+ * question count; once every bank reaches its mock count it is the
+ * full 180-question mock, with no code change — scoring scales per
+ * subject whatever the count (see scoreSubject).
+ */
+export function assembleMockAvailable(
+  chosen: SubjectSlug[],
+  banks: Record<string, PracticeQuestion[]>,
+  shuffle: boolean,
+  random: () => number = Math.random,
+): AssembledExam {
+  if (chosen.length !== MOCK_SUBJECT_COUNT) {
+    throw new Error(`A JAMB mock needs exactly ${MOCK_SUBJECT_COUNT} subjects besides English.`);
+  }
+  if (new Set(chosen).size !== chosen.length) {
+    throw new Error("Choose three different subjects.");
+  }
+  if (chosen.includes("english")) {
+    throw new Error("English is compulsory — pick three other subjects.");
+  }
+  const slugs: SubjectSlug[] = ["english", ...chosen];
+  const sections: ExamSection[] = slugs.map((slug) => {
+    const subject = subjectBySlug(slug);
+    const bank = banks[slug];
+    if (!subject) throw new Error(`Unknown subject: ${slug}.`);
+    if (!bank || bank.length === 0) throw new Error(`No question bank loaded for ${subject.name}.`);
+    const count = Math.min(subject.mockCount, bank.length);
+    const questions = pickQuestions(bank, count, shuffle, random).map((q) => ({
+      ...q,
+      subject: slug,
+    }));
+    return { subject: slug, questions };
+  });
+  return {
+    mode: "mock",
+    title: "JAMB Mock Exam",
+    durationMin: MOCK_DURATION_MIN,
+    sections,
+    questions: sections.flatMap((s) => s.questions),
+  };
+}
+
+/**
+ * Assemble a single-subject practice session: up to
+ * `count` questions from that subject's bank (fewer when the
+ * bank is still small — the seed banks hold 5 each). Timed
+ * practice runs 1 minute per question; untimed practice has no
+ * timer. Practice is never auto-submitted for leaving the page.
+ */
+export function assemblePractice(
+  slug: SubjectSlug,
+  bank: PracticeQuestion[],
+  options: { count?: number; timed?: boolean; shuffle?: boolean },
+  random: () => number = Math.random,
+): AssembledExam {
+  const subject = subjectBySlug(slug);
+  if (!subject) throw new Error(`Unknown subject: ${slug}.`);
+  if (!bank || bank.length === 0) throw new Error(`No question bank loaded for ${subject.name}.`);
+  const count = Math.min(options.count ?? bank.length, bank.length);
+  const questions = pickQuestions(bank, count, options.shuffle ?? false, random).map((q) => ({
+    ...q,
+    subject: slug,
+  }));
+  return {
+    mode: "practice",
+    title: `${subject.name} Practice`,
+    durationMin: options.timed ? count : null,
+    sections: [{ subject: slug, questions }],
+    questions,
+  };
+}
+
+/** Score one subject out of 100: 1 mark per correct answer, scaled. */
+export function scoreSubject(correct: number, total: number): number {
+  if (total <= 0) return 0;
+  return Math.round((correct * SUBJECT_TOTAL_SCORE) / total);
+}
+
+/** Per-subject result, and the total out of 400 for a mock. */
+export interface SubjectResult {
+  subject: SubjectSlug;
+  correct: number;
+  total: number;
+  score: number;
+}
+
+export interface ExamResult {
+  mode: "mock" | "practice";
+  title: string;
+  /** Chosen option index per question, null when unanswered. */
+  answers: (number | null)[];
+  subjects: SubjectResult[];
+  totalScore: number;
+  totalPossible: number;
+  /** True when the attempt ended by auto-submit (mock only). */
+  autoSubmitted: boolean;
+}
+
+/**
+ * Score an assembled exam: per-subject correct counts and scores
+ * out of 100, plus the total out of 400 for a mock (or out of 100
+ * for a single-subject practice).
+ */
+export function scoreExam(exam: AssembledExam, answers: (number | null)[]): ExamResult {
+  let offset = 0;
+  const subjects: SubjectResult[] = exam.sections.map((section) => {
+    const start = offset;
+    offset += section.questions.length;
+    let correct = 0;
+    section.questions.forEach((q, i) => {
+      if (answers[start + i] === q.answer) correct += 1;
+    });
+    return {
+      subject: section.subject,
+      correct,
+      total: section.questions.length,
+      score: scoreSubject(correct, section.questions.length),
+    };
+  });
+  const totalScore = subjects.reduce((sum, s) => sum + s.score, 0);
+  return {
+    mode: exam.mode,
+    title: exam.title,
+    answers: answers.slice(),
+    subjects,
+    totalScore,
+    totalPossible: subjects.length * SUBJECT_TOTAL_SCORE,
+    autoSubmitted: false,
+  };
+}
+
+/**
+ * The order a student sees the questions in, as original question
+ * indexes: position `order[pos]` is the question shown at display
+ * number `pos + 1`. When shuffling is off, that is the assembled
+ * order, 0, 1, 2, … When it is on, it is a Fisher–Yates shuffle,
+ * so each student gets a different random order. Answers are
+ * tracked by the ORIGINAL question index, never by the display
+ * position, so scoring and review always use the assembled order.
+ * `random` is injectable so tests can use a fixed sequence.
+ */
+export function questionDisplayOrder(
+  count: number,
+  shuffle: boolean,
+  random: () => number = Math.random,
+): number[] {
+  const order = Array.from({ length: Math.max(0, count) }, (_, i) => i);
+  if (!shuffle) return order;
+  for (let i = order.length - 1; i > 0; i -= 1) {
+    const j = Math.floor(random() * (i + 1));
+    [order[i], order[j]] = [order[j], order[i]];
+  }
+  return order;
+}
+
+export type NavigatorQuestionState = "current" | "answered" | "unanswered";
+
+export interface NavigatorEntry {
+  /** Number shown on the button: 1..N in the order this student sees. */
+  displayNumber: number;
+  /** Display position (0-based) — the value to jump to. */
+  displayPosition: number;
+  /** Original question index, for looking up the student's answer. */
+  originalIndex: number;
+  state: NavigatorQuestionState;
+}
+
+/**
+ * The numbered question navigator shown while a student takes a
+ * mock or practice session. `order` is the display order for this
+ * student (from `questionDisplayOrder`); `current` is the display
+ * position they are on; `answers` is indexed by the ORIGINAL
+ * question, so an answer marks the display number that question
+ * appears at. The question the student is on reads "current" even
+ * when answered.
+ */
+export function questionNavigator(
+  order: number[],
+  current: number,
+  answers: (number | null)[],
+): NavigatorEntry[] {
+  return order.map((originalIndex, pos) => ({
+    displayNumber: pos + 1,
+    displayPosition: pos,
+    originalIndex,
+    state:
+      pos === current
+        ? "current"
+        : answers[originalIndex] != null
+          ? "answered"
+          : "unanswered",
+  }));
+}
+
+/** "125:00" style countdown text for a number of seconds left. */
+export function formatDuration(totalSeconds: number): string {
+  const s = Math.max(0, Math.floor(totalSeconds));
+  const m = Math.floor(s / 60);
+  const r = s % 60;
+  return `${m}:${r.toString().padStart(2, "0")}`;
+}
+
+/** A submit slot that can be claimed exactly once per attempt. */
+export function createSubmitOnce(): { tryClaim(): boolean } {
+  let claimed = false;
+  return {
+    tryClaim() {
+      if (claimed) return false;
+      claimed = true;
+      return true;
+    },
+  };
+}
