@@ -403,11 +403,6 @@ export default function ExamRoom({
               explanation for each question. Your result is saved to your account.
             </p>
           )}
-          {shuffle && (
-            <p className="mt-2 text-xs text-slate-500">
-              The questions will appear in a different order for each student.
-            </p>
-          )}
           <button type="button" onClick={startSession} className="btn btn-primary mt-4">
             Start {effectiveExam.mode === "mock" ? "mock exam" : "practice"}
             {effectiveExam.durationMin !== null ? ` — ${effectiveExam.durationMin} minutes` : ""}
