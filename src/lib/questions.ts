@@ -9,8 +9,7 @@
  * a bad question fails the build rather than reaching a student.
  *
  * The full bank target is 120 English questions and 80 per other
- * subject; the files below start with 5 seed questions each so the
- * engine is testable, and the question-bank team fills the rest.
+ * subject; every bank is full (11 subjects: English plus 10).
  */
 
 import { readFile } from "node:fs/promises";
@@ -41,6 +40,9 @@ export async function loadAllBanks(): Promise<Record<SubjectSlug, PracticeQuesti
     "economics",
     "government",
     "literature",
+    "geography",
+    "principles-of-accounts",
+    "statistics",
   ];
   const entries = await Promise.all(
     slugs.map(async (slug) => [slug, await loadQuestionBank(slug)] as const),

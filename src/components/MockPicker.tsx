@@ -6,7 +6,7 @@ import { SUBJECTS } from "@/lib/jamb";
 
 /**
  * The mock-exam setup: English is compulsory, so the student picks
- * exactly 3 of the other 7 subjects, optionally shuffles the
+ * exactly 3 of the other 10 subjects, optionally shuffles the
  * questions, and starts. The choice travels in the address
  * (/mock?subjects=...), so it can be shared and bookmarked.
  */

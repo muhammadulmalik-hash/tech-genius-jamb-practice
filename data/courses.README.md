@@ -26,16 +26,40 @@ education are NOT in this list.
 
 - `jambSubjects` — the MOST COMMON combination for the course
   (exact order of the most common listing). English is always first.
+  Corrected 2026-12-02 for 19 management courses whose most common
+  listing used Commerce: the brochure-standard subject is used
+  instead (Principles of Accounts for Accountancy, Accounting,
+  Banking and Finance, Management and Accounting and Taxation;
+  Statistics for Actuarial Science and Insurance and Actuarial
+  Science; Government for the other management courses; Geography
+  for Political Science). Commerce has no question bank and is never
+  used as a JAMB subject in this table.
 - `olevel` — the most common compulsory O-level list for the course.
+  For Accountancy and Accounting the derived list named Commerce;
+  it names Principles of Accounts instead (the brochure requires
+  English, Mathematics, Economics and any other two relevant
+  subjects).
 - `variants` — genuinely different subject combinations some
   universities use for the same course (pure reorderings excluded),
   with their counts. Only present when they exist.
+- `alternatives` — the JAMB-accepted alternatives for the variable
+  subject slot(s), keyed by the default subject in that slot:
+  `{"principles-of-accounts": ["government", "geography"]}` means
+  the Principles of Accounts slot may instead be Government or
+  Geography. Only subjects with a question bank are ever listed —
+  never Commerce, History, CRS or any other subject with no bank.
+  Derived from the recorded `variants` where a variant differs in
+  exactly one subject, plus the brochure-standard options for the
+  management courses and Economics. Only present when a banked
+  alternative exists. A course with a fixed combination carries no
+  `alternatives` field: the default is the only option for each slot.
 
 ## Coverage (as derived, 2026-12-02)
 
 - 281 courses total.
 - 24 courses have genuinely different subject combinations at some
   universities; the alternatives are recorded in `variants`.
+- 35 courses carry `alternatives` for a variable subject slot.
 
 ## Regenerating / yearly update
 

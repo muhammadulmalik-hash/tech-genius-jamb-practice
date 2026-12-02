@@ -1,7 +1,8 @@
 import { NextResponse } from "next/server";
 import { prisma } from "@/lib/prisma";
 import { getCurrentUser } from "@/lib/auth";
-import { SUBJECTS } from "@/lib/jamb";
+import { findCourse, validateChosenSubjects } from "@/lib/courses";
+import { loadCourses } from "@/lib/courses.server";
 
 function unavailable() {
   return NextResponse.json(
@@ -13,11 +14,16 @@ function unavailable() {
 /**
  * Save the student's aspiration profile: course and the JAMB
  * subjects to practise. The subjects must be ones with a question
- * bank (the 8 launch subjects); a course whose combination
- * includes a subject with no bank yet is shown as unavailable in
- * onboarding, and the student picks replacements here instead.
- * Course is free text — the course table covers 382 courses, so a
- * course outside it is still savable with manually picked subjects.
+ * bank (the 11 subjects); a course whose combination includes a
+ * subject with no bank yet is shown as unavailable in onboarding,
+ * and the student picks replacements here instead. Course is free
+ * text — the course table covers 281 courses, so a course outside
+ * it is still savable with manually picked subjects.
+ *
+ * When the course is in the table, the choice is validated against
+ * its slots: each non-English subject must be the slot's default or
+ * one of the slot's listed JAMB-accepted alternatives — a subject
+ * that is not an option for any slot is rejected.
  */
 export async function POST(request: Request) {
   if (!prisma) return unavailable();
@@ -34,24 +40,11 @@ export async function POST(request: Request) {
   const jambSubjects = Array.isArray(data.jambSubjects)
     ? data.jambSubjects.filter((s): s is string => typeof s === "string")
     : [];
-  const known = new Set<string>(SUBJECTS.map((s) => s.slug));
-  if (jambSubjects.some((s) => !known.has(s))) {
-    return NextResponse.json(
-      { error: "Choose subjects from the ones available to practise." },
-      { status: 400 },
-    );
-  }
-  if (!jambSubjects.includes("english")) {
-    return NextResponse.json(
-      { error: "English is compulsory — it must be one of your subjects." },
-      { status: 400 },
-    );
-  }
-  if (jambSubjects.length !== 4) {
-    return NextResponse.json(
-      { error: "Pick English plus 3 other subjects." },
-      { status: 400 },
-    );
+  const courses = await loadCourses();
+  const entry = course ? findCourse(courses, course) : undefined;
+  const problem = validateChosenSubjects(entry, jambSubjects);
+  if (problem) {
+    return NextResponse.json({ error: problem }, { status: 400 });
   }
   await prisma.user.update({
     where: { id: user.id },
