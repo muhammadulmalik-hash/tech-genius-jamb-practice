@@ -14,6 +14,7 @@
 
 import { randomBytes, scrypt as scryptCb, timingSafeEqual, createHash } from "node:crypto";
 import { promisify } from "node:util";
+import { cache } from "react";
 import { cookies } from "next/headers";
 import { prisma } from "./prisma";
 
@@ -82,8 +83,15 @@ export type SessionUser = {
  * there is no cookie, the session expired, or the database is not
  * set up. Server components and API routes use this; pages that
  * need an account redirect when it returns null.
+ *
+ * Cached per request: the header (layout) and the page both ask
+ * for the signed-in student, and without this the homepage would
+ * hit the database twice for the same session. The cache lives
+ * only for one request, so a session ended on another device is
+ * still rejected on the very next request — the single-session
+ * rule is not weakened.
  */
-export async function getCurrentUser(): Promise<SessionUser | null> {
+export const getCurrentUser = cache(async (): Promise<SessionUser | null> => {
   if (!prisma) return null;
   const store = await cookies();
   const token = store.get(SESSION_COOKIE)?.value;
@@ -100,7 +108,7 @@ export async function getCurrentUser(): Promise<SessionUser | null> {
     course: session.user.course,
     jambSubjects: session.user.jambSubjects,
   };
-}
+});
 
 /** Create a session row and set its cookie. Returns the user id.
  * One account holds at most one active session: signing in ends any
