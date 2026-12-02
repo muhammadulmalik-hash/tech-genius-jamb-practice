@@ -14,7 +14,13 @@ export const SITE_URL = "https://tech-genius-jamb-practice.vercel.app";
 export const SITE_NAME = "Tech Genius JAMB Practice";
 export const SITE_TAGLINE = "Technology. Innovation. Excellence.";
 export const CONTACT_EMAIL = "techgenius872@gmail.com";
-export const LOGO_URL = `${SITE_URL}/images/tech-genius-logo.jpg`;
+/** Images are served from the Tech Genius CBT site: the logo and lab
+ * photo could not be uploaded to this repo (GitHub's web upload hangs
+ * on "Processing your files…"). Once the files land in public/images/,
+ * point these back at local paths and drop the remotePatterns entry
+ * in next.config.ts. */
+export const CBT_SITE_URL = "https://tech-genius-cbt.vercel.app";
+export const LOGO_URL = `${CBT_SITE_URL}/images/tech-genius-logo.jpg`;
 
 export type SeoPage = {
   /** Full page title, about 50-60 characters, primary keyword near the front. */
@@ -78,7 +84,7 @@ export function pageMetadata(page: SeoPage): Metadata {
       description: page.description,
       images: [
         {
-          url: "/images/tech-genius-logo.jpg",
+          url: LOGO_URL,
           width: 512,
           height: 512,
           alt: "Tech Genius logo",
@@ -89,7 +95,7 @@ export function pageMetadata(page: SeoPage): Metadata {
       card: "summary_large_image",
       title: page.title,
       description: page.description,
-      images: ["/images/tech-genius-logo.jpg"],
+      images: [LOGO_URL],
     },
   };
 }

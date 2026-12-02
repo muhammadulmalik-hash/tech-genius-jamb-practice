@@ -28,7 +28,7 @@ export default function SiteHeader({ signedIn }: { signedIn: boolean }) {
   const brand = (
     <>
       <Image
-        src="/images/tech-genius-logo.jpg"
+        src="https://tech-genius-cbt.vercel.app/images/tech-genius-logo.jpg"
         alt="Tech Genius logo"
         width={48}
         height={48}
