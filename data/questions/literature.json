@@ -1,37 +1,37 @@
 [
   {
-    "answer": 1,
+    "answer": 0,
     "explanation": "A sonnet is a fourteen-line poem, traditionally in iambic pentameter with a set rhyme scheme.",
     "id": "lit-001",
     "options": [
-      "ballad",
       "sonnet",
       "ode",
-      "elegy"
+      "elegy",
+      "ballad"
     ],
     "question": "A poem of fourteen lines with a fixed rhyme scheme is called a",
     "topic": "Poetry"
   },
   {
-    "answer": 1,
+    "answer": 2,
     "explanation": "The protagonist is the central character. The antagonist opposes the protagonist, and the narrator tells the story.",
     "id": "lit-002",
     "options": [
       "antagonist",
+      "foil",
       "protagonist",
-      "narrator",
-      "foil"
+      "narrator"
     ],
     "question": "The main character in a play or novel, around whom the story revolves, is the",
     "topic": "General Literary Terms and Principles"
   },
   {
-    "answer": 1,
+    "answer": 0,
     "explanation": "A simile makes a direct comparison with \"like\" or \"as\" (\"brave as a lion\"). A metaphor compares without them (\"he is a lion\").",
     "id": "lit-003",
     "options": [
-      "metaphor",
       "simile",
+      "metaphor",
       "personification",
       "hyperbole"
     ],
@@ -39,27 +39,27 @@
     "topic": "General Literary Terms and Principles"
   },
   {
-    "answer": 2,
+    "answer": 3,
     "explanation": "A fable is a short tale, often with animals that speak and act like people, told to teach a moral lesson.",
     "id": "lit-004",
     "options": [
       "myth",
       "legend",
-      "fable",
-      "epic"
+      "epic",
+      "fable"
     ],
     "question": "A short story that teaches a moral lesson, often with animals as characters, is a",
     "topic": "Prose"
   },
   {
-    "answer": 1,
+    "answer": 0,
     "explanation": "The sentence compares writing (the pen) with warfare (the sword) without \"like\" or \"as\", so it is a metaphor.",
     "id": "lit-005",
     "options": [
-      "simile",
       "metaphor",
+      "paradox",
       "irony",
-      "paradox"
+      "simile"
     ],
     "question": "\"The pen is mightier than the sword\" is an example of a",
     "topic": "General Literary Terms and Principles"
@@ -70,11 +70,11 @@
     "question": "A play that ends in disaster or death for its hero is called a",
     "options": [
       "comedy",
-      "tragedy",
       "farce",
-      "melodrama"
+      "melodrama",
+      "tragedy"
     ],
-    "answer": 1,
+    "answer": 3,
     "explanation": "A tragedy ends in disaster, often with the death of the hero."
   },
   {
@@ -95,12 +95,12 @@
     "topic": "Drama",
     "question": "A play that mixes serious and comic elements is called a",
     "options": [
-      "tragicomedy",
-      "melodrama",
       "farce",
-      "opera"
+      "melodrama",
+      "opera",
+      "tragicomedy"
     ],
-    "answer": 0,
+    "answer": 3,
     "explanation": "A tragicomedy blends tragic and comic elements."
   },
   {
@@ -134,12 +134,12 @@
     "topic": "Drama",
     "question": "A play in which the dialogue is sung throughout, with orchestral accompaniment, is an",
     "options": [
-      "opera",
       "farce",
+      "opera",
       "melodrama",
       "tragedy"
     ],
-    "answer": 0,
+    "answer": 1,
     "explanation": "In an opera the words are sung rather than spoken."
   },
   {
@@ -148,11 +148,11 @@
     "question": "A character speaking his thoughts aloud while alone on stage is delivering a",
     "options": [
       "dialogue",
+      "monologue to the audience",
       "soliloquy",
-      "aside",
-      "monologue to the audience"
+      "aside"
     ],
-    "answer": 1,
+    "answer": 2,
     "explanation": "A soliloquy is a speech made by a character alone on stage, revealing his thoughts."
   },
   {
@@ -160,12 +160,12 @@
     "topic": "Drama",
     "question": "A short remark by a character, meant for the audience and not heard by the other characters on stage, is an",
     "options": [
-      "aside",
-      "soliloquy",
       "dialogue",
+      "soliloquy",
+      "aside",
       "chorus"
     ],
-    "answer": 0,
+    "answer": 2,
     "explanation": "An aside is spoken to the audience while other characters supposedly do not hear it."
   },
   {
@@ -173,12 +173,12 @@
     "topic": "Drama",
     "question": "Acting without words, using only gestures and facial expressions, is called",
     "options": [
-      "mime",
       "dialogue",
+      "mime",
       "soliloquy",
       "dance"
     ],
-    "answer": 0,
+    "answer": 1,
     "explanation": "Mime is acting without speech."
   },
   {
@@ -199,12 +199,12 @@
     "topic": "Drama",
     "question": "In drama, the arrangement of the events of the play is called the",
     "options": [
-      "theme",
       "plot",
+      "dialogue",
       "setting",
-      "dialogue"
+      "theme"
     ],
-    "answer": 1,
+    "answer": 0,
     "explanation": "Plot is the sequence and arrangement of events in a play."
   },
   {
@@ -212,12 +212,12 @@
     "topic": "Drama",
     "question": "In drama, the time and place in which the action of a play happens is its",
     "options": [
+      "setting",
       "theme",
       "plot",
-      "setting",
       "costume"
     ],
-    "answer": 2,
+    "answer": 0,
     "explanation": "Setting is the time and place of the action."
   },
   {
@@ -226,11 +226,11 @@
     "question": "Who wrote the play 'The Marriage of Anansewa'?",
     "options": [
       "Wole Soyinka",
-      "Efua Sutherland",
       "Chinua Achebe",
+      "Efua Sutherland",
       "Ngugi wa Thiong'o"
     ],
-    "answer": 1,
+    "answer": 2,
     "explanation": "'The Marriage of Anansewa' was written by the Ghanaian playwright Efua Sutherland."
   },
   {
@@ -238,12 +238,12 @@
     "topic": "Drama",
     "question": "Ananse, the central figure of 'The Marriage of Anansewa', is best known in Akan folklore as a",
     "options": [
-      "wise king",
       "trickster",
+      "priest",
       "warrior",
-      "priest"
+      "wise king"
     ],
-    "answer": 1,
+    "answer": 0,
     "explanation": "Ananse the spider is the famous trickster figure of Akan folktales."
   },
   {
@@ -251,12 +251,12 @@
     "topic": "Drama",
     "question": "Who wrote the play 'Antony and Cleopatra'?",
     "options": [
-      "Christopher Marlowe",
+      "John Milton",
       "Ben Jonson",
-      "William Shakespeare",
-      "John Milton"
+      "Christopher Marlowe",
+      "William Shakespeare"
     ],
-    "answer": 2,
+    "answer": 3,
     "explanation": "'Antony and Cleopatra' was written by William Shakespeare."
   },
   {
@@ -265,11 +265,11 @@
     "question": "'Antony and Cleopatra' is best described as a",
     "options": [
       "comedy",
+      "melodrama",
       "tragedy",
-      "farce",
-      "melodrama"
+      "farce"
     ],
-    "answer": 1,
+    "answer": 2,
     "explanation": "It is one of Shakespeare's tragedies, ending with the deaths of both Antony and Cleopatra."
   },
   {
@@ -277,12 +277,12 @@
     "topic": "Prose",
     "question": "A long work of fiction, usually with a complex plot and many characters, is called a",
     "options": [
-      "short story",
       "novel",
+      "short story",
       "novella",
       "essay"
     ],
-    "answer": 1,
+    "answer": 0,
     "explanation": "A novel is a long fictional narrative."
   },
   {
@@ -290,12 +290,12 @@
     "topic": "Prose",
     "question": "A work of fiction shorter than a novel but longer than a short story is a",
     "options": [
-      "novella",
+      "memoir",
       "biography",
-      "epic",
-      "memoir"
+      "novella",
+      "epic"
     ],
-    "answer": 0,
+    "answer": 2,
     "explanation": "A novella (or novelette) falls between the short story and the novel in length."
   },
   {
@@ -303,12 +303,12 @@
     "topic": "Prose",
     "question": "A factual account of a person's life written by someone else is a",
     "options": [
-      "biography",
-      "autobiography",
+      "novel",
       "memoir",
-      "novel"
+      "biography",
+      "autobiography"
     ],
-    "answer": 0,
+    "answer": 2,
     "explanation": "A biography is written by another person; an autobiography is written by the subject himself."
   },
   {
@@ -329,12 +329,12 @@
     "topic": "Prose",
     "question": "A work that combines fact and fiction is called",
     "options": [
-      "faction",
       "fiction",
       "biography",
+      "faction",
       "myth"
     ],
-    "answer": 0,
+    "answer": 2,
     "explanation": "Faction blends factual material with fictional treatment."
   },
   {
@@ -343,11 +343,11 @@
     "question": "A story told by a narrator who knows everything about all the characters uses the",
     "options": [
       "first person point of view",
-      "second person point of view",
       "omniscient point of view",
+      "second person point of view",
       "limited point of view"
     ],
-    "answer": 2,
+    "answer": 1,
     "explanation": "The omniscient narrator knows all the characters' thoughts and actions."
   },
   {
@@ -355,12 +355,12 @@
     "topic": "Prose",
     "question": "A story told with the pronoun 'I' by a character in the story uses the",
     "options": [
-      "first person point of view",
-      "third person point of view",
       "omniscient point of view",
-      "second person point of view"
+      "third person point of view",
+      "second person point of view",
+      "first person point of view"
     ],
-    "answer": 0,
+    "answer": 3,
     "explanation": "First person narration uses 'I' and is told by a character in the story."
   },
   {
@@ -369,11 +369,11 @@
     "question": "A fully developed character with a complex personality is called a",
     "options": [
       "flat character",
-      "round character",
       "stock character",
+      "round character",
       "foil"
     ],
-    "answer": 1,
+    "answer": 2,
     "explanation": "A round character is fully developed and complex."
   },
   {
@@ -394,12 +394,12 @@
     "topic": "Prose",
     "question": "A central character who lacks the qualities of a traditional hero is called an",
     "options": [
+      "anti-hero",
       "hero",
       "villain",
-      "anti-hero",
       "protagonist"
     ],
-    "answer": 2,
+    "answer": 0,
     "explanation": "An anti-hero is a central character without conventional heroic qualities."
   },
   {
@@ -407,12 +407,12 @@
     "topic": "Prose",
     "question": "The main character who opposes the protagonist in a story is the",
     "options": [
-      "antagonist",
-      "foil",
       "narrator",
+      "foil",
+      "antagonist",
       "hero"
     ],
-    "answer": 0,
+    "answer": 2,
     "explanation": "The antagonist works against the protagonist."
   },
   {
@@ -420,12 +420,12 @@
     "topic": "Prose",
     "question": "Who wrote the novel 'So the Path Does Not Die'?",
     "options": [
+      "Sefi Atta",
       "Pede Hollist",
       "Elma Shaw",
-      "Chimamanda Ngozi Adichie",
-      "Sefi Atta"
+      "Chimamanda Ngozi Adichie"
     ],
-    "answer": 0,
+    "answer": 1,
     "explanation": "'So the Path Does Not Die' was written by Pede Hollist."
   },
   {
@@ -433,12 +433,12 @@
     "topic": "Prose",
     "question": "Who wrote the novel 'Redemption Road'?",
     "options": [
+      "Buchi Emecheta",
       "Pede Hollist",
       "Elma Shaw",
-      "Buchi Emecheta",
       "Ama Ata Aidoo"
     ],
-    "answer": 1,
+    "answer": 2,
     "explanation": "'Redemption Road' was written by Elma Shaw."
   },
   {
@@ -446,12 +446,12 @@
     "topic": "Prose",
     "question": "Who wrote 'Path of Lucas: The Journey He Endured'?",
     "options": [
-      "Susanne Bellefeuille",
+      "Gabriel Okara",
       "Elma Shaw",
       "Pede Hollist",
-      "Gabriel Okara"
+      "Susanne Bellefeuille"
     ],
-    "answer": 0,
+    "answer": 3,
     "explanation": "'Path of Lucas: The Journey He Endured' was written by Susanne Bellefeuille."
   },
   {
@@ -459,12 +459,12 @@
     "topic": "Prose",
     "question": "The events of a novel arranged in the order in which they happen form its",
     "options": [
-      "theme",
       "plot",
       "setting",
+      "theme",
       "style"
     ],
-    "answer": 1,
+    "answer": 0,
     "explanation": "Plot is the arrangement of events in a story."
   },
   {
@@ -485,12 +485,12 @@
     "topic": "Poetry",
     "question": "A mournful poem written for the dead is an",
     "options": [
-      "elegy",
-      "ode",
       "ballad",
-      "panegyric"
+      "ode",
+      "panegyric",
+      "elegy"
     ],
-    "answer": 0,
+    "answer": 3,
     "explanation": "An elegy is a poem of mourning for the dead."
   },
   {
@@ -498,12 +498,12 @@
     "topic": "Poetry",
     "question": "A poem that tells a story, often in simple stanzas, is a",
     "options": [
-      "ballad",
       "sonnet",
+      "ballad",
       "ode",
       "elegy"
     ],
-    "answer": 0,
+    "answer": 1,
     "explanation": "A ballad is a narrative poem, often with a simple rhyme and refrain."
   },
   {
@@ -511,12 +511,12 @@
     "topic": "Poetry",
     "question": "A poem of praise written for a hero, ruler or public figure is a",
     "options": [
-      "panegyric",
+      "lyric",
       "elegy",
       "epic",
-      "lyric"
+      "panegyric"
     ],
-    "answer": 0,
+    "answer": 3,
     "explanation": "A panegyric is a poem or speech of praise for a person."
   },
   {
@@ -539,8 +539,8 @@
     "options": [
       "blank verse",
       "free verse",
-      "sonnet",
-      "ballad"
+      "ballad",
+      "sonnet"
     ],
     "answer": 0,
     "explanation": "Blank verse is unrhymed verse in iambic pentameter."
@@ -550,12 +550,12 @@
     "topic": "Poetry",
     "question": "A short poem that expresses the poet's personal feelings is a",
     "options": [
-      "lyric",
+      "elegy",
       "epic",
       "ballad",
-      "elegy"
+      "lyric"
     ],
-    "answer": 0,
+    "answer": 3,
     "explanation": "A lyric is a short poem expressing personal emotion."
   },
   {
@@ -563,12 +563,12 @@
     "topic": "Poetry",
     "question": "The use of words that appeal to the senses - sight, sound, smell, taste and touch - is called",
     "options": [
-      "imagery",
       "diction",
       "rhythm",
+      "imagery",
       "persona"
     ],
-    "answer": 0,
+    "answer": 2,
     "explanation": "Imagery is language that creates sense pictures in the mind."
   },
   {
@@ -589,12 +589,12 @@
     "topic": "Poetry",
     "question": "The choice of words in a poem is called its",
     "options": [
-      "diction",
-      "rhythm",
       "imagery",
+      "rhythm",
+      "diction",
       "rhyme"
     ],
-    "answer": 0,
+    "answer": 2,
     "explanation": "Diction is the poet's choice of words."
   },
   {
@@ -602,12 +602,12 @@
     "topic": "Poetry",
     "question": "The regular beat or flow of sound in a poem is called its",
     "options": [
-      "rhythm",
-      "rhyme",
       "diction",
+      "rhyme",
+      "rhythm",
       "persona"
     ],
-    "answer": 0,
+    "answer": 2,
     "explanation": "Rhythm is the pattern of stressed and unstressed sounds in a poem."
   },
   {
@@ -616,11 +616,11 @@
     "question": "Who wrote the poem 'Once Upon a Time'?",
     "options": [
       "Wole Soyinka",
-      "Gabriel Okara",
       "Niyi Osundare",
-      "John Pepper Clark"
+      "John Pepper Clark",
+      "Gabriel Okara"
     ],
-    "answer": 1,
+    "answer": 3,
     "explanation": "'Once Upon a Time' was written by the Nigerian poet Gabriel Okara."
   },
   {
@@ -628,12 +628,12 @@
     "topic": "Poetry",
     "question": "Who wrote the poem 'Not My Business'?",
     "options": [
-      "Niyi Osundare",
-      "Gabriel Okara",
       "Wole Soyinka",
+      "Gabriel Okara",
+      "Niyi Osundare",
       "Syl Cheney-Coker"
     ],
-    "answer": 0,
+    "answer": 2,
     "explanation": "'Not My Business' was written by the Nigerian poet Niyi Osundare."
   },
   {
@@ -641,12 +641,12 @@
     "topic": "Poetry",
     "question": "Who wrote the poem 'She Walks in Beauty'?",
     "options": [
-      "John Keats",
       "Lord Byron",
       "William Wordsworth",
-      "P. B. Shelley"
+      "P. B. Shelley",
+      "John Keats"
     ],
-    "answer": 1,
+    "answer": 0,
     "explanation": "'She Walks in Beauty' was written by Lord Byron."
   },
   {
@@ -654,12 +654,12 @@
     "topic": "Poetry",
     "question": "'The Nun's Priest's Tale' was written by",
     "options": [
-      "Geoffrey Chaucer",
-      "William Shakespeare",
       "John Milton",
-      "Edmund Spenser"
+      "William Shakespeare",
+      "Edmund Spenser",
+      "Geoffrey Chaucer"
     ],
-    "answer": 0,
+    "answer": 3,
     "explanation": "'The Nun's Priest's Tale' is one of Chaucer's Canterbury Tales."
   },
   {
@@ -667,12 +667,12 @@
     "topic": "General Literary Terms and Principles",
     "question": "A hint or clue about what will happen later in a story is called",
     "options": [
+      "irony",
       "foreshadowing",
       "suspense",
-      "irony",
       "flashback"
     ],
-    "answer": 0,
+    "answer": 1,
     "explanation": "Foreshadowing hints at events to come."
   },
   {
@@ -680,12 +680,12 @@
     "topic": "General Literary Terms and Principles",
     "question": "The feeling of uncertainty and excitement about what will happen next in a story is called",
     "options": [
-      "suspense",
+      "symbolism",
       "irony",
       "satire",
-      "symbolism"
+      "suspense"
     ],
-    "answer": 0,
+    "answer": 3,
     "explanation": "Suspense is the anxious uncertainty the reader feels about the outcome."
   },
   {
@@ -693,12 +693,12 @@
     "topic": "General Literary Terms and Principles",
     "question": "The use of an object, person or event to stand for a deeper idea is called",
     "options": [
-      "symbolism",
       "irony",
+      "paradox",
       "satire",
-      "paradox"
+      "symbolism"
     ],
-    "answer": 0,
+    "answer": 3,
     "explanation": "In symbolism, one thing stands for another, deeper meaning."
   },
   {
@@ -708,8 +708,8 @@
     "options": [
       "satire",
       "tragedy",
-      "elegy",
-      "romance"
+      "romance",
+      "elegy"
     ],
     "answer": 0,
     "explanation": "Satire criticises human faults through humour and ridicule."
@@ -721,8 +721,8 @@
     "options": [
       "stream of consciousness",
       "soliloquy",
-      "flashback",
-      "foreshadowing"
+      "foreshadowing",
+      "flashback"
     ],
     "answer": 0,
     "explanation": "Stream of consciousness records thoughts as they flow through the mind."
@@ -732,12 +732,12 @@
     "topic": "General Literary Terms and Principles",
     "question": "In the sentence 'All hands on deck!', the word 'hands' is an example of",
     "options": [
-      "synecdoche",
       "metonymy",
+      "hyperbole",
       "irony",
-      "hyperbole"
+      "synecdoche"
     ],
-    "answer": 0,
+    "answer": 3,
     "explanation": "Synecdoche uses a part ('hands') to stand for the whole (sailors)."
   },
   {
@@ -745,12 +745,12 @@
     "topic": "General Literary Terms and Principles",
     "question": "In the expression 'the crown' used to mean the monarchy, the device used is",
     "options": [
-      "metonymy",
+      "personification",
       "synecdoche",
       "simile",
-      "personification"
+      "metonymy"
     ],
-    "answer": 0,
+    "answer": 3,
     "explanation": "Metonymy names a thing by something closely associated with it, like 'the crown' for the monarchy."
   },
   {
@@ -758,12 +758,12 @@
     "topic": "General Literary Terms and Principles",
     "question": "When what happens is the opposite of what is expected, the result is",
     "options": [
-      "irony",
-      "symbolism",
       "satire",
+      "symbolism",
+      "irony",
       "suspense"
     ],
-    "answer": 0,
+    "answer": 2,
     "explanation": "Irony is a contrast between expectation and reality."
   },
   {
@@ -771,12 +771,12 @@
     "topic": "General Literary Terms and Principles",
     "question": "A statement that seems contradictory but may still be true is a",
     "options": [
-      "paradox",
       "oxymoron",
+      "paradox",
       "hyperbole",
       "irony"
     ],
-    "answer": 0,
+    "answer": 1,
     "explanation": "A paradox, such as 'less is more', appears self-contradictory yet contains truth."
   },
   {
@@ -784,12 +784,12 @@
     "topic": "General Literary Terms and Principles",
     "question": "The phrase 'deafening silence' is an example of",
     "options": [
+      "irony",
       "oxymoron",
       "hyperbole",
-      "irony",
       "paradox"
     ],
-    "answer": 0,
+    "answer": 1,
     "explanation": "An oxymoron joins two opposite words, like 'deafening' and 'silence'."
   },
   {
@@ -797,12 +797,12 @@
     "topic": "General Literary Terms and Principles",
     "question": "Deliberate exaggeration for effect, as in 'I have told you a million times', is called",
     "options": [
-      "hyperbole",
-      "irony",
       "metaphor",
+      "irony",
+      "hyperbole",
       "personification"
     ],
-    "answer": 0,
+    "answer": 2,
     "explanation": "Hyperbole is exaggeration used for emphasis or humour."
   },
   {
@@ -810,12 +810,12 @@
     "topic": "General Literary Terms and Principles",
     "question": "Giving human qualities to a non-human thing, as in 'the sun smiled', is called",
     "options": [
-      "personification",
+      "irony",
       "metaphor",
-      "simile",
-      "irony"
+      "personification",
+      "simile"
     ],
-    "answer": 0,
+    "answer": 2,
     "explanation": "Personification gives human attributes to animals, objects or ideas."
   },
   {
@@ -825,8 +825,8 @@
     "options": [
       "onomatopoeia",
       "alliteration",
-      "assonance",
-      "oxymoron"
+      "oxymoron",
+      "assonance"
     ],
     "answer": 0,
     "explanation": "Onomatopoeia is the formation of a word by imitating a sound."
@@ -837,11 +837,11 @@
     "question": "Read the extract and answer the question.\n\nThe old mango tree stood like a tired soldier, its branches bowed beneath the weight of fruit.\n\nWhich figure of speech is used in the line 'stood like a tired soldier'?",
     "options": [
       "metaphor",
+      "hyperbole",
       "simile",
-      "personification",
-      "hyperbole"
+      "personification"
     ],
-    "answer": 1,
+    "answer": 2,
     "explanation": "The comparison uses 'like', so it is a simile."
   },
   {
@@ -850,11 +850,11 @@
     "question": "Read the extract and answer the question.\n\nThe wind whispered through the broken windows of the empty house.\n\nWhich figure of speech is used in this line?",
     "options": [
       "simile",
-      "metaphor",
       "personification",
+      "metaphor",
       "irony"
     ],
-    "answer": 2,
+    "answer": 1,
     "explanation": "The wind is given the human action of whispering, so it is personification."
   },
   {
@@ -862,12 +862,12 @@
     "topic": "Literary Appreciation",
     "question": "Read the extract and answer the question.\n\nAt dawn the market was a sea of colour and noise.\n\nWhich figure of speech is used in this line?",
     "options": [
-      "simile",
       "metaphor",
+      "hyperbole",
       "personification",
-      "hyperbole"
+      "simile"
     ],
-    "answer": 1,
+    "answer": 0,
     "explanation": "The market is directly called 'a sea', without 'like' or 'as', so it is a metaphor."
   },
   {
@@ -888,12 +888,12 @@
     "topic": "Literary Appreciation",
     "question": "Read the extract and answer the question.\n\nThe rain fell in torrents, turning the road into a river.\n\nWhat does the line suggest about the rain?",
     "options": [
-      "It was light and gentle",
       "It was very heavy",
+      "It fell only on the road",
       "It lasted only a few minutes",
-      "It fell only on the road"
+      "It was light and gentle"
     ],
-    "answer": 1,
+    "answer": 0,
     "explanation": "Rain falling 'in torrents' and turning a road into a river suggests very heavy rain."
   },
   {
@@ -901,12 +901,12 @@
     "topic": "Literary Appreciation",
     "question": "Read the extract and answer the question.\n\nAda opened the letter with shaking hands. The words swam before her eyes, and for a moment the room seemed to tilt.\n\nWhat is the mood of this extract?",
     "options": [
-      "joy and excitement",
       "anxiety and fear",
+      "joy and excitement",
       "anger and revenge",
       "calm and contentment"
     ],
-    "answer": 1,
+    "answer": 0,
     "explanation": "Shaking hands, swimming words and a tilting room show anxiety and fear."
   },
   {
@@ -927,12 +927,12 @@
     "topic": "Literary Appreciation",
     "question": "Read the opening of Charles Dickens' 'A Tale of Two Cities' and answer the question.\n\n'It was the best of times, it was the worst of times.'\n\nWhich device is used in this line?",
     "options": [
+      "personification",
       "antithesis",
       "simile",
-      "personification",
       "onomatopoeia"
     ],
-    "answer": 0,
+    "answer": 1,
     "explanation": "Opposite ideas ('best' and 'worst') are placed side by side, which is antithesis."
   },
   {
@@ -940,12 +940,12 @@
     "topic": "Literary Appreciation",
     "question": "Read the extract and answer the question.\n\nThe captain cried, 'All hands on deck!' as the storm gathered.\n\nIn this line, the word 'hands' stands for",
     "options": [
-      "the ship's ropes",
       "the sailors",
+      "the ship's ropes",
       "the captain's gloves",
       "the storm"
     ],
-    "answer": 1,
+    "answer": 0,
     "explanation": "'Hands' (a part) stands for the sailors (the whole), which is synecdoche."
   },
   {
@@ -953,12 +953,12 @@
     "topic": "Literary Appreciation",
     "question": "Read the extract and answer the question.\n\nThe classroom was a zoo this morning.\n\nWhat does the speaker mean?",
     "options": [
+      "The pupils were studying animals",
       "Animals had escaped into the classroom",
-      "The classroom was noisy and disorderly",
       "The classroom was full of cages",
-      "The pupils were studying animals"
+      "The classroom was noisy and disorderly"
     ],
-    "answer": 1,
+    "answer": 3,
     "explanation": "'A zoo' is a metaphor for a noisy, disorderly place."
   },
   {
@@ -1005,12 +1005,12 @@
     "topic": "Literary Appreciation",
     "question": "Read the extract and answer the question.\n\nThe fire station burned down while the firefighters were away at a safety lecture.\n\nWhich device is best illustrated by this situation?",
     "options": [
-      "irony",
+      "personification",
       "simile",
       "hyperbole",
-      "personification"
+      "irony"
     ],
-    "answer": 0,
+    "answer": 3,
     "explanation": "A fire station burning down is the opposite of what is expected, which is irony."
   },
   {
@@ -1018,12 +1018,12 @@
     "topic": "Literary Appreciation",
     "question": "Read the extract and answer the question.\n\nBitter-sweet memories filled her heart as she left the village for the last time.\n\nThe phrase 'bitter-sweet' is an example of",
     "options": [
+      "simile",
       "oxymoron",
-      "hyperbole",
       "irony",
-      "simile"
+      "hyperbole"
     ],
-    "answer": 0,
+    "answer": 1,
     "explanation": "'Bitter' and 'sweet' are opposites joined together, which is an oxymoron."
   },
   {
@@ -1031,9 +1031,9 @@
     "topic": "Literary Appreciation",
     "question": "Read the extract and answer the question.\n\nThe river, swollen by the rains, swallowed the little bridge in a single night.\n\nWhich figure of speech is used in the word 'swallowed'?",
     "options": [
-      "simile",
-      "personification",
       "irony",
+      "personification",
+      "simile",
       "hyperbole"
     ],
     "answer": 1,
@@ -1072,10 +1072,10 @@
     "options": [
       "climax",
       "conflict",
-      "exposition",
-      "denouement"
+      "denouement",
+      "exposition"
     ],
-    "answer": 3,
+    "answer": 2,
     "explanation": "The denouement is the resolution, where the plot is unravelled and the play ends."
   },
   {
@@ -1110,11 +1110,11 @@
     "question": "The feeling of pity and fear aroused in the audience of a tragedy, which leaves them relieved at the end, is called",
     "options": [
       "hubris",
-      "nemesis",
       "catharsis",
+      "nemesis",
       "pathos"
     ],
-    "answer": 2,
+    "answer": 1,
     "explanation": "Catharsis is the purging of pity and fear that tragedy produces in the audience."
   },
   {
@@ -1122,12 +1122,12 @@
     "topic": "Drama",
     "question": "The excessive pride that leads a tragic hero to his downfall is called",
     "options": [
-      "hubris",
       "nemesis",
+      "hubris",
       "hamartia",
       "catharsis"
     ],
-    "answer": 0,
+    "answer": 1,
     "explanation": "Hubris is overweening pride, which in tragedy invites the hero's fall."
   },
   {
@@ -1136,11 +1136,11 @@
     "question": "The tragic flaw or error of judgement in a hero that leads to his downfall is called",
     "options": [
       "hubris",
-      "peripeteia",
+      "hamartia",
       "anagnorisis",
-      "hamartia"
+      "peripeteia"
     ],
-    "answer": 3,
+    "answer": 1,
     "explanation": "Hamartia is the tragic flaw, the mistake that brings about the hero's ruin."
   },
   {
@@ -1162,11 +1162,11 @@
     "question": "The moment in a play when a character suddenly realises the truth about himself or his situation is called",
     "options": [
       "peripeteia",
-      "hamartia",
+      "anagnorisis",
       "hubris",
-      "anagnorisis"
+      "hamartia"
     ],
-    "answer": 3,
+    "answer": 1,
     "explanation": "Anagnorisis is the moment of recognition, when the character discovers the truth."
   },
   {
@@ -1188,11 +1188,11 @@
     "question": "The playwright's instructions about movement, tone and scenery, usually printed in brackets or italics, are called",
     "options": [
       "dialogue",
-      "soliloquy",
       "stage directions",
+      "soliloquy",
       "aside"
     ],
-    "answer": 2,
+    "answer": 1,
     "explanation": "Stage directions tell the actors and director how the play is to be performed."
   },
   {
@@ -1200,12 +1200,12 @@
     "topic": "Drama",
     "question": "A major division of a play is called an",
     "options": [
-      "act",
+      "chapter",
       "scene",
       "episode",
-      "chapter"
+      "act"
     ],
-    "answer": 0,
+    "answer": 3,
     "explanation": "A play is divided into acts, and each act is divided into scenes."
   },
   {
@@ -1215,10 +1215,10 @@
     "options": [
       "theme",
       "setting",
-      "dialogue",
-      "conflict"
+      "conflict",
+      "dialogue"
     ],
-    "answer": 3,
+    "answer": 2,
     "explanation": "Conflict, whether between characters or within a character, is the engine of the plot."
   },
   {
@@ -1227,11 +1227,11 @@
     "question": "Who wrote the play 'Death and the King's Horseman'?",
     "options": [
       "Ola Rotimi",
-      "Wole Soyinka",
+      "Ngugi wa Thiong'o",
       "Chinua Achebe",
-      "Ngugi wa Thiong'o"
+      "Wole Soyinka"
     ],
-    "answer": 1,
+    "answer": 3,
     "explanation": "'Death and the King's Horseman' was written by Wole Soyinka in 1975."
   },
   {
@@ -1241,10 +1241,10 @@
     "options": [
       "market woman",
       "colonial officer",
-      "praise singer",
-      "king's horseman"
+      "king's horseman",
+      "praise singer"
     ],
-    "answer": 3,
+    "answer": 2,
     "explanation": "Elesin Oba is the king's horseman, whose duty is to accompany the dead king to the afterlife."
   },
   {
@@ -1253,11 +1253,11 @@
     "question": "Who wrote 'The Lion and the Jewel'?",
     "options": [
       "Efua Sutherland",
-      "Wole Soyinka",
+      "Ola Rotimi",
       "Ama Ata Aidoo",
-      "Ola Rotimi"
+      "Wole Soyinka"
     ],
-    "answer": 1,
+    "answer": 3,
     "explanation": "'The Lion and the Jewel' was written by Wole Soyinka."
   },
   {
@@ -1267,10 +1267,10 @@
     "options": [
       "the schoolteacher",
       "a market trader",
-      "the village beauty",
-      "the Bale's wife"
+      "the Bale's wife",
+      "the village beauty"
     ],
-    "answer": 2,
+    "answer": 3,
     "explanation": "Sidi is the beautiful village maiden courted by both Lakunle and Baroka."
   },
   {
@@ -1304,12 +1304,12 @@
     "topic": "Prose",
     "question": "A novel that follows a young person growing up and learning about life is called a",
     "options": [
-      "picaresque",
+      "bildungsroman",
       "epistolary novel",
-      "romance",
-      "bildungsroman"
+      "picaresque",
+      "romance"
     ],
-    "answer": 3,
+    "answer": 0,
     "explanation": "A bildungsroman traces the growth of a young hero from childhood to maturity."
   },
   {
@@ -1317,12 +1317,12 @@
     "topic": "Prose",
     "question": "A novel told entirely through letters is called an",
     "options": [
+      "historical novel",
       "picaresque novel",
       "epistolary novel",
-      "historical novel",
       "gothic novel"
     ],
-    "answer": 1,
+    "answer": 2,
     "explanation": "An epistolary novel is written as a series of letters."
   },
   {
@@ -1332,10 +1332,10 @@
     "options": [
       "bildungsroman",
       "romance",
-      "picaresque",
-      "epistolary novel"
+      "epistolary novel",
+      "picaresque"
     ],
-    "answer": 2,
+    "answer": 3,
     "explanation": "A picaresque novel follows a roguish hero through a series of adventures."
   },
   {
@@ -1343,12 +1343,12 @@
     "topic": "Prose",
     "question": "A narrator whose version of events the reader has good reason not to trust is called an",
     "options": [
-      "unreliable narrator",
       "omniscient narrator",
+      "unreliable narrator",
       "reliable narrator",
       "objective narrator"
     ],
-    "answer": 0,
+    "answer": 1,
     "explanation": "An unreliable narrator misleads the reader, whether by ignorance, bias or dishonesty."
   },
   {
@@ -1356,12 +1356,12 @@
     "topic": "Prose",
     "question": "A story told using the pronoun 'you', speaking directly to the reader, uses the",
     "options": [
+      "second person point of view",
       "first person point of view",
       "third person point of view",
-      "second person point of view",
       "omniscient point of view"
     ],
-    "answer": 2,
+    "answer": 0,
     "explanation": "Second person narration addresses the reader as 'you'."
   },
   {
@@ -1382,12 +1382,12 @@
     "topic": "Prose",
     "question": "Who wrote 'Things Fall Apart'?",
     "options": [
-      "Chinua Achebe",
       "Ngugi wa Thiong'o",
       "Wole Soyinka",
+      "Chinua Achebe",
       "Elechi Amadi"
     ],
-    "answer": 0,
+    "answer": 2,
     "explanation": "'Things Fall Apart' was written by Chinua Achebe and published in 1958."
   },
   {
@@ -1395,12 +1395,12 @@
     "topic": "Prose",
     "question": "In 'Things Fall Apart', Okonkwo is best described as",
     "options": [
+      "a wealthy farmer and wrestler",
       "a missionary",
-      "a colonial administrator",
       "a praise singer",
-      "a wealthy farmer and wrestler"
+      "a colonial administrator"
     ],
-    "answer": 3,
+    "answer": 0,
     "explanation": "Okonkwo is a successful farmer and a famous wrestler in Umuofia."
   },
   {
@@ -1408,12 +1408,12 @@
     "topic": "Prose",
     "question": "In 'Things Fall Apart', Unoka is Okonkwo's",
     "options": [
-      "son",
       "father",
       "uncle",
+      "son",
       "best friend"
     ],
-    "answer": 1,
+    "answer": 0,
     "explanation": "Unoka is Okonkwo's father, a gentle man whose failures drive Okonkwo's ambition."
   },
   {
@@ -1421,12 +1421,12 @@
     "topic": "Prose",
     "question": "The setting of 'Things Fall Apart' is the Igbo village of",
     "options": [
+      "Umuofia",
       "Ilujinle",
       "Egba",
-      "Umuofia",
       "Onitsha"
     ],
-    "answer": 2,
+    "answer": 0,
     "explanation": "The novel is set in Umuofia, a village in Igboland, in the late nineteenth century."
   },
   {
@@ -1434,12 +1434,12 @@
     "topic": "Prose",
     "question": "Who wrote 'Arrow of God'?",
     "options": [
-      "Chinua Achebe",
       "Ngugi wa Thiong'o",
+      "Chinua Achebe",
       "Buchi Emecheta",
       "Flora Nwapa"
     ],
-    "answer": 0,
+    "answer": 1,
     "explanation": "'Arrow of God' was written by Chinua Achebe."
   },
   {
@@ -1447,12 +1447,12 @@
     "topic": "Prose",
     "question": "In 'Arrow of God', Ezeulu is the",
     "options": [
+      "chief priest of Ulu",
       "king of Umuofia",
-      "district officer",
       "leader of the women's council",
-      "chief priest of Ulu"
+      "district officer"
     ],
-    "answer": 3,
+    "answer": 0,
     "explanation": "Ezeulu is the chief priest of Ulu, the god of Umuaro."
   },
   {
@@ -1461,11 +1461,11 @@
     "question": "Who wrote 'No Longer at Ease'?",
     "options": [
       "Elechi Amadi",
-      "Chinua Achebe",
+      "Wole Soyinka",
       "Cyprian Ekwensi",
-      "Wole Soyinka"
+      "Chinua Achebe"
     ],
-    "answer": 1,
+    "answer": 3,
     "explanation": "'No Longer at Ease' was written by Chinua Achebe."
   },
   {
@@ -1475,10 +1475,10 @@
     "options": [
       "Okonkwo",
       "Ezeulu",
-      "Obi Okonkwo",
-      "Nwoye"
+      "Nwoye",
+      "Obi Okonkwo"
     ],
-    "answer": 2,
+    "answer": 3,
     "explanation": "Obi Okonkwo, the grandson of Okonkwo, is the hero of 'No Longer at Ease'."
   },
   {
@@ -1486,12 +1486,12 @@
     "topic": "Prose",
     "question": "Who wrote 'The Joys of Motherhood'?",
     "options": [
-      "Buchi Emecheta",
+      "Chimamanda Ngozi Adichie",
       "Flora Nwapa",
-      "Ama Ata Aidoo",
-      "Chimamanda Ngozi Adichie"
+      "Buchi Emecheta",
+      "Ama Ata Aidoo"
     ],
-    "answer": 0,
+    "answer": 2,
     "explanation": "'The Joys of Motherhood' was written by Buchi Emecheta."
   },
   {
@@ -1513,11 +1513,11 @@
     "question": "Who wrote 'Purple Hibiscus'?",
     "options": [
       "Sefi Atta",
-      "Buchi Emecheta",
       "Chimamanda Ngozi Adichie",
-      "Helen Oyeyemi"
+      "Helen Oyeyemi",
+      "Buchi Emecheta"
     ],
-    "answer": 2,
+    "answer": 1,
     "explanation": "'Purple Hibiscus' was written by Chimamanda Ngozi Adichie."
   },
   {
@@ -1538,12 +1538,12 @@
     "topic": "Prose",
     "question": "George Orwell's 'Animal Farm' is best described as an",
     "options": [
-      "allegory",
-      "biography",
       "romance",
+      "biography",
+      "allegory",
       "elegy"
     ],
-    "answer": 0,
+    "answer": 2,
     "explanation": "'Animal Farm' is an allegory of the Russian Revolution, with farm animals standing for political figures."
   },
   {
@@ -1552,11 +1552,11 @@
     "question": "In 'Animal Farm', the pig who becomes the leader of the farm is",
     "options": [
       "Snowball",
-      "Boxer",
+      "Napoleon",
       "Squealer",
-      "Napoleon"
+      "Boxer"
     ],
-    "answer": 3,
+    "answer": 1,
     "explanation": "Napoleon drives out Snowball and becomes the tyrant of Animal Farm."
   },
   {
@@ -1577,12 +1577,12 @@
     "topic": "Poetry",
     "question": "A humorous five-line poem with the rhyme scheme AABBA is a",
     "options": [
-      "limerick",
+      "ballad",
       "haiku",
       "villanelle",
-      "ballad"
+      "limerick"
     ],
-    "answer": 0,
+    "answer": 3,
     "explanation": "A limerick is a five-line comic poem rhyming AABBA."
   },
   {
@@ -1616,12 +1616,12 @@
     "topic": "Poetry",
     "question": "A stanza of four lines is called a",
     "options": [
-      "quatrain",
       "couplet",
       "tercet",
+      "quatrain",
       "sestet"
     ],
-    "answer": 0,
+    "answer": 2,
     "explanation": "A quatrain is a four-line stanza."
   },
   {
@@ -1629,12 +1629,12 @@
     "topic": "Poetry",
     "question": "A group of lines in a poem, set apart like a paragraph, is called a",
     "options": [
+      "stanza",
       "couplet",
       "verse",
-      "stanza",
       "refrain"
     ],
-    "answer": 2,
+    "answer": 0,
     "explanation": "A stanza is a grouped set of lines in a poem."
   },
   {
@@ -1656,11 +1656,11 @@
     "question": "The pattern of rhymes at the ends of lines in a poem, usually shown as ABAB or AABB, is called the",
     "options": [
       "metre",
-      "rhythm",
       "diction",
-      "rhyme scheme"
+      "rhyme scheme",
+      "rhythm"
     ],
-    "answer": 3,
+    "answer": 2,
     "explanation": "The rhyme scheme is the pattern in which the line endings rhyme."
   },
   {
@@ -1668,12 +1668,12 @@
     "topic": "Poetry",
     "question": "The repetition of vowel sounds in nearby words, as in 'the rain in Spain', is called",
     "options": [
+      "alliteration",
       "assonance",
       "consonance",
-      "alliteration",
       "onomatopoeia"
     ],
-    "answer": 0,
+    "answer": 1,
     "explanation": "Assonance is the repetition of vowel sounds within words."
   },
   {
@@ -1681,12 +1681,12 @@
     "topic": "Poetry",
     "question": "The repetition of consonant sounds in nearby words, as in 'a stroke of luck', is called",
     "options": [
+      "consonance",
       "alliteration",
       "assonance",
-      "consonance",
       "rhyme"
     ],
-    "answer": 2,
+    "answer": 0,
     "explanation": "Consonance repeats consonant sounds, usually at the ends of words or syllables."
   },
   {
@@ -1694,12 +1694,12 @@
     "topic": "Poetry",
     "question": "When a line of poetry runs on into the next line without a pause or punctuation, it is called",
     "options": [
-      "caesura",
       "enjambment",
+      "caesura",
       "end rhyme",
       "refrain"
     ],
-    "answer": 1,
+    "answer": 0,
     "explanation": "Enjambment carries the sense over the line break without a stop."
   },
   {
@@ -1707,12 +1707,12 @@
     "topic": "Poetry",
     "question": "A pause in the middle of a line of poetry, often marked by a comma or a dash, is called a",
     "options": [
-      "caesura",
       "enjambment",
+      "stanza",
       "refrain",
-      "stanza"
+      "caesura"
     ],
-    "answer": 0,
+    "answer": 3,
     "explanation": "A caesura is a break or pause within a line of verse."
   },
   {
@@ -1720,12 +1720,12 @@
     "topic": "Poetry",
     "question": "When a poet addresses an absent person or a thing directly, as in 'O Death, where is thy sting?', the device used is",
     "options": [
-      "allusion",
+      "apostrophe",
       "euphemism",
       "litotes",
-      "apostrophe"
+      "allusion"
     ],
-    "answer": 3,
+    "answer": 0,
     "explanation": "Apostrophe addresses someone or something that cannot answer."
   },
   {
@@ -1746,12 +1746,12 @@
     "topic": "Poetry",
     "question": "A sonnet divided into an eight-line octave and a six-line sestet is called a",
     "options": [
-      "Shakespearean sonnet",
       "Petrarchan sonnet",
+      "Miltonic sonnet",
       "Spenserian sonnet",
-      "Miltonic sonnet"
+      "Shakespearean sonnet"
     ],
-    "answer": 1,
+    "answer": 0,
     "explanation": "The Petrarchan sonnet has an octave (ABBAABBA) and a sestet."
   },
   {
@@ -1759,12 +1759,12 @@
     "topic": "Poetry",
     "question": "Poetry that has no regular rhyme or metre is called",
     "options": [
-      "free verse",
-      "blank verse",
       "heroic couplet",
-      "ballad"
+      "blank verse",
+      "ballad",
+      "free verse"
     ],
-    "answer": 0,
+    "answer": 3,
     "explanation": "Free verse follows no fixed pattern of rhyme or metre."
   },
   {
@@ -1798,12 +1798,12 @@
     "topic": "Poetry",
     "question": "Who wrote the poem 'Daffodils' ('I Wandered Lonely as a Cloud')?",
     "options": [
-      "John Keats",
       "William Wordsworth",
+      "John Keats",
       "Samuel Taylor Coleridge",
       "Lord Byron"
     ],
-    "answer": 1,
+    "answer": 0,
     "explanation": "'Daffodils' was written by William Wordsworth."
   },
   {
@@ -1811,12 +1811,12 @@
     "topic": "Poetry",
     "question": "Who wrote the poem 'Ode to a Nightingale'?",
     "options": [
-      "John Keats",
+      "John Milton",
       "P. B. Shelley",
-      "William Wordsworth",
-      "John Milton"
+      "John Keats",
+      "William Wordsworth"
     ],
-    "answer": 0,
+    "answer": 2,
     "explanation": "'Ode to a Nightingale' was written by John Keats in 1819."
   },
   {
@@ -1824,12 +1824,12 @@
     "topic": "General Literary Terms and Principles",
     "question": "An indirect reference to a well-known person, place, event or work is called an",
     "options": [
-      "allegory",
+      "allusion",
       "apostrophe",
-      "motif",
-      "allusion"
+      "allegory",
+      "motif"
     ],
-    "answer": 3,
+    "answer": 0,
     "explanation": "An allusion refers to something familiar without naming it directly."
   },
   {
@@ -1876,12 +1876,12 @@
     "topic": "General Literary Terms and Principles",
     "question": "The repetition of the same word or phrase at the beginning of successive lines or clauses is called",
     "options": [
+      "anaphora",
       "epistrophe",
-      "chiasmus",
       "assonance",
-      "anaphora"
+      "chiasmus"
     ],
-    "answer": 3,
+    "answer": 0,
     "explanation": "Anaphora repeats a word or phrase at the start of successive clauses."
   },
   {
@@ -1890,11 +1890,11 @@
     "question": "A play on words in which a word has two meanings, used for humour, is a",
     "options": [
       "paradox",
-      "pun",
       "oxymoron",
+      "pun",
       "irony"
     ],
-    "answer": 1,
+    "answer": 2,
     "explanation": "A pun exploits a word with two meanings."
   },
   {
@@ -1902,12 +1902,12 @@
     "topic": "General Literary Terms and Principles",
     "question": "The use of pleasant, musical sounds in language is called",
     "options": [
-      "euphony",
       "cacophony",
+      "euphony",
       "bathos",
       "dissonance"
     ],
-    "answer": 0,
+    "answer": 1,
     "explanation": "Euphony is the pleasant sound of words."
   },
   {
@@ -1916,11 +1916,11 @@
     "question": "The use of harsh, discordant sounds in language is called",
     "options": [
       "euphony",
+      "melody",
       "bathos",
-      "cacophony",
-      "melody"
+      "cacophony"
     ],
-    "answer": 2,
+    "answer": 3,
     "explanation": "Cacophony is a harsh mixture of sounds."
   },
   {
@@ -1930,10 +1930,10 @@
     "options": [
       "direct question",
       "hypothetical question",
-      "leading question",
-      "rhetorical question"
+      "rhetorical question",
+      "leading question"
     ],
-    "answer": 3,
+    "answer": 2,
     "explanation": "A rhetorical question is asked to make a point, not to receive an answer."
   },
   {
@@ -1954,12 +1954,12 @@
     "topic": "General Literary Terms and Principles",
     "question": "The central idea or message that a literary work explores is its",
     "options": [
-      "theme",
       "subject",
+      "setting",
       "motif",
-      "setting"
+      "theme"
     ],
-    "answer": 0,
+    "answer": 3,
     "explanation": "The theme is the underlying idea of a work, such as love, betrayal or justice."
   },
   {
@@ -1967,12 +1967,12 @@
     "topic": "General Literary Terms and Principles",
     "question": "A recurring image, idea or symbol in a work of literature is called a",
     "options": [
+      "motif",
       "theme",
       "symbol",
-      "motif",
       "archetype"
     ],
-    "answer": 2,
+    "answer": 0,
     "explanation": "A motif is an element that recurs and helps to develop the theme."
   },
   {
@@ -1993,12 +1993,12 @@
     "topic": "General Literary Terms and Principles",
     "question": "A work that imitates the style of another work in order to make fun of it is a",
     "options": [
-      "satire",
       "parody",
       "caricature",
+      "satire",
       "burlesque"
     ],
-    "answer": 1,
+    "answer": 0,
     "explanation": "Parody copies the style of a serious work for comic effect."
   },
   {
@@ -2006,12 +2006,12 @@
     "topic": "General Literary Terms and Principles",
     "question": "A work written mainly to teach a moral lesson is described as",
     "options": [
-      "didactic",
+      "pastoral",
       "satirical",
       "romantic",
-      "pastoral"
+      "didactic"
     ],
-    "answer": 0,
+    "answer": 3,
     "explanation": "Didactic literature aims to instruct the reader."
   },
   {
@@ -2020,11 +2020,11 @@
     "question": "Who wrote the play 'Macbeth'?",
     "options": [
       "Christopher Marlowe",
-      "Ben Jonson",
       "William Shakespeare",
+      "Ben Jonson",
       "John Webster"
     ],
-    "answer": 2,
+    "answer": 1,
     "explanation": "'Macbeth' was written by William Shakespeare."
   },
   {
@@ -2072,11 +2072,11 @@
     "question": "Shakespeare's 'Romeo and Juliet' is set in the Italian city of",
     "options": [
       "Venice",
-      "Rome",
       "Verona",
-      "Naples"
+      "Naples",
+      "Rome"
     ],
-    "answer": 2,
+    "answer": 1,
     "explanation": "The play is set in Verona, where the Montagues and Capulets are feuding families."
   },
   {
@@ -2085,11 +2085,11 @@
     "question": "Read the extract and answer the question.\n\nThe old fisherman moved as slowly as a tortoise across the wet sand.\n\nWhich figure of speech is used in this line?",
     "options": [
       "metaphor",
-      "simile",
       "personification",
-      "hyperbole"
+      "hyperbole",
+      "simile"
     ],
-    "answer": 1,
+    "answer": 3,
     "explanation": "The comparison uses 'as', so it is a simile."
   },
   {
@@ -2097,12 +2097,12 @@
     "topic": "Literary Appreciation",
     "question": "Read the extract and answer the question.\n\nI have waited a thousand years for this bus to arrive.\n\nWhich figure of speech is used in this line?",
     "options": [
-      "simile",
       "metaphor",
+      "hyperbole",
       "irony",
-      "hyperbole"
+      "simile"
     ],
-    "answer": 3,
+    "answer": 1,
     "explanation": "'A thousand years' is a deliberate exaggeration, which is hyperbole."
   },
   {
@@ -2124,11 +2124,11 @@
     "question": "Read the line and answer the question.\n\n'Peter picked a peck of pickled peppers.'\n\nWhich device is used in this line?",
     "options": [
       "onomatopoeia",
+      "oxymoron",
       "assonance",
-      "alliteration",
-      "oxymoron"
+      "alliteration"
     ],
-    "answer": 2,
+    "answer": 3,
     "explanation": "The repeated 'p' sound at the start of words is alliteration."
   },
   {
@@ -2137,11 +2137,11 @@
     "question": "Read the line and answer the question.\n\n'The rain came again and again on the plain.'\n\nWhich device is used in this line?",
     "options": [
       "alliteration",
-      "assonance",
       "onomatopoeia",
+      "assonance",
       "oxymoron"
     ],
-    "answer": 1,
+    "answer": 2,
     "explanation": "The repeated 'a' vowel sound in 'rain', 'again' and 'plain' is assonance."
   },
   {
@@ -2150,11 +2150,11 @@
     "question": "Read the extract and answer the question.\n\nThe bees buzzed angrily around the broken hive.\n\nWhich figure of speech is used in the word 'buzzed'?",
     "options": [
       "simile",
-      "metaphor",
+      "onomatopoeia",
       "irony",
-      "onomatopoeia"
+      "metaphor"
     ],
-    "answer": 3,
+    "answer": 1,
     "explanation": "'Buzzed' imitates the sound of the bees, so it is onomatopoeia."
   },
   {
@@ -2162,12 +2162,12 @@
     "topic": "Literary Appreciation",
     "question": "Read the extract and answer the question.\n\nThe new headmaster was a rock in the storm of the school's troubles.\n\nWhich figure of speech is used in this line?",
     "options": [
-      "metaphor",
       "simile",
+      "hyperbole",
       "personification",
-      "hyperbole"
+      "metaphor"
     ],
-    "answer": 0,
+    "answer": 3,
     "explanation": "The headmaster is directly called 'a rock', without 'like' or 'as', so it is a metaphor."
   },
   {
@@ -2176,11 +2176,11 @@
     "question": "Read the extract and answer the question.\n\nThe traffic officer was fined for parking his own car in a no-parking zone.\n\nWhich device is best illustrated by this situation?",
     "options": [
       "simile",
+      "personification",
       "hyperbole",
-      "irony",
-      "personification"
+      "irony"
     ],
-    "answer": 2,
+    "answer": 3,
     "explanation": "A traffic officer fined for illegal parking is the opposite of what is expected, which is irony."
   },
   {
@@ -2189,11 +2189,11 @@
     "question": "Read the extract and answer the question.\n\nHe left the village with a heavy lightness in his heart, glad to go and sorry to leave.\n\nThe phrase 'heavy lightness' is an example of",
     "options": [
       "hyperbole",
-      "oxymoron",
       "irony",
+      "oxymoron",
       "simile"
     ],
-    "answer": 1,
+    "answer": 2,
     "explanation": "'Heavy' and 'lightness' are opposites joined together, which is an oxymoron."
   },
   {
@@ -2241,11 +2241,11 @@
     "question": "Read the extract and answer the question.\n\n'O River Niger, carry my song to the sea,' the poet cried.\n\nWhich device is used in this line?",
     "options": [
       "simile",
+      "irony",
       "apostrophe",
-      "metaphor",
-      "irony"
+      "metaphor"
     ],
-    "answer": 1,
+    "answer": 2,
     "explanation": "The poet addresses the river directly, as if it could hear, which is apostrophe."
   },
   {
@@ -2253,12 +2253,12 @@
     "topic": "Literary Appreciation",
     "question": "Read the extract and answer the question.\n\n'Who among us has not felt the sting of betrayal?' the speaker asked the silent crowd.\n\nThe speaker's question is an example of a",
     "options": [
-      "direct question",
+      "rhetorical question",
       "loaded question",
-      "rhetorical statement",
-      "rhetorical question"
+      "direct question",
+      "rhetorical statement"
     ],
-    "answer": 3,
+    "answer": 0,
     "explanation": "The question is asked for effect, not to receive an answer, so it is a rhetorical question."
   },
   {
@@ -2266,12 +2266,12 @@
     "topic": "Literary Appreciation",
     "question": "Read the extract and answer the question.\n\nThe harmattan dust turned the sky orange, and the sun hung like a pale coin above the rooftops.\n\nWhich sense does the imagery in this extract appeal to most?",
     "options": [
-      "sight",
+      "touch",
       "sound",
-      "smell",
-      "touch"
+      "sight",
+      "smell"
     ],
-    "answer": 0,
+    "answer": 2,
     "explanation": "The orange sky and pale sun are pictures for the eye, so the imagery is visual."
   },
   {
@@ -2293,11 +2293,11 @@
     "question": "Read the extract and answer the question.\n\nHe had shared his food with the stranger, opened his house to him, and in return the stranger stole his father's land.\n\nWhich theme is most clearly suggested by this extract?",
     "options": [
       "love",
+      "forgiveness",
       "betrayal",
-      "courage",
-      "forgiveness"
+      "courage"
     ],
-    "answer": 1,
+    "answer": 2,
     "explanation": "Kindness repaid with theft is the theme of betrayal."
   },
   {
@@ -2306,11 +2306,11 @@
     "question": "Read the extract and answer the question.\n\nThe chief took the best land, then the best yam barns, then the best wives, and still he wanted more.\n\nWhich theme is most clearly suggested by this extract?",
     "options": [
       "humility",
-      "contentment",
+      "greed",
       "generosity",
-      "greed"
+      "contentment"
     ],
-    "answer": 3,
+    "answer": 1,
     "explanation": "Taking more and more and never being satisfied is the theme of greed."
   },
   {
@@ -2371,11 +2371,11 @@
     "question": "A play written to be read rather than performed on stage is called a",
     "options": [
       "masque",
-      "closet drama",
       "problem play",
+      "closet drama",
       "musical"
     ],
-    "answer": 1,
+    "answer": 2,
     "explanation": "A closet drama is meant to be read in private, not acted before an audience."
   },
   {
@@ -2409,12 +2409,12 @@
     "topic": "Drama",
     "question": "A play that deals seriously with a social or moral problem of its time is called a",
     "options": [
-      "problem play",
+      "musical",
       "farce",
       "masque",
-      "musical"
+      "problem play"
     ],
-    "answer": 0,
+    "answer": 3,
     "explanation": "A problem play examines a real social or moral problem, such as corruption or injustice, in a serious way."
   },
   {
@@ -2422,12 +2422,12 @@
     "topic": "Drama",
     "question": "A play in which the action has no clear logic and the dialogue is often meaningless, as in Beckett's 'Waiting for Godot', belongs to the",
     "options": [
-      "epic theatre",
+      "theatre of the absurd",
       "theatre of cruelty",
       "problem play",
-      "theatre of the absurd"
+      "epic theatre"
     ],
-    "answer": 3,
+    "answer": 0,
     "explanation": "In the theatre of the absurd, events have no clear meaning and the dialogue often makes no logical sense."
   },
   {
@@ -2448,12 +2448,12 @@
     "topic": "Drama",
     "question": "In a play, the part of the plot in which tension and conflict build up towards the climax is the",
     "options": [
-      "rising action",
       "falling action",
+      "rising action",
       "denouement",
       "epilogue"
     ],
-    "answer": 0,
+    "answer": 1,
     "explanation": "The rising action is the series of events that build tension and lead the plot towards its climax."
   },
   {
@@ -2461,12 +2461,12 @@
     "topic": "Drama",
     "question": "In a play, the events that follow the climax and lead towards the ending are called the",
     "options": [
-      "rising action",
-      "exposition",
       "falling action",
+      "exposition",
+      "rising action",
       "prologue"
     ],
-    "answer": 2,
+    "answer": 0,
     "explanation": "The falling action comes after the climax, when the tension eases and the story moves towards its end."
   },
   {
@@ -2488,11 +2488,11 @@
     "question": "The short speech at the end of a play, often spoken directly to the audience, is called the",
     "options": [
       "prologue",
-      "epilogue",
+      "soliloquy",
       "aside",
-      "soliloquy"
+      "epilogue"
     ],
-    "answer": 1,
+    "answer": 3,
     "explanation": "The epilogue is spoken after the play ends, often to ask for the audience's applause or to sum up the moral."
   },
   {
@@ -2500,12 +2500,12 @@
     "topic": "Drama",
     "question": "A secondary story in a play, running alongside the main plot, is called a",
     "options": [
-      "subplot",
+      "prologue",
       "flashback",
       "aside",
-      "prologue"
+      "subplot"
     ],
-    "answer": 0,
+    "answer": 3,
     "explanation": "A subplot is a second, smaller story that runs beside the main plot and often mirrors it."
   },
   {
@@ -2513,12 +2513,12 @@
     "topic": "Drama",
     "question": "In classical drama, the rule that a play should have one action, one place and one day is called the",
     "options": [
-      "three graces",
-      "dramatic irony",
       "three unities",
+      "dramatic irony",
+      "three graces",
       "four humours"
     ],
-    "answer": 2,
+    "answer": 0,
     "explanation": "The three unities require one main action, one place and one day for the whole play."
   },
   {
@@ -2527,11 +2527,11 @@
     "question": "A smaller division of an act, marked by a change of place or time, is called a",
     "options": [
       "act",
-      "scene",
       "epilogue",
+      "scene",
       "prologue"
     ],
-    "answer": 1,
+    "answer": 2,
     "explanation": "A scene is a part of an act; the scene changes when the place or time changes."
   },
   {
@@ -2539,12 +2539,12 @@
     "topic": "Drama",
     "question": "A character in a play who is based on a familiar type, such as the clever servant or the bragging soldier, is called a",
     "options": [
-      "round character",
+      "stock character",
       "flat character",
       "tragic hero",
-      "stock character"
+      "round character"
     ],
-    "answer": 3,
+    "answer": 0,
     "explanation": "A stock character is a familiar type the audience recognises at once, such as the clever servant or the boastful soldier."
   },
   {
@@ -2565,12 +2565,12 @@
     "topic": "Drama",
     "question": "In 'The Trials of Brother Jero', Brother Jero is best described as",
     "options": [
-      "a village chief",
-      "a schoolteacher",
       "a self-styled prophet who deceives his followers",
+      "a schoolteacher",
+      "a village chief",
       "a fisherman"
     ],
-    "answer": 2,
+    "answer": 0,
     "explanation": "Brother Jero poses as a prophet on the beach, using religion to cheat the people who trust him."
   },
   {
@@ -2579,11 +2579,11 @@
     "question": "Who wrote the play 'The Gods Are Not to Blame'?",
     "options": [
       "Wole Soyinka",
-      "Ola Rotimi",
       "Ngugi wa Thiong'o",
+      "Ola Rotimi",
       "Ayi Kwei Armah"
     ],
-    "answer": 1,
+    "answer": 2,
     "explanation": "'The Gods Are Not to Blame' was written by Ola Rotimi as an African retelling of the Oedipus story."
   },
   {
@@ -2604,12 +2604,12 @@
     "topic": "Prose",
     "question": "A brief work of fiction that can usually be read in one sitting is called a",
     "options": [
-      "novella",
       "short story",
+      "novella",
       "biography",
       "memoir"
     ],
-    "answer": 1,
+    "answer": 0,
     "explanation": "A short story is brief, has few characters and one main incident, and can be read at a single sitting."
   },
   {
@@ -2618,11 +2618,11 @@
     "question": "An account of a person's life based on his own memories and experiences is called a",
     "options": [
       "biography",
+      "memoir",
       "fable",
-      "legend",
-      "memoir"
+      "legend"
     ],
-    "answer": 3,
+    "answer": 1,
     "explanation": "A memoir is a personal account written from the author's own memories, unlike a biography, which is written by someone else."
   },
   {
@@ -2630,12 +2630,12 @@
     "topic": "Prose",
     "question": "A short story that teaches a moral or religious lesson, often using everyday events, is called a",
     "options": [
-      "parable",
-      "myth",
       "legend",
-      "folktale"
+      "myth",
+      "folktale",
+      "parable"
     ],
-    "answer": 0,
+    "answer": 3,
     "explanation": "A parable is a simple story that teaches a moral or spiritual lesson, such as the parables in the Bible."
   },
   {
@@ -2658,10 +2658,10 @@
     "options": [
       "fable",
       "legend",
-      "parable",
-      "myth"
+      "myth",
+      "parable"
     ],
-    "answer": 3,
+    "answer": 2,
     "explanation": "A myth is a traditional story, often about gods or heroes, that explains how the world or a people began."
   },
   {
@@ -2682,12 +2682,12 @@
     "topic": "Prose",
     "question": "A novel set in the past that recreates the life of an earlier period is called a",
     "options": [
-      "historical novel",
       "detective story",
+      "historical novel",
       "science fiction",
       "romance"
     ],
-    "answer": 0,
+    "answer": 1,
     "explanation": "A historical novel is set in a past age and tries to show how people lived in that time."
   },
   {
@@ -2696,11 +2696,11 @@
     "question": "A story in which a crime is solved by following clues is called a",
     "options": [
       "romance",
+      "myth",
       "parable",
-      "detective story",
-      "myth"
+      "detective story"
     ],
-    "answer": 2,
+    "answer": 3,
     "explanation": "A detective story centres on a crime and the detective who solves it by following the clues."
   },
   {
@@ -2734,12 +2734,12 @@
     "topic": "Prose",
     "question": "A story within a story, in which one narrative contains another, is called a",
     "options": [
-      "frame story",
+      "parable",
       "flashback",
-      "fable",
-      "parable"
+      "frame story",
+      "fable"
     ],
-    "answer": 0,
+    "answer": 2,
     "explanation": "In a frame story, an outer tale provides the setting for an inner tale, as in 'The Arabian Nights'."
   },
   {
@@ -2749,10 +2749,10 @@
     "options": [
       "prologue",
       "epilogue",
-      "cliffhanger",
-      "denouement"
+      "denouement",
+      "cliffhanger"
     ],
-    "answer": 2,
+    "answer": 3,
     "explanation": "A cliffhanger ends a chapter at a moment of high suspense, making the reader eager to go on."
   },
   {
@@ -2760,12 +2760,12 @@
     "topic": "Prose",
     "question": "A narrator who reports only what can be seen and heard, without entering any character's mind, is called an",
     "options": [
-      "omniscient narrator",
+      "objective narrator",
       "first-person narrator",
       "unreliable narrator",
-      "objective narrator"
+      "omniscient narrator"
     ],
-    "answer": 3,
+    "answer": 0,
     "explanation": "An objective narrator behaves like a camera, reporting only speech and action and never thoughts."
   },
   {
@@ -2773,12 +2773,12 @@
     "topic": "Prose",
     "question": "A story in which the characters and events stand for abstract ideas or moral qualities is called an",
     "options": [
-      "allegory",
+      "myth",
       "fable",
       "parable",
-      "myth"
+      "allegory"
     ],
-    "answer": 0,
+    "answer": 3,
     "explanation": "In an allegory, the characters and events stand for ideas, so the story works on two levels at once."
   },
   {
@@ -2787,11 +2787,11 @@
     "question": "Who wrote 'The Concubine'?",
     "options": [
       "Chinua Achebe",
-      "Elechi Amadi",
       "Ngugi wa Thiong'o",
-      "Wole Soyinka"
+      "Wole Soyinka",
+      "Elechi Amadi"
     ],
-    "answer": 1,
+    "answer": 3,
     "explanation": "'The Concubine' was written by Elechi Amadi, one of Nigeria's best-known novelists."
   },
   {
@@ -2799,12 +2799,12 @@
     "topic": "Prose",
     "question": "Who wrote 'Weep Not, Child'?",
     "options": [
-      "Peter Abrahams",
+      "Chimamanda Ngozi Adichie",
       "Ayi Kwei Armah",
-      "Ngugi wa Thiong'o",
-      "Chimamanda Ngozi Adichie"
+      "Peter Abrahams",
+      "Ngugi wa Thiong'o"
     ],
-    "answer": 2,
+    "answer": 3,
     "explanation": "'Weep Not, Child' was written by the Kenyan novelist Ngugi wa Thiong'o."
   },
   {
@@ -2812,12 +2812,12 @@
     "topic": "Prose",
     "question": "Who wrote 'Half of a Yellow Sun'?",
     "options": [
-      "Chimamanda Ngozi Adichie",
       "Buchi Emecheta",
+      "Chimamanda Ngozi Adichie",
       "Flora Nwapa",
       "Ayobami Adebayo"
     ],
-    "answer": 0,
+    "answer": 1,
     "explanation": "'Half of a Yellow Sun' was written by Chimamanda Ngozi Adichie and is set during the Nigerian Civil War."
   },
   {
@@ -2825,12 +2825,12 @@
     "topic": "Prose",
     "question": "Who wrote 'The Palm-Wine Drinkard'?",
     "options": [
-      "Cyprian Ekwensi",
+      "Amos Tutuola",
       "Elechi Amadi",
       "Wole Soyinka",
-      "Amos Tutuola"
+      "Cyprian Ekwensi"
     ],
-    "answer": 3,
+    "answer": 0,
     "explanation": "'The Palm-Wine Drinkard' was written by Amos Tutuola, the first Nigerian novelist to win wide fame abroad."
   },
   {
@@ -2839,11 +2839,11 @@
     "question": "Who wrote 'A Man of the People'?",
     "options": [
       "Wole Soyinka",
-      "Chinua Achebe",
       "Ola Rotimi",
+      "Chinua Achebe",
       "J.P. Clark"
     ],
-    "answer": 1,
+    "answer": 2,
     "explanation": "'A Man of the People' was written by Chinua Achebe and satirises corrupt politics in a new African nation."
   },
   {
@@ -2851,12 +2851,12 @@
     "topic": "Prose",
     "question": "In 'The Concubine', the central character Ihuoma is best described as",
     "options": [
-      "a priestess of the sea goddess",
-      "a schoolteacher in a village",
       "a widow whose beauty brings misfortune to her suitors",
-      "a market woman who becomes rich"
+      "a schoolteacher in a village",
+      "a market woman who becomes rich",
+      "a priestess of the sea goddess"
     ],
-    "answer": 2,
+    "answer": 0,
     "explanation": "Ihuoma is a beautiful widow; the men who seek her hand come to grief, because she is bound to a sea spirit."
   },
   {
@@ -2864,12 +2864,12 @@
     "topic": "Poetry",
     "question": "A song or poem of mourning for the dead is called a",
     "options": [
-      "ode",
       "sonnet",
       "dirge",
+      "ode",
       "ballad"
     ],
-    "answer": 2,
+    "answer": 1,
     "explanation": "A dirge is a song or poem sung in mourning for the dead."
   },
   {
@@ -2877,12 +2877,12 @@
     "topic": "Poetry",
     "question": "A short, witty saying, often in verse, is called an",
     "options": [
+      "elegy",
       "epigram",
       "epitaph",
-      "elegy",
       "ode"
     ],
-    "answer": 0,
+    "answer": 1,
     "explanation": "An epigram is a brief, clever saying, often in verse, with a sharp point at the end."
   },
   {
@@ -2891,11 +2891,11 @@
     "question": "A short piece of writing in memory of a dead person, often carved on a tombstone, is called an",
     "options": [
       "epigram",
+      "epitaph",
       "elegy",
-      "dirge",
-      "epitaph"
+      "dirge"
     ],
-    "answer": 3,
+    "answer": 1,
     "explanation": "An epitaph is the short inscription on a tombstone in memory of the dead."
   },
   {
@@ -2904,11 +2904,11 @@
     "question": "A stanza of three lines is called a",
     "options": [
       "quatrain",
-      "tercet",
+      "sestet",
       "couplet",
-      "sestet"
+      "tercet"
     ],
-    "answer": 1,
+    "answer": 3,
     "explanation": "A tercet is a three-line stanza, often rhyming AAA or ABA."
   },
   {
@@ -2929,12 +2929,12 @@
     "topic": "Poetry",
     "question": "A stanza of eight lines is called an",
     "options": [
-      "octave",
+      "quatrain",
       "sestet",
       "tercet",
-      "quatrain"
+      "octave"
     ],
-    "answer": 0,
+    "answer": 3,
     "explanation": "An octave is an eight-line stanza, as in the first part of a Petrarchan sonnet."
   },
   {
@@ -2942,12 +2942,12 @@
     "topic": "Poetry",
     "question": "A stanza of five lines is called a",
     "options": [
-      "tercet",
-      "quatrain",
       "sestet",
-      "cinquain"
+      "quatrain",
+      "cinquain",
+      "tercet"
     ],
-    "answer": 3,
+    "answer": 2,
     "explanation": "A cinquain is a five-line stanza, sometimes with a set syllable pattern."
   },
   {
@@ -2955,12 +2955,12 @@
     "topic": "Poetry",
     "question": "Two rhyming lines of iambic pentameter are called a",
     "options": [
-      "blank verse",
       "heroic couplet",
+      "blank verse",
       "free verse",
       "tercet"
     ],
-    "answer": 1,
+    "answer": 0,
     "explanation": "A heroic couplet is a pair of rhyming lines in iambic pentameter, much used by Pope and Dryden."
   },
   {
@@ -2968,12 +2968,12 @@
     "topic": "Poetry",
     "question": "The repetition of the same consonant sound at the beginning of nearby words is called",
     "options": [
-      "alliteration",
       "assonance",
+      "alliteration",
       "consonance",
       "onomatopoeia"
     ],
-    "answer": 0,
+    "answer": 1,
     "explanation": "Alliteration repeats the opening consonant sound of nearby words, as in 'sweet silent song'."
   },
   {
@@ -2981,12 +2981,12 @@
     "topic": "Poetry",
     "question": "The pattern of stressed and unstressed syllables in a line of poetry is called its",
     "options": [
-      "rhythm",
       "diction",
       "metre",
+      "rhythm",
       "rhyme"
     ],
-    "answer": 2,
+    "answer": 1,
     "explanation": "Metre is the regular pattern of stressed and unstressed syllables that gives a poem its beat."
   },
   {
@@ -3008,11 +3008,11 @@
     "question": "Rhyme that occurs at the ends of lines of poetry is called",
     "options": [
       "internal rhyme",
-      "end rhyme",
+      "eye rhyme",
       "slant rhyme",
-      "eye rhyme"
+      "end rhyme"
     ],
-    "answer": 1,
+    "answer": 3,
     "explanation": "End rhyme is rhyme between the last words of two or more lines."
   },
   {
@@ -3020,12 +3020,12 @@
     "topic": "Poetry",
     "question": "Rhyme that occurs within a single line of poetry is called",
     "options": [
-      "internal rhyme",
+      "masculine rhyme",
       "end rhyme",
-      "slant rhyme",
-      "masculine rhyme"
+      "internal rhyme",
+      "slant rhyme"
     ],
-    "answer": 0,
+    "answer": 2,
     "explanation": "Internal rhyme falls inside a line, not at its end, as in 'I saw the light, so bright tonight'."
   },
   {
@@ -3059,12 +3059,12 @@
     "topic": "Poetry",
     "question": "Who wrote the poem 'The Tyger'?",
     "options": [
-      "John Keats",
       "P.B. Shelley",
+      "William Blake",
       "Samuel Coleridge",
-      "William Blake"
+      "John Keats"
     ],
-    "answer": 3,
+    "answer": 1,
     "explanation": "'The Tyger' was written by William Blake and asks who could have made so fearful a creature."
   },
   {
@@ -3072,12 +3072,12 @@
     "topic": "Poetry",
     "question": "Who wrote the poem 'Dulce et Decorum Est'?",
     "options": [
-      "Wilfred Owen",
       "Rupert Brooke",
+      "Wilfred Owen",
       "Siegfried Sassoon",
       "John McCrae"
     ],
-    "answer": 0,
+    "answer": 1,
     "explanation": "'Dulce et Decorum Est' was written by Wilfred Owen about the horrors of the First World War."
   },
   {
@@ -3085,12 +3085,12 @@
     "topic": "Poetry",
     "question": "Who wrote the poem 'Piano and Drums'?",
     "options": [
-      "J.P. Clark",
       "Niyi Osundare",
       "Gabriel Okara",
+      "J.P. Clark",
       "Kofi Awoonor"
     ],
-    "answer": 2,
+    "answer": 1,
     "explanation": "'Piano and Drums' was written by the Nigerian poet Gabriel Okara."
   },
   {
@@ -3111,12 +3111,12 @@
     "topic": "Poetry",
     "question": "Who wrote the poem 'Night Rain'?",
     "options": [
-      "Gabriel Okara",
+      "J.P. Clark",
       "Wole Soyinka",
       "Kofi Awoonor",
-      "J.P. Clark"
+      "Gabriel Okara"
     ],
-    "answer": 3,
+    "answer": 0,
     "explanation": "'Night Rain' was written by the Nigerian poet J.P. Clark."
   },
   {
@@ -3124,12 +3124,12 @@
     "topic": "General Literary Terms and Principles",
     "question": "The figure of speech that describes one thing as if it were another, without using 'like' or 'as', is a",
     "options": [
-      "simile",
-      "personification",
       "hyperbole",
-      "metaphor"
+      "personification",
+      "metaphor",
+      "simile"
     ],
-    "answer": 3,
+    "answer": 2,
     "explanation": "A metaphor says one thing is another, as in 'he is a lion', without 'like' or 'as'."
   },
   {
@@ -3138,11 +3138,11 @@
     "question": "A bitter remark intended to mock or wound, saying the opposite of what is meant, is called",
     "options": [
       "irony",
-      "sarcasm",
       "satire",
-      "parody"
+      "parody",
+      "sarcasm"
     ],
-    "answer": 1,
+    "answer": 3,
     "explanation": "Sarcasm is bitter, mocking speech that says the opposite of what is meant in order to wound."
   },
   {
@@ -3150,12 +3150,12 @@
     "topic": "General Literary Terms and Principles",
     "question": "An indirect remark that hints at something unpleasant without saying it plainly is called an",
     "options": [
-      "innuendo",
-      "euphemism",
       "allusion",
+      "euphemism",
+      "innuendo",
       "aphorism"
     ],
-    "answer": 0,
+    "answer": 2,
     "explanation": "An innuendo hints at something unpleasant indirectly, leaving the listener to guess the meaning."
   },
   {
@@ -3164,11 +3164,11 @@
     "question": "A sudden fall from the serious to the silly or trivial in writing is called",
     "options": [
       "pathos",
-      "ethos",
       "bathos",
-      "logos"
+      "logos",
+      "ethos"
     ],
-    "answer": 2,
+    "answer": 1,
     "explanation": "Bathos is an unintended or deliberate drop from the lofty to the trivial, which often sounds comic."
   },
   {
@@ -3189,12 +3189,12 @@
     "topic": "General Literary Terms and Principles",
     "question": "A moment in which a character suddenly understands an important truth is called an",
     "options": [
-      "revelation",
+      "epiphany",
       "flashback",
       "foreshadowing",
-      "epiphany"
+      "revelation"
     ],
-    "answer": 3,
+    "answer": 0,
     "explanation": "An epiphany is a sudden moment of deep understanding, when a truth dawns on a character."
   },
   {
@@ -3202,12 +3202,12 @@
     "topic": "General Literary Terms and Principles",
     "question": "The placing of two contrasting ideas or images side by side for effect is called",
     "options": [
-      "juxtaposition",
-      "antithesis",
       "paradox",
+      "antithesis",
+      "juxtaposition",
       "irony"
     ],
-    "answer": 0,
+    "answer": 2,
     "explanation": "Juxtaposition sets two unlike things side by side so that each stands out more sharply."
   },
   {
@@ -3215,12 +3215,12 @@
     "topic": "General Literary Terms and Principles",
     "question": "The use of contrasting words or ideas in a balanced sentence, as in 'To err is human; to forgive, divine', is called",
     "options": [
+      "antithesis",
       "paradox",
       "oxymoron",
-      "antithesis",
       "chiasmus"
     ],
-    "answer": 2,
+    "answer": 0,
     "explanation": "Antithesis balances opposite ideas in one sentence, as in 'To err is human; to forgive, divine'."
   },
   {
@@ -3241,12 +3241,12 @@
     "topic": "General Literary Terms and Principles",
     "question": "The feelings or ideas that a word suggests in addition to its plain meaning are its",
     "options": [
+      "etymology",
       "denotation",
       "connotation",
-      "etymology",
       "pronunciation"
     ],
-    "answer": 1,
+    "answer": 2,
     "explanation": "Connotation is the feeling or association a word carries beyond its plain dictionary sense."
   },
   {
@@ -3254,12 +3254,12 @@
     "topic": "General Literary Terms and Principles",
     "question": "The plain, dictionary meaning of a word is called its",
     "options": [
-      "denotation",
+      "imagery",
       "connotation",
       "ambiguity",
-      "imagery"
+      "denotation"
     ],
-    "answer": 0,
+    "answer": 3,
     "explanation": "Denotation is the literal, dictionary meaning of a word."
   },
   {
@@ -3268,11 +3268,11 @@
     "question": "The way a writer creates and develops the characters in a work is called",
     "options": [
       "plot",
-      "setting",
       "characterisation",
-      "narration"
+      "narration",
+      "setting"
     ],
-    "answer": 2,
+    "answer": 1,
     "explanation": "Characterisation is the art by which a writer makes a character seem real and lifelike."
   },
   {
@@ -3281,11 +3281,11 @@
     "question": "The feeling or mood created by the setting and description in a work is called its",
     "options": [
       "tone",
-      "atmosphere",
+      "motif",
       "theme",
-      "motif"
+      "atmosphere"
     ],
-    "answer": 1,
+    "answer": 3,
     "explanation": "Atmosphere is the mood a place or scene creates, such as gloom, peace or menace."
   },
   {
@@ -3293,12 +3293,12 @@
     "topic": "General Literary Terms and Principles",
     "question": "Irony in which a speaker says the opposite of what he means is called",
     "options": [
-      "dramatic irony",
+      "verbal irony",
       "situational irony",
       "cosmic irony",
-      "verbal irony"
+      "dramatic irony"
     ],
-    "answer": 3,
+    "answer": 0,
     "explanation": "Verbal irony is saying one thing while meaning the opposite, often to mock."
   },
   {
@@ -3306,12 +3306,12 @@
     "topic": "General Literary Terms and Principles",
     "question": "A sentence in which the second half reverses the order of the first, as in 'Ask not what your country can do for you; ask what you can do for your country', is an example of",
     "options": [
+      "anaphora",
       "chiasmus",
       "antithesis",
-      "anaphora",
       "parallelism"
     ],
-    "answer": 0,
+    "answer": 1,
     "explanation": "Chiasmus reverses the order of words in the second half of a sentence, as in Kennedy's famous line."
   },
   {
@@ -3332,12 +3332,12 @@
     "topic": "General Literary Terms and Principles",
     "question": "Who wrote the play 'King Lear'?",
     "options": [
-      "Christopher Marlowe",
-      "Ben Jonson",
       "John Webster",
-      "William Shakespeare"
+      "Ben Jonson",
+      "William Shakespeare",
+      "Christopher Marlowe"
     ],
-    "answer": 3,
+    "answer": 2,
     "explanation": "'King Lear' was written by William Shakespeare."
   },
   {
@@ -3345,12 +3345,12 @@
     "topic": "General Literary Terms and Principles",
     "question": "Who wrote the play 'The Merchant of Venice'?",
     "options": [
+      "Ben Jonson",
       "Christopher Marlowe",
       "William Shakespeare",
-      "Ben Jonson",
       "John Webster"
     ],
-    "answer": 1,
+    "answer": 2,
     "explanation": "'The Merchant of Venice' was written by William Shakespeare."
   },
   {
@@ -3358,12 +3358,12 @@
     "topic": "General Literary Terms and Principles",
     "question": "In 'The Merchant of Venice', Shylock demands",
     "options": [
+      "the merchant's ships",
       "a pound of flesh",
       "a bag of gold",
-      "the merchant's ships",
       "Antonio's daughter"
     ],
-    "answer": 0,
+    "answer": 1,
     "explanation": "Shylock insists on his bond: a pound of flesh from Antonio's body."
   },
   {
@@ -3373,10 +3373,10 @@
     "options": [
       "George Bernard Shaw",
       "W.B. Yeats",
-      "Oscar Wilde",
-      "Samuel Beckett"
+      "Samuel Beckett",
+      "Oscar Wilde"
     ],
-    "answer": 2,
+    "answer": 3,
     "explanation": "'The Importance of Being Earnest' was written by Oscar Wilde."
   },
   {
@@ -3384,25 +3384,25 @@
     "topic": "Literary Appreciation",
     "question": "Read the line and answer the question.\n\n'The tall trees trembled in the terrible storm.'\n\nWhich device is used in this line?",
     "options": [
-      "alliteration",
-      "assonance",
       "onomatopoeia",
+      "assonance",
+      "alliteration",
       "simile"
     ],
-    "answer": 0,
+    "answer": 2,
     "explanation": "The repeated 't' sound at the start of 'tall', 'trees', 'trembled' and 'terrible' is alliteration."
   },
   {
     "id": "lit-262",
     "topic": "Literary Appreciation",
-    "question": "Read the line and answer the question.\n\n'The cold wind moaned over the lonely stones.'\n\nWhich device is used in this line?",
+    "question": "Read the line and answer the question.\n\n'The cold wind moaned over the lonely stones.'\n\nWhich sound device is used in this line?",
     "options": [
-      "alliteration",
-      "consonance",
       "assonance",
+      "consonance",
+      "alliteration",
       "personification"
     ],
-    "answer": 2,
+    "answer": 0,
     "explanation": "The repeated long 'o' sound in 'cold', 'moaned', 'over', 'lonely' and 'stones' is assonance."
   },
   {
@@ -3410,12 +3410,12 @@
     "topic": "Literary Appreciation",
     "question": "Read the line and answer the question.\n\n'The black clock struck midnight.'\n\nWhich device is used in this line?",
     "options": [
-      "assonance",
       "consonance",
       "alliteration",
+      "assonance",
       "hyperbole"
     ],
-    "answer": 1,
+    "answer": 0,
     "explanation": "The repeated 'ck' sound at the ends of 'black', 'clock' and 'struck' is consonance."
   },
   {
@@ -3423,12 +3423,12 @@
     "topic": "Literary Appreciation",
     "question": "Read the extract and answer the question.\n\n'The evening wind carried the smell of dry grass and wood smoke through the village.'\n\nWhich device is most clearly used here?",
     "options": [
-      "irony",
+      "imagery",
       "symbolism",
       "hyperbole",
-      "imagery"
+      "irony"
     ],
-    "answer": 3,
+    "answer": 0,
     "explanation": "The smell of dry grass and wood smoke appeals to the senses, so the device is imagery."
   },
   {
@@ -3437,11 +3437,11 @@
     "question": "Read the extract and answer the question.\n\n'When the old flag was lowered for the last time, the people knew their freedom had ended.'\n\nWhat does the flag stand for here?",
     "options": [
       "the army",
-      "the king",
       "freedom",
+      "the king",
       "the harvest"
     ],
-    "answer": 2,
+    "answer": 1,
     "explanation": "The flag stands for the people's freedom, which ends when the flag is lowered."
   },
   {
@@ -3449,12 +3449,12 @@
     "topic": "Literary Appreciation",
     "question": "Read the extract and answer the question.\n\n'You call this work? A child of five could do better with his eyes shut.'\n\nWhat is the speaker's tone?",
     "options": [
-      "scornful",
+      "gentle",
       "joyful",
-      "fearful",
-      "gentle"
+      "scornful",
+      "fearful"
     ],
-    "answer": 0,
+    "answer": 2,
     "explanation": "The speaker mocks the work with contempt, so the tone is scornful."
   },
   {
@@ -3462,12 +3462,12 @@
     "topic": "Literary Appreciation",
     "question": "Read the extract and answer the question.\n\n'The empty house stood silent at the end of the lane, its windows dark, its garden choked with weeds.'\n\nWhat mood does this extract create?",
     "options": [
-      "cheerful",
       "exciting",
+      "gloomy",
       "peaceful",
-      "gloomy"
+      "cheerful"
     ],
-    "answer": 3,
+    "answer": 1,
     "explanation": "The silent house, dark windows and choked garden create a gloomy mood."
   },
   {
@@ -3476,11 +3476,11 @@
     "question": "Read the extract and answer the question.\n\n'She gave her last coins to the beggar, though she herself had not eaten since morning.'\n\nWhich theme is most clearly suggested by this extract?",
     "options": [
       "greed",
-      "kindness",
+      "pride",
       "revenge",
-      "pride"
+      "kindness"
     ],
-    "answer": 1,
+    "answer": 3,
     "explanation": "Giving her last coins to a beggar, though hungry herself, shows kindness."
   },
   {
@@ -3501,12 +3501,12 @@
     "topic": "Literary Appreciation",
     "question": "Read the extract and answer the question.\n\n'The bag was so heavy that it took ten strong men to lift it.'\n\nWhich figure of speech is used here?",
     "options": [
-      "simile",
+      "personification",
       "metaphor",
-      "hyperbole",
-      "personification"
+      "simile",
+      "hyperbole"
     ],
-    "answer": 2,
+    "answer": 3,
     "explanation": "Ten strong men to lift one bag is a wild exaggeration, so the figure is hyperbole."
   },
   {
@@ -3515,11 +3515,11 @@
     "question": "Read the extract and answer the question.\n\n'The river sang softly as it wound its way between the green banks.'\n\nWhich figure of speech is used here?",
     "options": [
       "simile",
-      "metaphor",
+      "personification",
       "hyperbole",
-      "personification"
+      "metaphor"
     ],
-    "answer": 3,
+    "answer": 1,
     "explanation": "The river is given the human action of singing, so the figure is personification."
   },
   {
@@ -3528,11 +3528,11 @@
     "question": "Read the extract and answer the question.\n\n'Can a leopard change its spots?' the elder asked the gathering.\n\nWhich device is used here?",
     "options": [
       "apostrophe",
+      "paradox",
       "rhetorical question",
-      "irony",
-      "paradox"
+      "irony"
     ],
-    "answer": 1,
+    "answer": 2,
     "explanation": "The elder asks a question to make a point, not to receive an answer, so it is a rhetorical question."
   },
   {
@@ -3540,12 +3540,12 @@
     "topic": "Literary Appreciation",
     "question": "Read the line from Shakespeare's 'As You Like It' and answer the question.\n\n'All the world's a stage, / And all the men and women merely players.'\n\nWhat is the speaker comparing life to?",
     "options": [
+      "a dream",
       "a play",
-      "a journey",
       "a battle",
-      "a dream"
+      "a journey"
     ],
-    "answer": 0,
+    "answer": 1,
     "explanation": "The speaker compares the world to a stage and people to actors in a play."
   },
   {
@@ -3553,12 +3553,12 @@
     "topic": "Literary Appreciation",
     "question": "Read the line from Shakespeare's 'Julius Caesar' and answer the question.\n\n'Friends, Romans, countrymen, lend me your ears.'\n\nWho is speaking?",
     "options": [
-      "Julius Caesar",
+      "Cassius",
       "Brutus",
-      "Mark Antony",
-      "Cassius"
+      "Julius Caesar",
+      "Mark Antony"
     ],
-    "answer": 2,
+    "answer": 3,
     "explanation": "Mark Antony speaks these words at Caesar's funeral to win the crowd to his side."
   },
   {
@@ -3567,11 +3567,11 @@
     "question": "Read the line from Shakespeare's 'The Merchant of Venice' and answer the question.\n\n'The quality of mercy is not strained; / It droppeth as the gentle rain from heaven.'\n\nWhat is mercy compared to?",
     "options": [
       "a sharp sword",
-      "gentle rain",
       "a heavy stone",
-      "a burning fire"
+      "a burning fire",
+      "gentle rain"
     ],
-    "answer": 1,
+    "answer": 3,
     "explanation": "Mercy is compared to gentle rain falling from heaven."
   },
   {
@@ -3592,12 +3592,12 @@
     "topic": "Literary Appreciation",
     "question": "Read the line from John Donne's 'Meditation XVII' and answer the question.\n\n'No man is an island, entire of itself.'\n\nWhat is the writer saying about human beings?",
     "options": [
-      "all men are connected to one another",
+      "every man is complete alone",
       "men should live alone",
       "islands are dangerous",
-      "every man is complete alone"
+      "all men are connected to one another"
     ],
-    "answer": 0,
+    "answer": 3,
     "explanation": "Donne means that no person lives alone; all human beings are bound together."
   },
   {
@@ -3605,12 +3605,12 @@
     "topic": "Literary Appreciation",
     "question": "Read the line from Blake's 'The Tyger' and answer the question.\n\n'Tiger, tiger, burning bright, / In the forests of the night.'\n\nWhat is the tiger compared to?",
     "options": [
-      "a gentle lamb",
+      "a dark cloud",
       "a cold wind",
-      "a burning fire",
-      "a dark cloud"
+      "a gentle lamb",
+      "a burning fire"
     ],
-    "answer": 2,
+    "answer": 3,
     "explanation": "The tiger's brightness is compared to a burning fire in the dark forest."
   },
   {
@@ -3619,11 +3619,11 @@
     "question": "Read the line from Robert Burns' 'A Red, Red Rose' and answer the question.\n\n'O my Luve is like a red, red rose / That's newly sprung in June.'\n\nWhich figure of speech is used in this line?",
     "options": [
       "metaphor",
-      "simile",
       "personification",
+      "simile",
       "hyperbole"
     ],
-    "answer": 1,
+    "answer": 2,
     "explanation": "The poet compares his love to a rose using 'like', so the figure is a simile."
   },
   {
@@ -3633,10 +3633,10 @@
     "options": [
       "a storm in the wood",
       "a lost companion",
-      "a wild animal",
-      "a choice between two paths"
+      "a choice between two paths",
+      "a wild animal"
     ],
-    "answer": 3,
+    "answer": 2,
     "explanation": "The speaker must choose between two roads, that is, between two paths in life."
   }
 ]

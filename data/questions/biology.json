@@ -4,9 +4,9 @@
     "topic": "Living Organisms",
     "question": "Which of the following is a characteristic of all living organisms?",
     "options": [
-      "Movement only",
-      "Ability to reproduce",
       "Photosynthesis",
+      "Ability to reproduce",
+      "Movement only",
       "Presence of a backbone"
     ],
     "answer": 1,
@@ -18,11 +18,11 @@
     "question": "Which cell organelle is known as the powerhouse of the cell?",
     "options": [
       "Nucleus",
-      "Ribosome",
       "Mitochondrion",
-      "Golgi body"
+      "Golgi body",
+      "Ribosome"
     ],
-    "answer": 2,
+    "answer": 1,
     "explanation": "The mitochondrion releases energy from food during respiration, so it is called the powerhouse of the cell."
   },
   {
@@ -32,10 +32,10 @@
     "options": [
       "cell",
       "tissue",
-      "organ",
-      "system"
+      "system",
+      "organ"
     ],
-    "answer": 2,
+    "answer": 3,
     "explanation": "An organ, such as the heart, is made of different tissues working together."
   },
   {
@@ -43,12 +43,12 @@
     "topic": "Living Organisms",
     "question": "Which of the following organisms is a single-celled animal?",
     "options": [
+      "Paramecium",
       "Hydra",
       "Spirogyra",
-      "Paramecium",
       "Earthworm"
     ],
-    "answer": 2,
+    "answer": 0,
     "explanation": "Paramecium is a unicellular protozoan; Hydra, Spirogyra and the earthworm are multicellular."
   },
   {
@@ -56,12 +56,12 @@
     "topic": "Evolution Among Organisms",
     "question": "Bacteria belong to the kingdom",
     "options": [
+      "Fungi",
       "Protista",
       "Monera",
-      "Fungi",
       "Plantae"
     ],
-    "answer": 1,
+    "answer": 2,
     "explanation": "Bacteria are prokaryotes and are classified in the kingdom Monera."
   },
   {
@@ -69,12 +69,12 @@
     "topic": "Evolution Among Organisms",
     "question": "Which of the following is a fungus?",
     "options": [
-      "Spirogyra",
       "Rhizopus",
       "Euglena",
-      "Amoeba"
+      "Amoeba",
+      "Spirogyra"
     ],
-    "answer": 1,
+    "answer": 0,
     "explanation": "Rhizopus (bread mould) is a fungus; Spirogyra is an alga, and Euglena and Amoeba are protozoans."
   },
   {
@@ -95,12 +95,12 @@
     "topic": "Structural/Functional and Behavioural Adaptations of Organisms",
     "question": "Adaptive coloration in animals serves mainly for",
     "options": [
-      "attracting mates only",
-      "camouflage and protection from predators",
+      "aiding digestion",
       "increasing body temperature",
-      "aiding digestion"
+      "attracting mates only",
+      "camouflage and protection from predators"
     ],
-    "answer": 1,
+    "answer": 3,
     "explanation": "Colour patterns that match the surroundings help an animal to hide from predators or to ambush prey."
   },
   {
@@ -108,12 +108,12 @@
     "topic": "Structural/Functional and Behavioural Adaptations of Organisms",
     "question": "Which of the following is a behavioural adaptation?",
     "options": [
-      "The thick fur of a polar bear",
       "The migration of birds to warmer regions",
       "The succulent stem of a cactus",
-      "The streamlined body of a fish"
+      "The streamlined body of a fish",
+      "The thick fur of a polar bear"
     ],
-    "answer": 1,
+    "answer": 0,
     "explanation": "Migration is an activity (behaviour) in response to seasonal change; the others are structural adaptations."
   },
   {
@@ -122,11 +122,11 @@
     "question": "The caste system in bees, with a queen, workers and drones, is an example of",
     "options": [
       "solitary behaviour",
-      "social organisation",
       "parasitism",
+      "social organisation",
       "hibernation"
     ],
-    "answer": 1,
+    "answer": 2,
     "explanation": "Bees live in organised colonies in which different castes perform different roles, a form of social behaviour."
   },
   {
@@ -134,12 +134,12 @@
     "topic": "Internal Structure of a Flowering Plant and a Mammal",
     "question": "In a flowering plant, the tissue that transports water from the roots to the leaves is the",
     "options": [
-      "phloem",
       "xylem",
+      "phloem",
       "cambium",
       "epidermis"
     ],
-    "answer": 1,
+    "answer": 0,
     "explanation": "Xylem vessels carry water and mineral salts upwards from the roots to the leaves."
   },
   {
@@ -148,11 +148,11 @@
     "question": "In a dicotyledonous root, the xylem is arranged in the form of a",
     "options": [
       "ring",
+      "bundle",
       "star",
-      "crescent",
-      "bundle"
+      "crescent"
     ],
-    "answer": 1,
+    "answer": 2,
     "explanation": "In a dicot root the xylem forms a star-shaped central core, with phloem between its arms."
   },
   {
@@ -174,11 +174,11 @@
     "question": "The process by which green plants manufacture food using sunlight is called",
     "options": [
       "respiration",
-      "photosynthesis",
+      "fermentation",
       "chemosynthesis",
-      "fermentation"
+      "photosynthesis"
     ],
-    "answer": 1,
+    "answer": 3,
     "explanation": "Photosynthesis uses sunlight, carbon dioxide and water to make glucose in the chloroplasts of green plants."
   },
   {
@@ -199,12 +199,12 @@
     "topic": "Nutrition",
     "question": "The food test that turns blue-black in the presence of starch is the",
     "options": [
-      "Benedict's test",
-      "Biuret test",
       "iodine test",
-      "Millon's test"
+      "Biuret test",
+      "Millon's test",
+      "Benedict's test"
     ],
-    "answer": 2,
+    "answer": 0,
     "explanation": "Iodine solution turns blue-black when starch is present."
   },
   {
@@ -212,12 +212,12 @@
     "topic": "Nutrition",
     "question": "In humans, the digestion of proteins begins in the",
     "options": [
-      "mouth",
       "stomach",
+      "mouth",
       "duodenum",
       "ileum"
     ],
-    "answer": 1,
+    "answer": 0,
     "explanation": "The stomach secretes pepsin (in gastric juice), which begins the breakdown of proteins into peptides."
   },
   {
@@ -251,12 +251,12 @@
     "topic": "Transport",
     "question": "Osmosis is the movement of water molecules",
     "options": [
+      "across a fully permeable membrane in any direction",
       "from a region of low water concentration to a region of high water concentration through a semi-permeable membrane",
-      "from a region of high water concentration to a region of low water concentration through a semi-permeable membrane",
       "from a region of high solute concentration to a region of low solute concentration",
-      "across a fully permeable membrane in any direction"
+      "from a region of high water concentration to a region of low water concentration through a semi-permeable membrane"
     ],
-    "answer": 1,
+    "answer": 3,
     "explanation": "Osmosis is the movement of water from a dilute solution (high water concentration) to a concentrated solution (low water concentration) across a selectively permeable membrane."
   },
   {
@@ -264,12 +264,12 @@
     "topic": "Transport",
     "question": "When a plant cell is placed in a concentrated salt solution, it becomes",
     "options": [
-      "turgid",
       "plasmolysed",
+      "turgid",
       "flaccid only",
       "burst"
     ],
-    "answer": 1,
+    "answer": 0,
     "explanation": "Water leaves the cell by osmosis, so the cytoplasm shrinks away from the cell wall and the cell is plasmolysed."
   },
   {
@@ -277,12 +277,12 @@
     "topic": "Respiration",
     "question": "Aerobic respiration takes place in the",
     "options": [
-      "nucleus",
-      "cytoplasm only",
       "mitochondrion",
+      "cytoplasm only",
+      "nucleus",
       "ribosome"
     ],
-    "answer": 2,
+    "answer": 0,
     "explanation": "Aerobic respiration is completed in the mitochondria, where most of the energy is released."
   },
   {
@@ -291,11 +291,11 @@
     "question": "The overall equation for aerobic respiration is",
     "options": [
       "C6H12O6 -> 2C2H5OH + 2CO2",
-      "C6H12O6 + 6O2 -> 6CO2 + 6H2O + energy",
       "6CO2 + 6H2O -> C6H12O6 + 6O2",
+      "C6H12O6 + 6O2 -> 6CO2 + 6H2O + energy",
       "C6H12O6 -> 2C3H6O3 + energy"
     ],
-    "answer": 1,
+    "answer": 2,
     "explanation": "Aerobic respiration oxidises glucose completely to carbon dioxide and water, releasing energy."
   },
   {
@@ -304,11 +304,11 @@
     "question": "In mammals, gaseous exchange takes place in the",
     "options": [
       "bronchi",
+      "larynx",
       "alveoli",
-      "trachea",
-      "larynx"
+      "trachea"
     ],
-    "answer": 1,
+    "answer": 2,
     "explanation": "The alveoli are the tiny air sacs in the lungs where oxygen and carbon dioxide are exchanged with the blood."
   },
   {
@@ -316,12 +316,12 @@
     "topic": "Respiration",
     "question": "Anaerobic respiration in yeast produces",
     "options": [
-      "lactic acid",
       "ethanol and carbon dioxide",
+      "lactic acid",
       "water and oxygen",
       "glucose"
     ],
-    "answer": 1,
+    "answer": 0,
     "explanation": "Yeast ferments glucose to ethanol and carbon dioxide when oxygen is absent."
   },
   {
@@ -329,12 +329,12 @@
     "topic": "Excretion",
     "question": "The functional unit of the kidney is the",
     "options": [
+      "glomerulus only",
       "neuron",
-      "nephron",
       "alveolus",
-      "glomerulus only"
+      "nephron"
     ],
-    "answer": 1,
+    "answer": 3,
     "explanation": "The nephron, made up of the glomerulus, Bowman's capsule and tubules, is the filtering unit of the kidney."
   },
   {
@@ -343,11 +343,11 @@
     "question": "In Amoeba, excess water is removed by the",
     "options": [
       "flame cell",
-      "contractile vacuole",
       "Malpighian tubule",
+      "contractile vacuole",
       "nephridium"
     ],
-    "answer": 1,
+    "answer": 2,
     "explanation": "The contractile vacuole collects excess water and expels it from the cell."
   },
   {
@@ -368,12 +368,12 @@
     "topic": "Support and Movement",
     "question": "The movement of a plant shoot towards light is called",
     "options": [
-      "geotropism",
       "phototropism",
+      "geotropism",
       "chemotropism",
       "thigmotropism"
     ],
-    "answer": 1,
+    "answer": 0,
     "explanation": "Phototropism is growth in response to light; shoots grow towards it (positive phototropism)."
   },
   {
@@ -407,12 +407,12 @@
     "topic": "Reproduction",
     "question": "In flowering plants, fertilisation takes place in the",
     "options": [
-      "anther",
       "ovary",
+      "anther",
       "stigma",
       "petal"
     ],
-    "answer": 1,
+    "answer": 0,
     "explanation": "After pollination, the male gamete fuses with the egg in the ovule inside the ovary."
   },
   {
@@ -421,11 +421,11 @@
     "question": "Which of the following is a method of asexual reproduction in plants?",
     "options": [
       "Pollination",
-      "Budding in yeast",
       "Grafting",
-      "Fertilisation"
+      "Fertilisation",
+      "Budding in yeast"
     ],
-    "answer": 2,
+    "answer": 1,
     "explanation": "Grafting is artificial vegetative propagation; budding in yeast is also asexual, but it is not a plant method, and pollination and fertilisation are sexual processes."
   },
   {
@@ -433,12 +433,12 @@
     "topic": "Reproduction",
     "question": "In mammals, fertilisation normally takes place in the",
     "options": [
-      "uterus",
       "ovary",
       "fallopian tube",
+      "uterus",
       "vagina"
     ],
-    "answer": 2,
+    "answer": 1,
     "explanation": "The sperm fuses with the egg in the fallopian tube (oviduct); the zygote then moves to the uterus."
   },
   {
@@ -460,11 +460,11 @@
     "question": "Which of the following conditions is NOT necessary for seed germination?",
     "options": [
       "Water",
-      "Oxygen",
+      "Light",
       "Suitable temperature",
-      "Light"
+      "Oxygen"
     ],
-    "answer": 3,
+    "answer": 1,
     "explanation": "Water, oxygen and a suitable temperature are essential; most seeds do not need light to germinate."
   },
   {
@@ -472,12 +472,12 @@
     "topic": "Growth",
     "question": "In epigeal germination, the cotyledons are",
     "options": [
-      "left below the soil",
       "carried above the soil",
+      "turned into roots",
       "absent",
-      "turned into roots"
+      "left below the soil"
     ],
-    "answer": 1,
+    "answer": 0,
     "explanation": "In epigeal germination (e.g. bean) the hypocotyl elongates and carries the cotyledons above the soil surface."
   },
   {
@@ -498,12 +498,12 @@
     "topic": "Coordination and Control",
     "question": "The part of the brain that controls balance and posture is the",
     "options": [
+      "hypothalamus",
       "cerebrum",
-      "cerebellum",
       "medulla oblongata",
-      "hypothalamus"
+      "cerebellum"
     ],
-    "answer": 1,
+    "answer": 3,
     "explanation": "The cerebellum coordinates voluntary movement and maintains balance and posture."
   },
   {
@@ -524,12 +524,12 @@
     "topic": "Coordination and Control",
     "question": "A reflex action is",
     "options": [
-      "a slow, learned response",
       "a rapid, automatic response to a stimulus",
+      "a slow, learned response",
       "a response controlled by the cerebrum",
       "a voluntary movement"
     ],
-    "answer": 1,
+    "answer": 0,
     "explanation": "A reflex action is an involuntary, rapid response to a stimulus, such as withdrawing the hand from a hot object."
   },
   {
@@ -538,11 +538,11 @@
     "question": "The plant hormone that promotes cell elongation in shoots is",
     "options": [
       "abscisic acid",
-      "ethylene",
       "auxin",
-      "gibberellin only"
+      "gibberellin only",
+      "ethylene"
     ],
-    "answer": 2,
+    "answer": 1,
     "explanation": "Auxins promote cell elongation in shoots and are responsible for phototropism."
   },
   {
@@ -550,12 +550,12 @@
     "topic": "Factors Affecting the Distribution of Organisms",
     "question": "Which of the following is an abiotic factor affecting the distribution of organisms?",
     "options": [
-      "Predation",
       "Competition",
       "Temperature",
-      "Disease"
+      "Disease",
+      "Predation"
     ],
-    "answer": 2,
+    "answer": 1,
     "explanation": "Temperature is a non-living (abiotic) factor; predation, competition and disease are biotic factors."
   },
   {
@@ -563,12 +563,12 @@
     "topic": "Factors Affecting the Distribution of Organisms",
     "question": "The instrument used to measure the transparency of water in a pond is the",
     "options": [
-      "rain gauge",
       "Secchi disc",
+      "rain gauge",
       "thermometer",
       "quadrat"
     ],
-    "answer": 1,
+    "answer": 0,
     "explanation": "A Secchi disc is lowered into the water to measure how far light penetrates, indicating turbidity."
   },
   {
@@ -577,11 +577,11 @@
     "question": "Organisms are sparsely distributed in a desert mainly because of",
     "options": [
       "high rainfall",
+      "abundance of food",
       "low temperature",
-      "scarcity of water",
-      "abundance of food"
+      "scarcity of water"
     ],
-    "answer": 2,
+    "answer": 3,
     "explanation": "Water scarcity is the main limiting factor in deserts, so few organisms can survive there."
   },
   {
@@ -589,8 +589,8 @@
     "topic": "Symbiotic Interactions of Plants and Animals",
     "question": "The relationship between a tick and a dog is an example of",
     "options": [
-      "mutualism",
       "commensalism",
+      "mutualism",
       "parasitism",
       "saprophytism"
     ],
@@ -602,12 +602,12 @@
     "topic": "Symbiotic Interactions of Plants and Animals",
     "question": "In a food chain, the organisms that produce food by photosynthesis are the",
     "options": [
-      "primary consumers",
-      "secondary consumers",
       "producers",
-      "decomposers"
+      "secondary consumers",
+      "decomposers",
+      "primary consumers"
     ],
-    "answer": 2,
+    "answer": 0,
     "explanation": "Producers (green plants and algae) form the first trophic level of a food chain."
   },
   {
@@ -615,12 +615,12 @@
     "topic": "Symbiotic Interactions of Plants and Animals",
     "question": "Which of the following is an example of mutualism?",
     "options": [
-      "A lichen, formed by a fungus and an alga living together",
-      "A tapeworm in the intestine of a pig",
       "A lion killing a zebra",
+      "A tapeworm in the intestine of a pig",
+      "A lichen, formed by a fungus and an alga living together",
       "A dodder plant growing on a shrub"
     ],
-    "answer": 0,
+    "answer": 2,
     "explanation": "In a lichen the fungus provides shelter and minerals while the alga provides food by photosynthesis; both partners benefit."
   },
   {
@@ -628,12 +628,12 @@
     "topic": "Natural Habitats",
     "question": "Which of the following is an aquatic habitat?",
     "options": [
+      "Tree-top",
       "Savanna",
-      "Mangrove swamp",
       "Burrow",
-      "Tree-top"
+      "Mangrove swamp"
     ],
-    "answer": 1,
+    "answer": 3,
     "explanation": "A mangrove swamp is a waterlogged coastal habitat; savanna, burrows and tree-tops are terrestrial or arboreal."
   },
   {
@@ -642,11 +642,11 @@
     "question": "Organisms that live in the tree-tops are described as",
     "options": [
       "aquatic",
-      "terrestrial",
       "arboreal",
-      "benthic"
+      "benthic",
+      "terrestrial"
     ],
-    "answer": 2,
+    "answer": 1,
     "explanation": "Arboreal organisms live in trees."
   },
   {
@@ -680,12 +680,12 @@
     "topic": "Local (Nigerian) Biomes",
     "question": "Montane forests and grasslands in Nigeria are found on the",
     "options": [
-      "Obudu, Jos and Mambilla Plateaus",
+      "Sokoto plains",
       "Niger Delta",
-      "Chad Basin",
-      "Sokoto plains"
+      "Obudu, Jos and Mambilla Plateaus",
+      "Chad Basin"
     ],
-    "answer": 0,
+    "answer": 2,
     "explanation": "The highlands of the Obudu, Jos and Mambilla Plateaus support montane forest and grassland vegetation."
   },
   {
@@ -707,11 +707,11 @@
     "question": "Population density is defined as the",
     "options": [
       "total number of organisms in a habitat",
-      "number of organisms per unit area or volume",
+      "number of species in a habitat",
       "rate at which a population grows",
-      "number of species in a habitat"
+      "number of organisms per unit area or volume"
     ],
-    "answer": 1,
+    "answer": 3,
     "explanation": "Population density is the number of individuals of a species per unit area or volume of the habitat."
   },
   {
@@ -719,12 +719,12 @@
     "topic": "Ecology of Populations",
     "question": "Which of the following is a density-dependent factor that limits population growth?",
     "options": [
-      "Earthquake",
       "Competition for food",
+      "Earthquake",
       "Drought",
       "Volcanic eruption"
     ],
-    "answer": 1,
+    "answer": 0,
     "explanation": "Competition for food intensifies as population density rises; earthquakes, droughts and eruptions are density-independent."
   },
   {
@@ -732,12 +732,12 @@
     "topic": "Ecology of Populations",
     "question": "Primary succession begins on",
     "options": [
-      "an abandoned farmland",
       "a bare rock surface with no soil",
       "a burnt forest",
+      "an abandoned farmland",
       "a cleared field"
     ],
-    "answer": 1,
+    "answer": 0,
     "explanation": "Primary succession starts on a lifeless surface such as bare rock, where soil must first be formed; abandoned farmland and burnt forest undergo secondary succession."
   },
   {
@@ -745,12 +745,12 @@
     "topic": "Ecology of Populations",
     "question": "Intraspecific competition occurs between organisms of the",
     "options": [
-      "same species",
       "different species",
+      "same species",
       "same kingdom only",
       "different kingdoms"
     ],
-    "answer": 0,
+    "answer": 1,
     "explanation": "Intraspecific competition is competition between members of the same species for food, mates or space."
   },
   {
@@ -758,12 +758,12 @@
     "topic": "Soil",
     "question": "Which soil type has the largest particles and the best drainage?",
     "options": [
-      "Clayey soil",
       "Loamy soil",
       "Sandy soil",
+      "Clayey soil",
       "Silty soil"
     ],
-    "answer": 2,
+    "answer": 1,
     "explanation": "Sandy soil has large particles with large air spaces, so water drains through it quickly."
   },
   {
@@ -772,11 +772,11 @@
     "question": "Humus in the soil improves fertility because it",
     "options": [
       "makes the soil acidic",
-      "supplies nutrients and improves soil structure and water retention",
       "kills soil organisms",
+      "supplies nutrients and improves soil structure and water retention",
       "prevents the growth of roots"
     ],
-    "answer": 1,
+    "answer": 2,
     "explanation": "Humus is decayed organic matter that releases nutrients, improves structure and helps the soil retain water."
   },
   {
@@ -785,11 +785,11 @@
     "question": "Which of the following causes loss of soil fertility?",
     "options": [
       "Crop rotation",
-      "Continuous cropping without adding manure",
+      "Mulching",
       "Adding compost",
-      "Mulching"
+      "Continuous cropping without adding manure"
     ],
-    "answer": 1,
+    "answer": 3,
     "explanation": "Continuous cropping removes nutrients from the soil without replacement, reducing fertility; the other practices maintain or improve it."
   },
   {
@@ -797,12 +797,12 @@
     "topic": "Humans and Environment",
     "question": "Which of the following diseases is caused by a bacterium?",
     "options": [
-      "Malaria",
       "Cholera",
+      "Malaria",
       "AIDS",
       "Measles"
     ],
-    "answer": 1,
+    "answer": 0,
     "explanation": "Cholera is caused by the bacterium Vibrio cholerae; malaria is caused by a protozoan, and AIDS and measles are viral."
   },
   {
@@ -811,11 +811,11 @@
     "question": "Which of the following is a sexually transmitted disease?",
     "options": [
       "Tuberculosis",
-      "Gonorrhoea",
+      "Poliomyelitis",
       "Cholera",
-      "Poliomyelitis"
+      "Gonorrhoea"
     ],
-    "answer": 1,
+    "answer": 3,
     "explanation": "Gonorrhoea is spread mainly through sexual contact; tuberculosis and cholera spread through air and contaminated water or food."
   },
   {
@@ -824,11 +824,11 @@
     "question": "Conservation of natural resources can best be achieved by",
     "options": [
       "indiscriminate hunting",
-      "establishing game reserves and national parks",
+      "dumping waste in rivers",
       "burning forests for farming",
-      "dumping waste in rivers"
+      "establishing game reserves and national parks"
     ],
-    "answer": 1,
+    "answer": 3,
     "explanation": "Game reserves and national parks protect wildlife and habitats, helping to conserve natural resources."
   },
   {
@@ -836,12 +836,12 @@
     "topic": "Variation in Population",
     "question": "Which of the following is an example of discontinuous variation?",
     "options": [
-      "Height",
       "Blood group",
+      "Skin colour",
       "Weight",
-      "Skin colour"
+      "Height"
     ],
-    "answer": 1,
+    "answer": 0,
     "explanation": "Blood groups fall into distinct classes (A, B, AB, O) with no intermediates, which is discontinuous variation; height and weight vary continuously."
   },
   {
@@ -850,11 +850,11 @@
     "question": "The ability to roll the tongue is an example of",
     "options": [
       "morphological variation",
-      "physiological variation",
+      "continuous variation",
       "environmental variation only",
-      "continuous variation"
+      "physiological variation"
     ],
-    "answer": 1,
+    "answer": 3,
     "explanation": "Tongue rolling is a physiological (functional) variation controlled by genes."
   },
   {
@@ -863,11 +863,11 @@
     "question": "Fingerprints are useful in crime detection because they are",
     "options": [
       "the same in all individuals",
-      "unique to each individual",
       "changed by the environment",
+      "unique to each individual",
       "inherited from only one parent"
     ],
-    "answer": 1,
+    "answer": 2,
     "explanation": "No two individuals have identical fingerprints, so they can identify a person."
   },
   {
@@ -876,9 +876,9 @@
     "question": "A man with blood group O marries a woman with blood group AB. What blood groups can their children have?",
     "options": [
       "A and B only",
-      "O and AB only",
+      "O only",
       "A, B, AB and O",
-      "O only"
+      "O and AB only"
     ],
     "answer": 0,
     "explanation": "The children receive an O allele from the father and either an A or a B allele from the mother, so they can only be group A or group B."
@@ -889,11 +889,11 @@
     "question": "In humans, the sex of a child is determined by the",
     "options": [
       "mother, because she contributes the X chromosome",
-      "father, because he contributes either an X or a Y chromosome",
+      "number of chromosomes in the egg",
       "environment during pregnancy",
-      "number of chromosomes in the egg"
+      "father, because he contributes either an X or a Y chromosome"
     ],
-    "answer": 1,
+    "answer": 3,
     "explanation": "The father produces X-bearing and Y-bearing sperm; an X sperm gives a girl (XX) and a Y sperm gives a boy (XY)."
   },
   {
@@ -901,12 +901,12 @@
     "topic": "Heredity",
     "question": "Colour blindness is a sex-linked recessive trait carried on the X chromosome. A colour-blind man marries a normal woman who is a carrier. What proportion of their sons will be colour-blind?",
     "options": [
-      "None",
       "One-quarter",
       "One-half",
+      "None",
       "All"
     ],
-    "answer": 2,
+    "answer": 1,
     "explanation": "Sons receive their X chromosome from the mother; she passes the affected X to half of them, so half of the sons will be colour-blind."
   },
   {
@@ -915,11 +915,11 @@
     "question": "When a homozygous tall pea plant (TT) is crossed with a homozygous short pea plant (tt), all the offspring in the first generation are",
     "options": [
       "short",
-      "tall",
       "medium height",
+      "tall",
       "half tall and half short"
     ],
-    "answer": 1,
+    "answer": 2,
     "explanation": "All offspring are heterozygous (Tt); tallness is dominant, so all of them are tall."
   },
   {
@@ -927,12 +927,12 @@
     "topic": "Biotechnology",
     "question": "Biotechnology is best defined as the use of",
     "options": [
-      "chemicals to kill pests",
       "living organisms or their products to make useful products",
+      "chemicals to kill pests",
       "machines to harvest crops",
       "fertilisers to increase yield"
     ],
-    "answer": 1,
+    "answer": 0,
     "explanation": "Biotechnology applies living organisms, cells or their products in agriculture, medicine, industry and food production."
   },
   {
@@ -940,12 +940,12 @@
     "topic": "Biotechnology",
     "question": "Which of the following is an application of biotechnology in medicine?",
     "options": [
-      "Production of insulin using genetically modified bacteria",
+      "Production of cement",
       "Manufacture of steel",
       "Refining of petrol",
-      "Production of cement"
+      "Production of insulin using genetically modified bacteria"
     ],
-    "answer": 0,
+    "answer": 3,
     "explanation": "Genetically modified bacteria are used to produce human insulin for treating diabetes."
   },
   {
@@ -966,12 +966,12 @@
     "topic": "Theories of Evolution",
     "question": "Lamarck's theory of evolution is based on the idea of",
     "options": [
-      "natural selection",
       "inheritance of acquired characteristics",
+      "natural selection",
       "mutation",
       "survival of the fittest"
     ],
-    "answer": 1,
+    "answer": 0,
     "explanation": "Lamarck proposed that characteristics acquired during an organism's lifetime through use and disuse are inherited by its offspring."
   },
   {
@@ -980,11 +980,11 @@
     "question": "Darwin's theory of evolution by natural selection states that",
     "options": [
       "all organisms are created unchanged",
-      "organisms with favourable variations survive and reproduce more successfully",
+      "evolution does not occur",
       "acquired characters are always inherited",
-      "evolution does not occur"
+      "organisms with favourable variations survive and reproduce more successfully"
     ],
-    "answer": 1,
+    "answer": 3,
     "explanation": "Natural selection favours individuals with variations best suited to their environment, so those traits spread in the population."
   },
   {
@@ -992,12 +992,12 @@
     "topic": "Theories of Evolution",
     "question": "Which of the following provides the strongest support for Darwin's theory?",
     "options": [
-      "The fossil record showing gradual change over time",
       "The belief that species never change",
+      "The absence of variation in populations",
       "The idea that acquired characters are inherited",
-      "The absence of variation in populations"
+      "The fossil record showing gradual change over time"
     ],
-    "answer": 0,
+    "answer": 3,
     "explanation": "Fossils show gradual changes in organisms over millions of years, supporting evolution by natural selection."
   },
   {
@@ -1018,12 +1018,12 @@
     "topic": "Evidence of Evolution",
     "question": "Vestigial structures, such as the appendix in humans, are evidence of evolution because they",
     "options": [
+      "are found only in plants",
       "are fully functional organs",
-      "are reduced structures that were functional in ancestors",
       "prove that evolution does not occur",
-      "are found only in plants"
+      "are reduced structures that were functional in ancestors"
     ],
-    "answer": 1,
+    "answer": 3,
     "explanation": "Vestigial structures are reduced remnants of organs that were functional in ancestral forms."
   },
   {
@@ -1031,12 +1031,12 @@
     "topic": "Evidence of Evolution",
     "question": "Which of the following is a source of evidence for evolution?",
     "options": [
-      "Fossil records",
       "The law of gravity",
       "Photosynthesis",
+      "Fossil records",
       "Osmosis"
     ],
-    "answer": 0,
+    "answer": 2,
     "explanation": "Fossils preserved in rock layers show the history of life and the changes in organisms over time."
   },
   {
@@ -1045,11 +1045,11 @@
     "question": "The organelle that controls all the activities of the cell is the",
     "options": [
       "Ribosome",
-      "Mitochondrion",
       "Nucleus",
-      "Chloroplast"
+      "Chloroplast",
+      "Mitochondrion"
     ],
-    "answer": 2,
+    "answer": 1,
     "explanation": "The nucleus contains the genetic material and directs all the activities of the cell."
   },
   {
@@ -1057,12 +1057,12 @@
     "topic": "Living Organisms",
     "question": "Protein synthesis in the cell takes place in the",
     "options": [
-      "Ribosome",
-      "Lysosome",
       "Vacuole",
+      "Lysosome",
+      "Ribosome",
       "Golgi body"
     ],
-    "answer": 0,
+    "answer": 2,
     "explanation": "Ribosomes are the sites where amino acids are joined together to build proteins."
   },
   {
@@ -1071,11 +1071,11 @@
     "question": "Which of the following is NOT a characteristic of living organisms?",
     "options": [
       "Respiration",
-      "Reproduction",
       "Excretion",
-      "Crystallisation"
+      "Crystallisation",
+      "Reproduction"
     ],
-    "answer": 3,
+    "answer": 2,
     "explanation": "Respiration, reproduction and excretion are life processes; crystallisation is a physical process of non-living matter."
   },
   {
@@ -1084,11 +1084,11 @@
     "question": "The level of organisation in living things in which similar cells work together to perform a function is the",
     "options": [
       "organ",
-      "tissue",
+      "organism",
       "system",
-      "organism"
+      "tissue"
     ],
-    "answer": 1,
+    "answer": 3,
     "explanation": "A tissue is a group of similar cells working together, such as muscle tissue."
   },
   {
@@ -1096,12 +1096,12 @@
     "topic": "Evolution Among Organisms",
     "question": "Which of the following organisms is a vertebrate?",
     "options": [
-      "Toad",
       "Earthworm",
+      "Spider",
       "Snail",
-      "Spider"
+      "Toad"
     ],
-    "answer": 0,
+    "answer": 3,
     "explanation": "A toad is an amphibian with a backbone; the earthworm, snail and spider are invertebrates."
   },
   {
@@ -1109,12 +1109,12 @@
     "topic": "Evolution Among Organisms",
     "question": "The major groups into which living organisms are classified are called",
     "options": [
-      "species",
+      "kingdoms",
       "genera",
-      "families",
-      "kingdoms"
+      "species",
+      "families"
     ],
-    "answer": 3,
+    "answer": 0,
     "explanation": "Kingdoms, such as Monera, Protista, Fungi, Plantae and Animalia, are the largest groups in classification."
   },
   {
@@ -1122,12 +1122,12 @@
     "topic": "Evolution Among Organisms",
     "question": "Fungi obtain their food by",
     "options": [
-      "absorption from dead organic matter",
       "photosynthesis",
+      "chemosynthesis",
       "ingestion of solid food",
-      "chemosynthesis"
+      "absorption from dead organic matter"
     ],
-    "answer": 0,
+    "answer": 3,
     "explanation": "Fungi are saprophytes; they secrete enzymes onto dead organic matter and absorb the digested nutrients."
   },
   {
@@ -1149,11 +1149,11 @@
     "question": "The thick blubber of a whale is an adaptation for",
     "options": [
       "flight",
-      "catching prey",
       "insulation against cold",
+      "catching prey",
       "photosynthesis"
     ],
-    "answer": 2,
+    "answer": 1,
     "explanation": "Blubber is a thick layer of fat under the skin that keeps the whale warm in cold water."
   },
   {
@@ -1161,12 +1161,12 @@
     "topic": "Structural/Functional and Behavioural Adaptations of Organisms",
     "question": "The chameleon changes colour mainly to",
     "options": [
-      "hide from predators and prey",
-      "attract sunlight",
       "increase its body size",
-      "aid digestion"
+      "attract sunlight",
+      "aid digestion",
+      "hide from predators and prey"
     ],
-    "answer": 0,
+    "answer": 3,
     "explanation": "Colour change helps the chameleon blend with its surroundings, hiding it from predators and from the prey it hunts."
   },
   {
@@ -1174,12 +1174,12 @@
     "topic": "Structural/Functional and Behavioural Adaptations of Organisms",
     "question": "Which of the following is a structural adaptation of a desert plant?",
     "options": [
+      "Spines instead of leaves",
       "Migration",
-      "Hibernation",
       "Nocturnal feeding",
-      "Spines instead of leaves"
+      "Hibernation"
     ],
-    "answer": 3,
+    "answer": 0,
     "explanation": "Desert plants such as the cactus have spines instead of broad leaves to reduce water loss by transpiration."
   },
   {
@@ -1188,11 +1188,11 @@
     "question": "The streamlined body of a fish is an adaptation for",
     "options": [
       "flying",
-      "swimming easily through water",
       "climbing trees",
+      "swimming easily through water",
       "burrowing in soil"
     ],
-    "answer": 1,
+    "answer": 2,
     "explanation": "A streamlined shape reduces water resistance, allowing the fish to swim with less effort."
   },
   {
@@ -1200,12 +1200,12 @@
     "topic": "Internal Structure of a Flowering Plant and a Mammal",
     "question": "The tissue that transports manufactured food in a flowering plant is the",
     "options": [
+      "phloem",
       "xylem",
-      "cambium",
       "epidermis",
-      "phloem"
+      "cambium"
     ],
-    "answer": 3,
+    "answer": 0,
     "explanation": "Phloem carries food made in the leaves to other parts of the plant."
   },
   {
@@ -1214,11 +1214,11 @@
     "question": "In a mammalian heart, the chamber that pumps blood to the whole body is the",
     "options": [
       "right atrium",
-      "left ventricle",
       "right ventricle",
+      "left ventricle",
       "left atrium"
     ],
-    "answer": 1,
+    "answer": 2,
     "explanation": "The left ventricle has the thickest wall and pumps oxygenated blood out through the aorta to the whole body."
   },
   {
@@ -1226,12 +1226,12 @@
     "topic": "Internal Structure of a Flowering Plant and a Mammal",
     "question": "The blood vessel that carries oxygenated blood from the lungs to the heart is the",
     "options": [
-      "Pulmonary vein",
       "Pulmonary artery",
+      "Aorta",
       "Vena cava",
-      "Aorta"
+      "Pulmonary vein"
     ],
-    "answer": 0,
+    "answer": 3,
     "explanation": "The pulmonary vein is the only vein that carries oxygenated blood, from the lungs to the left atrium."
   },
   {
@@ -1240,11 +1240,11 @@
     "question": "Which of the following is found in the stem of a dicotyledonous plant?",
     "options": [
       "Pith only",
-      "Vascular bundles scattered",
       "Vascular bundles in a ring",
+      "Vascular bundles scattered",
       "No vascular tissue"
     ],
-    "answer": 2,
+    "answer": 1,
     "explanation": "In a dicot stem the vascular bundles are arranged in a ring; in a monocot stem they are scattered."
   },
   {
@@ -1253,11 +1253,11 @@
     "question": "The raw materials for photosynthesis are",
     "options": [
       "glucose and oxygen",
-      "carbon dioxide and water",
+      "oxygen and water",
       "starch and sunlight",
-      "oxygen and water"
+      "carbon dioxide and water"
     ],
-    "answer": 1,
+    "answer": 3,
     "explanation": "Green plants use carbon dioxide from the air and water from the soil, with sunlight, to make food."
   },
   {
@@ -1265,12 +1265,12 @@
     "topic": "Nutrition",
     "question": "The green pigment in plants that traps sunlight is",
     "options": [
-      "haemoglobin",
+      "chlorophyll",
       "melanin",
       "carotene",
-      "chlorophyll"
+      "haemoglobin"
     ],
-    "answer": 3,
+    "answer": 0,
     "explanation": "Chlorophyll, found in the chloroplasts, absorbs sunlight energy for photosynthesis."
   },
   {
@@ -1291,12 +1291,12 @@
     "topic": "Nutrition",
     "question": "Bile is produced in the",
     "options": [
-      "Liver",
-      "Gall bladder",
       "Pancreas",
+      "Gall bladder",
+      "Liver",
       "Stomach"
     ],
-    "answer": 0,
+    "answer": 2,
     "explanation": "The liver produces bile, which is stored in the gall bladder and released into the small intestine."
   },
   {
@@ -1356,12 +1356,12 @@
     "topic": "Transport",
     "question": "The process by which water moves from the roots to the leaves of a plant is called",
     "options": [
+      "respiration",
       "transpiration stream",
       "photosynthesis",
-      "respiration",
       "guttation"
     ],
-    "answer": 0,
+    "answer": 1,
     "explanation": "The transpiration stream is the continuous movement of water from the roots, up the xylem, to the leaves."
   },
   {
@@ -1382,12 +1382,12 @@
     "topic": "Respiration",
     "question": "During anaerobic respiration in muscle cells, glucose is broken down to",
     "options": [
+      "Oxygen",
       "Lactic acid",
-      "Ethanol and carbon dioxide",
       "Water and carbon dioxide",
-      "Oxygen"
+      "Ethanol and carbon dioxide"
     ],
-    "answer": 0,
+    "answer": 1,
     "explanation": "When oxygen is lacking, muscle cells break glucose down to lactic acid, releasing a small amount of energy."
   },
   {
@@ -1409,11 +1409,11 @@
     "question": "In insects, gaseous exchange takes place through the",
     "options": [
       "lungs",
-      "spiracles",
+      "skin",
       "gills",
-      "skin"
+      "spiracles"
     ],
-    "answer": 1,
+    "answer": 3,
     "explanation": "Air enters the insect's body through the spiracles and travels through tracheae to the tissues."
   },
   {
@@ -1422,11 +1422,11 @@
     "question": "The energy released during respiration is stored in the form of",
     "options": [
       "glucose",
-      "oxygen",
       "ATP",
-      "carbon dioxide"
+      "carbon dioxide",
+      "oxygen"
     ],
-    "answer": 2,
+    "answer": 1,
     "explanation": "Respiration releases energy which is stored as ATP (adenosine triphosphate) for use in the cell."
   },
   {
@@ -1473,12 +1473,12 @@
     "topic": "Excretion",
     "question": "The lungs excrete",
     "options": [
-      "Carbon dioxide and water vapour",
-      "Urea",
       "Excess salts",
-      "Bile pigments"
+      "Urea",
+      "Bile pigments",
+      "Carbon dioxide and water vapour"
     ],
-    "answer": 0,
+    "answer": 3,
     "explanation": "The lungs remove carbon dioxide and water vapour from the body during breathing out."
   },
   {
@@ -1487,11 +1487,11 @@
     "question": "The movement of a plant root towards gravity is called",
     "options": [
       "phototropism",
-      "geotropism",
       "chemotropism",
+      "geotropism",
       "hydrotropism"
     ],
-    "answer": 1,
+    "answer": 2,
     "explanation": "Geotropism is growth in response to gravity; roots grow downwards, towards gravity."
   },
   {
@@ -1501,10 +1501,10 @@
     "options": [
       "ribs",
       "vertebral column",
-      "skull",
-      "pelvis"
+      "pelvis",
+      "skull"
     ],
-    "answer": 2,
+    "answer": 3,
     "explanation": "The skull (cranium) is a bony case that encloses and protects the brain."
   },
   {
@@ -1538,12 +1538,12 @@
     "topic": "Reproduction",
     "question": "In a flowering plant, pollination is the transfer of pollen grains from the",
     "options": [
-      "anther to the stigma",
+      "petal to the sepal",
       "stigma to the anther",
-      "ovary to the style",
-      "petal to the sepal"
+      "anther to the stigma",
+      "ovary to the style"
     ],
-    "answer": 0,
+    "answer": 2,
     "explanation": "Pollination is the transfer of pollen from the anther (male part) to the stigma (female part)."
   },
   {
@@ -1551,12 +1551,12 @@
     "topic": "Reproduction",
     "question": "Self-pollination takes place when pollen grains are transferred",
     "options": [
-      "to another flower of a different plant",
+      "by wind only",
       "by insects only",
-      "within the same flower or between flowers of the same plant",
-      "by wind only"
+      "to another flower of a different plant",
+      "within the same flower or between flowers of the same plant"
     ],
-    "answer": 2,
+    "answer": 3,
     "explanation": "Self-pollination occurs when pollen lands on the stigma of the same flower or another flower on the same plant."
   },
   {
@@ -1565,11 +1565,11 @@
     "question": "In humans, the male gamete is the",
     "options": [
       "ovum",
-      "sperm",
       "zygote",
+      "sperm",
       "embryo"
     ],
-    "answer": 1,
+    "answer": 2,
     "explanation": "The sperm is the male sex cell; the ovum is the female sex cell."
   },
   {
@@ -1604,11 +1604,11 @@
     "question": "Hypogeal germination occurs in",
     "options": [
       "bean",
+      "castor oil",
       "groundnut",
-      "maize",
-      "castor oil"
+      "maize"
     ],
-    "answer": 2,
+    "answer": 3,
     "explanation": "In maize the cotyledon stays below the soil during germination (hypogeal); in bean and groundnut it is carried above the soil (epigeal)."
   },
   {
@@ -1630,11 +1630,11 @@
     "question": "The part of the seed that develops into the root is the",
     "options": [
       "plumule",
-      "cotyledon",
       "testa",
-      "radicle"
+      "radicle",
+      "cotyledon"
     ],
-    "answer": 3,
+    "answer": 2,
     "explanation": "The radicle is the embryonic root; it grows downwards into the soil."
   },
   {
@@ -1642,12 +1642,12 @@
     "topic": "Growth",
     "question": "Which of the following is a growth hormone in plants?",
     "options": [
-      "Insulin",
       "Gibberellin",
       "Adrenaline",
+      "Insulin",
       "Thyroxine"
     ],
-    "answer": 1,
+    "answer": 0,
     "explanation": "Gibberellins promote stem elongation and seed germination in plants; insulin, adrenaline and thyroxine are animal hormones."
   },
   {
@@ -1655,12 +1655,12 @@
     "topic": "Coordination and Control",
     "question": "The part of the brain that controls thinking and memory is the",
     "options": [
-      "medulla oblongata",
+      "cerebrum",
       "cerebellum",
       "hypothalamus",
-      "cerebrum"
+      "medulla oblongata"
     ],
-    "answer": 3,
+    "answer": 0,
     "explanation": "The cerebrum is the largest part of the brain and controls thinking, memory, learning and voluntary actions."
   },
   {
@@ -1669,11 +1669,11 @@
     "question": "The gap between two adjacent neurones is called the",
     "options": [
       "axon",
-      "dendron",
       "synapse",
+      "dendron",
       "cell body"
     ],
-    "answer": 2,
+    "answer": 1,
     "explanation": "A nerve impulse crosses the synapse from one neurone to the next by means of chemical messengers."
   },
   {
@@ -1695,11 +1695,11 @@
     "question": "The hormone that prepares the body for emergency situations is",
     "options": [
       "insulin",
-      "adrenaline",
+      "oestrogen",
       "thyroxine",
-      "oestrogen"
+      "adrenaline"
     ],
-    "answer": 1,
+    "answer": 3,
     "explanation": "Adrenaline, secreted by the adrenal glands, increases the heart rate and blood sugar level so the body can respond quickly to danger."
   },
   {
@@ -1708,11 +1708,11 @@
     "question": "Which of the following is a biotic factor?",
     "options": [
       "Rainfall",
-      "Predation",
+      "Soil pH",
       "Wind",
-      "Soil pH"
+      "Predation"
     ],
-    "answer": 1,
+    "answer": 3,
     "explanation": "Predation is a living (biotic) factor; rainfall, wind and soil pH are non-living (abiotic) factors."
   },
   {
@@ -1734,11 +1734,11 @@
     "question": "A quadrat is used in ecological studies to",
     "options": [
       "measure temperature",
-      "estimate the population of organisms in an area",
       "measure rainfall",
+      "estimate the population of organisms in an area",
       "determine soil pH"
     ],
-    "answer": 1,
+    "answer": 2,
     "explanation": "A quadrat is a square frame placed on the ground so the organisms inside it can be counted and the population of the area estimated."
   },
   {
@@ -1747,11 +1747,11 @@
     "question": "Which of the following is an edaphic factor?",
     "options": [
       "Light",
+      "Soil type",
       "Temperature",
-      "Rainfall",
-      "Soil type"
+      "Rainfall"
     ],
-    "answer": 3,
+    "answer": 1,
     "explanation": "Edaphic factors relate to the soil; soil type affects which organisms can live in a habitat."
   },
   {
@@ -1759,12 +1759,12 @@
     "topic": "Symbiotic Interactions of Plants and Animals",
     "question": "The organism that lives in or on another organism and obtains food from it is called a",
     "options": [
+      "parasite",
       "predator",
       "saprophyte",
-      "parasite",
       "commensal"
     ],
-    "answer": 2,
+    "answer": 0,
     "explanation": "A parasite lives in or on a host and feeds on it, usually harming the host."
   },
   {
@@ -1772,12 +1772,12 @@
     "topic": "Symbiotic Interactions of Plants and Animals",
     "question": "In a food chain, grass -> grasshopper -> lizard -> hawk, the secondary consumer is the",
     "options": [
-      "grass",
+      "lizard",
       "grasshopper",
-      "hawk",
-      "lizard"
+      "grass",
+      "hawk"
     ],
-    "answer": 3,
+    "answer": 0,
     "explanation": "The lizard eats the grasshopper (the primary consumer), so the lizard is the secondary consumer."
   },
   {
@@ -1786,11 +1786,11 @@
     "question": "Which of the following organisms is a decomposer?",
     "options": [
       "Green plant",
-      "Bacterium",
+      "Carnivore",
       "Herbivore",
-      "Carnivore"
+      "Bacterium"
     ],
-    "answer": 1,
+    "answer": 3,
     "explanation": "Bacteria break down dead organisms and waste, returning nutrients to the soil."
   },
   {
@@ -1798,12 +1798,12 @@
     "topic": "Symbiotic Interactions of Plants and Animals",
     "question": "An example of commensalism is",
     "options": [
+      "A dodder on a shrub",
       "A remora fish attached to a shark",
       "A tapeworm in a pig",
-      "A dodder on a shrub",
       "A lion killing a zebra"
     ],
-    "answer": 0,
+    "answer": 1,
     "explanation": "The remora gains transport and food scraps from the shark, while the shark is neither helped nor harmed."
   },
   {
@@ -1811,12 +1811,12 @@
     "topic": "Natural Habitats",
     "question": "Which of the following is a terrestrial habitat?",
     "options": [
-      "Forest",
       "Pond",
+      "Forest",
       "Ocean",
       "River"
     ],
-    "answer": 0,
+    "answer": 1,
     "explanation": "A forest is a land (terrestrial) habitat; ponds, oceans and rivers are aquatic habitats."
   },
   {
@@ -1825,11 +1825,11 @@
     "question": "The bottom of a pond where organisms live is called the",
     "options": [
       "surface",
-      "littoral zone",
       "benthic zone",
+      "littoral zone",
       "pelagic zone"
     ],
-    "answer": 2,
+    "answer": 1,
     "explanation": "The benthic zone is the bottom of a water body, where organisms such as snails and worms live."
   },
   {
@@ -1851,11 +1851,11 @@
     "question": "Estuaries are habitats where",
     "options": [
       "fresh water only is found",
-      "fresh water and sea water mix",
       "only sea water is found",
+      "fresh water and sea water mix",
       "no organisms live"
     ],
-    "answer": 1,
+    "answer": 2,
     "explanation": "An estuary is the part of a river where fresh water meets and mixes with sea water."
   },
   {
@@ -1864,11 +1864,11 @@
     "question": "The Sudan savanna is found mainly in",
     "options": [
       "southern Nigeria",
+      "the Jos Plateau",
       "the Niger Delta",
-      "northern Nigeria",
-      "the Jos Plateau"
+      "northern Nigeria"
     ],
-    "answer": 2,
+    "answer": 3,
     "explanation": "The Sudan savanna lies in northern Nigeria, with shorter grasses and fewer trees than the Guinea savanna."
   },
   {
@@ -1877,11 +1877,11 @@
     "question": "Which of the following trees is common in the tropical rainforest of Nigeria?",
     "options": [
       "Baobab",
-      "Mahogany",
       "Neem",
+      "Mahogany",
       "Date palm"
     ],
-    "answer": 1,
+    "answer": 2,
     "explanation": "Mahogany is a tall timber tree of the tropical rainforest; baobab, neem and date palm are found in drier savanna areas."
   },
   {
@@ -1889,12 +1889,12 @@
     "topic": "Local (Nigerian) Biomes",
     "question": "The mangrove forest in Nigeria is found mainly in the",
     "options": [
-      "Niger Delta",
       "Jos Plateau",
+      "Niger Delta",
       "Sokoto plains",
       "Mambilla Plateau"
     ],
-    "answer": 0,
+    "answer": 1,
     "explanation": "Mangrove forests grow in the salty, waterlogged coastal areas of the Niger Delta."
   },
   {
@@ -1903,11 +1903,11 @@
     "question": "Which of the following is a characteristic of the Sahel savanna?",
     "options": [
       "Dense forest",
+      "Short grasses and scattered thorny shrubs",
       "High rainfall",
-      "Tall trees",
-      "Short grasses and scattered thorny shrubs"
+      "Tall trees"
     ],
-    "answer": 3,
+    "answer": 1,
     "explanation": "The Sahel savanna, at the northern edge of Nigeria, has very low rainfall with short grasses and thorny shrubs."
   },
   {
@@ -1916,11 +1916,11 @@
     "question": "The maximum number of individuals that an environment can support is called the",
     "options": [
       "population density",
+      "mortality",
       "carrying capacity",
-      "natality",
-      "mortality"
+      "natality"
     ],
-    "answer": 1,
+    "answer": 2,
     "explanation": "The carrying capacity is the largest population an environment can support with its available resources."
   },
   {
@@ -1928,12 +1928,12 @@
     "topic": "Ecology of Populations",
     "question": "Which of the following increases the size of a population?",
     "options": [
-      "Emigration",
+      "Natality",
       "Mortality",
-      "Predation",
-      "Natality"
+      "Emigration",
+      "Predation"
     ],
-    "answer": 3,
+    "answer": 0,
     "explanation": "Natality (birth rate) adds individuals to a population; emigration, mortality and predation reduce it."
   },
   {
@@ -1941,12 +1941,12 @@
     "topic": "Ecology of Populations",
     "question": "The movement of organisms out of a habitat is called",
     "options": [
-      "Emigration",
       "Immigration",
+      "Mortality",
       "Natality",
-      "Mortality"
+      "Emigration"
     ],
-    "answer": 0,
+    "answer": 3,
     "explanation": "Emigration is movement out of a habitat; immigration is movement into it."
   },
   {
@@ -1955,11 +1955,11 @@
     "question": "Secondary succession occurs in an area",
     "options": [
       "that has never supported life",
-      "where soil has been completely destroyed",
       "that was previously occupied by organisms",
-      "under the sea only"
+      "under the sea only",
+      "where soil has been completely destroyed"
     ],
-    "answer": 2,
+    "answer": 1,
     "explanation": "Secondary succession takes place where life existed before, for example on abandoned farmland, because soil is already present."
   },
   {
@@ -1967,12 +1967,12 @@
     "topic": "Soil",
     "question": "Which soil type has the finest particles and retains the most water?",
     "options": [
-      "Clayey soil",
       "Sandy soil",
+      "Clayey soil",
       "Loamy soil",
       "Silty soil"
     ],
-    "answer": 0,
+    "answer": 1,
     "explanation": "Clayey soil has the smallest particles, so it holds water tightly and drains poorly."
   },
   {
@@ -1994,11 +1994,11 @@
     "question": "The topmost layer of the soil profile is the",
     "options": [
       "parent material",
-      "subsoil",
+      "topsoil",
       "weathered rock",
-      "topsoil"
+      "subsoil"
     ],
-    "answer": 3,
+    "answer": 1,
     "explanation": "Topsoil is the upper layer, rich in humus and living organisms; the subsoil and parent material lie below it."
   },
   {
@@ -2006,12 +2006,12 @@
     "topic": "Soil",
     "question": "Which of the following is a method of soil conservation?",
     "options": [
-      "Bush burning",
       "Terracing",
       "Overgrazing",
+      "Bush burning",
       "Deforestation"
     ],
-    "answer": 1,
+    "answer": 0,
     "explanation": "Terracing cuts steps into a hillside so that soil and water are not washed away; the other practices cause soil loss."
   },
   {
@@ -2020,11 +2020,11 @@
     "question": "Malaria is caused by",
     "options": [
       "a bacterium",
-      "a virus",
       "a protozoan",
+      "a virus",
       "a fungus"
     ],
-    "answer": 2,
+    "answer": 1,
     "explanation": "Malaria is caused by Plasmodium, a protozoan transmitted by the female Anopheles mosquito."
   },
   {
@@ -2032,12 +2032,12 @@
     "topic": "Humans and Environment",
     "question": "The vector that transmits malaria is the",
     "options": [
+      "Tsetse fly",
       "Female Anopheles mosquito",
       "Housefly",
-      "Tsetse fly",
       "Rat"
     ],
-    "answer": 0,
+    "answer": 1,
     "explanation": "The female Anopheles mosquito carries the Plasmodium parasite and passes it to humans when it bites."
   },
   {
@@ -2046,11 +2046,11 @@
     "question": "Which of the following diseases is caused by a virus?",
     "options": [
       "Cholera",
-      "AIDS",
       "Tuberculosis",
+      "AIDS",
       "Typhoid"
     ],
-    "answer": 1,
+    "answer": 2,
     "explanation": "AIDS is caused by the Human Immunodeficiency Virus (HIV); cholera, tuberculosis and typhoid are bacterial diseases."
   },
   {
@@ -2059,11 +2059,11 @@
     "question": "A non-renewable natural resource is",
     "options": [
       "sunlight",
+      "crude oil",
       "water",
-      "forest",
-      "crude oil"
+      "forest"
     ],
-    "answer": 3,
+    "answer": 1,
     "explanation": "Crude oil takes millions of years to form and cannot be replaced once used up, so it is non-renewable."
   },
   {
@@ -2071,12 +2071,12 @@
     "topic": "Variation in Population",
     "question": "Height in humans is an example of",
     "options": [
+      "continuous variation",
       "discontinuous variation",
-      "qualitative variation",
       "morphological variation only",
-      "continuous variation"
+      "qualitative variation"
     ],
-    "answer": 3,
+    "answer": 0,
     "explanation": "Height varies gradually with many intermediate values, which is continuous variation."
   },
   {
@@ -2098,11 +2098,11 @@
     "question": "Variation in a population is caused by",
     "options": [
       "mutation only",
+      "lack of food only",
       "environment only",
-      "mutation, gene recombination and the environment",
-      "lack of food only"
+      "mutation, gene recombination and the environment"
     ],
-    "answer": 2,
+    "answer": 3,
     "explanation": "Variation arises from mutation, the reshuffling of genes during reproduction, and the effects of the environment."
   },
   {
@@ -2123,12 +2123,12 @@
     "topic": "Heredity",
     "question": "The basic unit of heredity is the",
     "options": [
-      "chromosome",
       "gene",
+      "allele",
       "nucleus",
-      "allele"
+      "chromosome"
     ],
-    "answer": 1,
+    "answer": 0,
     "explanation": "A gene is a unit of inheritance that determines a particular characteristic."
   },
   {
@@ -2136,12 +2136,12 @@
     "topic": "Heredity",
     "question": "The observable characteristic of an organism is called its",
     "options": [
-      "Phenotype",
       "Genotype",
+      "Phenotype",
       "Allele",
       "Genome"
     ],
-    "answer": 0,
+    "answer": 1,
     "explanation": "The phenotype is what can be seen or measured, such as eye colour; the genotype is the genetic make-up."
   },
   {
@@ -2162,12 +2162,12 @@
     "topic": "Heredity",
     "question": "The genetic make-up of an organism is called its",
     "options": [
-      "phenotype",
-      "character",
       "genotype",
+      "character",
+      "phenotype",
       "variation"
     ],
-    "answer": 2,
+    "answer": 0,
     "explanation": "The genotype is the combination of alleles an organism carries, whether or not they are expressed."
   },
   {
@@ -2176,11 +2176,11 @@
     "question": "When two heterozygous tall pea plants (Tt) are crossed, the expected ratio of tall to short offspring is",
     "options": [
       "1:1",
-      "3:1",
       "1:3",
+      "3:1",
       "2:1"
     ],
-    "answer": 1,
+    "answer": 2,
     "explanation": "The cross gives TT, Tt, Tt and tt, so three quarters are tall and one quarter is short - a 3:1 ratio."
   },
   {
@@ -2188,12 +2188,12 @@
     "topic": "Biotechnology",
     "question": "The process of transferring a gene from one organism to another is called",
     "options": [
-      "Genetic engineering",
       "Fermentation",
+      "Genetic engineering",
       "Cloning",
       "Hybridisation"
     ],
-    "answer": 0,
+    "answer": 1,
     "explanation": "Genetic engineering moves a gene from one organism into another so the recipient gains a new trait."
   },
   {
@@ -2215,11 +2215,11 @@
     "question": "Bread is made to rise by the action of",
     "options": [
       "Lactic acid bacteria",
-      "Algae",
+      "Yeast",
       "Rhizopus",
-      "Yeast"
+      "Algae"
     ],
-    "answer": 3,
+    "answer": 1,
     "explanation": "Yeast ferments the sugars in dough, releasing carbon dioxide which makes the bread rise."
   },
   {
@@ -2228,11 +2228,11 @@
     "question": "Which of the following is a product of biotechnology?",
     "options": [
       "Steel",
-      "Antibiotics from micro-organisms",
       "Cement",
+      "Antibiotics from micro-organisms",
       "Petrol"
     ],
-    "answer": 1,
+    "answer": 2,
     "explanation": "Antibiotics such as penicillin are produced from micro-organisms, which is an application of biotechnology."
   },
   {
@@ -2241,11 +2241,11 @@
     "question": "The idea that organisms change gradually over a long period of time is known as",
     "options": [
       "creationism",
-      "special creation",
       "evolution",
+      "special creation",
       "extinction"
     ],
-    "answer": 2,
+    "answer": 1,
     "explanation": "Evolution is the gradual change in organisms over many generations."
   },
   {
@@ -2281,10 +2281,10 @@
     "options": [
       "abundant food",
       "no predators",
-      "lack of variation",
-      "overproduction of offspring"
+      "overproduction of offspring",
+      "lack of variation"
     ],
-    "answer": 3,
+    "answer": 2,
     "explanation": "More offspring are produced than the environment can support, so organisms compete for food, space and mates."
   },
   {
@@ -2319,11 +2319,11 @@
     "question": "The wings of a bat and the wings of an insect are examples of",
     "options": [
       "homologous structures",
+      "embryonic structures",
       "vestigial structures",
-      "analogous structures",
-      "embryonic structures"
+      "analogous structures"
     ],
-    "answer": 2,
+    "answer": 3,
     "explanation": "Bat wings and insect wings perform the same function but have different basic structures, so they are analogous structures."
   },
   {
@@ -2331,23 +2331,23 @@
     "topic": "Evidence of Evolution",
     "question": "Homologous structures are structures that",
     "options": [
-      "have the same function but different basic structures",
       "have the same basic structure but perform different functions",
       "are vestigial and non-functional",
+      "have the same function but different basic structures",
       "occur only in plants"
     ],
-    "answer": 1,
+    "answer": 0,
     "explanation": "Homologous structures share the same basic plan from a common ancestor but are used for different functions, such as the forelimbs of humans, bats and whales."
   },
   {
-    "answer": 2,
+    "answer": 0,
     "explanation": "A selectively permeable membrane lets some substances through while blocking others, which controls what enters and leaves the cell.",
     "id": "bio-181",
     "options": [
-      "Is made of cellulose",
-      "Surrounds the nucleus",
       "Allows some substances to pass through but not others",
-      "Produces energy for the cell"
+      "Surrounds the nucleus",
+      "Produces energy for the cell",
+      "Is made of cellulose"
     ],
     "question": "The cell membrane is said to be selectively permeable because it",
     "topic": "Living Organisms"
@@ -2379,13 +2379,13 @@
     "topic": "Living Organisms"
   },
   {
-    "answer": 1,
+    "answer": 2,
     "explanation": "The cell is the smallest unit that can carry out all the processes of life.",
     "id": "bio-184",
     "options": [
       "Tissue",
-      "Cell",
       "Organ",
+      "Cell",
       "System"
     ],
     "question": "Which of the following is the smallest unit of life?",
@@ -2405,91 +2405,91 @@
     "topic": "Evolution Among Organisms"
   },
   {
-    "answer": 3,
+    "answer": 1,
     "explanation": "In angiosperms the seeds develop inside an ovary, which matures into a fruit.",
     "id": "bio-186",
     "options": [
-      "Cone",
       "Spore case",
+      "Fruit",
       "Naked ovule",
-      "Fruit"
+      "Cone"
     ],
     "question": "Angiosperms are flowering plants that produce seeds enclosed in a",
     "topic": "Evolution Among Organisms"
   },
   {
-    "answer": 0,
+    "answer": 2,
     "explanation": "Ferns reproduce by spores and do not produce flowers or seeds.",
     "id": "bio-187",
     "options": [
-      "Fern",
-      "Maize",
       "Mango",
+      "Maize",
+      "Fern",
       "Bean"
     ],
     "question": "Which of the following is a non-flowering plant?",
     "topic": "Evolution Among Organisms"
   },
   {
-    "answer": 2,
+    "answer": 0,
     "explanation": "In binomial nomenclature the first name is the genus and the second is the species.",
     "id": "bio-188",
     "options": [
-      "Family and order",
-      "Kingdom and phylum",
       "Genus and species",
+      "Kingdom and phylum",
+      "Family and order",
       "Class and genus"
     ],
     "question": "The scientific name of an organism is made up of two parts, which are the",
     "topic": "Evolution Among Organisms"
   },
   {
-    "answer": 3,
+    "answer": 0,
     "explanation": "A long neck lets the giraffe reach leaves high in trees that other herbivores cannot reach.",
     "id": "bio-189",
     "options": [
-      "Running fast",
+      "Feeding on leaves of tall trees",
       "Seeing predators",
       "Keeping warm",
-      "Feeding on leaves of tall trees"
+      "Running fast"
     ],
     "question": "The long neck of a giraffe is an adaptation for",
     "topic": "Structural/Functional and Behavioural Adaptations of Organisms"
   },
   {
-    "answer": 1,
+    "answer": 2,
     "explanation": "A thick waxy cuticle reduces water loss, and spines are reduced leaves that lose little water.",
     "id": "bio-190",
     "options": [
+      "Large air spaces in the stem",
       "Broad flat leaves",
       "Thick waxy cuticle and spines",
-      "Large air spaces in the stem",
       "Many stomata on the leaves"
     ],
     "question": "Which of the following is an adaptation of a cactus to a dry environment?",
     "topic": "Structural/Functional and Behavioural Adaptations of Organisms"
   },
   {
-    "answer": 2,
+    "answer": 3,
     "explanation": "Webbed feet act like paddles and push against the water when the duck swims.",
     "id": "bio-191",
     "options": [
-      "Running on land",
+      "Grasping prey",
       "Climbing trees",
-      "Swimming",
-      "Grasping prey"
+      "Running on land",
+      "Swimming"
     ],
     "question": "The webbed feet of a duck are an adaptation for",
     "topic": "Structural/Functional and Behavioural Adaptations of Organisms"
   },
   {
-    "answer": 0,
+    "answer": 1,
     "explanation": "During hibernation the animal's body temperature and activity fall, so it uses very little energy through the cold season.",
     "id": "bio-192",
     "options": [
+      "Changes its colour to match the surroundings",
       "Sleeps through the cold season to conserve energy",
       "Migrates to a warmer place to breed",
-      "Changes its colour to match the surroundings",
       "Stores food in its cheek pouches"
     ],
     "question": "Hibernation is a behavioural adaptation in which an animal",
@@ -2509,40 +2509,40 @@
     "topic": "Internal Structure of a Flowering Plant and a Mammal"
   },
   {
-    "answer": 2,
+    "answer": 3,
     "explanation": "Enamel covers the crown of the tooth and is the hardest substance in the mammalian body.",
     "id": "bio-194",
     "options": [
-      "Dentine",
+      "Cement",
       "Pulp",
-      "Enamel",
-      "Cement"
+      "Dentine",
+      "Enamel"
     ],
     "question": "The part of a mammalian tooth that is hardest is the",
     "topic": "Internal Structure of a Flowering Plant and a Mammal"
   },
   {
-    "answer": 1,
+    "answer": 3,
     "explanation": "The alveoli are tiny air sacs in the lungs where gaseous exchange takes place.",
     "id": "bio-195",
     "options": [
+      "Kidney",
       "Heart",
-      "Lungs",
       "Liver",
-      "Kidney"
+      "Lungs"
     ],
     "question": "In a mammal, the alveoli are found in the",
     "topic": "Internal Structure of a Flowering Plant and a Mammal"
   },
   {
-    "answer": 3,
+    "answer": 1,
     "explanation": "The cortex is a wide region of thin-walled parenchyma cells that store food and water.",
     "id": "bio-196",
     "options": [
       "Xylem vessels",
+      "Parenchyma cells",
       "Sclerenchyma fibres",
-      "Cambium cells",
-      "Parenchyma cells"
+      "Cambium cells"
     ],
     "question": "The cortex of a dicotyledonous root is made up mainly of",
     "topic": "Internal Structure of a Flowering Plant and a Mammal"
@@ -2574,40 +2574,40 @@
     "topic": "Nutrition"
   },
   {
-    "answer": 0,
+    "answer": 2,
     "explanation": "The leaves contain most of the chlorophyll, especially in the palisade mesophyll cells, so most photosynthesis happens there.",
     "id": "bio-199",
     "options": [
-      "Leaves",
-      "Roots",
       "Stem",
+      "Roots",
+      "Leaves",
       "Flowers"
     ],
     "question": "In a green plant, photosynthesis takes place mainly in the",
     "topic": "Nutrition"
   },
   {
-    "answer": 2,
+    "answer": 3,
     "explanation": "Lack of vitamin C causes scurvy, in which the gums bleed and wounds heal slowly.",
     "id": "bio-200",
     "options": [
       "Rickets",
+      "Night blindness",
       "Beri-beri",
-      "Scurvy",
-      "Night blindness"
+      "Scurvy"
     ],
     "question": "Which of the following is a deficiency disease caused by lack of vitamin C?",
     "topic": "Nutrition"
   },
   {
-    "answer": 1,
+    "answer": 2,
     "explanation": "After digestion in the small intestine, the large intestine absorbs most of the remaining water from the undigested food.",
     "id": "bio-201",
     "options": [
       "Stomach",
+      "Duodenum",
       "Large intestine",
-      "Oesophagus",
-      "Duodenum"
+      "Oesophagus"
     ],
     "question": "The part of the alimentary canal where most water is absorbed is the",
     "topic": "Nutrition"
@@ -2626,14 +2626,14 @@
     "topic": "Transport"
   },
   {
-    "answer": 0,
+    "answer": 3,
     "explanation": "Lymph vessels collect tissue fluid that leaks from capillaries and return it to the bloodstream.",
     "id": "bio-203",
     "options": [
-      "Drains excess tissue fluid and returns it to the blood",
+      "Filters urea from the blood",
       "Carries oxygen to the tissues",
       "Produces red blood cells",
-      "Filters urea from the blood"
+      "Drains excess tissue fluid and returns it to the blood"
     ],
     "question": "Which of the following is a function of the lymphatic system?",
     "topic": "Transport"
@@ -2652,12 +2652,12 @@
     "topic": "Transport"
   },
   {
-    "answer": 1,
+    "answer": 0,
     "explanation": "High temperature increases the evaporation of water from the leaves, so transpiration is faster.",
     "id": "bio-205",
     "options": [
-      "Low temperature",
       "High temperature",
+      "Low temperature",
       "High humidity",
       "Absence of wind"
     ],
@@ -2665,40 +2665,40 @@
     "topic": "Transport"
   },
   {
-    "answer": 3,
+    "answer": 2,
     "explanation": "The vena cava is the large vein that returns deoxygenated blood from the body into the right atrium of the heart.",
     "id": "bio-206",
     "options": [
       "Left ventricle",
       "Right ventricle",
-      "Left atrium",
-      "Right atrium"
+      "Right atrium",
+      "Left atrium"
     ],
     "question": "The vena cava carries blood from the body to the",
     "topic": "Transport"
   },
   {
-    "answer": 3,
+    "answer": 1,
     "explanation": "During inspiration the diaphragm contracts and the rib cage rises, enlarging the chest so air rushes into the lungs.",
     "id": "bio-207",
     "options": [
       "Expiration",
-      "Respiration",
+      "Inspiration",
       "Gaseous exchange",
-      "Inspiration"
+      "Respiration"
     ],
     "question": "The process by which the chest expands to draw air into the lungs is called",
     "topic": "Respiration"
   },
   {
-    "answer": 0,
+    "answer": 3,
     "explanation": "Active muscles use more oxygen and produce more carbon dioxide, so breathing speeds up to supply oxygen and remove the waste gas.",
     "id": "bio-208",
     "options": [
-      "Oxygen and faster removal of carbon dioxide",
+      "Glucose for the brain only",
       "Nitrogen for the blood",
       "Water for sweating",
-      "Glucose for the brain only"
+      "Oxygen and faster removal of carbon dioxide"
     ],
     "question": "The breathing rate of a mammal increases during exercise because the body needs more",
     "topic": "Respiration"
@@ -2717,27 +2717,27 @@
     "topic": "Respiration"
   },
   {
-    "answer": 1,
+    "answer": 0,
     "explanation": "The trachea, or windpipe, carries air from the throat down into the lungs.",
     "id": "bio-210",
     "options": [
-      "Food pipe",
       "Windpipe",
       "Voice box",
+      "Food pipe",
       "Air sac"
     ],
     "question": "The trachea in mammals is also known as the",
     "topic": "Respiration"
   },
   {
-    "answer": 1,
+    "answer": 0,
     "explanation": "Excess amino acids are deaminated in the liver, and the nitrogenous part is converted to urea.",
     "id": "bio-211",
     "options": [
-      "Kidney",
       "Liver",
+      "Pancreas",
       "Spleen",
-      "Pancreas"
+      "Kidney"
     ],
     "question": "Urea is formed in the",
     "topic": "Excretion"
@@ -2756,12 +2756,12 @@
     "topic": "Excretion"
   },
   {
-    "answer": 0,
+    "answer": 1,
     "explanation": "In the proximal convoluted tubule, glucose, amino acids and most salts and water are reabsorbed into the blood.",
     "id": "bio-213",
     "options": [
-      "Proximal convoluted tubule",
       "Glomerulus",
+      "Proximal convoluted tubule",
       "Loop of Henle",
       "Collecting duct"
     ],
@@ -2769,51 +2769,51 @@
     "topic": "Excretion"
   },
   {
-    "answer": 3,
+    "answer": 0,
     "explanation": "In the glomerulus, high blood pressure forces water and dissolved substances out of the blood into the Bowman's capsule.",
     "id": "bio-214",
     "options": [
-      "Osmosis",
+      "Ultrafiltration",
       "Diffusion",
-      "Secretion",
-      "Ultrafiltration"
+      "Osmosis",
+      "Secretion"
     ],
     "question": "The process by which the kidney removes waste from the blood is",
     "topic": "Excretion"
   },
   {
-    "answer": 0,
+    "answer": 3,
     "explanation": "The axial skeleton is the skull, spine and ribs, while the appendicular skeleton is the limbs and their girdles.",
     "id": "bio-215",
     "options": [
-      "Appendicular skeleton",
+      "Pelvic skeleton",
       "Vertebral skeleton",
       "Thoracic skeleton",
-      "Pelvic skeleton"
+      "Appendicular skeleton"
     ],
     "question": "The human skeleton is divided into the axial skeleton and the",
     "topic": "Support and Movement"
   },
   {
-    "answer": 3,
+    "answer": 2,
     "explanation": "The humerus is the single long bone of the upper arm, joining the shoulder to the elbow.",
     "id": "bio-216",
     "options": [
-      "Radius",
-      "Ulna",
       "Femur",
-      "Humerus"
+      "Ulna",
+      "Humerus",
+      "Radius"
     ],
     "question": "The bone that forms the upper arm is the",
     "topic": "Support and Movement"
   },
   {
-    "answer": 1,
+    "answer": 0,
     "explanation": "Red blood cells are made in the red bone marrow of bones such as the ribs, vertebrae and pelvis.",
     "id": "bio-217",
     "options": [
-      "Liver",
       "Bone marrow",
+      "Liver",
       "Spleen",
       "Heart"
     ],
@@ -2821,38 +2821,38 @@
     "topic": "Support and Movement"
   },
   {
-    "answer": 2,
+    "answer": 1,
     "explanation": "Tendons are tough cords of connective tissue that attach a muscle to the bone it moves.",
     "id": "bio-218",
     "options": [
       "Bone to bone",
-      "Cartilage to bone",
       "Muscle to bone",
+      "Cartilage to bone",
       "Muscle to muscle"
     ],
     "question": "Tendons join",
     "topic": "Support and Movement"
   },
   {
-    "answer": 2,
+    "answer": 3,
     "explanation": "The stamen consists of the anther, which produces pollen grains, and the filament that supports it.",
     "id": "bio-219",
     "options": [
       "Pistil",
       "Ovary",
-      "Stamen",
-      "Sepal"
+      "Sepal",
+      "Stamen"
     ],
     "question": "In a flowering plant, the male reproductive part is the",
     "topic": "Reproduction"
   },
   {
-    "answer": 1,
+    "answer": 0,
     "explanation": "The pistil, or carpel, contains the ovary with ovules and receives pollen on the stigma.",
     "id": "bio-220",
     "options": [
-      "Stamen",
       "Pistil",
+      "Stamen",
       "Petal",
       "Receptacle"
     ],
@@ -2886,79 +2886,79 @@
     "topic": "Reproduction"
   },
   {
-    "answer": 0,
+    "answer": 2,
     "explanation": "In grafting, a cutting from one plant is joined to the stem of another so that they grow together as one plant.",
     "id": "bio-223",
     "options": [
-      "Grafting",
+      "Spore formation",
       "Binary fission",
-      "Budding",
-      "Spore formation"
+      "Grafting",
+      "Budding"
     ],
     "question": "Which of the following is a method of artificial vegetative propagation?",
     "topic": "Reproduction"
   },
   {
-    "answer": 3,
+    "answer": 1,
     "explanation": "A tropism is a directional growth movement of a plant towards or away from a stimulus such as light or gravity.",
     "id": "bio-224",
     "options": [
       "Taxis",
-      "Nastic movement",
+      "Tropism",
       "Photosynthesis",
-      "Tropism"
+      "Nastic movement"
     ],
     "question": "The growth of a plant in response to a stimulus is called",
     "topic": "Growth"
   },
   {
-    "answer": 1,
+    "answer": 2,
     "explanation": "Water is needed for cell enlargement, photosynthesis and the transport of nutrients, so its shortage limits growth.",
     "id": "bio-225",
     "options": [
+      "Body temperature",
       "Blood pressure",
       "Availability of water",
-      "Body temperature",
       "Heart rate"
     ],
     "question": "Which of the following is a factor that affects the growth of a plant?",
     "topic": "Growth"
   },
   {
-    "answer": 0,
+    "answer": 3,
     "explanation": "A dormant seed remains inactive until conditions such as moisture, warmth and oxygen become suitable for germination.",
     "id": "bio-226",
     "options": [
-      "Dormancy",
+      "Photoperiodism",
       "Senescence",
       "Vernalisation",
-      "Photoperiodism"
+      "Dormancy"
     ],
     "question": "The period of inactivity in a seed before germination is called",
     "topic": "Growth"
   },
   {
-    "answer": 2,
+    "answer": 3,
     "explanation": "Animals grow when their cells divide to increase in number and then enlarge.",
     "id": "bio-227",
     "options": [
       "Cell shrinkage",
       "Cell death only",
-      "Cell division and cell enlargement",
-      "Loss of water"
+      "Loss of water",
+      "Cell division and cell enlargement"
     ],
     "question": "In animals, growth is mainly by",
     "topic": "Growth"
   },
   {
-    "answer": 0,
+    "answer": 2,
     "explanation": "The medulla oblongata controls automatic actions such as heartbeat, breathing and swallowing.",
     "id": "bio-228",
     "options": [
-      "Medulla oblongata",
+      "Hypothalamus",
       "Cerebrum",
-      "Cerebellum",
-      "Hypothalamus"
+      "Medulla oblongata",
+      "Cerebellum"
     ],
     "question": "The part of the brain that controls involuntary actions such as heartbeat is the",
     "topic": "Coordination and Control"
@@ -2977,103 +2977,103 @@
     "topic": "Coordination and Control"
   },
   {
-    "answer": 3,
+    "answer": 2,
     "explanation": "The pituitary gland has no duct and releases its hormones directly into the blood, so it is an endocrine gland.",
     "id": "bio-230",
     "options": [
-      "Salivary gland",
-      "Sweat gland",
       "Mammary gland",
-      "Pituitary gland"
+      "Sweat gland",
+      "Pituitary gland",
+      "Salivary gland"
     ],
     "question": "Which of the following is an endocrine gland?",
     "topic": "Coordination and Control"
   },
   {
-    "answer": 1,
+    "answer": 3,
     "explanation": "Antidiuretic hormone (ADH) makes the kidney tubules reabsorb more water, so less urine is produced.",
     "id": "bio-231",
     "options": [
       "Insulin",
-      "Antidiuretic hormone",
       "Adrenaline",
-      "Thyroxine"
+      "Thyroxine",
+      "Antidiuretic hormone"
     ],
     "question": "The hormone that controls the amount of water reabsorbed in the kidney is",
     "topic": "Coordination and Control"
   },
   {
-    "answer": 2,
+    "answer": 0,
     "explanation": "A hygrometer measures the amount of water vapour in the air, that is, the relative humidity.",
     "id": "bio-232",
     "options": [
-      "Barometer",
-      "Anemometer",
       "Hygrometer",
-      "Thermometer"
+      "Anemometer",
+      "Thermometer",
+      "Barometer"
     ],
     "question": "The instrument used to measure the humidity of the air is the",
     "topic": "Factors Affecting the Distribution of Organisms"
   },
   {
-    "answer": 3,
+    "answer": 2,
     "explanation": "A photometer measures how bright the light is in a place, which affects where plants can grow.",
     "id": "bio-233",
     "options": [
-      "Rain gauge",
-      "Secchi disc",
       "Wind vane",
-      "Photometer"
+      "Secchi disc",
+      "Photometer",
+      "Rain gauge"
     ],
     "question": "The instrument used to measure light intensity is the",
     "topic": "Factors Affecting the Distribution of Organisms"
   },
   {
-    "answer": 1,
+    "answer": 2,
     "explanation": "Altitude is a feature of the land surface; temperature falls with height, so different organisms live at different altitudes.",
     "id": "bio-234",
     "options": [
+      "Rainfall",
       "Soil pH",
       "Altitude",
-      "Rainfall",
       "Predation"
     ],
     "question": "Which of the following is a topographical factor affecting the distribution of organisms?",
     "topic": "Factors Affecting the Distribution of Organisms"
   },
   {
-    "answer": 0,
+    "answer": 3,
     "explanation": "The deep sea is dark and the water pressure is very high, so its organisms are adapted to those conditions.",
     "id": "bio-235",
     "options": [
-      "High pressure and darkness",
-      "Low pressure and bright light",
       "High temperature and dryness",
-      "Strong winds and low humidity"
+      "Low pressure and bright light",
+      "Strong winds and low humidity",
+      "High pressure and darkness"
     ],
     "question": "Organisms that live in the deep sea are adapted to",
     "topic": "Factors Affecting the Distribution of Organisms"
   },
   {
-    "answer": 1,
+    "answer": 3,
     "explanation": "In a lichen the alga photosynthesises and provides food, while the fungus provides shelter and water, so both benefit.",
     "id": "bio-236",
     "options": [
       "Bacterium",
-      "Alga",
+      "Fern",
       "Moss",
-      "Fern"
+      "Alga"
     ],
     "question": "Lichens are an example of mutualism between a fungus and an",
     "topic": "Symbiotic Interactions of Plants and Animals"
   },
   {
-    "answer": 0,
+    "answer": 1,
     "explanation": "Omnivores, such as humans and rats, eat both plant and animal food.",
     "id": "bio-237",
     "options": [
-      "Omnivores",
       "Herbivores",
+      "Omnivores",
       "Carnivores",
       "Decomposers"
     ],
@@ -3081,14 +3081,14 @@
     "topic": "Symbiotic Interactions of Plants and Animals"
   },
   {
-    "answer": 3,
+    "answer": 1,
     "explanation": "A lion hunts and kills other animals for food, so it is a predator.",
     "id": "bio-238",
     "options": [
-      "Grasshopper",
       "Earthworm",
+      "Lion",
       "Butterfly",
-      "Lion"
+      "Grasshopper"
     ],
     "question": "Which of the following is a predator?",
     "topic": "Symbiotic Interactions of Plants and Animals"
@@ -3107,14 +3107,14 @@
     "topic": "Symbiotic Interactions of Plants and Animals"
   },
   {
-    "answer": 3,
+    "answer": 2,
     "explanation": "The photic zone is the sunlit upper layer of water where light is enough for photosynthesis.",
     "id": "bio-240",
     "options": [
       "Benthic zone",
       "Profundal zone",
-      "Abyssal zone",
-      "Photic zone"
+      "Photic zone",
+      "Abyssal zone"
     ],
     "question": "The zone of a pond where light penetrates and photosynthesis takes place is the",
     "topic": "Natural Habitats"
@@ -3133,196 +3133,196 @@
     "topic": "Natural Habitats"
   },
   {
-    "answer": 0,
+    "answer": 3,
     "explanation": "Neuston are organisms that live on or just below the surface film of water.",
     "id": "bio-242",
     "options": [
-      "Neuston",
+      "Benthos",
       "Plankton",
       "Nekton",
-      "Benthos"
+      "Neuston"
     ],
     "question": "The organisms that live on the surface of the water are called",
     "topic": "Natural Habitats"
   },
   {
-    "answer": 1,
+    "answer": 0,
     "explanation": "A habitat is the natural home of an organism, where it finds food, shelter and a place to breed.",
     "id": "bio-243",
     "options": [
-      "Total number of organisms in an area",
       "Place where an organism lives",
       "Food an organism eats",
+      "Total number of organisms in an area",
       "Group of organisms of the same species"
     ],
     "question": "A habitat is the",
     "topic": "Natural Habitats"
   },
   {
-    "answer": 0,
+    "answer": 3,
     "explanation": "Derived savanna is rainforest that has been turned into grassland by farming and burning, so it lies between the rainforest and the Guinea savanna.",
     "id": "bio-244",
     "options": [
-      "Rainforest and Guinea savanna",
+      "Montane forest and Guinea savanna",
       "Sahel and Sudan savanna",
       "Mangrove and freshwater swamp",
-      "Montane forest and Guinea savanna"
+      "Rainforest and Guinea savanna"
     ],
     "question": "The Derived savanna in Nigeria is found between the",
     "topic": "Local (Nigerian) Biomes"
   },
   {
-    "answer": 1,
+    "answer": 2,
     "explanation": "Freshwater swamp forests grow on land that is flooded for much of the year, mainly in the Niger Delta.",
     "id": "bio-245",
     "options": [
+      "It has short grasses and thorny shrubs",
       "It is found on high mountains",
       "It grows on waterlogged soil in the Niger Delta",
-      "It has short grasses and thorny shrubs",
       "It receives less than 500 mm of rain a year"
     ],
     "question": "Which of the following is a characteristic of the freshwater swamp forest?",
     "topic": "Local (Nigerian) Biomes"
   },
   {
-    "answer": 2,
+    "answer": 0,
     "explanation": "The Sahel savanna is the dry grassland along Nigeria's northern border with Niger.",
     "id": "bio-246",
     "options": [
-      "South-west of Nigeria",
-      "Niger Delta",
       "Extreme north of Nigeria",
+      "Niger Delta",
+      "South-west of Nigeria",
       "Middle Belt"
     ],
     "question": "The Sahel savanna is found in the",
     "topic": "Local (Nigerian) Biomes"
   },
   {
-    "answer": 3,
+    "answer": 0,
     "explanation": "Antelope graze the tall grasses of the Guinea savanna.",
     "id": "bio-247",
     "options": [
-      "Crocodile",
+      "Antelope",
       "Mudskipper",
-      "Manatee",
-      "Antelope"
+      "Crocodile",
+      "Manatee"
     ],
     "question": "Which of the following animals is commonly found in the Guinea savanna?",
     "topic": "Local (Nigerian) Biomes"
   },
   {
-    "answer": 2,
+    "answer": 1,
     "explanation": "Natality is the rate at which new individuals are born into a population.",
     "id": "bio-248",
     "options": [
       "Death rate",
-      "Migration rate",
       "Birth rate",
-      "Growth rate"
+      "Growth rate",
+      "Migration rate"
     ],
     "question": "The natality of a population refers to the",
     "topic": "Ecology of Populations"
   },
   {
-    "answer": 0,
+    "answer": 3,
     "explanation": "Mortality is the rate at which individuals in a population die.",
     "id": "bio-249",
     "options": [
-      "Death rate",
+      "Immigration rate",
       "Birth rate",
       "Emigration rate",
-      "Immigration rate"
+      "Death rate"
     ],
     "question": "Mortality in a population is the",
     "topic": "Ecology of Populations"
   },
   {
-    "answer": 1,
+    "answer": 2,
     "explanation": "A logistic, or sigmoid, curve rises slowly, then steeply, then levels off as the population reaches the carrying capacity.",
     "id": "bio-250",
     "options": [
+      "Linear curve",
       "Exponential curve",
       "Logistic curve",
-      "Linear curve",
       "J-shaped curve"
     ],
     "question": "The S-shaped growth curve of a population is called the",
     "topic": "Ecology of Populations"
   },
   {
-    "answer": 3,
+    "answer": 2,
     "explanation": "Drought affects a population whether it is large or small, so it is density-independent, unlike competition, predation and disease.",
     "id": "bio-251",
     "options": [
       "Competition for food",
       "Predation",
-      "Disease",
-      "Drought"
+      "Drought",
+      "Disease"
     ],
     "question": "Which of the following is a density-independent factor that limits population growth?",
     "topic": "Ecology of Populations"
   },
   {
-    "answer": 1,
+    "answer": 3,
     "explanation": "Erosion is the removal of topsoil by running water, wind or other agents.",
     "id": "bio-252",
     "options": [
       "Leaching",
-      "Erosion",
+      "Humus formation",
       "Weathering",
-      "Humus formation"
+      "Erosion"
     ],
     "question": "The process by which soil is carried away by water or wind is called",
     "topic": "Soil"
   },
   {
-    "answer": 3,
+    "answer": 2,
     "explanation": "Earthworms burrow through the soil, mix it, and leave castings rich in nutrients, which improves fertility.",
     "id": "bio-253",
     "options": [
-      "Termite",
-      "Aphid",
       "Nematode",
-      "Earthworm"
+      "Aphid",
+      "Earthworm",
+      "Termite"
     ],
     "question": "Which of the following is a soil organism that improves soil fertility?",
     "topic": "Soil"
   },
   {
-    "answer": 2,
+    "answer": 0,
     "explanation": "The C horizon lies above the bedrock and consists of partly weathered rock fragments.",
     "id": "bio-254",
     "options": [
-      "A horizon",
-      "B horizon",
       "C horizon",
+      "B horizon",
+      "A horizon",
       "O horizon"
     ],
     "question": "The soil horizon that contains mostly weathered parent material is the",
     "topic": "Soil"
   },
   {
-    "answer": 0,
+    "answer": 3,
     "explanation": "Manure adds nutrients and humus to the soil, so it improves fertility.",
     "id": "bio-255",
     "options": [
-      "Application of manure",
-      "Overgrazing",
       "Bush burning",
-      "Continuous cropping"
+      "Overgrazing",
+      "Continuous cropping",
+      "Application of manure"
     ],
     "question": "Which of the following is a method of improving soil fertility?",
     "topic": "Soil"
   },
   {
-    "answer": 3,
+    "answer": 2,
     "explanation": "Insecticide-treated nets stop mosquitoes from biting people at night, which breaks the transmission of malaria.",
     "id": "bio-256",
     "options": [
       "Drinking boiled water",
       "Eating balanced diet",
-      "Washing hands regularly",
-      "Using insecticide-treated mosquito nets"
+      "Using insecticide-treated mosquito nets",
+      "Washing hands regularly"
     ],
     "question": "Which of the following is a method of controlling malaria?",
     "topic": "Humans and Environment"
@@ -3354,52 +3354,52 @@
     "topic": "Humans and Environment"
   },
   {
-    "answer": 1,
+    "answer": 3,
     "explanation": "Deforestation is the clearing of forests without replacing the trees, which destroys habitats and exposes the soil.",
     "id": "bio-259",
     "options": [
       "Afforestation",
-      "Deforestation",
       "Reforestation",
-      "Conservation"
+      "Conservation",
+      "Deforestation"
     ],
     "question": "The cutting down of trees without replanting is called",
     "topic": "Humans and Environment"
   },
   {
-    "answer": 0,
+    "answer": 1,
     "explanation": "Height varies gradually over a range of values, so it is continuous variation.",
     "id": "bio-260",
     "options": [
+      "Number of fingers",
       "Height in humans",
-      "Blood group",
       "Ability to roll the tongue",
-      "Number of fingers"
+      "Blood group"
     ],
     "question": "Which of the following is an example of continuous variation?",
     "topic": "Variation in Population"
   },
   {
-    "answer": 2,
+    "answer": 1,
     "explanation": "Variation is the presence of differences among individuals of the same species.",
     "id": "bio-261",
     "options": [
-      "Heredity",
       "Mutation",
       "Variation",
+      "Heredity",
       "Adaptation"
     ],
     "question": "The differences between individuals of the same species are called",
     "topic": "Variation in Population"
   },
   {
-    "answer": 1,
+    "answer": 2,
     "explanation": "Finger number falls into distinct classes with no intermediates, so it is discontinuous variation.",
     "id": "bio-262",
     "options": [
+      "Physiological variation",
       "Continuous variation",
       "Discontinuous variation",
-      "Physiological variation",
       "Environmental variation"
     ],
     "question": "The number of fingers in humans is an example of",
@@ -3419,90 +3419,90 @@
     "topic": "Variation in Population"
   },
   {
-    "answer": 1,
+    "answer": 3,
     "explanation": "The red trait appears in all the offspring although they carry the white allele, so red is dominant over white.",
     "id": "bio-264",
     "options": [
       "Recessive",
-      "Dominant",
+      "Sex-linked",
       "Codominant",
-      "Sex-linked"
+      "Dominant"
     ],
     "question": "A cross between a pure-breeding red flower (RR) and a pure-breeding white flower (rr) gives all red flowers in the F1 generation. This shows that red is",
     "topic": "Heredity"
   },
   {
-    "answer": 3,
+    "answer": 1,
     "explanation": "A recessive allele is masked by a dominant allele and only shows its effect when the organism has two copies of it.",
     "id": "bio-265",
     "options": [
-      "Dominant",
       "Codominant",
+      "Recessive",
       "Multiple",
-      "Recessive"
+      "Dominant"
     ],
     "question": "The allele that is expressed only in the homozygous condition is called",
     "topic": "Heredity"
   },
   {
-    "answer": 2,
+    "answer": 1,
     "explanation": "A cross of two heterozygous parents gives three offspring showing the dominant trait to one showing the recessive trait.",
     "id": "bio-266",
     "options": [
-      "1:1",
       "1:2:1",
       "3:1",
+      "1:1",
       "9:3:3:1"
     ],
     "question": "In a monohybrid cross, the phenotypic ratio in the F2 generation is",
     "topic": "Heredity"
   },
   {
-    "answer": 0,
+    "answer": 2,
     "explanation": "Daughters always receive the faulty X from their father; half receive a normal X from their mother and are carriers, while the other half receive the faulty X and are haemophiliac.",
     "id": "bio-267",
     "options": [
-      "50%",
       "25%",
       "75%",
+      "50%",
       "100%"
     ],
     "question": "A haemophiliac man marries a normal woman who is a carrier. What proportion of their daughters will be carriers?",
     "topic": "Heredity"
   },
   {
-    "answer": 2,
+    "answer": 0,
     "explanation": "A normal human body cell has 46 chromosomes, arranged in 23 pairs.",
     "id": "bio-268",
     "options": [
-      "23",
-      "44",
       "46",
-      "48"
+      "44",
+      "48",
+      "23"
     ],
     "question": "The chromosome number in a human body cell is",
     "topic": "Heredity"
   },
   {
-    "answer": 2,
+    "answer": 3,
     "explanation": "Biotechnology is the use of living organisms or their products in industry, and yeast is used to make bread rise.",
     "id": "bio-269",
     "options": [
       "Genetic engineering",
       "Selective breeding",
-      "Biotechnology",
-      "Tissue culture"
+      "Tissue culture",
+      "Biotechnology"
     ],
     "question": "The use of yeast in the production of bread is an example of",
     "topic": "Biotechnology"
   },
   {
-    "answer": 1,
+    "answer": 0,
     "explanation": "Bt cotton has a bacterial gene inserted into it so that it produces a toxin that kills insect pests.",
     "id": "bio-270",
     "options": [
-      "A mule",
       "Bt cotton",
+      "A mule",
       "A grafted mango",
       "A cloned sheep"
     ],
@@ -3523,14 +3523,14 @@
     "topic": "Biotechnology"
   },
   {
-    "answer": 3,
+    "answer": 2,
     "explanation": "A clone is an organism produced asexually from a single parent, so it has the same genes as the parent.",
     "id": "bio-272",
     "options": [
       "New species by crossing",
       "Offspring by sexual reproduction",
-      "Hybrids of two organisms",
-      "Genetically identical copies of an organism"
+      "Genetically identical copies of an organism",
+      "Hybrids of two organisms"
     ],
     "question": "Cloning is the production of",
     "topic": "Biotechnology"
@@ -3549,12 +3549,12 @@
     "topic": "Theories of Evolution"
   },
   {
-    "answer": 0,
+    "answer": 1,
     "explanation": "Lamarck argued that organs used often become larger and stronger, while those not used shrink and disappear.",
     "id": "bio-274",
     "options": [
-      "Lamarck",
       "Darwin",
+      "Lamarck",
       "Mendel",
       "Wallace"
     ],
@@ -3562,13 +3562,13 @@
     "topic": "Theories of Evolution"
   },
   {
-    "answer": 1,
+    "answer": 2,
     "explanation": "Mutations create new variation in a population, and natural selection can then act on that variation.",
     "id": "bio-275",
     "options": [
+      "Respiration",
       "Photosynthesis",
       "Mutation",
-      "Respiration",
       "Mitosis"
     ],
     "question": "Which of the following is a mechanism of evolution?",
@@ -3601,27 +3601,27 @@
     "topic": "Evidence of Evolution"
   },
   {
-    "answer": 2,
+    "answer": 1,
     "explanation": "Analogous structures, such as the wings of a bird and an insect, perform the same function but evolved from different origins.",
     "id": "bio-278",
     "options": [
-      "Have the same origin and function",
       "Have the same origin but different functions",
       "Have similar functions but different origins",
+      "Have the same origin and function",
       "Are no longer used by the organism"
     ],
     "question": "Analogous structures are structures that",
     "topic": "Evidence of Evolution"
   },
   {
-    "answer": 3,
+    "answer": 2,
     "explanation": "Similar DNA, proteins and enzymes in different species suggest they descended from a common ancestor.",
     "id": "bio-279",
     "options": [
-      "Different ancestors",
-      "A common environment",
       "Convergent evolution",
-      "A common ancestor"
+      "A common environment",
+      "A common ancestor",
+      "Different ancestors"
     ],
     "question": "The presence of similar biochemical molecules in different organisms is evidence of evolution from",
     "topic": "Evidence of Evolution"

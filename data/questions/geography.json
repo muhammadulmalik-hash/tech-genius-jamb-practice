@@ -5,11 +5,11 @@
     "question": "The rotation of the Earth on its axis is responsible for",
     "options": [
       "the changing of the seasons",
-      "day and night",
+      "the revolution of the Moon",
       "the occurrence of eclipses",
-      "the revolution of the Moon"
+      "day and night"
     ],
-    "answer": 1,
+    "answer": 3,
     "explanation": "As the Earth rotates on its axis once every 24 hours, one side faces the Sun (day) while the other side is in darkness (night)."
   },
   {
@@ -18,11 +18,11 @@
     "question": "The Earth takes approximately how long to complete one revolution around the Sun?",
     "options": [
       "24 hours",
-      "30 days",
       "365 and a quarter days",
-      "12 months of 30 days each"
+      "12 months of 30 days each",
+      "30 days"
     ],
-    "answer": 2,
+    "answer": 1,
     "explanation": "One revolution of the Earth around the Sun takes about 365 and a quarter days, which is one year; the extra quarter day is corrected by a leap year every four years."
   },
   {
@@ -30,12 +30,12 @@
     "topic": "The Earth and the Solar System",
     "question": "Which of the following planets is nearest to the Sun?",
     "options": [
-      "Venus",
       "Mercury",
+      "Venus",
       "Mars",
       "Earth"
     ],
-    "answer": 1,
+    "answer": 0,
     "explanation": "Mercury is the closest planet to the Sun, followed by Venus, Earth and Mars in order of distance from the Sun."
   },
   {
@@ -43,12 +43,12 @@
     "topic": "The Earth and the Solar System",
     "question": "The seasons of the year are caused mainly by",
     "options": [
-      "the rotation of the Earth on its axis",
       "the tilt of the Earth's axis as it revolves around the Sun",
+      "the rotation of the Earth on its axis",
       "the varying distance between the Earth and the Moon",
       "the movement of ocean currents"
     ],
-    "answer": 1,
+    "answer": 0,
     "explanation": "The Earth's axis is tilted at about 23.5 degrees, so as the Earth revolves around the Sun different hemispheres receive more direct sunlight at different times, producing the seasons."
   },
   {
@@ -56,12 +56,12 @@
     "topic": "Latitude, Longitude and Time Zones",
     "question": "The Equator is a line of latitude of",
     "options": [
-      "0 degrees",
       "23.5 degrees North",
+      "0 degrees",
       "23.5 degrees South",
       "90 degrees North"
     ],
-    "answer": 0,
+    "answer": 1,
     "explanation": "The Equator is the 0 degree line of latitude, dividing the Earth into the Northern and Southern Hemispheres."
   },
   {
@@ -70,11 +70,11 @@
     "question": "All places located on the same longitude have the same",
     "options": [
       "climate",
-      "local time",
       "day length",
+      "local time",
       "temperature"
     ],
-    "answer": 1,
+    "answer": 2,
     "explanation": "Local time depends on longitude: places on the same meridian see the Sun at the same time, so they share the same local time."
   },
   {
@@ -82,12 +82,12 @@
     "topic": "Latitude, Longitude and Time Zones",
     "question": "The Earth rotates through 15 degrees of longitude in one hour. This means that the time difference between two places 30 degrees of longitude apart is",
     "options": [
-      "30 minutes",
+      "4 hours",
       "1 hour",
-      "2 hours",
-      "4 hours"
+      "30 minutes",
+      "2 hours"
     ],
-    "answer": 2,
+    "answer": 3,
     "explanation": "Since 15 degrees of longitude equals one hour of time, 30 degrees equals two hours of time difference."
   },
   {
@@ -95,12 +95,12 @@
     "topic": "Latitude, Longitude and Time Zones",
     "question": "The Prime Meridian, from which longitude is measured east or west, passes through",
     "options": [
-      "Paris, France",
       "Greenwich, London",
+      "Paris, France",
       "Lagos, Nigeria",
       "Cairo, Egypt"
     ],
-    "answer": 1,
+    "answer": 0,
     "explanation": "The Prime Meridian is the 0 degree line of longitude and passes through Greenwich in London, England."
   },
   {
@@ -109,11 +109,11 @@
     "question": "On a map with a scale of 1:50,000, a distance of 2 centimetres on the map represents how far on the ground?",
     "options": [
       "100 metres",
-      "500 metres",
       "1 kilometre",
+      "500 metres",
       "5 kilometres"
     ],
-    "answer": 2,
+    "answer": 1,
     "explanation": "A scale of 1:50,000 means 1 cm on the map equals 50,000 cm (0.5 km) on the ground, so 2 cm represents 1 km."
   },
   {
@@ -121,12 +121,12 @@
     "topic": "Map Work — Scale, Direction and Contours",
     "question": "On a topographical map, contour lines that are very close together indicate",
     "options": [
-      "a gentle slope",
       "a steep slope",
+      "a gentle slope",
       "a flat plain",
       "a river valley"
     ],
-    "answer": 1,
+    "answer": 0,
     "explanation": "Closely spaced contours show that height changes rapidly over a short distance, which means the slope is steep; widely spaced contours indicate a gentle slope."
   },
   {
@@ -134,12 +134,12 @@
     "topic": "Map Work — Scale, Direction and Contours",
     "question": "A bearing is measured in degrees in a clockwise direction from",
     "options": [
-      "the east",
+      "the nearest town",
       "the south",
-      "north",
-      "the nearest town"
+      "the east",
+      "north"
     ],
-    "answer": 2,
+    "answer": 3,
     "explanation": "Bearings are measured clockwise from north, from 0 degrees (north) through 90 degrees (east), 180 degrees (south) to 270 degrees (west)."
   },
   {
@@ -149,10 +149,10 @@
     "options": [
       "isobars",
       "isohyets",
-      "contours",
-      "isotherms"
+      "isotherms",
+      "contours"
     ],
-    "answer": 2,
+    "answer": 3,
     "explanation": "Contours join places of equal height above sea level; isobars join places of equal pressure, isohyets places of equal rainfall and isotherms places of equal temperature."
   },
   {
@@ -161,11 +161,11 @@
     "question": "Which instrument is used to measure wind speed?",
     "options": [
       "Wind vane",
-      "Anemometer",
+      "Rain gauge",
       "Barometer",
-      "Rain gauge"
+      "Anemometer"
     ],
-    "answer": 1,
+    "answer": 3,
     "explanation": "The anemometer measures wind speed; the wind vane shows wind direction, the barometer measures air pressure and the rain gauge measures rainfall."
   },
   {
@@ -173,12 +173,12 @@
     "topic": "Weather — Elements and Instruments",
     "question": "Rainfall is measured with a rain gauge and is recorded in",
     "options": [
-      "degrees Celsius",
       "millimetres",
+      "degrees Celsius",
       "millibars",
       "kilometres per hour"
     ],
-    "answer": 1,
+    "answer": 0,
     "explanation": "Rainfall is recorded in millimetres, which is the depth of water that would cover the ground if none of it ran off, soaked away or evaporated."
   },
   {
@@ -186,12 +186,12 @@
     "topic": "Weather — Elements and Instruments",
     "question": "The Stevenson screen is used in a weather station to house",
     "options": [
-      "the rain gauge and the anemometer",
       "thermometers, to protect them from direct sunlight and rain",
       "the barometer and the wind vane",
+      "the rain gauge and the anemometer",
       "the sunshine recorder only"
     ],
-    "answer": 1,
+    "answer": 0,
     "explanation": "The Stevenson screen is a white louvred box that shelters thermometers from direct sunshine and rain while allowing air to circulate freely around them."
   },
   {
@@ -225,12 +225,12 @@
     "topic": "Climate — Types and Factors",
     "question": "The Mediterranean climate is best described as having",
     "options": [
-      "rainfall all year round",
       "hot dry summers and cool wet winters",
+      "rainfall all year round",
       "cold winters with heavy snowfall",
       "rainfall only in summer"
     ],
-    "answer": 1,
+    "answer": 0,
     "explanation": "Mediterranean regions experience hot, dry summers and mild, wet winters, a pattern found around the Mediterranean Sea and in parts of California, Chile and South Africa."
   },
   {
@@ -239,11 +239,11 @@
     "question": "Temperature generally decreases with increasing altitude. This is mainly because",
     "options": [
       "high places are nearer the Sun",
-      "the air becomes thinner and the atmosphere is heated from below by the Earth's surface",
+      "winds are stronger at high altitudes",
       "high places receive less rainfall",
-      "winds are stronger at high altitudes"
+      "the air becomes thinner and the atmosphere is heated from below by the Earth's surface"
     ],
-    "answer": 1,
+    "answer": 3,
     "explanation": "The atmosphere is heated mainly by the Earth's surface, so air further from the surface is cooler; temperature falls by about 6.5 degrees Celsius for every 1,000 metres of height."
   },
   {
@@ -251,12 +251,12 @@
     "topic": "Climate — Types and Factors",
     "question": "Which of the following factors has the greatest influence on the climate of a place?",
     "options": [
-      "Longitude",
       "Latitude",
+      "Longitude",
       "Soil type",
       "Vegetation"
     ],
-    "answer": 1,
+    "answer": 0,
     "explanation": "Latitude is the most important control of climate because it determines the angle at which the Sun's rays strike the Earth and therefore the amount of heat received."
   },
   {
@@ -265,11 +265,11 @@
     "question": "Air pressure decreases with increasing altitude because",
     "options": [
       "temperature increases with height",
-      "there is less air above pressing down",
       "wind speed increases with height",
+      "there is less air above pressing down",
       "the Earth rotates faster at high altitudes"
     ],
-    "answer": 1,
+    "answer": 2,
     "explanation": "Air pressure is the weight of the air above a point, so at higher altitudes there is less air above and the pressure is lower."
   },
   {
@@ -278,11 +278,11 @@
     "question": "The Trade Winds blow from the subtropical high-pressure belts towards",
     "options": [
       "the polar regions",
-      "the equatorial low-pressure belt",
       "the temperate latitudes",
+      "the equatorial low-pressure belt",
       "the interior of continents"
     ],
-    "answer": 1,
+    "answer": 2,
     "explanation": "Trade Winds blow from the subtropical high-pressure belts around 30 degrees north and south towards the low-pressure belt at the Equator."
   },
   {
@@ -317,11 +317,11 @@
     "question": "Fold mountains are formed when",
     "options": [
       "molten rock cools below the Earth's surface",
-      "layers of rock are compressed and buckle into folds",
+      "rivers deposit sediments in layers",
       "blocks of rock slide down along faults",
-      "rivers deposit sediments in layers"
+      "layers of rock are compressed and buckle into folds"
     ],
-    "answer": 1,
+    "answer": 3,
     "explanation": "When rock layers are squeezed by compressional forces, they bend into upfolds (anticlines) and downfolds (synclines), forming fold mountains such as the Himalayas and the Atlas."
   },
   {
@@ -330,11 +330,11 @@
     "question": "The East African Rift Valley was formed mainly by",
     "options": [
       "folding of sedimentary rocks",
-      "faulting, as blocks of land sank between parallel faults",
+      "volcanic lava flows",
       "glacial erosion",
-      "volcanic lava flows"
+      "faulting, as blocks of land sank between parallel faults"
     ],
-    "answer": 1,
+    "answer": 3,
     "explanation": "The Rift Valley is a long trough formed when the crust was pulled apart by tensional forces and a central block sank between two roughly parallel faults."
   },
   {
@@ -342,12 +342,12 @@
     "topic": "Landforms — Folding, Faulting and Volcanicity",
     "question": "When molten rock reaches the Earth's surface, it is called",
     "options": [
-      "magma",
-      "lava",
+      "ash",
       "granite",
-      "ash"
+      "magma",
+      "lava"
     ],
-    "answer": 1,
+    "answer": 3,
     "explanation": "Molten rock underground is magma; once it erupts onto the surface it is called lava."
   },
   {
@@ -356,11 +356,11 @@
     "question": "An upfold in a folded rock structure is called an",
     "options": [
       "syncline",
-      "anticline",
       "horst",
+      "anticline",
       "graben"
     ],
-    "answer": 1,
+    "answer": 2,
     "explanation": "An anticline is an upward fold of rock layers, while a syncline is a downward fold; horst and graben are faulted blocks."
   },
   {
@@ -369,11 +369,11 @@
     "question": "Which type of weathering is most important in hot, humid tropical regions?",
     "options": [
       "Freeze-thaw action",
-      "Chemical weathering",
       "Exfoliation by heat",
+      "Chemical weathering",
       "Abrasion by wind"
     ],
-    "answer": 1,
+    "answer": 2,
     "explanation": "In hot, humid regions, abundant water and warmth speed up chemical reactions such as solution, hydrolysis and oxidation, so chemical weathering dominates."
   },
   {
@@ -381,12 +381,12 @@
     "topic": "Weathering and Erosion",
     "question": "Onion-peel weathering (exfoliation) is most common in",
     "options": [
-      "hot deserts, where rocks expand by day and contract by night",
-      "cold polar regions",
+      "coastal areas",
       "wet equatorial forests",
-      "coastal areas"
+      "hot deserts, where rocks expand by day and contract by night",
+      "cold polar regions"
     ],
-    "answer": 0,
+    "answer": 2,
     "explanation": "In hot deserts, the outer layers of rock expand in the heat of the day and contract at night; repeated expansion and contraction peels the rock off in layers like an onion."
   },
   {
@@ -407,12 +407,12 @@
     "topic": "Weathering and Erosion",
     "question": "The roots of plants growing in cracks in rocks cause weathering by",
     "options": [
-      "chemical solution",
       "physical pressure as the roots grow and widen the cracks",
+      "chemical solution",
       "absorbing all the minerals in the rock",
       "heating the rock surface"
     ],
-    "answer": 1,
+    "answer": 0,
     "explanation": "As plant roots grow in cracks they exert pressure that widens the cracks and breaks the rock apart, a form of biological and physical weathering."
   },
   {
@@ -420,12 +420,12 @@
     "topic": "River and Coastal Landforms",
     "question": "A delta is formed at the mouth of a river where",
     "options": [
-      "the river flows fastest and erodes its bed",
       "the river deposits its load as its speed falls on entering a sea or lake",
+      "the river flows fastest and erodes its bed",
       "the river cuts a deep gorge through hard rock",
       "two rivers join together"
     ],
-    "answer": 1,
+    "answer": 0,
     "explanation": "At its mouth the river slows down and drops the sediment it carries, building up a low, fan-shaped area of deposited material called a delta, as in the Niger Delta."
   },
   {
@@ -446,12 +446,12 @@
     "topic": "River and Coastal Landforms",
     "question": "A waterfall is most likely to form where a river flows",
     "options": [
+      "into the sea",
       "across a flat plain of soft rock",
-      "over a band of hard rock into softer rock below",
       "through a delta",
-      "into the sea"
+      "over a band of hard rock into softer rock below"
     ],
-    "answer": 1,
+    "answer": 3,
     "explanation": "Where a river crosses hard rock lying over softer rock, the soft rock below is eroded faster, leaving a step over which the water plunges as a waterfall."
   },
   {
@@ -524,12 +524,12 @@
     "topic": "Vegetation Types and Distribution",
     "question": "Tropical rainforest is found in areas that have",
     "options": [
-      "low rainfall and a long dry season",
       "high temperatures and heavy rainfall throughout the year",
+      "low rainfall and a long dry season",
       "cold winters and cool summers",
       "rainfall only in winter"
     ],
-    "answer": 1,
+    "answer": 0,
     "explanation": "Tropical rainforest grows where temperatures are high all year and rainfall is heavy in every month, producing tall, dense, evergreen trees."
   },
   {
@@ -550,12 +550,12 @@
     "topic": "Vegetation Types and Distribution",
     "question": "Mangrove forests grow in Nigeria mainly in the",
     "options": [
-      "Jos Plateau",
-      "coastal swamps and creeks of the Niger Delta",
       "Sokoto plains",
-      "Chad Basin"
+      "Chad Basin",
+      "coastal swamps and creeks of the Niger Delta",
+      "Jos Plateau"
     ],
-    "answer": 1,
+    "answer": 2,
     "explanation": "Mangrove trees grow in salty, waterlogged coastal swamps and creeks, which in Nigeria are found along the coast and in the Niger Delta."
   },
   {
@@ -563,12 +563,12 @@
     "topic": "Vegetation Types and Distribution",
     "question": "Plants in desert regions, known as xerophytes, survive mainly by",
     "options": [
-      "growing very tall to reach sunlight",
       "storing water and reducing water loss through small leaves or spines",
+      "growing very tall to reach sunlight",
       "shedding all their leaves in the rainy season",
       "growing only at night"
     ],
-    "answer": 1,
+    "answer": 0,
     "explanation": "Xerophytes are adapted to drought with features such as thick fleshy stems that store water, small leaves, spines and deep roots, all of which reduce water loss."
   },
   {
@@ -577,11 +577,11 @@
     "question": "Which is the largest ocean in the world?",
     "options": [
       "Atlantic Ocean",
+      "Arctic Ocean",
       "Indian Ocean",
-      "Pacific Ocean",
-      "Arctic Ocean"
+      "Pacific Ocean"
     ],
-    "answer": 2,
+    "answer": 3,
     "explanation": "The Pacific Ocean is the largest ocean, covering more surface area than all the Earth's land put together."
   },
   {
@@ -590,11 +590,11 @@
     "question": "About what proportion of the Earth's surface is covered by water?",
     "options": [
       "About one quarter",
-      "About one half",
+      "About three quarters",
       "About two thirds",
-      "About three quarters"
+      "About one half"
     ],
-    "answer": 3,
+    "answer": 1,
     "explanation": "Oceans, seas, lakes and rivers cover about 71 percent of the Earth's surface, roughly three quarters of it."
   },
   {
@@ -603,11 +603,11 @@
     "question": "Lake Kainji in Nigeria is an example of",
     "options": [
       "a natural rift valley lake",
-      "an artificial lake created by damming a river",
+      "a seasonal lake that dries up every year",
       "a crater lake formed in a volcano",
-      "a seasonal lake that dries up every year"
+      "an artificial lake created by damming a river"
     ],
-    "answer": 1,
+    "answer": 3,
     "explanation": "Lake Kainji is a man-made lake formed behind the Kainji Dam on the River Niger, built mainly to generate hydro-electric power."
   },
   {
@@ -615,12 +615,12 @@
     "topic": "Water Resources — Rivers, Lakes and Oceans",
     "question": "The River Niger flows into the Atlantic Ocean through",
     "options": [
-      "the Chad Basin",
       "the Niger Delta",
+      "the Chad Basin",
       "Lake Chad",
       "the Gulf of Guinea directly at Lagos"
     ],
-    "answer": 1,
+    "answer": 0,
     "explanation": "After flowing through Nigeria, the River Niger splits into distributaries and enters the Atlantic Ocean through its large delta on the Gulf of Guinea."
   },
   {
@@ -628,12 +628,12 @@
     "topic": "Population — Distribution, Density and Growth",
     "question": "Population density is calculated as",
     "options": [
-      "total population divided by total land area",
       "total land area divided by total population",
+      "total population divided by total land area",
       "births minus deaths in a year",
       "total population multiplied by the birth rate"
     ],
-    "answer": 0,
+    "answer": 1,
     "explanation": "Population density is the number of people per unit of land area, found by dividing the total population by the total land area."
   },
   {
@@ -642,11 +642,11 @@
     "question": "A country with a high birth rate and a low death rate will experience",
     "options": [
       "a falling population",
+      "a fall in population density",
       "a stable population",
-      "rapid population growth",
-      "a fall in population density"
+      "rapid population growth"
     ],
-    "answer": 2,
+    "answer": 3,
     "explanation": "When many more people are born than die each year, the natural increase is high and the population grows rapidly, as in Nigeria."
   },
   {
@@ -668,11 +668,11 @@
     "question": "A census is best described as",
     "options": [
       "an estimate of the population made by village heads",
-      "the official counting of all the people in a country at a given time",
       "a record of births and deaths in hospitals",
+      "the official counting of all the people in a country at a given time",
       "a survey of unemployed people only"
     ],
-    "answer": 1,
+    "answer": 2,
     "explanation": "A census is the official, systematic counting of the entire population of a country at a particular time, usually every ten years."
   },
   {
@@ -706,12 +706,12 @@
     "topic": "Settlement and Urbanisation",
     "question": "Lagos is the largest city in Nigeria and an example of a",
     "options": [
-      "primate city",
+      "linear settlement",
       "rural settlement",
       "mining town",
-      "linear settlement"
+      "primate city"
     ],
-    "answer": 0,
+    "answer": 3,
     "explanation": "A primate city is one that is far larger and more important than any other city in the country; Lagos, as Nigeria's largest city and former capital, is a clear example."
   },
   {
@@ -719,12 +719,12 @@
     "topic": "Settlement and Urbanisation",
     "question": "Which of the following is a major push factor that drives people from rural areas to towns in Nigeria?",
     "options": [
-      "High wages in urban industries",
-      "Better schools and hospitals in towns",
       "Lack of jobs and poor services in the village",
-      "Bright city lights and entertainment"
+      "High wages in urban industries",
+      "Bright city lights and entertainment",
+      "Better schools and hospitals in towns"
     ],
-    "answer": 2,
+    "answer": 0,
     "explanation": "Push factors are conditions that drive people away from rural areas, such as unemployment, poor services and low farm incomes; the other options are pull factors that attract people to towns."
   },
   {
@@ -746,11 +746,11 @@
     "question": "Which of the following is a major cash crop of Nigeria?",
     "options": [
       "Yam",
-      "Cassava",
       "Cocoa",
+      "Cassava",
       "Maize"
     ],
-    "answer": 2,
+    "answer": 1,
     "explanation": "Cocoa is a major export cash crop of Nigeria, grown mainly in the south-west; yam, cassava and maize are mainly food crops grown for local consumption."
   },
   {
@@ -758,12 +758,12 @@
     "topic": "Agriculture",
     "question": "Plantation agriculture is best described as",
     "options": [
-      "small-scale farming of food crops for family use",
       "large-scale farming of a single cash crop for sale, usually for export",
       "farming that moves from place to place each year",
+      "small-scale farming of food crops for family use",
       "farming carried out only with hand tools"
     ],
-    "answer": 1,
+    "answer": 0,
     "explanation": "Plantation agriculture involves large estates growing one cash crop, such as rubber, oil palm or cocoa, mainly for sale and export, using hired labour."
   },
   {
@@ -772,11 +772,11 @@
     "question": "Irrigation is most needed in farming areas that",
     "options": [
       "receive heavy rainfall all year round",
-      "are low-lying and waterlogged",
       "receive little or unreliable rainfall",
+      "are low-lying and waterlogged",
       "have very fertile soils"
     ],
-    "answer": 2,
+    "answer": 1,
     "explanation": "Irrigation supplies water artificially to crops in dry areas or during dry seasons, making farming possible where rainfall is too little or unreliable."
   },
   {
@@ -785,11 +785,11 @@
     "question": "Which of the following is a secondary industry?",
     "options": [
       "Fishing",
+      "Trading",
       "Mining",
-      "Cement manufacturing",
-      "Trading"
+      "Cement manufacturing"
     ],
-    "answer": 2,
+    "answer": 3,
     "explanation": "Secondary industries process raw materials into finished goods, as in cement manufacturing; fishing and mining are primary industries and trading is a tertiary activity."
   },
   {
@@ -797,12 +797,12 @@
     "topic": "Industry and Manufacturing",
     "question": "Which of the following is the most important factor in the location of a cement factory?",
     "options": [
-      "Nearness to the market",
       "Nearness to limestone deposits",
+      "Nearness to the market",
       "Availability of skilled labour",
       "Nearness to a seaport"
     ],
-    "answer": 1,
+    "answer": 0,
     "explanation": "Cement is made mainly from limestone, a bulky raw material that is expensive to transport, so cement factories are located near limestone deposits, such as at Obajana and Ewekoro."
   },
   {
@@ -811,11 +811,11 @@
     "question": "Cottage industries are best described as",
     "options": [
       "large factories employing thousands of workers",
-      "small-scale industries carried on at home with simple tools",
+      "industries that produce only for export",
       "industries owned by the government",
-      "industries that produce only for export"
+      "small-scale industries carried on at home with simple tools"
     ],
-    "answer": 1,
+    "answer": 3,
     "explanation": "Cottage industries are small-scale, home-based production using simple tools and family labour, such as weaving, pottery and blacksmithing."
   },
   {
@@ -823,12 +823,12 @@
     "topic": "Industry and Manufacturing",
     "question": "The Ajaokuta Steel Complex in Kogi State was established mainly to",
     "options": [
-      "produce cement for building",
       "produce iron and steel for Nigeria's industries",
+      "produce cement for building",
       "refine crude oil into petrol",
       "generate hydro-electric power"
     ],
-    "answer": 1,
+    "answer": 0,
     "explanation": "The Ajaokuta Steel Complex was built to produce iron and steel from Nigeria's iron ore, providing raw material for construction, manufacturing and engineering."
   },
   {
@@ -836,12 +836,12 @@
     "topic": "Transport, Communication and Trade",
     "question": "Which mode of transport is most suitable for carrying bulky goods such as coal and iron ore over long distances on land?",
     "options": [
-      "Road transport",
       "Rail transport",
+      "Road transport",
       "Air transport",
       "Pipeline transport"
     ],
-    "answer": 1,
+    "answer": 0,
     "explanation": "Rail transport can carry very heavy, bulky loads cheaply over long distances on land, which makes it ideal for minerals and other bulky goods."
   },
   {
@@ -850,11 +850,11 @@
     "question": "The busiest seaport in Nigeria, handling most of the country's overseas trade, is",
     "options": [
       "Port Harcourt",
-      "Calabar",
       "Lagos (Apapa)",
+      "Calabar",
       "Warri"
     ],
-    "answer": 2,
+    "answer": 1,
     "explanation": "Lagos, with the Apapa and Tin Can Island ports, is Nigeria's busiest seaport and handles the largest share of the country's import and export trade."
   },
   {
@@ -862,12 +862,12 @@
     "topic": "Transport, Communication and Trade",
     "question": "The balance of trade of a country is the difference between the value of its",
     "options": [
-      "exports and imports of goods",
       "total revenue and total spending",
+      "exports and imports of goods",
       "imports and its foreign debt",
       "exports and its foreign aid"
     ],
-    "answer": 0,
+    "answer": 1,
     "explanation": "The balance of trade is the difference between the value of a country's visible exports and visible imports of goods over a period of time."
   },
   {
@@ -875,12 +875,12 @@
     "topic": "Transport, Communication and Trade",
     "question": "Nigeria's most important export, which earns the country most of its foreign exchange, is",
     "options": [
-      "cocoa",
-      "groundnuts",
       "crude oil",
-      "rubber"
+      "cocoa",
+      "rubber",
+      "groundnuts"
     ],
-    "answer": 2,
+    "answer": 0,
     "explanation": "Crude oil is Nigeria's leading export and the main source of the country's foreign exchange earnings, far ahead of agricultural exports such as cocoa."
   },
   {
@@ -888,12 +888,12 @@
     "topic": "Mining and Power",
     "question": "Coal is mined in Nigeria mainly at",
     "options": [
-      "Jos",
       "Enugu",
+      "Jos",
       "Bauchi",
       "Maiduguri"
     ],
-    "answer": 1,
+    "answer": 0,
     "explanation": "Enugu is the centre of coal mining in Nigeria; tin is mined on the Jos Plateau and crude oil is produced in the Niger Delta."
   },
   {
@@ -901,12 +901,12 @@
     "topic": "Mining and Power",
     "question": "Tin mining in Nigeria is concentrated on the",
     "options": [
-      "Jos Plateau",
       "Obudu Plateau",
+      "Jos Plateau",
       "Sokoto Plains",
       "Niger Delta"
     ],
-    "answer": 0,
+    "answer": 1,
     "explanation": "Tin is mined on the Jos Plateau in Plateau State, where it occurs in alluvial deposits and is often mined together with columbite."
   },
   {
@@ -914,12 +914,12 @@
     "topic": "Mining and Power",
     "question": "The Kainji Dam on the River Niger was built mainly to",
     "options": [
-      "provide water for irrigation only",
       "generate hydro-electric power",
       "control flooding in the delta",
+      "provide water for irrigation only",
       "create a fishing lake"
     ],
-    "answer": 1,
+    "answer": 0,
     "explanation": "The Kainji Dam was built across the River Niger mainly to generate hydro-electric power, and the lake behind it also supports fishing and irrigation."
   },
   {
@@ -927,12 +927,12 @@
     "topic": "Mining and Power",
     "question": "Which of the following is a renewable source of energy?",
     "options": [
-      "Coal",
-      "Crude oil",
       "Solar energy",
+      "Crude oil",
+      "Coal",
       "Natural gas"
     ],
-    "answer": 2,
+    "answer": 0,
     "explanation": "Solar energy comes from the Sun and is naturally renewed, while coal, crude oil and natural gas are fossil fuels that take millions of years to form and are used up once burnt."
   },
   {
@@ -940,12 +940,12 @@
     "topic": "Nigeria — Relief, Drainage, Climate and Vegetation",
     "question": "The highest point in Nigeria is found in the",
     "options": [
-      "Obudu Plateau",
       "Jos Plateau",
+      "Obudu Plateau",
       "Adamawa Highlands",
       "Udi Hills"
     ],
-    "answer": 1,
+    "answer": 0,
     "explanation": "The Shere Hills, the highest point in Nigeria at about 1,829 metres above sea level, are located on the Jos Plateau in Plateau State."
   },
   {
@@ -954,11 +954,11 @@
     "question": "The Rivers Niger and Benue meet at",
     "options": [
       "Onitsha",
-      "Lokoja",
+      "Yola",
       "Makurdi",
-      "Yola"
+      "Lokoja"
     ],
-    "answer": 1,
+    "answer": 3,
     "explanation": "The River Niger and its main tributary, the River Benue, join at Lokoja in Kogi State, forming a well-known confluence."
   },
   {
@@ -980,11 +980,11 @@
     "question": "Which of the following shows the correct order of vegetation zones in Nigeria from the coast inland to the far north?",
     "options": [
       "Sahel savanna, Sudan savanna, Guinea savanna, rainforest, mangrove",
-      "Mangrove, rainforest, Guinea savanna, Sudan savanna, Sahel savanna",
       "Rainforest, mangrove, Sudan savanna, Guinea savanna, Sahel savanna",
+      "Mangrove, rainforest, Guinea savanna, Sudan savanna, Sahel savanna",
       "Guinea savanna, rainforest, mangrove, Sahel savanna, Sudan savanna"
     ],
-    "answer": 1,
+    "answer": 2,
     "explanation": "From the coast northwards, Nigeria's vegetation changes from mangrove swamp forest to tropical rainforest, then Guinea savanna, Sudan savanna and finally Sahel savanna as rainfall decreases."
   },
   {
@@ -993,11 +993,11 @@
     "question": "Desertification in northern Nigeria is caused mainly by",
     "options": [
       "heavy rainfall and flooding",
-      "overgrazing, deforestation and prolonged drought",
       "the growth of cities",
+      "overgrazing, deforestation and prolonged drought",
       "oil spillage"
     ],
-    "answer": 1,
+    "answer": 2,
     "explanation": "Desertification in the north is driven by overgrazing, cutting down trees for fuelwood, over-cultivation and drought, which strip the land of vegetation and let the desert advance."
   },
   {
@@ -1005,12 +1005,12 @@
     "topic": "Environmental Problems and Conservation",
     "question": "Which of the following is a major environmental problem in the Niger Delta?",
     "options": [
-      "Gully erosion",
       "Oil spillage and gas flaring",
+      "Gully erosion",
       "Desert encroachment",
       "Drought"
     ],
-    "answer": 1,
+    "answer": 0,
     "explanation": "Oil exploration and production in the Niger Delta have caused frequent oil spills that pollute farmland and fishing waters, while gas flaring pollutes the air."
   },
   {
@@ -1018,12 +1018,12 @@
     "topic": "Environmental Problems and Conservation",
     "question": "The deep gullies that destroy farmland and houses in south-eastern Nigeria are caused mainly by",
     "options": [
-      "wind erosion",
       "soil erosion by running water on loose soils",
+      "wind erosion",
       "earthquakes",
       "volcanic eruptions"
     ],
-    "answer": 1,
+    "answer": 0,
     "explanation": "In the south-east, heavy rainfall running over loose, sandy soils cuts deep gullies that destroy farmland, roads and houses, a problem worsened by deforestation and poor land use."
   },
   {
@@ -1046,10 +1046,10 @@
     "options": [
       "21 March",
       "23 September",
-      "21 June",
-      "21 December"
+      "21 December",
+      "21 June"
     ],
-    "answer": 2,
+    "answer": 3,
     "explanation": "The Sun is directly overhead at the Tropic of Cancer (23.5°N) on about 21 June, the June solstice, which is the longest day in the Northern Hemisphere."
   },
   {
@@ -1072,10 +1072,10 @@
     "options": [
       "2 years",
       "3 years",
-      "5 years",
-      "4 years"
+      "4 years",
+      "5 years"
     ],
-    "answer": 3,
+    "answer": 2,
     "explanation": "The Earth takes 365 and a quarter days to revolve around the Sun, so the extra quarter day is added as 29 February once every four years."
   },
   {
@@ -1084,11 +1084,11 @@
     "question": "Which of the following is the largest planet in the Solar System?",
     "options": [
       "Saturn",
-      "Jupiter",
       "Neptune",
+      "Jupiter",
       "Uranus"
     ],
-    "answer": 1,
+    "answer": 2,
     "explanation": "Jupiter is the largest planet, more than twice as massive as all the other planets combined."
   },
   {
@@ -1097,11 +1097,11 @@
     "question": "The Moon takes about how long to complete one revolution around the Earth?",
     "options": [
       "24 hours",
-      "7 days",
       "About 27 days",
+      "7 days",
       "365 days"
     ],
-    "answer": 2,
+    "answer": 1,
     "explanation": "The Moon orbits the Earth once in about 27.3 days, which is why the same face of the Moon is always turned towards the Earth."
   },
   {
@@ -1110,11 +1110,11 @@
     "question": "Lagos is on longitude 3°E. If the time at Greenwich (0°) is 12:00 noon, what is the local time in Lagos?",
     "options": [
       "11:48",
+      "13:00",
       "12:12",
-      "12:30",
-      "13:00"
+      "12:30"
     ],
-    "answer": 1,
+    "answer": 2,
     "explanation": "Each degree of longitude equals 4 minutes of time, so 3° east of Greenwich is 12 minutes ahead: 12:00 + 12 minutes = 12:12."
   },
   {
@@ -1122,12 +1122,12 @@
     "topic": "Latitude, Longitude and Time Zones",
     "question": "The Tropic of Capricorn is a line of latitude at",
     "options": [
-      "23.5°N",
       "66.5°N",
+      "23.5°S",
       "0°",
-      "23.5°S"
+      "23.5°N"
     ],
-    "answer": 3,
+    "answer": 1,
     "explanation": "The Tropic of Capricorn lies at 23.5° south of the Equator, marking the southern limit of the Sun's overhead position."
   },
   {
@@ -1135,12 +1135,12 @@
     "topic": "Latitude, Longitude and Time Zones",
     "question": "Two towns are 45° of longitude apart. If the local time in the western town is 07:00, what is the local time in the eastern town?",
     "options": [
+      "08:00",
       "10:00",
       "04:00",
-      "08:00",
       "07:45"
     ],
-    "answer": 0,
+    "answer": 1,
     "explanation": "45° of longitude equals 3 hours of time (15° per hour), and places to the east are ahead, so 07:00 + 3 hours = 10:00."
   },
   {
@@ -1150,10 +1150,10 @@
     "options": [
       "They are parallel to one another",
       "They get longer towards the poles",
-      "They are all equal in length and meet at the poles",
-      "They are measured in degrees north and south"
+      "They are measured in degrees north and south",
+      "They are all equal in length and meet at the poles"
     ],
-    "answer": 2,
+    "answer": 3,
     "explanation": "All meridians are semi-circles of equal length running from pole to pole, unlike parallels of latitude, which get shorter towards the poles."
   },
   {
@@ -1161,12 +1161,12 @@
     "topic": "Latitude, Longitude and Time Zones",
     "question": "The Sun is directly overhead at the Equator on",
     "options": [
-      "21 March and 23 September",
-      "21 June and 21 December",
       "21 June only",
-      "21 December only"
+      "21 June and 21 December",
+      "21 December only",
+      "21 March and 23 September"
     ],
-    "answer": 0,
+    "answer": 3,
     "explanation": "At the equinoxes (about 21 March and 23 September) the Sun is overhead at the Equator, so day and night are equal all over the world."
   },
   {
@@ -1174,12 +1174,12 @@
     "topic": "Map Work — Scale, Direction and Contours",
     "question": "On a map of scale 1:25,000, a road 4 cm long on the map is how long on the ground?",
     "options": [
-      "250 m",
+      "1 km",
       "500 m",
       "2 km",
-      "1 km"
+      "250 m"
     ],
-    "answer": 3,
+    "answer": 0,
     "explanation": "At 1:25,000, 1 cm on the map represents 0.25 km on the ground, so 4 cm represents 1 km."
   },
   {
@@ -1187,12 +1187,12 @@
     "topic": "Map Work — Scale, Direction and Contours",
     "question": "A map on which 1 cm represents 2 km on the ground has a representative fraction of",
     "options": [
+      "1:2,000",
       "1:20,000",
       "1:200,000",
-      "1:2,000",
       "1:2,000,000"
     ],
-    "answer": 1,
+    "answer": 2,
     "explanation": "2 km equals 200,000 cm, so 1 cm on the map representing 2 km on the ground gives a scale of 1:200,000."
   },
   {
@@ -1200,12 +1200,12 @@
     "topic": "Map Work — Scale, Direction and Contours",
     "question": "A hill rises 100 m over a horizontal distance of 2 km. The gradient of the slope is",
     "options": [
+      "1 in 200",
       "1 in 20",
       "1 in 10",
-      "1 in 200",
       "1 in 2"
     ],
-    "answer": 0,
+    "answer": 1,
     "explanation": "Gradient = vertical rise ÷ horizontal distance = 100 m ÷ 2,000 m = 1/20, written as 1 in 20."
   },
   {
@@ -1213,12 +1213,12 @@
     "topic": "Map Work — Scale, Direction and Contours",
     "question": "A cross-section has a vertical scale of 1:10,000 and a horizontal scale of 1:50,000. The vertical exaggeration is",
     "options": [
-      "2 times",
-      "10 times",
       "5 times",
+      "10 times",
+      "2 times",
       "50 times"
     ],
-    "answer": 2,
+    "answer": 0,
     "explanation": "Vertical exaggeration = horizontal scale ÷ vertical scale = 50,000 ÷ 10,000 = 5 times."
   },
   {
@@ -1226,12 +1226,12 @@
     "topic": "Map Work — Scale, Direction and Contours",
     "question": "On a map of scale 1:50,000, a rectangular farm measures 2 cm by 4 cm on the map. What is its area on the ground?",
     "options": [
-      "2 km²",
-      "4 km²",
       "1 km²",
-      "8 km²"
+      "4 km²",
+      "8 km²",
+      "2 km²"
     ],
-    "answer": 0,
+    "answer": 3,
     "explanation": "At 1:50,000, 1 cm = 0.5 km, so the farm is 1 km by 2 km on the ground, giving an area of 2 km²."
   },
   {
@@ -1239,12 +1239,12 @@
     "topic": "Weather — Elements and Instruments",
     "question": "The maximum and minimum temperatures of a day are recorded with a",
     "options": [
-      "Six's thermometer",
+      "Rain gauge",
       "Wet-and-dry bulb thermometer",
-      "Barometer",
-      "Rain gauge"
+      "Six's thermometer",
+      "Barometer"
     ],
-    "answer": 0,
+    "answer": 2,
     "explanation": "Six's thermometer records both the highest and lowest temperatures reached, using two columns of mercury and steel markers."
   },
   {
@@ -1252,12 +1252,12 @@
     "topic": "Weather — Elements and Instruments",
     "question": "Which instrument shows the direction from which the wind is blowing?",
     "options": [
-      "Anemometer",
+      "Hygrometer",
       "Barograph",
-      "Wind vane",
-      "Hygrometer"
+      "Anemometer",
+      "Wind vane"
     ],
-    "answer": 2,
+    "answer": 3,
     "explanation": "The wind vane turns to point into the wind, showing its direction; the anemometer measures its speed."
   },
   {
@@ -1266,11 +1266,11 @@
     "question": "Air pressure is measured in",
     "options": [
       "Millimetres",
-      "Millibars",
       "Degrees Celsius",
+      "Millibars",
       "Knots"
     ],
-    "answer": 1,
+    "answer": 2,
     "explanation": "Atmospheric pressure is measured in millibars (or hectopascals); millimetres measure rainfall, degrees Celsius measure temperature and knots measure wind speed."
   },
   {
@@ -1279,11 +1279,11 @@
     "question": "The duration of sunshine in a day is measured with a",
     "options": [
       "Rain gauge",
+      "Campbell-Stokes sunshine recorder",
       "Anemometer",
-      "Stevenson screen",
-      "Campbell-Stokes sunshine recorder"
+      "Stevenson screen"
     ],
-    "answer": 3,
+    "answer": 1,
     "explanation": "The Campbell-Stokes sunshine recorder focuses the Sun's rays through a glass sphere to burn a track on a card, showing how many hours the Sun shone."
   },
   {
@@ -1304,12 +1304,12 @@
     "topic": "Climate — Types and Factors",
     "question": "The monsoon climate is characterised by",
     "options": [
+      "Very low rainfall in every season",
       "Heavy rainfall in summer and a dry winter",
-      "Hot dry summers and wet winters",
       "Rainfall all year round",
-      "Very low rainfall in every season"
+      "Hot dry summers and wet winters"
     ],
-    "answer": 0,
+    "answer": 1,
     "explanation": "Monsoon regions, such as India and South-East Asia, receive heavy rain in summer when moist winds blow from the sea, and a dry winter when winds blow from the land."
   },
   {
@@ -1317,12 +1317,12 @@
     "topic": "Climate — Types and Factors",
     "question": "Which of the following is a characteristic of the hot desert climate?",
     "options": [
-      "Very low rainfall and a wide range of temperature between day and night",
-      "Heavy rainfall throughout the year",
       "Cold winters with snow",
+      "Heavy rainfall throughout the year",
+      "Very low rainfall and a wide range of temperature between day and night",
       "Rainfall mainly in winter"
     ],
-    "answer": 0,
+    "answer": 2,
     "explanation": "Hot deserts such as the Sahara receive very little rain, and with no cloud cover to hold heat, days are very hot and nights are cold."
   },
   {
@@ -1343,12 +1343,12 @@
     "topic": "Climate — Types and Factors",
     "question": "If the temperature at sea level is 27°C, what would the temperature be at a height of 2,000 m, using a lapse rate of 6.5°C per 1,000 m?",
     "options": [
-      "20.5°C",
+      "14°C",
       "7°C",
-      "33.5°C",
-      "14°C"
+      "20.5°C",
+      "33.5°C"
     ],
-    "answer": 3,
+    "answer": 0,
     "explanation": "Temperature falls by 6.5°C for every 1,000 m of height, so at 2,000 m it has fallen by 13°C: 27 − 13 = 14°C."
   },
   {
@@ -1356,12 +1356,12 @@
     "topic": "Climate — Types and Factors",
     "question": "The tundra region is best described as",
     "options": [
-      "A cold, treeless region with permanently frozen subsoil",
-      "A hot region with tall grasses",
       "A region of dense evergreen forest",
-      "A dry region of sand dunes"
+      "A hot region with tall grasses",
+      "A dry region of sand dunes",
+      "A cold, treeless region with permanently frozen subsoil"
     ],
-    "answer": 0,
+    "answer": 3,
     "explanation": "The tundra is a cold region near the poles where the subsoil is permanently frozen (permafrost), so only mosses, lichens and low shrubs can grow."
   },
   {
@@ -1369,12 +1369,12 @@
     "topic": "The Atmosphere — Pressure, Winds and Rainfall",
     "question": "Convectional rainfall occurs when",
     "options": [
-      "Two air masses of different temperatures meet",
       "Warm, moist air rises over heated ground, cools and condenses",
+      "Cold air sinks over the sea at night",
       "Moist air is forced over a mountain",
-      "Cold air sinks over the sea at night"
+      "Two air masses of different temperatures meet"
     ],
-    "answer": 1,
+    "answer": 0,
     "explanation": "In convectional rainfall, the Sun heats the ground, warm moist air rises, cools as it climbs, and its water vapour condenses into rain, often as heavy afternoon thunderstorms."
   },
   {
@@ -1409,11 +1409,11 @@
     "question": "The Inter-Tropical Convergence Zone (ITCZ) brings rain to a place when it",
     "options": [
       "Moves away from the place",
-      "Stays over the poles",
       "Moves over the place as it shifts north and south with the seasons",
+      "Stays over the poles",
       "Disappears in the dry season"
     ],
-    "answer": 2,
+    "answer": 1,
     "explanation": "The ITCZ is a belt of low pressure and rising air that follows the Sun's overhead position north and south; when it lies over a place, it brings heavy rain, as in Nigeria's wet season."
   },
   {
@@ -1422,11 +1422,11 @@
     "question": "The Horse Latitudes are belts of",
     "options": [
       "Low pressure at the Equator",
-      "High pressure around 30° north and south, with calm, dry air",
       "Strong westerly winds at 60°",
+      "High pressure around 30° north and south, with calm, dry air",
       "Heavy rainfall at the poles"
     ],
-    "answer": 1,
+    "answer": 2,
     "explanation": "The subtropical high-pressure belts around 30° north and south are called the Horse Latitudes; air sinks there, so they are calm and dry, and many of the world's hot deserts lie beneath them."
   },
   {
@@ -1435,11 +1435,11 @@
     "question": "The Himalayas are an example of",
     "options": [
       "Old fold mountains",
-      "Block mountains",
+      "Young fold mountains",
       "Volcanic mountains",
-      "Young fold mountains"
+      "Block mountains"
     ],
-    "answer": 3,
+    "answer": 1,
     "explanation": "The Himalayas are young fold mountains, still rising as the Indian plate pushes into the Eurasian plate, and they include the highest peaks in the world."
   },
   {
@@ -1447,12 +1447,12 @@
     "topic": "Landforms — Folding, Faulting and Volcanicity",
     "question": "A horst is",
     "options": [
-      "An uplifted block of land between two faults",
       "A downfold in layered rock",
+      "An uplifted block of land between two faults",
       "A valley formed by a river",
       "A cone built by a volcano"
     ],
-    "answer": 0,
+    "answer": 1,
     "explanation": "A horst is a block of the Earth's crust that has been pushed up between two roughly parallel faults, while the block that sinks between faults is called a graben."
   },
   {
@@ -1460,12 +1460,12 @@
     "topic": "Landforms — Folding, Faulting and Volcanicity",
     "question": "Mount Kilimanjaro in Tanzania is an example of a",
     "options": [
-      "Active volcano",
-      "Fold mountain",
       "Dormant volcano",
+      "Fold mountain",
+      "Active volcano",
       "Fault-block mountain"
     ],
-    "answer": 2,
+    "answer": 0,
     "explanation": "Kilimanjaro is a dormant volcano — it has not erupted in recorded history but could erupt again; it is the highest mountain in Africa."
   },
   {
@@ -1474,11 +1474,11 @@
     "question": "The epicentre of an earthquake is",
     "options": [
       "The point underground where the earthquake starts",
-      "The point on the Earth's surface directly above the focus",
       "The crack along which rocks move",
+      "The point on the Earth's surface directly above the focus",
       "The place where the strongest waves are felt"
     ],
-    "answer": 1,
+    "answer": 2,
     "explanation": "The focus is the point underground where the earthquake begins, while the epicentre is the point on the surface directly above it."
   },
   {
@@ -1486,12 +1486,12 @@
     "topic": "Landforms — Folding, Faulting and Volcanicity",
     "question": "The Ruwenzori Mountains in East Africa were formed mainly by",
     "options": [
-      "Folding of sedimentary rocks",
       "Faulting that lifted a block of crust",
       "Glacial erosion",
+      "Folding of sedimentary rocks",
       "Deposition by rivers"
     ],
-    "answer": 1,
+    "answer": 0,
     "explanation": "The Ruwenzori are block mountains, formed when faulting lifted a huge block of the Earth's crust; they are sometimes called the Mountains of the Moon."
   },
   {
@@ -1499,12 +1499,12 @@
     "topic": "Weathering and Erosion",
     "question": "Freeze-thaw weathering is most effective in regions where",
     "options": [
-      "Temperatures rise above and fall below freezing point frequently",
+      "The rocks are very soft",
       "It is hot and humid all year",
-      "There is no water at all",
-      "The rocks are very soft"
+      "Temperatures rise above and fall below freezing point frequently",
+      "There is no water at all"
     ],
-    "answer": 0,
+    "answer": 2,
     "explanation": "In freeze-thaw weathering, water enters cracks in the rock, freezes and expands, and prises the rock apart; it needs temperatures that often cross 0°C, as in mountain and polar regions."
   },
   {
@@ -1512,12 +1512,12 @@
     "topic": "Weathering and Erosion",
     "question": "Carbonation is a form of chemical weathering in which",
     "options": [
-      "Iron in rocks rusts in the presence of oxygen",
+      "Plant roots break rocks apart",
       "Water freezes in cracks and splits rocks",
-      "Rainwater containing dissolved carbon dioxide dissolves limestone",
-      "Plant roots break rocks apart"
+      "Iron in rocks rusts in the presence of oxygen",
+      "Rainwater containing dissolved carbon dioxide dissolves limestone"
     ],
-    "answer": 2,
+    "answer": 3,
     "explanation": "Rainwater absorbs carbon dioxide to form a weak acid, which dissolves limestone and other carbonate rocks — this is carbonation, and it forms features such as limestone pavements and caves."
   },
   {
@@ -1526,11 +1526,11 @@
     "question": "Soil creep is",
     "options": [
       "The rapid sliding of a whole hillside",
+      "The slow downhill movement of soil under gravity",
       "Soil blown away by strong winds",
-      "Soil washed away by heavy rain",
-      "The slow downhill movement of soil under gravity"
+      "Soil washed away by heavy rain"
     ],
-    "answer": 3,
+    "answer": 1,
     "explanation": "Soil creep is the very slow movement of soil downhill under gravity, shown by leaning fence posts and trees with curved trunks."
   },
   {
@@ -1538,12 +1538,12 @@
     "topic": "Weathering and Erosion",
     "question": "Rill erosion occurs when",
     "options": [
-      "Wind blows topsoil away in dust storms",
       "Running water cuts small channels in the soil surface",
       "Whole fields are flooded by a river",
+      "Wind blows topsoil away in dust storms",
       "Glaciers scrape soil off the land"
     ],
-    "answer": 1,
+    "answer": 0,
     "explanation": "When rainwater runs over bare soil it cuts small channels called rills; if these are not checked they grow into deep gullies."
   },
   {
@@ -1552,11 +1552,11 @@
     "question": "Oxidation, a type of chemical weathering, takes place when",
     "options": [
       "Water dissolves salt in rocks",
-      "Oxygen in air and water reacts with iron in rocks to form rust",
       "Rocks are heated and cooled daily",
-      "Ice expands in cracks in rocks"
+      "Ice expands in cracks in rocks",
+      "Oxygen in air and water reacts with iron in rocks to form rust"
     ],
-    "answer": 1,
+    "answer": 3,
     "explanation": "Oxidation is the reaction of oxygen with minerals in rocks, especially iron, which rusts and weakens the rock so that it crumbles more easily."
   },
   {
@@ -1566,10 +1566,10 @@
     "options": [
       "A straight stretch of a river",
       "A waterfall in the upper course",
-      "A bend in a river, common in its middle course",
-      "The mouth of a river"
+      "The mouth of a river",
+      "A bend in a river, common in its middle course"
     ],
-    "answer": 2,
+    "answer": 3,
     "explanation": "In its middle course a river flows more slowly across a gentle slope and swings from side to side, forming bends called meanders."
   },
   {
@@ -1577,12 +1577,12 @@
     "topic": "River and Coastal Landforms",
     "question": "Natural levees are",
     "options": [
+      "Cliffs on the coast",
       "Dams built across rivers",
-      "Low ridges of sediment deposited along the banks of a river during floods",
       "Deep pools in a river bed",
-      "Cliffs on the coast"
+      "Low ridges of sediment deposited along the banks of a river during floods"
     ],
-    "answer": 1,
+    "answer": 3,
     "explanation": "When a river floods, it drops its coarsest sediment just beyond its banks, building low natural ridges called levees along the channel."
   },
   {
@@ -1605,10 +1605,10 @@
     "options": [
       "Sand is deposited across a bay",
       "A river deposits sediment at its mouth",
-      "A cliff collapses into the sea",
-      "An arch in a headland collapses, leaving an isolated pillar of rock"
+      "An arch in a headland collapses, leaving an isolated pillar of rock",
+      "A cliff collapses into the sea"
     ],
-    "answer": 3,
+    "answer": 2,
     "explanation": "Waves erode a crack in a headland into a cave, then an arch; when the roof of the arch collapses, the remaining pillar of rock standing in the sea is a stack."
   },
   {
@@ -1617,11 +1617,11 @@
     "question": "In the upper course of a river, the valley is usually",
     "options": [
       "Wide and flat with meanders",
-      "Narrow and V-shaped, with rapids and waterfalls",
       "Filled with a delta",
-      "Covered by a floodplain"
+      "Covered by a floodplain",
+      "Narrow and V-shaped, with rapids and waterfalls"
     ],
-    "answer": 1,
+    "answer": 3,
     "explanation": "In its youthful upper course a river cuts downwards rapidly, forming a narrow, steep-sided V-shaped valley with rapids and waterfalls."
   },
   {
@@ -1630,11 +1630,11 @@
     "question": "Loamy soil is the best soil for farming because it",
     "options": [
       "Contains only sand",
-      "Contains a balanced mixture of sand, silt and clay with humus",
+      "Has no plant nutrients",
       "Is made of pure clay",
-      "Has no plant nutrients"
+      "Contains a balanced mixture of sand, silt and clay with humus"
     ],
-    "answer": 1,
+    "answer": 3,
     "explanation": "Loam combines the drainage of sand, the water-holding of clay and the nutrients of humus, so it is easy to work and supports good crop growth."
   },
   {
@@ -1656,11 +1656,11 @@
     "question": "Humus is important in soil because it",
     "options": [
       "Makes the soil hard and dry",
+      "Supplies plant nutrients and improves soil structure",
       "Stops all plants from growing",
-      "Washes nutrients out of the soil",
-      "Supplies plant nutrients and improves soil structure"
+      "Washes nutrients out of the soil"
     ],
-    "answer": 3,
+    "answer": 1,
     "explanation": "Humus is decayed plant and animal matter; it adds nutrients, holds moisture and binds soil particles together, making the soil fertile and easy to work."
   },
   {
@@ -1670,10 +1670,10 @@
     "options": [
       "Removes all the topsoil quickly",
       "Makes the slope steeper",
-      "Slows down running water by creating ridges across the slope",
-      "Kills all the weeds on the hillside"
+      "Kills all the weeds on the hillside",
+      "Slows down running water by creating ridges across the slope"
     ],
-    "answer": 2,
+    "answer": 3,
     "explanation": "Ploughing along the contour lines creates ridges that run across the slope, slowing water running downhill and giving it time to soak into the soil instead of washing the topsoil away."
   },
   {
@@ -1694,12 +1694,12 @@
     "topic": "Vegetation Types and Distribution",
     "question": "Coniferous forests (taiga) are found mainly in",
     "options": [
-      "Hot, wet equatorial regions",
-      "Dry desert regions",
       "Cold regions with long winters, such as northern Canada and Russia",
-      "Mediterranean regions"
+      "Dry desert regions",
+      "Mediterranean regions",
+      "Hot, wet equatorial regions"
     ],
-    "answer": 2,
+    "answer": 0,
     "explanation": "Coniferous forests grow in cold regions with long, snowy winters; their trees, such as pine and spruce, have needle-shaped leaves and cones."
   },
   {
@@ -1707,12 +1707,12 @@
     "topic": "Vegetation Types and Distribution",
     "question": "The temperate grasslands of North America are known as",
     "options": [
-      "Prairies",
+      "Veld",
       "Steppes",
       "Pampas",
-      "Veld"
+      "Prairies"
     ],
-    "answer": 0,
+    "answer": 3,
     "explanation": "Temperate grasslands are called prairies in North America, steppes in Eurasia, pampas in South America and veld in South Africa."
   },
   {
@@ -1734,11 +1734,11 @@
     "question": "Freshwater swamp forest in Nigeria is found mainly in",
     "options": [
       "The Jos Plateau",
-      "The Niger Delta and the lower Niger valley",
       "The Sokoto plains",
+      "The Niger Delta and the lower Niger valley",
       "The Chad Basin"
     ],
-    "answer": 1,
+    "answer": 2,
     "explanation": "Freshwater swamp forest grows in low-lying areas that are flooded by rivers, mainly in the Niger Delta and along the lower Niger, where the land is waterlogged for much of the year."
   },
   {
@@ -1747,11 +1747,11 @@
     "question": "Deforestation leads to soil erosion because",
     "options": [
       "Trees use up all the soil nutrients",
-      "Cutting trees makes the soil harder",
       "Without tree roots and canopy, rain washes the soil away easily",
+      "Cutting trees makes the soil harder",
       "Trees block the wind from drying the soil"
     ],
-    "answer": 2,
+    "answer": 1,
     "explanation": "Tree roots bind the soil and the canopy breaks the force of rain; when trees are cut down, heavy rain washes the exposed topsoil away and gullies form."
   },
   {
@@ -1772,12 +1772,12 @@
     "topic": "Water Resources — Rivers, Lakes and Oceans",
     "question": "The river that carries the largest volume of water in the world is the",
     "options": [
-      "Nile",
-      "Mississippi",
       "Yangtze",
-      "Amazon"
+      "Mississippi",
+      "Amazon",
+      "Nile"
     ],
-    "answer": 3,
+    "answer": 2,
     "explanation": "The Amazon carries more water than any other river, draining the vast rainforest of South America into the Atlantic Ocean."
   },
   {
@@ -1786,11 +1786,11 @@
     "question": "The Gulf Stream is",
     "options": [
       "A cold current flowing from the Arctic",
-      "A warm ocean current flowing from the Gulf of Mexico towards Western Europe",
       "A wind blowing across the Atlantic",
+      "A warm ocean current flowing from the Gulf of Mexico towards Western Europe",
       "A deep ocean trench"
     ],
-    "answer": 1,
+    "answer": 2,
     "explanation": "The Gulf Stream is a warm current that carries warm water from the Gulf of Mexico across the Atlantic, keeping the coasts of Western Europe warmer than their latitude would suggest."
   },
   {
@@ -1799,11 +1799,11 @@
     "question": "The average salinity of sea water is about",
     "options": [
       "3.5 parts per thousand",
-      "35 parts per million",
       "35 parts per thousand",
+      "35 parts per million",
       "350 parts per thousand"
     ],
-    "answer": 2,
+    "answer": 1,
     "explanation": "Sea water contains on average about 35 grams of dissolved salts in every 1,000 grams of water, that is, 35 parts per thousand."
   },
   {
@@ -1812,11 +1812,11 @@
     "question": "Lake Chad is shrinking mainly because of",
     "options": [
       "Volcanic eruptions",
-      "Reduced rainfall, drought and heavy use of its water for irrigation",
       "Earthquakes",
+      "Reduced rainfall, drought and heavy use of its water for irrigation",
       "The building of dams on the River Niger"
     ],
-    "answer": 2,
+    "answer": 1,
     "explanation": "Lake Chad has shrunk greatly because of lower rainfall and drought in the Sahel and because large amounts of water are drawn from its feeder rivers for irrigation."
   },
   {
@@ -1824,12 +1824,12 @@
     "topic": "Population — Distribution, Density and Growth",
     "question": "A town has a population of 2,400,000 and a land area of 12,000 km². Its population density is",
     "options": [
-      "20 persons per km²",
+      "200 persons per km²",
       "1,200 persons per km²",
       "2,000 persons per km²",
-      "200 persons per km²"
+      "20 persons per km²"
     ],
-    "answer": 3,
+    "answer": 0,
     "explanation": "Population density = total population ÷ land area = 2,400,000 ÷ 12,000 = 200 persons per km²."
   },
   {
@@ -1837,12 +1837,12 @@
     "topic": "Population — Distribution, Density and Growth",
     "question": "In a country, the birth rate is 40 per 1,000 and the death rate is 12 per 1,000. The rate of natural increase is",
     "options": [
-      "52 per 1,000",
       "28 per 1,000",
+      "52 per 1,000",
       "2.8 per 1,000",
       "40 per 1,000"
     ],
-    "answer": 1,
+    "answer": 0,
     "explanation": "The rate of natural increase is the birth rate minus the death rate: 40 − 12 = 28 per 1,000 people per year."
   },
   {
@@ -1852,10 +1852,10 @@
     "options": [
       "14 years",
       "28 years",
-      "25 years",
-      "70 years"
+      "70 years",
+      "25 years"
     ],
-    "answer": 2,
+    "answer": 3,
     "explanation": "The doubling time is found by dividing 70 by the growth rate: 70 ÷ 2.8 = 25 years."
   },
   {
@@ -1863,12 +1863,12 @@
     "topic": "Population — Distribution, Density and Growth",
     "question": "In a population of 100,000 people, 40,000 are dependants (children and old people) and 60,000 are of working age. The dependency ratio is",
     "options": [
-      "66.7 dependants per 100 workers",
-      "40 dependants per 100 workers",
       "150 dependants per 100 workers",
+      "40 dependants per 100 workers",
+      "66.7 dependants per 100 workers",
       "60 dependants per 100 workers"
     ],
-    "answer": 0,
+    "answer": 2,
     "explanation": "The dependency ratio = dependants ÷ working-age population × 100 = 40,000 ÷ 60,000 × 100 = 66.7 dependants for every 100 workers."
   },
   {
@@ -1877,11 +1877,11 @@
     "question": "A population pyramid with a very wide base shows that the population has",
     "options": [
       "A low birth rate and an ageing population",
-      "More old people than young people",
       "A high birth rate and a large proportion of young people",
+      "More old people than young people",
       "A falling population"
     ],
-    "answer": 2,
+    "answer": 1,
     "explanation": "A wide base means a large number of children are being born, so the population is young and growing, as in Nigeria and other developing countries."
   },
   {
@@ -1889,12 +1889,12 @@
     "topic": "Settlement and Urbanisation",
     "question": "In a dispersed settlement, houses are",
     "options": [
-      "Built close together around a central point",
       "Scattered widely apart, often on separate farms",
+      "Built in a circle around a market",
       "Built in a line along a road",
-      "Built in a circle around a market"
+      "Built close together around a central point"
     ],
-    "answer": 1,
+    "answer": 0,
     "explanation": "In a dispersed settlement, farmsteads are scattered over a wide area, each surrounded by its own farmland, as in parts of the middle belt of Nigeria."
   },
   {
@@ -1915,12 +1915,12 @@
     "topic": "Settlement and Urbanisation",
     "question": "Which of the following is a major problem of rapid urbanisation in Nigeria?",
     "options": [
-      "Shortage of housing and overcrowding in cities",
-      "Too few people in towns",
       "Excess of farmland in cities",
-      "Falling demand for goods in towns"
+      "Too few people in towns",
+      "Falling demand for goods in towns",
+      "Shortage of housing and overcrowding in cities"
     ],
-    "answer": 0,
+    "answer": 3,
     "explanation": "Rapid urbanisation brings more people to towns than there are houses and jobs for, causing overcrowding, slums, unemployment and pressure on water, roads and other services."
   },
   {
@@ -1929,11 +1929,11 @@
     "question": "The main function of a rural settlement is usually",
     "options": [
       "Manufacturing",
+      "Farming",
       "Banking and trade",
-      "Administration",
-      "Farming"
+      "Administration"
     ],
-    "answer": 3,
+    "answer": 1,
     "explanation": "Most rural settlements exist to serve farming, with most of their people working on the land, while towns and cities carry out manufacturing, trade and administration."
   },
   {
@@ -1943,10 +1943,10 @@
     "options": [
       "Its position in relation to other places",
       "Its distance from the capital",
-      "The actual piece of ground on which it is built",
-      "The number of people living in it"
+      "The number of people living in it",
+      "The actual piece of ground on which it is built"
     ],
-    "answer": 2,
+    "answer": 3,
     "explanation": "The site is the exact ground a settlement occupies, such as a hilltop, a river bank or a dry point in a marsh, while its situation is its position relative to other places."
   },
   {
@@ -1955,11 +1955,11 @@
     "question": "Groundnut is an important cash crop of northern Nigeria, grown mainly around",
     "options": [
       "Ibadan",
-      "Kano",
+      "Calabar",
       "Enugu",
-      "Calabar"
+      "Kano"
     ],
-    "answer": 2,
+    "answer": 3,
     "explanation": "Groundnut is grown mainly in the drier north, and Kano was famous for its groundnut pyramids, where the crop was stored before export."
   },
   {
@@ -1967,12 +1967,12 @@
     "topic": "Agriculture",
     "question": "Mixed farming is a system in which",
     "options": [
-      "Only one crop is grown on a large farm",
+      "Crops are grown without using any tools",
       "Crops are grown and animals are kept on the same farm",
       "Farming moves from place to place each year",
-      "Crops are grown without using any tools"
+      "Only one crop is grown on a large farm"
     ],
-    "answer": 3,
+    "answer": 0,
     "explanation": "In mixed farming, a farmer grows crops and keeps livestock on the same farm, so the animals provide manure for the crops and the crops provide feed for the animals."
   },
   {
@@ -1981,11 +1981,11 @@
     "question": "Pastoral nomadism in Nigeria is practised mainly by",
     "options": [
       "Yoruba cocoa farmers",
-      "Fulani herdsmen who move cattle in search of pasture and water",
       "Igbo yam farmers",
+      "Fulani herdsmen who move cattle in search of pasture and water",
       "Tiv rice farmers"
     ],
-    "answer": 1,
+    "answer": 2,
     "explanation": "Fulani herdsmen practise pastoral nomadism, moving their cattle from place to place with the seasons in search of grass and water."
   },
   {
@@ -1993,12 +1993,12 @@
     "topic": "Agriculture",
     "question": "Crop rotation is the practice of",
     "options": [
-      "Growing different crops on the same land in successive seasons",
-      "Growing the same crop on the same land every year",
       "Leaving land fallow for ten years",
+      "Growing the same crop on the same land every year",
+      "Growing different crops on the same land in successive seasons",
       "Planting crops in straight lines"
     ],
-    "answer": 0,
+    "answer": 2,
     "explanation": "In crop rotation, different crops are grown on the same plot in turn; legumes, for example, add nitrogen to the soil, so the soil stays fertile and pests are reduced."
   },
   {
@@ -2032,12 +2032,12 @@
     "topic": "Industry and Manufacturing",
     "question": "A sawmill is usually located near the forest because timber is",
     "options": [
+      "Needed only in small amounts",
       "Light and easy to carry",
       "A weight-losing raw material that is bulky to transport",
-      "Needed only in small amounts",
       "Found in towns"
     ],
-    "answer": 1,
+    "answer": 2,
     "explanation": "Timber is bulky and loses weight when sawn, so it is cheaper to process it near the forest and transport the lighter finished timber to the market."
   },
   {
@@ -2045,12 +2045,12 @@
     "topic": "Industry and Manufacturing",
     "question": "Which of the following is an important factor in the location of industries that use a lot of electricity?",
     "options": [
-      "A cheap and reliable supply of power",
-      "Nearness to the sea",
       "A cold climate",
+      "Nearness to the sea",
+      "A cheap and reliable supply of power",
       "A large forest nearby"
     ],
-    "answer": 0,
+    "answer": 2,
     "explanation": "Industries such as aluminium smelting and steel making use large amounts of electricity, so they locate where power is cheap and reliable, often near hydro-electric stations."
   },
   {
@@ -2072,11 +2072,11 @@
     "question": "An agro-allied industry is one that",
     "options": [
       "Produces only farm tools",
+      "Uses farm products as its raw materials",
       "Is owned by farmers",
-      "Grows crops for export",
-      "Uses farm products as its raw materials"
+      "Grows crops for export"
     ],
-    "answer": 3,
+    "answer": 1,
     "explanation": "Agro-allied industries process agricultural raw materials, such as groundnut oil mills, sugar factories and breweries, turning farm produce into finished goods."
   },
   {
@@ -2085,11 +2085,11 @@
     "question": "Which mode of transport is best for moving crude oil over land?",
     "options": [
       "Road",
+      "Rail",
       "Pipeline",
-      "Air",
-      "Rail"
+      "Air"
     ],
-    "answer": 1,
+    "answer": 2,
     "explanation": "Pipelines carry crude oil and gas continuously over long distances on land, cheaply and with little loss, as from the oilfields to the refineries and ports."
   },
   {
@@ -2111,8 +2111,8 @@
     "question": "ECOWAS was formed mainly to",
     "options": [
       "Defend West Africa against invasion",
-      "Promote trade and economic cooperation among West African countries",
       "Build railways across Africa",
+      "Promote trade and economic cooperation among West African countries",
       "Control the price of crude oil"
     ],
     "answer": 2,
@@ -2123,12 +2123,12 @@
     "topic": "Transport, Communication and Trade",
     "question": "Invisible trade consists of",
     "options": [
-      "Services such as banking, insurance and tourism",
-      "The export of crude oil",
       "The import of cars and machinery",
-      "The sale of cocoa and groundnuts"
+      "The export of crude oil",
+      "The sale of cocoa and groundnuts",
+      "Services such as banking, insurance and tourism"
     ],
-    "answer": 0,
+    "answer": 3,
     "explanation": "Invisible trade is trade in services, such as banking, insurance, shipping and tourism, which are not seen as physical goods crossing borders."
   },
   {
@@ -2137,11 +2137,11 @@
     "question": "For carrying bulky goods over long distances by sea, the cheapest mode of transport is",
     "options": [
       "Air transport",
+      "Water transport",
       "Road transport",
-      "Pipeline transport",
-      "Water transport"
+      "Pipeline transport"
     ],
-    "answer": 3,
+    "answer": 1,
     "explanation": "Ships can carry very large, bulky loads over long distances more cheaply than any other mode, which is why most of the world's bulk trade moves by sea."
   },
   {
@@ -2149,12 +2149,12 @@
     "topic": "Mining and Power",
     "question": "Iron ore is mined in Nigeria mainly at",
     "options": [
-      "Itakpe in Kogi State",
+      "Bauchi",
       "Enugu",
-      "Jos",
-      "Bauchi"
+      "Itakpe in Kogi State",
+      "Jos"
     ],
-    "answer": 0,
+    "answer": 2,
     "explanation": "Nigeria's main iron ore deposits are at Itakpe in Kogi State, and the ore is meant to feed the Ajaokuta Steel Complex."
   },
   {
@@ -2162,12 +2162,12 @@
     "topic": "Mining and Power",
     "question": "Limestone, the raw material for cement, is quarried in Nigeria mainly at",
     "options": [
-      "Jos and Bauchi",
+      "Maiduguri and Yola",
       "Enugu and Nsukka",
-      "Ewekoro and Obajana",
-      "Maiduguri and Yola"
+      "Jos and Bauchi",
+      "Ewekoro and Obajana"
     ],
-    "answer": 2,
+    "answer": 3,
     "explanation": "Limestone is quarried at Ewekoro in Ogun State and Obajana in Kogi State, where large cement factories have been built nearby."
   },
   {
@@ -2176,11 +2176,11 @@
     "question": "The Shiroro Dam, which generates hydro-electric power, is built on the",
     "options": [
       "River Niger",
+      "River Kaduna",
       "River Benue",
-      "River Cross",
-      "River Kaduna"
+      "River Cross"
     ],
-    "answer": 3,
+    "answer": 1,
     "explanation": "The Shiroro Dam is built on the River Kaduna in Niger State and generates hydro-electric power for the national grid."
   },
   {
@@ -2189,11 +2189,11 @@
     "question": "Open-cast mining is a method in which",
     "options": [
       "Deep shafts are sunk to reach the mineral",
-      "Minerals near the surface are dug out from a large open pit",
       "Minerals are pumped out as a liquid",
-      "Miners work only underground"
+      "Miners work only underground",
+      "Minerals near the surface are dug out from a large open pit"
     ],
-    "answer": 1,
+    "answer": 3,
     "explanation": "In open-cast mining, the soil and rock covering a mineral near the surface are stripped away and the mineral is dug out from an open pit, as with limestone and tin."
   },
   {
@@ -2214,12 +2214,12 @@
     "topic": "Nigeria — Relief, Drainage, Climate and Vegetation",
     "question": "The Mambilla Plateau, known for tea growing, is located in",
     "options": [
-      "Plateau State",
       "Taraba State",
+      "Bauchi State",
       "Kaduna State",
-      "Bauchi State"
+      "Plateau State"
     ],
-    "answer": 2,
+    "answer": 0,
     "explanation": "The Mambilla Plateau in Taraba State is the highest plateau in Nigeria, with a cool climate suited to tea and cattle rearing."
   },
   {
@@ -2227,12 +2227,12 @@
     "topic": "Nigeria — Relief, Drainage, Climate and Vegetation",
     "question": "The Cross River flows into the Atlantic Ocean at",
     "options": [
-      "Lagos",
       "Port Harcourt",
+      "Calabar",
       "Warri",
-      "Calabar"
+      "Lagos"
     ],
-    "answer": 3,
+    "answer": 1,
     "explanation": "The Cross River rises in Cameroon, flows through south-eastern Nigeria and enters the Atlantic through its estuary at Calabar."
   },
   {
@@ -2241,11 +2241,11 @@
     "question": "The Chad Basin in north-eastern Nigeria is an area of",
     "options": [
       "Outward drainage to the sea",
-      "Inland drainage into Lake Chad",
       "Volcanic activity",
-      "Very high rainfall"
+      "Very high rainfall",
+      "Inland drainage into Lake Chad"
     ],
-    "answer": 1,
+    "answer": 3,
     "explanation": "The Chad Basin is an inland drainage basin; its rivers, such as the Yobe, flow into Lake Chad and do not reach the sea."
   },
   {
@@ -2268,10 +2268,10 @@
     "options": [
       "2,500 mm",
       "2,000 mm",
-      "1,500 mm",
-      "500–750 mm"
+      "500–750 mm",
+      "1,500 mm"
     ],
-    "answer": 3,
+    "answer": 2,
     "explanation": "Rainfall decreases from south to north in Nigeria; the far north receives only about 500–750 mm a year, while the coast receives over 2,000 mm."
   },
   {
@@ -2284,7 +2284,7 @@
       "Heavy rainfall, low-lying land and blocked drains",
       "The absence of rivers"
     ],
-    "answer": 3,
+    "answer": 2,
     "explanation": "Lagos is low-lying and built on islands and swamps; heavy rain, poor drainage and blocked drains cause water to collect and flood streets and houses."
   },
   {
@@ -2307,10 +2307,10 @@
     "options": [
       "Mine tin",
       "Grow cocoa",
-      "Protect wildlife and provide a place for tourism",
-      "Build a dam"
+      "Build a dam",
+      "Protect wildlife and provide a place for tourism"
     ],
-    "answer": 2,
+    "answer": 3,
     "explanation": "Yankari is a protected area where wild animals such as elephants, lions and baboons are conserved, and it attracts tourists to see the wildlife and the warm springs."
   },
   {
@@ -2332,11 +2332,11 @@
     "question": "Cover cropping helps to conserve soil because the cover crops",
     "options": [
       "Use up all the water in the soil",
+      "Protect the soil from rain and wind and add organic matter when they decay",
       "Make the soil harder",
-      "Remove all nutrients from the soil",
-      "Protect the soil from rain and wind and add organic matter when they decay"
+      "Remove all nutrients from the soil"
     ],
-    "answer": 3,
+    "answer": 1,
     "explanation": "Cover crops shield the soil surface from the impact of rain and the force of wind, reduce erosion, and add humus to the soil when they rot."
   },
   {
@@ -2344,12 +2344,12 @@
     "topic": "The Earth and the Solar System",
     "question": "The Earth is slightly flattened at the poles and bulges at the Equator mainly because",
     "options": [
+      "the Moon pulls it towards the Earth",
       "it spins on its axis",
-      "it is tilted at 23.5 degrees",
       "it revolves around the Sun",
-      "the Moon pulls it towards the Earth"
+      "it is tilted at 23.5 degrees"
     ],
-    "answer": 0,
+    "answer": 1,
     "explanation": "As the Earth spins, centrifugal force flings matter outwards at the Equator, so the planet is an oblate spheroid — wider at the Equator and flattened at the poles."
   },
   {
@@ -2357,12 +2357,12 @@
     "topic": "The Earth and the Solar System",
     "question": "Which of the following is a direct effect of the revolution of the Earth around the Sun?",
     "options": [
+      "the phases of the Moon",
       "day and night",
-      "the seasons",
       "the tides",
-      "the phases of the Moon"
+      "the seasons"
     ],
-    "answer": 1,
+    "answer": 3,
     "explanation": "The Earth's yearly journey around the Sun, combined with the tilt of its axis, gives the changing seasons; day and night come from rotation, not revolution."
   },
   {
@@ -2397,11 +2397,11 @@
     "question": "The Tropic of Cancer is the line of latitude at",
     "options": [
       "23.5°S",
+      "0°",
       "23.5°N",
-      "66.5°N",
-      "0°"
+      "66.5°N"
     ],
-    "answer": 1,
+    "answer": 2,
     "explanation": "The Tropic of Cancer is 23.5° north of the Equator; it is the farthest north the Sun is ever directly overhead, on 21 June."
   },
   {
@@ -2422,12 +2422,12 @@
     "topic": "Latitude, Longitude and Time Zones",
     "question": "The difference in local time between two places is caused mainly by the difference in their",
     "options": [
-      "latitude",
+      "longitude",
       "altitude",
       "distance from the sea",
-      "longitude"
+      "latitude"
     ],
-    "answer": 3,
+    "answer": 0,
     "explanation": "Local time depends on longitude, because the Earth turns 15° every hour; latitude affects climate and day length, not time."
   },
   {
@@ -2435,12 +2435,12 @@
     "topic": "Latitude, Longitude and Time Zones",
     "question": "A place is on longitude 60°W. If the time at Greenwich is 18:00, the local time at the place is",
     "options": [
-      "14:00",
-      "22:00",
       "10:00",
+      "22:00",
+      "14:00",
       "02:00"
     ],
-    "answer": 0,
+    "answer": 2,
     "explanation": "60° × 4 minutes = 240 minutes = 4 hours. The place is west of Greenwich, so it is 4 hours behind: 18:00 − 4 hours = 14:00."
   },
   {
@@ -2449,11 +2449,11 @@
     "question": "The International Date Line is crossed when travelling across the",
     "options": [
       "Equator",
-      "Prime Meridian",
       "180° meridian",
+      "Prime Meridian",
       "Tropic of Cancer"
     ],
-    "answer": 2,
+    "answer": 1,
     "explanation": "The International Date Line follows roughly the 180° meridian in the Pacific; crossing it changes the calendar day by one."
   },
   {
@@ -2461,12 +2461,12 @@
     "topic": "Latitude, Longitude and Time Zones",
     "question": "When it is 12:00 noon at Greenwich, the local time at a place 30°W is",
     "options": [
-      "14:00",
+      "10:00",
       "08:00",
       "12:00",
-      "10:00"
+      "14:00"
     ],
-    "answer": 3,
+    "answer": 0,
     "explanation": "30° × 4 minutes = 120 minutes = 2 hours. The place is west of Greenwich, so it is 2 hours behind noon: 12:00 − 2 hours = 10:00."
   },
   {
@@ -2474,12 +2474,12 @@
     "topic": "Map Work — Scale, Direction and Contours",
     "question": "On a map of scale 1:100,000, a distance of 3 cm on the map represents how far on the ground?",
     "options": [
-      "3 km",
+      "300 m",
       "0.3 km",
-      "30 km",
-      "300 m"
+      "3 km",
+      "30 km"
     ],
-    "answer": 0,
+    "answer": 2,
     "explanation": "3 cm × 100,000 = 300,000 cm on the ground. Since 100,000 cm = 1 km, 300,000 cm = 3 km."
   },
   {
@@ -2487,12 +2487,12 @@
     "topic": "Map Work — Scale, Direction and Contours",
     "question": "On a topographical map, contour lines that form closed loops with values increasing towards the centre show",
     "options": [
+      "a depression",
       "a valley",
       "a hill",
-      "a depression",
       "a cliff"
     ],
-    "answer": 1,
+    "answer": 2,
     "explanation": "Rising values towards the centre of closed contours mean the ground rises to a peak, which is a hill; falling values would show a depression."
   },
   {
@@ -2500,12 +2500,12 @@
     "topic": "Map Work — Scale, Direction and Contours",
     "question": "A bearing of 180° points in the direction of",
     "options": [
-      "north",
       "east",
+      "south",
       "west",
-      "south"
+      "north"
     ],
-    "answer": 3,
+    "answer": 1,
     "explanation": "Bearings are measured clockwise from north: 0° is north, 90° is east, 180° is south and 270° is west."
   },
   {
@@ -2513,12 +2513,12 @@
     "topic": "Map Work — Scale, Direction and Contours",
     "question": "On a topographical map, a river valley is shown by contour lines that form",
     "options": [
-      "a V shape pointing upstream",
       "concentric circles",
       "straight parallel lines",
+      "a V shape pointing upstream",
       "a U shape pointing downstream"
     ],
-    "answer": 0,
+    "answer": 2,
     "explanation": "The contours bend into a V where a valley cuts through them, and the point of the V faces upstream, towards higher ground."
   },
   {
@@ -2527,11 +2527,11 @@
     "question": "A map has a scale of 1 cm to 5 km. A lake measures 2.5 cm by 2 cm on the map. Its area on the ground is",
     "options": [
       "25 km²",
-      "125 km²",
+      "250 km²",
       "50 km²",
-      "250 km²"
+      "125 km²"
     ],
-    "answer": 1,
+    "answer": 3,
     "explanation": "On the ground the lake is 2.5 × 5 km = 12.5 km long and 2 × 5 km = 10 km wide, so its area is 12.5 × 10 = 125 km²."
   },
   {
@@ -2552,12 +2552,12 @@
     "topic": "Weather — Elements and Instruments",
     "question": "A wind vane is used to show",
     "options": [
-      "wind direction",
-      "wind speed",
       "air pressure",
+      "wind speed",
+      "wind direction",
       "rainfall"
     ],
-    "answer": 0,
+    "answer": 2,
     "explanation": "A wind vane turns to point into the wind, showing the direction from which the wind blows; wind speed is measured with an anemometer."
   },
   {
@@ -2579,11 +2579,11 @@
     "question": "Frost forms when",
     "options": [
       "water vapour condenses on a warm surface",
+      "dew evaporates quickly",
       "rain falls on a cold surface",
-      "water vapour freezes on a surface below 0°C",
-      "dew evaporates quickly"
+      "water vapour freezes on a surface below 0°C"
     ],
-    "answer": 2,
+    "answer": 3,
     "explanation": "Frost is water vapour that changes straight into ice crystals on a surface whose temperature is below freezing point (0°C)."
   },
   {
@@ -2605,11 +2605,11 @@
     "question": "The main factor that makes the climate of the British Isles milder than that of Labrador at the same latitude is the",
     "options": [
       "Equator",
+      "trade winds",
       "North Atlantic Drift",
-      "high mountains",
-      "trade winds"
+      "high mountains"
     ],
-    "answer": 1,
+    "answer": 2,
     "explanation": "The warm North Atlantic Drift carries heat from the tropics to the British Isles, so their winters are much milder than Labrador's at the same latitude."
   },
   {
@@ -2630,12 +2630,12 @@
     "topic": "Climate — Types and Factors",
     "question": "The climate of a place near the sea is moderated because water",
     "options": [
-      "heats and cools quickly",
-      "is always cold",
       "absorbs no heat",
-      "heats and cools slowly"
+      "is always cold",
+      "heats and cools slowly",
+      "heats and cools quickly"
     ],
-    "answer": 3,
+    "answer": 2,
     "explanation": "Water heats up and cools down slowly, so coastal places have small ranges of temperature, while places far inland heat and cool quickly."
   },
   {
@@ -2643,12 +2643,12 @@
     "topic": "Climate — Types and Factors",
     "question": "The steppe climate is found mainly in the",
     "options": [
-      "middle latitudes",
       "equatorial belt",
+      "middle latitudes",
       "polar regions",
       "Mediterranean coast"
     ],
-    "answer": 0,
+    "answer": 1,
     "explanation": "Steppes are the temperate grasslands of the middle latitudes, such as the Eurasian steppe and the North American prairies."
   },
   {
@@ -2658,10 +2658,10 @@
     "options": [
       "a place in the interior of a continent",
       "a place in the desert",
-      "a place on the Equator",
-      "a place in the high latitudes"
+      "a place in the high latitudes",
+      "a place on the Equator"
     ],
-    "answer": 2,
+    "answer": 3,
     "explanation": "Places on the Equator receive nearly the same amount of sunshine all year, so their temperature changes very little between seasons."
   },
   {
@@ -2671,10 +2671,10 @@
     "options": [
       "the Equator towards the poles",
       "the poles towards the Equator",
-      "the Doldrums towards the Horse Latitudes",
-      "the subtropical high-pressure belts towards the subpolar low-pressure belts"
+      "the subtropical high-pressure belts towards the subpolar low-pressure belts",
+      "the Doldrums towards the Horse Latitudes"
     ],
-    "answer": 3,
+    "answer": 2,
     "explanation": "The Westerlies blow from the subtropical high-pressure belts (about 30°) towards the subpolar low-pressure belts (about 60°) in both hemispheres."
   },
   {
@@ -2682,12 +2682,12 @@
     "topic": "The Atmosphere — Pressure, Winds and Rainfall",
     "question": "A sea breeze blows during the day because",
     "options": [
-      "the land heats faster than the sea, so air rises over the land and cool air flows in from the sea",
       "the sea heats faster than the land",
+      "the land heats faster than the sea, so air rises over the land and cool air flows in from the sea",
       "the wind always blows from the sea",
       "the land cools faster than the sea"
     ],
-    "answer": 0,
+    "answer": 1,
     "explanation": "Land warms faster than water, so air over the land rises and cooler, heavier air from the sea flows in to replace it — that is the sea breeze."
   },
   {
@@ -2695,12 +2695,12 @@
     "topic": "The Atmosphere — Pressure, Winds and Rainfall",
     "question": "The Monsoon winds that bring rain to West Africa blow mainly from the",
     "options": [
+      "south-east",
       "north-east",
-      "south-west",
       "north-west",
-      "south-east"
+      "south-west"
     ],
-    "answer": 1,
+    "answer": 3,
     "explanation": "The south-west monsoon blows in from the Atlantic Ocean, carrying moist air that gives West Africa its rainy season."
   },
   {
@@ -2708,12 +2708,12 @@
     "topic": "The Atmosphere — Pressure, Winds and Rainfall",
     "question": "The Inter-Tropical Convergence Zone (ITCZ) moves north and south across West Africa following the",
     "options": [
+      "position of the Sun",
       "shape of the coast",
-      "prevailing winds",
       "rotation of the Earth",
-      "position of the Sun"
+      "prevailing winds"
     ],
-    "answer": 3,
+    "answer": 0,
     "explanation": "The ITCZ follows the Sun's overhead position as it moves between the tropics, so it shifts north in the northern summer and south in the northern winter."
   },
   {
@@ -2721,12 +2721,12 @@
     "topic": "The Atmosphere — Pressure, Winds and Rainfall",
     "question": "An anticyclone is a region of",
     "options": [
-      "high pressure with air sinking",
+      "strong winds from the west",
       "low pressure with air rising",
       "heavy rainfall",
-      "strong winds from the west"
+      "high pressure with air sinking"
     ],
-    "answer": 0,
+    "answer": 3,
     "explanation": "An anticyclone is a high-pressure system in which air sinks and spreads outwards, usually bringing dry, settled weather."
   },
   {
@@ -2735,24 +2735,24 @@
     "question": "A syncline is",
     "options": [
       "an upfold",
+      "a volcanic cone",
       "a downfold",
-      "a crack in the rock",
-      "a volcanic cone"
+      "a crack in the rock"
     ],
-    "answer": 1,
+    "answer": 2,
     "explanation": "In folded rocks, an upfold is an anticline and a downfold is a syncline, where the rock layers dip inwards towards the centre."
   },
   {
     "id": "geo-212",
     "topic": "Landforms — Folding, Faulting and Volcanicity",
-    "question": "Lava that cools and solidifies underground forms",
+    "question": "Magma that cools and solidifies underground forms",
     "options": [
-      "basalt",
       "sandstone",
       "granite",
+      "basalt",
       "limestone"
     ],
-    "answer": 2,
+    "answer": 1,
     "explanation": "Magma that cools slowly deep underground forms coarse-grained igneous rock such as granite; lava cooling on the surface forms fine-grained basalt."
   },
   {
@@ -2786,12 +2786,12 @@
     "topic": "Landforms — Folding, Faulting and Volcanicity",
     "question": "The Atlas Mountains of North Africa are an example of",
     "options": [
-      "volcanic mountains",
-      "block mountains",
       "fold mountains",
-      "residual mountains"
+      "block mountains",
+      "residual mountains",
+      "volcanic mountains"
     ],
-    "answer": 2,
+    "answer": 0,
     "explanation": "The Atlas Mountains were formed when the African and Eurasian plates collided and folded the rocks, making them fold mountains like the Himalayas."
   },
   {
@@ -2800,11 +2800,11 @@
     "question": "Hydration is a form of chemical weathering in which",
     "options": [
       "rocks are split by ice",
-      "acids dissolve limestone",
+      "minerals absorb water and expand",
       "oxygen combines with iron",
-      "minerals absorb water and expand"
+      "acids dissolve limestone"
     ],
-    "answer": 3,
+    "answer": 1,
     "explanation": "In hydration, minerals take in water and swell, which weakens the rock and helps it break apart."
   },
   {
@@ -2812,12 +2812,12 @@
     "topic": "Weathering and Erosion",
     "question": "Abrasion in a river is the wearing away of the river bed and banks by",
     "options": [
-      "the force of the water alone",
       "the load carried by the river",
+      "the force of the water alone",
       "chemical action",
       "the river's speed alone"
     ],
-    "answer": 1,
+    "answer": 0,
     "explanation": "Abrasion happens when the sand, pebbles and boulders a river carries scrape and grind against its bed and banks."
   },
   {
@@ -2825,12 +2825,12 @@
     "topic": "Weathering and Erosion",
     "question": "Which of the following is a form of mass movement?",
     "options": [
-      "a sand dune",
+      "a waterfall",
       "a delta",
-      "a landslide",
-      "a waterfall"
+      "a sand dune",
+      "a landslide"
     ],
-    "answer": 2,
+    "answer": 3,
     "explanation": "A landslide is soil and rock sliding downhill under gravity — a mass movement — while dunes, deltas and waterfalls are formed by deposition or erosion."
   },
   {
@@ -2838,12 +2838,12 @@
     "topic": "Weathering and Erosion",
     "question": "Exfoliation is most effective in regions with",
     "options": [
+      "a large daily range of temperature",
       "heavy rainfall all year",
-      "permanent frost",
       "thick vegetation",
-      "a large daily range of temperature"
+      "permanent frost"
     ],
-    "answer": 3,
+    "answer": 0,
     "explanation": "In hot deserts the rock heats and expands by day and cools and contracts by night; the repeated change peels off thin layers, which is exfoliation."
   },
   {
@@ -2851,12 +2851,12 @@
     "topic": "Weathering and Erosion",
     "question": "Solution is a form of chemical weathering that affects mainly",
     "options": [
-      "limestone",
+      "basalt",
       "granite",
       "sandstone",
-      "basalt"
+      "limestone"
     ],
-    "answer": 0,
+    "answer": 3,
     "explanation": "Rainwater containing carbon dioxide dissolves limestone and other carbonate rocks, which is why limestone areas develop caves and swallow holes."
   },
   {
@@ -2877,12 +2877,12 @@
     "topic": "River and Coastal Landforms",
     "question": "Longshore drift is the movement of beach material",
     "options": [
-      "up and down the beach",
+      "along the coast in the direction of the prevailing wind",
       "out to sea",
       "from the sea to the land",
-      "along the coast in the direction of the prevailing wind"
+      "up and down the beach"
     ],
-    "answer": 3,
+    "answer": 0,
     "explanation": "Waves usually reach the shore at an angle, so they drag sand and pebbles along the beach in the direction the wind blows — this is longshore drift."
   },
   {
@@ -2890,12 +2890,12 @@
     "topic": "River and Coastal Landforms",
     "question": "A bay is formed where the coast is made of",
     "options": [
-      "soft rock",
-      "hard rock",
       "sand only",
+      "hard rock",
+      "soft rock",
       "coral"
     ],
-    "answer": 0,
+    "answer": 2,
     "explanation": "Soft rock is worn away faster than hard rock, so the sea cuts a curved hollow — a bay — into the soft rock, leaving the hard rock as headlands."
   },
   {
@@ -2904,11 +2904,11 @@
     "question": "The load carried by a river in solution is",
     "options": [
       "sand and gravel",
-      "dissolved minerals",
       "large boulders",
+      "dissolved minerals",
       "floating logs"
     ],
-    "answer": 1,
+    "answer": 2,
     "explanation": "Minerals dissolved in the river water, such as calcium carbonate, are carried invisibly in solution; sand and gravel are carried by traction and saltation."
   },
   {
@@ -2917,11 +2917,11 @@
     "question": "A flood plain is formed mainly by",
     "options": [
       "erosion in the upper course",
-      "the action of waves",
+      "deposition of silt when a river overflows its banks",
       "the cutting of a meander",
-      "deposition of silt when a river overflows its banks"
+      "the action of waves"
     ],
-    "answer": 3,
+    "answer": 1,
     "explanation": "Each time a river floods, it drops a thin layer of silt over the land beside it; over many years these layers build up a flat flood plain."
   },
   {
@@ -2929,12 +2929,12 @@
     "topic": "Soils",
     "question": "The A-horizon of a soil profile is also called the",
     "options": [
-      "topsoil",
+      "bedrock",
       "subsoil",
-      "parent material",
-      "bedrock"
+      "topsoil",
+      "parent material"
     ],
-    "answer": 0,
+    "answer": 2,
     "explanation": "The A-horizon is the dark topsoil, rich in humus and living things, where most plant roots grow."
   },
   {
@@ -2942,12 +2942,12 @@
     "topic": "Soils",
     "question": "Sandy soil is poor for farming mainly because it",
     "options": [
+      "has no air",
       "holds too much water",
-      "has large particles and drains water quickly, losing nutrients",
       "is too sticky",
-      "has no air"
+      "has large particles and drains water quickly, losing nutrients"
     ],
-    "answer": 1,
+    "answer": 3,
     "explanation": "Sandy soil has large grains with big air spaces, so water and dissolved nutrients drain through it quickly and crops go short of both."
   },
   {
@@ -2981,12 +2981,12 @@
     "topic": "Soils",
     "question": "The soil type that is sticky when wet and cracks when dry is",
     "options": [
-      "sandy soil",
       "clay soil",
+      "peaty soil",
       "loamy soil",
-      "peaty soil"
+      "sandy soil"
     ],
-    "answer": 1,
+    "answer": 0,
     "explanation": "Clay soil has tiny particles that stick together when wet and shrink and crack as they dry, unlike sandy or loamy soils."
   },
   {
@@ -2995,11 +2995,11 @@
     "question": "The main reason tropical rainforests have many layers of vegetation is that",
     "options": [
       "the trees are all the same height",
-      "the soil is very poor",
       "the climate is hot and wet all year, so plants grow at many levels",
-      "there is little rainfall"
+      "there is little rainfall",
+      "the soil is very poor"
     ],
-    "answer": 2,
+    "answer": 1,
     "explanation": "With heat and rain all year, plants grow at every level — tall emergents, canopy, understorey and ground layer — forming the layered rainforest."
   },
   {
@@ -3020,12 +3020,12 @@
     "topic": "Vegetation Types and Distribution",
     "question": "Which of the following is a characteristic of Mediterranean vegetation?",
     "options": [
+      "tall grasses",
       "trees that lose their leaves in winter",
       "evergreen shrubs with thick, waxy leaves",
-      "tall grasses",
       "needle-leaved trees"
     ],
-    "answer": 1,
+    "answer": 2,
     "explanation": "Mediterranean shrubs such as maquis stay green all year and have small, thick, waxy leaves that cut water loss during the long dry summer."
   },
   {
@@ -3034,11 +3034,11 @@
     "question": "The prairies of North America are an example of",
     "options": [
       "tropical grassland",
-      "desert",
       "temperate grassland",
+      "desert",
       "coniferous forest"
     ],
-    "answer": 2,
+    "answer": 1,
     "explanation": "Prairies are the temperate grasslands of the middle latitudes; tropical grasslands are the savannas, found nearer the Equator."
   },
   {
@@ -3046,12 +3046,12 @@
     "topic": "Vegetation Types and Distribution",
     "question": "In Nigeria, the vegetation changes from forest in the south to savanna in the north mainly because",
     "options": [
-      "temperature increases from south to north",
+      "rainfall decreases from south to north",
       "the soil changes",
       "the land rises to the north",
-      "rainfall decreases from south to north"
+      "temperature increases from south to north"
     ],
-    "answer": 3,
+    "answer": 0,
     "explanation": "Rainfall is heavy in the south and falls steadily towards the north, so forest gives way to Guinea savanna, then Sudan savanna and finally Sahel."
   },
   {
@@ -3059,12 +3059,12 @@
     "topic": "Water Resources — Rivers, Lakes and Oceans",
     "question": "The River Nile flows into the",
     "options": [
-      "Mediterranean Sea",
+      "Red Sea",
       "Atlantic Ocean",
-      "Indian Ocean",
-      "Red Sea"
+      "Mediterranean Sea",
+      "Indian Ocean"
     ],
-    "answer": 0,
+    "answer": 2,
     "explanation": "The Nile flows north through Egypt and empties into the Mediterranean Sea through its delta."
   },
   {
@@ -3072,12 +3072,12 @@
     "topic": "Water Resources — Rivers, Lakes and Oceans",
     "question": "Ocean currents are caused mainly by",
     "options": [
-      "the Moon's gravity",
       "the shape of the coast",
       "prevailing winds and the rotation of the Earth",
+      "the Moon's gravity",
       "the depth of the ocean"
     ],
-    "answer": 2,
+    "answer": 1,
     "explanation": "Prevailing winds drag the surface water along, and the Earth's rotation (the Coriolis effect) bends the currents into their great circular patterns."
   },
   {
@@ -3085,12 +3085,12 @@
     "topic": "Water Resources — Rivers, Lakes and Oceans",
     "question": "A lake formed in the crater of an extinct volcano is called a",
     "options": [
-      "rift valley lake",
+      "crater lake",
       "ox-bow lake",
       "man-made lake",
-      "crater lake"
+      "rift valley lake"
     ],
-    "answer": 3,
+    "answer": 0,
     "explanation": "When a volcanic crater fills with rainwater it becomes a crater lake, such as Lake Toba in Indonesia."
   },
   {
@@ -3098,12 +3098,12 @@
     "topic": "Water Resources — Rivers, Lakes and Oceans",
     "question": "The tides are caused mainly by the gravitational pull of the",
     "options": [
-      "Moon and the Sun",
       "Sun only",
       "Earth only",
+      "Moon and the Sun",
       "stars"
     ],
-    "answer": 0,
+    "answer": 2,
     "explanation": "The Moon's gravity pulls the ocean water towards it, and the Sun adds a smaller pull; together they produce the regular rise and fall of the tides."
   },
   {
@@ -3112,11 +3112,11 @@
     "question": "The largest lake in Africa is",
     "options": [
       "Lake Chad",
-      "Lake Victoria",
+      "Lake Malawi",
       "Lake Tanganyika",
-      "Lake Malawi"
+      "Lake Victoria"
     ],
-    "answer": 1,
+    "answer": 3,
     "explanation": "Lake Victoria, shared by Uganda, Kenya and Tanzania, is the largest lake in Africa by surface area."
   },
   {
@@ -3124,12 +3124,12 @@
     "topic": "Population — Distribution, Density and Growth",
     "question": "A country has a population of 45,000,000 and a land area of 150,000 km². Its population density is",
     "options": [
-      "30 per km²",
+      "300 per km²",
       "3,000 per km²",
       "150 per km²",
-      "300 per km²"
+      "30 per km²"
     ],
-    "answer": 3,
+    "answer": 0,
     "explanation": "Population density = population ÷ area = 45,000,000 ÷ 150,000 = 300 people per km²."
   },
   {
@@ -3137,12 +3137,12 @@
     "topic": "Population — Distribution, Density and Growth",
     "question": "The crude birth rate is the number of live births per",
     "options": [
-      "1,000 people per year",
-      "100 people per year",
       "10,000 people per year",
+      "100 people per year",
+      "1,000 people per year",
       "100,000 people per year"
     ],
-    "answer": 0,
+    "answer": 2,
     "explanation": "The crude birth rate counts live births in a year for every 1,000 people in the population."
   },
   {
@@ -3176,12 +3176,12 @@
     "topic": "Population — Distribution, Density and Growth",
     "question": "Emigration from a country",
     "options": [
-      "decreases its population",
+      "increases its birth rate",
       "increases its population",
       "has no effect on its population",
-      "increases its birth rate"
+      "decreases its population"
     ],
-    "answer": 0,
+    "answer": 3,
     "explanation": "Emigration is people leaving a country to live elsewhere, so it reduces the population of the country they leave."
   },
   {
@@ -3190,11 +3190,11 @@
     "question": "A nucleated settlement is one in which houses are",
     "options": [
       "scattered widely",
+      "built on hilltops only",
       "clustered closely around a central point",
-      "built in a straight line",
-      "built on hilltops only"
+      "built in a straight line"
     ],
-    "answer": 1,
+    "answer": 2,
     "explanation": "In a nucleated settlement the houses cluster tightly around a centre such as a market, church or well."
   },
   {
@@ -3202,12 +3202,12 @@
     "topic": "Settlement and Urbanisation",
     "question": "The main reason many towns grow up at river crossings is that",
     "options": [
-      "rivers are easy to build on",
-      "the land is flat",
       "the river provides water and the crossing is a meeting point for routes",
+      "the land is flat",
+      "rivers are easy to build on",
       "the river prevents flooding"
     ],
-    "answer": 2,
+    "answer": 0,
     "explanation": "A river crossing is where routes meet and where water is at hand, so traders and travellers gather there and a town grows."
   },
   {
@@ -3215,12 +3215,12 @@
     "topic": "Settlement and Urbanisation",
     "question": "A dormitory town is a settlement where most people",
     "options": [
-      "work in the town itself",
+      "live but travel daily to work in a nearby city",
       "are retired",
       "work on farms",
-      "live but travel daily to work in a nearby city"
+      "work in the town itself"
     ],
-    "answer": 3,
+    "answer": 0,
     "explanation": "A dormitory town is mainly a residential place; its people commute each day to work in a nearby larger city."
   },
   {
@@ -3229,11 +3229,11 @@
     "question": "Which of the following is a pull factor attracting people to cities?",
     "options": [
       "lack of jobs in the village",
-      "better job opportunities and services in the city",
+      "land shortage in the village",
       "poor harvests",
-      "land shortage in the village"
+      "better job opportunities and services in the city"
     ],
-    "answer": 1,
+    "answer": 3,
     "explanation": "Pull factors attract people to a place; better jobs, schools and hospitals in the city pull migrants in, while the others push them out of the village."
   },
   {
@@ -3280,12 +3280,12 @@
     "topic": "Agriculture",
     "question": "Which of the following is a leguminous crop that adds nitrogen to the soil?",
     "options": [
-      "maize",
-      "yam",
       "groundnut",
+      "yam",
+      "maize",
       "cassava"
     ],
-    "answer": 2,
+    "answer": 0,
     "explanation": "Groundnut is a legume; bacteria in its root nodules take nitrogen from the air and fix it in the soil, enriching it for the next crop."
   },
   {
@@ -3294,11 +3294,11 @@
     "question": "The main reason for keeping livestock and growing crops together (mixed farming) is that",
     "options": [
       "the animals eat the crops",
-      "it needs no labour",
+      "the animals provide manure and the crops provide feed",
       "the land is too small",
-      "the animals provide manure and the crops provide feed"
+      "it needs no labour"
     ],
-    "answer": 3,
+    "answer": 1,
     "explanation": "In mixed farming the two sides help each other: the animals supply manure for the crops, and the crops supply feed and bedding for the animals."
   },
   {
@@ -3306,12 +3306,12 @@
     "topic": "Agriculture",
     "question": "Cocoa is grown in Nigeria mainly in the",
     "options": [
-      "south-west",
+      "Jos Plateau",
       "far north",
       "north-east",
-      "Jos Plateau"
+      "south-west"
     ],
-    "answer": 0,
+    "answer": 3,
     "explanation": "Cocoa needs a hot, wet climate and rich soil, which it finds in the forest zone of south-western Nigeria, around Ondo and Oyo States."
   },
   {
@@ -3320,11 +3320,11 @@
     "question": "Which of the following is a footloose industry?",
     "options": [
       "a cement factory",
-      "an electronics assembly plant",
+      "an oil refinery",
       "a sawmill",
-      "an oil refinery"
+      "an electronics assembly plant"
     ],
-    "answer": 1,
+    "answer": 3,
     "explanation": "A footloose industry uses light, valuable materials and little power, so it can locate almost anywhere; electronics assembly is the classic example."
   },
   {
@@ -3332,12 +3332,12 @@
     "topic": "Industry and Manufacturing",
     "question": "The main raw material for the iron and steel industry is",
     "options": [
-      "limestone",
+      "iron ore",
       "coal",
       "bauxite",
-      "iron ore"
+      "limestone"
     ],
-    "answer": 3,
+    "answer": 0,
     "explanation": "Iron and steel are made by smelting iron ore in a blast furnace; limestone and coal are also used, but iron ore is the main raw material."
   },
   {
@@ -3345,12 +3345,12 @@
     "topic": "Industry and Manufacturing",
     "question": "A major problem facing industries in Nigeria is",
     "options": [
-      "inadequate and unreliable power supply",
       "too much rainfall",
+      "inadequate and unreliable power supply",
       "too many workers",
       "lack of raw materials"
     ],
-    "answer": 0,
+    "answer": 1,
     "explanation": "Frequent power cuts force many Nigerian factories to run expensive generators, which raises costs and limits production."
   },
   {
@@ -3371,12 +3371,12 @@
     "topic": "Industry and Manufacturing",
     "question": "Which of the following industries is an example of a primary industry?",
     "options": [
-      "car manufacturing",
-      "banking",
       "farming",
-      "teaching"
+      "banking",
+      "teaching",
+      "car manufacturing"
     ],
-    "answer": 2,
+    "answer": 0,
     "explanation": "Primary industries take raw materials directly from nature — farming, fishing and mining — while manufacturing is secondary and banking is tertiary."
   },
   {
@@ -3384,12 +3384,12 @@
     "topic": "Transport, Communication and Trade",
     "question": "The main advantage of road transport over rail transport is that it",
     "options": [
-      "gives door-to-door service",
+      "uses less fuel",
       "carries heavier loads",
       "is faster over long distances",
-      "uses less fuel"
+      "gives door-to-door service"
     ],
-    "answer": 0,
+    "answer": 3,
     "explanation": "Roads reach almost every house and farm, so a lorry can load at the farm and deliver straight to the buyer — a door-to-door service rail cannot give."
   },
   {
@@ -3397,12 +3397,12 @@
     "topic": "Transport, Communication and Trade",
     "question": "The Suez Canal shortens the sea journey between",
     "options": [
-      "Africa and America",
       "Europe and Asia",
+      "Africa and America",
       "Asia and Australia",
       "Europe and America"
     ],
-    "answer": 1,
+    "answer": 0,
     "explanation": "The Suez Canal joins the Mediterranean to the Red Sea, cutting the voyage between Europe and Asia by thousands of kilometres."
   },
   {
@@ -3410,12 +3410,12 @@
     "topic": "Transport, Communication and Trade",
     "question": "A country's visible exports are",
     "options": [
-      "services sold abroad",
+      "loans from other countries",
       "money sent home by citizens abroad",
-      "goods sold abroad",
-      "loans from other countries"
+      "services sold abroad",
+      "goods sold abroad"
     ],
-    "answer": 2,
+    "answer": 3,
     "explanation": "Visible trade is trade in goods you can see and touch; services such as banking and transport are invisible trade."
   },
   {
@@ -3423,12 +3423,12 @@
     "topic": "Transport, Communication and Trade",
     "question": "The main seaport serving the eastern part of Nigeria is",
     "options": [
+      "Port Harcourt",
       "Lagos",
-      "Calabar",
       "Warri",
-      "Port Harcourt"
+      "Calabar"
     ],
-    "answer": 3,
+    "answer": 0,
     "explanation": "Port Harcourt, on the Bonny River, is the main seaport of eastern Nigeria, handling oil, goods and passengers for the region."
   },
   {
@@ -3437,11 +3437,11 @@
     "question": "Pipelines are best suited for transporting",
     "options": [
       "passengers",
+      "perishable food",
       "liquids and gases",
-      "heavy machinery",
-      "perishable food"
+      "heavy machinery"
     ],
-    "answer": 1,
+    "answer": 2,
     "explanation": "Pipelines move liquids and gases such as crude oil, gas and water cheaply and continuously over long distances."
   },
   {
@@ -3450,11 +3450,11 @@
     "question": "Columbite is mined in Nigeria mainly on the",
     "options": [
       "Niger Delta",
-      "Sokoto plains",
       "Jos Plateau",
-      "Chad Basin"
+      "Chad Basin",
+      "Sokoto plains"
     ],
-    "answer": 2,
+    "answer": 1,
     "explanation": "Columbite, the ore of niobium, is mined on the Jos Plateau alongside tin, in the same old mining fields around Jos and Bukuru."
   },
   {
@@ -3462,12 +3462,12 @@
     "topic": "Mining and Power",
     "question": "Which of the following is a non-renewable source of energy?",
     "options": [
-      "wind",
+      "coal",
       "geothermal",
       "solar",
-      "coal"
+      "wind"
     ],
-    "answer": 3,
+    "answer": 0,
     "explanation": "Coal took millions of years to form and cannot be replaced once used up, so it is non-renewable; wind, geothermal and solar energy are renewed naturally."
   },
   {
@@ -3475,12 +3475,12 @@
     "topic": "Mining and Power",
     "question": "The main use of limestone in Nigeria is in the manufacture of",
     "options": [
-      "cement",
-      "steel",
       "glass",
+      "steel",
+      "cement",
       "fertiliser"
     ],
-    "answer": 0,
+    "answer": 2,
     "explanation": "Limestone is the main raw material for cement, quarried at places such as Ewekoro and Ashaka for Nigeria's cement factories."
   },
   {
@@ -3489,11 +3489,11 @@
     "question": "Thermal power stations in Nigeria use mainly",
     "options": [
       "water",
+      "the Sun",
       "wind",
-      "gas",
-      "the Sun"
+      "gas"
     ],
-    "answer": 2,
+    "answer": 3,
     "explanation": "Nigeria's thermal power stations, such as those at Egbin and Afam, burn natural gas from the Niger Delta to generate electricity."
   },
   {
@@ -3503,10 +3503,10 @@
     "options": [
       "iron",
       "copper",
-      "tin",
-      "aluminium"
+      "aluminium",
+      "tin"
     ],
-    "answer": 3,
+    "answer": 2,
     "explanation": "Bauxite is the ore from which aluminium is extracted; it is mined in large quantities in countries such as Guinea and Australia."
   },
   {
@@ -3514,12 +3514,12 @@
     "topic": "Nigeria — Relief, Drainage, Climate and Vegetation",
     "question": "The Udi Hills are located in",
     "options": [
-      "Enugu State",
+      "Borno State",
       "Kano State",
       "Lagos State",
-      "Borno State"
+      "Enugu State"
     ],
-    "answer": 0,
+    "answer": 3,
     "explanation": "The Udi Hills, part of the Udi-Nsukka plateau, stand in Enugu State in south-eastern Nigeria."
   },
   {
@@ -3540,12 +3540,12 @@
     "topic": "Nigeria — Relief, Drainage, Climate and Vegetation",
     "question": "The wettest part of Nigeria, with over 3,000 mm of rainfall a year, is the",
     "options": [
-      "Sokoto area",
       "Jos Plateau",
+      "Niger Delta",
       "Chad Basin",
-      "Niger Delta"
+      "Sokoto area"
     ],
-    "answer": 3,
+    "answer": 1,
     "explanation": "The Niger Delta, on the coast where the moist south-west monsoon first meets the land, receives over 3,000 mm of rain a year."
   },
   {
@@ -3553,12 +3553,12 @@
     "topic": "Nigeria — Relief, Drainage, Climate and Vegetation",
     "question": "The Jos Plateau has a cooler climate than the surrounding lowlands mainly because of its",
     "options": [
-      "altitude",
       "latitude",
       "distance from the sea",
+      "altitude",
       "vegetation"
     ],
-    "answer": 0,
+    "answer": 2,
     "explanation": "Temperature falls about 6.5°C for every 1,000 m of height, so the high Jos Plateau is cooler than the lowlands around it."
   },
   {
@@ -3566,12 +3566,12 @@
     "topic": "Nigeria — Relief, Drainage, Climate and Vegetation",
     "question": "The main river that drains the Chad Basin in Nigeria is the",
     "options": [
-      "River Niger",
       "River Yobe",
+      "River Ogun",
       "River Benue",
-      "River Ogun"
+      "River Niger"
     ],
-    "answer": 1,
+    "answer": 0,
     "explanation": "The River Yobe (Komadugu Yobe) flows north-east across the Chad Basin and ends in Lake Chad."
   },
   {
@@ -3581,10 +3581,10 @@
     "options": [
       "using up the soil quickly",
       "removing the topsoil",
-      "protecting the soil from loss and keeping it fertile",
-      "planting only one crop"
+      "planting only one crop",
+      "protecting the soil from loss and keeping it fertile"
     ],
-    "answer": 2,
+    "answer": 3,
     "explanation": "Soil conservation means protecting the soil from erosion and keeping it fertile through methods such as cover cropping, terracing and manuring."
   },
   {
@@ -3592,12 +3592,12 @@
     "topic": "Environmental Problems and Conservation",
     "question": "The ozone layer is important because it",
     "options": [
-      "absorbs harmful ultraviolet rays from the Sun",
+      "keeps the Earth warm",
       "causes rainfall",
       "produces oxygen",
-      "keeps the Earth warm"
+      "absorbs harmful ultraviolet rays from the Sun"
     ],
-    "answer": 0,
+    "answer": 3,
     "explanation": "The ozone layer in the stratosphere absorbs most of the Sun's harmful ultraviolet rays, protecting living things on Earth."
   },
   {
@@ -3605,12 +3605,12 @@
     "topic": "Environmental Problems and Conservation",
     "question": "One way of reducing the effect of gully erosion is to",
     "options": [
+      "remove all vegetation",
       "cut down trees",
-      "build check dams and plant grass",
       "plough up and down the slope",
-      "remove all vegetation"
+      "build check dams and plant grass"
     ],
-    "answer": 1,
+    "answer": 3,
     "explanation": "Check dams slow the water running down a gully, and grass binds the soil, so together they stop the gully from growing deeper."
   },
   {
@@ -3633,10 +3633,10 @@
     "options": [
       "build factories",
       "grow cash crops",
-      "mine minerals",
-      "protect wildlife and natural vegetation"
+      "protect wildlife and natural vegetation",
+      "mine minerals"
     ],
-    "answer": 3,
+    "answer": 2,
     "explanation": "A national park is protected land where wildlife and natural vegetation are preserved and hunting, farming and mining are not allowed."
   }
 ]

@@ -4,12 +4,12 @@
     "topic": "Measurements and Units",
     "question": "Which of the following is a fundamental quantity in physics?",
     "options": [
-      "Mass",
-      "Force",
       "Velocity",
+      "Force",
+      "Mass",
       "Density"
     ],
-    "answer": 0,
+    "answer": 2,
     "explanation": "Mass is one of the fundamental quantities (length, mass, time, electric current, temperature, luminous intensity, amount of substance). Force, velocity and density are derived quantities."
   },
   {
@@ -17,12 +17,12 @@
     "topic": "Measurements and Units",
     "question": "The S.I. unit of force is the",
     "options": [
+      "pascal",
       "newton",
-      "joule",
       "watt",
-      "pascal"
+      "joule"
     ],
-    "answer": 0,
+    "answer": 1,
     "explanation": "Force is measured in newtons (N); the joule is energy, the watt is power and the pascal is pressure."
   },
   {
@@ -30,12 +30,12 @@
     "topic": "Scalars and Vectors; Measurement, Position, Distance and Displacement",
     "question": "Which of the following is a vector quantity?",
     "options": [
-      "Displacement",
+      "Time",
       "Speed",
       "Distance",
-      "Time"
+      "Displacement"
     ],
-    "answer": 0,
+    "answer": 3,
     "explanation": "Displacement has both magnitude and direction, so it is a vector. Speed, distance and time are scalars."
   },
   {
@@ -43,12 +43,12 @@
     "topic": "Scalars and Vectors; Measurement, Position, Distance and Displacement",
     "question": "A man walks 3 km east and then 4 km north. What is the magnitude of his displacement from his starting point?",
     "options": [
+      "1 km",
       "5 km",
       "7 km",
-      "1 km",
       "12 km"
     ],
-    "answer": 0,
+    "answer": 1,
     "explanation": "Displacement = sqrt(3^2 + 4^2) = sqrt(25) = 5 km."
   },
   {
@@ -57,9 +57,9 @@
     "question": "A car accelerates uniformly from rest at 2 m/s^2 for 5 s. What is its final velocity?",
     "options": [
       "10 m/s",
-      "5 m/s",
+      "2 m/s",
       "7 m/s",
-      "2 m/s"
+      "5 m/s"
     ],
     "answer": 0,
     "explanation": "v = u + at = 0 + 2 x 5 = 10 m/s."
@@ -69,12 +69,12 @@
     "topic": "Motion",
     "question": "A stone is dropped from rest and falls for 3 s. Taking g = 10 m/s^2, how far does it fall?",
     "options": [
-      "45 m",
-      "30 m",
       "15 m",
+      "30 m",
+      "45 m",
       "90 m"
     ],
-    "answer": 0,
+    "answer": 2,
     "explanation": "s = ut + (1/2)gt^2 = 0 + 0.5 x 10 x 9 = 45 m."
   },
   {
@@ -82,12 +82,12 @@
     "topic": "Gravitational Field",
     "question": "The acceleration due to gravity on the Moon is about one-sixth of that on Earth. A mass of 60 kg on Earth has a weight on the Moon of about (take g = 10 m/s^2 on Earth)",
     "options": [
-      "100 N",
+      "10 N",
       "600 N",
       "60 N",
-      "10 N"
+      "100 N"
     ],
-    "answer": 0,
+    "answer": 3,
     "explanation": "Weight on Earth = 60 x 10 = 600 N. On the Moon it is 600/6 = 100 N. (The mass stays 60 kg.)"
   },
   {
@@ -96,8 +96,8 @@
     "question": "Which of the following is true about mass and weight?",
     "options": [
       "Mass is constant but weight varies with location",
-      "Weight is constant but mass varies with location",
       "Both mass and weight are constant everywhere",
+      "Weight is constant but mass varies with location",
       "Mass is zero in space but weight is not"
     ],
     "answer": 0,
@@ -108,12 +108,12 @@
     "topic": "Equilibrium of Forces",
     "question": "For a body to be in equilibrium under the action of coplanar forces, the",
     "options": [
-      "vector sum of the forces must be zero",
+      "forces must all act at one point only",
       "sum of the forces must be maximum",
       "body must be moving at constant speed only",
-      "forces must all act at one point only"
+      "vector sum of the forces must be zero"
     ],
-    "answer": 0,
+    "answer": 3,
     "explanation": "Equilibrium requires the resultant (vector sum) of all forces to be zero, so there is no net force and no net moment."
   },
   {
@@ -121,12 +121,12 @@
     "topic": "Equilibrium of Forces",
     "question": "A uniform metre rule is balanced at its 50 cm mark by a 2 N weight hung at the 20 cm mark and a weight W hung at the 80 cm mark. Find W.",
     "options": [
-      "2 N",
       "1 N",
       "3 N",
+      "2 N",
       "4 N"
     ],
-    "answer": 0,
+    "answer": 2,
     "explanation": "Take moments about the pivot: 2 x (50 - 20) = W x (80 - 50), so 60 = 30W and W = 2 N."
   },
   {
@@ -147,12 +147,12 @@
     "topic": "Friction",
     "question": "Which of the following reduces friction?",
     "options": [
-      "Using lubricants",
-      "Increasing the roughness of the surfaces",
+      "Using a heavier load",
       "Increasing the normal reaction",
-      "Using a heavier load"
+      "Using lubricants",
+      "Increasing the roughness of the surfaces"
     ],
-    "answer": 0,
+    "answer": 2,
     "explanation": "Lubricants separate the surfaces with a fluid film and reduce friction; roughness, larger normal reaction and heavier loads increase it."
   },
   {
@@ -160,12 +160,12 @@
     "topic": "Work, Energy and Power",
     "question": "A force of 20 N moves a body through 5 m in the direction of the force. Calculate the work done.",
     "options": [
-      "100 J",
-      "25 J",
       "4 J",
-      "1000 J"
+      "25 J",
+      "1000 J",
+      "100 J"
     ],
-    "answer": 0,
+    "answer": 3,
     "explanation": "Work = force x distance = 20 x 5 = 100 J."
   },
   {
@@ -173,12 +173,12 @@
     "topic": "Work, Energy and Power",
     "question": "A machine does 600 J of work in 10 s. Calculate its power.",
     "options": [
-      "60 W",
       "6 W",
+      "60 W",
       "6000 W",
       "600 W"
     ],
-    "answer": 0,
+    "answer": 1,
     "explanation": "Power = work/time = 600/10 = 60 W."
   },
   {
@@ -186,12 +186,12 @@
     "topic": "Simple Machines",
     "question": "A machine has a mechanical advantage of 4 and a velocity ratio of 5. Calculate its efficiency.",
     "options": [
-      "80%",
-      "125%",
       "20%",
+      "125%",
+      "80%",
       "90%"
     ],
-    "answer": 0,
+    "answer": 2,
     "explanation": "Efficiency = (M.A./V.R.) x 100% = (4/5) x 100% = 80%."
   },
   {
@@ -200,9 +200,9 @@
     "question": "Which of the following is a first-class lever?",
     "options": [
       "A crowbar",
-      "A wheelbarrow",
+      "A nutcracker",
       "A pair of sugar tongs",
-      "A nutcracker"
+      "A wheelbarrow"
     ],
     "answer": 0,
     "explanation": "In a first-class lever the fulcrum is between the load and the effort, as in a crowbar. A wheelbarrow and nutcracker are second-class; sugar tongs are third-class."
@@ -212,12 +212,12 @@
     "topic": "Elasticity",
     "question": "A force of 10 N extends a spring by 0.2 m. Calculate the spring constant.",
     "options": [
-      "50 N/m",
       "2 N/m",
+      "50 N/m",
       "5 N/m",
       "200 N/m"
     ],
-    "answer": 0,
+    "answer": 1,
     "explanation": "From Hooke's law F = ke, k = F/e = 10/0.2 = 50 N/m."
   },
   {
@@ -225,12 +225,12 @@
     "topic": "Elasticity",
     "question": "Young's modulus is defined as",
     "options": [
+      "force/area",
       "stress/strain",
       "strain/stress",
-      "force/area",
       "extension/original length"
     ],
-    "answer": 0,
+    "answer": 1,
     "explanation": "Young's modulus E = stress/strain, where stress = force/area and strain = extension/original length."
   },
   {
@@ -238,12 +238,12 @@
     "topic": "Pressure",
     "question": "Calculate the pressure exerted by a force of 100 N acting on an area of 2 m^2.",
     "options": [
-      "50 Pa",
+      "98 Pa",
       "200 Pa",
       "102 Pa",
-      "98 Pa"
+      "50 Pa"
     ],
-    "answer": 0,
+    "answer": 3,
     "explanation": "Pressure = force/area = 100/2 = 50 Pa."
   },
   {
@@ -251,12 +251,12 @@
     "topic": "Pressure",
     "question": "The pressure at a depth of 10 m in water of density 1000 kg/m^3 is (take g = 10 m/s^2)",
     "options": [
-      "100,000 Pa",
       "10,000 Pa",
       "1,000 Pa",
+      "100,000 Pa",
       "1,000,000 Pa"
     ],
-    "answer": 0,
+    "answer": 2,
     "explanation": "P = rho g h = 1000 x 10 x 10 = 100,000 Pa."
   },
   {
@@ -264,12 +264,12 @@
     "topic": "Liquids At Rest",
     "question": "A body of volume 0.02 m^3 is fully immersed in water of density 1000 kg/m^3. Calculate the upthrust on it (g = 10 m/s^2).",
     "options": [
-      "200 N",
+      "2000 N",
       "20 N",
       "2 N",
-      "2000 N"
+      "200 N"
     ],
-    "answer": 0,
+    "answer": 3,
     "explanation": "Upthrust = weight of displaced water = rho V g = 1000 x 0.02 x 10 = 200 N."
   },
   {
@@ -277,12 +277,12 @@
     "topic": "Liquids At Rest",
     "question": "Archimedes' principle states that when a body is immersed in a fluid, the upthrust is equal to the",
     "options": [
+      "volume of the body",
       "weight of the fluid displaced",
       "weight of the body",
-      "volume of the body",
       "density of the fluid"
     ],
-    "answer": 0,
+    "answer": 1,
     "explanation": "Archimedes' principle: the upthrust equals the weight of the fluid displaced by the body."
   },
   {
@@ -290,12 +290,12 @@
     "topic": "Temperature and Its Measurement",
     "question": "Convert 27 degrees Celsius to kelvin.",
     "options": [
-      "300 K",
+      "27 K",
       "273 K",
       "327 K",
-      "27 K"
+      "300 K"
     ],
-    "answer": 0,
+    "answer": 3,
     "explanation": "T(K) = T(C) + 273 = 27 + 273 = 300 K."
   },
   {
@@ -303,12 +303,12 @@
     "topic": "Temperature and Its Measurement",
     "question": "The fixed points used to calibrate a thermometer are the",
     "options": [
-      "ice point and steam point",
+      "boiling point of water and freezing point of oil",
       "freezing point of mercury and boiling point of alcohol",
       "melting point of ice and melting point of wax",
-      "boiling point of water and freezing point of oil"
+      "ice point and steam point"
     ],
-    "answer": 0,
+    "answer": 3,
     "explanation": "Thermometers are calibrated using the ice point (0 degrees C) and the steam point (100 degrees C)."
   },
   {
@@ -329,12 +329,12 @@
     "topic": "Quantity of Heat",
     "question": "The specific heat capacity of a substance is the heat required to raise the temperature of",
     "options": [
-      "1 kg of the substance by 1 K",
       "1 g of the substance by 1 K",
+      "1 kg of the substance by 1 K",
       "the substance by 100 K",
       "1 kg of the substance by 100 K"
     ],
-    "answer": 0,
+    "answer": 1,
     "explanation": "Specific heat capacity is the heat needed to raise 1 kg of a substance by 1 K (1 degree Celsius)."
   },
   {
@@ -342,12 +342,12 @@
     "topic": "Change of State",
     "question": "Calculate the heat required to melt 0.5 kg of ice at 0 degrees C. Specific latent heat of fusion of ice = 336,000 J/kg.",
     "options": [
-      "168,000 J",
-      "672,000 J",
       "336,000 J",
+      "672,000 J",
+      "168,000 J",
       "84,000 J"
     ],
-    "answer": 0,
+    "answer": 2,
     "explanation": "Q = mL = 0.5 x 336,000 = 168,000 J."
   },
   {
@@ -355,12 +355,12 @@
     "topic": "Change of State",
     "question": "During melting, the temperature of a pure substance remains constant because the heat supplied is used to",
     "options": [
+      "increase the kinetic energy of the molecules",
       "overcome the forces between the molecules",
       "raise the temperature of the solid",
-      "increase the kinetic energy of the molecules",
       "expand the solid"
     ],
-    "answer": 0,
+    "answer": 1,
     "explanation": "At the melting point the heat (latent heat) breaks the bonds holding the molecules in the solid lattice, so temperature does not rise until melting is complete."
   },
   {
@@ -368,12 +368,12 @@
     "topic": "Thermal Expansion",
     "question": "A metal rod of length 2 m expands by 0.002 m when its temperature rises by 50 K. Calculate its linear expansivity.",
     "options": [
-      "2 x 10^-5 /K",
       "4 x 10^-5 /K",
+      "2 x 10^-5 /K",
       "1 x 10^-5 /K",
       "2 x 10^-4 /K"
     ],
-    "answer": 0,
+    "answer": 1,
     "explanation": "alpha = delta L/(L x delta T) = 0.002/(2 x 50) = 0.002/100 = 2 x 10^-5 /K."
   },
   {
@@ -382,9 +382,9 @@
     "question": "Why are gaps left between rails on a railway track?",
     "options": [
       "To allow for expansion on hot days",
-      "To reduce friction",
+      "To make the track lighter",
       "To allow rain water to drain",
-      "To make the track lighter"
+      "To reduce friction"
     ],
     "answer": 0,
     "explanation": "The rails expand when hot; gaps give them room to expand without buckling."
@@ -395,9 +395,9 @@
     "question": "A gas at constant temperature has a volume of 4 m^3 at a pressure of 100 kPa. What is its volume at a pressure of 200 kPa?",
     "options": [
       "2 m^3",
-      "8 m^3",
+      "4 m^3",
       "1 m^3",
-      "4 m^3"
+      "8 m^3"
     ],
     "answer": 0,
     "explanation": "By Boyle's law P1V1 = P2V2, so V2 = 100 x 4 / 200 = 2 m^3."
@@ -407,12 +407,12 @@
     "topic": "Gas Laws",
     "question": "The absolute zero of temperature is",
     "options": [
-      "-273 degrees C",
       "0 degrees C",
+      "-273 degrees C",
       "273 degrees C",
       "-100 degrees C"
     ],
-    "answer": 0,
+    "answer": 1,
     "explanation": "Absolute zero is 0 K, which is -273 degrees C."
   },
   {
@@ -420,12 +420,12 @@
     "topic": "Vapours",
     "question": "A vapour is said to be saturated when it is in",
     "options": [
-      "dynamic equilibrium with its liquid",
       "contact with air only",
+      "dynamic equilibrium with its liquid",
       "a sealed container at high pressure",
       "a vacuum"
     ],
-    "answer": 0,
+    "answer": 1,
     "explanation": "A saturated vapour is in dynamic equilibrium with its liquid: as many molecules leave the liquid as return to it."
   },
   {
@@ -433,12 +433,12 @@
     "topic": "Vapours",
     "question": "Relative humidity is defined as the ratio of the",
     "options": [
-      "saturated vapour pressure at the dew point to the saturated vapour pressure at the air temperature",
       "vapour pressure to the atmospheric pressure",
       "dew point to the air temperature",
+      "saturated vapour pressure at the dew point to the saturated vapour pressure at the air temperature",
       "mass of water vapour to the mass of dry air"
     ],
-    "answer": 0,
+    "answer": 2,
     "explanation": "Relative humidity = (S.V.P. at dew point / S.V.P. at air temperature) x 100%."
   },
   {
@@ -446,12 +446,12 @@
     "topic": "Structure of Matter and Kinetic Theory",
     "question": "Brownian motion provides evidence for the",
     "options": [
-      "kinetic theory of matter",
       "wave theory of light",
+      "kinetic theory of matter",
       "existence of electrons",
       "law of conservation of energy"
     ],
-    "answer": 0,
+    "answer": 1,
     "explanation": "The random motion of smoke particles in air (Brownian motion) is caused by collisions with invisible air molecules, supporting the kinetic theory."
   },
   {
@@ -459,12 +459,12 @@
     "topic": "Structure of Matter and Kinetic Theory",
     "question": "Which of the following is a correct assumption of the kinetic theory of gases?",
     "options": [
-      "Gas molecules move randomly and collide elastically",
       "Gas molecules are at rest at all temperatures",
       "Gas molecules attract each other strongly",
+      "Gas molecules move randomly and collide elastically",
       "The volume of gas molecules is large compared with the container"
     ],
-    "answer": 0,
+    "answer": 2,
     "explanation": "Kinetic theory assumes molecules move randomly in straight lines and collide elastically with each other and the walls."
   },
   {
@@ -472,12 +472,12 @@
     "topic": "Heat Transfer",
     "question": "Heat is transferred through a vacuum by",
     "options": [
-      "radiation",
-      "conduction",
       "convection",
+      "conduction",
+      "radiation",
       "evaporation"
     ],
-    "answer": 0,
+    "answer": 2,
     "explanation": "Radiation needs no material medium, so it can cross a vacuum; conduction and convection need matter."
   },
   {
@@ -485,12 +485,12 @@
     "topic": "Heat Transfer",
     "question": "A black surface, compared with a shiny surface at the same temperature, is a",
     "options": [
+      "worse absorber but better emitter",
       "better absorber and better emitter of radiation",
       "better absorber but worse emitter",
-      "worse absorber but better emitter",
       "worse absorber and worse emitter"
     ],
-    "answer": 0,
+    "answer": 1,
     "explanation": "A dull black surface is both a good absorber and a good emitter of thermal radiation; a shiny surface is poor at both."
   },
   {
@@ -498,12 +498,12 @@
     "topic": "Waves",
     "question": "A wave has a frequency of 50 Hz and a wavelength of 6 m. Calculate its speed.",
     "options": [
-      "300 m/s",
       "56 m/s",
+      "300 m/s",
       "44 m/s",
       "8.3 m/s"
     ],
-    "answer": 0,
+    "answer": 1,
     "explanation": "v = f lambda = 50 x 6 = 300 m/s."
   },
   {
@@ -511,12 +511,12 @@
     "topic": "Waves",
     "question": "Which of the following is a longitudinal wave?",
     "options": [
-      "Sound wave",
       "Light wave",
       "Water wave on the surface",
+      "Sound wave",
       "Radio wave"
     ],
-    "answer": 0,
+    "answer": 2,
     "explanation": "In a sound wave the particles vibrate parallel to the direction of travel, so it is longitudinal. Light and radio waves are transverse."
   },
   {
@@ -524,12 +524,12 @@
     "topic": "Propagation of Sound Waves",
     "question": "Sound travels fastest in",
     "options": [
+      "a vacuum",
       "solids",
-      "liquids",
       "gases",
-      "a vacuum"
+      "liquids"
     ],
-    "answer": 0,
+    "answer": 1,
     "explanation": "Sound needs a material medium and travels fastest in solids, where particles are closest together, then liquids, then gases; it cannot travel in a vacuum."
   },
   {
@@ -537,12 +537,12 @@
     "topic": "Propagation of Sound Waves",
     "question": "An echo is heard 2 s after a sound is made. If the speed of sound in air is 340 m/s, how far away is the reflecting surface?",
     "options": [
+      "85 m",
       "340 m",
-      "680 m",
       "170 m",
-      "85 m"
+      "680 m"
     ],
-    "answer": 0,
+    "answer": 1,
     "explanation": "The sound travels to the surface and back: 2d = v t = 340 x 2 = 680, so d = 340 m."
   },
   {
@@ -589,12 +589,12 @@
     "topic": "Light Energy",
     "question": "A solar eclipse occurs when the",
     "options": [
-      "Moon comes between the Sun and the Earth",
       "Earth comes between the Sun and the Moon",
+      "Moon comes between the Sun and the Earth",
       "Sun comes between the Earth and the Moon",
       "Moon is in the Earth's shadow at night"
     ],
-    "answer": 0,
+    "answer": 1,
     "explanation": "A solar eclipse happens when the Moon passes between the Sun and the Earth, casting its shadow on the Earth."
   },
   {
@@ -602,12 +602,12 @@
     "topic": "Reflection of Light at Plane and Curved Surfaces",
     "question": "A ray of light strikes a plane mirror at an angle of incidence of 30 degrees. What is the angle of reflection?",
     "options": [
+      "15 degrees",
       "30 degrees",
-      "60 degrees",
       "90 degrees",
-      "15 degrees"
+      "60 degrees"
     ],
-    "answer": 0,
+    "answer": 1,
     "explanation": "By the law of reflection, angle of reflection = angle of incidence = 30 degrees."
   },
   {
@@ -615,12 +615,12 @@
     "topic": "Reflection of Light at Plane and Curved Surfaces",
     "question": "An object is placed 10 cm in front of a concave mirror of focal length 5 cm. Find the image distance.",
     "options": [
-      "10 cm",
-      "5 cm",
       "20 cm",
+      "5 cm",
+      "10 cm",
       "15 cm"
     ],
-    "answer": 0,
+    "answer": 2,
     "explanation": "1/f = 1/u + 1/v, so 1/5 = 1/10 + 1/v, giving 1/v = 1/10 and v = 10 cm."
   },
   {
@@ -628,12 +628,12 @@
     "topic": "Refraction of Light Through Plane and Curved Surfaces",
     "question": "A ray of light passes from air into glass with an angle of incidence of 60 degrees and an angle of refraction of 35 degrees. Find the refractive index of the glass.",
     "options": [
+      "1.73",
       "1.51",
-      "1.22",
       "0.66",
-      "1.73"
+      "1.22"
     ],
-    "answer": 0,
+    "answer": 1,
     "explanation": "n = sin i / sin r = sin 60 / sin 35 = 0.866/0.574 = 1.51."
   },
   {
@@ -642,8 +642,8 @@
     "question": "The critical angle for a medium is 42 degrees. What is the refractive index of the medium?",
     "options": [
       "1.49",
-      "0.67",
       "1.42",
+      "0.67",
       "2.00"
     ],
     "answer": 0,
@@ -667,12 +667,12 @@
     "topic": "Optical Instruments",
     "question": "Short sight (myopia) is corrected with a",
     "options": [
-      "concave (diverging) lens",
-      "convex (converging) lens",
       "cylindrical lens",
-      "plane mirror"
+      "plane mirror",
+      "convex (converging) lens",
+      "concave (diverging) lens"
     ],
-    "answer": 0,
+    "answer": 3,
     "explanation": "In myopia the image forms in front of the retina; a concave lens diverges the rays so the image forms on the retina."
   },
   {
@@ -680,12 +680,12 @@
     "topic": "Dispersion of Light and Colours",
     "question": "Dispersion of white light by a glass prism occurs because",
     "options": [
-      "different colours have different speeds in glass",
+      "glass is opaque to white light",
       "white light is absorbed by the glass",
-      "the prism reflects different colours",
-      "glass is opaque to white light"
+      "different colours have different speeds in glass",
+      "the prism reflects different colours"
     ],
-    "answer": 0,
+    "answer": 2,
     "explanation": "Each colour travels at a slightly different speed in glass, so each is refracted by a different amount and the colours separate."
   },
   {
@@ -693,12 +693,12 @@
     "topic": "Dispersion of Light and Colours",
     "question": "Which of the following is a component of the electromagnetic spectrum with the longest wavelength?",
     "options": [
-      "Radio waves",
       "Infrared radiation",
+      "Radio waves",
       "Ultraviolet radiation",
       "X-rays"
     ],
-    "answer": 0,
+    "answer": 1,
     "explanation": "Radio waves have the longest wavelength (and lowest frequency) in the electromagnetic spectrum."
   },
   {
@@ -719,12 +719,12 @@
     "topic": "Electrostatics",
     "question": "The electric field intensity at a point is defined as the",
     "options": [
-      "force per unit positive charge at the point",
+      "potential difference per unit distance",
       "work done per unit charge",
       "charge per unit area",
-      "potential difference per unit distance"
+      "force per unit positive charge at the point"
     ],
-    "answer": 0,
+    "answer": 3,
     "explanation": "Electric field intensity E = F/q, the force experienced by a unit positive charge placed at the point."
   },
   {
@@ -732,12 +732,12 @@
     "topic": "Capacitors",
     "question": "A capacitor of capacitance 10 microF is charged to a potential difference of 20 V. Calculate the charge stored.",
     "options": [
-      "200 microC",
       "2 microC",
+      "2000 microC",
       "0.5 microC",
-      "2000 microC"
+      "200 microC"
     ],
-    "answer": 0,
+    "answer": 3,
     "explanation": "Q = CV = 10 x 20 = 200 microC."
   },
   {
@@ -745,12 +745,12 @@
     "topic": "Capacitors",
     "question": "Two capacitors of 2 microF and 3 microF are connected in parallel. Find the total capacitance.",
     "options": [
-      "5 microF",
       "1.2 microF",
+      "5 microF",
       "6 microF",
       "0.6 microF"
     ],
-    "answer": 0,
+    "answer": 1,
     "explanation": "In parallel, capacitances add: C = 2 + 3 = 5 microF."
   },
   {
@@ -758,12 +758,12 @@
     "topic": "Electric Cells",
     "question": "Local action in a simple voltaic cell is caused by",
     "options": [
-      "impurities in the zinc plate",
-      "hydrogen bubbles on the copper plate",
       "the acid being too concentrated",
+      "hydrogen bubbles on the copper plate",
+      "impurities in the zinc plate",
       "the plates being too close together"
     ],
-    "answer": 0,
+    "answer": 2,
     "explanation": "Impurities in the zinc set up tiny local cells on the plate, wasting the zinc; this defect is called local action."
   },
   {
@@ -772,8 +772,8 @@
     "question": "The Daniell cell is an improvement on the simple voltaic cell because it",
     "options": [
       "reduces polarisation",
-      "increases local action",
       "uses only one liquid",
+      "increases local action",
       "has no e.m.f."
     ],
     "answer": 0,
@@ -784,12 +784,12 @@
     "topic": "Current Electricity",
     "question": "Calculate the current through a resistor of 10 ohms when a potential difference of 20 V is applied across it.",
     "options": [
-      "2 A",
-      "0.5 A",
       "200 A",
-      "10 A"
+      "2 A",
+      "10 A",
+      "0.5 A"
     ],
-    "answer": 0,
+    "answer": 1,
     "explanation": "By Ohm's law, I = V/R = 20/10 = 2 A."
   },
   {
@@ -797,12 +797,12 @@
     "topic": "Current Electricity",
     "question": "Two resistors of 4 ohms and 6 ohms are connected in series. Find the total resistance.",
     "options": [
-      "10 ohms",
       "2.4 ohms",
       "24 ohms",
+      "10 ohms",
       "1 ohm"
     ],
-    "answer": 0,
+    "answer": 2,
     "explanation": "In series, resistances add: R = 4 + 6 = 10 ohms."
   },
   {
@@ -823,12 +823,12 @@
     "topic": "Electrical Energy and Power",
     "question": "An electric heater rated 1000 W is used for 2 hours. How many kilowatt-hours of energy does it consume?",
     "options": [
-      "2 kWh",
+      "20 kWh",
       "0.5 kWh",
       "2000 kWh",
-      "20 kWh"
+      "2 kWh"
     ],
-    "answer": 0,
+    "answer": 3,
     "explanation": "Energy = power x time = 1 kW x 2 h = 2 kWh."
   },
   {
@@ -836,12 +836,12 @@
     "topic": "Magnets and Magnetic Fields",
     "question": "Which material is best for making a permanent magnet?",
     "options": [
-      "Steel",
-      "Soft iron",
       "Copper",
+      "Soft iron",
+      "Steel",
       "Aluminium"
     ],
-    "answer": 0,
+    "answer": 2,
     "explanation": "Steel retains its magnetism well, so it is used for permanent magnets; soft iron loses its magnetism easily and is used for temporary magnets."
   },
   {
@@ -849,12 +849,12 @@
     "topic": "Magnets and Magnetic Fields",
     "question": "The angle of dip at the magnetic equator is",
     "options": [
-      "0 degrees",
       "90 degrees",
+      "0 degrees",
       "45 degrees",
       "180 degrees"
     ],
-    "answer": 0,
+    "answer": 1,
     "explanation": "At the magnetic equator the Earth's magnetic field is horizontal, so the angle of dip is 0 degrees."
   },
   {
@@ -862,12 +862,12 @@
     "topic": "Force on a Current-Carrying Conductor in a Magnetic Field",
     "question": "A straight conductor of length 0.5 m carries a current of 4 A at right angles to a magnetic field of flux density 0.2 T. Calculate the force on the conductor.",
     "options": [
-      "0.4 N",
-      "0.1 N",
       "1.6 N",
+      "0.1 N",
+      "0.4 N",
       "4 N"
     ],
-    "answer": 0,
+    "answer": 2,
     "explanation": "F = B I L = 0.2 x 4 x 0.5 = 0.4 N."
   },
   {
@@ -875,12 +875,12 @@
     "topic": "Force on a Current-Carrying Conductor in a Magnetic Field",
     "question": "A galvanometer is converted to an ammeter by connecting a",
     "options": [
+      "high resistance in parallel with it",
       "low resistance (shunt) in parallel with it",
-      "high resistance in series with it",
       "low resistance in series with it",
-      "high resistance in parallel with it"
+      "high resistance in series with it"
     ],
-    "answer": 0,
+    "answer": 1,
     "explanation": "A low-resistance shunt in parallel carries most of the current, so the galvanometer measures only a small fraction and the combination reads large currents."
   },
   {
@@ -888,12 +888,12 @@
     "topic": "Electromagnetic Induction",
     "question": "A transformer has 100 turns in its primary coil and 500 turns in its secondary coil. If the primary voltage is 20 V, find the secondary voltage.",
     "options": [
-      "100 V",
       "4 V",
+      "100 V",
       "25 V",
       "500 V"
     ],
-    "answer": 0,
+    "answer": 1,
     "explanation": "Vs/Vp = Ns/Np, so Vs = 20 x 500/100 = 100 V."
   },
   {
@@ -914,12 +914,12 @@
     "topic": "Simple A.C. Circuits",
     "question": "The r.m.s. value of an alternating voltage with peak value 220 V is about",
     "options": [
-      "156 V",
+      "110 V",
       "220 V",
       "311 V",
-      "110 V"
+      "156 V"
     ],
-    "answer": 0,
+    "answer": 3,
     "explanation": "Vrms = Vpeak/sqrt(2) = 220/1.414 = 156 V."
   },
   {
@@ -927,12 +927,12 @@
     "topic": "Simple A.C. Circuits",
     "question": "In a series R-L-C circuit at resonance, the impedance is",
     "options": [
-      "equal to the resistance",
       "zero",
       "infinite",
+      "equal to the resistance",
       "equal to the inductive reactance"
     ],
-    "answer": 0,
+    "answer": 2,
     "explanation": "At resonance XL = XC, so they cancel and the impedance is a minimum, equal to R."
   },
   {
@@ -953,12 +953,12 @@
     "topic": "Conduction of Electricity Through Liquids and Gases",
     "question": "Which of the following is an electrolyte?",
     "options": [
-      "Dilute sulfuric acid",
       "Pure water",
       "Kerosene",
+      "Dilute sulfuric acid",
       "Benzene"
     ],
-    "answer": 0,
+    "answer": 2,
     "explanation": "Dilute sulfuric acid contains free ions and conducts electricity, so it is an electrolyte; pure water, kerosene and benzene are poor conductors."
   },
   {
@@ -966,12 +966,12 @@
     "topic": "Elementary Modern Physics",
     "question": "The half-life of a radioactive sample is 5 days. What fraction of the original sample remains after 15 days?",
     "options": [
-      "1/8",
+      "1/15",
       "1/3",
       "1/5",
-      "1/15"
+      "1/8"
     ],
-    "answer": 0,
+    "answer": 3,
     "explanation": "15 days is 3 half-lives, so the fraction remaining is (1/2)^3 = 1/8."
   },
   {
@@ -979,12 +979,12 @@
     "topic": "Elementary Modern Physics",
     "question": "In the photoelectric effect, increasing the intensity of the incident light (at fixed frequency) increases the",
     "options": [
-      "number of photoelectrons emitted per second",
       "maximum kinetic energy of the photoelectrons",
       "stopping potential",
+      "number of photoelectrons emitted per second",
       "work function of the metal"
     ],
-    "answer": 0,
+    "answer": 2,
     "explanation": "Higher intensity means more photons per second, so more photoelectrons are emitted per second; the maximum kinetic energy depends on frequency, not intensity."
   },
   {
@@ -992,12 +992,12 @@
     "topic": "Introductory Electronics",
     "question": "A p-type semiconductor is formed by doping a pure semiconductor with an impurity having",
     "options": [
-      "three valence electrons",
-      "five valence electrons",
       "four valence electrons",
+      "five valence electrons",
+      "three valence electrons",
       "one valence electron"
     ],
-    "answer": 0,
+    "answer": 2,
     "explanation": "A trivalent impurity (three valence electrons) creates holes, which are the majority carriers in a p-type semiconductor."
   },
   {
@@ -1018,12 +1018,12 @@
     "topic": "Introduction to Fibre Optics and Lasers",
     "question": "Light travels through an optical fibre by",
     "options": [
-      "total internal reflection",
+      "scattering",
       "refraction only",
       "diffraction",
-      "scattering"
+      "total internal reflection"
     ],
-    "answer": 0,
+    "answer": 3,
     "explanation": "Light entering the fibre at a suitable angle is repeatedly totally internally reflected at the core-cladding boundary and so travels along the fibre."
   },
   {
@@ -1031,21 +1031,21 @@
     "topic": "Introduction to Fibre Optics and Lasers",
     "question": "Which of the following is a property of laser light?",
     "options": [
-      "It is coherent and monochromatic",
       "It is incoherent and spreads widely",
+      "It is coherent and monochromatic",
       "It has many wavelengths mixed together",
       "It cannot travel in a straight line"
     ],
-    "answer": 0,
+    "answer": 1,
     "explanation": "Laser light is coherent (waves in phase) and monochromatic (a single wavelength), and travels as a narrow beam."
   },
   {
-    "answer": 0,
+    "answer": 1,
     "explanation": "Q = It = 0.5 x 20 = 10 C.",
     "id": "phy-081",
     "options": [
-      "10 C",
       "40 C",
+      "10 C",
       "0.025 C",
       "5 C"
     ],
@@ -1053,14 +1053,14 @@
     "topic": "Current Electricity"
   },
   {
-    "answer": 1,
+    "answer": 3,
     "explanation": "By Ohm's law, V = IR = 3 x 8 = 24 V.",
     "id": "phy-082",
     "options": [
       "11 V",
-      "24 V",
       "5 V",
-      "2.7 V"
+      "2.7 V",
+      "24 V"
     ],
     "question": "A wire of resistance 8 ohms carries a current of 3 A. Calculate the potential difference across it.",
     "topic": "Current Electricity"
@@ -1079,14 +1079,14 @@
     "topic": "Current Electricity"
   },
   {
-    "answer": 3,
+    "answer": 0,
     "explanation": "Resistance depends on length, cross-sectional area, material and temperature; for an ohmic conductor it does not depend on the applied potential difference.",
     "id": "phy-084",
     "options": [
-      "the length of the wire",
+      "the potential difference across it",
       "the cross-sectional area",
-      "the temperature",
-      "the potential difference across it"
+      "the length of the wire",
+      "the temperature"
     ],
     "question": "The resistance of a metallic wire does NOT depend on",
     "topic": "Current Electricity"
@@ -1105,53 +1105,53 @@
     "topic": "Current Electricity"
   },
   {
-    "answer": 1,
+    "answer": 2,
     "explanation": "V = E - Ir = 2 - (2 x 0.5) = 1 V.",
     "id": "phy-086",
     "options": [
+      "3 V",
       "2 V",
       "1 V",
-      "3 V",
       "0.5 V"
     ],
     "question": "A cell of e.m.f. 2 V and internal resistance 0.5 ohm supplies a current of 2 A to an external resistor. Calculate the terminal potential difference.",
     "topic": "Electric Cells"
   },
   {
-    "answer": 2,
+    "answer": 3,
     "explanation": "Hydrogen bubbles collect on the copper plate, insulating it and reducing the current; this defect is called polarisation.",
     "id": "phy-087",
     "options": [
       "impurities in the zinc plate",
       "the acid being too weak",
-      "hydrogen bubbles on the copper plate",
-      "the plates touching each other"
+      "the plates touching each other",
+      "hydrogen bubbles on the copper plate"
     ],
     "question": "Polarisation in a simple voltaic cell is caused by",
     "topic": "Electric Cells"
   },
   {
-    "answer": 3,
+    "answer": 0,
     "explanation": "The e.m.f. is the potential difference across the terminals when no current is being drawn (open circuit).",
     "id": "phy-088",
     "options": [
+      "potential difference across its terminals on open circuit",
       "current it delivers to a circuit",
-      "potential difference when it is short-circuited",
       "resistance of the electrolyte",
-      "potential difference across its terminals on open circuit"
+      "potential difference when it is short-circuited"
     ],
     "question": "The e.m.f. of a cell is defined as the",
     "topic": "Electric Cells"
   },
   {
-    "answer": 0,
+    "answer": 3,
     "explanation": "I = E/(R + r) = 12/(4 + 2) = 12/6 = 2 A.",
     "id": "phy-089",
     "options": [
-      "2 A",
-      "3 A",
       "6 A",
-      "0.5 A"
+      "3 A",
+      "0.5 A",
+      "2 A"
     ],
     "question": "A battery of e.m.f. 12 V and internal resistance 2 ohms is connected to a 4 ohm resistor. Find the current in the circuit.",
     "topic": "Electric Cells"
@@ -1170,38 +1170,38 @@
     "topic": "Electric Cells"
   },
   {
-    "answer": 2,
+    "answer": 0,
     "explanation": "Q = CV = 5 x 10 = 50 microC.",
     "id": "phy-091",
     "options": [
-      "0.5 microC",
-      "2 microC",
       "50 microC",
+      "2 microC",
+      "0.5 microC",
       "500 microC"
     ],
     "question": "A capacitor of 5 microF is charged to a potential difference of 10 V. Calculate the charge stored.",
     "topic": "Capacitors"
   },
   {
-    "answer": 3,
+    "answer": 2,
     "explanation": "In series, 1/C = 1/4 + 1/4 = 1/2, so C = 2 microF.",
     "id": "phy-092",
     "options": [
       "8 microF",
       "16 microF",
-      "1 microF",
-      "2 microF"
+      "2 microF",
+      "1 microF"
     ],
     "question": "Two capacitors of 4 microF and 4 microF are connected in series. Find the total capacitance.",
     "topic": "Capacitors"
   },
   {
-    "answer": 0,
+    "answer": 1,
     "explanation": "E = 1/2 C V^2 = 0.5 x 20 x 10^-6 x 100 = 1 x 10^-3 J.",
     "id": "phy-093",
     "options": [
-      "1 x 10^-3 J",
       "2 x 10^-3 J",
+      "1 x 10^-3 J",
       "1 x 10^-2 J",
       "1 x 10^-4 J"
     ],
@@ -1209,40 +1209,40 @@
     "topic": "Capacitors"
   },
   {
-    "answer": 1,
+    "answer": 2,
     "explanation": "C = epsilon A/d, so a larger plate area A gives a larger capacitance.",
     "id": "phy-094",
     "options": [
       "Increasing the distance between the plates",
-      "Increasing the area of the plates",
       "Decreasing the area of the plates",
+      "Increasing the area of the plates",
       "Reducing the dielectric constant"
     ],
     "question": "Which change increases the capacitance of a parallel plate capacitor?",
     "topic": "Capacitors"
   },
   {
-    "answer": 2,
+    "answer": 0,
     "explanation": "In series the total capacitance is 2 microF (1/C = 1/6 + 1/3), so the charge is Q = CV = 2 x 9 = 18 microC, the same on each capacitor.",
     "id": "phy-095",
     "options": [
-      "54 microC",
-      "27 microC",
       "18 microC",
+      "27 microC",
+      "54 microC",
       "6 microC"
     ],
     "question": "A 6 microF capacitor and a 3 microF capacitor are connected in series across a 9 V supply. Calculate the charge on the 6 microF capacitor.",
     "topic": "Capacitors"
   },
   {
-    "answer": 3,
+    "answer": 0,
     "explanation": "From Hooke's law, F = ke = 200 x 0.05 = 10 N.",
     "id": "phy-096",
     "options": [
-      "4 N",
+      "10 N",
       "1000 N",
       "40 N",
-      "10 N"
+      "4 N"
     ],
     "question": "A spring of force constant 200 N/m is stretched by 0.05 m. Calculate the force that stretches it.",
     "topic": "Elasticity"
@@ -1261,14 +1261,14 @@
     "topic": "Elasticity"
   },
   {
-    "answer": 1,
+    "answer": 3,
     "explanation": "e = FL/(AE) = (80 x 4)/(2 x 10^-6 x 2 x 10^11) = 320/400000 = 8 x 10^-4 m = 0.8 mm.",
     "id": "phy-098",
     "options": [
       "0.4 mm",
-      "0.8 mm",
+      "8 mm",
       "1.6 mm",
-      "8 mm"
+      "0.8 mm"
     ],
     "question": "A wire of length 4 m and cross-sectional area 2 x 10^-6 m^2 is stretched by a force of 80 N. If Young's modulus of the material is 2 x 10^11 N/m^2, calculate the extension of the wire.",
     "topic": "Elasticity"
@@ -1287,14 +1287,14 @@
     "topic": "Elasticity"
   },
   {
-    "answer": 3,
+    "answer": 2,
     "explanation": "k = F/e = 20/0.04 = 500 N/m, so F = ke = 500 x 0.1 = 50 N.",
     "id": "phy-100",
     "options": [
-      "30 N",
-      "40 N",
       "80 N",
-      "50 N"
+      "40 N",
+      "50 N",
+      "30 N"
     ],
     "question": "A force of 20 N produces an extension of 0.04 m in a spring. What force produces an extension of 0.1 m in the same spring?",
     "topic": "Elasticity"
@@ -1313,51 +1313,51 @@
     "topic": "Change of State"
   },
   {
-    "answer": 1,
+    "answer": 3,
     "explanation": "A liquid boils when its saturated vapour pressure equals the pressure above it, so a lower pressure means a lower boiling point.",
     "id": "phy-102",
     "options": [
       "atmospheric pressure increases",
-      "atmospheric pressure decreases",
       "water is pure",
-      "container is covered"
+      "container is covered",
+      "atmospheric pressure decreases"
     ],
     "question": "The boiling point of water decreases when the",
     "topic": "Change of State"
   },
   {
-    "answer": 2,
+    "answer": 1,
     "explanation": "Q = mL = 0.1 x 3.36 x 10^5 = 3.36 x 10^4 J.",
     "id": "phy-103",
     "options": [
       "3.36 x 10^3 J",
-      "3.36 x 10^6 J",
       "3.36 x 10^4 J",
+      "3.36 x 10^6 J",
       "3.36 x 10^5 J"
     ],
     "question": "A block of ice of mass 0.1 kg at 0 degrees C is melted completely. How much heat is needed? Specific latent heat of fusion of ice = 3.36 x 10^5 J/kg.",
     "topic": "Change of State"
   },
   {
-    "answer": 3,
+    "answer": 0,
     "explanation": "Evaporation happens at the surface of a liquid at any temperature, unlike boiling, which happens at one fixed temperature.",
     "id": "phy-104",
     "options": [
-      "only at the boiling point",
+      "at all temperatures",
       "only at 0 degrees C",
-      "only in a vacuum",
-      "at all temperatures"
+      "only at the boiling point",
+      "only in a vacuum"
     ],
     "question": "Evaporation takes place",
     "topic": "Change of State"
   },
   {
-    "answer": 0,
+    "answer": 1,
     "explanation": "Evaporation takes latent heat from the surroundings, producing a cooling effect; condensation and freezing release heat.",
     "id": "phy-105",
     "options": [
-      "Evaporation",
       "Condensation",
+      "Evaporation",
       "Freezing",
       "Sublimation of a solid into a gas in a closed vessel"
     ],
@@ -1365,27 +1365,27 @@
     "topic": "Change of State"
   },
   {
-    "answer": 1,
+    "answer": 2,
     "explanation": "Wavelength = v/f = 340/170 = 2 m.",
     "id": "phy-106",
     "options": [
+      "57800 m",
       "0.5 m",
       "2 m",
-      "57800 m",
       "510 m"
     ],
     "question": "The speed of sound in air is 340 m/s. A sound of frequency 170 Hz has a wavelength of",
     "topic": "Propagation of Sound Waves"
   },
   {
-    "answer": 2,
+    "answer": 3,
     "explanation": "Sound is a mechanical wave: it needs particles of a medium to vibrate, and a vacuum has none.",
     "id": "phy-107",
     "options": [
       "it travels too fast",
       "it is absorbed by glass",
-      "there are no particles to vibrate",
-      "its frequency is too low"
+      "its frequency is too low",
+      "there are no particles to vibrate"
     ],
     "question": "Sound cannot travel through a vacuum because",
     "topic": "Propagation of Sound Waves"
@@ -1404,25 +1404,25 @@
     "topic": "Propagation of Sound Waves"
   },
   {
-    "answer": 0,
+    "answer": 3,
     "explanation": "The speed of sound in a gas rises with temperature; at constant temperature it does not change with pressure.",
     "id": "phy-109",
     "options": [
-      "temperature rises",
-      "pressure falls at constant temperature",
       "density increases at constant temperature",
-      "air becomes still"
+      "pressure falls at constant temperature",
+      "air becomes still",
+      "temperature rises"
     ],
     "question": "The speed of sound in air increases when the",
     "topic": "Propagation of Sound Waves"
   },
   {
-    "answer": 1,
+    "answer": 0,
     "explanation": "Wavelength = v/f = 1500/500 = 3 m.",
     "id": "phy-110",
     "options": [
-      "0.33 m",
       "3 m",
+      "0.33 m",
       "750 m",
       "30 m"
     ],
@@ -1443,25 +1443,25 @@
     "topic": "Characteristics of Sound Waves"
   },
   {
-    "answer": 3,
+    "answer": 1,
     "explanation": "Period T = 1/f = 1/440 = 2.27 x 10^-3 s.",
     "id": "phy-112",
     "options": [
       "440 s",
+      "2.27 x 10^-3 s",
       "0.44 s",
-      "2.27 s",
-      "2.27 x 10^-3 s"
+      "2.27 s"
     ],
     "question": "A note of frequency 440 Hz is sounded. Calculate its period.",
     "topic": "Characteristics of Sound Waves"
   },
   {
-    "answer": 0,
+    "answer": 1,
     "explanation": "For a closed pipe the first overtone is the third harmonic, whose wavelength is 4L/3 = (4 x 0.25)/3 = 0.33 m.",
     "id": "phy-113",
     "options": [
-      "0.33 m",
       "1 m",
+      "0.33 m",
       "0.5 m",
       "0.75 m"
     ],
@@ -1469,13 +1469,13 @@
     "topic": "Characteristics of Sound Waves"
   },
   {
-    "answer": 1,
+    "answer": 2,
     "explanation": "Beat frequency = difference of the two frequencies = 260 - 256 = 4 Hz.",
     "id": "phy-114",
     "options": [
       "516 Hz",
-      "4 Hz",
       "2 Hz",
+      "4 Hz",
       "8 Hz"
     ],
     "question": "Two notes of frequencies 256 Hz and 260 Hz are sounded together. Calculate the beat frequency.",
@@ -1508,64 +1508,64 @@
     "topic": "Dispersion of Light and Colours"
   },
   {
-    "answer": 0,
+    "answer": 3,
     "explanation": "v = c/n = (3 x 10^8)/1.5 = 2 x 10^8 m/s.",
     "id": "phy-117",
     "options": [
-      "2 x 10^8 m/s",
-      "4.5 x 10^8 m/s",
       "1.5 x 10^8 m/s",
-      "3 x 10^8 m/s"
+      "4.5 x 10^8 m/s",
+      "3 x 10^8 m/s",
+      "2 x 10^8 m/s"
     ],
     "question": "The speed of light in a medium of refractive index 1.5 is about",
     "topic": "Dispersion of Light and Colours"
   },
   {
-    "answer": 1,
+    "answer": 2,
     "explanation": "Sunlight is dispersed into its colours as it enters a raindrop, totally internally reflected at the back of the drop, and dispersed again as it leaves.",
     "id": "phy-118",
     "options": [
       "reflection only",
-      "dispersion and total internal reflection in raindrops",
       "diffraction by clouds",
+      "dispersion and total internal reflection in raindrops",
       "scattering by dust"
     ],
     "question": "A rainbow is formed by",
     "topic": "Dispersion of Light and Colours"
   },
   {
-    "answer": 2,
+    "answer": 0,
     "explanation": "The primary colours of light are red, green and blue; yellow is a secondary colour made by mixing red and green light.",
     "id": "phy-119",
     "options": [
-      "Red",
-      "Green",
       "Yellow",
+      "Green",
+      "Red",
       "Blue"
     ],
     "question": "Which of the following is NOT a primary colour of light?",
     "topic": "Dispersion of Light and Colours"
   },
   {
-    "answer": 3,
+    "answer": 1,
     "explanation": "f = c/lambda = (3 x 10^8)/(700 x 10^-9) = 4.3 x 10^14 Hz.",
     "id": "phy-120",
     "options": [
-      "2.1 x 10^14 Hz",
       "4.3 x 10^15 Hz",
+      "4.3 x 10^14 Hz",
       "2.3 x 10^-7 Hz",
-      "4.3 x 10^14 Hz"
+      "2.1 x 10^14 Hz"
     ],
     "question": "The wavelength of red light in a vacuum is about 700 nm. Calculate its frequency.",
     "topic": "Dispersion of Light and Colours"
   },
   {
-    "answer": 0,
+    "answer": 1,
     "explanation": "At the cathode, positive ions gain electrons and are discharged; gaining electrons is reduction.",
     "id": "phy-121",
     "options": [
-      "reduction takes place",
       "oxidation takes place",
+      "reduction takes place",
       "a gas is always evolved",
       "the anode dissolves"
     ],
@@ -1573,14 +1573,14 @@
     "topic": "Conduction of Electricity Through Liquids and Gases"
   },
   {
-    "answer": 1,
+    "answer": 3,
     "explanation": "Q = It = 2 x (5 x 60) = 2 x 300 = 600 C.",
     "id": "phy-122",
     "options": [
       "10 C",
-      "600 C",
       "150 C",
-      "60 C"
+      "60 C",
+      "600 C"
     ],
     "question": "A current of 2 A flows through an electrolyte for 5 minutes. Calculate the quantity of charge passed.",
     "topic": "Conduction of Electricity Through Liquids and Gases"
@@ -1599,27 +1599,27 @@
     "topic": "Conduction of Electricity Through Liquids and Gases"
   },
   {
-    "answer": 3,
+    "answer": 0,
     "explanation": "The electrochemical equivalent is the mass of a substance liberated by 1 coulomb of charge passing through the electrolyte.",
     "id": "phy-124",
     "options": [
-      "a current of 1 A for 1 hour",
+      "the passage of 1 coulomb of charge",
       "a potential difference of 1 V for 1 second",
-      "a current of 10 A",
-      "the passage of 1 coulomb of charge"
+      "a current of 1 A for 1 hour",
+      "a current of 10 A"
     ],
     "question": "The electrochemical equivalent of a substance is the mass liberated by",
     "topic": "Conduction of Electricity Through Liquids and Gases"
   },
   {
-    "answer": 0,
+    "answer": 3,
     "explanation": "The high voltage ionises the gas, producing free electrons and ions that carry the current, and the discharge glows.",
     "id": "phy-125",
     "options": [
-      "it becomes ionised and conducts",
+      "it becomes a liquid",
       "it is heated to white heat",
       "it reacts with the electrodes",
-      "it becomes a liquid"
+      "it becomes ionised and conducts"
     ],
     "question": "A discharge tube glows when a high voltage is applied across it because the gas",
     "topic": "Conduction of Electricity Through Liquids and Gases"
@@ -1638,40 +1638,40 @@
     "topic": "Motion"
   },
   {
-    "answer": 2,
+    "answer": 3,
     "explanation": "Total distance = 120 + 60 = 180 km; total time = 2 + 1 = 3 h; average speed = 180/3 = 60 km/h.",
     "id": "phy-127",
     "options": [
       "90 km/h",
       "120 km/h",
-      "60 km/h",
-      "180 km/h"
+      "180 km/h",
+      "60 km/h"
     ],
     "question": "A train travels 120 km in 2 hours and then 60 km in 1 hour. Calculate its average speed.",
     "topic": "Motion"
   },
   {
-    "answer": 3,
+    "answer": 0,
     "explanation": "At the maximum height v = 0, so h = u^2/(2g) = 900/20 = 45 m.",
     "id": "phy-128",
     "options": [
+      "45 m",
       "90 m",
-      "60 m",
       "30 m",
-      "45 m"
+      "60 m"
     ],
     "question": "A ball is thrown vertically upward with a velocity of 30 m/s. Calculate the maximum height reached. Take g = 10 m/s^2.",
     "topic": "Motion"
   },
   {
-    "answer": 0,
+    "answer": 3,
     "explanation": "The gradient of a velocity-time graph is change in velocity over time, which is acceleration; the area under it is displacement.",
     "id": "phy-129",
     "options": [
-      "acceleration",
-      "displacement",
       "distance",
-      "speed"
+      "displacement",
+      "speed",
+      "acceleration"
     ],
     "question": "The slope of a velocity-time graph gives the",
     "topic": "Motion"
@@ -1690,65 +1690,65 @@
     "topic": "Motion"
   },
   {
-    "answer": 2,
+    "answer": 3,
     "explanation": "Work = mgh = 5 x 10 x 4 = 200 J.",
     "id": "phy-131",
     "options": [
-      "20 J",
+      "800 J",
       "100 J",
-      "200 J",
-      "800 J"
+      "20 J",
+      "200 J"
     ],
     "question": "A body of mass 5 kg is lifted through a vertical height of 4 m. Calculate the work done against gravity. Take g = 10 m/s^2.",
     "topic": "Work, Energy and Power"
   },
   {
-    "answer": 3,
+    "answer": 0,
     "explanation": "Kinetic energy = 1/2 m v^2 = 0.5 x 2 x 9 = 9 J.",
     "id": "phy-132",
     "options": [
-      "6 J",
+      "9 J",
       "18 J",
-      "3 J",
-      "9 J"
+      "6 J",
+      "3 J"
     ],
     "question": "A ball of mass 2 kg moving with a velocity of 3 m/s has a kinetic energy of",
     "topic": "Work, Energy and Power"
   },
   {
-    "answer": 0,
+    "answer": 2,
     "explanation": "Power = work/time = mgh/t = (100 x 10 x 10)/20 = 500 W.",
     "id": "phy-133",
     "options": [
-      "500 W",
       "50 W",
       "1000 W",
+      "500 W",
       "200 W"
     ],
     "question": "A motor lifts 100 kg of water through a height of 10 m in 20 s. Calculate its power output. Take g = 10 m/s^2.",
     "topic": "Work, Energy and Power"
   },
   {
-    "answer": 1,
+    "answer": 2,
     "explanation": "Elastic potential energy is the energy stored in a stretched or compressed spring; kinetic, sound and light energy are not potential energy.",
     "id": "phy-134",
     "options": [
       "Kinetic energy",
-      "Elastic potential energy",
       "Sound energy",
+      "Elastic potential energy",
       "Light energy"
     ],
     "question": "Which of the following is a form of potential energy?",
     "topic": "Work, Energy and Power"
   },
   {
-    "answer": 2,
+    "answer": 1,
     "explanation": "Work = Fd cos theta = 50 x 10 x cos 60 degrees = 500 x 0.5 = 250 J.",
     "id": "phy-135",
     "options": [
-      "500 J",
       "433 J",
       "250 J",
+      "500 J",
       "50 J"
     ],
     "question": "A force of 50 N acts at 60 degrees to the direction of motion and moves a body through 10 m. Calculate the work done.",
@@ -1768,13 +1768,13 @@
     "topic": "Simple Machines"
   },
   {
-    "answer": 0,
+    "answer": 1,
     "explanation": "Velocity ratio = length/height = 5/2 = 2.5.",
     "id": "phy-137",
     "options": [
+      "10",
       "2.5",
       "0.4",
-      "10",
       "7"
     ],
     "question": "The velocity ratio of an inclined plane of length 5 m and height 2 m is",
@@ -1794,27 +1794,27 @@
     "topic": "Simple Machines"
   },
   {
-    "answer": 2,
+    "answer": 3,
     "explanation": "Friction always wastes part of the work put in as heat, so the useful work out is always less than the work in and efficiency is always below 100%.",
     "id": "phy-139",
     "options": [
       "the load is always greater than the effort",
       "the velocity ratio is fixed",
-      "some of the work input is always lost to friction",
-      "machines are made of metal"
+      "machines are made of metal",
+      "some of the work input is always lost to friction"
     ],
     "question": "The efficiency of a machine can never exceed 100% because",
     "topic": "Simple Machines"
   },
   {
-    "answer": 3,
+    "answer": 2,
     "explanation": "Velocity ratio = radius of wheel/radius of axle = 30/5 = 6.",
     "id": "phy-140",
     "options": [
-      "0.17",
-      "150",
       "35",
-      "6"
+      "150",
+      "6",
+      "0.17"
     ],
     "question": "A wheel and axle has a wheel radius of 30 cm and an axle radius of 5 cm. Calculate its velocity ratio.",
     "topic": "Simple Machines"
@@ -1833,13 +1833,13 @@
     "topic": "Pressure"
   },
   {
-    "answer": 1,
+    "answer": 2,
     "explanation": "Pressure in a liquid at a depth h is rho g h, so it increases with depth and does not depend on the shape or volume of the container.",
     "id": "phy-142",
     "options": [
       "surface area",
-      "depth",
       "volume of the container",
+      "depth",
       "temperature only"
     ],
     "question": "The pressure in a liquid increases with",
@@ -1859,90 +1859,90 @@
     "topic": "Pressure"
   },
   {
-    "answer": 3,
+    "answer": 1,
     "explanation": "A barometer measures atmospheric pressure; a manometer measures the pressure of an enclosed gas.",
     "id": "phy-144",
     "options": [
       "manometer",
+      "barometer",
       "hydrometer",
-      "thermometer",
-      "barometer"
+      "thermometer"
     ],
     "question": "Atmospheric pressure is measured with a",
     "topic": "Pressure"
   },
   {
-    "answer": 0,
+    "answer": 3,
     "explanation": "P = rho g h = 13600 x 10 x 0.76 = 103360 Pa = 1.03 x 10^5 Pa.",
     "id": "phy-145",
     "options": [
-      "1.03 x 10^5 Pa",
+      "1.36 x 10^6 Pa",
       "1.03 x 10^4 Pa",
       "7.6 x 10^4 Pa",
-      "1.36 x 10^6 Pa"
+      "1.03 x 10^5 Pa"
     ],
     "question": "The pressure at the base of a column of mercury 0.76 m high is (density of mercury = 13600 kg/m^3, g = 10 m/s^2)",
     "topic": "Pressure"
   },
   {
-    "answer": 1,
+    "answer": 2,
     "explanation": "Q = mc x change in T = 0.5 x 400 x 60 = 12000 J.",
     "id": "phy-146",
     "options": [
+      "120000 J",
       "1200 J",
       "12000 J",
-      "120000 J",
       "24000 J"
     ],
     "question": "How much heat is needed to raise the temperature of 0.5 kg of copper from 20 degrees C to 80 degrees C? Specific heat capacity of copper = 400 J/kg K.",
     "topic": "Quantity of Heat"
   },
   {
-    "answer": 2,
+    "answer": 3,
     "explanation": "Heat needed Q = mc x change in T = 2 x 4200 x 21 = 176400 J. Time = Q/power = 176400/500 = 353 s.",
     "id": "phy-147",
     "options": [
       "42 s",
       "176 s",
-      "353 s",
-      "840 s"
+      "840 s",
+      "353 s"
     ],
     "question": "A 500 W heater is used to heat 2 kg of water. How long will it take to raise the temperature of the water by 21 K? Specific heat capacity of water = 4200 J/kg K.",
     "topic": "Quantity of Heat"
   },
   {
-    "answer": 3,
+    "answer": 0,
     "explanation": "Heat capacity is the heat needed to raise the whole body by 1 K, and it equals mass x specific heat capacity.",
     "id": "phy-148",
     "options": [
+      "the heat required to raise its temperature by 1 K",
       "the heat required to raise 1 kg of it by 1 K",
-      "the heat required to melt it",
       "the heat required to raise it by 100 K",
-      "the heat required to raise its temperature by 1 K"
+      "the heat required to melt it"
     ],
     "question": "The heat capacity of a body is",
     "topic": "Quantity of Heat"
   },
   {
-    "answer": 0,
+    "answer": 3,
     "explanation": "Heat lost by the hot water = heat gained by the cold water, so the final temperature is (50 x 80 + 50 x 20)/100 = 50 degrees C.",
     "id": "phy-149",
     "options": [
-      "50 degrees C",
-      "60 degrees C",
       "40 degrees C",
-      "30 degrees C"
+      "60 degrees C",
+      "30 degrees C",
+      "50 degrees C"
     ],
     "question": "50 g of water at 80 degrees C is mixed with 50 g of water at 20 degrees C. Calculate the final temperature of the mixture.",
     "topic": "Quantity of Heat"
   },
   {
-    "answer": 1,
+    "answer": 0,
     "explanation": "Heat capacity = mass x specific heat capacity = 2 x 900 = 1800 J/K.",
     "id": "phy-150",
     "options": [
-      "450 J/K",
       "1800 J/K",
+      "450 J/K",
       "900 J/K",
       "3600 J/K"
     ],
@@ -1976,26 +1976,26 @@
     "topic": "Gas Laws"
   },
   {
-    "answer": 0,
+    "answer": 3,
     "explanation": "Convert to kelvin: T1 = 300 K and T2 = 400 K. At constant pressure, V2 = 3 x (400/300) = 4 m^3.",
     "id": "phy-153",
     "options": [
-      "4 m^3",
       "9 m^3",
+      "3 m^3",
       "12 m^3",
-      "3 m^3"
+      "4 m^3"
     ],
     "question": "A gas at 27 degrees C has a volume of 3 m^3. At constant pressure, what is its volume at 127 degrees C?",
     "topic": "Gas Laws"
   },
   {
-    "answer": 1,
+    "answer": 0,
     "explanation": "For a fixed mass of gas, P1V1/T1 = P2V2/T2 combines Boyle's law and Charles' law.",
     "id": "phy-154",
     "options": [
-      "P1V1 = P2V2",
       "P1V1/T1 = P2V2/T2",
       "PV = constant",
+      "P1V1 = P2V2",
       "V/T = constant"
     ],
     "question": "Which equation relates the pressure, volume and temperature of a fixed mass of gas?",
@@ -2028,27 +2028,27 @@
     "topic": "Waves"
   },
   {
-    "answer": 0,
+    "answer": 2,
     "explanation": "v = f x wavelength = 25 x 0.4 = 10 m/s.",
     "id": "phy-157",
     "options": [
-      "10 m/s",
-      "62.5 m/s",
       "0.016 m/s",
+      "62.5 m/s",
+      "10 m/s",
       "100 m/s"
     ],
     "question": "The distance between two successive crests of a wave is 0.4 m and its frequency is 25 Hz. Calculate the wave speed.",
     "topic": "Waves"
   },
   {
-    "answer": 1,
+    "answer": 3,
     "explanation": "In a wave on a stretched string the particles vibrate at right angles to the direction of travel, so it is transverse; sound is longitudinal.",
     "id": "phy-158",
     "options": [
       "Sound in air",
-      "A wave on a stretched string",
+      "An ultrasound wave in water",
       "A compression wave in a spring",
-      "An ultrasound wave in water"
+      "A wave on a stretched string"
     ],
     "question": "Which of the following is a transverse wave?",
     "topic": "Waves"
@@ -2067,92 +2067,92 @@
     "topic": "Waves"
   },
   {
-    "answer": 3,
+    "answer": 0,
     "explanation": "Frequency f = 10/2 = 5 Hz, so speed v = f x wavelength = 5 x 0.05 = 0.25 m/s.",
     "id": "phy-160",
     "options": [
-      "1 m/s",
+      "0.25 m/s",
       "0.1 m/s",
       "2.5 m/s",
-      "0.25 m/s"
+      "1 m/s"
     ],
     "question": "A ripple tank produces 10 waves in 2 s. If the wavelength of the waves is 0.05 m, calculate the speed of the waves.",
     "topic": "Waves"
   },
   {
-    "answer": 0,
+    "answer": 2,
     "explanation": "The image forms as far behind the mirror as the object is in front, so the object-image distance is 15 + 15 = 30 cm.",
     "id": "phy-161",
     "options": [
-      "30 cm",
-      "15 cm",
       "7.5 cm",
+      "15 cm",
+      "30 cm",
       "45 cm"
     ],
     "question": "An object is placed 15 cm in front of a plane mirror. How far is the image from the object?",
     "topic": "Reflection of Light at Plane and Curved Surfaces"
   },
   {
-    "answer": 1,
+    "answer": 3,
     "explanation": "Focal length = radius of curvature/2 = 20/2 = 10 cm.",
     "id": "phy-162",
     "options": [
       "40 cm",
-      "10 cm",
       "20 cm",
-      "5 cm"
+      "5 cm",
+      "10 cm"
     ],
     "question": "A concave mirror has a radius of curvature of 20 cm. Calculate its focal length.",
     "topic": "Reflection of Light at Plane and Curved Surfaces"
   },
   {
-    "answer": 2,
+    "answer": 0,
     "explanation": "At the centre of curvature, the image is formed at the same place as the object: real, inverted and the same size.",
     "id": "phy-163",
     "options": [
+      "real, inverted and the same size",
       "virtual and magnified",
       "real and diminished",
-      "real, inverted and the same size",
       "virtual and diminished"
     ],
     "question": "An object is placed at the centre of curvature of a concave mirror. The image formed is",
     "topic": "Reflection of Light at Plane and Curved Surfaces"
   },
   {
-    "answer": 3,
+    "answer": 0,
     "explanation": "A convex mirror diverges light, giving a smaller, upright image over a wide area, so the driver sees more of the road behind.",
     "id": "phy-164",
     "options": [
-      "it magnifies the image",
+      "it gives a wide field of view",
       "it forms a real image",
-      "it gives an inverted image",
-      "it gives a wide field of view"
+      "magnifies the image",
+      "it gives an inverted image"
     ],
     "question": "A convex mirror is used as a driving mirror because it",
     "topic": "Reflection of Light at Plane and Curved Surfaces"
   },
   {
-    "answer": 0,
+    "answer": 3,
     "explanation": "1/v = 1/f - 1/u = 1/6 - 1/12 = 1/12, so v = 12 cm. Magnification m = v/u = 12/12 = 1.",
     "id": "phy-165",
     "options": [
-      "1",
+      "6",
       "0.5",
       "2",
-      "6"
+      "1"
     ],
     "question": "An object 6 cm tall is placed 12 cm in front of a concave mirror of focal length 6 cm. Calculate the magnification of the image.",
     "topic": "Reflection of Light at Plane and Curved Surfaces"
   },
   {
-    "answer": 1,
+    "answer": 3,
     "explanation": "sin c = 1/n = 1/1.33 = 0.752, so the critical angle c is about 49 degrees.",
     "id": "phy-166",
     "options": [
+      "90 degrees",
       "41 degrees",
-      "49 degrees",
       "33 degrees",
-      "90 degrees"
+      "49 degrees"
     ],
     "question": "A ray of light passes from water of refractive index 1.33 into air. Calculate the critical angle.",
     "topic": "Refraction of Light Through Plane and Curved Surfaces"
@@ -2171,26 +2171,26 @@
     "topic": "Refraction of Light Through Plane and Curved Surfaces"
   },
   {
-    "answer": 3,
+    "answer": 2,
     "explanation": "Total internal reflection happens only when light travels from a denser medium to a less dense medium at an angle of incidence greater than the critical angle.",
     "id": "phy-168",
     "options": [
       "air to glass",
-      "a less dense medium to a denser medium",
       "a vacuum to air",
-      "a denser medium to a less dense medium at an angle greater than the critical angle"
+      "a denser medium to a less dense medium at an angle greater than the critical angle",
+      "a less dense medium to a denser medium"
     ],
     "question": "Total internal reflection occurs when light travels from",
     "topic": "Refraction of Light Through Plane and Curved Surfaces"
   },
   {
-    "answer": 0,
+    "answer": 2,
     "explanation": "Power = 1/f = 1/(-0.25) = -4 dioptres; the negative sign shows it is a diverging lens.",
     "id": "phy-169",
     "options": [
-      "-4 dioptres",
-      "4 dioptres",
       "-0.25 dioptres",
+      "4 dioptres",
+      "-4 dioptres",
       "0.25 dioptres"
     ],
     "question": "A lens has a focal length of -0.25 m. Calculate its power.",
@@ -2223,90 +2223,90 @@
     "topic": "Electrostatics"
   },
   {
-    "answer": 3,
+    "answer": 1,
     "explanation": "E = kQ/r^2 = (9 x 10^9 x 5 x 10^-6)/0.25 = 45000/0.25 = 1.8 x 10^5 N/C.",
     "id": "phy-172",
     "options": [
       "9 x 10^4 N/C",
+      "1.8 x 10^5 N/C",
       "4.5 x 10^4 N/C",
-      "3.6 x 10^5 N/C",
-      "1.8 x 10^5 N/C"
+      "3.6 x 10^5 N/C"
     ],
     "question": "The electric field strength 0.5 m from a point charge of 5 microC is (k = 9 x 10^9 N m^2/C^2)",
     "topic": "Electrostatics"
   },
   {
-    "answer": 0,
+    "answer": 2,
     "explanation": "Work = QV = 2 x 12 = 24 J.",
     "id": "phy-173",
     "options": [
-      "24 J",
       "6 J",
       "14 J",
+      "24 J",
       "10 J"
     ],
     "question": "A charge of 2 C is moved through a potential difference of 12 V. Calculate the work done.",
     "topic": "Electrostatics"
   },
   {
-    "answer": 1,
+    "answer": 3,
     "explanation": "Like charges repel each other while unlike charges attract.",
     "id": "phy-174",
     "options": [
       "attract each other",
-      "repel each other",
       "have no effect on each other",
-      "neutralise each other"
+      "neutralise each other",
+      "repel each other"
     ],
     "question": "Like charges",
     "topic": "Electrostatics"
   },
   {
-    "answer": 2,
+    "answer": 1,
     "explanation": "V = kQ/r = (9 x 10^9 x 1 x 10^-6)/0.1 = 9000/0.1 = 9 x 10^4 V.",
     "id": "phy-175",
     "options": [
-      "9 x 10^3 V",
       "9 x 10^5 V",
       "9 x 10^4 V",
+      "9 x 10^3 V",
       "9 x 10^2 V"
     ],
     "question": "The electric potential at a point 0.1 m from a charge of 1 microC is (k = 9 x 10^9 N m^2/C^2)",
     "topic": "Electrostatics"
   },
   {
-    "answer": 3,
+    "answer": 1,
     "explanation": "Energy = power x time = 60 x 5 = 300 Wh = 0.3 kWh.",
     "id": "phy-176",
     "options": [
-      "12 Wh",
       "300 kWh",
+      "0.3 kWh",
       "0.012 kWh",
-      "0.3 kWh"
+      "12 Wh"
     ],
     "question": "Calculate the energy consumed by a 60 W bulb in 5 hours.",
     "topic": "Electrical Energy and Power"
   },
   {
-    "answer": 0,
+    "answer": 3,
     "explanation": "Energy = 2 kW x 3 h = 6 kWh. Cost = 6 x 50 kobo = 300 kobo = 3 naira.",
     "id": "phy-177",
     "options": [
-      "3 naira",
-      "6 naira",
       "30 naira",
-      "300 naira"
+      "6 naira",
+      "300 naira",
+      "3 naira"
     ],
     "question": "A 240 V, 2 kW heater is used for 3 hours. Calculate the cost of the energy used at 50 kobo per kWh.",
     "topic": "Electrical Energy and Power"
   },
   {
-    "answer": 1,
+    "answer": 0,
     "explanation": "Power can be written as P = IV = I^2 R = V^2/R; IR^2 and V^2 I are not power.",
     "id": "phy-178",
     "options": [
-      "V/R only",
       "I^2 R",
+      "V/R only",
       "I R^2",
       "V^2 I"
     ],
@@ -2314,27 +2314,27 @@
     "topic": "Electrical Energy and Power"
   },
   {
-    "answer": 2,
+    "answer": 1,
     "explanation": "Heat = I^2 R t = 16 x 3 x 10 = 480 J.",
     "id": "phy-179",
     "options": [
       "120 J",
-      "360 J",
       "480 J",
+      "360 J",
       "1200 J"
     ],
     "question": "A current of 4 A flows through a 3 ohm resistor. Calculate the heat produced in 10 s.",
     "topic": "Electrical Energy and Power"
   },
   {
-    "answer": 3,
+    "answer": 2,
     "explanation": "I = P/V = 2000/220 = 9.1 A.",
     "id": "phy-180",
     "options": [
-      "4.4 A",
-      "0.11 A",
       "440 A",
-      "9.1 A"
+      "0.11 A",
+      "9.1 A",
+      "4.4 A"
     ],
     "question": "An electric kettle rated 2000 W, 220 V is used to boil water. Calculate the current it draws from the supply.",
     "topic": "Electrical Energy and Power"
@@ -2344,12 +2344,12 @@
     "topic": "Measurements and Units",
     "question": "Which of the following is a derived quantity?",
     "options": [
-      "Length",
-      "Mass",
       "Area",
-      "Time"
+      "Mass",
+      "Time",
+      "Length"
     ],
-    "answer": 2,
+    "answer": 0,
     "explanation": "Area is derived from length multiplied by length, while mass, length and time are fundamental quantities."
   },
   {
@@ -2357,12 +2357,12 @@
     "topic": "Measurements and Units",
     "question": "The S.I. unit of pressure is the",
     "options": [
-      "pascal",
+      "watt",
       "newton",
       "joule",
-      "watt"
+      "pascal"
     ],
-    "answer": 0,
+    "answer": 3,
     "explanation": "Pressure is measured in pascals (Pa); the newton is the unit of force, the joule of energy and the watt of power."
   },
   {
@@ -2384,11 +2384,11 @@
     "question": "Which of the following is a scalar quantity?",
     "options": [
       "Acceleration",
+      "Force",
       "Energy",
-      "Momentum",
-      "Force"
+      "Momentum"
     ],
-    "answer": 1,
+    "answer": 2,
     "explanation": "Energy has magnitude only, so it is a scalar; acceleration, momentum and force all have direction as well."
   },
   {
@@ -2396,12 +2396,12 @@
     "topic": "Scalars and Vectors; Measurement, Position, Distance and Displacement",
     "question": "Two forces of 6 N and 8 N act at right angles to each other. What is the magnitude of their resultant?",
     "options": [
+      "48 N",
       "14 N",
-      "10 N",
       "2 N",
-      "48 N"
+      "10 N"
     ],
-    "answer": 1,
+    "answer": 3,
     "explanation": "Resultant = sqrt(6^2 + 8^2) = sqrt(100) = 10 N."
   },
   {
@@ -2409,12 +2409,12 @@
     "topic": "Scalars and Vectors; Measurement, Position, Distance and Displacement",
     "question": "A vector quantity is fully described by its",
     "options": [
-      "unit only",
+      "magnitude and direction",
       "magnitude only",
-      "direction only",
-      "magnitude and direction"
+      "unit only",
+      "direction only"
     ],
-    "answer": 3,
+    "answer": 0,
     "explanation": "A vector needs both a magnitude and a direction to be fully described."
   },
   {
@@ -2422,12 +2422,12 @@
     "topic": "Gravitational Field",
     "question": "A mass of 12 kg has a weight on Earth of (take g = 10 m/s^2)",
     "options": [
+      "1200 N",
       "120 N",
-      "12 N",
       "1.2 N",
-      "1200 N"
+      "12 N"
     ],
-    "answer": 0,
+    "answer": 1,
     "explanation": "Weight = mg = 12 x 10 = 120 N."
   },
   {
@@ -2448,12 +2448,12 @@
     "topic": "Gravitational Field",
     "question": "If the mass of the Earth were doubled while its radius stayed the same, the acceleration due to gravity would",
     "options": [
-      "become four times as large",
+      "double",
       "halve",
-      "stay the same",
-      "double"
+      "become four times as large",
+      "stay the same"
     ],
-    "answer": 3,
+    "answer": 0,
     "explanation": "g = GM/R^2, so doubling M while R stays the same doubles g."
   },
   {
@@ -2474,12 +2474,12 @@
     "topic": "Equilibrium of Forces",
     "question": "Two forces of 5 N and 12 N act at right angles on a body. For the body to remain in equilibrium, a third force of magnitude",
     "options": [
-      "17 N",
-      "7 N",
       "13 N",
+      "7 N",
+      "17 N",
       "60 N"
     ],
-    "answer": 2,
+    "answer": 0,
     "explanation": "The resultant of the two forces is sqrt(5^2 + 12^2) = 13 N, so an equal and opposite force of 13 N is needed."
   },
   {
@@ -2500,12 +2500,12 @@
     "topic": "Friction",
     "question": "A block of mass 4 kg rests on a horizontal surface. If the coefficient of static friction is 0.5, what horizontal force is needed to just move the block? Take g = 10 m/s^2.",
     "options": [
-      "20 N",
+      "2 N",
       "40 N",
-      "8 N",
-      "2 N"
+      "20 N",
+      "8 N"
     ],
-    "answer": 0,
+    "answer": 2,
     "explanation": "Limiting friction = coefficient x normal reaction = 0.5 x (4 x 10) = 20 N."
   },
   {
@@ -2513,12 +2513,12 @@
     "topic": "Friction",
     "question": "Which of the following increases friction between two surfaces?",
     "options": [
-      "Polishing the surfaces",
       "Lubricating the surfaces",
       "Roughening the surfaces",
+      "Polishing the surfaces",
       "Streamlining the body"
     ],
-    "answer": 2,
+    "answer": 1,
     "explanation": "Rough surfaces interlock more, increasing friction; lubrication and polishing reduce it."
   },
   {
@@ -2527,11 +2527,11 @@
     "question": "The coefficient of friction between two surfaces depends on the",
     "options": [
       "area of contact",
-      "nature of the surfaces in contact",
       "speed of the body",
-      "mass of the body"
+      "mass of the body",
+      "nature of the surfaces in contact"
     ],
-    "answer": 1,
+    "answer": 3,
     "explanation": "The coefficient of friction depends only on the nature of the surfaces; it is independent of the area of contact."
   },
   {
@@ -2539,12 +2539,12 @@
     "topic": "Liquids At Rest",
     "question": "A body of volume 0.05 m^3 is fully immersed in a liquid of density 800 kg/m^3. Calculate the upthrust on it (g = 10 m/s^2).",
     "options": [
-      "800 N",
+      "400 N",
       "40 N",
       "500 N",
-      "400 N"
+      "800 N"
     ],
-    "answer": 3,
+    "answer": 0,
     "explanation": "Upthrust = density x volume x g = 800 x 0.05 x 10 = 400 N."
   },
   {
@@ -2552,12 +2552,12 @@
     "topic": "Liquids At Rest",
     "question": "A hydrometer is used to measure the",
     "options": [
-      "pressure of a gas",
       "density of a solid",
       "relative density of a liquid",
+      "pressure of a gas",
       "viscosity of a liquid"
     ],
-    "answer": 2,
+    "answer": 1,
     "explanation": "A hydrometer floats in a liquid and measures its relative density (specific gravity)."
   },
   {
@@ -2567,10 +2567,10 @@
     "options": [
       "zero",
       "greater than the upthrust",
-      "less than the weight of the liquid",
-      "equal to the upthrust"
+      "equal to the upthrust",
+      "less than the weight of the liquid"
     ],
-    "answer": 3,
+    "answer": 2,
     "explanation": "A body floats when its weight equals the upthrust, which is the weight of the liquid it displaces."
   },
   {
@@ -2578,12 +2578,12 @@
     "topic": "Temperature and Its Measurement",
     "question": "Convert -10 degrees Celsius to kelvin.",
     "options": [
-      "283 K",
       "263 K",
+      "253 K",
       "273 K",
-      "253 K"
+      "283 K"
     ],
-    "answer": 1,
+    "answer": 0,
     "explanation": "T(K) = T(degrees C) + 273 = -10 + 273 = 263 K."
   },
   {
@@ -2591,12 +2591,12 @@
     "topic": "Temperature and Its Measurement",
     "question": "Which of the following is a thermometric property?",
     "options": [
-      "Volume of a liquid",
       "Mass of a body",
+      "Volume of a liquid",
       "Density of water",
       "Colour of a metal"
     ],
-    "answer": 0,
+    "answer": 1,
     "explanation": "A thermometric property changes with temperature; the volume of a liquid in a thermometer is one."
   },
   {
@@ -2605,11 +2605,11 @@
     "question": "A faulty thermometer reads 2 degrees C in melting ice and 102 degrees C in steam. What is the true temperature when it reads 52 degrees C?",
     "options": [
       "52 degrees C",
-      "50 degrees C",
       "54 degrees C",
+      "50 degrees C",
       "48 degrees C"
     ],
-    "answer": 1,
+    "answer": 2,
     "explanation": "True temperature = (52 - 2)/(102 - 2) x 100 = 50 degrees C."
   },
   {
@@ -2617,12 +2617,12 @@
     "topic": "Thermal Expansion",
     "question": "A metal rod of length 3 m expands by 0.003 m when its temperature rises by 40 K. Calculate its linear expansivity.",
     "options": [
-      "2.5 x 10^-5 /K",
+      "4.0 x 10^-5 /K",
       "2.5 x 10^-4 /K",
-      "1.2 x 10^-4 /K",
-      "4.0 x 10^-5 /K"
+      "2.5 x 10^-5 /K",
+      "1.2 x 10^-4 /K"
     ],
-    "answer": 0,
+    "answer": 2,
     "explanation": "Linear expansivity = change in length / (original length x temperature rise) = 0.003/(3 x 40) = 2.5 x 10^-5 /K."
   },
   {
@@ -2630,12 +2630,12 @@
     "topic": "Thermal Expansion",
     "question": "The linear expansivity of a metal is 2 x 10^-5 /K. By how much will a 5 m rod of the metal expand when heated through 100 K?",
     "options": [
-      "1.0 m",
+      "0.01 m",
       "0.1 m",
       "0.001 m",
-      "0.01 m"
+      "1.0 m"
     ],
-    "answer": 3,
+    "answer": 0,
     "explanation": "Change in length = expansivity x length x temperature rise = 2 x 10^-5 x 5 x 100 = 0.01 m."
   },
   {
@@ -2645,10 +2645,10 @@
     "options": [
       "are good conductors of heat",
       "have the same expansivity",
-      "expand by different amounts when heated",
-      "melt at the same temperature"
+      "melt at the same temperature",
+      "expand by different amounts when heated"
     ],
-    "answer": 2,
+    "answer": 3,
     "explanation": "The two metals have different expansivities, so the strip bends when heated and can open or close a circuit."
   },
   {
@@ -2669,12 +2669,12 @@
     "topic": "Vapours",
     "question": "Dew forms on grass at night because the temperature of the air falls below the",
     "options": [
-      "freezing point",
-      "boiling point",
       "dew point",
+      "boiling point",
+      "freezing point",
       "steam point"
     ],
-    "answer": 2,
+    "answer": 0,
     "explanation": "When air cools to its dew point, water vapour condenses into dew."
   },
   {
@@ -2682,12 +2682,12 @@
     "topic": "Vapours",
     "question": "The relative humidity of air is 60%. This means that the air contains",
     "options": [
+      "60% oxygen",
       "60% of the water vapour needed to saturate it at that temperature",
       "60 g of water vapour",
-      "60% oxygen",
       "60% of the maximum pressure"
     ],
-    "answer": 0,
+    "answer": 1,
     "explanation": "Relative humidity is the ratio of the actual vapour content to the saturation content at the same temperature, expressed as a percentage."
   },
   {
@@ -2696,11 +2696,11 @@
     "question": "Which of the following is a property of gases according to the kinetic theory?",
     "options": [
       "The molecules are fixed in position",
+      "The molecules have fixed volume",
       "The molecules move randomly",
-      "The molecules attract each other strongly",
-      "The molecules have fixed volume"
+      "The molecules attract each other strongly"
     ],
-    "answer": 1,
+    "answer": 2,
     "explanation": "Gas molecules move randomly in all directions; strong attraction and fixed positions are properties of solids."
   },
   {
@@ -2708,12 +2708,12 @@
     "topic": "Structure of Matter and Kinetic Theory",
     "question": "The pressure of a gas is caused by the",
     "options": [
-      "collisions of its molecules with the walls of the container",
+      "temperature of the container",
       "weight of the gas",
       "attraction between molecules",
-      "temperature of the container"
+      "collisions of its molecules with the walls of the container"
     ],
-    "answer": 0,
+    "answer": 3,
     "explanation": "Gas pressure arises from molecules colliding with the walls of the container."
   },
   {
@@ -2721,12 +2721,12 @@
     "topic": "Structure of Matter and Kinetic Theory",
     "question": "When a gas is heated at constant volume, its pressure increases because the molecules",
     "options": [
-      "occupy more space",
+      "move faster and hit the walls more often and harder",
       "become larger",
-      "attract each other more",
-      "move faster and hit the walls more often and harder"
+      "occupy more space",
+      "attract each other more"
     ],
-    "answer": 3,
+    "answer": 0,
     "explanation": "Heating increases molecular speed, so collisions with the walls are more frequent and more forceful."
   },
   {
@@ -2735,11 +2735,11 @@
     "question": "Which of the following is the best conductor of heat?",
     "options": [
       "Glass",
-      "Wood",
       "Copper",
-      "Water"
+      "Water",
+      "Wood"
     ],
-    "answer": 2,
+    "answer": 1,
     "explanation": "Copper is a metal with free electrons and conducts heat far better than wood, glass or water."
   },
   {
@@ -2747,12 +2747,12 @@
     "topic": "Heat Transfer",
     "question": "Heat is transferred through a metal rod mainly by",
     "options": [
-      "convection",
       "conduction",
+      "convection",
       "radiation",
       "evaporation"
     ],
-    "answer": 1,
+    "answer": 0,
     "explanation": "In solids, heat travels by conduction from molecule to molecule."
   },
   {
@@ -2762,10 +2762,10 @@
     "options": [
       "evaporation only",
       "radiation only",
-      "conduction and convection",
-      "conduction only"
+      "conduction only",
+      "conduction and convection"
     ],
-    "answer": 2,
+    "answer": 3,
     "explanation": "The vacuum stops conduction and convection; the silvered walls reduce loss by radiation."
   },
   {
@@ -2774,11 +2774,11 @@
     "question": "A lunar eclipse occurs when the",
     "options": [
       "Moon is between the Sun and the Earth",
-      "Earth is between the Sun and the Moon",
+      "Moon is at its farthest from the Earth",
       "Sun is between the Earth and the Moon",
-      "Moon is at its farthest from the Earth"
+      "Earth is between the Sun and the Moon"
     ],
-    "answer": 1,
+    "answer": 3,
     "explanation": "A lunar eclipse happens when the Earth casts its shadow on the Moon."
   },
   {
@@ -2801,10 +2801,10 @@
     "options": [
       "A lens",
       "A glass window",
-      "Clear water",
-      "A brick wall"
+      "A brick wall",
+      "Clear water"
     ],
-    "answer": 3,
+    "answer": 2,
     "explanation": "A brick wall does not transmit light; glass, water and a lens transmit it."
   },
   {
@@ -2825,12 +2825,12 @@
     "topic": "Optical Instruments",
     "question": "A compound microscope uses",
     "options": [
-      "one convex and one concave lens",
       "two concave lenses",
       "two convex lenses",
+      "one convex and one concave lens",
       "a convex lens and a mirror"
     ],
-    "answer": 2,
+    "answer": 1,
     "explanation": "A compound microscope has a convex objective lens and a convex eyepiece."
   },
   {
@@ -2840,10 +2840,10 @@
     "options": [
       "plane mirror",
       "concave lens",
-      "cylindrical lens",
-      "convex lens"
+      "convex lens",
+      "cylindrical lens"
     ],
-    "answer": 3,
+    "answer": 2,
     "explanation": "Long sight is corrected with a converging (convex) lens, which brings the image forward onto the retina."
   },
   {
@@ -2851,12 +2851,12 @@
     "topic": "Magnets and Magnetic Fields",
     "question": "The magnetic field around a straight current-carrying conductor is",
     "options": [
-      "circular",
+      "triangular",
       "straight",
-      "square",
-      "triangular"
+      "circular",
+      "square"
     ],
-    "answer": 0,
+    "answer": 2,
     "explanation": "The field lines around a straight wire form concentric circles."
   },
   {
@@ -2864,12 +2864,12 @@
     "topic": "Magnets and Magnetic Fields",
     "question": "Which of the following is a magnetic material?",
     "options": [
-      "Brass",
+      "Iron",
       "Copper",
       "Aluminium",
-      "Iron"
+      "Brass"
     ],
-    "answer": 3,
+    "answer": 0,
     "explanation": "Iron is ferromagnetic; copper, aluminium and brass are not attracted to a magnet."
   },
   {
@@ -2877,12 +2877,12 @@
     "topic": "Magnets and Magnetic Fields",
     "question": "The neutral points in a magnetic field are points where the",
     "options": [
-      "resultant magnetic field is zero",
-      "field is strongest",
       "field is uniform",
-      "field lines cross"
+      "field is strongest",
+      "field lines cross",
+      "resultant magnetic field is zero"
     ],
-    "answer": 0,
+    "answer": 3,
     "explanation": "At a neutral point the field of the magnet exactly cancels the Earth's field, so the resultant is zero."
   },
   {
@@ -2903,12 +2903,12 @@
     "topic": "Force on a Current-Carrying Conductor in a Magnetic Field",
     "question": "The direction of the force on a current-carrying conductor in a magnetic field is given by",
     "options": [
-      "Lenz's law",
+      "Ohm's law",
       "Fleming's right-hand rule",
-      "Fleming's left-hand rule",
-      "Ohm's law"
+      "Lenz's law",
+      "Fleming's left-hand rule"
     ],
-    "answer": 2,
+    "answer": 3,
     "explanation": "Fleming's left-hand rule gives the direction of the force (the motor effect); the right-hand rule is for induced current."
   },
   {
@@ -2930,11 +2930,11 @@
     "question": "A coil of 200 turns has a magnetic flux of 0.02 Wb through it. If the flux changes to zero in 0.1 s, calculate the induced e.m.f.",
     "options": [
       "4 V",
+      "0.4 V",
       "40 V",
-      "400 V",
-      "0.4 V"
+      "400 V"
     ],
-    "answer": 1,
+    "answer": 2,
     "explanation": "E = N x change in flux / time = 200 x 0.02 / 0.1 = 40 V."
   },
   {
@@ -2942,12 +2942,12 @@
     "topic": "Electromagnetic Induction",
     "question": "An a.c. generator produces an alternating e.m.f. because the coil",
     "options": [
-      "is made of copper",
       "is stationary in a magnetic field",
       "rotates in a magnetic field",
+      "is made of copper",
       "has many turns"
     ],
-    "answer": 2,
+    "answer": 1,
     "explanation": "Rotating the coil changes the flux through it continuously, inducing an alternating e.m.f."
   },
   {
@@ -2968,12 +2968,12 @@
     "topic": "Simple A.C. Circuits",
     "question": "The peak value of an alternating current is 14 A. What is its r.m.s. value?",
     "options": [
-      "28 A",
-      "7 A",
       "10 A",
-      "20 A"
+      "7 A",
+      "20 A",
+      "28 A"
     ],
-    "answer": 2,
+    "answer": 0,
     "explanation": "I_rms = I_peak/sqrt(2) = 14/1.414, which is about 10 A."
   },
   {
@@ -2981,12 +2981,12 @@
     "topic": "Simple A.C. Circuits",
     "question": "In a purely capacitive a.c. circuit, the current",
     "options": [
-      "is zero",
       "lags the voltage by 90 degrees",
+      "leads the voltage by 90 degrees",
       "is in phase with the voltage",
-      "leads the voltage by 90 degrees"
+      "is zero"
     ],
-    "answer": 3,
+    "answer": 1,
     "explanation": "In a capacitor the current leads the voltage by 90 degrees, a quarter of a cycle."
   },
   {
@@ -3007,12 +3007,12 @@
     "topic": "Elementary Modern Physics",
     "question": "A radioactive sample has an initial activity of 800 counts per second. If its half-life is 2 days, what is its activity after 6 days?",
     "options": [
-      "200 counts per second",
       "100 counts per second",
+      "50 counts per second",
       "400 counts per second",
-      "50 counts per second"
+      "200 counts per second"
     ],
-    "answer": 1,
+    "answer": 0,
     "explanation": "6 days is 3 half-lives, so the activity halves three times: 800 to 400 to 200 to 100 counts per second."
   },
   {
@@ -3048,10 +3048,10 @@
     "options": [
       "four valence electrons",
       "three valence electrons",
-      "five valence electrons",
-      "two valence electrons"
+      "two valence electrons",
+      "five valence electrons"
     ],
-    "answer": 2,
+    "answer": 3,
     "explanation": "A pentavalent impurity (five valence electrons) gives an n-type semiconductor; a trivalent impurity gives p-type."
   },
   {
@@ -3059,12 +3059,12 @@
     "topic": "Introductory Electronics",
     "question": "A transistor can be used as a",
     "options": [
-      "switch and amplifier",
+      "resistor",
       "rectifier only",
       "capacitor",
-      "resistor"
+      "switch and amplifier"
     ],
-    "answer": 0,
+    "answer": 3,
     "explanation": "A transistor can act as a switch and as an amplifier of current."
   },
   {
@@ -3073,11 +3073,11 @@
     "question": "In a light-emitting diode (LED), electrical energy is converted to",
     "options": [
       "mechanical energy",
+      "light energy",
       "heat energy only",
-      "sound energy",
-      "light energy"
+      "sound energy"
     ],
-    "answer": 3,
+    "answer": 1,
     "explanation": "An LED converts electrical energy directly into light when current flows through it."
   },
   {
@@ -3085,12 +3085,12 @@
     "topic": "Introduction to Fibre Optics and Lasers",
     "question": "The core of an optical fibre has a refractive index",
     "options": [
-      "less than that of the cladding",
       "greater than that of the cladding",
+      "of zero",
       "equal to that of the cladding",
-      "of zero"
+      "less than that of the cladding"
     ],
-    "answer": 1,
+    "answer": 0,
     "explanation": "The core has a higher refractive index than the cladding, so light is totally internally reflected along the fibre."
   },
   {
@@ -3098,12 +3098,12 @@
     "topic": "Introduction to Fibre Optics and Lasers",
     "question": "Which of the following is an application of optical fibres?",
     "options": [
-      "Endoscopy",
-      "X-ray imaging",
       "Radio broadcasting",
+      "X-ray imaging",
+      "Endoscopy",
       "Microwave cooking"
     ],
-    "answer": 0,
+    "answer": 2,
     "explanation": "Optical fibres carry light into the body in endoscopes; the others do not use fibres."
   },
   {
@@ -3124,12 +3124,12 @@
     "topic": "Motion",
     "question": "A car moving at 20 m/s decelerates uniformly to rest in 5 s. Calculate the distance covered.",
     "options": [
-      "50 m",
-      "100 m",
       "25 m",
+      "100 m",
+      "50 m",
       "10 m"
     ],
-    "answer": 0,
+    "answer": 2,
     "explanation": "Distance = (u + v)/2 x t = (20 + 0)/2 x 5 = 50 m."
   },
   {
@@ -3137,12 +3137,12 @@
     "topic": "Motion",
     "question": "The area under a velocity-time graph represents",
     "options": [
-      "force",
-      "acceleration",
       "distance covered",
-      "momentum"
+      "acceleration",
+      "momentum",
+      "force"
     ],
-    "answer": 2,
+    "answer": 0,
     "explanation": "The area under a velocity-time graph is the displacement (distance covered); the slope gives the acceleration."
   },
   {
@@ -3150,12 +3150,12 @@
     "topic": "Work, Energy and Power",
     "question": "A body of mass 10 kg is dropped from a height of 5 m. Calculate its velocity just before hitting the ground. Take g = 10 m/s^2.",
     "options": [
-      "25 m/s",
+      "10 m/s",
       "5 m/s",
       "50 m/s",
-      "10 m/s"
+      "25 m/s"
     ],
-    "answer": 3,
+    "answer": 0,
     "explanation": "v^2 = 2gh = 2 x 10 x 5 = 100, so v = 10 m/s."
   },
   {
@@ -3164,11 +3164,11 @@
     "question": "A pump lifts 200 kg of water through a height of 8 m in 10 s. Calculate its power output. Take g = 10 m/s^2.",
     "options": [
       "160 W",
-      "1600 W",
+      "800 W",
       "16,000 W",
-      "800 W"
+      "1600 W"
     ],
-    "answer": 1,
+    "answer": 3,
     "explanation": "Power = mgh/t = 200 x 10 x 8 / 10 = 1600 W."
   },
   {
@@ -3176,12 +3176,12 @@
     "topic": "Simple Machines",
     "question": "A machine has a velocity ratio of 6 and an efficiency of 80%. Calculate its mechanical advantage.",
     "options": [
-      "6.0",
       "7.5",
       "4.8",
+      "6.0",
       "0.8"
     ],
-    "answer": 2,
+    "answer": 1,
     "explanation": "MA = efficiency x VR = 0.8 x 6 = 4.8."
   },
   {
@@ -3202,12 +3202,12 @@
     "topic": "Elasticity",
     "question": "A wire of length 2 m and cross-sectional area 1 x 10^-6 m^2 has a Young's modulus of 2 x 10^11 N/m^2. Calculate the force needed to extend it by 0.001 m.",
     "options": [
+      "50 N",
       "200 N",
       "100 N",
-      "50 N",
       "400 N"
     ],
-    "answer": 1,
+    "answer": 2,
     "explanation": "F = YAe/L = 2 x 10^11 x 1 x 10^-6 x 0.001 / 2 = 100 N."
   },
   {
@@ -3268,11 +3268,11 @@
     "question": "A metal of mass 0.5 kg is heated and its temperature rises by 40 K when 8000 J of heat is supplied. Calculate its specific heat capacity.",
     "options": [
       "1600 J/kg K",
-      "800 J/kg K",
+      "400 J/kg K",
       "200 J/kg K",
-      "400 J/kg K"
+      "800 J/kg K"
     ],
-    "answer": 3,
+    "answer": 1,
     "explanation": "c = Q/(m x change in temperature) = 8000/(0.5 x 40) = 400 J/kg K."
   },
   {
@@ -3319,12 +3319,12 @@
     "topic": "Gas Laws",
     "question": "A gas occupies 5 m^3 at a pressure of 120 kPa and a temperature of 300 K. Calculate its volume at 240 kPa and 600 K.",
     "options": [
-      "5 m^3",
+      "20 m^3",
       "10 m^3",
       "2.5 m^3",
-      "20 m^3"
+      "5 m^3"
     ],
-    "answer": 0,
+    "answer": 3,
     "explanation": "P1V1/T1 = P2V2/T2, so V2 = 120 x 5 x 600/(240 x 300) = 5 m^3."
   },
   {
@@ -3346,11 +3346,11 @@
     "question": "Which of the following waves can travel through a vacuum?",
     "options": [
       "Seismic waves",
-      "Sound waves",
+      "Electromagnetic waves",
       "Water waves",
-      "Electromagnetic waves"
+      "Sound waves"
     ],
-    "answer": 3,
+    "answer": 1,
     "explanation": "Electromagnetic waves need no medium; sound, water and seismic waves all need a medium."
   },
   {
@@ -3358,12 +3358,12 @@
     "topic": "Propagation of Sound Waves",
     "question": "An echo is heard 4 s after a sound is made. If the speed of sound in air is 340 m/s, how far away is the reflecting surface?",
     "options": [
+      "340 m",
       "1360 m",
       "680 m",
-      "340 m",
       "170 m"
     ],
-    "answer": 1,
+    "answer": 2,
     "explanation": "Distance = v x t / 2 = 340 x 4 / 2 = 680 m."
   },
   {
@@ -3371,12 +3371,12 @@
     "topic": "Propagation of Sound Waves",
     "question": "The speed of sound in a solid is greater than in air because the solid is",
     "options": [
-      "at a higher temperature",
-      "less dense",
       "more elastic and denser",
-      "a better conductor of heat"
+      "less dense",
+      "a better conductor of heat",
+      "at a higher temperature"
     ],
-    "answer": 2,
+    "answer": 0,
     "explanation": "Sound travels faster in solids because their particles are closer together and the material is more elastic."
   },
   {
@@ -3384,12 +3384,12 @@
     "topic": "Characteristics of Sound Waves",
     "question": "The frequency of a note is 256 Hz. Calculate its period.",
     "options": [
-      "0.00039 s",
+      "0.39 s",
       "0.039 s",
-      "0.0039 s",
-      "0.39 s"
+      "0.00039 s",
+      "0.0039 s"
     ],
-    "answer": 2,
+    "answer": 3,
     "explanation": "T = 1/f = 1/256, which is about 0.0039 s."
   },
   {
@@ -3398,11 +3398,11 @@
     "question": "A tuning fork of frequency 512 Hz produces sound in air of speed 340 m/s. Calculate the wavelength of the sound.",
     "options": [
       "0.33 m",
-      "0.66 m",
+      "0.15 m",
       "1.32 m",
-      "0.15 m"
+      "0.66 m"
     ],
-    "answer": 1,
+    "answer": 3,
     "explanation": "Wavelength = v/f = 340/512, which is about 0.66 m."
   },
   {
@@ -3410,12 +3410,12 @@
     "topic": "Reflection of Light at Plane and Curved Surfaces",
     "question": "An object is placed 20 cm in front of a plane mirror. How far is the image from the mirror?",
     "options": [
-      "0 cm",
       "40 cm",
+      "20 cm",
       "10 cm",
-      "20 cm"
+      "0 cm"
     ],
-    "answer": 3,
+    "answer": 1,
     "explanation": "In a plane mirror the image is as far behind the mirror as the object is in front, so 20 cm."
   },
   {
@@ -3423,12 +3423,12 @@
     "topic": "Reflection of Light at Plane and Curved Surfaces",
     "question": "A concave mirror of focal length 10 cm forms an image of an object placed 30 cm from the mirror. Find the image distance.",
     "options": [
+      "30 cm",
       "15 cm",
-      "20 cm",
       "10 cm",
-      "30 cm"
+      "20 cm"
     ],
-    "answer": 0,
+    "answer": 1,
     "explanation": "1/v = 1/f - 1/u = 1/10 - 1/30 = 2/30, so v = 15 cm."
   },
   {
@@ -3436,12 +3436,12 @@
     "topic": "Refraction of Light Through Plane and Curved Surfaces",
     "question": "A ray of light passes from air into water with an angle of incidence of 50 degrees and an angle of refraction of 35 degrees. Calculate the refractive index of the water.",
     "options": [
+      "1.00",
       "1.50",
-      "1.33",
       "1.20",
-      "1.00"
+      "1.33"
     ],
-    "answer": 1,
+    "answer": 3,
     "explanation": "n = sin i / sin r = sin 50 degrees / sin 35 degrees = 0.766/0.574, which is about 1.33."
   },
   {
@@ -3449,12 +3449,12 @@
     "topic": "Refraction of Light Through Plane and Curved Surfaces",
     "question": "The refractive index of a medium is 1.5. Calculate its critical angle.",
     "options": [
-      "30 degrees",
-      "48 degrees",
       "42 degrees",
-      "60 degrees"
+      "48 degrees",
+      "60 degrees",
+      "30 degrees"
     ],
-    "answer": 2,
+    "answer": 0,
     "explanation": "sin C = 1/n = 1/1.5 = 0.667, so C is about 42 degrees."
   },
   {
@@ -3462,12 +3462,12 @@
     "topic": "Dispersion of Light and Colours",
     "question": "Which colour of light has the shortest wavelength in the visible spectrum?",
     "options": [
-      "Violet",
       "Red",
+      "Violet",
       "Green",
       "Yellow"
     ],
-    "answer": 0,
+    "answer": 1,
     "explanation": "Violet has the shortest wavelength (about 400 nm) and red the longest (about 700 nm)."
   },
   {
@@ -3475,12 +3475,12 @@
     "topic": "Dispersion of Light and Colours",
     "question": "The splitting of white light into its component colours is called",
     "options": [
-      "reflection",
+      "dispersion",
       "diffraction",
       "refraction",
-      "dispersion"
+      "reflection"
     ],
-    "answer": 3,
+    "answer": 0,
     "explanation": "Dispersion is the splitting of white light into a spectrum."
   },
   {
@@ -3488,12 +3488,12 @@
     "topic": "Electrostatics",
     "question": "Two point charges of 3 microC and 6 microC are 0.3 m apart in air. Calculate the force between them. Take k = 9 x 10^9 N m^2/C^2.",
     "options": [
-      "180 N",
+      "1.8 N",
       "18 N",
       "0.18 N",
-      "1.8 N"
+      "180 N"
     ],
-    "answer": 3,
+    "answer": 0,
     "explanation": "F = kQ1Q2/r^2 = 9 x 10^9 x 3 x 10^-6 x 6 x 10^-6 / 0.09 = 1.8 N."
   },
   {
@@ -3501,12 +3501,12 @@
     "topic": "Electrostatics",
     "question": "The electric field strength at a point is 200 N/C. What is the force on a charge of 0.05 C placed at that point?",
     "options": [
-      "10 N",
+      "0.01 N",
       "4 N",
-      "4000 N",
-      "0.01 N"
+      "10 N",
+      "4000 N"
     ],
-    "answer": 0,
+    "answer": 2,
     "explanation": "F = EQ = 200 x 0.05 = 10 N."
   },
   {
@@ -3514,12 +3514,12 @@
     "topic": "Capacitors",
     "question": "A capacitor of capacitance 6 microF is charged to a potential difference of 30 V. Calculate the charge stored.",
     "options": [
-      "36 microC",
-      "5 microC",
       "180 microC",
+      "5 microC",
+      "36 microC",
       "1800 microC"
     ],
-    "answer": 2,
+    "answer": 0,
     "explanation": "Q = CV = 6 x 30 = 180 microC."
   },
   {
@@ -3528,11 +3528,11 @@
     "question": "Two capacitors of 3 microF and 6 microF are connected in parallel. Find the total capacitance.",
     "options": [
       "2 microF",
-      "9 microF",
+      "3 microF",
       "18 microF",
-      "3 microF"
+      "9 microF"
     ],
-    "answer": 1,
+    "answer": 3,
     "explanation": "In parallel, C = C1 + C2 = 3 + 6 = 9 microF."
   },
   {
@@ -3540,12 +3540,12 @@
     "topic": "Electric Cells",
     "question": "A cell of e.m.f. 3 V and internal resistance 1 ohm supplies a current of 1.5 A to an external resistor. Calculate the terminal potential difference.",
     "options": [
-      "1.5 V",
       "3 V",
+      "1.5 V",
       "4.5 V",
       "0.5 V"
     ],
-    "answer": 0,
+    "answer": 1,
     "explanation": "V = E - Ir = 3 - 1.5 x 1 = 1.5 V."
   },
   {
@@ -3554,11 +3554,11 @@
     "question": "The internal resistance of a cell is the resistance offered by the",
     "options": [
       "external circuit",
-      "electrolyte and electrodes of the cell",
+      "load resistor",
       "connecting wires",
-      "load resistor"
+      "electrolyte and electrodes of the cell"
     ],
-    "answer": 1,
+    "answer": 3,
     "explanation": "Internal resistance comes from the electrolyte and electrodes inside the cell."
   },
   {
@@ -3579,12 +3579,12 @@
     "topic": "Current Electricity",
     "question": "A wire of length 2 m and cross-sectional area 0.5 mm^2 has a resistivity of 2 x 10^-8 ohm m. Calculate its resistance.",
     "options": [
-      "8 ohms",
-      "0.8 ohm",
       "0.08 ohm",
-      "0.008 ohm"
+      "0.8 ohm",
+      "0.008 ohm",
+      "8 ohms"
     ],
-    "answer": 2,
+    "answer": 0,
     "explanation": "R = resistivity x length / area = 2 x 10^-8 x 2 / (0.5 x 10^-6) = 0.08 ohm."
   },
   {
@@ -3605,12 +3605,12 @@
     "topic": "Electrical Energy and Power",
     "question": "A current of 2 A flows through a 5 ohm resistor. Calculate the heat produced in 20 s.",
     "options": [
-      "100 J",
+      "400 J",
       "200 J",
       "40 J",
-      "400 J"
+      "100 J"
     ],
-    "answer": 3,
+    "answer": 0,
     "explanation": "H = I^2Rt = 2^2 x 5 x 20 = 400 J."
   },
   {
@@ -3618,12 +3618,12 @@
     "topic": "Conduction of Electricity Through Liquids and Gases",
     "question": "The electrochemical equivalent of copper is 3.3 x 10^-7 kg/C. What mass of copper is deposited by a charge of 2000 C?",
     "options": [
+      "3.3 x 10^-4 kg",
       "6.6 x 10^-3 kg",
-      "6.6 x 10^-4 kg",
       "1.65 x 10^-10 kg",
-      "3.3 x 10^-4 kg"
+      "6.6 x 10^-4 kg"
     ],
-    "answer": 1,
+    "answer": 3,
     "explanation": "m = ZQ = 3.3 x 10^-7 x 2000 = 6.6 x 10^-4 kg."
   },
   {
@@ -3631,12 +3631,12 @@
     "topic": "Conduction of Electricity Through Liquids and Gases",
     "question": "A gas in a discharge tube becomes conducting when it is",
     "options": [
+      "cooled",
       "ionised",
-      "compressed",
       "heated to its boiling point",
-      "cooled"
+      "compressed"
     ],
-    "answer": 0,
+    "answer": 1,
     "explanation": "A gas conducts only when it is ionised, producing free electrons and ions."
   }
 ]
