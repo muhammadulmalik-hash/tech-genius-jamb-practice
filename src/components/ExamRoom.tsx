@@ -77,11 +77,22 @@ type Stage = "ready" | "taking" | "paywall";
  *   anywhere — and the student is taken to /results. When `persist`
  *   is set, the attempt is ALSO saved to the student's account
  *   (POST /api/attempts) for their progress history; the session
- *   result still shows even if that save fails.
+ *   result still shows even if that save fails. The normal save is
+ *   an awaited fetch with NO keepalive: a keepalive request may
+ *   only carry ~64KB, and a full exam is about 140KB (every
+ *   question twice — the flat list and the subject sections — with
+ *   explanations), so keepalive had the save rejected for every
+ *   mock and every large practice. A student who leaves mid-mock
+ *   is auto-submitted instead, and that save goes by sendBeacon
+ *   with a small body (no sections, no explanations — about 54KB
+ *   for a mock), which is the only kind of request that survives
+ *   the page going away.
  * - `subscribed`: whether the student has an active subscription.
  *   Without one, the first 10 answers are free; on the 10th answer
  *   the test pauses at the paywall and the student must subscribe
- *   to continue. A subscriber is never stopped.
+ *   to continue — or finish here, submitting with the 10 answers
+ *   they gave, so the session is saved and shows in their account
+ *   like any paid session. A subscriber is never stopped.
  * - `sessionKey`: the identity of this test (subjects, timing,
  *   shuffle). The in-progress session — the assembled exam, the
  *   answers, the order, the position and the start time — is saved
@@ -284,7 +295,7 @@ export default function ExamRoom({
   }, [stage]);
 
   const finish = useCallback(
-    async (finalAnswers: (number | null)[], wasAuto: boolean) => {
+    async (finalAnswers: (number | null)[], wasAuto: boolean, viaBeacon = false) => {
       const examNow = examRef.current;
       if (!examNow || !submitterRef.current.tryClaim()) return;
       // The test is done — stop the save effect writing anything
@@ -302,16 +313,58 @@ export default function ExamRoom({
         sessionKey,
       };
       if (persist) {
-        try {
-          const res = await fetch("/api/attempts", {
-            method: "POST",
-            headers: { "Content-Type": "application/json" },
-            body: JSON.stringify(stored),
-            keepalive: true,
-          });
-          stored.savedToAccount = res.ok;
-        } catch {
-          stored.savedToAccount = false;
+        if (viaBeacon) {
+          // Leaving the page: a normal fetch may die with the
+          // page, and the full exam is far over the ~64KB a
+          // page-leaving request may carry — so this save goes by
+          // sendBeacon with a small body: the flat questions only
+          // (no subject sections, which repeat them) and no
+          // explanations. The server only reads the flat
+          // questions; the session copy in this browser still has
+          // everything for the review. The account copy of an
+          // auto-submitted session keeps the questions, answers
+          // and score — its retry room just shows no "Why" line.
+          try {
+            const beaconBody = {
+              result: stored.result,
+              exam: {
+                mode: examNow.mode,
+                title: examNow.title,
+                durationMin: examNow.durationMin,
+                questions: examNow.questions.map((q) => ({
+                  id: q.id,
+                  topic: q.topic,
+                  question: q.question,
+                  options: q.options,
+                  answer: q.answer,
+                  subject: q.subject,
+                })),
+              },
+              subscribed: stored.subscribed,
+            };
+            stored.savedToAccount = navigator.sendBeacon(
+              "/api/attempts",
+              new Blob([JSON.stringify(beaconBody)], { type: "application/json" }),
+            );
+          } catch {
+            stored.savedToAccount = false;
+          }
+        } else {
+          // No keepalive here: a keepalive request may only carry
+          // ~64KB, and a full exam is about 140KB, so keepalive
+          // had this save rejected for every mock and every large
+          // practice. The page is still alive on a normal submit,
+          // so a plain awaited fetch carries the whole exam.
+          try {
+            const res = await fetch("/api/attempts", {
+              method: "POST",
+              headers: { "Content-Type": "application/json" },
+              body: JSON.stringify(stored),
+            });
+            stored.savedToAccount = res.ok;
+          } catch {
+            stored.savedToAccount = false;
+          }
         }
       }
       try {
@@ -330,9 +383,11 @@ export default function ExamRoom({
   // or otherwise left the page. Fires at most once per attempt.
   // Never fires at the paywall: leaving to subscribe is not
   // leaving the test, and the saved session is what brings them back.
+  // The save goes by sendBeacon (see finish): a normal fetch may
+  // die with the page, and only a beacon survives it.
   const fireAutoSubmit = useCallback(() => {
     if (!autoSubmitOnLeave || paywallRef.current) return;
-    finish(answersRef.current, true);
+    finish(answersRef.current, true, true);
   }, [autoSubmitOnLeave, finish]);
 
   // Leaving a timed mock while it is still going submits the
@@ -654,6 +709,20 @@ export default function ExamRoom({
             Your answers are saved on this device. After paying you come back to this test and
             carry on — nothing you have answered is lost.
           </p>
+          <div className="mt-4 border-t border-slate-200 pt-4">
+            <p className="text-sm leading-relaxed text-slate-600">
+              Or finish here instead — submit with the {answeredCount} answers you gave and see
+              your result. The session will show in your account, and you won&apos;t be able to
+              answer more on this test.
+            </p>
+            <button
+              type="button"
+              onClick={() => finish(answersRef.current, false)}
+              className="btn btn-secondary mt-3"
+            >
+              Submit with my {answeredCount} answers
+            </button>
+          </div>
         </div>
       )}
 
