@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { LEKKI_STORY, LEKKI_STORY_NOTICE } from "@/lib/lekkiStory";
+import { LEKKI_STORY } from "@/lib/lekkiStory";
 import { LEKKI_STORY_PATH, practiceSubjectBySlug } from "@/lib/jamb";
 import { requireUser } from "@/lib/gating";
 
@@ -51,8 +51,6 @@ export default async function LekkiStoryPage() {
           Skip to the questions &rarr;
         </Link>
       </p>
-
-      <p className="alert alert-info mt-4">{LEKKI_STORY_NOTICE}</p>
 
       <div className="card mt-6">
         <h2 className="section-title">About the novel</h2>

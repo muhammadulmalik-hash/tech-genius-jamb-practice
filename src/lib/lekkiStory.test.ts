@@ -1,7 +1,6 @@
 import { describe, expect, it } from "vitest";
 import {
   LEKKI_STORY,
-  LEKKI_STORY_NOTICE,
   lekkiStoryFullText,
   lekkiStoryWordCount,
 } from "./lekkiStory";
@@ -49,11 +48,9 @@ describe("the Lekki Headmaster story", () => {
     }
   });
 
-  it("names the novel and its author, and says plainly it is a retelling, not the book", () => {
+  it("names the novel and its author", () => {
     expect(LEKKI_STORY.title).toBe("The Lekki Headmaster");
     expect(LEKKI_STORY.author).toBe("Kabir Alabi Garba");
-    expect(LEKKI_STORY_NOTICE).toMatch(/retelling/i);
-    expect(LEKKI_STORY_NOTICE).toMatch(/not the text of the book/i);
     expect(LEKKI_STORY.intro.join(" ")).toMatch(/12 chapters/);
   });
 

@@ -36,11 +36,6 @@ export interface StoryTheme {
   text: string;
 }
 
-export const LEKKI_STORY_NOTICE =
-  "This is a study retelling of the novel, written in our own words to help you revise. " +
-  "It is not the text of the book. For the full story, read your own copy of " +
-  "The Lekki Headmaster by Kabir Alabi Garba — the novel itself is the final authority.";
-
 export const LEKKI_STORY = {
   title: "The Lekki Headmaster",
   author: "Kabir Alabi Garba",
@@ -210,7 +205,6 @@ export const LEKKI_STORY = {
  * questions against it: each question's fact must be findable here. */
 export function lekkiStoryFullText(): string {
   return [
-    LEKKI_STORY_NOTICE,
     LEKKI_STORY.title,
     LEKKI_STORY.author,
     ...LEKKI_STORY.intro,
