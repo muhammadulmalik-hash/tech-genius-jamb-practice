@@ -75,18 +75,20 @@ describe("the Lekki Headmaster story", () => {
     expect(lekkiStoryWordCount()).toBeGreaterThan(3000);
   });
 
-  it("covers every question in the bank: each correct answer's facts are findable in the story", async () => {
-    const bank = await loadQuestionBank("lekki-headmaster", 1);
-    expect(bank).toHaveLength(100);
+  it("covers every question in both banks: each correct answer's facts are findable in the story", async () => {
     const storyTokens = tokensOf(lekkiStoryFullText());
-    const uncovered: string[] = [];
-    for (const question of bank) {
-      const correct = question.options[question.answer];
-      const optionTokens = tokensOf(correct);
-      expect(optionTokens.size).toBeGreaterThan(0);
-      const covered = [...optionTokens].some((token) => storyTokens.has(token));
-      if (!covered) uncovered.push(`${question.id} (${question.topic}): ${correct}`);
+    for (const batch of [1, 2] as const) {
+      const bank = await loadQuestionBank("lekki-headmaster", batch);
+      expect(bank).toHaveLength(100);
+      const uncovered: string[] = [];
+      for (const question of bank) {
+        const correct = question.options[question.answer];
+        const optionTokens = tokensOf(correct);
+        expect(optionTokens.size).toBeGreaterThan(0);
+        const covered = [...optionTokens].some((token) => storyTokens.has(token));
+        if (!covered) uncovered.push(`set ${batch} ${question.id} (${question.topic}): ${correct}`);
+      }
+      expect(uncovered).toEqual([]);
     }
-    expect(uncovered).toEqual([]);
   });
 });

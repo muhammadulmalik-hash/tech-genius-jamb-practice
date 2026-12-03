@@ -72,7 +72,8 @@ export function subjectBySlug(slug: string): Subject | undefined {
  * on its own, chapter by chapter, but it is not a JAMB subject,
  * so it must never be picked for a mock or a course combination.
  * mockCount 0 means "never in a mock"; bankTarget 100 is the
- * whole bank — one set, no batch 2.
+ * size of one set — the novel has two sets of 100, like the other
+ * subjects, and the rotation picks between them.
  */
 export const PRACTICE_ONLY_SUBJECTS: Subject[] = [
   { slug: "lekki-headmaster", name: "Lekki Headmaster", mockCount: 0, bankTarget: 100 },

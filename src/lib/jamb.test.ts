@@ -249,12 +249,14 @@ describe("the real question banks", () => {
     expect(practice.title).toBe("Lekki Headmaster Practice");
   });
 
-  it("a month-2 subscriber still gets the novel's 100 questions (no batch 2 yet)", async () => {
+  it("a month-2 subscriber gets the novel's fresh batch-2 set of 100", async () => {
     const { loadQuestionBank } = await import("./questions");
     const batch1 = await loadQuestionBank("lekki-headmaster", 1);
     const batch2 = await loadQuestionBank("lekki-headmaster", 2);
     expect(batch2).toHaveLength(100);
-    expect(batch2.map((q) => q.id)).toEqual(batch1.map((q) => q.id));
+    expect(batch2.every((q) => q.id.includes("-b2-"))).toBe(true);
+    const ids1 = new Set(batch1.map((q) => q.id));
+    for (const q of batch2) expect(ids1.has(q.id)).toBe(false);
   });
 });
 

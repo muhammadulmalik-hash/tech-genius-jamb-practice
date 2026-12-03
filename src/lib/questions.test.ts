@@ -75,14 +75,24 @@ describe("question sets (batches)", () => {
     await expect(loadAllBanks(99)).rejects.toThrow("Unknown question set 99");
   });
 
-  it("a subject with no batch-2 file falls back to batch 1", async () => {
-    // Lekki Headmaster has one set only, so a month-2 subscriber
-    // gets the same 100 questions instead of an error.
+  it("Lekki Headmaster batch 2 is a fresh set of 100, with no overlap with batch 1", async () => {
+    // The novel now has a real second set, so a month-2 subscriber
+    // gets 100 new questions instead of the same ones again. The
+    // missing-file fallback itself is still covered in
+    // questions-fallback.test.ts, which fakes the batch-2 file away.
     const batch1 = await loadQuestionBank("lekki-headmaster", 1);
     const batch2 = await loadQuestionBank("lekki-headmaster", 2);
     expect(batch2).toHaveLength(100);
-    expect(batch2.map((q) => q.id)).toEqual(batch1.map((q) => q.id));
-    // The fallback is only for a missing later-set file: a bad set
-    // number still throws (see the test above).
+    expect(batch2.every((q) => q.id.includes("-b2-"))).toBe(true);
+    const ids1 = new Set(batch1.map((q) => q.id));
+    const texts1 = new Set(batch1.map((q) => q.question));
+    for (const q of batch2) {
+      expect(ids1.has(q.id)).toBe(false);
+      expect(texts1.has(q.question)).toBe(false);
+    }
+    // Same 12 chapters in both sets.
+    const topics1 = [...new Set(batch1.map((q) => q.topic))].sort();
+    const topics2 = [...new Set(batch2.map((q) => q.topic))].sort();
+    expect(topics2).toEqual(topics1);
   });
 });

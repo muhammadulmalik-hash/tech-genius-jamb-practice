@@ -23,10 +23,10 @@
  *
  * The full bank target is 120 English questions and 80 per other
  * subject; every bank is full (11 subjects: English plus 10).
- * The practice-only novel subject ("Lekki Headmaster") is the
- * exception: it has ONE set of 100 questions and no batch-2 file,
- * so a month-2 subscriber falls back to Set 1 for it (see
- * loadQuestionBank) instead of meeting a missing file.
+ * The practice-only novel subject ("Lekki Headmaster") has two
+ * sets of 100 questions each, like the other subjects' two sets.
+ * Any subject with no file for a later set yet falls back to
+ * Set 1 for that set (see loadQuestionBank) instead of failing.
  */
 
 /** How many complete question sets exist. Batch 1 + Batch 2. */
@@ -47,11 +47,10 @@ export function bankFileName(slug: SubjectSlug, batch: number): string {
 }
 
 /** Load and validate one subject's bank file, from the given set.
- * A subject with no file for a later set yet (the novel has only
- * Set 1) falls back to Set 1 for that set instead of failing — a
- * month-2 subscriber opening Lekki Headmaster practice still gets
- * its 100 questions. A bad set number still throws, and a corrupt
- * file still throws; only a missing later-set file falls back. */
+ * A subject with no file for a later set yet falls back to Set 1
+ * for that set instead of failing. A bad set number still throws,
+ * and a corrupt file still throws; only a missing later-set file
+ * falls back. */
 export async function loadQuestionBank(
   slug: SubjectSlug,
   batch = 1,

@@ -6,8 +6,9 @@
  * does not copy passages from any study guide. It is an original
  * retelling written fresh in our own words, from the facts in the
  * published study guides, so a student can revise the story before
- * answering the 100 practice questions in
- * data/questions/lekki-headmaster.json. The page says so plainly,
+ * answering the practice questions in
+ * data/questions/lekki-headmaster.json and
+ * data/questions/lekki-headmaster-batch2.json (100 in each set). The page says so plainly,
  * and students should read their own copy of the novel for the
  * full story — the novel itself is the final authority, and any
  * detail here should be checked against it.
@@ -68,7 +69,7 @@ export const LEKKI_STORY = {
       title: "Migration Tales",
       paragraphs: [
         "Seri keeps sharing stories of Nigerians in the UK, to prepare Bepo for the reality of life abroad. \u201cJapa\u201d is Yoruba slang meaning \u201cto run\u201d or \u201cto flee\u201d, and the chapter shows how differently the same journey can end.",
-        "Sola, a former Stardom teacher, and her husband borrowed money to move to Manchester. The move brought expenses and job changes \u2014 she changed jobs three times in six months \u2014 but she values the free schooling and healthcare her children receive. Riike did well in the United States and bought two houses in Ibadan. Akindele spent twenty years in America and returned to Nigeria penniless after a divorce stripped him of his assets. Others struggle in smaller ways: university lecturers driving Uber, architects cleaning offices at night.",
+        "Sola, a former Stardom teacher, and her husband borrowed money to move to Manchester. The move brought expenses and job changes \u2014 she changed jobs three times in six months \u2014 but she values the free schooling and healthcare her children receive. Riike did well in the United States and bought two houses in Ibadan. Akindele spent twenty years in America and returned to Nigeria penniless after a divorce stripped him of his assets. Mr. Nku, a former staff member, fled abroad after taking a \u20a62 million loan from the staff cooperative. Others struggle in smaller ways: university lecturers driving Uber, architects cleaning offices at night.",
         "Jare left a banking job in Nigeria and now cares for an elderly couple in London, distressed by the demanding work. Hope went to Britain for a master\u2019s degree, but the arrangement fell apart when his wife stopped supporting him.",
         "Bepo thinks about who he is at Stardom. The students call him \u201cPrincipoo\u201d. He greets students at the school gate every Monday and Wednesday, puts his left hand in his pocket while speaking, and often says \u201cother things being equal...\u201d before making a point. His favourite warning to students is, \u201cIf you say education is too expensive, try ignorance!\u201d He fears becoming, in the words of a returned doctor friend, \u201ca nobody trying to become a somebody\u201d. An Idoma neighbour\u2019s proverb stays with him: sugar cane and bitter leaf draw different tastes from the same rain.",
       ],
