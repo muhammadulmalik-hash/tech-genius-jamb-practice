@@ -21,6 +21,13 @@ export const CONTACT_EMAIL = "techgenius872@gmail.com";
  * in next.config.ts. */
 export const CBT_SITE_URL = "https://tech-genius-cbt.vercel.app";
 export const LOGO_URL = `${CBT_SITE_URL}/images/tech-genius-logo.jpg`;
+/** The official JAMB logo (Joint Admissions and Matriculation Board),
+ * served from Wikimedia Commons via the Wikipedia file page — the
+ * same remote-image approach as the Tech Genius logo above, since
+ * binary files cannot be pushed to this repo. Shown in the header
+ * beside the Tech Genius logo. */
+export const JAMB_LOGO_URL =
+  "https://upload.wikimedia.org/wikipedia/en/2/2e/Official_JAMB_logo.png";
 
 export type SeoPage = {
   /** Full page title, about 50-60 characters, primary keyword near the front. */

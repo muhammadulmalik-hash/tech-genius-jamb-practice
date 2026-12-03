@@ -11,6 +11,11 @@ const nextConfig: NextConfig = {
         hostname: "tech-genius-cbt.vercel.app",
         pathname: "/images/**",
       },
+      {
+        protocol: "https",
+        hostname: "upload.wikimedia.org",
+        pathname: "/wikipedia/en/2/2e/Official_JAMB_logo.png",
+      },
     ],
   },
 };

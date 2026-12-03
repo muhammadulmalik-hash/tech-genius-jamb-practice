@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
+import { JAMB_LOGO_URL } from "@/lib/seo";
 import { getExamKind, isExamActive, subscribeExamActive, subscribeExamKind, type ExamKind } from "@/lib/examLock";
 
 const linkClass =
@@ -33,6 +34,13 @@ export default function SiteHeader({ signedIn }: { signedIn: boolean }) {
       <Image
         src="https://tech-genius-cbt.vercel.app/images/tech-genius-logo.jpg"
         alt="Tech Genius logo"
+        width={48}
+        height={48}
+        className="h-11 w-11 rounded-xl bg-white object-contain shadow-sm ring-1 ring-slate-200"
+      />
+      <Image
+        src={JAMB_LOGO_URL}
+        alt="JAMB logo"
         width={48}
         height={48}
         className="h-11 w-11 rounded-xl bg-white object-contain shadow-sm ring-1 ring-slate-200"
