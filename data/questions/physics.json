@@ -3486,15 +3486,15 @@
   {
     "id": "phy-269",
     "topic": "Electrostatics",
-    "question": "Two point charges of 3 microC and 6 microC are 0.3 m apart in air. Calculate the force between them. Take k = 9 x 10^9 N m^2/C^2.",
+    "question": "The electric field strength inside a hollow charged conductor is",
     "options": [
-      "1.8 N",
-      "18 N",
-      "0.18 N",
-      "180 N"
+      "zero",
+      "equal to the field strength outside it",
+      "maximum at the centre",
+      "equal to the charge divided by its surface area"
     ],
     "answer": 0,
-    "explanation": "F = kQ1Q2/r^2 = 9 x 10^9 x 3 x 10^-6 x 6 x 10^-6 / 0.09 = 1.8 N."
+    "explanation": "Charge resides on the outer surface of a hollow conductor, so there is no charge inside to produce a field; the electric field strength inside is zero (electrostatic shielding)."
   },
   {
     "id": "phy-270",
