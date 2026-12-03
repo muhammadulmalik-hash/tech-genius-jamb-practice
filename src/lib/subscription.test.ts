@@ -1,5 +1,5 @@
 import { describe, expect, it, vi } from "vitest";
-import { grantSubscriptionFromPayment } from "./subscription";
+import { grantSubscriptionFromPayment, getQuestionBatch, questionBatchFor } from "./subscription";
 
 const mocks = vi.hoisted(() => ({
   findUnique: vi.fn(),
@@ -114,5 +114,60 @@ describe("grantSubscriptionFromPayment", () => {
     });
     expect(result.granted).toBe(false);
     expect(mocks.create).not.toHaveBeenCalled();
+  });
+});
+
+describe("questionBatchFor — the automatic question set", () => {
+  const now = new Date("2026-12-03T12:00:00.000Z");
+  const daysAgo = (n: number) => new Date(now.getTime() - n * DAY);
+
+  it("never subscribed → Set 1", () => {
+    expect(questionBatchFor(null, now)).toBe(1);
+  });
+
+  it("day 10 of the first subscription → Set 1", () => {
+    expect(questionBatchFor(daysAgo(10), now)).toBe(1);
+  });
+
+  it("day 30 of the first subscription → still Set 1", () => {
+    expect(questionBatchFor(daysAgo(29), now)).toBe(1);
+  });
+
+  it("day 31 of the first subscription → Set 2", () => {
+    expect(questionBatchFor(daysAgo(30), now)).toBe(2);
+  });
+
+  it("day 90 → Set 2, and it stays on Set 2", () => {
+    expect(questionBatchFor(daysAgo(90), now)).toBe(2);
+  });
+});
+
+describe("getQuestionBatch", () => {
+  it("never subscribed → Set 1", async () => {
+    mocks.findFirst.mockClear();
+    mocks.findFirst.mockResolvedValue(null);
+    expect(await getQuestionBatch("user-1")).toBe(1);
+    expect(mocks.findFirst).toHaveBeenCalledWith({
+      where: { userId: "user-1" },
+      orderBy: { startsAt: "asc" },
+      select: { startsAt: true },
+    });
+  });
+
+  it("first subscription 10 days ago → Set 1", async () => {
+    mocks.findFirst.mockResolvedValue({ startsAt: new Date(Date.now() - 10 * DAY) });
+    expect(await getQuestionBatch("user-1")).toBe(1);
+  });
+
+  it("first subscription 40 days ago → Set 2", async () => {
+    mocks.findFirst.mockResolvedValue({ startsAt: new Date(Date.now() - 40 * DAY) });
+    expect(await getQuestionBatch("user-1")).toBe(2);
+  });
+
+  it("lapsed then resubscribed → Set 2 (the FIRST subscription decides)", async () => {
+    // The query takes the earliest startsAt, so a fresh second
+    // subscription does not put the student back on Set 1.
+    mocks.findFirst.mockResolvedValue({ startsAt: new Date(Date.now() - 60 * DAY) });
+    expect(await getQuestionBatch("user-1")).toBe(2);
   });
 });

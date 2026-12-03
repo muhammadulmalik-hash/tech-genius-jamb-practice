@@ -1,0 +1,3642 @@
+[
+  {
+    "answer": 0,
+    "explanation": "The class width is the difference between the lower limits of two successive classes: 15 - 5 = 10.",
+    "id": "sta-b2-001",
+    "options": [
+      "10",
+      "9",
+      "5",
+      "20"
+    ],
+    "question": "The class width of the classes 5-14, 15-24 and 25-34 is",
+    "topic": "Presentation of Data"
+  },
+  {
+    "answer": 1,
+    "explanation": "The true class limits are found by subtracting 0.5 from the lower limit and adding 0.5 to the upper limit: 5 - 0.5 = 4.5 and 14 + 0.5 = 14.5.",
+    "id": "sta-b2-002",
+    "options": [
+      "5-14",
+      "4.5-14.5",
+      "5.5-14.5",
+      "4.5-15.5"
+    ],
+    "question": "The true class limits (class boundaries) of the class 5-14 are",
+    "topic": "Presentation of Data"
+  },
+  {
+    "answer": 2,
+    "explanation": "The class mark is the average of the lower and upper limits: (11 + 20)/2 = 31/2 = 15.5.",
+    "id": "sta-b2-003",
+    "options": [
+      "15",
+      "16",
+      "15.5",
+      "14.5"
+    ],
+    "question": "The class mark of the class 11-20 is",
+    "topic": "Presentation of Data"
+  },
+  {
+    "answer": 3,
+    "explanation": "The class width is the difference between the lower limits of two successive classes: 20 - 0 = 20.",
+    "id": "sta-b2-004",
+    "options": [
+      "10",
+      "19",
+      "40",
+      "20"
+    ],
+    "question": "The class width of the classes 0-19, 20-39 and 40-59 is",
+    "topic": "Presentation of Data"
+  },
+  {
+    "answer": 2,
+    "explanation": "Relative frequency = frequency/total frequency = 12/60 = 0.2.",
+    "id": "sta-b2-005",
+    "options": [
+      "0.5",
+      "0.12",
+      "0.2",
+      "0.25"
+    ],
+    "question": "A class has a frequency of 12 out of a total frequency of 60. Its relative frequency is",
+    "topic": "Presentation of Data"
+  },
+  {
+    "answer": 3,
+    "explanation": "The cumulative frequency of a class is the sum of the frequencies up to and including that class: 4 + 7 = 11.",
+    "id": "sta-b2-006",
+    "options": [
+      "7",
+      "4",
+      "15",
+      "11"
+    ],
+    "question": "The classes 0-9, 10-19 and 20-29 have frequencies 4, 7 and 5 respectively. The cumulative frequency of the class 10-19 is",
+    "topic": "Presentation of Data"
+  },
+  {
+    "answer": 0,
+    "explanation": "Number of classes = range/class width = 50/10 = 5.",
+    "id": "sta-b2-007",
+    "options": [
+      "5",
+      "4",
+      "10",
+      "6"
+    ],
+    "question": "How many classes of width 10 are needed to cover the data from 0 to 49?",
+    "topic": "Presentation of Data"
+  },
+  {
+    "answer": 1,
+    "explanation": "The mid-value is the average of the lower and upper limits: (21 + 30)/2 = 51/2 = 25.5.",
+    "id": "sta-b2-008",
+    "options": [
+      "25",
+      "25.5",
+      "26",
+      "24.5"
+    ],
+    "question": "The mid-value of the class 21-30 is",
+    "topic": "Presentation of Data"
+  },
+  {
+    "answer": 3,
+    "explanation": "The lower class boundary is the lower limit minus 0.5: 15 - 0.5 = 14.5.",
+    "id": "sta-b2-009",
+    "options": [
+      "15",
+      "14",
+      "15.5",
+      "14.5"
+    ],
+    "question": "The lower class boundary of the class 15-24 is",
+    "topic": "Presentation of Data"
+  },
+  {
+    "answer": 0,
+    "explanation": "The upper class boundary is the upper limit plus 0.5: 50 + 0.5 = 50.5.",
+    "id": "sta-b2-010",
+    "options": [
+      "50.5",
+      "50",
+      "51",
+      "49.5"
+    ],
+    "question": "The upper class boundary of the class 41-50 is",
+    "topic": "Presentation of Data"
+  },
+  {
+    "answer": 1,
+    "explanation": "The number 3 appears three times in the list 3, 5, 3, 7, 3, 5, 9, so its frequency is 3.",
+    "id": "sta-b2-011",
+    "options": [
+      "2",
+      "3",
+      "4",
+      "1"
+    ],
+    "question": "In the data 3, 5, 3, 7, 3, 5 and 9, the frequency of 3 is",
+    "topic": "Presentation of Data"
+  },
+  {
+    "answer": 2,
+    "explanation": "Percentage frequency = (15/50) x 100 = 30%.",
+    "id": "sta-b2-012",
+    "options": [
+      "15%",
+      "25%",
+      "30%",
+      "20%"
+    ],
+    "question": "A class has a frequency of 15 out of a total frequency of 50. Its percentage frequency is",
+    "topic": "Presentation of Data"
+  },
+  {
+    "answer": 1,
+    "explanation": "The class width is the difference between the lower limits of two successive classes: 4 - 0 = 4.",
+    "id": "sta-b2-013",
+    "options": [
+      "3",
+      "4",
+      "5",
+      "8"
+    ],
+    "question": "The class width of the classes 0-3, 4-7 and 8-11 is",
+    "topic": "Presentation of Data"
+  },
+  {
+    "answer": 2,
+    "explanation": "The class mark is the midpoint of the class, so the class limits are 17.5 - 2.5 = 15 and 17.5 + 2.5 = 20, giving the class 15-19.",
+    "id": "sta-b2-014",
+    "options": [
+      "15-20",
+      "17-22",
+      "15-19",
+      "16-20"
+    ],
+    "question": "A class has a class mark of 17.5 and a class width of 5. The class is",
+    "topic": "Presentation of Data"
+  },
+  {
+    "answer": 3,
+    "explanation": "The class limits are found by adding 0.5 to the lower boundary and subtracting 0.5 from the upper boundary: 49.5 + 0.5 = 50 and 59.5 - 0.5 = 59, so the class is 50-59.",
+    "id": "sta-b2-015",
+    "options": [
+      "49-59",
+      "50-60",
+      "49-60",
+      "50-59"
+    ],
+    "question": "The class boundaries 49.5-59.5 correspond to the class",
+    "topic": "Presentation of Data"
+  },
+  {
+    "answer": 0,
+    "explanation": "The total frequency is the sum of all the frequencies: 6 + 9 + 12 + 3 = 30.",
+    "id": "sta-b2-016",
+    "options": [
+      "30",
+      "27",
+      "33",
+      "24"
+    ],
+    "question": "A frequency distribution has frequencies 6, 9, 12 and 3. Its total frequency is",
+    "topic": "Presentation of Data"
+  },
+  {
+    "answer": 2,
+    "explanation": "The cumulative frequency of the first class is just its own frequency, since there is no earlier class to add.",
+    "id": "sta-b2-017",
+    "options": [
+      "the total frequency",
+      "twice its frequency",
+      "its own frequency",
+      "zero"
+    ],
+    "question": "In a frequency distribution, the cumulative frequency of the first class is equal to",
+    "topic": "Presentation of Data"
+  },
+  {
+    "answer": 0,
+    "explanation": "The class mark is the average of the lower and upper limits: (50 + 59)/2 = 109/2 = 54.5.",
+    "id": "sta-b2-018",
+    "options": [
+      "54.5",
+      "55",
+      "54",
+      "55.5"
+    ],
+    "question": "The class mark of the class 50-59 is",
+    "topic": "Presentation of Data"
+  },
+  {
+    "answer": 3,
+    "explanation": "The class width is the difference between the lower limits of two successive classes: 7 - 2 = 5.",
+    "id": "sta-b2-019",
+    "options": [
+      "4",
+      "6",
+      "10",
+      "5"
+    ],
+    "question": "The classes 2-6, 7-11 and 12-16 have class width",
+    "topic": "Presentation of Data"
+  },
+  {
+    "answer": 1,
+    "explanation": "A group of five tally marks counts as 5, so two groups of five plus three single marks give 5 + 5 + 3 = 13.",
+    "id": "sta-b2-020",
+    "options": [
+      "11",
+      "13",
+      "12",
+      "14"
+    ],
+    "question": "In a tally table, the marks for a class are two groups of five and three single strokes. The frequency of the class is",
+    "topic": "Presentation of Data"
+  },
+  {
+    "answer": 1,
+    "explanation": "The sector angle is the fraction of 360 degrees: (30/100) x 360 = 108 degrees.",
+    "id": "sta-b2-021",
+    "options": [
+      "90 degrees",
+      "108 degrees",
+      "120 degrees",
+      "60 degrees"
+    ],
+    "question": "In a pie chart, the angle of the sector representing 30% of the total is",
+    "topic": "Bar Charts and Pie Charts"
+  },
+  {
+    "answer": 2,
+    "explanation": "The sector angle is the fraction of 360 degrees: (60/100) x 360 = 216 degrees.",
+    "id": "sta-b2-022",
+    "options": [
+      "180 degrees",
+      "200 degrees",
+      "216 degrees",
+      "240 degrees"
+    ],
+    "question": "In a pie chart, the angle of the sector representing 60% of the total is",
+    "topic": "Bar Charts and Pie Charts"
+  },
+  {
+    "answer": 3,
+    "explanation": "The sector angle is the fraction of 360 degrees: (12.5/100) x 360 = 45 degrees.",
+    "id": "sta-b2-023",
+    "options": [
+      "30 degrees",
+      "60 degrees",
+      "54 degrees",
+      "45 degrees"
+    ],
+    "question": "In a pie chart, the angle of the sector representing 12.5% of the total is",
+    "topic": "Bar Charts and Pie Charts"
+  },
+  {
+    "answer": 2,
+    "explanation": "The sector angle is the fraction of 360 degrees: (75/100) x 360 = 270 degrees.",
+    "id": "sta-b2-024",
+    "options": [
+      "240 degrees",
+      "225 degrees",
+      "270 degrees",
+      "300 degrees"
+    ],
+    "question": "In a pie chart, the angle of the sector representing 75% of the total is",
+    "topic": "Bar Charts and Pie Charts"
+  },
+  {
+    "answer": 3,
+    "explanation": "The sector angle is the fraction of 360 degrees: (5/8) x 360 = 225 degrees.",
+    "id": "sta-b2-025",
+    "options": [
+      "200 degrees",
+      "180 degrees",
+      "250 degrees",
+      "225 degrees"
+    ],
+    "question": "In a pie chart, a category that is 5/8 of the total has a sector angle of",
+    "topic": "Bar Charts and Pie Charts"
+  },
+  {
+    "answer": 0,
+    "explanation": "The percentage is the fraction of the whole circle: (72/360) x 100 = 20%.",
+    "id": "sta-b2-026",
+    "options": [
+      "20%",
+      "25%",
+      "15%",
+      "30%"
+    ],
+    "question": "In a pie chart, a sector with an angle of 72 degrees represents what percentage of the total?",
+    "topic": "Bar Charts and Pie Charts"
+  },
+  {
+    "answer": 1,
+    "explanation": "The fraction is the angle divided by 360 degrees: 240/360 = 2/3.",
+    "id": "sta-b2-027",
+    "options": [
+      "1/2",
+      "2/3",
+      "3/4",
+      "1/3"
+    ],
+    "question": "In a pie chart, a sector with an angle of 240 degrees represents what fraction of the total?",
+    "topic": "Bar Charts and Pie Charts"
+  },
+  {
+    "answer": 3,
+    "explanation": "The frequency is the fraction of the total: (108/360) x 250 = 0.3 x 250 = 75.",
+    "id": "sta-b2-028",
+    "options": [
+      "60",
+      "90",
+      "80",
+      "75"
+    ],
+    "question": "In a pie chart of 250 pupils, a sector has an angle of 108 degrees. The frequency of that category is",
+    "topic": "Bar Charts and Pie Charts"
+  },
+  {
+    "answer": 0,
+    "explanation": "The frequency is the fraction of the total: (36/360) x 300 = 0.1 x 300 = 30.",
+    "id": "sta-b2-029",
+    "options": [
+      "30",
+      "36",
+      "25",
+      "40"
+    ],
+    "question": "In a pie chart of 300 people, a sector has an angle of 36 degrees. The frequency of that category is",
+    "topic": "Bar Charts and Pie Charts"
+  },
+  {
+    "answer": 1,
+    "explanation": "The frequency is the fraction of the total: (135/360) x 480 = 0.375 x 480 = 180.",
+    "id": "sta-b2-030",
+    "options": [
+      "160",
+      "180",
+      "200",
+      "120"
+    ],
+    "question": "In a pie chart of 480 items, a sector has an angle of 135 degrees. The frequency of that category is",
+    "topic": "Bar Charts and Pie Charts"
+  },
+  {
+    "answer": 2,
+    "explanation": "The percentage is the fraction of the whole circle: (18/360) x 100 = 5%.",
+    "id": "sta-b2-031",
+    "options": [
+      "10%",
+      "2.5%",
+      "5%",
+      "6%"
+    ],
+    "question": "In a pie chart, a sector with an angle of 18 degrees represents what percentage of the total?",
+    "topic": "Bar Charts and Pie Charts"
+  },
+  {
+    "answer": 1,
+    "explanation": "The fraction is the angle divided by 360 degrees: 45/360 = 1/8.",
+    "id": "sta-b2-032",
+    "options": [
+      "1/4",
+      "1/8",
+      "1/6",
+      "1/5"
+    ],
+    "question": "In a pie chart, a sector with an angle of 45 degrees represents what fraction of the total?",
+    "topic": "Bar Charts and Pie Charts"
+  },
+  {
+    "answer": 2,
+    "explanation": "The largest sector is 140 degrees, so its frequency is (140/360) x 180 = 70.",
+    "id": "sta-b2-033",
+    "options": [
+      "60",
+      "50",
+      "70",
+      "80"
+    ],
+    "question": "A pie chart of 180 pupils has three sectors with angles 100 degrees, 140 degrees and 120 degrees. The frequency of the largest category is",
+    "topic": "Bar Charts and Pie Charts"
+  },
+  {
+    "answer": 3,
+    "explanation": "The bar is 12 cm high and each centimetre stands for 5 pupils, so the bar represents 12 x 5 = 60 pupils.",
+    "id": "sta-b2-034",
+    "options": [
+      "50",
+      "55",
+      "48",
+      "60"
+    ],
+    "question": "In a bar chart, a bar is 12 cm high and the scale is 1 cm to 5 pupils. The bar represents how many pupils?",
+    "topic": "Bar Charts and Pie Charts"
+  },
+  {
+    "answer": 0,
+    "explanation": "In a bar chart the bars for different categories all have the same width and are drawn with gaps between them.",
+    "id": "sta-b2-035",
+    "options": [
+      "equal widths with gaps between them",
+      "different widths touching each other",
+      "equal widths touching each other",
+      "heights proportional to class width"
+    ],
+    "question": "In a bar chart, the bars are drawn with",
+    "topic": "Bar Charts and Pie Charts"
+  },
+  {
+    "answer": 2,
+    "explanation": "A multiple bar chart draws two or more sets of bars side by side so that the sets can be compared directly.",
+    "id": "sta-b2-036",
+    "options": [
+      "parts of a whole",
+      "continuous data only",
+      "two or more sets of data side by side",
+      "cumulative frequencies"
+    ],
+    "question": "A multiple bar chart is used to show",
+    "topic": "Bar Charts and Pie Charts"
+  },
+  {
+    "answer": 0,
+    "explanation": "The sector angle is the fraction of 360 degrees: (3/5) x 360 = 216 degrees.",
+    "id": "sta-b2-037",
+    "options": [
+      "216 degrees",
+      "180 degrees",
+      "200 degrees",
+      "150 degrees"
+    ],
+    "question": "In a pie chart, a category that is 3/5 of the total has a sector angle of",
+    "topic": "Bar Charts and Pie Charts"
+  },
+  {
+    "answer": 3,
+    "explanation": "The angle is the fraction of 360 degrees: (90/360) x 360 = 90 degrees.",
+    "id": "sta-b2-038",
+    "options": [
+      "120 degrees",
+      "60 degrees",
+      "100 degrees",
+      "90 degrees"
+    ],
+    "question": "In a school of 360 pupils, 90 travel to school by bus. The angle of the bus sector in a pie chart is",
+    "topic": "Bar Charts and Pie Charts"
+  },
+  {
+    "answer": 1,
+    "explanation": "The angles in a pie chart add up to 360 degrees, so the remaining sector is 360 - 100 - 80 = 180 degrees.",
+    "id": "sta-b2-039",
+    "options": [
+      "120 degrees",
+      "180 degrees",
+      "210 degrees",
+      "90 degrees"
+    ],
+    "question": "In a pie chart, two sectors have angles 100 degrees and 80 degrees. The angle of the remaining sector is",
+    "topic": "Bar Charts and Pie Charts"
+  },
+  {
+    "answer": 0,
+    "explanation": "The height of a bar shows the size of the category, so the longest bar is the category with the highest frequency, the most popular colour.",
+    "id": "sta-b2-040",
+    "options": [
+      "the most popular colour",
+      "the least popular colour",
+      "the average number of pupils",
+      "the total number of pupils"
+    ],
+    "question": "A bar chart is drawn for the favourite colours of pupils. The longest bar shows",
+    "topic": "Bar Charts and Pie Charts"
+  },
+  {
+    "answer": 2,
+    "explanation": "Frequency density = frequency/class width = 18/3 = 6.",
+    "id": "sta-b2-041",
+    "options": [
+      "3",
+      "9",
+      "6",
+      "15"
+    ],
+    "question": "A class has frequency 18 and class width 3. Its frequency density is",
+    "topic": "Histograms"
+  },
+  {
+    "answer": 3,
+    "explanation": "Frequency density = frequency/class width = 45/5 = 9.",
+    "id": "sta-b2-042",
+    "options": [
+      "5",
+      "40",
+      "50",
+      "9"
+    ],
+    "question": "A class has frequency 45 and class width 5. Its frequency density is",
+    "topic": "Histograms"
+  },
+  {
+    "answer": 2,
+    "explanation": "Frequency density = frequency/class width = 50/10 = 5.",
+    "id": "sta-b2-043",
+    "options": [
+      "10",
+      "40",
+      "5",
+      "15"
+    ],
+    "question": "A class has frequency 50 and class width 10. Its frequency density is",
+    "topic": "Histograms"
+  },
+  {
+    "answer": 3,
+    "explanation": "Frequency density = frequency/class width = 27/9 = 3.",
+    "id": "sta-b2-044",
+    "options": [
+      "18",
+      "36",
+      "9",
+      "3"
+    ],
+    "question": "A class has frequency 27 and class width 9. Its frequency density is",
+    "topic": "Histograms"
+  },
+  {
+    "answer": 0,
+    "explanation": "Frequency density = frequency/class width = 60/4 = 15.",
+    "id": "sta-b2-045",
+    "options": [
+      "15",
+      "12",
+      "20",
+      "10"
+    ],
+    "question": "A class has frequency 60 and class width 4. Its frequency density is",
+    "topic": "Histograms"
+  },
+  {
+    "answer": 1,
+    "explanation": "Frequency = frequency density x class width = 2 x 7 = 14.",
+    "id": "sta-b2-046",
+    "options": [
+      "9",
+      "14",
+      "5",
+      "16"
+    ],
+    "question": "A class has frequency density 2 and class width 7. Its frequency is",
+    "topic": "Histograms"
+  },
+  {
+    "answer": 3,
+    "explanation": "Frequency = frequency density x class width = 4 x 5 = 20.",
+    "id": "sta-b2-047",
+    "options": [
+      "9",
+      "25",
+      "16",
+      "20"
+    ],
+    "question": "A class has frequency density 4 and class width 5. Its frequency is",
+    "topic": "Histograms"
+  },
+  {
+    "answer": 0,
+    "explanation": "Frequency = frequency density x class width = 2.5 x 8 = 20.",
+    "id": "sta-b2-048",
+    "options": [
+      "20",
+      "10",
+      "16",
+      "22"
+    ],
+    "question": "A class has frequency density 2.5 and class width 8. Its frequency is",
+    "topic": "Histograms"
+  },
+  {
+    "answer": 1,
+    "explanation": "Frequency = frequency density x class width = 1.5 x 10 = 15.",
+    "id": "sta-b2-049",
+    "options": [
+      "10",
+      "15",
+      "25",
+      "5"
+    ],
+    "question": "A class has frequency density 1.5 and class width 10. Its frequency is",
+    "topic": "Histograms"
+  },
+  {
+    "answer": 2,
+    "explanation": "Frequency density = frequency/class width = 42/6 = 7.",
+    "id": "sta-b2-050",
+    "options": [
+      "6",
+      "8",
+      "7",
+      "9"
+    ],
+    "question": "A class has frequency 42 and class width 6. Its frequency density is",
+    "topic": "Histograms"
+  },
+  {
+    "answer": 1,
+    "explanation": "Class width = frequency/frequency density = 48/8 = 6.",
+    "id": "sta-b2-051",
+    "options": [
+      "4",
+      "6",
+      "8",
+      "5"
+    ],
+    "question": "A class has frequency 48 and frequency density 8. Its class width is",
+    "topic": "Histograms"
+  },
+  {
+    "answer": 2,
+    "explanation": "The modal class is the class with the highest frequency, which is 12 for the class 15-24.",
+    "id": "sta-b2-052",
+    "options": [
+      "5-14",
+      "25-34",
+      "15-24",
+      "35-44"
+    ],
+    "question": "The classes 5-14, 15-24, 25-34 and 35-44 have frequencies 4, 12, 7 and 2 respectively. The modal class is",
+    "topic": "Histograms"
+  },
+  {
+    "answer": 3,
+    "explanation": "A histogram displays grouped continuous data, with the classes shown on a continuous scale.",
+    "id": "sta-b2-053",
+    "options": [
+      "categorical data only",
+      "discrete data only",
+      "counting tally marks",
+      "continuous data"
+    ],
+    "question": "A histogram is used for showing",
+    "topic": "Histograms"
+  },
+  {
+    "answer": 0,
+    "explanation": "The classes of a histogram are continuous, so there are no gaps between them and the bars touch each other.",
+    "id": "sta-b2-054",
+    "options": [
+      "the data are continuous",
+      "the frequencies are equal",
+      "the class widths are equal",
+      "the bars represent categories"
+    ],
+    "question": "In a histogram, the bars touch each other because",
+    "topic": "Histograms"
+  },
+  {
+    "answer": 2,
+    "explanation": "The width of the bar is the difference between its boundaries: 20.5 - 10.5 = 10.",
+    "id": "sta-b2-055",
+    "options": [
+      "11",
+      "20",
+      "10",
+      "9"
+    ],
+    "question": "In a histogram, a bar spans the class boundaries 10.5 to 20.5. Its width is",
+    "topic": "Histograms"
+  },
+  {
+    "answer": 0,
+    "explanation": "The area of a bar is frequency density x class width = 6 x 5 = 30, and the area represents the frequency.",
+    "id": "sta-b2-056",
+    "options": [
+      "30",
+      "11",
+      "1.2",
+      "25"
+    ],
+    "question": "In a histogram, a bar has frequency density 6 and class width 5. Its area is",
+    "topic": "Histograms"
+  },
+  {
+    "answer": 3,
+    "explanation": "The height of a bar in a histogram is its frequency density, which is the frequency divided by the class width.",
+    "id": "sta-b2-057",
+    "options": [
+      "frequency",
+      "class width",
+      "total frequency",
+      "frequency density"
+    ],
+    "question": "In a histogram, the height of a bar represents the",
+    "topic": "Histograms"
+  },
+  {
+    "answer": 1,
+    "explanation": "A histogram shows grouped continuous data with the bars touching, while a bar chart shows separate categories with gaps between the bars.",
+    "id": "sta-b2-058",
+    "options": [
+      "discrete data with gaps between bars",
+      "continuous data with touching bars",
+      "categorical data only",
+      "cumulative frequencies"
+    ],
+    "question": "A histogram differs from a bar chart because a histogram shows",
+    "topic": "Histograms"
+  },
+  {
+    "answer": 0,
+    "explanation": "The class width is the difference between the boundaries: 9.5 - 0.5 = 9.",
+    "id": "sta-b2-059",
+    "options": [
+      "9",
+      "10",
+      "8",
+      "9.5"
+    ],
+    "question": "In a histogram, a bar spans from 0.5 to 9.5. Its class width is",
+    "topic": "Histograms"
+  },
+  {
+    "answer": 1,
+    "explanation": "Frequency = frequency density x class width = 7 x 4 = 28.",
+    "id": "sta-b2-060",
+    "options": [
+      "11",
+      "28",
+      "3",
+      "24"
+    ],
+    "question": "A class has frequency density 7 and class width 4. Its frequency is",
+    "topic": "Histograms"
+  },
+  {
+    "answer": 3,
+    "explanation": "A 'more than' ogive plots the cumulative frequencies counted from the top against the lower class boundaries.",
+    "id": "sta-b2-061",
+    "options": [
+      "class marks",
+      "upper class boundaries",
+      "frequencies",
+      "lower class boundaries"
+    ],
+    "question": "A 'more than' ogive is drawn by plotting cumulative frequencies against the",
+    "topic": "Frequency Polygons and Ogives"
+  },
+  {
+    "answer": 2,
+    "explanation": "A 'less than' ogive is a cumulative frequency curve, so it rises from left to right as more and more of the data are counted in.",
+    "id": "sta-b2-062",
+    "options": [
+      "falls from left to right",
+      "is a straight line",
+      "rises from left to right",
+      "is horizontal"
+    ],
+    "question": "An ogive is a curve that",
+    "topic": "Frequency Polygons and Ogives"
+  },
+  {
+    "answer": 3,
+    "explanation": "The median is the middle value, so on the ogive it is read at half the total frequency: 80/2 = 40.",
+    "id": "sta-b2-063",
+    "options": [
+      "80",
+      "20",
+      "60",
+      "40"
+    ],
+    "question": "On an ogive of a distribution with total frequency 80, the median is read at the cumulative frequency",
+    "topic": "Frequency Polygons and Ogives"
+  },
+  {
+    "answer": 0,
+    "explanation": "The first quartile is the value below which one quarter of the data lie, so it is read at 80/4 = 20.",
+    "id": "sta-b2-064",
+    "options": [
+      "20",
+      "40",
+      "60",
+      "80"
+    ],
+    "question": "On an ogive of a distribution with total frequency 80, the first quartile is read at the cumulative frequency",
+    "topic": "Frequency Polygons and Ogives"
+  },
+  {
+    "answer": 1,
+    "explanation": "The third quartile is the value below which three quarters of the data lie, so it is read at (3 x 80)/4 = 60.",
+    "id": "sta-b2-065",
+    "options": [
+      "40",
+      "60",
+      "20",
+      "80"
+    ],
+    "question": "On an ogive of a distribution with total frequency 80, the third quartile is read at the cumulative frequency",
+    "topic": "Frequency Polygons and Ogives"
+  },
+  {
+    "answer": 3,
+    "explanation": "The 80th percentile is read at 80% of the total frequency: (80/100) x 200 = 160.",
+    "id": "sta-b2-066",
+    "options": [
+      "80",
+      "120",
+      "100",
+      "160"
+    ],
+    "question": "On an ogive of a distribution with total frequency 200, the 80th percentile is read at the cumulative frequency",
+    "topic": "Frequency Polygons and Ogives"
+  },
+  {
+    "answer": 0,
+    "explanation": "The third quartile is read at three quarters of the total frequency: (3 x 120)/4 = 90.",
+    "id": "sta-b2-067",
+    "options": [
+      "90",
+      "30",
+      "60",
+      "120"
+    ],
+    "question": "On an ogive of a distribution with total frequency 120, the third quartile is read at the cumulative frequency",
+    "topic": "Frequency Polygons and Ogives"
+  },
+  {
+    "answer": 1,
+    "explanation": "The 60th percentile is read at 60% of the total frequency: (60/100) x 50 = 30, the 30th value.",
+    "id": "sta-b2-068",
+    "options": [
+      "25th value",
+      "30th value",
+      "60th value",
+      "20th value"
+    ],
+    "question": "In a distribution of 50 values, the 60th percentile is the",
+    "topic": "Frequency Polygons and Ogives"
+  },
+  {
+    "answer": 2,
+    "explanation": "The number above 40 is the total minus the number below 40: 100 - 70 = 30.",
+    "id": "sta-b2-069",
+    "options": [
+      "70",
+      "40",
+      "30",
+      "60"
+    ],
+    "question": "From an ogive of 100 students, the cumulative frequency below 40 marks is 70. The number of students who scored above 40 marks is",
+    "topic": "Frequency Polygons and Ogives"
+  },
+  {
+    "answer": 1,
+    "explanation": "The points of a frequency polygon, plotted at the class marks, are joined by straight line segments.",
+    "id": "sta-b2-070",
+    "options": [
+      "curved lines",
+      "straight lines",
+      "vertical lines",
+      "horizontal lines"
+    ],
+    "question": "The points of a frequency polygon are joined by",
+    "topic": "Frequency Polygons and Ogives"
+  },
+  {
+    "answer": 2,
+    "explanation": "One point is plotted for each class, at its class mark, so the number of points equals the number of classes.",
+    "id": "sta-b2-071",
+    "options": [
+      "the total frequency",
+      "the class width",
+      "the number of classes",
+      "the highest frequency"
+    ],
+    "question": "The number of points on a frequency polygon is equal to",
+    "topic": "Frequency Polygons and Ogives"
+  },
+  {
+    "answer": 3,
+    "explanation": "A frequency polygon is drawn by plotting each class frequency against its class mark (midpoint) and joining the points.",
+    "id": "sta-b2-072",
+    "options": [
+      "class boundaries only",
+      "cumulative frequencies only",
+      "the range only",
+      "class marks and frequencies"
+    ],
+    "question": "To draw a frequency polygon you need the",
+    "topic": "Frequency Polygons and Ogives"
+  },
+  {
+    "answer": 0,
+    "explanation": "The 'less than' ogive starts at the lower boundary of the first class, where nothing has yet been counted in, so the cumulative frequency is 0.",
+    "id": "sta-b2-073",
+    "options": [
+      "the lower boundary of the first class with cumulative frequency 0",
+      "the upper boundary of the last class",
+      "the highest frequency",
+      "the class mark of the first class"
+    ],
+    "question": "An ogive starts at",
+    "topic": "Frequency Polygons and Ogives"
+  },
+  {
+    "answer": 2,
+    "explanation": "The total frequency is 4 + 9 + 7 = 20, so the median is the 10th value. The cumulative frequencies are 4 and 13, so the 10th value lies in the class 15-24.",
+    "id": "sta-b2-074",
+    "options": [
+      "5-14",
+      "25-34",
+      "15-24",
+      "cannot be found"
+    ],
+    "question": "The classes 5-14, 15-24 and 25-34 have frequencies 4, 9 and 7 respectively. The median class is",
+    "topic": "Frequency Polygons and Ogives"
+  },
+  {
+    "answer": 0,
+    "explanation": "The interquartile range is the difference between the third and first quartiles: 30 - 12 = 18.",
+    "id": "sta-b2-075",
+    "options": [
+      "18",
+      "42",
+      "12",
+      "30"
+    ],
+    "question": "From an ogive, the first quartile is 12 and the third quartile is 30. The interquartile range is",
+    "topic": "Frequency Polygons and Ogives"
+  },
+  {
+    "answer": 3,
+    "explanation": "The ogive is a cumulative frequency curve, so the median, quartiles and percentiles can all be read from it.",
+    "id": "sta-b2-076",
+    "options": [
+      "the mode",
+      "the mean",
+      "the variance",
+      "percentiles"
+    ],
+    "question": "The ogive can be used to find the median, quartiles and",
+    "topic": "Frequency Polygons and Ogives"
+  },
+  {
+    "answer": 1,
+    "explanation": "The ogive ends when every value has been counted in, so its highest point is the total frequency, 60.",
+    "id": "sta-b2-077",
+    "options": [
+      "30",
+      "60",
+      "15",
+      "45"
+    ],
+    "question": "The ogive of a distribution with total frequency 60 reaches its highest point at a cumulative frequency of",
+    "topic": "Frequency Polygons and Ogives"
+  },
+  {
+    "answer": 0,
+    "explanation": "The frequency polygon is obtained from the histogram by joining the midpoints of the tops of the bars with straight lines.",
+    "id": "sta-b2-078",
+    "options": [
+      "the midpoints of the tops of the bars",
+      "the lower corners of the bars",
+      "the upper corners of the bars",
+      "the bases of the bars"
+    ],
+    "question": "A frequency polygon is drawn from a histogram by joining",
+    "topic": "Frequency Polygons and Ogives"
+  },
+  {
+    "answer": 1,
+    "explanation": "The fifth decile is the value below which 50% of the data lie, which is the median.",
+    "id": "sta-b2-079",
+    "options": [
+      "first quartile",
+      "median",
+      "third quartile",
+      "mode"
+    ],
+    "question": "The decile D5 is the same as the",
+    "topic": "Frequency Polygons and Ogives"
+  },
+  {
+    "answer": 2,
+    "explanation": "The cumulative frequency of the 30-39 class is the cumulative frequency up to 20-29 plus its own frequency: 25 + 10 = 35.",
+    "id": "sta-b2-080",
+    "options": [
+      "25",
+      "10",
+      "35",
+      "15"
+    ],
+    "question": "If the cumulative frequency at the 20-29 class is 25 and the frequency of the 30-39 class is 10, the cumulative frequency at the 30-39 class is",
+    "topic": "Frequency Polygons and Ogives"
+  },
+  {
+    "answer": 2,
+    "explanation": "Mean = (4 + 8 + 12 + 16)/4 = 40/4 = 10.",
+    "id": "sta-b2-081",
+    "options": [
+      "8",
+      "12",
+      "10",
+      "9"
+    ],
+    "question": "Find the mean of 4, 8, 12 and 16.",
+    "topic": "Mean — Ungrouped Data"
+  },
+  {
+    "answer": 3,
+    "explanation": "Mean = (5 + 10 + 15 + 20 + 25)/5 = 75/5 = 15.",
+    "id": "sta-b2-082",
+    "options": [
+      "10",
+      "20",
+      "12",
+      "15"
+    ],
+    "question": "Find the mean of 5, 10, 15, 20 and 25.",
+    "topic": "Mean — Ungrouped Data"
+  },
+  {
+    "answer": 0,
+    "explanation": "Mean = (7 + 14 + 21 + 28)/4 = 70/4 = 17.5.",
+    "id": "sta-b2-083",
+    "options": [
+      "17.5",
+      "18",
+      "17",
+      "21"
+    ],
+    "question": "Find the mean of 7, 14, 21 and 28.",
+    "topic": "Mean — Ungrouped Data"
+  },
+  {
+    "answer": 1,
+    "explanation": "Mean = (6 + 12 + 18 + 24 + 30 + 36)/6 = 126/6 = 21.",
+    "id": "sta-b2-084",
+    "options": [
+      "18",
+      "21",
+      "24",
+      "20"
+    ],
+    "question": "Find the mean of 6, 12, 18, 24, 30 and 36.",
+    "topic": "Mean — Ungrouped Data"
+  },
+  {
+    "answer": 3,
+    "explanation": "Mean = (9 + 18 + 27)/3 = 54/3 = 18.",
+    "id": "sta-b2-085",
+    "options": [
+      "15",
+      "27",
+      "20",
+      "18"
+    ],
+    "question": "Find the mean of 9, 18 and 27.",
+    "topic": "Mean — Ungrouped Data"
+  },
+  {
+    "answer": 0,
+    "explanation": "Mean = (11 + 22 + 33 + 44)/4 = 110/4 = 27.5.",
+    "id": "sta-b2-086",
+    "options": [
+      "27.5",
+      "28",
+      "27",
+      "33"
+    ],
+    "question": "Find the mean of 11, 22, 33 and 44.",
+    "topic": "Mean — Ungrouped Data"
+  },
+  {
+    "answer": 1,
+    "explanation": "Mean = (3 + 6 + 9 + 12 + 15 + 18 + 21)/7 = 84/7 = 12.",
+    "id": "sta-b2-087",
+    "options": [
+      "10",
+      "12",
+      "11",
+      "14"
+    ],
+    "question": "Find the mean of 3, 6, 9, 12, 15, 18 and 21.",
+    "topic": "Mean — Ungrouped Data"
+  },
+  {
+    "answer": 2,
+    "explanation": "Mean = (8 + 16 + 24 + 32 + 40)/5 = 120/5 = 24.",
+    "id": "sta-b2-088",
+    "options": [
+      "20",
+      "28",
+      "24",
+      "32"
+    ],
+    "question": "Find the mean of 8, 16, 24, 32 and 40.",
+    "topic": "Mean — Ungrouped Data"
+  },
+  {
+    "answer": 1,
+    "explanation": "Mean = (13 + 26 + 39)/3 = 78/3 = 26.",
+    "id": "sta-b2-089",
+    "options": [
+      "24",
+      "26",
+      "30",
+      "13"
+    ],
+    "question": "Find the mean of 13, 26 and 39.",
+    "topic": "Mean — Ungrouped Data"
+  },
+  {
+    "answer": 2,
+    "explanation": "Mean = (25 + 50 + 75 + 100)/4 = 250/4 = 62.5.",
+    "id": "sta-b2-090",
+    "options": [
+      "60",
+      "65",
+      "62.5",
+      "75"
+    ],
+    "question": "Find the mean of 25, 50, 75 and 100.",
+    "topic": "Mean — Ungrouped Data"
+  },
+  {
+    "answer": 3,
+    "explanation": "The total is 4 x 12 = 48, so x = 48 - 5 - 10 - 15 = 18.",
+    "id": "sta-b2-091",
+    "options": [
+      "15",
+      "16",
+      "20",
+      "18"
+    ],
+    "question": "The mean of 5, 10, 15 and x is 12. Find x.",
+    "topic": "Mean — Ungrouped Data"
+  },
+  {
+    "answer": 0,
+    "explanation": "The total is 4 x 11 = 44, so x = 44 - 4 - 8 - 16 = 16.",
+    "id": "sta-b2-092",
+    "options": [
+      "16",
+      "14",
+      "12",
+      "18"
+    ],
+    "question": "The mean of 4, 8, x and 16 is 11. Find x.",
+    "topic": "Mean — Ungrouped Data"
+  },
+  {
+    "answer": 2,
+    "explanation": "The total is 5 x 10 = 50, so x = 50 - 2 - 6 - 10 - 14 = 18.",
+    "id": "sta-b2-093",
+    "options": [
+      "14",
+      "16",
+      "18",
+      "20"
+    ],
+    "question": "The mean of 2, 6, 10, 14 and x is 10. Find x.",
+    "topic": "Mean — Ungrouped Data"
+  },
+  {
+    "answer": 0,
+    "explanation": "Total = mean x number of values = 18 x 6 = 108.",
+    "id": "sta-b2-094",
+    "options": [
+      "108",
+      "100",
+      "96",
+      "120"
+    ],
+    "question": "The mean of six numbers is 18. Find their total.",
+    "topic": "Mean — Ungrouped Data"
+  },
+  {
+    "answer": 3,
+    "explanation": "Total = mean x number of values = 15.5 x 4 = 62.",
+    "id": "sta-b2-095",
+    "options": [
+      "60",
+      "61.5",
+      "64",
+      "62"
+    ],
+    "question": "The mean of four numbers is 15.5. Find their total.",
+    "topic": "Mean — Ungrouped Data"
+  },
+  {
+    "answer": 1,
+    "explanation": "The total of the seven numbers is 7 x 20 = 140. The six given numbers add up to 15 + 18 + 20 + 22 + 25 + 28 = 128, so the seventh number is 140 - 128 = 12.",
+    "id": "sta-b2-096",
+    "options": [
+      "10",
+      "12",
+      "14",
+      "16"
+    ],
+    "question": "The mean of seven numbers is 20. Six of the numbers are 15, 18, 20, 22, 25 and 28. Find the seventh number.",
+    "topic": "Mean — Ungrouped Data"
+  },
+  {
+    "answer": 0,
+    "explanation": "Combined mean = (4 x 10 + 6 x 20)/(4 + 6) = (40 + 120)/10 = 160/10 = 16.",
+    "id": "sta-b2-097",
+    "options": [
+      "16",
+      "15",
+      "18",
+      "20"
+    ],
+    "question": "Group A has 4 pupils with a mean score of 10 and group B has 6 pupils with a mean score of 20. Find the mean score of all 10 pupils.",
+    "topic": "Mean — Ungrouped Data"
+  },
+  {
+    "answer": 1,
+    "explanation": "The first five multiples of 6 are 6, 12, 18, 24 and 30. Their mean is (6 + 12 + 18 + 24 + 30)/5 = 90/5 = 18.",
+    "id": "sta-b2-098",
+    "options": [
+      "15",
+      "18",
+      "20",
+      "12"
+    ],
+    "question": "Find the mean of the first five multiples of 6.",
+    "topic": "Mean — Ungrouped Data"
+  },
+  {
+    "answer": 2,
+    "explanation": "The first four odd numbers are 1, 3, 5 and 7. Their mean is (1 + 3 + 5 + 7)/4 = 16/4 = 4.",
+    "id": "sta-b2-099",
+    "options": [
+      "3",
+      "5",
+      "4",
+      "6"
+    ],
+    "question": "Find the mean of the first four odd numbers.",
+    "topic": "Mean — Ungrouped Data"
+  },
+  {
+    "answer": 3,
+    "explanation": "The total of the twelve numbers is 12 x 8 = 96. The twelfth number is 96 - 80 = 16.",
+    "id": "sta-b2-100",
+    "options": [
+      "14",
+      "12",
+      "18",
+      "16"
+    ],
+    "question": "The mean of twelve numbers is 8. The sum of eleven of them is 80. Find the twelfth number.",
+    "topic": "Mean — Ungrouped Data"
+  },
+  {
+    "answer": 3,
+    "explanation": "Mean = (4 x 3 + 8 x 2)/(3 + 2) = (12 + 16)/5 = 28/5 = 5.6.",
+    "id": "sta-b2-101",
+    "options": [
+      "5",
+      "6",
+      "4.8",
+      "5.6"
+    ],
+    "question": "The values 4 and 8 have frequencies 3 and 2 respectively. Find the mean.",
+    "topic": "Mean — Grouped Data"
+  },
+  {
+    "answer": 0,
+    "explanation": "Mean = (2 x 4 + 5 x 3 + 8 x 3)/(4 + 3 + 3) = (8 + 15 + 24)/10 = 47/10 = 4.7.",
+    "id": "sta-b2-102",
+    "options": [
+      "4.7",
+      "4.5",
+      "5",
+      "4.2"
+    ],
+    "question": "The values 2, 5 and 8 have frequencies 4, 3 and 3 respectively. Find the mean.",
+    "topic": "Mean — Grouped Data"
+  },
+  {
+    "answer": 1,
+    "explanation": "Mean = (10 x 2 + 20 x 5 + 30 x 3)/(2 + 5 + 3) = (20 + 100 + 90)/10 = 210/10 = 21.",
+    "id": "sta-b2-103",
+    "options": [
+      "20",
+      "21",
+      "22",
+      "19"
+    ],
+    "question": "The values 10, 20 and 30 have frequencies 2, 5 and 3 respectively. Find the mean.",
+    "topic": "Mean — Grouped Data"
+  },
+  {
+    "answer": 3,
+    "explanation": "Mean = (6 x 1 + 9 x 4 + 12 x 5)/(1 + 4 + 5) = (6 + 36 + 60)/10 = 102/10 = 10.2.",
+    "id": "sta-b2-104",
+    "options": [
+      "9",
+      "10",
+      "11",
+      "10.2"
+    ],
+    "question": "The values 6, 9 and 12 have frequencies 1, 4 and 5 respectively. Find the mean.",
+    "topic": "Mean — Grouped Data"
+  },
+  {
+    "answer": 0,
+    "explanation": "Mean = (3 x 2 + 6 x 2 + 9 x 2 + 12 x 2)/(2 + 2 + 2 + 2) = (6 + 12 + 18 + 24)/8 = 60/8 = 7.5.",
+    "id": "sta-b2-105",
+    "options": [
+      "7.5",
+      "7",
+      "8",
+      "6.5"
+    ],
+    "question": "The values 3, 6, 9 and 12 have frequencies 2, 2, 2 and 2 respectively. Find the mean.",
+    "topic": "Mean — Grouped Data"
+  },
+  {
+    "answer": 1,
+    "explanation": "Mean = (7 x 5 + 14 x 5)/(5 + 5) = (35 + 70)/10 = 105/10 = 10.5.",
+    "id": "sta-b2-106",
+    "options": [
+      "10",
+      "10.5",
+      "11",
+      "9.5"
+    ],
+    "question": "The values 7 and 14 have frequencies 5 and 5 respectively. Find the mean.",
+    "topic": "Mean — Grouped Data"
+  },
+  {
+    "answer": 2,
+    "explanation": "Mean = (1 x 3 + 4 x 3 + 7 x 2 + 10 x 2)/(3 + 3 + 2 + 2) = (3 + 12 + 14 + 20)/10 = 49/10 = 4.9.",
+    "id": "sta-b2-107",
+    "options": [
+      "4.5",
+      "5",
+      "4.9",
+      "4.7"
+    ],
+    "question": "The values 1, 4, 7 and 10 have frequencies 3, 3, 2 and 2 respectively. Find the mean.",
+    "topic": "Mean — Grouped Data"
+  },
+  {
+    "answer": 1,
+    "explanation": "The class marks are 4.5 and 14.5. Mean = (4.5 x 5 + 14.5 x 5)/(5 + 5) = (22.5 + 72.5)/10 = 95/10 = 9.5.",
+    "id": "sta-b2-108",
+    "options": [
+      "10",
+      "9.5",
+      "9",
+      "10.5"
+    ],
+    "question": "The classes 0-9 and 10-19 have frequencies 5 and 5 respectively. Find the mean.",
+    "topic": "Mean — Grouped Data"
+  },
+  {
+    "answer": 2,
+    "explanation": "The class marks are 24.5 and 34.5. Mean = (24.5 x 4 + 34.5 x 6)/(4 + 6) = (98 + 207)/10 = 305/10 = 30.5.",
+    "id": "sta-b2-109",
+    "options": [
+      "30",
+      "31",
+      "30.5",
+      "29.5"
+    ],
+    "question": "The classes 20-29 and 30-39 have frequencies 4 and 6 respectively. Find the mean.",
+    "topic": "Mean — Grouped Data"
+  },
+  {
+    "answer": 3,
+    "explanation": "The class marks are 5.5 and 15.5. Mean = (5.5 x 3 + 15.5 x 7)/(3 + 7) = (16.5 + 108.5)/10 = 125/10 = 12.5.",
+    "id": "sta-b2-110",
+    "options": [
+      "12",
+      "13",
+      "11.5",
+      "12.5"
+    ],
+    "question": "The classes 1-10 and 11-20 have frequencies 3 and 7 respectively. Find the mean.",
+    "topic": "Mean — Grouped Data"
+  },
+  {
+    "answer": 0,
+    "explanation": "The class marks are 9.5 and 19.5. Mean = (9.5 x 2 + 19.5 x 8)/(2 + 8) = (19 + 156)/10 = 175/10 = 17.5.",
+    "id": "sta-b2-111",
+    "options": [
+      "17.5",
+      "17",
+      "18",
+      "16.5"
+    ],
+    "question": "The classes 5-14 and 15-24 have frequencies 2 and 8 respectively. Find the mean.",
+    "topic": "Mean — Grouped Data"
+  },
+  {
+    "answer": 2,
+    "explanation": "The class marks are 2, 7 and 12. Mean = (2 x 4 + 7 x 4 + 12 x 2)/(4 + 4 + 2) = (8 + 28 + 24)/10 = 60/10 = 6.",
+    "id": "sta-b2-112",
+    "options": [
+      "5.5",
+      "6.5",
+      "6",
+      "7"
+    ],
+    "question": "The classes 0-4, 5-9 and 10-14 have frequencies 4, 4 and 2 respectively. Find the mean.",
+    "topic": "Mean — Grouped Data"
+  },
+  {
+    "answer": 0,
+    "explanation": "The class marks are 12, 17 and 22. Mean = (12 x 5 + 17 x 3 + 22 x 2)/(5 + 3 + 2) = (60 + 51 + 44)/10 = 155/10 = 15.5.",
+    "id": "sta-b2-113",
+    "options": [
+      "15.5",
+      "15",
+      "16",
+      "14.5"
+    ],
+    "question": "The classes 10-14, 15-19 and 20-24 have frequencies 5, 3 and 2 respectively. Find the mean.",
+    "topic": "Mean — Grouped Data"
+  },
+  {
+    "answer": 3,
+    "explanation": "The class marks are 4.5, 14.5 and 24.5. Mean = (4.5 x 2 + 14.5 x 6 + 24.5 x 2)/(2 + 6 + 2) = (9 + 87 + 49)/10 = 145/10 = 14.5.",
+    "id": "sta-b2-114",
+    "options": [
+      "14",
+      "15",
+      "13.5",
+      "14.5"
+    ],
+    "question": "The classes 0-9, 10-19 and 20-29 have frequencies 2, 6 and 2 respectively. Find the mean.",
+    "topic": "Mean — Grouped Data"
+  },
+  {
+    "answer": 1,
+    "explanation": "The class marks are 44.5 and 54.5. Mean = (44.5 x 6 + 54.5 x 4)/(6 + 4) = (267 + 218)/10 = 485/10 = 48.5.",
+    "id": "sta-b2-115",
+    "options": [
+      "48",
+      "48.5",
+      "49",
+      "47.5"
+    ],
+    "question": "The classes 40-49 and 50-59 have frequencies 6 and 4 respectively. Find the mean.",
+    "topic": "Mean — Grouped Data"
+  },
+  {
+    "answer": 0,
+    "explanation": "Mean = (8 x 2 + 12 x 6 + 16 x 2)/(2 + 6 + 2) = (16 + 72 + 32)/10 = 120/10 = 12.",
+    "id": "sta-b2-116",
+    "options": [
+      "12",
+      "11",
+      "13",
+      "12.5"
+    ],
+    "question": "The values 8, 12 and 16 have frequencies 2, 6 and 2 respectively. Find the mean.",
+    "topic": "Mean — Grouped Data"
+  },
+  {
+    "answer": 1,
+    "explanation": "Mean = (15 x 4 + 25 x 6)/(4 + 6) = (60 + 150)/10 = 210/10 = 21.",
+    "id": "sta-b2-117",
+    "options": [
+      "20",
+      "21",
+      "22",
+      "19"
+    ],
+    "question": "The values 15 and 25 have frequencies 4 and 6 respectively. Find the mean.",
+    "topic": "Mean — Grouped Data"
+  },
+  {
+    "answer": 2,
+    "explanation": "The class marks are 4 and 9. Mean = (4 x 3 + 9 x 7)/(3 + 7) = (12 + 63)/10 = 75/10 = 7.5.",
+    "id": "sta-b2-118",
+    "options": [
+      "7",
+      "8",
+      "7.5",
+      "6.5"
+    ],
+    "question": "The classes 2-6 and 7-11 have frequencies 3 and 7 respectively. Find the mean.",
+    "topic": "Mean — Grouped Data"
+  },
+  {
+    "answer": 3,
+    "explanation": "The class marks are 34.5, 44.5 and 54.5. Mean = (34.5 x 5 + 44.5 x 3 + 54.5 x 2)/(5 + 3 + 2) = (172.5 + 133.5 + 109)/10 = 415/10 = 41.5.",
+    "id": "sta-b2-119",
+    "options": [
+      "41",
+      "42",
+      "40.5",
+      "41.5"
+    ],
+    "question": "The classes 30-39, 40-49 and 50-59 have frequencies 5, 3 and 2 respectively. Find the mean.",
+    "topic": "Mean — Grouped Data"
+  },
+  {
+    "answer": 2,
+    "explanation": "Let the missing frequency be f. Mean = (4 x 2 + 12 x f)/(2 + f) = 10, so 8 + 12f = 20 + 10f, giving 2f = 12 and f = 6.",
+    "id": "sta-b2-120",
+    "options": [
+      "4",
+      "5",
+      "6",
+      "8"
+    ],
+    "question": "The values 4 and 12 have frequencies 2 and f respectively. If the mean is 10, find f.",
+    "topic": "Mean — Grouped Data"
+  },
+  {
+    "answer": 0,
+    "explanation": "The values are already in order and the middle one of the five is 13.",
+    "id": "sta-b2-121",
+    "options": [
+      "13",
+      "9",
+      "17",
+      "11"
+    ],
+    "question": "Find the median of 5, 9, 13, 17 and 21.",
+    "topic": "Median"
+  },
+  {
+    "answer": 1,
+    "explanation": "There are six values, so the median is the average of the 3rd and 4th values: (24 + 32)/2 = 28.",
+    "id": "sta-b2-122",
+    "options": [
+      "24",
+      "28",
+      "32",
+      "26"
+    ],
+    "question": "Find the median of 8, 16, 24, 32, 40 and 48.",
+    "topic": "Median"
+  },
+  {
+    "answer": 3,
+    "explanation": "The values are already in order and the middle one of the seven is 17.",
+    "id": "sta-b2-123",
+    "options": [
+      "12",
+      "22",
+      "15",
+      "17"
+    ],
+    "question": "Find the median of 2, 7, 12, 17, 22, 27 and 32.",
+    "topic": "Median"
+  },
+  {
+    "answer": 0,
+    "explanation": "In order the values are 5, 10, 15, 20, 25, and the middle one is 15.",
+    "id": "sta-b2-124",
+    "options": [
+      "15",
+      "10",
+      "20",
+      "12"
+    ],
+    "question": "Find the median of 15, 10, 20, 25 and 5.",
+    "topic": "Median"
+  },
+  {
+    "answer": 1,
+    "explanation": "In order the values are 10, 20, 30, 40, so the median is the average of the two middle values: (20 + 30)/2 = 25.",
+    "id": "sta-b2-125",
+    "options": [
+      "20",
+      "25",
+      "30",
+      "15"
+    ],
+    "question": "Find the median of 30, 10, 20 and 40.",
+    "topic": "Median"
+  },
+  {
+    "answer": 2,
+    "explanation": "There are eight values, so the median is the average of the 4th and 5th values: (22 + 28)/2 = 25.",
+    "id": "sta-b2-126",
+    "options": [
+      "22",
+      "28",
+      "25",
+      "24"
+    ],
+    "question": "Find the median of 4, 10, 16, 22, 28, 34, 40 and 46.",
+    "topic": "Median"
+  },
+  {
+    "answer": 1,
+    "explanation": "The total frequency is 3 + 7 + 2 = 12, so the median is the 6th value. The cumulative frequencies are 3 and 10, so the 6th value lies in the class 15-24.",
+    "id": "sta-b2-127",
+    "options": [
+      "5-14",
+      "15-24",
+      "25-34",
+      "cannot be found"
+    ],
+    "question": "The classes 5-14, 15-24 and 25-34 have frequencies 3, 7 and 2 respectively. The median class is",
+    "topic": "Median"
+  },
+  {
+    "answer": 2,
+    "explanation": "In order the values are 6, 12, x, 24, 30, and the middle one is x. Since the median is 18, x = 18.",
+    "id": "sta-b2-128",
+    "options": [
+      "12",
+      "24",
+      "18",
+      "30"
+    ],
+    "question": "The median of 6, 12, x, 24 and 30 is 18. Find the value of x.",
+    "topic": "Median"
+  },
+  {
+    "answer": 3,
+    "explanation": "The total frequency is 5 + 4 + 6 + 5 = 20, so the median is the 10th value. The cumulative frequencies are 5, 9 and 15, so the 10th value lies in the class 21-30.",
+    "id": "sta-b2-129",
+    "options": [
+      "1-10",
+      "11-20",
+      "31-40",
+      "21-30"
+    ],
+    "question": "The classes 1-10, 11-20, 21-30 and 31-40 have frequencies 5, 4, 6 and 5 respectively. The median class is",
+    "topic": "Median"
+  },
+  {
+    "answer": 0,
+    "explanation": "In order the values are 3, 6, 9, 12, 15, 21, so the median is the average of the two middle values: (9 + 12)/2 = 10.5.",
+    "id": "sta-b2-130",
+    "options": [
+      "10.5",
+      "9",
+      "12",
+      "11"
+    ],
+    "question": "Find the median of 9, 3, 15, 21, 6 and 12.",
+    "topic": "Median"
+  },
+  {
+    "answer": 2,
+    "explanation": "In order the values are 20, 40, 60, 80, so the median is the average of the two middle values: (40 + 60)/2 = 50.",
+    "id": "sta-b2-131",
+    "options": [
+      "40",
+      "60",
+      "50",
+      "45"
+    ],
+    "question": "Find the median of 20, 40, 60 and 80.",
+    "topic": "Median"
+  },
+  {
+    "answer": 0,
+    "explanation": "The values are already in order and the middle one of the seven is 44.",
+    "id": "sta-b2-132",
+    "options": [
+      "44",
+      "33",
+      "55",
+      "40"
+    ],
+    "question": "Find the median of 11, 22, 33, 44, 55, 66 and 77.",
+    "topic": "Median"
+  },
+  {
+    "answer": 3,
+    "explanation": "The total frequency is 4 + 6 + 3 + 7 = 20, so the median is the 10th value. The cumulative frequencies are 4 and 10, so the 10th value lies in the class 5-9.",
+    "id": "sta-b2-133",
+    "options": [
+      "0-4",
+      "10-14",
+      "15-19",
+      "5-9"
+    ],
+    "question": "The classes 0-4, 5-9, 10-14 and 15-19 have frequencies 4, 6, 3 and 7 respectively. The median class is",
+    "topic": "Median"
+  },
+  {
+    "answer": 1,
+    "explanation": "The values are already in order and the middle one of the three is 200.",
+    "id": "sta-b2-134",
+    "options": [
+      "100",
+      "200",
+      "300",
+      "150"
+    ],
+    "question": "Find the median of 100, 200 and 300.",
+    "topic": "Median"
+  },
+  {
+    "answer": 0,
+    "explanation": "The values are already in order and the middle one of the five is 9.",
+    "id": "sta-b2-135",
+    "options": [
+      "9",
+      "7",
+      "11",
+      "8"
+    ],
+    "question": "Find the median of 7, 7, 9, 9 and 11.",
+    "topic": "Median"
+  },
+  {
+    "answer": 1,
+    "explanation": "The total frequency is 6 + 8 + 6 = 20, so the median is the 10th value. The cumulative frequencies are 6 and 14, so the 10th value lies in the class 30-39.",
+    "id": "sta-b2-136",
+    "options": [
+      "20-29",
+      "30-39",
+      "40-49",
+      "cannot be found"
+    ],
+    "question": "The classes 20-29, 30-39 and 40-49 have frequencies 6, 8 and 6 respectively. The median class is",
+    "topic": "Median"
+  },
+  {
+    "answer": 2,
+    "explanation": "There are six values, so the median is the average of the 3rd and 4th values: (25 + 35)/2 = 30.",
+    "id": "sta-b2-137",
+    "options": [
+      "25",
+      "35",
+      "30",
+      "28"
+    ],
+    "question": "Find the median of 5, 15, 25, 35, 45 and 55.",
+    "topic": "Median"
+  },
+  {
+    "answer": 3,
+    "explanation": "In order the values are 3, 3, 6, 9, 12, 12, so the median is the average of the two middle values: (6 + 9)/2 = 7.5.",
+    "id": "sta-b2-138",
+    "options": [
+      "6",
+      "9",
+      "6.5",
+      "7.5"
+    ],
+    "question": "Find the median of 3, 3, 6, 9, 12 and 12.",
+    "topic": "Median"
+  },
+  {
+    "answer": 2,
+    "explanation": "In order the values are 9, 18, x, 36, 45, and the middle one is x. Since the median is 27, x = 27.",
+    "id": "sta-b2-139",
+    "options": [
+      "18",
+      "36",
+      "27",
+      "45"
+    ],
+    "question": "The median of 9, 18, x, 36 and 45 is 27. Find the value of x.",
+    "topic": "Median"
+  },
+  {
+    "answer": 3,
+    "explanation": "The total frequency is 2 + 9 + 5 + 4 = 20, so the median is the 10th value. The cumulative frequencies are 2 and 11, so the 10th value lies in the class 20-29.",
+    "id": "sta-b2-140",
+    "options": [
+      "10-19",
+      "30-39",
+      "40-49",
+      "20-29"
+    ],
+    "question": "The classes 10-19, 20-29, 30-39 and 40-49 have frequencies 2, 9, 5 and 4 respectively. The median class is",
+    "topic": "Median"
+  },
+  {
+    "answer": 1,
+    "explanation": "The value 8 occurs three times, more often than any other value, so the mode is 8.",
+    "id": "sta-b2-141",
+    "options": [
+      "6",
+      "8",
+      "10",
+      "12"
+    ],
+    "question": "Find the mode of 6, 8, 8, 10, 12, 8 and 14.",
+    "topic": "Mode"
+  },
+  {
+    "answer": 3,
+    "explanation": "The value 3 occurs three times, more often than any other value, so the mode is 3.",
+    "id": "sta-b2-142",
+    "options": [
+      "6",
+      "9",
+      "12",
+      "3"
+    ],
+    "question": "Find the mode of 3, 3, 6, 9, 3 and 12.",
+    "topic": "Mode"
+  },
+  {
+    "answer": 0,
+    "explanation": "The modal class is the class with the highest frequency, which is 9 for the class 15-24.",
+    "id": "sta-b2-143",
+    "options": [
+      "15-24",
+      "5-14",
+      "25-34",
+      "cannot be found"
+    ],
+    "question": "The classes 5-14, 15-24 and 25-34 have frequencies 4, 9 and 3 respectively. The modal class is",
+    "topic": "Mode"
+  },
+  {
+    "answer": 1,
+    "explanation": "The value 20 occurs three times, more often than any other value, so the mode is 20.",
+    "id": "sta-b2-144",
+    "options": [
+      "10",
+      "20",
+      "30",
+      "40"
+    ],
+    "question": "Find the mode of 10, 20, 20, 30, 40, 20 and 50.",
+    "topic": "Mode"
+  },
+  {
+    "answer": 2,
+    "explanation": "The values 7 and 9 each occur twice, more often than any other value, so the distribution has two modes, 7 and 9.",
+    "id": "sta-b2-145",
+    "options": [
+      "7 only",
+      "9 only",
+      "7 and 9",
+      "11 and 13"
+    ],
+    "question": "Find the mode(s) of 7, 7, 9, 11, 9 and 13.",
+    "topic": "Mode"
+  },
+  {
+    "answer": 1,
+    "explanation": "The modal class is the class with the highest frequency, which is 12 for the class 20-29.",
+    "id": "sta-b2-146",
+    "options": [
+      "0-9",
+      "20-29",
+      "10-19",
+      "30-39"
+    ],
+    "question": "The classes 0-9, 10-19, 20-29 and 30-39 have frequencies 3, 5, 12 and 4 respectively. The modal class is",
+    "topic": "Mode"
+  },
+  {
+    "answer": 2,
+    "explanation": "The value 15 occurs twice, more often than any other value, so the mode is 15.",
+    "id": "sta-b2-147",
+    "options": [
+      "25",
+      "35",
+      "15",
+      "45"
+    ],
+    "question": "Find the mode of 15, 15, 25, 35 and 45.",
+    "topic": "Mode"
+  },
+  {
+    "answer": 3,
+    "explanation": "The value 4 occurs three times, more often than any other value, so the mode is 4.",
+    "id": "sta-b2-148",
+    "options": [
+      "6",
+      "8",
+      "4 and 6",
+      "4"
+    ],
+    "question": "Find the mode of 4, 4, 4, 6, 6 and 8.",
+    "topic": "Mode"
+  },
+  {
+    "answer": 0,
+    "explanation": "The modal class is the class with the highest frequency, which is 8 for the class 1-10.",
+    "id": "sta-b2-149",
+    "options": [
+      "1-10",
+      "11-20",
+      "21-30",
+      "cannot be found"
+    ],
+    "question": "The classes 1-10, 11-20 and 21-30 have frequencies 8, 6 and 7 respectively. The modal class is",
+    "topic": "Mode"
+  },
+  {
+    "answer": 2,
+    "explanation": "Each of the values 2, 5 and 8 occurs twice and no value occurs more often, so the distribution has no mode.",
+    "id": "sta-b2-150",
+    "options": [
+      "2",
+      "5",
+      "no mode",
+      "8"
+    ],
+    "question": "Find the mode of 2, 2, 5, 5, 8, 8 and 11.",
+    "topic": "Mode"
+  },
+  {
+    "answer": 0,
+    "explanation": "The values 12 and 18 each occur twice, more often than 24, so the modes are 12 and 18.",
+    "id": "sta-b2-151",
+    "options": [
+      "12 and 18",
+      "12 only",
+      "18 only",
+      "24"
+    ],
+    "question": "Find the mode(s) of 12, 12, 18, 18 and 24.",
+    "topic": "Mode"
+  },
+  {
+    "answer": 3,
+    "explanation": "The value 9 occurs three times, more often than any other value, so the mode is 9.",
+    "id": "sta-b2-152",
+    "options": [
+      "6",
+      "3",
+      "9 and 6",
+      "9"
+    ],
+    "question": "Find the mode of 9, 9, 9, 6, 6 and 3.",
+    "topic": "Mode"
+  },
+  {
+    "answer": 1,
+    "explanation": "The modal class is the class with the highest frequency, which is 11 for the class 30-39.",
+    "id": "sta-b2-153",
+    "options": [
+      "10-19",
+      "30-39",
+      "20-29",
+      "40-49"
+    ],
+    "question": "The classes 10-19, 20-29, 30-39 and 40-49 have frequencies 7, 7, 11 and 3 respectively. The modal class is",
+    "topic": "Mode"
+  },
+  {
+    "answer": 0,
+    "explanation": "The values 4 and 10 each occur twice, more often than any other value, so the modes are 4 and 10.",
+    "id": "sta-b2-154",
+    "options": [
+      "4 and 10",
+      "4 only",
+      "10 only",
+      "1 and 7"
+    ],
+    "question": "Find the mode(s) of 1, 4, 4, 7, 10, 10 and 13.",
+    "topic": "Mode"
+  },
+  {
+    "answer": 1,
+    "explanation": "The value 40 occurs three times, more often than any other value, so the mode is 40.",
+    "id": "sta-b2-155",
+    "options": [
+      "20",
+      "40",
+      "30",
+      "50"
+    ],
+    "question": "Find the mode of 20, 30, 40, 40, 50, 60 and 40.",
+    "topic": "Mode"
+  },
+  {
+    "answer": 2,
+    "explanation": "The modal class is the class with the highest frequency, which is 9 for the class 0-4.",
+    "id": "sta-b2-156",
+    "options": [
+      "5-9",
+      "10-14",
+      "0-4",
+      "cannot be found"
+    ],
+    "question": "The classes 0-4, 5-9 and 10-14 have frequencies 9, 5 and 6 respectively. The modal class is",
+    "topic": "Mode"
+  },
+  {
+    "answer": 3,
+    "explanation": "The value 5 occurs twice, more often than any other value, so the mode is 5.",
+    "id": "sta-b2-157",
+    "options": [
+      "10",
+      "15",
+      "20",
+      "5"
+    ],
+    "question": "Find the mode of 5, 5, 10, 15, 20 and 25.",
+    "topic": "Mode"
+  },
+  {
+    "answer": 2,
+    "explanation": "The values 8 and 24 each occur twice, more often than any other value, so the modes are 8 and 24.",
+    "id": "sta-b2-158",
+    "options": [
+      "8 only",
+      "24 only",
+      "8 and 24",
+      "16 and 32"
+    ],
+    "question": "Find the mode(s) of 8, 8, 16, 24, 24 and 32.",
+    "topic": "Mode"
+  },
+  {
+    "answer": 3,
+    "explanation": "The modal class is the class with the highest frequency, which is 10 for the class 31-40.",
+    "id": "sta-b2-159",
+    "options": [
+      "21-30",
+      "41-50",
+      "cannot be found",
+      "31-40"
+    ],
+    "question": "The classes 21-30, 31-40 and 41-50 have frequencies 2, 10 and 6 respectively. The modal class is",
+    "topic": "Mode"
+  },
+  {
+    "answer": 0,
+    "explanation": "The value 9 occurs three times, more often than any other value, so the mode is 9.",
+    "id": "sta-b2-160",
+    "options": [
+      "9",
+      "3",
+      "6",
+      "12"
+    ],
+    "question": "Find the mode of 3, 6, 9, 12, 9, 15 and 9.",
+    "topic": "Mode"
+  },
+  {
+    "answer": 3,
+    "explanation": "The lower half of the data is 4, 8, 12, 16, and its median is (8 + 12)/2 = 10, so Q1 = 10.",
+    "id": "sta-b2-161",
+    "options": [
+      "8",
+      "12",
+      "14",
+      "10"
+    ],
+    "question": "Find the first quartile, Q1, of 4, 8, 12, 16, 20, 24, 28 and 32.",
+    "topic": "Quartiles and Percentiles"
+  },
+  {
+    "answer": 0,
+    "explanation": "The upper half of the data is 20, 24, 28, 32, and its median is (24 + 28)/2 = 26, so Q3 = 26.",
+    "id": "sta-b2-162",
+    "options": [
+      "26",
+      "24",
+      "28",
+      "22"
+    ],
+    "question": "Find the third quartile, Q3, of 4, 8, 12, 16, 20, 24, 28 and 32.",
+    "topic": "Quartiles and Percentiles"
+  },
+  {
+    "answer": 1,
+    "explanation": "The lower half of the data is 10, 20, 30, 40, and its median is (20 + 30)/2 = 25, so Q1 = 25.",
+    "id": "sta-b2-163",
+    "options": [
+      "20",
+      "25",
+      "30",
+      "35"
+    ],
+    "question": "Find the first quartile, Q1, of 10, 20, 30, 40, 50, 60, 70 and 80.",
+    "topic": "Quartiles and Percentiles"
+  },
+  {
+    "answer": 2,
+    "explanation": "The upper half of the data is 50, 60, 70, 80, and its median is (60 + 70)/2 = 65, so Q3 = 65.",
+    "id": "sta-b2-164",
+    "options": [
+      "60",
+      "70",
+      "65",
+      "55"
+    ],
+    "question": "Find the third quartile, Q3, of 10, 20, 30, 40, 50, 60, 70 and 80.",
+    "topic": "Quartiles and Percentiles"
+  },
+  {
+    "answer": 1,
+    "explanation": "Q1 = 25 and Q3 = 65, so the interquartile range is Q3 - Q1 = 65 - 25 = 40.",
+    "id": "sta-b2-165",
+    "options": [
+      "30",
+      "40",
+      "50",
+      "20"
+    ],
+    "question": "Find the interquartile range of 10, 20, 30, 40, 50, 60, 70 and 80.",
+    "topic": "Quartiles and Percentiles"
+  },
+  {
+    "answer": 2,
+    "explanation": "The lower half of the data is 5, 15, 25, 35, and its median is (15 + 25)/2 = 20, so Q1 = 20.",
+    "id": "sta-b2-166",
+    "options": [
+      "15",
+      "25",
+      "20",
+      "30"
+    ],
+    "question": "Find the first quartile, Q1, of 5, 15, 25, 35, 45, 55, 65 and 75.",
+    "topic": "Quartiles and Percentiles"
+  },
+  {
+    "answer": 3,
+    "explanation": "The upper half of the data is 45, 55, 65, 75, and its median is (55 + 65)/2 = 60, so Q3 = 60.",
+    "id": "sta-b2-167",
+    "options": [
+      "55",
+      "65",
+      "50",
+      "60"
+    ],
+    "question": "Find the third quartile, Q3, of 5, 15, 25, 35, 45, 55, 65 and 75.",
+    "topic": "Quartiles and Percentiles"
+  },
+  {
+    "answer": 0,
+    "explanation": "Q1 = 20 and Q3 = 60, so the interquartile range is Q3 - Q1 = 60 - 20 = 40.",
+    "id": "sta-b2-168",
+    "options": [
+      "40",
+      "30",
+      "50",
+      "20"
+    ],
+    "question": "Find the interquartile range of 5, 15, 25, 35, 45, 55, 65 and 75.",
+    "topic": "Quartiles and Percentiles"
+  },
+  {
+    "answer": 2,
+    "explanation": "The lower half of the data is 2, 4, 6, 8, 10, 12, and its median is (6 + 8)/2 = 7, so Q1 = 7.",
+    "id": "sta-b2-169",
+    "options": [
+      "6",
+      "8",
+      "7",
+      "9"
+    ],
+    "question": "Find the first quartile, Q1, of 2, 4, 6, 8, 10, 12, 14, 16, 18, 20, 22 and 24.",
+    "topic": "Quartiles and Percentiles"
+  },
+  {
+    "answer": 0,
+    "explanation": "The upper half of the data is 14, 16, 18, 20, 22, 24, and its median is (18 + 20)/2 = 19, so Q3 = 19.",
+    "id": "sta-b2-170",
+    "options": [
+      "19",
+      "18",
+      "20",
+      "17"
+    ],
+    "question": "Find the third quartile, Q3, of 2, 4, 6, 8, 10, 12, 14, 16, 18, 20, 22 and 24.",
+    "topic": "Quartiles and Percentiles"
+  },
+  {
+    "answer": 3,
+    "explanation": "Q1 = 7 and Q3 = 19, so the interquartile range is Q3 - Q1 = 19 - 7 = 12.",
+    "id": "sta-b2-171",
+    "options": [
+      "11",
+      "13",
+      "10",
+      "12"
+    ],
+    "question": "Find the interquartile range of 2, 4, 6, 8, 10, 12, 14, 16, 18, 20, 22 and 24.",
+    "topic": "Quartiles and Percentiles"
+  },
+  {
+    "answer": 1,
+    "explanation": "The lower half of the data is 1, 3, 5, 7, and its median is (3 + 5)/2 = 4, so Q1 = 4.",
+    "id": "sta-b2-172",
+    "options": [
+      "3",
+      "4",
+      "5",
+      "6"
+    ],
+    "question": "Find the first quartile, Q1, of 1, 3, 5, 7, 9, 11, 13 and 15.",
+    "topic": "Quartiles and Percentiles"
+  },
+  {
+    "answer": 0,
+    "explanation": "The upper half of the data is 9, 11, 13, 15, and its median is (11 + 13)/2 = 12, so Q3 = 12.",
+    "id": "sta-b2-173",
+    "options": [
+      "12",
+      "11",
+      "13",
+      "10"
+    ],
+    "question": "Find the third quartile, Q3, of 1, 3, 5, 7, 9, 11, 13 and 15.",
+    "topic": "Quartiles and Percentiles"
+  },
+  {
+    "answer": 1,
+    "explanation": "Q1 = 4 and Q3 = 12, so the interquartile range is Q3 - Q1 = 12 - 4 = 8.",
+    "id": "sta-b2-174",
+    "options": [
+      "7",
+      "8",
+      "9",
+      "6"
+    ],
+    "question": "Find the interquartile range of 1, 3, 5, 7, 9, 11, 13 and 15.",
+    "topic": "Quartiles and Percentiles"
+  },
+  {
+    "answer": 2,
+    "explanation": "The semi-interquartile range is half the interquartile range: (30 - 10)/2 = 20/2 = 10.",
+    "id": "sta-b2-175",
+    "options": [
+      "20",
+      "15",
+      "10",
+      "5"
+    ],
+    "question": "If the first quartile is 10 and the third quartile is 30, find the semi-interquartile range.",
+    "topic": "Quartiles and Percentiles"
+  },
+  {
+    "answer": 3,
+    "explanation": "The quartile deviation is half the interquartile range: (28 - 12)/2 = 16/2 = 8.",
+    "id": "sta-b2-176",
+    "options": [
+      "10",
+      "20",
+      "16",
+      "8"
+    ],
+    "question": "If the first quartile is 12 and the third quartile is 28, find the quartile deviation.",
+    "topic": "Quartiles and Percentiles"
+  },
+  {
+    "answer": 2,
+    "explanation": "One quarter of the class scored below the 25th percentile: (25/100) x 60 = 15 pupils.",
+    "id": "sta-b2-177",
+    "options": [
+      "20",
+      "25",
+      "15",
+      "30"
+    ],
+    "question": "In a class of 60 pupils, how many scored below the 25th percentile?",
+    "topic": "Quartiles and Percentiles"
+  },
+  {
+    "answer": 3,
+    "explanation": "Three quarters of the class scored below the 75th percentile: (75/100) x 40 = 30 pupils.",
+    "id": "sta-b2-178",
+    "options": [
+      "10",
+      "20",
+      "25",
+      "30"
+    ],
+    "question": "In a class of 40 pupils, how many scored below the 75th percentile?",
+    "topic": "Quartiles and Percentiles"
+  },
+  {
+    "answer": 0,
+    "explanation": "The first quartile is read at one quarter of the total frequency: 200/4 = 50.",
+    "id": "sta-b2-179",
+    "options": [
+      "50",
+      "100",
+      "150",
+      "25"
+    ],
+    "question": "On an ogive of a distribution with total frequency 200, the first quartile is read at the cumulative frequency",
+    "topic": "Quartiles and Percentiles"
+  },
+  {
+    "answer": 1,
+    "explanation": "The second quartile divides the data into two equal halves, which is exactly the median.",
+    "id": "sta-b2-180",
+    "options": [
+      "first quartile",
+      "median",
+      "third quartile",
+      "mode"
+    ],
+    "question": "The second quartile is the same as the",
+    "topic": "Quartiles and Percentiles"
+  },
+  {
+    "answer": 1,
+    "explanation": "Range = highest value - lowest value = 15 - 3 = 12.",
+    "id": "sta-b2-181",
+    "options": [
+      "15",
+      "12",
+      "11",
+      "9"
+    ],
+    "question": "Find the range of 8, 3, 15, 6 and 11.",
+    "topic": "Range, Variance and Standard Deviation"
+  },
+  {
+    "answer": 1,
+    "explanation": "Range = highest value - lowest value = 40 - 18 = 22.",
+    "id": "sta-b2-182",
+    "options": [
+      "15",
+      "22",
+      "18",
+      "25"
+    ],
+    "question": "Find the range of 25, 40, 18 and 33.",
+    "topic": "Range, Variance and Standard Deviation"
+  },
+  {
+    "answer": 2,
+    "explanation": "The mean is 10. The squared deviations are (4-10)^2 = 36, (8-10)^2 = 4, (12-10)^2 = 4 and (16-10)^2 = 36. Variance = (36 + 4 + 4 + 36)/4 = 80/4 = 20.",
+    "id": "sta-b2-183",
+    "options": [
+      "10",
+      "16",
+      "20",
+      "24"
+    ],
+    "question": "Find the variance of 4, 8, 12 and 16.",
+    "topic": "Range, Variance and Standard Deviation"
+  },
+  {
+    "answer": 0,
+    "explanation": "A variance of 0 means there is no spread at all, so every number is the same as the mean - all the numbers are equal.",
+    "id": "sta-b2-184",
+    "options": [
+      "They are all equal",
+      "They are all different",
+      "Their mean is 0",
+      "Their range is large"
+    ],
+    "question": "If the variance of a set of numbers is 0, what does this tell us about the numbers?",
+    "topic": "Range, Variance and Standard Deviation"
+  },
+  {
+    "answer": 2,
+    "explanation": "The mean is 10. The squared deviations are 9, 1, 1 and 9. Variance = (9 + 1 + 1 + 9)/4 = 20/4 = 5.",
+    "id": "sta-b2-185",
+    "options": [
+      "4",
+      "6",
+      "5",
+      "10"
+    ],
+    "question": "Find the variance of 7, 9, 11 and 13.",
+    "topic": "Range, Variance and Standard Deviation"
+  },
+  {
+    "answer": 3,
+    "explanation": "The mean is 18. The squared deviations are 36, 0 and 36. Variance = (36 + 0 + 36)/3 = 72/3 = 24.",
+    "id": "sta-b2-186",
+    "options": [
+      "18",
+      "12",
+      "36",
+      "24"
+    ],
+    "question": "Find the variance of 12, 18 and 24.",
+    "topic": "Range, Variance and Standard Deviation"
+  },
+  {
+    "answer": 0,
+    "explanation": "The mean is 8. The squared deviations are 4, 4, 4, 4, 4 and 4. Variance = 24/6 = 4.",
+    "id": "sta-b2-187",
+    "options": [
+      "4",
+      "2",
+      "8",
+      "6"
+    ],
+    "question": "Find the variance of 6, 6, 6, 10, 10 and 10.",
+    "topic": "Range, Variance and Standard Deviation"
+  },
+  {
+    "answer": 2,
+    "explanation": "The mean is 35. The squared deviations are 225, 25, 25 and 225. Variance = (225 + 25 + 25 + 225)/4 = 500/4 = 125.",
+    "id": "sta-b2-188",
+    "options": [
+      "100",
+      "150",
+      "125",
+      "75"
+    ],
+    "question": "Find the variance of 20, 30, 40 and 50.",
+    "topic": "Range, Variance and Standard Deviation"
+  },
+  {
+    "answer": 0,
+    "explanation": "The standard deviation is the square root of the variance: the square root of 36 is 6.",
+    "id": "sta-b2-189",
+    "options": [
+      "6",
+      "18",
+      "12",
+      "36"
+    ],
+    "question": "The variance of a set of data is 36. Find its standard deviation.",
+    "topic": "Range, Variance and Standard Deviation"
+  },
+  {
+    "answer": 3,
+    "explanation": "The standard deviation is the square root of the variance: the square root of 81 is 9.",
+    "id": "sta-b2-190",
+    "options": [
+      "40.5",
+      "27",
+      "18",
+      "9"
+    ],
+    "question": "The variance of a set of data is 81. Find its standard deviation.",
+    "topic": "Range, Variance and Standard Deviation"
+  },
+  {
+    "answer": 1,
+    "explanation": "The mean is 8. The squared deviations are 16 and 16, so the variance is (16 + 16)/2 = 16 and the standard deviation is 4.",
+    "id": "sta-b2-191",
+    "options": [
+      "2",
+      "4",
+      "8",
+      "6"
+    ],
+    "question": "Find the standard deviation of 4 and 12.",
+    "topic": "Range, Variance and Standard Deviation"
+  },
+  {
+    "answer": 0,
+    "explanation": "The mean is 10. The squared deviations are 9 and 9, so the variance is (9 + 9)/2 = 9 and the standard deviation is 3.",
+    "id": "sta-b2-192",
+    "options": [
+      "3",
+      "6",
+      "2",
+      "5"
+    ],
+    "question": "Find the standard deviation of 7 and 13.",
+    "topic": "Range, Variance and Standard Deviation"
+  },
+  {
+    "answer": 1,
+    "explanation": "The mean is 6. The absolute deviations are 4, 2, 0, 2 and 4. Mean deviation = (4 + 2 + 0 + 2 + 4)/5 = 12/5 = 2.4.",
+    "id": "sta-b2-193",
+    "options": [
+      "2",
+      "2.4",
+      "3",
+      "1.2"
+    ],
+    "question": "Find the mean deviation of 2, 4, 6, 8 and 10.",
+    "topic": "Range, Variance and Standard Deviation"
+  },
+  {
+    "answer": 2,
+    "explanation": "The mean is 7.5. The absolute deviations are 4.5, 1.5, 1.5 and 4.5. Mean deviation = (4.5 + 1.5 + 1.5 + 4.5)/4 = 12/4 = 3.",
+    "id": "sta-b2-194",
+    "options": [
+      "2",
+      "2.5",
+      "3",
+      "4"
+    ],
+    "question": "Find the mean deviation of 3, 6, 9 and 12.",
+    "topic": "Range, Variance and Standard Deviation"
+  },
+  {
+    "answer": 3,
+    "explanation": "The mean is 25. The absolute deviations are 15, 5, 5 and 15. Mean deviation = (15 + 5 + 5 + 15)/4 = 40/4 = 10.",
+    "id": "sta-b2-195",
+    "options": [
+      "5",
+      "7.5",
+      "12",
+      "10"
+    ],
+    "question": "Find the mean deviation of 10, 20, 30 and 40.",
+    "topic": "Range, Variance and Standard Deviation"
+  },
+  {
+    "answer": 2,
+    "explanation": "The mean is 12. The absolute deviations are 6, 0 and 6. Mean deviation = (6 + 0 + 6)/3 = 12/3 = 4.",
+    "id": "sta-b2-196",
+    "options": [
+      "3",
+      "6",
+      "4",
+      "5"
+    ],
+    "question": "Find the mean deviation of 6, 12 and 18.",
+    "topic": "Range, Variance and Standard Deviation"
+  },
+  {
+    "answer": 3,
+    "explanation": "Multiplying each value by 2 multiplies the standard deviation by 2, and the variance, which is the square of the standard deviation, is multiplied by 2 x 2 = 4.",
+    "id": "sta-b2-197",
+    "options": [
+      "multiplied by 2",
+      "unchanged",
+      "divided by 2",
+      "multiplied by 4"
+    ],
+    "question": "If each value in a set of data is multiplied by 2, the variance is",
+    "topic": "Range, Variance and Standard Deviation"
+  },
+  {
+    "answer": 0,
+    "explanation": "Multiplying each value by 3 multiplies all the deviations from the mean by 3, so the standard deviation is also multiplied by 3.",
+    "id": "sta-b2-198",
+    "options": [
+      "multiplied by 3",
+      "unchanged",
+      "multiplied by 9",
+      "divided by 3"
+    ],
+    "question": "If each value in a set of data is multiplied by 3, the standard deviation is",
+    "topic": "Range, Variance and Standard Deviation"
+  },
+  {
+    "answer": 1,
+    "explanation": "All the values are equal to the mean, so every deviation is 0 and the variance is 0.",
+    "id": "sta-b2-199",
+    "options": [
+      "7",
+      "0",
+      "1",
+      "49"
+    ],
+    "question": "Find the variance of 7, 7, 7 and 7.",
+    "topic": "Range, Variance and Standard Deviation"
+  },
+  {
+    "answer": 3,
+    "explanation": "Range = highest value - lowest value = 96 - 41 = 55.",
+    "id": "sta-b2-200",
+    "options": [
+      "45",
+      "50",
+      "137",
+      "55"
+    ],
+    "question": "The highest value in a set of data is 96 and the lowest value is 41. Find the range.",
+    "topic": "Range, Variance and Standard Deviation"
+  },
+  {
+    "answer": 1,
+    "explanation": "There are 6 + 4 + 2 = 12 balls in total, of which 4 are yellow, so the probability is 4/12 = 1/3.",
+    "id": "sta-b2-201",
+    "options": [
+      "1/6",
+      "1/3",
+      "1/2",
+      "2/3"
+    ],
+    "question": "A bag contains 6 green balls, 4 yellow balls and 2 red balls. A ball is picked at random. What is the probability that it is yellow?",
+    "topic": "Probability — Basic Concepts"
+  },
+  {
+    "answer": 0,
+    "explanation": "The multiples of 3 on a die are 3 and 6, which are 2 of the 6 equally likely outcomes, so the probability is 2/6 = 1/3.",
+    "id": "sta-b2-202",
+    "options": [
+      "1/3",
+      "1/6",
+      "1/2",
+      "2/3"
+    ],
+    "question": "A fair die is thrown once. What is the probability of getting a multiple of 3?",
+    "topic": "Probability — Basic Concepts"
+  },
+  {
+    "answer": 1,
+    "explanation": "The numbers 5 and 6 are 2 of the 6 equally likely outcomes, so the probability is 2/6 = 1/3.",
+    "id": "sta-b2-203",
+    "options": [
+      "1/2",
+      "1/3",
+      "1/6",
+      "2/3"
+    ],
+    "question": "A fair die is thrown once. What is the probability of getting a number greater than or equal to 5?",
+    "topic": "Probability — Basic Concepts"
+  },
+  {
+    "answer": 0,
+    "explanation": "The perfect squares on a die are 1 and 4, which are 2 of the 6 equally likely outcomes, so the probability is 2/6 = 1/3.",
+    "id": "sta-b2-204",
+    "options": [
+      "1/3",
+      "1/2",
+      "1/6",
+      "1/4"
+    ],
+    "question": "A fair die is thrown once. What is the probability of getting a perfect square?",
+    "topic": "Probability — Basic Concepts"
+  },
+  {
+    "answer": 3,
+    "explanation": "There are 2 x 2 x 2 = 8 equally likely outcomes and only one of them is three heads, so the probability is 1/8.",
+    "id": "sta-b2-205",
+    "options": [
+      "1/4",
+      "1/2",
+      "3/8",
+      "1/8"
+    ],
+    "question": "A fair coin is tossed three times. What is the probability of getting three heads?",
+    "topic": "Probability — Basic Concepts"
+  },
+  {
+    "answer": 2,
+    "explanation": "The numbers divisible by 3 are 3, 6, 9 and 12, which are 4 of the 12 equally likely outcomes, so the probability is 4/12 = 1/3.",
+    "id": "sta-b2-206",
+    "options": [
+      "1/4",
+      "1/6",
+      "1/3",
+      "1/2"
+    ],
+    "question": "Cards numbered 1 to 12 are placed in a box and one card is drawn at random. What is the probability that the number on the card is divisible by 3?",
+    "topic": "Probability — Basic Concepts"
+  },
+  {
+    "answer": 2,
+    "explanation": "There are 5 + 5 = 10 balls in total and 5 of them are red, so the probability of picking a red ball is 5/10 = 1/2.",
+    "id": "sta-b2-207",
+    "options": [
+      "1/3",
+      "2/3",
+      "1/2",
+      "1/5"
+    ],
+    "question": "A bag contains 5 red balls and 5 blue balls. A ball is picked at random. What is the probability that it is red?",
+    "topic": "Probability — Basic Concepts"
+  },
+  {
+    "answer": 0,
+    "explanation": "There are 8 + 4 = 12 balls in total and 4 of them are yellow, so the probability of picking a yellow ball is 4/12 = 1/3.",
+    "id": "sta-b2-208",
+    "options": [
+      "1/3",
+      "1/2",
+      "2/3",
+      "1/4"
+    ],
+    "question": "A bag contains 8 green balls and 4 yellow balls. A ball is picked at random. What is the probability that it is yellow?",
+    "topic": "Probability — Basic Concepts"
+  },
+  {
+    "answer": 3,
+    "explanation": "There are 12 - 3 = 9 good mangoes out of 12, so the probability of picking a good one is 9/12 = 3/4.",
+    "id": "sta-b2-209",
+    "options": [
+      "1/4",
+      "1/3",
+      "1/2",
+      "3/4"
+    ],
+    "question": "A box contains 12 mangoes, 3 of which are rotten. A mango is picked at random. What is the probability that it is good?",
+    "topic": "Probability — Basic Concepts"
+  },
+  {
+    "answer": 1,
+    "explanation": "There are 25 - 10 = 15 girls out of 25 pupils, so the probability of choosing a girl is 15/25 = 3/5.",
+    "id": "sta-b2-210",
+    "options": [
+      "2/5",
+      "3/5",
+      "1/2",
+      "3/4"
+    ],
+    "question": "In a class of 25 pupils, 10 are boys. A pupil is chosen at random. What is the probability that the pupil is a girl?",
+    "topic": "Probability — Basic Concepts"
+  },
+  {
+    "answer": 2,
+    "explanation": "Only one of the five equal sectors is blue, so the probability is 1/5.",
+    "id": "sta-b2-211",
+    "options": [
+      "1/3",
+      "1/4",
+      "1/5",
+      "1/2"
+    ],
+    "question": "A spinner is divided into 5 equal sectors coloured red, blue, green, yellow and white. When it is spun once, what is the probability that it lands on blue?",
+    "topic": "Probability — Basic Concepts"
+  },
+  {
+    "answer": 1,
+    "explanation": "There are 4 aces in a pack of 52 cards, so the probability of drawing an ace is 4/52 = 1/13.",
+    "id": "sta-b2-212",
+    "options": [
+      "1/4",
+      "1/13",
+      "1/2",
+      "3/13"
+    ],
+    "question": "A card is drawn at random from a pack of 52 playing cards. What is the probability that it is an ace?",
+    "topic": "Probability — Basic Concepts"
+  },
+  {
+    "answer": 2,
+    "explanation": "There are 12 face cards (jack, queen and king of each suit) in a pack of 52 cards, so the probability is 12/52 = 3/13.",
+    "id": "sta-b2-213",
+    "options": [
+      "1/13",
+      "1/4",
+      "3/13",
+      "1/2"
+    ],
+    "question": "A card is drawn at random from a pack of 52 playing cards. What is the probability that it is a face card?",
+    "topic": "Probability — Basic Concepts"
+  },
+  {
+    "answer": 3,
+    "explanation": "There are 13 spades in a pack of 52 cards, so the probability of drawing a spade is 13/52 = 1/4.",
+    "id": "sta-b2-214",
+    "options": [
+      "1/13",
+      "1/2",
+      "3/13",
+      "1/4"
+    ],
+    "question": "A card is drawn at random from a pack of 52 playing cards. What is the probability that it is a spade?",
+    "topic": "Probability — Basic Concepts"
+  },
+  {
+    "answer": 2,
+    "explanation": "The word MATHEMATICS has 11 letters and the letter M appears twice, so the probability is 2/11.",
+    "id": "sta-b2-215",
+    "options": [
+      "1/11",
+      "3/11",
+      "2/11",
+      "4/11"
+    ],
+    "question": "A letter is chosen at random from the word MATHEMATICS. What is the probability that the letter is M?",
+    "topic": "Probability — Basic Concepts"
+  },
+  {
+    "answer": 3,
+    "explanation": "The word STATISTICS has 10 letters and the letter S appears three times, so the probability is 3/10.",
+    "id": "sta-b2-216",
+    "options": [
+      "1/5",
+      "2/5",
+      "1/10",
+      "3/10"
+    ],
+    "question": "A letter is chosen at random from the word STATISTICS. What is the probability that the letter is S?",
+    "topic": "Probability — Basic Concepts"
+  },
+  {
+    "answer": 0,
+    "explanation": "The word NIGERIA has 7 letters and the letter I appears twice, so the probability is 2/7.",
+    "id": "sta-b2-217",
+    "options": [
+      "2/7",
+      "1/7",
+      "3/7",
+      "1/2"
+    ],
+    "question": "A letter is chosen at random from the word NIGERIA. What is the probability that the letter is I?",
+    "topic": "Probability — Basic Concepts"
+  },
+  {
+    "answer": 1,
+    "explanation": "There are 7 days in a week and 2 of them, Saturday and Sunday, are weekend days, so the probability is 2/7.",
+    "id": "sta-b2-218",
+    "options": [
+      "1/7",
+      "2/7",
+      "2/5",
+      "1/2"
+    ],
+    "question": "A day of the week is chosen at random. What is the probability that it is a weekend day?",
+    "topic": "Probability — Basic Concepts"
+  },
+  {
+    "answer": 3,
+    "explanation": "The numbers divisible by 2 or 3 are 2, 3, 4 and 6, which are 4 of the 6 equally likely outcomes, so the probability is 4/6 = 2/3.",
+    "id": "sta-b2-219",
+    "options": [
+      "1/3",
+      "1/2",
+      "5/6",
+      "2/3"
+    ],
+    "question": "A fair die is thrown once. What is the probability of getting a number divisible by 2 or 3?",
+    "topic": "Probability — Basic Concepts"
+  },
+  {
+    "answer": 0,
+    "explanation": "A probability must lie between 0 and 1 inclusive, so 1.5 cannot be a probability; 0 means the event is impossible and 1 means it is certain.",
+    "id": "sta-b2-220",
+    "options": [
+      "1.5",
+      "0",
+      "0.5",
+      "1"
+    ],
+    "question": "Which of the following is not a possible value for a probability?",
+    "topic": "Probability — Basic Concepts"
+  },
+  {
+    "answer": 2,
+    "explanation": "A sum of 7 is obtained in 6 ways and a sum of 11 in 2 ways, (5,6) and (6,5), giving 8 of the 36 equally likely outcomes, so the probability is 8/36 = 2/9.",
+    "id": "sta-b2-221",
+    "options": [
+      "1/6",
+      "1/9",
+      "2/9",
+      "1/4"
+    ],
+    "question": "Two fair dice are thrown once. What is the probability that the sum of the scores is 7 or 11?",
+    "topic": "Probability — Addition and Multiplication Rules"
+  },
+  {
+    "answer": 1,
+    "explanation": "The even numbers are 2, 4, 6 and the multiples of 3 are 3, 6, so together they are 2, 3, 4, 6, which are 4 of the 6 outcomes: 4/6 = 2/3.",
+    "id": "sta-b2-222",
+    "options": [
+      "1/3",
+      "2/3",
+      "1/2",
+      "5/6"
+    ],
+    "question": "A fair die is thrown once. What is the probability of getting an even number or a multiple of 3?",
+    "topic": "Probability — Addition and Multiplication Rules"
+  },
+  {
+    "answer": 2,
+    "explanation": "The primes are 2, 3, 5 and the even numbers are 2, 4, 6, so together they are 2, 3, 4, 5, 6, which are 5 of the 6 outcomes: 5/6.",
+    "id": "sta-b2-223",
+    "options": [
+      "1/2",
+      "2/3",
+      "5/6",
+      "1/3"
+    ],
+    "question": "A fair die is thrown once. What is the probability of getting a prime number or an even number?",
+    "topic": "Probability — Addition and Multiplication Rules"
+  },
+  {
+    "answer": 3,
+    "explanation": "The spinner shows an even number (2 or 4) with probability 2/4 = 1/2, and the die shows a 5 with probability 1/6. The events are independent, so the probability of both is 1/2 x 1/6 = 1/12.",
+    "id": "sta-b2-224",
+    "options": [
+      "1/6",
+      "1/8",
+      "1/24",
+      "1/12"
+    ],
+    "question": "A spinner has 4 equal sections numbered 1 to 4 and a fair die is thrown once. What is the probability that the spinner shows an even number and the die shows a 5?",
+    "topic": "Probability — Addition and Multiplication Rules"
+  },
+  {
+    "answer": 0,
+    "explanation": "The outcomes with exactly one head are HTT, THT and TTH, which are 3 of the 8 equally likely outcomes, so the probability is 3/8.",
+    "id": "sta-b2-225",
+    "options": [
+      "3/8",
+      "1/8",
+      "1/4",
+      "1/2"
+    ],
+    "question": "Three fair coins are tossed once. What is the probability of getting exactly one head?",
+    "topic": "Probability — Addition and Multiplication Rules"
+  },
+  {
+    "answer": 2,
+    "explanation": "A sum of 8 is obtained by (2,6), (3,5), (4,4), (5,3) and (6,2), which are 5 of the 36 equally likely outcomes, so the probability is 5/36.",
+    "id": "sta-b2-226",
+    "options": [
+      "1/6",
+      "1/9",
+      "5/36",
+      "1/12"
+    ],
+    "question": "Two fair dice are thrown once. What is the probability that the sum of the scores is 8?",
+    "topic": "Probability — Addition and Multiplication Rules"
+  },
+  {
+    "answer": 0,
+    "explanation": "A product of 12 is obtained by (2,6), (3,4), (4,3) and (6,2), which are 4 of the 36 equally likely outcomes, so the probability is 4/36 = 1/9.",
+    "id": "sta-b2-227",
+    "options": [
+      "1/9",
+      "1/6",
+      "1/12",
+      "1/18"
+    ],
+    "question": "Two fair dice are thrown once. What is the probability that the product of the scores is 12?",
+    "topic": "Probability — Addition and Multiplication Rules"
+  },
+  {
+    "answer": 3,
+    "explanation": "A sum of 11 is obtained by (5,6) and (6,5), which are 2 of the 36 equally likely outcomes, so the probability is 2/36 = 1/18.",
+    "id": "sta-b2-228",
+    "options": [
+      "1/6",
+      "1/12",
+      "5/36",
+      "1/18"
+    ],
+    "question": "Two fair dice are thrown once. What is the probability that the sum of the scores is 11?",
+    "topic": "Probability — Addition and Multiplication Rules"
+  },
+  {
+    "answer": 1,
+    "explanation": "A double is (1,1), (2,2), (3,3), (4,4), (5,5) or (6,6), which are 6 of the 36 equally likely outcomes, so the probability is 6/36 = 1/6.",
+    "id": "sta-b2-229",
+    "options": [
+      "1/12",
+      "1/6",
+      "1/9",
+      "1/36"
+    ],
+    "question": "Two fair dice are thrown once. What is the probability of getting a double?",
+    "topic": "Probability — Addition and Multiplication Rules"
+  },
+  {
+    "answer": 0,
+    "explanation": "Each die shows an even number with probability 1/2, and the two dice are independent, so the probability is 1/2 x 1/2 = 1/4.",
+    "id": "sta-b2-230",
+    "options": [
+      "1/4",
+      "1/2",
+      "1/6",
+      "1/3"
+    ],
+    "question": "Two fair dice are thrown once. What is the probability that both show an even number?",
+    "topic": "Probability — Addition and Multiplication Rules"
+  },
+  {
+    "answer": 1,
+    "explanation": "A sum greater than 10 is 11 or 12, obtained by (5,6), (6,5) and (6,6), which are 3 of the 36 equally likely outcomes, so the probability is 3/36 = 1/12.",
+    "id": "sta-b2-231",
+    "options": [
+      "1/6",
+      "1/12",
+      "1/9",
+      "1/18"
+    ],
+    "question": "Two fair dice are thrown once. What is the probability that the sum of the scores is greater than 10?",
+    "topic": "Probability — Addition and Multiplication Rules"
+  },
+  {
+    "answer": 2,
+    "explanation": "The events are independent, so the probabilities multiply: P(A and B) = 1/2 x 1/3 = 1/6.",
+    "id": "sta-b2-232",
+    "options": [
+      "1/5",
+      "5/6",
+      "1/6",
+      "1/3"
+    ],
+    "question": "Events A and B are independent, with P(A) = 1/2 and P(B) = 1/3. Find P(A and B).",
+    "topic": "Probability — Addition and Multiplication Rules"
+  },
+  {
+    "answer": 3,
+    "explanation": "The events are independent, so the probabilities multiply: P(A and B) = 2/5 x 1/4 = 2/20 = 1/10.",
+    "id": "sta-b2-233",
+    "options": [
+      "1/2",
+      "1/5",
+      "1/20",
+      "1/10"
+    ],
+    "question": "Events A and B are independent, with P(A) = 2/5 and P(B) = 1/4. Find P(A and B).",
+    "topic": "Probability — Addition and Multiplication Rules"
+  },
+  {
+    "answer": 2,
+    "explanation": "The events are mutually exclusive, so the probabilities add: P(A or B) = 1/4 + 1/3 = 3/12 + 4/12 = 7/12.",
+    "id": "sta-b2-234",
+    "options": [
+      "1/12",
+      "1/7",
+      "7/12",
+      "1/2"
+    ],
+    "question": "Events A and B are mutually exclusive, with P(A) = 1/4 and P(B) = 1/3. Find P(A or B).",
+    "topic": "Probability — Addition and Multiplication Rules"
+  },
+  {
+    "answer": 3,
+    "explanation": "P(neither A nor B) = P(not A) x P(not B) = (1 - 0.3) x (1 - 0.4) = 0.7 x 0.6 = 0.42.",
+    "id": "sta-b2-235",
+    "options": [
+      "0.12",
+      "0.58",
+      "0.28",
+      "0.42"
+    ],
+    "question": "Events A and B are independent, with P(A) = 0.3 and P(B) = 0.4. Find the probability that neither A nor B occurs.",
+    "topic": "Probability — Addition and Multiplication Rules"
+  },
+  {
+    "answer": 0,
+    "explanation": "With replacement the probabilities stay the same: P(red) = 4/10 = 2/5, so P(both red) = 2/5 x 2/5 = 4/25.",
+    "id": "sta-b2-236",
+    "options": [
+      "4/25",
+      "2/5",
+      "1/5",
+      "6/25"
+    ],
+    "question": "A bag contains 4 red balls and 6 blue balls. Two balls are drawn one after the other with replacement. What is the probability that both are red?",
+    "topic": "Probability — Addition and Multiplication Rules"
+  },
+  {
+    "answer": 1,
+    "explanation": "With replacement the probabilities stay the same: P(blue) = 6/10 = 3/5, so P(both blue) = 3/5 x 3/5 = 9/25.",
+    "id": "sta-b2-237",
+    "options": [
+      "4/25",
+      "9/25",
+      "3/5",
+      "6/25"
+    ],
+    "question": "A bag contains 4 red balls and 6 blue balls. Two balls are drawn one after the other with replacement. What is the probability that both are blue?",
+    "topic": "Probability — Addition and Multiplication Rules"
+  },
+  {
+    "answer": 3,
+    "explanation": "Without replacement, P(first blue) = 7/10 and P(second blue) = 6/9, so P(both blue) = 7/10 x 6/9 = 42/90 = 7/15.",
+    "id": "sta-b2-238",
+    "options": [
+      "3/10",
+      "7/10",
+      "1/3",
+      "7/15"
+    ],
+    "question": "A bag contains 3 red balls and 7 blue balls. Two balls are drawn one after the other without replacement. What is the probability that both are blue?",
+    "topic": "Probability — Addition and Multiplication Rules"
+  },
+  {
+    "answer": 0,
+    "explanation": "Without replacement, P(first white) = 5/10 and P(second white) = 4/9, so P(both white) = 5/10 x 4/9 = 20/90 = 2/9.",
+    "id": "sta-b2-239",
+    "options": [
+      "2/9",
+      "1/4",
+      "1/2",
+      "5/18"
+    ],
+    "question": "A bag contains 5 white balls and 5 black balls. Two balls are drawn one after the other without replacement. What is the probability that both are white?",
+    "topic": "Probability — Addition and Multiplication Rules"
+  },
+  {
+    "answer": 1,
+    "explanation": "The coin and the die are independent: P(head) = 1/2 and P(6) = 1/6, so P(head and 6) = 1/2 x 1/6 = 1/12.",
+    "id": "sta-b2-240",
+    "options": [
+      "1/6",
+      "1/12",
+      "1/8",
+      "1/3"
+    ],
+    "question": "A fair coin and a fair die are thrown once. What is the probability of getting a head and a 6?",
+    "topic": "Probability — Addition and Multiplication Rules"
+  },
+  {
+    "answer": 1,
+    "explanation": "6P2 = 6 x 5 = 30.",
+    "id": "sta-b2-241",
+    "options": [
+      "20",
+      "30",
+      "36",
+      "12"
+    ],
+    "question": "Evaluate 6P2.",
+    "topic": "Permutations"
+  },
+  {
+    "answer": 2,
+    "explanation": "7P3 = 7 x 6 x 5 = 210.",
+    "id": "sta-b2-242",
+    "options": [
+      "105",
+      "120",
+      "210",
+      "420"
+    ],
+    "question": "Evaluate 7P3.",
+    "topic": "Permutations"
+  },
+  {
+    "answer": 3,
+    "explanation": "5P3 = 5 x 4 x 3 = 60.",
+    "id": "sta-b2-243",
+    "options": [
+      "15",
+      "20",
+      "30",
+      "60"
+    ],
+    "question": "Evaluate 5P3.",
+    "topic": "Permutations"
+  },
+  {
+    "answer": 0,
+    "explanation": "8P3 = 8 x 7 x 6 = 336.",
+    "id": "sta-b2-244",
+    "options": [
+      "336",
+      "168",
+      "56",
+      "504"
+    ],
+    "question": "Evaluate 8P3.",
+    "topic": "Permutations"
+  },
+  {
+    "answer": 2,
+    "explanation": "10P2 = 10 x 9 = 90.",
+    "id": "sta-b2-245",
+    "options": [
+      "45",
+      "20",
+      "90",
+      "100"
+    ],
+    "question": "Evaluate 10P2.",
+    "topic": "Permutations"
+  },
+  {
+    "answer": 0,
+    "explanation": "9P3 = 9 x 8 x 7 = 504.",
+    "id": "sta-b2-246",
+    "options": [
+      "504",
+      "252",
+      "729",
+      "108"
+    ],
+    "question": "Evaluate 9P3.",
+    "topic": "Permutations"
+  },
+  {
+    "answer": 3,
+    "explanation": "10P3 = 10 x 9 x 8 = 720.",
+    "id": "sta-b2-247",
+    "options": [
+      "120",
+      "360",
+      "240",
+      "720"
+    ],
+    "question": "Evaluate 10P3.",
+    "topic": "Permutations"
+  },
+  {
+    "answer": 1,
+    "explanation": "8P4 = 8 x 7 x 6 x 5 = 1680.",
+    "id": "sta-b2-248",
+    "options": [
+      "840",
+      "1680",
+      "336",
+      "6720"
+    ],
+    "question": "Evaluate 8P4.",
+    "topic": "Permutations"
+  },
+  {
+    "answer": 0,
+    "explanation": "nP0 = 1 for any value of n, so 5P0 = 1.",
+    "id": "sta-b2-249",
+    "options": [
+      "1",
+      "0",
+      "5",
+      "120"
+    ],
+    "question": "Evaluate 5P0.",
+    "topic": "Permutations"
+  },
+  {
+    "answer": 1,
+    "explanation": "nP1 = n, so 7P1 = 7.",
+    "id": "sta-b2-250",
+    "options": [
+      "1",
+      "7",
+      "49",
+      "0"
+    ],
+    "question": "Evaluate 7P1.",
+    "topic": "Permutations"
+  },
+  {
+    "answer": 2,
+    "explanation": "The number of ways to arrange 6 different flags in a row is 6! = 6 x 5 x 4 x 3 x 2 x 1 = 720.",
+    "id": "sta-b2-251",
+    "options": [
+      "120",
+      "360",
+      "720",
+      "60"
+    ],
+    "question": "In how many ways can 6 different flags be arranged in a row?",
+    "topic": "Permutations"
+  },
+  {
+    "answer": 3,
+    "explanation": "The number of ways to arrange n people around a round table is (n - 1)!, so for 6 people it is 5! = 5 x 4 x 3 x 2 x 1 = 120.",
+    "id": "sta-b2-252",
+    "options": [
+      "720",
+      "360",
+      "60",
+      "120"
+    ],
+    "question": "In how many ways can 6 people sit around a round table?",
+    "topic": "Permutations"
+  },
+  {
+    "answer": 2,
+    "explanation": "The number of ways to arrange n people around a round table is (n - 1)!, so for 4 people it is 3! = 3 x 2 x 1 = 6.",
+    "id": "sta-b2-253",
+    "options": [
+      "24",
+      "12",
+      "6",
+      "4"
+    ],
+    "question": "In how many ways can 4 people sit around a round table?",
+    "topic": "Permutations"
+  },
+  {
+    "answer": 3,
+    "explanation": "The number of ways to arrange n people around a round table is (n - 1)!, so for 8 people it is 7! = 7 x 6 x 5 x 4 x 3 x 2 x 1 = 5040.",
+    "id": "sta-b2-254",
+    "options": [
+      "40320",
+      "720",
+      "504",
+      "5040"
+    ],
+    "question": "In how many ways can 8 people sit around a round table?",
+    "topic": "Permutations"
+  },
+  {
+    "answer": 0,
+    "explanation": "PEPPER has 6 letters with P repeated 3 times and E repeated 2 times, so the number of arrangements is 6!/(3! x 2!) = 720/12 = 60.",
+    "id": "sta-b2-255",
+    "options": [
+      "60",
+      "120",
+      "30",
+      "360"
+    ],
+    "question": "How many different arrangements can be formed from the letters of the word PEPPER?",
+    "topic": "Permutations"
+  },
+  {
+    "answer": 1,
+    "explanation": "Treat the two O's together as one block, giving 5 objects (S, C, H, L and OO), all different, so the number of arrangements is 5! = 120.",
+    "id": "sta-b2-256",
+    "options": [
+      "60",
+      "120",
+      "240",
+      "720"
+    ],
+    "question": "In how many ways can the letters of the word SCHOOL be arranged if the two O's must stay together?",
+    "topic": "Permutations"
+  },
+  {
+    "answer": 3,
+    "explanation": "SCIENCE has 7 letters with S, C and E each repeated 2 times, so the number of arrangements is 7!/(2! x 2! x 2!) = 5040/8 = 630.",
+    "id": "sta-b2-257",
+    "options": [
+      "1260",
+      "840",
+      "5040",
+      "630"
+    ],
+    "question": "How many different arrangements can be formed from the letters of the word SCIENCE?",
+    "topic": "Permutations"
+  },
+  {
+    "answer": 0,
+    "explanation": "There are 6 choices for the first digit, 5 for the second, 4 for the third and 3 for the fourth, so the number is 6 x 5 x 4 x 3 = 360.",
+    "id": "sta-b2-258",
+    "options": [
+      "360",
+      "120",
+      "720",
+      "240"
+    ],
+    "question": "How many 4-digit numbers can be formed from the digits 1, 2, 3, 4, 5 and 6 without repetition?",
+    "topic": "Permutations"
+  },
+  {
+    "answer": 1,
+    "explanation": "The number of 3-digit numbers that can be formed from 4 different digits without repetition is 4P3 = 4 x 3 x 2 = 24.",
+    "id": "sta-b2-259",
+    "options": [
+      "12",
+      "24",
+      "64",
+      "16"
+    ],
+    "question": "How many 3-digit numbers can be formed from the digits 2, 4, 6 and 8 without repetition?",
+    "topic": "Permutations"
+  },
+  {
+    "answer": 2,
+    "explanation": "The number of 2-digit numbers that can be formed from 6 different digits without repetition is 6P2 = 6 x 5 = 30.",
+    "id": "sta-b2-260",
+    "options": [
+      "15",
+      "20",
+      "30",
+      "36"
+    ],
+    "question": "How many 2-digit numbers can be formed from the digits 1, 2, 3, 4, 5 and 6 without repetition?",
+    "topic": "Permutations"
+  },
+  {
+    "answer": 2,
+    "explanation": "6C3 = 6!/(3! x 3!) = (6 x 5 x 4)/(3 x 2 x 1) = 120/6 = 20.",
+    "id": "sta-b2-261",
+    "options": [
+      "10",
+      "15",
+      "20",
+      "30"
+    ],
+    "question": "Evaluate 6C3.",
+    "topic": "Combinations"
+  },
+  {
+    "answer": 3,
+    "explanation": "7C2 = 7!/(2! x 5!) = (7 x 6)/(2 x 1) = 42/2 = 21.",
+    "id": "sta-b2-262",
+    "options": [
+      "14",
+      "7",
+      "35",
+      "21"
+    ],
+    "question": "Evaluate 7C2.",
+    "topic": "Combinations"
+  },
+  {
+    "answer": 0,
+    "explanation": "8C2 = 8!/(2! x 6!) = (8 x 7)/(2 x 1) = 56/2 = 28.",
+    "id": "sta-b2-263",
+    "options": [
+      "28",
+      "16",
+      "56",
+      "14"
+    ],
+    "question": "Evaluate 8C2.",
+    "topic": "Combinations"
+  },
+  {
+    "answer": 2,
+    "explanation": "9C4 = 9!/(4! x 5!) = (9 x 8 x 7 x 6)/(4 x 3 x 2 x 1) = 3024/24 = 126.",
+    "id": "sta-b2-264",
+    "options": [
+      "84",
+      "252",
+      "126",
+      "63"
+    ],
+    "question": "Evaluate 9C4.",
+    "topic": "Combinations"
+  },
+  {
+    "answer": 0,
+    "explanation": "10C4 = 10!/(4! x 6!) = (10 x 9 x 8 x 7)/(4 x 3 x 2 x 1) = 5040/24 = 210.",
+    "id": "sta-b2-265",
+    "options": [
+      "210",
+      "120",
+      "252",
+      "90"
+    ],
+    "question": "Evaluate 10C4.",
+    "topic": "Combinations"
+  },
+  {
+    "answer": 3,
+    "explanation": "12C2 = 12!/(2! x 10!) = (12 x 11)/(2 x 1) = 132/2 = 66.",
+    "id": "sta-b2-266",
+    "options": [
+      "24",
+      "60",
+      "132",
+      "66"
+    ],
+    "question": "Evaluate 12C2.",
+    "topic": "Combinations"
+  },
+  {
+    "answer": 1,
+    "explanation": "11C2 = 11!/(2! x 9!) = (11 x 10)/(2 x 1) = 110/2 = 55.",
+    "id": "sta-b2-267",
+    "options": [
+      "22",
+      "55",
+      "110",
+      "44"
+    ],
+    "question": "Evaluate 11C2.",
+    "topic": "Combinations"
+  },
+  {
+    "answer": 0,
+    "explanation": "10C3 = 10!/(3! x 7!) = (10 x 9 x 8)/(3 x 2 x 1) = 720/6 = 120.",
+    "id": "sta-b2-268",
+    "options": [
+      "120",
+      "60",
+      "240",
+      "90"
+    ],
+    "question": "Evaluate 10C3.",
+    "topic": "Combinations"
+  },
+  {
+    "answer": 1,
+    "explanation": "5C4 = 5!/(4! x 1!) = 5/1 = 5.",
+    "id": "sta-b2-269",
+    "options": [
+      "1",
+      "5",
+      "10",
+      "20"
+    ],
+    "question": "Evaluate 5C4.",
+    "topic": "Combinations"
+  },
+  {
+    "answer": 2,
+    "explanation": "4C2 = 4!/(2! x 2!) = (4 x 3)/(2 x 1) = 12/2 = 6.",
+    "id": "sta-b2-270",
+    "options": [
+      "4",
+      "12",
+      "6",
+      "8"
+    ],
+    "question": "Evaluate 4C2.",
+    "topic": "Combinations"
+  },
+  {
+    "answer": 3,
+    "explanation": "nC(n-1) = n, so 12C11 = 12.",
+    "id": "sta-b2-271",
+    "options": [
+      "1",
+      "11",
+      "66",
+      "12"
+    ],
+    "question": "Evaluate 12C11.",
+    "topic": "Combinations"
+  },
+  {
+    "answer": 2,
+    "explanation": "nC1 = n, so 9C1 = 9.",
+    "id": "sta-b2-272",
+    "options": [
+      "1",
+      "8",
+      "9",
+      "81"
+    ],
+    "question": "Evaluate 9C1.",
+    "topic": "Combinations"
+  },
+  {
+    "answer": 3,
+    "explanation": "Choosing 3 pupils out of 12 is a combination, since order does not matter: 12C3 = (12 x 11 x 10)/(3 x 2 x 1) = 1320/6 = 220.",
+    "id": "sta-b2-273",
+    "options": [
+      "110",
+      "165",
+      "132",
+      "220"
+    ],
+    "question": "In how many ways can a committee of 3 pupils be chosen from 12 pupils?",
+    "topic": "Combinations"
+  },
+  {
+    "answer": 0,
+    "explanation": "Choosing 5 players out of 10 is a combination: 10C5 = (10 x 9 x 8 x 7 x 6)/(5 x 4 x 3 x 2 x 1) = 30240/120 = 252.",
+    "id": "sta-b2-274",
+    "options": [
+      "252",
+      "120",
+      "210",
+      "60"
+    ],
+    "question": "In how many ways can a team of 5 players be chosen from 10 players?",
+    "topic": "Combinations"
+  },
+  {
+    "answer": 1,
+    "explanation": "The number of diagonals of a polygon with n sides is n(n - 3)/2. For a hexagon, n = 6, so it is 6 x 3/2 = 9.",
+    "id": "sta-b2-275",
+    "options": [
+      "6",
+      "9",
+      "12",
+      "15"
+    ],
+    "question": "How many diagonals has a hexagon?",
+    "topic": "Combinations"
+  },
+  {
+    "answer": 3,
+    "explanation": "The number of diagonals of a polygon with n sides is n(n - 3)/2. For an octagon, n = 8, so it is 8 x 5/2 = 20.",
+    "id": "sta-b2-276",
+    "options": [
+      "16",
+      "24",
+      "12",
+      "20"
+    ],
+    "question": "How many diagonals has an octagon?",
+    "topic": "Combinations"
+  },
+  {
+    "answer": 0,
+    "explanation": "The number of diagonals of a polygon with n sides is n(n - 3)/2. For a pentagon, n = 5, so it is 5 x 2/2 = 5.",
+    "id": "sta-b2-277",
+    "options": [
+      "5",
+      "10",
+      "8",
+      "4"
+    ],
+    "question": "How many diagonals has a pentagon?",
+    "topic": "Combinations"
+  },
+  {
+    "answer": 1,
+    "explanation": "The boys can be chosen in 5C3 = 10 ways and the girls in 4C2 = 6 ways, so the total number of ways is 10 x 6 = 60.",
+    "id": "sta-b2-278",
+    "options": [
+      "30",
+      "60",
+      "40",
+      "120"
+    ],
+    "question": "In how many ways can 3 boys be chosen from 5 boys and 2 girls from 4 girls?",
+    "topic": "Combinations"
+  },
+  {
+    "answer": 2,
+    "explanation": "The red balls can be chosen in 4C2 = 6 ways and the blue ball in 3C1 = 3 ways, so the total number of ways is 6 x 3 = 18.",
+    "id": "sta-b2-279",
+    "options": [
+      "12",
+      "24",
+      "18",
+      "36"
+    ],
+    "question": "In how many ways can 2 red balls be chosen from 4 red balls and 1 blue ball from 3 blue balls?",
+    "topic": "Combinations"
+  },
+  {
+    "answer": 1,
+    "explanation": "The man can be chosen in 4 ways and the woman in 3 ways, so the total number of ways is 4 x 3 = 12.",
+    "id": "sta-b2-280",
+    "options": [
+      "7",
+      "12",
+      "10",
+      "14"
+    ],
+    "question": "In how many ways can a committee of 1 man and 1 woman be formed from 4 men and 3 women?",
+    "topic": "Combinations"
+  }
+]

@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { loadAllBanks } from "./questions";
+import { loadAllBanks, loadQuestionBank } from "./questions";
 
 describe("loadAllBanks", () => {
   it("loads all 11 subjects with the full bank each", async () => {
@@ -28,5 +28,50 @@ describe("loadAllBanks", () => {
     const first = await loadAllBanks();
     const second = await loadAllBanks();
     expect(second).toBe(first);
+  });
+});
+
+describe("question sets (batches)", () => {
+  it("batch 2 loads the -batch2 files: a full fresh set in every subject", async () => {
+    const banks = await loadAllBanks(2);
+    expect(Object.keys(banks)).toHaveLength(11);
+    expect(banks.english.length).toBe(320);
+    for (const slug of [
+      "mathematics",
+      "physics",
+      "chemistry",
+      "biology",
+      "economics",
+      "government",
+      "literature",
+      "geography",
+      "principles-of-accounts",
+      "statistics",
+    ] as const) {
+      expect(banks[slug].length).toBe(280);
+    }
+    // Every batch-2 id carries the -b2- marker, and no batch-2
+    // question is a batch-1 question.
+    const batch1 = await loadAllBanks(1);
+    for (const slug of Object.keys(banks) as (keyof typeof banks)[]) {
+      const ids2 = new Set(banks[slug].map((q) => q.id));
+      expect([...ids2].every((id) => id.includes("-b2-"))).toBe(true);
+      for (const q of batch1[slug]) expect(ids2.has(q.id)).toBe(false);
+      const texts2 = new Set(banks[slug].map((q) => q.question));
+      for (const q of batch1[slug]) expect(texts2.has(q.question)).toBe(false);
+    }
+  });
+
+  it("batch 2 is cached per set — a second load returns the same object, different from batch 1", async () => {
+    const first = await loadAllBanks(2);
+    const second = await loadAllBanks(2);
+    expect(second).toBe(first);
+    expect(first).not.toBe(await loadAllBanks(1));
+  });
+
+  it("an unknown set throws instead of silently serving batch 1", async () => {
+    await expect(loadQuestionBank("english", 3)).rejects.toThrow("Unknown question set 3");
+    await expect(loadQuestionBank("english", 0)).rejects.toThrow("Unknown question set 0");
+    await expect(loadAllBanks(99)).rejects.toThrow("Unknown question set 99");
   });
 });

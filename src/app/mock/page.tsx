@@ -7,7 +7,7 @@ import { MOCK_SEO, pageMetadata } from "@/lib/seo";
 import { MOCK_QUESTION_COUNT, assembleMockAvailable, subjectBySlug, type SubjectSlug } from "@/lib/jamb";
 import { loadAllBanks } from "@/lib/questions";
 import { requireUser } from "@/lib/gating";
-import { hasActiveSubscription } from "@/lib/subscription";
+import { hasActiveSubscription, getQuestionBatch } from "@/lib/subscription";
 import { getMonthlyPriceNgn } from "@/lib/pricing";
 
 export const metadata: Metadata = pageMetadata(MOCK_SEO);
@@ -23,7 +23,11 @@ export default async function MockPage({
   const user = await requireUser("/mock");
   const subscribed = await hasActiveSubscription(user.id);
   const params = await searchParams;
-  const banks = await loadAllBanks();
+  // The student's question set, from their subscription history:
+  // Set 1 in the first month of subscription, Set 2 from the
+  // second month on, automatically — there is no button anywhere.
+  const batch = await getQuestionBatch(user.id);
+  const banks = await loadAllBanks(batch);
 
   // ?pick=1 shows the subject picker even when the student already
   // has subjects saved (the "choose different subjects" link).
@@ -105,10 +109,12 @@ export default async function MockPage({
 
   const exam = assembleMockAvailable(subjects, banks, shuffle);
   const full = exam.questions.length === MOCK_QUESTION_COUNT;
-  // The identity of this test: the same subjects and shuffle pick
-  // up the same saved session, so a student who leaves to pay and
-  // comes back resumes this exact test.
-  const sessionKey = `mock:${subjects.join(",")}:shuffle=${shuffle ? 1 : 0}`;
+  // The identity of this test: the same subjects, shuffle and
+  // question set pick up the same saved session, so a student who
+  // leaves to pay and comes back resumes this exact test. The
+  // batch is part of the key so switching sets mid-test cannot
+  // corrupt a session stored under the old set.
+  const sessionKey = `mock:${subjects.join(",")}:shuffle=${shuffle ? 1 : 0}:batch=${batch}`;
 
   return (
     <div>

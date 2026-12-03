@@ -126,6 +126,18 @@ describe("the real question banks", () => {
     });
     expect(practice.questions).toHaveLength(40);
   });
+
+  it("assembles a full mock entirely from set 2", async () => {
+    const { loadAllBanks } = await import("./questions");
+    const banks = await loadAllBanks(2);
+    const mock = assembleMock(["mathematics", "geography", "statistics"], banks, false);
+    expect(mock.questions).toHaveLength(180);
+    // Every question in the mock comes from the batch-2 files.
+    expect(mock.questions.every((q) => q.id.includes("-b2-"))).toBe(true);
+    const practice = assemblePractice("physics", banks.physics, { count: 40 });
+    expect(practice.questions).toHaveLength(40);
+    expect(practice.questions.every((q) => q.id.includes("-b2-"))).toBe(true);
+  });
 });
 
 describe("validateQuestion", () => {

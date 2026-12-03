@@ -8,9 +8,22 @@
  * to the client exam room), and every file is validated on load:
  * a bad question fails the build rather than reaching a student.
  *
+ * Question sets (batches): Batch 1 is the original bank
+ * (<subject>.json). Later batches of fresh questions live at
+ * <subject>-batch<N>.json — same subjects, same topics, new
+ * questions. Which set a student practises from is automatic
+ * (see getQuestionBatch in ./subscription): Set 1 in the first
+ * month of subscription, Set 2 from the second month on — there
+ * is no button anywhere. Set the count below to the number of
+ * COMPLETE batches only — never count a partial batch, or
+ * students would meet an unfinished set.
+ *
  * The full bank target is 120 English questions and 80 per other
  * subject; every bank is full (11 subjects: English plus 10).
  */
+
+/** How many complete question sets exist. Batch 1 + Batch 2. */
+export const QUESTION_BATCH_COUNT = 2;
 
 import { readFile } from "node:fs/promises";
 import path from "node:path";
@@ -18,27 +31,42 @@ import { validateQuestionBank, type PracticeQuestion, type SubjectSlug } from ".
 
 const BANK_DIR = path.join(process.cwd(), "data", "questions");
 
-/** Load and validate one subject's bank file. */
-export async function loadQuestionBank(slug: SubjectSlug): Promise<PracticeQuestion[]> {
-  const file = path.join(BANK_DIR, `${slug}.json`);
+/** The file for one subject's set: batch 1 is `<slug>.json`, later sets are `<slug>-batch<N>.json`. */
+export function bankFileName(slug: SubjectSlug, batch: number): string {
+  if (!Number.isInteger(batch) || batch < 1 || batch > QUESTION_BATCH_COUNT) {
+    throw new Error(`Unknown question set ${batch} — there are ${QUESTION_BATCH_COUNT} sets.`);
+  }
+  return batch === 1 ? `${slug}.json` : `${slug}-batch${batch}.json`;
+}
+
+/** Load and validate one subject's bank file, from the given set. */
+export async function loadQuestionBank(
+  slug: SubjectSlug,
+  batch = 1,
+): Promise<PracticeQuestion[]> {
+  const fileName = bankFileName(slug, batch);
+  const file = path.join(BANK_DIR, fileName);
   const raw = await readFile(file, "utf-8");
   const parsed: unknown = JSON.parse(raw);
-  if (!Array.isArray(parsed)) throw new Error(`${slug}.json: the bank must be a JSON array.`);
+  if (!Array.isArray(parsed)) throw new Error(`${fileName}: the bank must be a JSON array.`);
   const questions = parsed as PracticeQuestion[];
-  validateQuestionBank(questions, `${slug}.json`);
+  validateQuestionBank(questions, fileName);
   return questions;
 }
 
-/** Load and validate every subject's bank file.
+/** Load and validate every subject's bank file, from the given set.
  * The banks are static — they change only when the site is
  * redeployed — so the parsed result is cached in memory after the
  * first load. Without this, every mock and homepage load re-read,
  * re-parsed and re-validated all 11 files (880 questions), which
  * is the slowest part of starting a test when many students load
- * the page at once. One serverless instance parses them once. */
-let allBanksCache: Promise<Record<SubjectSlug, PracticeQuestion[]>> | null = null;
-export function loadAllBanks(): Promise<Record<SubjectSlug, PracticeQuestion[]>> {
-  if (!allBanksCache) {
+ * the page at once. One serverless instance parses them once. The
+ * cache is per set, so switching sets loads the other files. */
+const allBanksCaches = new Map<number, Promise<Record<SubjectSlug, PracticeQuestion[]>>>();
+export function loadAllBanks(batch = 1): Promise<Record<SubjectSlug, PracticeQuestion[]>> {
+  const cached = allBanksCaches.get(batch);
+  if (cached) return cached;
+  const loaded = (async () => {
     const slugs: SubjectSlug[] = [
       "english",
       "mathematics",
@@ -52,11 +80,11 @@ export function loadAllBanks(): Promise<Record<SubjectSlug, PracticeQuestion[]>>
       "principles-of-accounts",
       "statistics",
     ];
-    allBanksCache = Promise.all(
-      slugs.map(async (slug) => [slug, await loadQuestionBank(slug)] as const),
-    ).then(
-      (entries) => Object.fromEntries(entries) as Record<SubjectSlug, PracticeQuestion[]>,
+    const entries = await Promise.all(
+      slugs.map(async (slug) => [slug, await loadQuestionBank(slug, batch)] as const),
     );
-  }
-  return allBanksCache;
+    return Object.fromEntries(entries) as Record<SubjectSlug, PracticeQuestion[]>;
+  })();
+  allBanksCaches.set(batch, loaded);
+  return loaded;
 }

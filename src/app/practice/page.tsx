@@ -7,7 +7,7 @@ import { PRACTICE_SEO, pageMetadata } from "@/lib/seo";
 import { SUBJECTS, assemblePractice, subjectBySlug, type SubjectSlug } from "@/lib/jamb";
 import { loadQuestionBank } from "@/lib/questions";
 import { requireUser } from "@/lib/gating";
-import { hasActiveSubscription } from "@/lib/subscription";
+import { hasActiveSubscription, getQuestionBatch } from "@/lib/subscription";
 import { getMonthlyPriceNgn } from "@/lib/pricing";
 
 export const metadata: Metadata = pageMetadata(PRACTICE_SEO);
@@ -32,6 +32,10 @@ export default async function PracticePage({
   // the exam room shows the paywall then (see components/ExamRoom).
   const { id: userId } = await requireUser("/practice");
   const subscribed = await hasActiveSubscription(userId);
+  // The student's question set, from their subscription history:
+  // Set 1 in the first month of subscription, Set 2 from the
+  // second month on, automatically — there is no button anywhere.
+  const batch = await getQuestionBatch(userId);
   const slug = params.subject ?? "";
   const subject = subjectBySlug(slug);
 
@@ -62,7 +66,7 @@ export default async function PracticePage({
     );
   }
 
-  const bank = await loadQuestionBank(subject.slug as SubjectSlug);
+  const bank = await loadQuestionBank(subject.slug as SubjectSlug, batch);
   const timed = params.timed === "1";
   // How many questions the student chose to attempt (see
   // components/PracticeCountPicker). No count yet — show the
@@ -102,10 +106,11 @@ export default async function PracticePage({
     shuffle,
   });
   // The identity of this test: the same subject, question count,
-  // timing and shuffle pick up the same saved session, so a
-  // student who leaves to pay and comes back resumes this exact
-  // session.
-  const sessionKey = `practice:${subject.slug}:count=${chosenCount}:timed=${timed ? 1 : 0}:shuffle=${shuffle ? 1 : 0}`;
+  // timing, shuffle and question set pick up the same saved
+  // session, so a student who leaves to pay and comes back resumes
+  // this exact session. The batch is part of the key so switching
+  // sets mid-test cannot corrupt a session stored under the old set.
+  const sessionKey = `practice:${subject.slug}:count=${chosenCount}:timed=${timed ? 1 : 0}:shuffle=${shuffle ? 1 : 0}:batch=${batch}`;
 
   return (
     <div>
