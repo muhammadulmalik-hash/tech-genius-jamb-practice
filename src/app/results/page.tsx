@@ -127,8 +127,7 @@ export default function ResultsPage() {
         </div>
         {!isSubscribed && wrong.length > 0 && (
           <p className="mt-3 text-xs text-slate-500">
-            The free retry covers only the questions you got wrong in your 10 free answers —
-            subscribe to retry the rest.
+            The free retry covers at most 10 questions — subscribe to retry the rest.
           </p>
         )}
       </div>

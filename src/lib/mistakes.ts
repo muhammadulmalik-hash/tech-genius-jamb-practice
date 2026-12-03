@@ -12,7 +12,10 @@ import { FREE_ANSWERS, type AssembledExam, type ExamQuestion } from "./jamb";
  * Free and unlimited only for subscribers: a student without an
  * active subscription retries only the questions they got wrong
  * among their first 10 free answers (see freeRetryQuestions) —
- * the rest of the exam stays behind the subscription.
+ * the rest of the exam stays behind the subscription. One
+ * exception: a student who submitted with nothing answered at all
+ * retries the first 10 questions of the exam instead — still just
+ * 10, never the whole exam.
  */
 
 /** sessionStorage key for the questions to retry. */
@@ -49,7 +52,11 @@ export function wrongQuestions(
  * whose session auto-submitted after 9 answers retries at most
  * the wrong ones from those 9, never the 171 they never saw.
  * Subscribers use wrongQuestions instead (the full retry).
- * Pure — it reads nothing and writes nothing.
+ * One exception: when nothing was answered at all — the student
+ * submitted with no option selected anywhere — there are no wrong
+ * answers to retry, so the first FREE_ANSWERS questions of the
+ * exam are returned instead: the free retry is 10 questions,
+ * never the whole exam. Pure — it reads nothing and writes nothing.
  */
 export function freeRetryQuestions(
   exam: AssembledExam,
@@ -63,5 +70,6 @@ export function freeRetryQuestions(
     answered++;
     if (chosen !== exam.questions[i].answer) wrong.push(exam.questions[i]);
   }
+  if (answered === 0) return exam.questions.slice(0, FREE_ANSWERS);
   return wrong;
 }

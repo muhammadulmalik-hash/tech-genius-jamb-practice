@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import ExamRoom from "@/components/ExamRoom";
+import LockedLink from "@/components/LockedLink";
 import MockPicker from "@/components/MockPicker";
 import { MOCK_SEO, pageMetadata } from "@/lib/seo";
 import { MOCK_QUESTION_COUNT, assembleMockAvailable, subjectBySlug, type SubjectSlug } from "@/lib/jamb";
@@ -23,6 +24,11 @@ export default async function MockPage({
   const subscribed = await hasActiveSubscription(user.id);
   const params = await searchParams;
   const banks = await loadAllBanks();
+  // How many questions are ready in each subject's bank — shown
+  // on the picker, never hidden.
+  const bankCounts: Record<string, number> = Object.fromEntries(
+    Object.entries(banks).map(([slug, bank]) => [slug, bank.length]),
+  );
 
   // ?pick=1 shows the subject picker even when the student already
   // has subjects saved (the "choose different subjects" link).
@@ -38,7 +44,7 @@ export default async function MockPage({
             real JAMB.
           </p>
           <div className="mt-4">
-            <MockPicker />
+            <MockPicker bankCounts={bankCounts} />
           </div>
         </div>
       </div>
@@ -95,7 +101,7 @@ export default async function MockPage({
             subject below for this mock.
           </p>
           <div className="mt-4">
-            <MockPicker />
+            <MockPicker bankCounts={bankCounts} />
           </div>
         </div>
       </div>
@@ -129,13 +135,13 @@ export default async function MockPage({
       />
       <p className="mt-4 text-center text-xs text-slate-500">
         Your subjects: {subjects.map((s) => subjectBySlug(s)?.name ?? s).join(" · ")}.{" "}
-        <Link href="/mock?pick=1" className="font-bold text-tg-blue underline">
+        <LockedLink href="/mock?pick=1" className="font-bold text-tg-blue underline">
           Choose different subjects
-        </Link>
+        </LockedLink>
         {" · "}
-        <Link href="/onboarding" className="font-bold text-tg-blue underline">
+        <LockedLink href="/onboarding" className="font-bold text-tg-blue underline">
           Change my course
-        </Link>
+        </LockedLink>
       </p>
     </div>
   );

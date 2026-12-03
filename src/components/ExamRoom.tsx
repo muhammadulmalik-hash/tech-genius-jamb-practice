@@ -825,10 +825,6 @@ export default function ExamRoom({
                   ? "Tap again to submit"
                   : "Submit"}
               </button>
-              <p className="mt-3 text-xs text-slate-500">
-                Unanswered questions count as wrong. Submitting a subject closes it — you
-                can&apos;t go back to it.
-              </p>
             </div>
           </div>
         ) : null}

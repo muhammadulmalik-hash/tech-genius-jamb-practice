@@ -124,4 +124,28 @@ describe("freeRetryQuestions", () => {
     const exam = fakeExam(manyQuestions(10));
     expect(freeRetryQuestions(exam, [0, 0, 0, 0, 0, 0, 0, 0, 0, 0])).toEqual([]);
   });
+
+  it("returns the first 10 questions when nothing was answered at all", () => {
+    const exam = fakeExam(manyQuestions(15));
+    // Submitted with no option selected anywhere: the free retry is
+    // the first 10 questions, never the whole exam.
+    const answers: (number | null)[] = Array(15).fill(null);
+    expect(freeRetryQuestions(exam, answers).map((q) => q.id)).toEqual([
+      "q1", "q2", "q3", "q4", "q5", "q6", "q7", "q8", "q9", "q10",
+    ]);
+  });
+
+  it("returns the first 10 questions when the answers array is empty", () => {
+    const exam = fakeExam(manyQuestions(15));
+    expect(freeRetryQuestions(exam, []).map((q) => q.id)).toEqual([
+      "q1", "q2", "q3", "q4", "q5", "q6", "q7", "q8", "q9", "q10",
+    ]);
+  });
+
+  it("returns the whole exam when it is shorter than 10 and nothing was answered", () => {
+    const exam = fakeExam(manyQuestions(5));
+    expect(freeRetryQuestions(exam, [null, null, null, null, null]).map((q) => q.id)).toEqual([
+      "q1", "q2", "q3", "q4", "q5",
+    ]);
+  });
 });

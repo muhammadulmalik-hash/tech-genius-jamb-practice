@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import ExamRoom from "@/components/ExamRoom";
+import LockedLink from "@/components/LockedLink";
 import { PRACTICE_SEO, pageMetadata } from "@/lib/seo";
 import { SUBJECTS, assemblePractice, subjectBySlug, type SubjectSlug } from "@/lib/jamb";
 import { loadQuestionBank } from "@/lib/questions";
@@ -96,16 +97,16 @@ export default async function PracticePage({
         priceNgn={getMonthlyPriceNgn()}
       />
       <p className="mt-4 text-center text-xs text-slate-500">
-        <Link href="/practice" className="font-bold text-tg-blue underline">
+        <LockedLink href="/practice" className="font-bold text-tg-blue underline">
           Choose another subject
-        </Link>
+        </LockedLink>
         {" · "}
-        <Link
+        <LockedLink
           href={`/practice?subject=${subject.slug}${timed ? "" : "&timed=1"}`}
           className="font-bold text-tg-blue underline"
         >
           {timed ? "Try it untimed" : "Try it timed"}
-        </Link>
+        </LockedLink>
       </p>
     </div>
   );

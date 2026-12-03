@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import type { ReactNode } from "react";
-import Link from "next/link";
 import JsonLd from "@/components/JsonLd";
+import LockedLink from "@/components/LockedLink";
 import SiteHeader from "@/components/SiteHeader";
 import { HOME_SEO, SITE_URL, organizationJsonLd, webSiteJsonLd } from "@/lib/seo";
 import { getCurrentUser } from "@/lib/auth";
@@ -37,15 +37,15 @@ export default async function RootLayout({ children }: { children: ReactNode }) 
                 <p className="mt-2 text-sm font-medium text-slate-600">{/* Contact */}techgenius872@gmail.com</p>
               </div>
               <nav className="flex flex-wrap items-center justify-center gap-x-6 gap-y-2 text-sm font-semibold text-slate-600" aria-label="Footer navigation">
-                <Link href="/mock" className="transition-colors hover:text-tg-blue-deep">
+                <LockedLink href="/mock" className="transition-colors hover:text-tg-blue-deep">
                   Mock exam
-                </Link>
-                <Link href="/practice" className="transition-colors hover:text-tg-blue-deep">
+                </LockedLink>
+                <LockedLink href="/practice" className="transition-colors hover:text-tg-blue-deep">
                   Practise by subject
-                </Link>
-                <Link href="/" className="transition-colors hover:text-tg-blue-deep">
+                </LockedLink>
+                <LockedLink href="/" className="transition-colors hover:text-tg-blue-deep">
                   Home
-                </Link>
+                </LockedLink>
               </nav>
             </div>
           </div>
