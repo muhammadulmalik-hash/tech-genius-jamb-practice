@@ -21,6 +21,7 @@
 
 import { prisma } from "./prisma";
 import { getMonthlyPriceKobo, SUBSCRIPTION_DAYS } from "./pricing";
+import { QUESTION_BATCH_COUNT } from "./questions";
 import type { PaystackVerifyResult } from "./paystack";
 
 export type ActiveSubscription = {
@@ -46,35 +47,46 @@ export async function hasActiveSubscription(userId: string): Promise<boolean> {
   return (await getActiveSubscription(userId)) !== null;
 }
 
-/** Days of subscription on the first question set: one month. */
-export const FIRST_SET_DAYS = SUBSCRIPTION_DAYS;
-
 /**
  * Which question set a student practises from, from the start of
  * their FIRST-EVER subscription — or 1 when they never subscribed.
  * Pure, so the rule is testable without a database: `now` is
  * injectable, defaulting to right now.
  *
+ * The sets rotate continuously, one per subscription month (a
+ * month is 30 days), cycling through every set that exists:
+ *
  * - Never subscribed → Set 1.
- * - Within the first 30 days since the first subscription started
- *   → Set 1 (the first month of subscription).
- * - From day 31 on → Set 2, and it stays on Set 2: there are only
- *   two sets. A student who lapses and resubscribes later stays on
- *   Set 2 — they have already used Set 1.
+ * - Month 1 (days 0–29) → Set 1; month 2 (days 30–59) → Set 2;
+ *   month 3 (days 60–89) → Set 1 again, month 4 → Set 2, and so
+ *   on — the rotation never stops while the subscription months
+ *   keep counting.
+ * - When a new set is added (its files land and
+ *   QUESTION_BATCH_COUNT grows), it joins the rotation on its
+ *   own: with 3 sets, month 3 → Set 3, month 4 → Set 1, month 5
+ *   → Set 2, month 6 → Set 3. Nothing else has to change.
+ * - A student who lapses and resubscribes later keeps rotating
+ *   from their FIRST subscription — the months keep counting from
+ *   there, they are never put back to the start.
  */
-export function questionBatchFor(firstStartsAt: Date | null, now = new Date()): number {
+export function questionBatchFor(
+  firstStartsAt: Date | null,
+  now = new Date(),
+  batchCount = QUESTION_BATCH_COUNT,
+): number {
   if (!firstStartsAt) return 1;
   const elapsedDays = (now.getTime() - firstStartsAt.getTime()) / (24 * 60 * 60 * 1000);
-  return elapsedDays < FIRST_SET_DAYS ? 1 : 2;
+  const monthsElapsed = Math.floor(elapsedDays / SUBSCRIPTION_DAYS);
+  return (monthsElapsed % batchCount) + 1;
 }
 
 /**
  * The student's question set, computed from their subscription
  * history — never stored, no button, no cron. The mock and
  * practice pages call this on every load, so the student faces
- * the fresh set automatically the moment their second month of
- * subscription begins. Without a database (or with no
- * subscription rows at all) the answer is Set 1.
+ * the next set automatically as each new subscription month
+ * begins. Without a database (or with no subscription rows at
+ * all) the answer is Set 1.
  */
 export async function getQuestionBatch(userId: string): Promise<number> {
   if (!prisma) return 1;

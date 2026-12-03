@@ -12,11 +12,14 @@
  * (<subject>.json). Later batches of fresh questions live at
  * <subject>-batch<N>.json — same subjects, same topics, new
  * questions. Which set a student practises from is automatic
- * (see getQuestionBatch in ./subscription): Set 1 in the first
- * month of subscription, Set 2 from the second month on — there
- * is no button anywhere. Set the count below to the number of
+ * (see getQuestionBatch in ./subscription): the sets rotate
+ * continuously, one per subscription month — Set 1 in month 1,
+ * Set 2 in month 2, Set 1 again in month 3, and so on. When a
+ * new batch is added, set the count below to the number of
  * COMPLETE batches only — never count a partial batch, or
- * students would meet an unfinished set.
+ * students would meet an unfinished set — and the new set joins
+ * the rotation on its own: with 3 sets, month 3 → Set 3,
+ * month 4 → Set 1. There is no button anywhere.
  *
  * The full bank target is 120 English questions and 80 per other
  * subject; every bank is full (11 subjects: English plus 10).

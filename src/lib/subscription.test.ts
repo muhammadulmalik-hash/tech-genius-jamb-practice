@@ -137,8 +137,25 @@ describe("questionBatchFor — the automatic question set", () => {
     expect(questionBatchFor(daysAgo(30), now)).toBe(2);
   });
 
-  it("day 90 → Set 2, and it stays on Set 2", () => {
+  it("day 61 → Set 1 again (the rotation cycles back)", () => {
+    expect(questionBatchFor(daysAgo(60), now)).toBe(1);
+  });
+
+  it("day 90 → Set 2 (month 4 of the rotation)", () => {
     expect(questionBatchFor(daysAgo(90), now)).toBe(2);
+  });
+
+  it("day 121 → Set 1 (month 5 of the rotation)", () => {
+    expect(questionBatchFor(daysAgo(120), now)).toBe(1);
+  });
+
+  it("a third set joins the rotation: day 61 → Set 3", () => {
+    expect(questionBatchFor(daysAgo(60), now, 3)).toBe(3);
+  });
+
+  it("with 3 sets, day 91 → Set 1 and day 121 → Set 2", () => {
+    expect(questionBatchFor(daysAgo(90), now, 3)).toBe(1);
+    expect(questionBatchFor(daysAgo(120), now, 3)).toBe(2);
   });
 });
 
@@ -164,10 +181,16 @@ describe("getQuestionBatch", () => {
     expect(await getQuestionBatch("user-1")).toBe(2);
   });
 
-  it("lapsed then resubscribed → Set 2 (the FIRST subscription decides)", async () => {
+  it("lapsed then resubscribed → the FIRST subscription still decides the rotation (60 days → Set 1)", async () => {
     // The query takes the earliest startsAt, so a fresh second
-    // subscription does not put the student back on Set 1.
+    // subscription does not put the student back to the start —
+    // the rotation keeps counting from their first subscription.
     mocks.findFirst.mockResolvedValue({ startsAt: new Date(Date.now() - 60 * DAY) });
+    expect(await getQuestionBatch("user-1")).toBe(1);
+  });
+
+  it("first subscription 100 days ago → Set 2 (month 4 of the rotation)", async () => {
+    mocks.findFirst.mockResolvedValue({ startsAt: new Date(Date.now() - 100 * DAY) });
     expect(await getQuestionBatch("user-1")).toBe(2);
   });
 });
