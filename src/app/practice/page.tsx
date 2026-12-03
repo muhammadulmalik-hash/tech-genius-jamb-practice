@@ -43,8 +43,8 @@ export default async function PracticePage({
           <h1 className="page-title">Practise by subject</h1>
         </div>
         <p className="mt-4 max-w-2xl text-sm leading-relaxed text-slate-600">
-          Pick a subject and practise with answers and explanations. Untimed by default, or timed
-          at 2 minutes for every 3 questions. Nothing is saved anywhere.
+          Pick a subject, choose how many questions to attempt, then practise timed or untimed —
+          with answers and explanations. Nothing is saved anywhere.
         </p>
         <div className="mt-6 grid gap-3 sm:grid-cols-2">
           {SUBJECTS.map((s) => (
@@ -52,13 +52,7 @@ export default async function PracticePage({
               <p className="font-bold text-tg-blue-deep">{s.name}</p>
               <div className="mt-3 flex flex-wrap gap-2">
                 <Link href={`/practice?subject=${s.slug}`} className="btn btn-primary btn-sm">
-                  Practise untimed
-                </Link>
-                <Link
-                  href={`/practice?subject=${s.slug}&timed=1`}
-                  className="btn btn-secondary btn-sm"
-                >
-                  Practise timed
+                  Practise
                 </Link>
               </div>
             </div>
