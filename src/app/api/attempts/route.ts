@@ -94,3 +94,20 @@ export async function POST(request: Request) {
   });
   return NextResponse.json({ ok: true, id: attempt.id });
 }
+
+/**
+ * Delete the signed-in student's whole session history — every
+ * saved attempt, free or paid. Only ever the caller's own rows:
+ * the delete is scoped to their user id, so another student's
+ * history is never touched. The account page refreshes afterwards,
+ * so the list and the subject averages that came from those
+ * sessions clear together. Subscriptions, profile and course are
+ * untouched. Requires sign-in.
+ */
+export async function DELETE() {
+  if (!prisma) return unavailable();
+  const user = await getCurrentUser();
+  if (!user) return NextResponse.json({ error: "Sign in first." }, { status: 401 });
+  const deleted = await prisma.attempt.deleteMany({ where: { userId: user.id } });
+  return NextResponse.json({ ok: true, deleted: deleted.count });
+}

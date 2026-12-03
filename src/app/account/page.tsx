@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import SignOutButton from "@/components/SignOutButton";
+import ClearSessionsButton from "@/components/ClearSessionsButton";
 import RetryMistakesButton from "@/components/RetryMistakesButton";
 import { requireUser } from "@/lib/gating";
 import { prisma } from "@/lib/prisma";
@@ -160,7 +161,10 @@ export default async function AccountPage() {
       )}
 
       <div className="card mt-6">
-        <h2 className="section-title">Recent sessions</h2>
+        <div className="flex flex-wrap items-baseline justify-between gap-2">
+          <h2 className="section-title">Recent sessions</h2>
+          {attempts.length > 0 && <ClearSessionsButton />}
+        </div>
         {attempts.length === 0 ? (
           <p className="mt-3 text-sm text-slate-600">
             No sessions yet. Take a mock exam or practise a subject and your scores will show up
