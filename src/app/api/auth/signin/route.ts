@@ -1,6 +1,17 @@
 import { NextResponse } from "next/server";
 import { prisma } from "@/lib/prisma";
 import { createSession, isValidEmail, normaliseEmail, verifyPassword } from "@/lib/auth";
+import {
+  clearLimit,
+  clientIp,
+  isBlocked,
+  recordHit,
+  retryAfterMessage,
+  signinAccountKey,
+  signinIpKey,
+  SIGNIN_ACCOUNT_RULE,
+  SIGNIN_IP_RULE,
+} from "@/lib/rateLimit";
 
 function unavailable() {
   return NextResponse.json(
@@ -12,6 +23,13 @@ function unavailable() {
 /**
  * Sign in with email + password. The error never says whether the
  * email or the password was wrong — both failures read the same.
+ *
+ * Brute-force limits: 5 wrong passwords in 15 minutes blocks
+ * that account's sign-ins for 15 minutes, and 30 wrong passwords
+ * in 15 minutes from one address blocks that address. A
+ * successful sign-in clears the account's failure count. A
+ * correct password for an UNVERIFIED email does not sign in —
+ * it answers 403 and points at verification instead.
  */
 export async function POST(request: Request) {
   if (!prisma) return unavailable();
@@ -27,13 +45,47 @@ export async function POST(request: Request) {
   if (!isValidEmail(email) || !password) {
     return NextResponse.json({ error: "Enter your email and password." }, { status: 400 });
   }
+  const accountKey = signinAccountKey(email);
+  const ipKey = signinIpKey(clientIp(request));
+  const [accountBlocked, ipBlocked] = await Promise.all([
+    isBlocked(accountKey),
+    isBlocked(ipKey),
+  ]);
+  if (accountBlocked.blocked || ipBlocked.blocked) {
+    const retryAfterSeconds = Math.max(
+      accountBlocked.retryAfterSeconds,
+      ipBlocked.retryAfterSeconds,
+    );
+    return NextResponse.json(
+      { error: `Too many sign-in attempts. ${retryAfterMessage(retryAfterSeconds)}` },
+      { status: 429 },
+    );
+  }
   const user = await prisma.user.findUnique({ where: { email } });
   const wrong = NextResponse.json(
     { error: "That email and password do not match an account." },
     { status: 401 },
   );
-  if (!user) return wrong;
-  if (!(await verifyPassword(password, user.passwordHash))) return wrong;
+  if (!user) {
+    await recordHit(ipKey, SIGNIN_IP_RULE);
+    return wrong;
+  }
+  if (!(await verifyPassword(password, user.passwordHash))) {
+    await recordHit(accountKey, SIGNIN_ACCOUNT_RULE);
+    await recordHit(ipKey, SIGNIN_IP_RULE);
+    return wrong;
+  }
+  if (!user.emailVerified) {
+    return NextResponse.json(
+      {
+        error: "Please verify your email before signing in.",
+        needsVerification: true,
+        email,
+      },
+      { status: 403 },
+    );
+  }
+  await clearLimit(accountKey);
   await createSession(user.id);
   return NextResponse.json({ ok: true, user: { id: user.id, name: user.name, email: user.email } });
 }

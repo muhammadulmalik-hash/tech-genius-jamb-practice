@@ -23,9 +23,23 @@ export default function SignUpForm() {
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ name, email, password }),
       });
-      const data = (await res.json().catch(() => ({}))) as { error?: string };
+      const data = (await res.json().catch(() => ({}))) as {
+        error?: string;
+        needsVerification?: boolean;
+        email?: string;
+        emailSent?: boolean;
+      };
       if (!res.ok) {
         setError(data.error ?? "Could not create your account.");
+        return;
+      }
+      if (data.needsVerification && data.email) {
+        // The account exists but is unverified: the code goes to
+        // the email, and entering it finishes the sign-up.
+        const params = new URLSearchParams({ email: data.email, next });
+        if (data.emailSent === false) params.set("sent", "0");
+        router.push(`/verify?${params.toString()}`);
+        router.refresh();
         return;
       }
       router.push(next);
@@ -72,8 +86,8 @@ export default function SignUpForm() {
         />
       </label>
       <p className="mt-2 text-xs text-slate-500">
-        Your password must be at least 12 characters. It is stored as a secure hash, never in
-        plain text.
+        Your password must be at least 12 characters, and not a common one. It is stored as a
+        secure hash, never in plain text. We will send a code to your email to confirm it.
       </p>
       {error && (
         <p className="alert alert-error mt-4" role="alert">

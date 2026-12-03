@@ -1,12 +1,16 @@
 import { NextResponse } from "next/server";
 import { prisma } from "@/lib/prisma";
+import { hashPassword, isValidEmail, MIN_PASSWORD_LENGTH, normaliseEmail } from "@/lib/auth";
+import { isCommonPassword } from "@/lib/commonPasswords";
 import {
-  createSession,
-  hashPassword,
-  isValidEmail,
-  MIN_PASSWORD_LENGTH,
-  normaliseEmail,
-} from "@/lib/auth";
+  clientIp,
+  isBlocked,
+  recordHit,
+  retryAfterMessage,
+  signupIpKey,
+  SIGNUP_IP_RULE,
+} from "@/lib/rateLimit";
+import { issueVerificationCode } from "@/lib/verification";
 
 function unavailable() {
   return NextResponse.json(
@@ -16,12 +20,31 @@ function unavailable() {
 }
 
 /**
- * Create an account: name, email, password (minimum 12 characters).
- * The student is signed in at once and sent to onboarding, where
- * they pick their course.
+ * Create an account: name, email, password (minimum 12 characters,
+ * not a common password). The account starts UNVERIFIED and no
+ * session is created — a 6-digit code goes to the email, and only
+ * entering it (see /api/auth/verify) activates the account.
+ *
+ * - At most 10 accounts per hour from one address, to stop mass
+ *   creation. A classroom sharing one connection is fine.
+ * - An already-registered VERIFIED email still gets a 409.
+ * - An already-registered UNVERIFIED email gets a fresh code
+ *   instead (same response as a new sign-up), and the name and
+ *   password are refreshed — the student may have mistyped them.
+ *   No new account is counted for the per-address cap.
  */
 export async function POST(request: Request) {
   if (!prisma) return unavailable();
+  const ipKey = signupIpKey(clientIp(request));
+  const blocked = await isBlocked(ipKey);
+  if (blocked.blocked) {
+    return NextResponse.json(
+      {
+        error: `Too many accounts created from this device. ${retryAfterMessage(blocked.retryAfterSeconds)}`,
+      },
+      { status: 429 },
+    );
+  }
   let body: unknown;
   try {
     body = await request.json();
@@ -42,16 +65,55 @@ export async function POST(request: Request) {
       { status: 400 },
     );
   }
+  if (isCommonPassword(password)) {
+    return NextResponse.json(
+      { error: "That password is too common — pick a harder one." },
+      { status: 400 },
+    );
+  }
   const existing = await prisma.user.findUnique({ where: { email } });
   if (existing) {
-    return NextResponse.json(
-      { error: "An account with that email already exists — sign in instead." },
-      { status: 409 },
-    );
+    if (existing.emailVerified) {
+      return NextResponse.json(
+        { error: "An account with that email already exists — sign in instead." },
+        { status: 409 },
+      );
+    }
+    await prisma.user.update({
+      where: { id: existing.id },
+      data: { name, passwordHash: await hashPassword(password) },
+    });
+    const issued = await issueVerificationCode(existing.id, email);
+    if (!issued.ok) {
+      return NextResponse.json(
+        { error: "A code was just sent to that email. Wait a minute before asking again." },
+        { status: 429 },
+      );
+    }
+    return NextResponse.json({
+      ok: true,
+      needsVerification: true,
+      email,
+      emailSent: issued.emailSent,
+    });
   }
   const user = await prisma.user.create({
     data: { name, email, passwordHash: await hashPassword(password) },
   });
-  await createSession(user.id);
-  return NextResponse.json({ ok: true, user: { id: user.id, name: user.name, email: user.email } });
+  await recordHit(ipKey, SIGNUP_IP_RULE);
+  const issued = await issueVerificationCode(user.id, email);
+  if (!issued.ok) {
+    // A brand-new account has no earlier code, so this cannot
+    // happen — but never hide a 429 behind a success.
+    return NextResponse.json(
+      { error: "A code was just sent to that email. Wait a minute before asking again." },
+      { status: 429 },
+    );
+  }
+  return NextResponse.json({
+    ok: true,
+    needsVerification: true,
+    email,
+    emailSent: issued.emailSent,
+  });
 }

@@ -11,10 +11,38 @@ export default function SignInForm() {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [error, setError] = useState("");
+  const [notice, setNotice] = useState("");
+  const [needsVerification, setNeedsVerification] = useState(false);
   const [loading, setLoading] = useState(false);
+  const [resending, setResending] = useState(false);
+
+  async function resendCode() {
+    setNotice("");
+    setError("");
+    setResending(true);
+    try {
+      const res = await fetch("/api/auth/resend-verification", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ email }),
+      });
+      const data = (await res.json().catch(() => ({}))) as { error?: string; message?: string };
+      if (!res.ok) {
+        setError(data.error ?? "Could not send a new code.");
+        return;
+      }
+      setNotice(data.message ?? "A new code was sent to your email.");
+    } catch {
+      setError("Could not send a new code — check your connection and try again.");
+    } finally {
+      setResending(false);
+    }
+  }
 
   async function submit() {
     setError("");
+    setNotice("");
+    setNeedsVerification(false);
     setLoading(true);
     try {
       const res = await fetch("/api/auth/signin", {
@@ -22,9 +50,17 @@ export default function SignInForm() {
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ email, password }),
       });
-      const data = (await res.json().catch(() => ({}))) as { error?: string };
+      const data = (await res.json().catch(() => ({}))) as {
+        error?: string;
+        needsVerification?: boolean;
+      };
       if (!res.ok) {
-        setError(data.error ?? "Could not sign you in.");
+        if (res.status === 403 && data.needsVerification) {
+          setNeedsVerification(true);
+          setError(data.error ?? "Please verify your email before signing in.");
+        } else {
+          setError(data.error ?? "Could not sign you in.");
+        }
         return;
       }
       router.push(next);
@@ -65,6 +101,34 @@ export default function SignInForm() {
           {error}
         </p>
       )}
+      {needsVerification && (
+        <div className="alert alert-warn mt-4" role="alert">
+          <p>Your email is not verified yet — check your inbox for the 6-digit code.</p>
+          <p className="mt-2">
+            <button
+              type="button"
+              onClick={() => void resendCode()}
+              disabled={resending}
+              className="font-bold text-tg-blue underline"
+            >
+              {resending ? "Sending…" : "Send a new code"}
+            </button>{" "}
+            or{" "}
+            <Link
+              href={`/verify?email=${encodeURIComponent(email)}&next=${encodeURIComponent(next)}`}
+              className="font-bold text-tg-blue underline"
+            >
+              enter the code
+            </Link>
+            .
+          </p>
+        </div>
+      )}
+      {notice && (
+        <p className="alert alert-ok mt-4" role="status">
+          {notice}
+        </p>
+      )}
       <button
         type="button"
         onClick={() => void submit()}
@@ -73,6 +137,11 @@ export default function SignInForm() {
       >
         {loading ? "Signing you in…" : "Sign in"}
       </button>
+      <p className="mt-4 text-sm text-slate-600">
+        <Link href="/forgot-password" className="font-bold text-tg-blue underline">
+          Forgot your password?
+        </Link>
+      </p>
       <p className="mt-4 text-sm text-slate-600">
         No account yet?{" "}
         <Link href={`/signup?next=${encodeURIComponent(next)}`} className="font-bold text-tg-blue underline">

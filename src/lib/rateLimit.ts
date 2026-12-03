@@ -1,0 +1,176 @@
+/**
+ * Brute-force and abuse limits — SERVER ONLY.
+ *
+ * Serverless instances do not share memory, so the counters live
+ * in the database (AuthRateLimit, one row per key). A key counts
+ * hits inside a window; when the cap is hit the key is blocked
+ * for the block length. A block lasts exactly as long as its
+ * window, so when a block expires the window has expired too and
+ * the counter starts fresh.
+ *
+ * - Sign-in, per account: 5 failed attempts in 15 minutes →
+ *   that account's sign-ins are blocked for 15 minutes. A
+ *   successful sign-in clears the counter. Failures for an email
+ *   with no account are counted against the IP only, so an
+ *   attacker cannot fill the table with junk keys.
+ * - Sign-in, per IP: 30 failed attempts in 15 minutes → that
+ *   address is blocked for 15 minutes. Only failures count, so a
+ *   classroom sharing one address and signing in fine is never
+ *   blocked.
+ * - Sign-up, per IP: 10 new accounts per hour → that address is
+ *   blocked for an hour. 10 is generous on purpose: a class
+ *   creating accounts together behind one school connection
+ *   must not be stopped, while mass creation is.
+ * - Code resend and forgot-password, per IP: 10 requests per
+ *   hour each.
+ */
+
+import { prisma } from "./prisma";
+
+export type RateLimitRule = {
+  /** Hits allowed inside one window. */
+  max: number;
+  /** Window length in milliseconds. */
+  windowMs: number;
+  /** Block length in milliseconds once the cap is hit. */
+  blockMs: number;
+};
+
+/** 5 failures in 15 minutes → blocked for 15 minutes. */
+export const SIGNIN_ACCOUNT_RULE: RateLimitRule = {
+  max: 5,
+  windowMs: 15 * 60 * 1000,
+  blockMs: 15 * 60 * 1000,
+};
+
+/** 30 failures in 15 minutes → blocked for 15 minutes. */
+export const SIGNIN_IP_RULE: RateLimitRule = {
+  max: 30,
+  windowMs: 15 * 60 * 1000,
+  blockMs: 15 * 60 * 1000,
+};
+
+/** 10 new accounts in 1 hour → blocked for 1 hour. */
+export const SIGNUP_IP_RULE: RateLimitRule = {
+  max: 10,
+  windowMs: 60 * 60 * 1000,
+  blockMs: 60 * 60 * 1000,
+};
+
+/** 10 resends in 1 hour → blocked for 1 hour. */
+export const RESEND_IP_RULE: RateLimitRule = {
+  max: 10,
+  windowMs: 60 * 60 * 1000,
+  blockMs: 60 * 60 * 1000,
+};
+
+/** 10 reset requests in 1 hour → blocked for 1 hour. */
+export const FORGOT_IP_RULE: RateLimitRule = {
+  max: 10,
+  windowMs: 60 * 60 * 1000,
+  blockMs: 60 * 60 * 1000,
+};
+
+export function signinAccountKey(email: string): string {
+  return `signin:account:${email}`;
+}
+
+export function signinIpKey(ip: string): string {
+  return `signin:ip:${ip}`;
+}
+
+export function signupIpKey(ip: string): string {
+  return `signup:ip:${ip}`;
+}
+
+export function resendIpKey(ip: string): string {
+  return `verify-resend:ip:${ip}`;
+}
+
+export function forgotIpKey(ip: string): string {
+  return `forgot:ip:${ip}`;
+}
+
+/** The caller's address: the first entry of x-forwarded-for
+ * (set by Vercel), else x-real-ip, else "unknown". */
+export function clientIp(request: Request): string {
+  const forwarded = request.headers.get("x-forwarded-for");
+  if (forwarded) {
+    const first = forwarded.split(",")[0]?.trim();
+    if (first) return first;
+  }
+  const real = request.headers.get("x-real-ip");
+  if (real?.trim()) return real.trim();
+  return "unknown";
+}
+
+/** "Try again in 3 minutes." — never less than a minute. */
+export function retryAfterMessage(retryAfterSeconds: number): string {
+  const minutes = Math.max(1, Math.ceil(retryAfterSeconds / 60));
+  return minutes === 1 ? "Try again in a minute." : `Try again in ${minutes} minutes.`;
+}
+
+export type BlockCheck = { blocked: boolean; retryAfterSeconds: number };
+
+const NOT_BLOCKED: BlockCheck = { blocked: false, retryAfterSeconds: 0 };
+
+/** Is this key blocked right now? Never throws — without a
+ * database there is nothing to count, so the answer is no. */
+export async function isBlocked(key: string, now = new Date()): Promise<BlockCheck> {
+  if (!prisma) return NOT_BLOCKED;
+  const row = await prisma.authRateLimit.findUnique({ where: { key } });
+  if (!row?.blockedUntil || row.blockedUntil.getTime() <= now.getTime()) {
+    return NOT_BLOCKED;
+  }
+  return {
+    blocked: true,
+    retryAfterSeconds: Math.max(
+      1,
+      Math.ceil((row.blockedUntil.getTime() - now.getTime()) / 1000),
+    ),
+  };
+}
+
+/**
+ * Record one hit against a key: a failed sign-in, or a created
+ * account. A hit inside a fresh window starts the count at 1;
+ * reaching the cap blocks the key. A hit that lands exactly on
+ * the cap reports blocked, but the block bites on the NEXT
+ * request — the caller checks isBlocked first, so the request
+ * that trips the cap still goes through.
+ */
+export async function recordHit(
+  key: string,
+  rule: RateLimitRule,
+  now = new Date(),
+): Promise<BlockCheck> {
+  if (!prisma) return NOT_BLOCKED;
+  const row = await prisma.authRateLimit.findUnique({ where: { key } });
+  const nowMs = now.getTime();
+  if (!row || nowMs - row.windowStart.getTime() >= rule.windowMs) {
+    await prisma.authRateLimit.upsert({
+      where: { key },
+      create: { key, count: 1, windowStart: now, blockedUntil: null },
+      update: { count: 1, windowStart: now, blockedUntil: null },
+    });
+    return NOT_BLOCKED;
+  }
+  const count = row.count + 1;
+  const blockedUntil = count >= rule.max ? new Date(nowMs + rule.blockMs) : row.blockedUntil;
+  await prisma.authRateLimit.update({ where: { key }, data: { count, blockedUntil } });
+  if (blockedUntil && blockedUntil.getTime() > nowMs) {
+    return {
+      blocked: true,
+      retryAfterSeconds: Math.ceil((blockedUntil.getTime() - nowMs) / 1000),
+    };
+  }
+  return NOT_BLOCKED;
+}
+
+/** Clear a key's counter — a successful sign-in clears the
+ * account's failure count, so a real student is never locked
+ * out by their own earlier typos. */
+export async function clearLimit(key: string): Promise<void> {
+  if (!prisma) return;
+  await prisma.authRateLimit.deleteMany({ where: { key } });
+}

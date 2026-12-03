@@ -21,12 +21,16 @@ datasource db {
 /// src/lib/auth.ts). The aspiration profile — course and the JAMB
 /// subjects to practise — is set in onboarding from
 /// data/courses.json, or picked manually.
+/// `emailVerified` is false until the student enters the 6-digit
+/// code sent at sign-up (see src/lib/verification.ts); accounts
+/// created before verification existed are backfilled to true.
 model User {
-  id           String   @id @default(cuid())
-  email        String   @unique
-  name         String
-  passwordHash String
-  course       String?
+  id            String   @id @default(cuid())
+  email         String   @unique
+  name          String
+  passwordHash  String
+  emailVerified Boolean  @default(false)
+  course        String?
   /// JAMB subject slugs to practise, e.g. ["english","biology",
   /// "chemistry","physics"]. Auto-selected from the course's JAMB
   /// combination, or picked manually.
@@ -34,10 +38,12 @@ model User {
   createdAt    DateTime @default(now())
   updatedAt    DateTime @updatedAt
 
-  sessions      Session[]
-  subscriptions Subscription[]
-  payments      Payment[]
-  attempts      Attempt[]
+  sessions          Session[]
+  subscriptions     Subscription[]
+  payments          Payment[]
+  attempts          Attempt[]
+  verificationTokens VerificationToken[]
+  passwordResets    PasswordReset[]
 }
 
 /// One signed-in session: the token itself lives only in the
@@ -116,4 +122,51 @@ model Attempt {
   user User @relation(fields: [userId], references: [id], onDelete: Cascade)
 
   @@index([userId, createdAt])
+}
+
+/// One 6-digit email verification code, sent at sign-up (see
+/// src/lib/verification.ts). Only the SHA-256 hash of the code is
+/// stored — a leaked database cannot be used to verify an email.
+/// One live code per student: issuing a new code deletes the old
+/// ones. `attempts` counts wrong guesses; at 5 the code is dead.
+model VerificationToken {
+  id        String    @id @default(cuid())
+  userId    String
+  codeHash  String    @unique
+  expiresAt DateTime
+  attempts  Int       @default(0)
+  createdAt DateTime  @default(now())
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+}
+
+/// One password-reset link (see src/lib/passwordReset.ts). Only
+/// the SHA-256 hash of the token is stored; the link itself goes
+/// to the student's email. Single-use and short-lived.
+model PasswordReset {
+  id        String   @id @default(cuid())
+  userId    String
+  tokenHash String   @unique
+  expiresAt DateTime
+  createdAt DateTime @default(now())
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+}
+
+/// One row per brute-force / abuse counter, keyed by what is
+/// counted — e.g. "signin:account:a@example.com" (failed sign-ins
+/// for one account) or "signup:ip:1.2.3.4" (accounts created from
+/// one address). `count` is the hits inside the current window;
+/// `blockedUntil` is set when the cap is hit. See
+/// src/lib/rateLimit.ts.
+model AuthRateLimit {
+  key          String   @id
+  count        Int      @default(0)
+  windowStart  DateTime @default(now())
+  blockedUntil DateTime?
+  updatedAt    DateTime @updatedAt
 }
