@@ -30,6 +30,21 @@ export type SubjectSlug =
   | "geography"
   | "principles-of-accounts"
   | "statistics"
+  | "agricultural-science"
+  | "arabic"
+  | "art"
+  | "commerce"
+  | "computer-studies"
+  | "crs"
+  | "french"
+  | "hausa"
+  | "history"
+  | "home-economics"
+  | "igbo"
+  | "islamic-studies"
+  | "music"
+  | "physical-and-health-education"
+  | "yoruba"
   | "lekki-headmaster";
 
 export interface Subject {
@@ -53,6 +68,21 @@ export const SUBJECTS: Subject[] = [
   { slug: "geography", name: "Geography", mockCount: 40, bankTarget: 3000 },
   { slug: "principles-of-accounts", name: "Principles of Accounts", mockCount: 40, bankTarget: 3000 },
   { slug: "statistics", name: "Statistics", mockCount: 40, bankTarget: 3000 },
+  { slug: "agricultural-science", name: "Agricultural Science", mockCount: 40, bankTarget: 3000 },
+  { slug: "arabic", name: "Arabic", mockCount: 40, bankTarget: 3000 },
+  { slug: "art", name: "Art", mockCount: 40, bankTarget: 3000 },
+  { slug: "commerce", name: "Commerce", mockCount: 40, bankTarget: 3000 },
+  { slug: "computer-studies", name: "Computer Studies", mockCount: 40, bankTarget: 3000 },
+  { slug: "crs", name: "Christian Religious Studies", mockCount: 40, bankTarget: 3000 },
+  { slug: "french", name: "French", mockCount: 40, bankTarget: 3000 },
+  { slug: "hausa", name: "Hausa", mockCount: 40, bankTarget: 3000 },
+  { slug: "history", name: "History", mockCount: 40, bankTarget: 3000 },
+  { slug: "home-economics", name: "Home Economics", mockCount: 40, bankTarget: 3000 },
+  { slug: "igbo", name: "Igbo", mockCount: 40, bankTarget: 3000 },
+  { slug: "islamic-studies", name: "Islamic Studies", mockCount: 40, bankTarget: 3000 },
+  { slug: "music", name: "Music", mockCount: 40, bankTarget: 3000 },
+  { slug: "physical-and-health-education", name: "Physical and Health Education", mockCount: 40, bankTarget: 3000 },
+  { slug: "yoruba", name: "Yoruba", mockCount: 40, bankTarget: 3000 },
 ];
 
 export const ENGLISH: Subject = SUBJECTS[0];

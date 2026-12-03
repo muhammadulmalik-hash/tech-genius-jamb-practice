@@ -19,9 +19,12 @@
  *
  * `jambSubjects` uses slugs: english, mathematics, physics,
  * chemistry, biology, economics, government, literature, geography,
- * principles-of-accounts, statistics for the 11 subjects with a
+ * principles-of-accounts, statistics, agricultural-science, arabic,
+ * art, commerce, computer-studies, crs, french, hausa, history,
+ * home-economics, igbo, islamic-studies, music,
+ * physical-and-health-education, yoruba for the 26 subjects with a
  * question bank; other subjects use a lowercase slug (e.g.
- * "commerce", "agricultural-science", "crs"). A combination
+ * "german", "portuguese", "sociology"). A combination
  * subject with no question bank yet is shown honestly as not yet
  * available — the student picks a replacement.
  *
@@ -59,22 +62,8 @@ export interface CourseEntry {
 
 /** Display names for JAMB subjects with no question bank yet. */
 const OTHER_SUBJECT_NAMES: Record<string, string> = {
-  arabic: "Arabic",
-  hausa: "Hausa",
-  igbo: "Igbo",
-  yoruba: "Yoruba",
-  french: "French",
   german: "German",
   portuguese: "Portuguese",
-  history: "History",
-  commerce: "Commerce",
-  accounting: "Accounting",
-  crs: "Christian Religious Studies",
-  "islamic-studies": "Islamic Studies",
-  "islamic-religious-studies": "Islamic Religious Studies",
-  "agricultural-science": "Agricultural Science",
-  "fine-art": "Fine Art",
-  music: "Music",
   sociology: "Sociology",
 };
 

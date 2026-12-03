@@ -78,9 +78,9 @@ describe("lookups", () => {
   });
 
   it("splits a combination into available and not-yet-available subjects", () => {
-    const split = splitAvailableSubjects(["english", "government", "economics", "commerce"]);
+    const split = splitAvailableSubjects(["english", "government", "economics", "german"]);
     expect(split.available).toEqual(["english", "government", "economics"]);
-    expect(split.unavailable).toEqual(["commerce"]);
+    expect(split.unavailable).toEqual(["german"]);
   });
 
   it("names banked and unbanked subjects, and falls back for unknown slugs", () => {
@@ -140,12 +140,20 @@ describe("the real course table", () => {
     ]);
   });
 
-  it("never uses Commerce as a JAMB subject — it has no question bank", async () => {
+  it("every course combination uses only banked subjects or the known non-JAMB entries", async () => {
     const courses = await loadCourses();
+    // German, Portuguese and Sociology are not JAMB subjects — they
+    // sit in three courses' combinations as the brochure records
+    // them, and the app shows them as not yet available.
+    const knownUnbanked = new Set(["german", "portuguese", "sociology"]);
     for (const c of courses) {
-      expect(c.jambSubjects).not.toContain("commerce");
+      for (const slug of c.jambSubjects) {
+        expect(hasQuestionBank(slug) || knownUnbanked.has(slug)).toBe(true);
+      }
       for (const alts of Object.values(c.alternatives ?? {})) {
-        expect(alts).not.toContain("commerce");
+        for (const alt of alts) {
+          expect(hasQuestionBank(alt)).toBe(true);
+        }
       }
     }
   });
@@ -218,13 +226,13 @@ describe("subject slots and alternatives", () => {
   it("marks a slot with no banked option as free", () => {
     const slots = courseSubjectSlots(
       makeEntry({
-        course: "Agriculture",
-        jambSubjects: ["english", "chemistry", "biology", "agricultural-science"],
+        course: "German",
+        jambSubjects: ["english", "chemistry", "biology", "german"],
         olevel: ["English Language", "Mathematics", "Chemistry", "Biology"],
       }),
     );
     expect(slots[2]).toEqual({
-      defaultSlug: "agricultural-science",
+      defaultSlug: "german",
       options: [],
       hasChoice: false,
       free: true,
@@ -249,7 +257,7 @@ describe("subject slots and alternatives", () => {
   });
 
   it("rejects a choice that is not a listed alternative for the slot", () => {
-    // Commerce has no bank and is not an alternative for Accounting.
+    // Commerce is banked, but it is not an alternative for Accounting.
     expect(
       validateChosenSubjects(accounting, ["english", "mathematics", "economics", "commerce"]),
     ).toMatch(/available to practise|JAMB-accepted/);
@@ -274,6 +282,20 @@ describe("subject slots and alternatives", () => {
   });
 
   it("lets a free slot take any banked subject", () => {
+    const german = makeEntry({
+      course: "German",
+      jambSubjects: ["english", "chemistry", "biology", "german"],
+      olevel: ["English Language", "Mathematics", "Chemistry", "Biology"],
+    });
+    expect(
+      validateChosenSubjects(german, ["english", "chemistry", "biology", "mathematics"]),
+    ).toBeNull();
+    expect(
+      validateChosenSubjects(german, ["english", "chemistry", "biology", "physics"]),
+    ).toBeNull();
+  });
+
+  it("accepts choosing a listed alternative for a banked slot", () => {
     const agriculture = makeEntry({
       course: "Agriculture",
       jambSubjects: ["english", "chemistry", "biology", "agricultural-science"],
@@ -293,14 +315,14 @@ describe("subject slots and alternatives", () => {
       validateChosenSubjects(undefined, ["english", "mathematics", "geography", "statistics"]),
     ).toBeNull();
     expect(
-      validateChosenSubjects(undefined, ["english", "mathematics", "geography", "commerce"]),
+      validateChosenSubjects(undefined, ["english", "mathematics", "geography", "german"]),
     ).toMatch(/available to practise/);
   });
 
   it("rejects alternatives that are unbanked or already in the combination", () => {
     expect(() =>
       validateCourseEntry(
-        makeEntry({ alternatives: { mathematics: ["commerce"] } }),
+        makeEntry({ alternatives: { mathematics: ["german"] } }),
         "x",
       ),
     ).toThrow("alternatives");

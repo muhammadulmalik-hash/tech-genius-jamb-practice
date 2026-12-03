@@ -22,7 +22,7 @@
  * month 4 → Set 1. There is no button anywhere.
  *
  * The full bank target is 120 English questions and 80 per other
- * subject; every bank is full (11 subjects: English plus 10).
+ * subject; every bank is full (26 subjects: English plus 25).
  * The practice-only novel subject ("Lekki Headmaster") has two
  * sets of 100 questions each, like the other subjects' two sets.
  * Any subject with no file for a later set yet falls back to
@@ -73,13 +73,13 @@ export async function loadQuestionBank(
 }
 
 /** Load and validate every subject's bank file, from the given set.
- * Only the 11 mock subjects are loaded here — the practice-only
+ * Only the 26 mock subjects are loaded here — the practice-only
  * novel is never part of a mock, so the practice page loads its
  * bank on demand (see loadQuestionBank).
  * The banks are static — they change only when the site is
  * redeployed — so the parsed result is cached in memory after the
  * first load. Without this, every mock and homepage load re-read,
- * re-parsed and re-validated all 11 files (880 questions), which
+ * re-parsed and re-validated all 26 files, which
  * is the slowest part of starting a test when many students load
  * the page at once. One serverless instance parses them once. The
  * cache is per set, so switching sets loads the other files. */
@@ -100,6 +100,21 @@ export function loadAllBanks(batch = 1): Promise<Record<SubjectSlug, PracticeQue
       "geography",
       "principles-of-accounts",
       "statistics",
+      "agricultural-science",
+      "arabic",
+      "art",
+      "commerce",
+      "computer-studies",
+      "crs",
+      "french",
+      "hausa",
+      "history",
+      "home-economics",
+      "igbo",
+      "islamic-studies",
+      "music",
+      "physical-and-health-education",
+      "yoruba",
     ];
     const entries = await Promise.all(
       slugs.map(async (slug) => [slug, await loadQuestionBank(slug, batch)] as const),

@@ -77,7 +77,7 @@ function perTopic(picked: PracticeQuestion[]): Map<string, number> {
 }
 
 describe("subjects", () => {
-  it("covers the 11 subjects with English first", () => {
+  it("covers the 26 subjects with English first", () => {
     expect(SUBJECTS.map((s) => s.slug)).toEqual([
       "english",
       "mathematics",
@@ -90,6 +90,21 @@ describe("subjects", () => {
       "geography",
       "principles-of-accounts",
       "statistics",
+      "agricultural-science",
+      "arabic",
+      "art",
+      "commerce",
+      "computer-studies",
+      "crs",
+      "french",
+      "hausa",
+      "history",
+      "home-economics",
+      "igbo",
+      "islamic-studies",
+      "music",
+      "physical-and-health-education",
+      "yoruba",
     ]);
   });
 
@@ -172,7 +187,7 @@ describe("practice-only subject: Lekki Headmaster", () => {
 });
 
 describe("the real question banks", () => {
-  it("loads all 11 subjects: 320 English, 280 per other subject (and growing)", async () => {
+  it("loads all 26 subjects: 320 English, 280 per other subject (and growing)", async () => {
     const { loadAllBanks } = await import("./questions");
     const banks = await loadAllBanks();
     expect(Object.keys(banks).sort()).toEqual(SUBJECTS.map((s) => s.slug).sort());

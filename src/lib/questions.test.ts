@@ -2,9 +2,9 @@ import { describe, expect, it } from "vitest";
 import { loadAllBanks, loadQuestionBank } from "./questions";
 
 describe("loadAllBanks", () => {
-  it("loads all 11 subjects with the full bank each", async () => {
+  it("loads all 26 subjects with the full bank each", async () => {
     const banks = await loadAllBanks();
-    expect(Object.keys(banks)).toHaveLength(11);
+    expect(Object.keys(banks)).toHaveLength(26);
     // Floors, not exact counts: the banks grow toward the 3000
     // target, so the next batch must not break this test.
     expect(banks.english.length).toBeGreaterThanOrEqual(320);
@@ -19,6 +19,21 @@ describe("loadAllBanks", () => {
       "geography",
       "principles-of-accounts",
       "statistics",
+      "agricultural-science",
+      "arabic",
+      "art",
+      "commerce",
+      "computer-studies",
+      "crs",
+      "french",
+      "hausa",
+      "history",
+      "home-economics",
+      "igbo",
+      "islamic-studies",
+      "music",
+      "physical-and-health-education",
+      "yoruba",
     ] as const) {
       expect(banks[slug].length).toBeGreaterThanOrEqual(280);
     }
@@ -32,11 +47,12 @@ describe("loadAllBanks", () => {
 });
 
 describe("question sets (batches)", () => {
-  it("batch 2 loads the -batch2 files: a full fresh set in every subject", async () => {
+  it("batch 2 loads the -batch2 files: a full fresh set in every subject that has one", async () => {
     const banks = await loadAllBanks(2);
-    expect(Object.keys(banks)).toHaveLength(11);
+    expect(Object.keys(banks)).toHaveLength(26);
     expect(banks.english.length).toBe(320);
-    for (const slug of [
+    const withSecondSet = [
+      "english",
       "mathematics",
       "physics",
       "chemistry",
@@ -47,18 +63,44 @@ describe("question sets (batches)", () => {
       "geography",
       "principles-of-accounts",
       "statistics",
-    ] as const) {
+    ] as const;
+    for (const slug of withSecondSet.slice(1)) {
       expect(banks[slug].length).toBe(280);
     }
     // Every batch-2 id carries the -b2- marker, and no batch-2
     // question is a batch-1 question.
     const batch1 = await loadAllBanks(1);
-    for (const slug of Object.keys(banks) as (keyof typeof banks)[]) {
+    for (const slug of withSecondSet) {
       const ids2 = new Set(banks[slug].map((q) => q.id));
       expect([...ids2].every((id) => id.includes("-b2-"))).toBe(true);
       for (const q of batch1[slug]) expect(ids2.has(q.id)).toBe(false);
       const texts2 = new Set(banks[slug].map((q) => q.question));
       for (const q of batch1[slug]) expect(texts2.has(q.question)).toBe(false);
+    }
+    // Subjects with only one set so far fall back to it in month 2
+    // — the same questions, not a fresh set — until a second set
+    // is built for them.
+    for (const slug of [
+      "agricultural-science",
+      "arabic",
+      "art",
+      "commerce",
+      "computer-studies",
+      "crs",
+      "french",
+      "hausa",
+      "history",
+      "home-economics",
+      "igbo",
+      "islamic-studies",
+      "music",
+      "physical-and-health-education",
+      "yoruba",
+    ] as const) {
+      expect(banks[slug].length).toBe(280);
+      expect(banks[slug].map((q) => q.id)).toEqual(
+        batch1[slug].map((q) => q.id),
+      );
     }
   });
 

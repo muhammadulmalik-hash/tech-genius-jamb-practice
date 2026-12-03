@@ -14,7 +14,7 @@ function unavailable() {
 /**
  * Save the student's aspiration profile: course and the JAMB
  * subjects to practise. The subjects must be ones with a question
- * bank (the 11 subjects); a course whose combination includes a
+ * bank (the 26 subjects); a course whose combination includes a
  * subject with no bank yet is shown as unavailable in onboarding,
  * and the student picks replacements here instead. Course is free
  * text — the course table covers 281 courses, so a course outside
