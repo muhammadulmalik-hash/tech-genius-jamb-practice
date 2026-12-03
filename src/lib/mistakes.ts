@@ -1,4 +1,4 @@
-import type { AssembledExam, ExamQuestion } from "./jamb";
+import { FREE_ANSWERS, type AssembledExam, type ExamQuestion } from "./jamb";
 
 /**
  * Retry your mistakes — the review room, not a new attempt.
@@ -8,6 +8,11 @@ import type { AssembledExam, ExamQuestion } from "./jamb";
  * this key, so the retry room can read them without a server round
  * trip and without writing anything to the account. The review is
  * free: no timer, no paywall, no auto-submit, no DB write.
+ *
+ * Free and unlimited only for subscribers: a student without an
+ * active subscription retries only the questions they got wrong
+ * among their first 10 free answers (see freeRetryQuestions) —
+ * the rest of the exam stays behind the subscription.
  */
 
 /** sessionStorage key for the questions to retry. */
@@ -33,4 +38,30 @@ export function wrongQuestions(
   answers: (number | null)[],
 ): ExamQuestion[] {
   return exam.questions.filter((q, i) => answers[i] !== q.answer);
+}
+
+/**
+ * The retry list for a student WITHOUT an active subscription:
+ * the questions they got wrong among the first FREE_ANSWERS
+ * questions they actually answered, in exam order. Unanswered
+ * (null or missing) questions are never included, and anything
+ * beyond the first 10 answered is ignored — so a non-subscriber
+ * whose session auto-submitted after 9 answers retries at most
+ * the wrong ones from those 9, never the 171 they never saw.
+ * Subscribers use wrongQuestions instead (the full retry).
+ * Pure — it reads nothing and writes nothing.
+ */
+export function freeRetryQuestions(
+  exam: AssembledExam,
+  answers: (number | null)[],
+): ExamQuestion[] {
+  const wrong: ExamQuestion[] = [];
+  let answered = 0;
+  for (let i = 0; i < exam.questions.length && answered < FREE_ANSWERS; i++) {
+    const chosen = answers[i];
+    if (chosen === null || chosen === undefined) continue;
+    answered++;
+    if (chosen !== exam.questions[i].answer) wrong.push(exam.questions[i]);
+  }
+  return wrong;
 }

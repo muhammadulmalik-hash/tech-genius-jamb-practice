@@ -4,7 +4,7 @@ import { useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { RESULT_STORAGE_KEY, type StoredResult } from "@/components/ExamRoom";
-import { MISTAKES_STORAGE_KEY, wrongQuestions, type StoredMistakes } from "@/lib/mistakes";
+import { MISTAKES_STORAGE_KEY, freeRetryQuestions, wrongQuestions, type StoredMistakes } from "@/lib/mistakes";
 import { directionFor } from "@/lib/rtl";
 import { subjectBySlug } from "@/lib/jamb";
 
@@ -68,7 +68,13 @@ export default function ResultsPage() {
   const questionTotal = result.subjects.reduce((sum, s) => sum + s.total, 0);
   const percent =
     questionTotal > 0 ? Math.round((correctTotal / questionTotal) * 100) : 0;
-  const wrong = wrongQuestions(exam, result.answers);
+  // Subscribers retry everything they got wrong; anyone else retries
+  // only the wrong ones from their 10 free answers. A stored result
+  // from before this change has no flag and counts as not subscribed.
+  const isSubscribed = stored.subscribed === true;
+  const wrong = isSubscribed
+    ? wrongQuestions(exam, result.answers)
+    : freeRetryQuestions(exam, result.answers);
 
   function startRetry() {
     const storedMistakes: StoredMistakes = { questions: wrong, attemptTitle: result.title };
@@ -119,6 +125,12 @@ export default function ResultsPage() {
             Practise by subject
           </Link>
         </div>
+        {!isSubscribed && wrong.length > 0 && (
+          <p className="mt-3 text-xs text-slate-500">
+            The free retry covers only the questions you got wrong in your 10 free answers —
+            subscribe to retry the rest.
+          </p>
+        )}
       </div>
 
       <div className="card mt-6">

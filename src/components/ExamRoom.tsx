@@ -32,6 +32,8 @@ export interface StoredResult {
   exam: AssembledExam;
   /** True when the attempt was also saved to the student's account. */
   savedToAccount?: boolean;
+  /** Whether the student had an active subscription when they finished. */
+  subscribed?: boolean;
 }
 
 type Stage = "ready" | "taking" | "paywall";
@@ -229,7 +231,7 @@ export default function ExamRoom({
       clearInProgress(sessionStorage, sessionKey);
       const result = scoreExam(examNow, finalAnswers);
       result.autoSubmitted = wasAuto;
-      const stored: StoredResult = { result, exam: examNow };
+      const stored: StoredResult = { result, exam: examNow, subscribed };
       if (persist) {
         try {
           const res = await fetch("/api/attempts", {
@@ -251,7 +253,7 @@ export default function ExamRoom({
       }
       router.push("/results");
     },
-    [router, persist, sessionKey],
+    [router, persist, sessionKey, subscribed],
   );
 
   // Submit this attempt automatically, with the answers given so

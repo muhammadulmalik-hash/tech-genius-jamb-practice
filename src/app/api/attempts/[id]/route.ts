@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 import { prisma } from "@/lib/prisma";
 import { getCurrentUser } from "@/lib/auth";
+import { hasActiveSubscription } from "@/lib/subscription";
 
 function unavailable() {
   return NextResponse.json(
@@ -34,5 +35,6 @@ export async function GET(
     title: attempt.title,
     questions: attempt.questions,
     answers: attempt.answers,
+    subscribed: await hasActiveSubscription(user.id),
   });
 }

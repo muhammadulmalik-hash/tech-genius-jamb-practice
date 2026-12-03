@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import { useRouter } from "next/navigation";
-import { MISTAKES_STORAGE_KEY, wrongQuestions, type StoredMistakes } from "@/lib/mistakes";
+import { MISTAKES_STORAGE_KEY, freeRetryQuestions, wrongQuestions, type StoredMistakes } from "@/lib/mistakes";
 import type { AssembledExam, ExamQuestion, SubjectSlug } from "@/lib/jamb";
 
 /**
@@ -28,6 +28,7 @@ export default function RetryMistakesButton({ attemptId }: { attemptId: string }
         title?: unknown;
         questions?: unknown;
         answers?: unknown;
+        subscribed?: unknown;
       };
       if (
         (data.mode !== "mock" && data.mode !== "practice") ||
@@ -58,7 +59,13 @@ export default function RetryMistakesButton({ attemptId }: { attemptId: string }
         })),
         questions,
       };
-      const wrong = wrongQuestions(exam, answers);
+      // Subscribers retry everything they got wrong; anyone else
+      // retries only the wrong ones from their 10 free answers.
+      // A missing flag counts as not subscribed.
+      const wrong =
+        data.subscribed === true
+          ? wrongQuestions(exam, answers)
+          : freeRetryQuestions(exam, answers);
       const stored: StoredMistakes = { questions: wrong, attemptTitle: data.title };
       sessionStorage.setItem(MISTAKES_STORAGE_KEY, JSON.stringify(stored));
       router.push("/practice/mistakes");

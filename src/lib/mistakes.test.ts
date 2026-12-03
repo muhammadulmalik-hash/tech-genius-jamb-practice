@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { wrongQuestions } from "./mistakes";
+import { freeRetryQuestions, wrongQuestions } from "./mistakes";
 import type { AssembledExam, ExamQuestion, PracticeQuestion } from "./jamb";
 
 function makeQuestion(id: string, subject: "english" | "mathematics", answer = 0): ExamQuestion {
@@ -81,5 +81,47 @@ describe("wrongQuestions", () => {
       ["mat-1", "mathematics"],
       ["eng-2", "english"],
     ]);
+  });
+});
+
+describe("freeRetryQuestions", () => {
+  // Every question's correct option is 0, so 1 means wrong.
+  function manyQuestions(count: number): ExamQuestion[] {
+    return Array.from({ length: count }, (_, i) =>
+      makeQuestion(`q${i + 1}`, i % 2 === 0 ? "english" : "mathematics", 0),
+    );
+  }
+
+  it("returns only the wrong ones among the first 10 answered", () => {
+    const exam = fakeExam(manyQuestions(10));
+    // Wrong at positions 2, 4, 6, 8, 10.
+    const wrong = freeRetryQuestions(exam, [0, 1, 0, 1, 0, 1, 0, 1, 0, 1]);
+    expect(wrong.map((q) => q.id)).toEqual(["q2", "q4", "q6", "q8", "q10"]);
+  });
+
+  it("excludes unanswered questions even when the exam is longer", () => {
+    const exam = fakeExam(manyQuestions(15));
+    // 10 answered (wrong at 1 and 3), the last 5 left unanswered.
+    const answers: (number | null)[] = [1, 0, 1, 0, 0, 0, 0, 0, 0, 0, null, null, null, null, null];
+    expect(freeRetryQuestions(exam, answers).map((q) => q.id)).toEqual(["q1", "q3"]);
+  });
+
+  it("counts only the questions answered when fewer than 10 were answered", () => {
+    const exam = fakeExam(manyQuestions(15));
+    // Only 4 answered (wrong at 1 and 4); the rest unanswered.
+    const answers: (number | null)[] = [1, 0, null, 1, null, null, null, null, null, null, null, null, null, null, null];
+    expect(freeRetryQuestions(exam, answers).map((q) => q.id)).toEqual(["q1", "q4"]);
+  });
+
+  it("ignores a wrong answer beyond the first 10 answered", () => {
+    const exam = fakeExam(manyQuestions(12));
+    // First 10 all right; questions 11 and 12 wrong.
+    const wrong = freeRetryQuestions(exam, [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1]);
+    expect(wrong).toEqual([]);
+  });
+
+  it("returns nothing when all 10 free answers are correct", () => {
+    const exam = fakeExam(manyQuestions(10));
+    expect(freeRetryQuestions(exam, [0, 0, 0, 0, 0, 0, 0, 0, 0, 0])).toEqual([]);
   });
 });
