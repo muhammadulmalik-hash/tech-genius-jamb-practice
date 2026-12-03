@@ -6,7 +6,7 @@ import { useRouter } from "next/navigation";
 import { RESULT_STORAGE_KEY, type StoredResult } from "@/components/ExamRoom";
 import { MISTAKES_STORAGE_KEY, freeRetryQuestions, reviewQuestions, wrongQuestions, type StoredMistakes } from "@/lib/mistakes";
 import { directionFor } from "@/lib/rtl";
-import { subjectBySlug } from "@/lib/jamb";
+import { practiceSubjectBySlug } from "@/lib/jamb";
 
 /**
  * Results — read from sessionStorage, where the exam room stored
@@ -145,7 +145,7 @@ export default function ResultsPage() {
         <h2 className="section-title">Score by subject</h2>
         <div className="mt-4 space-y-3">
           {result.subjects.map((s) => {
-            const subject = subjectBySlug(s.subject);
+            const subject = practiceSubjectBySlug(s.subject);
             const pct = s.total > 0 ? Math.round((s.correct / s.total) * 100) : 0;
             return (
               <div key={s.subject}>
@@ -180,7 +180,7 @@ export default function ResultsPage() {
           {reviewEntries.map(({ question: q, index: i, displayNumber }) => {
             const chosen = result.answers[i];
             const isCorrect = chosen === q.answer;
-            const subject = subjectBySlug(q.subject);
+            const subject = practiceSubjectBySlug(q.subject);
             return (
               <article key={q.id} className="card">
                 <div className="flex flex-wrap items-baseline justify-between gap-2">

@@ -29,7 +29,8 @@ export type SubjectSlug =
   | "literature"
   | "geography"
   | "principles-of-accounts"
-  | "statistics";
+  | "statistics"
+  | "lekki-headmaster";
 
 export interface Subject {
   slug: SubjectSlug;
@@ -41,7 +42,7 @@ export interface Subject {
 }
 
 export const SUBJECTS: Subject[] = [
-  { slug: "english", name: "English Language", mockCount: 60, bankTarget: 3000 },
+  { slug: "english", name: "Use of English", mockCount: 60, bankTarget: 3000 },
   { slug: "mathematics", name: "Mathematics", mockCount: 40, bankTarget: 3000 },
   { slug: "physics", name: "Physics", mockCount: 40, bankTarget: 3000 },
   { slug: "chemistry", name: "Chemistry", mockCount: 40, bankTarget: 3000 },
@@ -58,6 +59,36 @@ export const ENGLISH: Subject = SUBJECTS[0];
 
 export function subjectBySlug(slug: string): Subject | undefined {
   return SUBJECTS.find((s) => s.slug === slug);
+}
+
+/**
+ * Subjects that exist for practice only — they never appear in a
+ * mock exam or in any course's subject list, because the lookups
+ * those flows use (subjectBySlug, hasQuestionBank, loadAllBanks)
+ * only ever see SUBJECTS.
+ *
+ * "Lekki Headmaster" is the JAMB Use of English novel ("The
+ * Lekki Headmaster" by Kabir Alabi Garba): students practise it
+ * on its own, chapter by chapter, but it is not a JAMB subject,
+ * so it must never be picked for a mock or a course combination.
+ * mockCount 0 means "never in a mock"; bankTarget 100 is the
+ * whole bank — one set, no batch 2.
+ */
+export const PRACTICE_ONLY_SUBJECTS: Subject[] = [
+  { slug: "lekki-headmaster", name: "Lekki Headmaster", mockCount: 0, bankTarget: 100 },
+];
+
+/** Every subject a student may practise: the 11 JAMB subjects plus the practice-only ones. */
+export const PRACTICE_SUBJECTS: Subject[] = [...SUBJECTS, ...PRACTICE_ONLY_SUBJECTS];
+
+/** Look a subject up for practice — includes practice-only subjects. */
+export function practiceSubjectBySlug(slug: string): Subject | undefined {
+  return PRACTICE_SUBJECTS.find((s) => s.slug === slug);
+}
+
+/** True when a slug is a practice-only subject that must never enter a mock. */
+export function isPracticeOnlySubject(slug: string): boolean {
+  return PRACTICE_ONLY_SUBJECTS.some((s) => s.slug === slug);
 }
 
 /** A full JAMB mock: English + exactly 3 other subjects. */
@@ -96,7 +127,8 @@ export function paywallReached(answeredCount: number, subscribed: boolean): bool
  * `answer` is the 0-based index of the correct option.
  * `explanation` is optional but encouraged — it is shown when the
  * student reviews their answers. `topic` must match a NERDC
- * syllabus topic for the subject.
+ * syllabus topic for the subject — or, for the practice-only
+ * novel subject, a chapter title of "The Lekki Headmaster".
  */
 export interface PracticeQuestion {
   id: string;
@@ -300,7 +332,13 @@ export function assembleMock(
     throw new Error("Choose three different subjects.");
   }
   if (chosen.includes("english")) {
-    throw new Error("English is compulsory — pick three other subjects.");
+    throw new Error("Use of English is compulsory — pick three other subjects.");
+  }
+  const practiceOnly = chosen.filter(isPracticeOnlySubject);
+  if (practiceOnly.length > 0) {
+    throw new Error(
+      `${practiceOnly.map((s) => practiceSubjectBySlug(s)?.name ?? s).join(", ")} is practice-only and cannot be in a mock.`,
+    );
   }
   const slugs: SubjectSlug[] = ["english", ...chosen];
   const sections: ExamSection[] = slugs.map((slug) => {
@@ -344,7 +382,13 @@ export function assembleMockAvailable(
     throw new Error("Choose three different subjects.");
   }
   if (chosen.includes("english")) {
-    throw new Error("English is compulsory — pick three other subjects.");
+    throw new Error("Use of English is compulsory — pick three other subjects.");
+  }
+  const practiceOnly = chosen.filter(isPracticeOnlySubject);
+  if (practiceOnly.length > 0) {
+    throw new Error(
+      `${practiceOnly.map((s) => practiceSubjectBySlug(s)?.name ?? s).join(", ")} is practice-only and cannot be in a mock.`,
+    );
   }
   const slugs: SubjectSlug[] = ["english", ...chosen];
   const sections: ExamSection[] = slugs.map((slug) => {
@@ -395,7 +439,7 @@ export function assemblePractice(
   options: { count?: number; timed?: boolean; shuffle?: boolean },
   random: () => number = Math.random,
 ): AssembledExam {
-  const subject = subjectBySlug(slug);
+  const subject = practiceSubjectBySlug(slug);
   if (!subject) throw new Error(`Unknown subject: ${slug}.`);
   if (!bank || bank.length === 0) throw new Error(`No question bank loaded for ${subject.name}.`);
   const count = Math.min(Math.max(1, options.count ?? bank.length), bank.length);

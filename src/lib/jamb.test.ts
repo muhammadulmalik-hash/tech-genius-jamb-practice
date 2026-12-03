@@ -6,6 +6,7 @@ import {
   createSubmitOnce,
   formatDuration,
   FREE_ANSWERS,
+  isPracticeOnlySubject,
   MOCK_DURATION_MIN,
   MOCK_QUESTION_COUNT,
   MOCK_TOTAL_SCORE,
@@ -13,11 +14,15 @@ import {
   pickBalancedQuestions,
   pickQuestions,
   practiceDurationMin,
+  PRACTICE_ONLY_SUBJECTS,
+  PRACTICE_SUBJECTS,
+  practiceSubjectBySlug,
   questionDisplayOrder,
   questionNavigator,
   scoreExam,
   scoreSubject,
   SUBJECTS,
+  subjectBySlug,
   validateQuestion,
   validateQuestionBank,
   type AssembledExam,
@@ -96,6 +101,65 @@ describe("subjects", () => {
   });
 });
 
+describe("practice-only subject: Lekki Headmaster", () => {
+  it("lists the novel after the 11 JAMB subjects, for practice only", () => {
+    expect(PRACTICE_ONLY_SUBJECTS.map((s) => s.slug)).toEqual(["lekki-headmaster"]);
+    const novel = PRACTICE_ONLY_SUBJECTS[0];
+    expect(novel.name).toBe("Lekki Headmaster");
+    // Never in a mock: 0 mock questions; the whole bank is 100.
+    expect(novel.mockCount).toBe(0);
+    expect(novel.bankTarget).toBe(100);
+    expect(PRACTICE_SUBJECTS.map((s) => s.slug)).toEqual([
+      ...SUBJECTS.map((s) => s.slug),
+      "lekki-headmaster",
+    ]);
+  });
+
+  it("is invisible to the mock and course lookups", () => {
+    // subjectBySlug is what mocks and courses use — it must not
+    // find the novel, so no mock or course combination can ever
+    // include it.
+    expect(subjectBySlug("lekki-headmaster")).toBeUndefined();
+    expect(isPracticeOnlySubject("lekki-headmaster")).toBe(true);
+    expect(isPracticeOnlySubject("physics")).toBe(false);
+    // The practice lookup does find it — that is the only way in.
+    expect(practiceSubjectBySlug("lekki-headmaster")?.name).toBe("Lekki Headmaster");
+    expect(practiceSubjectBySlug("physics")?.name).toBe("Physics");
+  });
+
+  it("can never be a course subject or alternative", async () => {
+    const { hasQuestionBank, splitAvailableSubjects } = await import("./courses");
+    expect(hasQuestionBank("lekki-headmaster")).toBe(false);
+    const split = splitAvailableSubjects(["english", "lekki-headmaster", "physics", "chemistry"]);
+    expect(split.available).toEqual(["english", "physics", "chemistry"]);
+    expect(split.unavailable).toEqual(["lekki-headmaster"]);
+  });
+
+  it("can never enter a mock, even by a crafted choice", () => {
+    const banks = {
+      english: makeBank("eng", 120),
+      mathematics: makeBank("mat", 80),
+      physics: makeBank("phy", 80),
+      chemistry: makeBank("che", 80),
+    };
+    expect(() =>
+      assembleMock(["mathematics", "physics", "lekki-headmaster"], banks, false),
+    ).toThrow("practice-only");
+    expect(() =>
+      assembleMockAvailable(["mathematics", "physics", "lekki-headmaster"], banks, false),
+    ).toThrow("practice-only");
+  });
+
+  it("assembles a practice session from its bank", () => {
+    const bank = makeBank("lh", 100);
+    const exam = assemblePractice("lekki-headmaster", bank, { count: 10 });
+    expect(exam.mode).toBe("practice");
+    expect(exam.title).toBe("Lekki Headmaster Practice");
+    expect(exam.questions).toHaveLength(10);
+    expect(exam.questions.every((q) => q.subject === "lekki-headmaster")).toBe(true);
+  });
+});
+
 describe("the real question banks", () => {
   it("loads all 11 subjects: 320 English, 280 per other subject (and growing)", async () => {
     const { loadAllBanks } = await import("./questions");
@@ -137,6 +201,49 @@ describe("the real question banks", () => {
     const practice = assemblePractice("physics", banks.physics, { count: 40 });
     expect(practice.questions).toHaveLength(40);
     expect(practice.questions.every((q) => q.id.includes("-b2-"))).toBe(true);
+  });
+
+  it("loads the Lekki Headmaster bank: 100 questions across all 12 chapters", async () => {
+    const { loadQuestionBank } = await import("./questions");
+    const bank = await loadQuestionBank("lekki-headmaster");
+    expect(bank).toHaveLength(100);
+    const chapters = [
+      "Dusk",
+      "The Enticement",
+      "Migration Tales",
+      "A Case of Visa Denied",
+      "Snake in the Roof",
+      "Ade as Well as Jide COMES vs. COME",
+      "Ritualists",
+      "Missions Unaccomplished",
+      "Laughing Waterfalls",
+      "Passport Pains",
+      "Point of No Return",
+      "Dawn",
+    ];
+    const perChapter = new Map<string, number>();
+    for (const q of bank) perChapter.set(q.topic, (perChapter.get(q.topic) ?? 0) + 1);
+    expect([...perChapter.keys()].sort()).toEqual([...chapters].sort());
+    for (const chapter of chapters) {
+      const n = perChapter.get(chapter) ?? 0;
+      expect(n).toBeGreaterThanOrEqual(8);
+      expect(n).toBeLessThanOrEqual(9);
+    }
+    // The correct answers are spread across all four options.
+    const answers = new Set(bank.map((q) => q.answer));
+    expect(answers).toEqual(new Set([0, 1, 2, 3]));
+    // The practice page's path, end to end: load, then assemble.
+    const practice = assemblePractice("lekki-headmaster", bank, { count: 10 });
+    expect(practice.questions).toHaveLength(10);
+    expect(practice.title).toBe("Lekki Headmaster Practice");
+  });
+
+  it("a month-2 subscriber still gets the novel's 100 questions (no batch 2 yet)", async () => {
+    const { loadQuestionBank } = await import("./questions");
+    const batch1 = await loadQuestionBank("lekki-headmaster", 1);
+    const batch2 = await loadQuestionBank("lekki-headmaster", 2);
+    expect(batch2).toHaveLength(100);
+    expect(batch2.map((q) => q.id)).toEqual(batch1.map((q) => q.id));
   });
 });
 

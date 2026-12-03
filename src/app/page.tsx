@@ -24,7 +24,7 @@ export default async function HomePage() {
           Practise JAMB the way you will sit it.
         </h1>
         <p className="mt-3 max-w-2xl text-base leading-relaxed text-sky-100">
-          A full mock exam — English plus any 3 subjects, 180 questions in 2 hours, scored out of
+          A full mock exam — Use of English plus any 3 subjects, 180 questions in 2 hours, scored out of
           400 — or practise one subject at a time with answers and explanations. Your subjects are
           auto-selected from your course, and your progress is saved to your account.
         </p>

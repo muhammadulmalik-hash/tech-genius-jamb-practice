@@ -4,7 +4,7 @@ import ExamRoom from "@/components/ExamRoom";
 import LockedLink from "@/components/LockedLink";
 import PracticeCountPicker from "@/components/PracticeCountPicker";
 import { PRACTICE_SEO, pageMetadata } from "@/lib/seo";
-import { SUBJECTS, assemblePractice, subjectBySlug, type SubjectSlug } from "@/lib/jamb";
+import { PRACTICE_SUBJECTS, assemblePractice, practiceSubjectBySlug, type SubjectSlug } from "@/lib/jamb";
 import { loadQuestionBank } from "@/lib/questions";
 import { requireUser } from "@/lib/gating";
 import { hasActiveSubscription, getQuestionBatch } from "@/lib/subscription";
@@ -38,7 +38,7 @@ export default async function PracticePage({
   // and so on, automatically — there is no button anywhere.
   const batch = await getQuestionBatch(userId);
   const slug = params.subject ?? "";
-  const subject = subjectBySlug(slug);
+  const subject = practiceSubjectBySlug(slug);
 
   // No subject picked yet — show the subject cards.
   if (!subject) {
@@ -52,7 +52,7 @@ export default async function PracticePage({
           with answers and explanations. Nothing is saved anywhere.
         </p>
         <div className="mt-6 grid gap-3 sm:grid-cols-2">
-          {SUBJECTS.map((s) => (
+          {PRACTICE_SUBJECTS.map((s) => (
             <div key={s.slug} className="card">
               <p className="font-bold text-tg-blue-deep">{s.name}</p>
               <div className="mt-3 flex flex-wrap gap-2">

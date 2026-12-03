@@ -7,7 +7,7 @@ import { requireUser } from "@/lib/gating";
 import { prisma } from "@/lib/prisma";
 import { getLatestSubscription } from "@/lib/subscription";
 import { formatNaira, getMonthlyPriceNgn } from "@/lib/pricing";
-import { subjectBySlug } from "@/lib/jamb";
+import { practiceSubjectBySlug, subjectBySlug } from "@/lib/jamb";
 
 export const metadata: Metadata = {
   title: "My Account | Tech Genius JAMB Practice",
@@ -145,7 +145,7 @@ export default async function AccountPage() {
                 <div key={slug}>
                   <div className="flex flex-wrap items-baseline justify-between gap-2 text-sm">
                     <span className="font-bold text-tg-blue-deep">
-                      {subjectBySlug(slug)?.name ?? slug}
+                      {practiceSubjectBySlug(slug)?.name ?? slug}
                     </span>
                     <span className="font-semibold text-slate-600">
                       {stats.correct}/{stats.total} correct ({pct}%) · {stats.sessions} session

@@ -10,7 +10,7 @@ import {
   questionDisplayOrder,
   questionNavigator,
   scoreExam,
-  subjectBySlug,
+  practiceSubjectBySlug,
   type AssembledExam,
   type ExamResult,
 } from "@/lib/jamb";
@@ -601,7 +601,7 @@ export default function ExamRoom({
     displayPosition: entry.displayPosition + currentSection.start,
   }));
   const currentQuestion = effectiveExam.questions[displayIndex];
-  const currentSubject = currentQuestion ? subjectBySlug(currentQuestion.subject) : undefined;
+  const currentSubject = currentQuestion ? practiceSubjectBySlug(currentQuestion.subject) : undefined;
   // Where the student comes back to after paying: this exact test,
   // with its subjects, shuffle and timing in the address. The saved
   // session in sessionStorage is what restores the same questions
@@ -650,7 +650,7 @@ export default function ExamRoom({
             <div>
               <dt className="text-xs font-semibold uppercase tracking-wide text-slate-500">Subjects</dt>
               <dd className="font-bold">
-                {effectiveExam.sections.map((s) => subjectBySlug(s.subject)?.name).join(" · ")}
+                {effectiveExam.sections.map((s) => practiceSubjectBySlug(s.subject)?.name).join(" · ")}
               </dd>
             </div>
           </dl>
@@ -759,7 +759,7 @@ export default function ExamRoom({
           {effectiveExam.sections.length > 1 && (
             <div className="mt-4 flex flex-wrap gap-2" role="tablist" aria-label="Subjects">
               {sectionRanges.map((range, i) => {
-                const subject = subjectBySlug(range.subject);
+                const subject = practiceSubjectBySlug(range.subject);
                 const isFinished = finishedSections.includes(i);
                 const isActive = i === activeSection;
                 // A finished subject is closed; a not-yet-started one
@@ -805,7 +805,7 @@ export default function ExamRoom({
             <div className="card mt-4">
               <h2 className="text-lg font-extrabold tracking-tight text-tg-blue-deep">
                 {finishedSections.length > 0
-                  ? `${subjectBySlug(sectionRanges[finishedSections[finishedSections.length - 1]]?.subject ?? "english")?.name ?? "Subject"} submitted.`
+                  ? `${practiceSubjectBySlug(sectionRanges[finishedSections[finishedSections.length - 1]]?.subject ?? "english")?.name ?? "Subject"} submitted.`
                   : "Choose your next subject"}
               </h2>
               <p className="mt-1 text-sm text-slate-600">
@@ -821,7 +821,7 @@ export default function ExamRoom({
                       onClick={() => goToSection(i)}
                       className="btn btn-primary"
                     >
-                      Start {subjectBySlug(range.subject)?.name ?? range.subject}
+                      Start {practiceSubjectBySlug(range.subject)?.name ?? range.subject}
                     </button>
                   ),
                 )}

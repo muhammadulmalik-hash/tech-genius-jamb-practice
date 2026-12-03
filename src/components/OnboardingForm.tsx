@@ -299,7 +299,7 @@ export default function OnboardingForm({
           </h3>
           <ul className="mt-2 space-y-3 text-sm">
             <li className="flex items-baseline justify-between gap-3">
-              <span className="font-semibold text-slate-700">English Language</span>
+              <span className="font-semibold text-slate-700">Use of English</span>
               <span className="badge badge-ok">
                 <span className="badge-dot" /> Compulsory
               </span>
@@ -332,7 +332,7 @@ export default function OnboardingForm({
             </p>
           ) : (
             <p className="text-sm text-slate-600">
-              Or pick your JAMB subjects manually — English is compulsory, plus any 3 others.
+              Or pick your JAMB subjects manually — Use of English is compulsory, plus any 3 others.
             </p>
           )}
           <div className="mt-4 grid gap-2 sm:grid-cols-2">

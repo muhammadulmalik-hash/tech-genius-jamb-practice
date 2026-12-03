@@ -40,7 +40,7 @@ export default async function MockPage({
         </div>
         <div className="card mt-6">
           <p className="text-sm text-slate-600">
-            English plus any 3 subjects, 180 questions in 2 hours, scored out of 400 — like the
+            Use of English plus any 3 subjects, 180 questions in 2 hours, scored out of 400 — like the
             real JAMB.
           </p>
           <div className="mt-4">

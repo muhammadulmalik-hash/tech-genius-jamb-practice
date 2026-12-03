@@ -31,7 +31,7 @@ export default function MockPicker() {
   return (
     <div>
       <p className="text-sm text-slate-600">
-        <strong className="text-tg-blue-deep">English is compulsory.</strong> Pick any 3 other
+        <strong className="text-tg-blue-deep">Use of English is compulsory.</strong> Pick any 3 other
         subjects for your mock exam.
       </p>
       <div className="mt-4 grid gap-2 sm:grid-cols-2">
@@ -64,7 +64,7 @@ export default function MockPicker() {
         </p>
       )}
       <p className="mt-2 text-xs text-slate-500">
-        180 questions when the bank is full: 60 English, 40 in each of your 3 subjects. Scored
+        180 questions when the bank is full: 60 Use of English, 40 in each of your 3 subjects. Scored
         out of 400, like the real JAMB.
       </p>
     </div>

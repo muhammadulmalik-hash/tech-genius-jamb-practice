@@ -23,6 +23,10 @@
  *
  * The full bank target is 120 English questions and 80 per other
  * subject; every bank is full (11 subjects: English plus 10).
+ * The practice-only novel subject ("Lekki Headmaster") is the
+ * exception: it has ONE set of 100 questions and no batch-2 file,
+ * so a month-2 subscriber falls back to Set 1 for it (see
+ * loadQuestionBank) instead of meeting a missing file.
  */
 
 /** How many complete question sets exist. Batch 1 + Batch 2. */
@@ -42,22 +46,37 @@ export function bankFileName(slug: SubjectSlug, batch: number): string {
   return batch === 1 ? `${slug}.json` : `${slug}-batch${batch}.json`;
 }
 
-/** Load and validate one subject's bank file, from the given set. */
+/** Load and validate one subject's bank file, from the given set.
+ * A subject with no file for a later set yet (the novel has only
+ * Set 1) falls back to Set 1 for that set instead of failing — a
+ * month-2 subscriber opening Lekki Headmaster practice still gets
+ * its 100 questions. A bad set number still throws, and a corrupt
+ * file still throws; only a missing later-set file falls back. */
 export async function loadQuestionBank(
   slug: SubjectSlug,
   batch = 1,
 ): Promise<PracticeQuestion[]> {
   const fileName = bankFileName(slug, batch);
   const file = path.join(BANK_DIR, fileName);
-  const raw = await readFile(file, "utf-8");
-  const parsed: unknown = JSON.parse(raw);
-  if (!Array.isArray(parsed)) throw new Error(`${fileName}: the bank must be a JSON array.`);
-  const questions = parsed as PracticeQuestion[];
-  validateQuestionBank(questions, fileName);
-  return questions;
+  try {
+    const raw = await readFile(file, "utf-8");
+    const parsed: unknown = JSON.parse(raw);
+    if (!Array.isArray(parsed)) throw new Error(`${fileName}: the bank must be a JSON array.`);
+    const questions = parsed as PracticeQuestion[];
+    validateQuestionBank(questions, fileName);
+    return questions;
+  } catch (err) {
+    if (batch > 1 && (err as NodeJS.ErrnoException)?.code === "ENOENT") {
+      return loadQuestionBank(slug, 1);
+    }
+    throw err;
+  }
 }
 
 /** Load and validate every subject's bank file, from the given set.
+ * Only the 11 mock subjects are loaded here — the practice-only
+ * novel is never part of a mock, so the practice page loads its
+ * bank on demand (see loadQuestionBank).
  * The banks are static — they change only when the site is
  * redeployed — so the parsed result is cached in memory after the
  * first load. Without this, every mock and homepage load re-read,

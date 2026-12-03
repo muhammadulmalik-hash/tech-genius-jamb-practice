@@ -48,14 +48,14 @@ export const HOME_SEO: SeoPage = {
 export const MOCK_SEO: SeoPage = {
   title: "JAMB Mock Exam — 180 Questions, 2 Hours | Tech Genius",
   description:
-    "Take a JAMB mock exam: English plus any 3 subjects, 180 questions in 2 hours, scored out of 400 like the real JAMB, with your progress saved.",
+    "Take a JAMB mock exam: Use of English plus any 3 subjects, 180 questions in 2 hours, scored out of 400 like the real JAMB, with your progress saved.",
   path: "/mock",
 };
 
 export const PRACTICE_SEO: SeoPage = {
   title: "JAMB Practice Questions by Subject | Tech Genius",
   description:
-    "Practise JAMB questions by subject — English, Mathematics, Physics, Chemistry, Biology, Economics, Government, Literature, Geography, Principles of Accounts or Statistics — with answers and explanations.",
+    "Practise JAMB questions by subject — Use of English, Mathematics, Physics, Chemistry, Biology, Economics, Government, Literature, Geography, Principles of Accounts or Statistics — with answers and explanations.",
   path: "/practice",
 };
 
@@ -112,22 +112,22 @@ export const FAQ_ITEMS: { question: string; answer: string }[] = [
   {
     question: "What is Tech Genius JAMB Practice?",
     answer:
-      "Tech Genius JAMB Practice is a website for practising for the JAMB UTME. You create an account, pick your course, and then sit full mock exams — English plus any 3 subjects, 180 questions in 2 hours, scored out of 400 like the real JAMB — or practise one subject at a time with answers and explanations.",
+      "Tech Genius JAMB Practice is a website for practising for the JAMB UTME. You create an account, pick your course, and then sit full mock exams — Use of English plus any 3 subjects, 180 questions in 2 hours, scored out of 400 like the real JAMB — or practise one subject at a time with answers and explanations.",
   },
   {
     question: "How does the JAMB mock exam work?",
     answer:
-      "Your JAMB subjects are auto-selected from your course — English plus the 3 subjects in your course's JAMB combination. You get 60 English questions and 40 questions in each of your 3 subjects — 180 questions in total — and 2 hours on the clock. The questions can be shuffled, the timer submits your exam when time runs out, and leaving the page submits it too. Your score shows at once, out of 400, with a breakdown per subject.",
+      "Your JAMB subjects are auto-selected from your course — Use of English plus the 3 subjects in your course's JAMB combination. You get 60 Use of English questions and 40 questions in each of your 3 subjects — 180 questions in total — and 2 hours on the clock. The questions can be shuffled, the timer submits your exam when time runs out, and leaving the page submits it too. Your score shows at once, out of 400, with a breakdown per subject.",
   },
   {
     question: "How is the mock exam scored?",
     answer:
-      "Each subject is scored out of 100, exactly like the real JAMB: English has 60 questions and each other subject has 40, so one correct answer is worth about 1.67 marks in English and 2.5 marks in every other subject. The four subject scores add up to a total out of 400.",
+      "Each subject is scored out of 100, exactly like the real JAMB: Use of English has 60 questions and each other subject has 40, so one correct answer is worth about 1.67 marks in Use of English and 2.5 marks in every other subject. The four subject scores add up to a total out of 400.",
   },
   {
     question: "How do I pick my JAMB subjects?",
     answer:
-      "Pick your aspiring course when you register and your JAMB subjects are auto-selected from the course's JAMB combination — English plus the 3 subjects for that course. We also show you the compulsory O-level subjects for the course. If your course is not listed yet, you pick your subjects manually.",
+      "Pick your aspiring course when you register and your JAMB subjects are auto-selected from the course's JAMB combination — Use of English plus the 3 subjects for that course. We also show you the compulsory O-level subjects for the course. If your course is not listed yet, you pick your subjects manually.",
   },
   {
     question: "What happens if I close the mock exam page?",

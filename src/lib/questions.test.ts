@@ -74,4 +74,15 @@ describe("question sets (batches)", () => {
     await expect(loadQuestionBank("english", 0)).rejects.toThrow("Unknown question set 0");
     await expect(loadAllBanks(99)).rejects.toThrow("Unknown question set 99");
   });
+
+  it("a subject with no batch-2 file falls back to batch 1", async () => {
+    // Lekki Headmaster has one set only, so a month-2 subscriber
+    // gets the same 100 questions instead of an error.
+    const batch1 = await loadQuestionBank("lekki-headmaster", 1);
+    const batch2 = await loadQuestionBank("lekki-headmaster", 2);
+    expect(batch2).toHaveLength(100);
+    expect(batch2.map((q) => q.id)).toEqual(batch1.map((q) => q.id));
+    // The fallback is only for a missing later-set file: a bad set
+    // number still throws (see the test above).
+  });
 });

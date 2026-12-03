@@ -4,7 +4,7 @@ import { useState } from "react";
 import Link from "next/link";
 import { directionFor } from "@/lib/rtl";
 import { MISTAKES_STORAGE_KEY, type StoredMistakes } from "@/lib/mistakes";
-import { subjectBySlug } from "@/lib/jamb";
+import { practiceSubjectBySlug } from "@/lib/jamb";
 
 /**
  * Retry your mistakes — a review room, not a new attempt.
@@ -99,7 +99,7 @@ export default function MistakesRoom() {
   }
 
   const q = stored.questions[index];
-  const subject = subjectBySlug(q.subject);
+  const subject = practiceSubjectBySlug(q.subject);
   const answered = chosen !== null;
   const isCorrect = answered && chosen === q.answer;
 
