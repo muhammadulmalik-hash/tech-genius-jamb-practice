@@ -8,19 +8,6 @@ export default function SignInForm() {
   const router = useRouter();
   const searchParams = useSearchParams();
   const next = searchParams.get("next") ?? "/account";
-  // A Google sign-in that came back here carries its reason in
-  // ?error= — show it in plain words, next to the form's own errors.
-  const googleErrorMessages: Record<string, string> = {
-    "google-unavailable": "Google sign-in is not set up yet — sign in with your email instead.",
-    "google-cancelled": "Google sign-in was cancelled — sign in with your email instead.",
-    "google-state": "That Google sign-in did not finish safely. Please try again.",
-    "google-failed": "Google sign-in did not work. Check your connection and try again.",
-    "google-unverified":
-      "That Google account's email is not verified — verify it with Google first, or sign in with your email.",
-    "too-many-attempts": "Too many Google sign-in attempts. Try again in a few minutes.",
-    unavailable: "Account storage is not set up yet.",
-  };
-  const googleError = googleErrorMessages[searchParams.get("error") ?? ""] ?? "";
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [error, setError] = useState("");
@@ -109,11 +96,6 @@ export default function SignInForm() {
           className="field"
         />
       </label>
-      {googleError && !error && (
-        <p className="alert alert-error mt-4" role="alert">
-          {googleError}
-        </p>
-      )}
       {error && (
         <p className="alert alert-error mt-4" role="alert">
           {error}

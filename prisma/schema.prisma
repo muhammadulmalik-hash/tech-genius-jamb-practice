@@ -18,10 +18,8 @@ datasource db {
 }
 
 /// A student account: email + password (scrypt hash, see
-/// src/lib/auth.ts), or Google sign-in (see src/lib/googleAuth.ts),
-/// or both — a Google sign-in links to the same email account
-/// instead of creating a second one. A Google-only account has
-/// no password (passwordHash null) and is verified by Google.
+/// src/lib/auth.ts). Every account has a password — sign-in is
+/// email + password only.
 /// The aspiration profile — course and the JAMB
 /// subjects to practise — is set in onboarding from
 /// data/courses.json, or picked manually.
@@ -32,11 +30,7 @@ model User {
   id            String   @id @default(cuid())
   email         String   @unique
   name          String
-  passwordHash  String?
-  /// Google's "sub" for this student — null until they sign in
-  /// with Google. Unique so one Google account links to at most
-  /// one student account.
-  googleId      String?  @unique
+  passwordHash  String
   emailVerified Boolean  @default(false)
   course        String?
   /// JAMB subject slugs to practise, e.g. ["english","biology",
