@@ -7,6 +7,7 @@ import {
   formatDuration,
   FREE_ANSWERS,
   isPracticeOnlySubject,
+  LEKKI_STORY_PATH,
   MOCK_DURATION_MIN,
   MOCK_QUESTION_COUNT,
   MOCK_TOTAL_SCORE,
@@ -23,6 +24,7 @@ import {
   scoreSubject,
   SUBJECTS,
   subjectBySlug,
+  storyPathForSubject,
   validateQuestion,
   validateQuestionBank,
   type AssembledExam,
@@ -157,6 +159,14 @@ describe("practice-only subject: Lekki Headmaster", () => {
     expect(exam.title).toBe("Lekki Headmaster Practice");
     expect(exam.questions).toHaveLength(10);
     expect(exam.questions.every((q) => q.subject === "lekki-headmaster")).toBe(true);
+  });
+
+  it("has a story page only for the novel — the picker links there, other subjects start at once", () => {
+    expect(LEKKI_STORY_PATH).toBe("/practice/lekki-headmaster/story");
+    expect(storyPathForSubject("lekki-headmaster")).toBe(LEKKI_STORY_PATH);
+    expect(storyPathForSubject("physics")).toBeNull();
+    expect(storyPathForSubject("english")).toBeNull();
+    expect(storyPathForSubject("literature")).toBeNull();
   });
 });
 

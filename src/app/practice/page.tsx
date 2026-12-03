@@ -4,7 +4,7 @@ import ExamRoom from "@/components/ExamRoom";
 import LockedLink from "@/components/LockedLink";
 import PracticeCountPicker from "@/components/PracticeCountPicker";
 import { PRACTICE_SEO, pageMetadata } from "@/lib/seo";
-import { PRACTICE_SUBJECTS, assemblePractice, practiceSubjectBySlug, type SubjectSlug } from "@/lib/jamb";
+import { PRACTICE_SUBJECTS, assemblePractice, practiceSubjectBySlug, storyPathForSubject, type SubjectSlug } from "@/lib/jamb";
 import { loadQuestionBank } from "@/lib/questions";
 import { requireUser } from "@/lib/gating";
 import { hasActiveSubscription, getQuestionBatch } from "@/lib/subscription";
@@ -52,16 +52,28 @@ export default async function PracticePage({
           with answers and explanations. Nothing is saved anywhere.
         </p>
         <div className="mt-6 grid gap-3 sm:grid-cols-2">
-          {PRACTICE_SUBJECTS.map((s) => (
-            <div key={s.slug} className="card">
-              <p className="font-bold text-tg-blue-deep">{s.name}</p>
-              <div className="mt-3 flex flex-wrap gap-2">
-                <Link href={`/practice?subject=${s.slug}`} className="btn btn-primary btn-sm">
-                  Practise
-                </Link>
+          {PRACTICE_SUBJECTS.map((s) => {
+            // The novel opens its story page first — students read
+            // the story, then start the questions from there. Every
+            // other subject starts its session straight away.
+            const storyPath = storyPathForSubject(s.slug);
+            return (
+              <div key={s.slug} className="card">
+                <p className="font-bold text-tg-blue-deep">{s.name}</p>
+                <div className="mt-3 flex flex-wrap gap-2">
+                  {storyPath ? (
+                    <Link href={storyPath} className="btn btn-primary btn-sm">
+                      Read the story
+                    </Link>
+                  ) : (
+                    <Link href={`/practice?subject=${s.slug}`} className="btn btn-primary btn-sm">
+                      Practise
+                    </Link>
+                  )}
+                </div>
               </div>
-            </div>
-          ))}
+            );
+          })}
         </div>
       </div>
     );
@@ -77,11 +89,22 @@ export default async function PracticePage({
   const chosenCount =
     Number.isInteger(rawCount) && rawCount >= 1 && rawCount <= bank.length ? rawCount : null;
   if (chosenCount === null) {
+    // The novel's questions follow its story: offer the story
+    // first here too, for a student who arrived by the direct
+    // /practice?subject=lekki-headmaster link.
+    const storyPath = storyPathForSubject(subject.slug);
     return (
       <div>
         <div className="page-heading-panel">
           <h1 className="page-title">{subject.name} practice</h1>
         </div>
+        {storyPath && (
+          <p className="mt-4 text-sm">
+            <Link href={storyPath} className="font-bold text-tg-blue underline">
+              Read the story first &rarr;
+            </Link>
+          </p>
+        )}
         <div className="card mt-6">
           <PracticeCountPicker
             subjectSlug={subject.slug as SubjectSlug}

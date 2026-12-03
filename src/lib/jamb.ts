@@ -91,6 +91,20 @@ export function isPracticeOnlySubject(slug: string): boolean {
   return PRACTICE_ONLY_SUBJECTS.some((s) => s.slug === slug);
 }
 
+/** The story page for the Lekki Headmaster novel: students read
+ * the retelling there before answering its questions. Only the
+ * novel has a story page — every other practice subject starts
+ * its session straight from the picker. */
+export const LEKKI_STORY_PATH = "/practice/lekki-headmaster/story";
+
+/** The story page for a subject, or null when the subject has
+ * none. Kept explicit (not "every practice-only subject") so a
+ * future practice-only subject does not silently gain a story
+ * link it has no content for. */
+export function storyPathForSubject(slug: string): string | null {
+  return slug === "lekki-headmaster" ? LEKKI_STORY_PATH : null;
+}
+
 /** A full JAMB mock: English + exactly 3 other subjects. */
 export const MOCK_SUBJECT_COUNT = 3;
 /** Questions in a full mock: 60 English + 3 x 40. */
