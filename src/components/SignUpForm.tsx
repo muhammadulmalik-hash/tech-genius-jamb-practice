@@ -86,8 +86,8 @@ export default function SignUpForm() {
         />
       </label>
       <p className="mt-2 text-xs text-slate-500">
-        Your password must be at least 12 characters, and not a common one. It is stored as a
-        secure hash, never in plain text. We will send a code to your email to confirm it.
+        Your password must be at least 12 characters, and not a common one. We will send a code
+        to your email to confirm it.
       </p>
       {error && (
         <p className="alert alert-error mt-4" role="alert">
