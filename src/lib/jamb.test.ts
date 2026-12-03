@@ -104,7 +104,7 @@ describe("subjects", () => {
 });
 
 describe("practice-only subject: Lekki Headmaster", () => {
-  it("lists the novel after the 11 JAMB subjects, for practice only", () => {
+  it("lists the novel right after Use of English, for practice only", () => {
     expect(PRACTICE_ONLY_SUBJECTS.map((s) => s.slug)).toEqual(["lekki-headmaster"]);
     const novel = PRACTICE_ONLY_SUBJECTS[0];
     expect(novel.name).toBe("Lekki Headmaster");
@@ -112,8 +112,9 @@ describe("practice-only subject: Lekki Headmaster", () => {
     expect(novel.mockCount).toBe(0);
     expect(novel.bankTarget).toBe(100);
     expect(PRACTICE_SUBJECTS.map((s) => s.slug)).toEqual([
-      ...SUBJECTS.map((s) => s.slug),
+      "english",
       "lekki-headmaster",
+      ...SUBJECTS.slice(1).map((s) => s.slug),
     ]);
   });
 

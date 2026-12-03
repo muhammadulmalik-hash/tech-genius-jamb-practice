@@ -78,8 +78,14 @@ export const PRACTICE_ONLY_SUBJECTS: Subject[] = [
   { slug: "lekki-headmaster", name: "Lekki Headmaster", mockCount: 0, bankTarget: 100 },
 ];
 
-/** Every subject a student may practise: the 11 JAMB subjects plus the practice-only ones. */
-export const PRACTICE_SUBJECTS: Subject[] = [...SUBJECTS, ...PRACTICE_ONLY_SUBJECTS];
+/** Every subject a student may practise, in picker order: Use of
+ * English first, then the practice-only subjects (the novel sits
+ * right after English), then the other JAMB subjects. */
+export const PRACTICE_SUBJECTS: Subject[] = [
+  SUBJECTS[0],
+  ...PRACTICE_ONLY_SUBJECTS,
+  ...SUBJECTS.slice(1),
+];
 
 /** Look a subject up for practice — includes practice-only subjects. */
 export function practiceSubjectBySlug(slug: string): Subject | undefined {
