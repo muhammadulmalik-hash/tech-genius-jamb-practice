@@ -24,8 +24,9 @@ export default async function MockPage({
   const subscribed = await hasActiveSubscription(user.id);
   const params = await searchParams;
   // The student's question set, from their subscription history:
-  // Set 1 in the first month of subscription, Set 2 from the
-  // second month on, automatically — there is no button anywhere.
+  // the sets rotate continuously, one per subscription month —
+  // Set 1 in month 1, Set 2 in month 2, Set 1 again in month 3,
+  // and so on, automatically — there is no button anywhere.
   const batch = await getQuestionBatch(user.id);
   const banks = await loadAllBanks(batch);
 
