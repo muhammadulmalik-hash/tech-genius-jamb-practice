@@ -44,8 +44,11 @@ export async function hashPassword(password: string): Promise<string> {
   return `scrypt$${salt.toString("hex")}$${derived.toString("hex")}`;
 }
 
-/** True only when the password matches the stored hash. */
-export async function verifyPassword(password: string, stored: string): Promise<boolean> {
+/** True only when the password matches the stored hash. A null
+ * hash (a Google-only account) never matches — there is no
+ * password to check against. */
+export async function verifyPassword(password: string, stored: string | null): Promise<boolean> {
+  if (!stored) return false;
   const parts = stored.split("$");
   if (parts.length !== 3 || parts[0] !== "scrypt") return false;
   const [, saltHex, hashHex] = parts;

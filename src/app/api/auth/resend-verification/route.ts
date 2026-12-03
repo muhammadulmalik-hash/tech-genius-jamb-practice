@@ -19,12 +19,16 @@ function unavailable() {
 }
 
 /**
- * Send a fresh verification code. The answer is always the same
- * — "If an account exists for that email, a new code was sent" —
- * whether or not the email exists or is already verified, so the
- * response never reveals which emails have accounts. At most 10
- * requests per hour from one address, and a fresh code cannot be
- * asked for within a minute of the last one.
+ * Send a fresh verification code. The answer is always the same —
+ * "Check your inbox for a new code." — whether or not the email
+ * has an account, so the response never reveals which emails have
+ * accounts. The wording is direct (no "if an account exists")
+ * because the only callers are the verify page and the sign-in
+ * page, where the account is already known to exist — the student
+ * just created it, or just signed in with the right password.
+ * That hedging belongs only on the forgot-password request.
+ * At most 10 requests per hour from one address, and a fresh code
+ * cannot be asked for within a minute of the last one.
  */
 export async function POST(request: Request) {
   if (!prisma) return unavailable();
@@ -57,6 +61,6 @@ export async function POST(request: Request) {
   }
   return NextResponse.json({
     ok: true,
-    message: "If an account exists for that email, a new code was sent.",
+    message: "Check your inbox for a new code.",
   });
 }

@@ -68,7 +68,9 @@ export default async function AccountPage() {
         </dl>
         <div className="mt-4 flex flex-wrap gap-3">
           <Link href="/onboarding" className="btn btn-secondary">
-            Change course &amp; subjects
+            {user.course && user.jambSubjects.length > 0
+              ? "Change course & subjects"
+              : "Select course & subjects"}
           </Link>
           <SignOutButton />
         </div>

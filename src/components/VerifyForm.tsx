@@ -132,6 +132,9 @@ export default function VerifyForm() {
           {resending ? "Sending…" : "Send a new code"}
         </button>
       </p>
+      <p className="mt-2 text-sm text-slate-600">
+        Not in your inbox? Check your spam or junk folder — the code sometimes lands there.
+      </p>
     </div>
   );
 }

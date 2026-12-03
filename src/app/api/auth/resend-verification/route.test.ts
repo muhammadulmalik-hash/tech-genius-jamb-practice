@@ -48,7 +48,7 @@ function post(body: unknown, ip = "203.0.113.7") {
   );
 }
 
-const GENERIC = "If an account exists for that email, a new code was sent.";
+const GENERIC = "Check your inbox for a new code.";
 
 describe("POST /api/auth/resend-verification", () => {
   beforeEach(() => {
