@@ -5,19 +5,12 @@ import MockPicker from "@/components/MockPicker";
 import FaqAccordion from "@/components/FaqAccordion";
 import { HOME_SEO, faqJsonLd, pageMetadata, softwareApplicationJsonLd } from "@/lib/seo";
 import { SUBJECTS } from "@/lib/jamb";
-import { loadAllBanks } from "@/lib/questions";
 import { getCurrentUser } from "@/lib/auth";
 
 export const metadata: Metadata = pageMetadata(HOME_SEO);
 
 export default async function HomePage() {
   const user = await getCurrentUser();
-  const banks = await loadAllBanks();
-  // How many questions are ready in each subject's bank — shown
-  // on the picker and the practice cards, never hidden.
-  const bankCounts: Record<string, number> = Object.fromEntries(
-    Object.entries(banks).map(([slug, bank]) => [slug, bank.length]),
-  );
 
   return (
     <div>
@@ -56,7 +49,7 @@ export default async function HomePage() {
         <p className="eyebrow">Mock exam</p>
         <h2 className="section-title mt-1">Sit a full JAMB mock — 180 questions, 2 hours</h2>
         <div className="mt-4">
-          <MockPicker bankCounts={bankCounts} />
+          <MockPicker />
         </div>
       </section>
 
@@ -73,7 +66,7 @@ export default async function HomePage() {
             >
               <p className="font-bold text-tg-blue-deep">{subject.name}</p>
               <p className="mt-1 text-sm text-slate-600">
-                {bankCounts[subject.slug] ?? 0} practice questions ready.
+                Practise with answers and explanations.
               </p>
               <p className="mt-2 text-sm font-bold text-tg-blue">Practise →</p>
             </Link>

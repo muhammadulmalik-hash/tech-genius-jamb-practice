@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import ExamRoom from "@/components/ExamRoom";
 import LockedLink from "@/components/LockedLink";
+import PracticeCountPicker from "@/components/PracticeCountPicker";
 import { PRACTICE_SEO, pageMetadata } from "@/lib/seo";
 import { SUBJECTS, assemblePractice, subjectBySlug, type SubjectSlug } from "@/lib/jamb";
 import { loadQuestionBank } from "@/lib/questions";
@@ -13,15 +14,17 @@ export const metadata: Metadata = pageMetadata(PRACTICE_SEO);
 
 /**
  * Practice by subject: untimed by default, with a timed option
- * (1 minute per question). Practice is never auto-submitted for
- * leaving the page — that rule is for the timed mock only.
- * A session uses at most two-thirds of the subject's bank, so
- * there are always fresh questions left for next time.
+ * (2 minutes for every 3 questions). Practice is never
+ * auto-submitted for leaving the page — that rule is for the
+ * timed mock only. After picking a subject the student chooses
+ * how many questions to attempt, from 1 up to everything the
+ * subject has (see components/PracticeCountPicker); a session
+ * uses the whole bank unless they pick fewer.
  */
 export default async function PracticePage({
   searchParams,
 }: {
-  searchParams: Promise<{ subject?: string; timed?: string }>;
+  searchParams: Promise<{ subject?: string; timed?: string; count?: string }>;
 }) {
   const params = await searchParams;
   // The test starts free: only an account is needed. Whether the
@@ -41,7 +44,7 @@ export default async function PracticePage({
         </div>
         <p className="mt-4 max-w-2xl text-sm leading-relaxed text-slate-600">
           Pick a subject and practise with answers and explanations. Untimed by default, or timed
-          at 1 minute per question. Nothing is saved anywhere.
+          at 2 minutes for every 3 questions. Nothing is saved anywhere.
         </p>
         <div className="mt-6 grid gap-3 sm:grid-cols-2">
           {SUBJECTS.map((s) => (
@@ -67,25 +70,58 @@ export default async function PracticePage({
 
   const bank = await loadQuestionBank(subject.slug as SubjectSlug);
   const timed = params.timed === "1";
+  // How many questions the student chose to attempt (see
+  // components/PracticeCountPicker). No count yet — show the
+  // picker instead of starting: the student picks the number
+  // first, then starts.
+  const rawCount = Number(params.count);
+  const chosenCount =
+    Number.isInteger(rawCount) && rawCount >= 1 && rawCount <= bank.length ? rawCount : null;
+  if (chosenCount === null) {
+    return (
+      <div>
+        <div className="page-heading-panel">
+          <h1 className="page-title">{subject.name} practice</h1>
+        </div>
+        <div className="card mt-6">
+          <PracticeCountPicker
+            subjectSlug={subject.slug as SubjectSlug}
+            subjectName={subject.name}
+            total={bank.length}
+            initialTimed={timed}
+          />
+        </div>
+        <p className="mt-4 text-center text-xs text-slate-500">
+          <Link href="/practice" className="font-bold text-tg-blue underline">
+            Choose another subject
+          </Link>
+        </p>
+      </div>
+    );
+  }
   // The questions are always mixed up — every student gets a
   // different order. There is no shuffle switch anywhere.
   const shuffle = true;
   const exam = assemblePractice(subject.slug as SubjectSlug, bank, {
+    count: chosenCount,
     timed,
     shuffle,
   });
-  // The identity of this test: the same subject, timing and shuffle
-  // pick up the same saved session, so a student who leaves to pay
-  // and comes back resumes this exact session.
-  const sessionKey = `practice:${subject.slug}:timed=${timed ? 1 : 0}:shuffle=${shuffle ? 1 : 0}`;
+  // The identity of this test: the same subject, question count,
+  // timing and shuffle pick up the same saved session, so a
+  // student who leaves to pay and comes back resumes this exact
+  // session.
+  const sessionKey = `practice:${subject.slug}:count=${chosenCount}:timed=${timed ? 1 : 0}:shuffle=${shuffle ? 1 : 0}`;
 
   return (
     <div>
       <p className="alert alert-info mb-4">
         {subject.name} practice — {exam.questions.length} question
         {exam.questions.length === 1 ? "" : "s"}
-        {timed ? ", timed at 1 minute per question" : ", untimed"}. Your answers are marked when
-        you submit, with an explanation for each question.
+        {timed
+          ? `, timed — ${exam.durationMin} minutes (2 minutes for every 3 questions)`
+          : ", untimed"}
+        . Your answers are marked when you submit, with an explanation for each question.
       </p>
       <ExamRoom
         exam={exam}

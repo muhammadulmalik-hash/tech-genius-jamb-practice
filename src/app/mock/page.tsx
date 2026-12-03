@@ -24,11 +24,6 @@ export default async function MockPage({
   const subscribed = await hasActiveSubscription(user.id);
   const params = await searchParams;
   const banks = await loadAllBanks();
-  // How many questions are ready in each subject's bank — shown
-  // on the picker, never hidden.
-  const bankCounts: Record<string, number> = Object.fromEntries(
-    Object.entries(banks).map(([slug, bank]) => [slug, bank.length]),
-  );
 
   // ?pick=1 shows the subject picker even when the student already
   // has subjects saved (the "choose different subjects" link).
@@ -44,7 +39,7 @@ export default async function MockPage({
             real JAMB.
           </p>
           <div className="mt-4">
-            <MockPicker bankCounts={bankCounts} />
+            <MockPicker />
           </div>
         </div>
       </div>
@@ -101,7 +96,7 @@ export default async function MockPage({
             subject below for this mock.
           </p>
           <div className="mt-4">
-            <MockPicker bankCounts={bankCounts} />
+            <MockPicker />
           </div>
         </div>
       </div>

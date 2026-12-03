@@ -9,10 +9,9 @@ import { SUBJECTS } from "@/lib/jamb";
  * exactly 3 of the other 10 subjects and starts. The questions are
  * always mixed up — every student gets a different order. The choice
  * travels in the address (/mock?subjects=...), so it can be shared
- * and bookmarked. `bankCounts` shows how many questions are ready
- * in each subject's bank — the count is shown, never hidden.
+ * and bookmarked.
  */
-export default function MockPicker({ bankCounts }: { bankCounts?: Record<string, number> }) {
+export default function MockPicker() {
   const choices = SUBJECTS.filter((s) => s.slug !== "english");
   const [picked, setPicked] = useState<string[]>(["mathematics", "physics", "chemistry"]);
 
@@ -38,7 +37,6 @@ export default function MockPicker({ bankCounts }: { bankCounts?: Record<string,
       <div className="mt-4 grid gap-2 sm:grid-cols-2">
         {choices.map((subject) => {
           const on = picked.includes(subject.slug);
-          const count = bankCounts?.[subject.slug];
           return (
             <button
               key={subject.slug}
@@ -52,11 +50,6 @@ export default function MockPicker({ bankCounts }: { bankCounts?: Record<string,
               }`}
             >
               <span>{subject.name}</span>
-              {typeof count === "number" && (
-                <span className="text-sm font-semibold text-slate-500">
-                  {count} questions ready
-                </span>
-              )}
             </button>
           );
         })}

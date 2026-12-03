@@ -12,6 +12,7 @@ import {
   paywallReached,
   pickBalancedQuestions,
   pickQuestions,
+  practiceDurationMin,
   questionDisplayOrder,
   questionNavigator,
   scoreExam,
@@ -380,39 +381,57 @@ describe("assembleMockAvailable", () => {
   });
 });
 
+describe("practiceDurationMin", () => {
+  it("gives 2 minutes for every 3 questions", () => {
+    expect(practiceDurationMin(3)).toBe(2);
+    expect(practiceDurationMin(6)).toBe(4);
+    expect(practiceDurationMin(10)).toBe(6);
+  });
+
+  it("gives 186 minutes for a 280-question session and 213 for 320", () => {
+    expect(practiceDurationMin(280)).toBe(186);
+    expect(practiceDurationMin(320)).toBe(213);
+  });
+
+  it("never gives less than 1 minute", () => {
+    expect(practiceDurationMin(1)).toBe(1);
+    expect(practiceDurationMin(2)).toBe(1);
+  });
+});
+
 describe("assemblePractice", () => {
-  it("uses at most two-thirds of the bank by default, untimed", () => {
+  it("uses the whole bank by default, untimed", () => {
     const exam = assemblePractice("physics", makeBank("phy", 5), {});
-    expect(exam.questions.length).toBe(3);
+    expect(exam.questions.length).toBe(5);
     expect(exam.durationMin).toBeNull();
     expect(exam.mode).toBe("practice");
   });
 
-  it("caps a 280-question bank at 186, timed at 186 minutes", () => {
+  it("uses all 280 questions of a full bank, timed at 186 minutes", () => {
     const exam = assemblePractice("physics", makeBank("phy", 280), { timed: true });
-    expect(exam.questions.length).toBe(186);
+    expect(exam.questions.length).toBe(280);
     expect(exam.durationMin).toBe(186);
   });
 
-  it("caps a 320-question bank at 213", () => {
+  it("uses all 320 questions of the English bank", () => {
     const exam = assemblePractice("english", makeBank("eng", 320), {});
-    expect(exam.questions.length).toBe(213);
+    expect(exam.questions.length).toBe(320);
   });
 
-  it("caps a requested count above two-thirds of the bank", () => {
-    const exam = assemblePractice("physics", makeBank("phy", 10), { count: 9 });
-    expect(exam.questions.length).toBe(6);
+  it("uses the count the student chose, up to the whole bank", () => {
+    expect(assemblePractice("physics", makeBank("phy", 10), { count: 9 }).questions.length).toBe(9);
+    expect(assemblePractice("physics", makeBank("phy", 10), { count: 50 }).questions.length).toBe(10);
   });
 
   it("still gives a session from a tiny bank", () => {
     expect(assemblePractice("physics", makeBank("phy", 1), {}).questions.length).toBe(1);
-    expect(assemblePractice("physics", makeBank("phy", 2), {}).questions.length).toBe(1);
+    expect(assemblePractice("physics", makeBank("phy", 2), {}).questions.length).toBe(2);
   });
 
-  it("caps at the requested count and times at 1 minute per question", () => {
+  it("times a chosen count at 2 minutes for every 3 questions", () => {
     const exam = assemblePractice("physics", makeBank("phy", 10), { count: 4, timed: true });
     expect(exam.questions.length).toBe(4);
-    expect(exam.durationMin).toBe(4);
+    expect(exam.durationMin).toBe(2);
   });
 });
 
