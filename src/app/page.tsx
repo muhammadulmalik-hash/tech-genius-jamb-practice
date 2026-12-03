@@ -5,16 +5,11 @@ import MockPicker from "@/components/MockPicker";
 import FaqAccordion from "@/components/FaqAccordion";
 import { HOME_SEO, faqJsonLd, pageMetadata, softwareApplicationJsonLd } from "@/lib/seo";
 import { SUBJECTS } from "@/lib/jamb";
-import { loadAllBanks } from "@/lib/questions";
 import { getCurrentUser } from "@/lib/auth";
 
 export const metadata: Metadata = pageMetadata(HOME_SEO);
 
 export default async function HomePage() {
-  const banks = await loadAllBanks();
-  const bankCounts: Record<string, number> = Object.fromEntries(
-    SUBJECTS.map((s) => [s.slug, banks[s.slug].length]),
-  );
   const user = await getCurrentUser();
 
   return (
@@ -54,7 +49,7 @@ export default async function HomePage() {
         <p className="eyebrow">Mock exam</p>
         <h2 className="section-title mt-1">Sit a full JAMB mock — 180 questions, 2 hours</h2>
         <div className="mt-4">
-          <MockPicker bankCounts={bankCounts} />
+          <MockPicker />
         </div>
       </section>
 
@@ -71,8 +66,7 @@ export default async function HomePage() {
             >
               <p className="font-bold text-tg-blue-deep">{subject.name}</p>
               <p className="mt-1 text-sm text-slate-600">
-                {bankCounts[subject.slug]} practice question
-                {bankCounts[subject.slug] === 1 ? "" : "s"} ready
+                Practise with answers and explanations.
               </p>
               <p className="mt-2 text-sm font-bold text-tg-blue">Practise →</p>
             </Link>

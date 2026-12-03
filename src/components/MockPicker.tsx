@@ -11,7 +11,7 @@ import { SUBJECTS } from "@/lib/jamb";
  * travels in the address (/mock?subjects=...), so it can be shared
  * and bookmarked.
  */
-export default function MockPicker({ bankCounts }: { bankCounts: Record<string, number> }) {
+export default function MockPicker() {
   const choices = SUBJECTS.filter((s) => s.slug !== "english");
   const [picked, setPicked] = useState<string[]>(["mathematics", "physics", "chemistry"]);
 
@@ -37,7 +37,6 @@ export default function MockPicker({ bankCounts }: { bankCounts: Record<string, 
       <div className="mt-4 grid gap-2 sm:grid-cols-2">
         {choices.map((subject) => {
           const on = picked.includes(subject.slug);
-          const count = bankCounts[subject.slug] ?? 0;
           return (
             <button
               key={subject.slug}
@@ -51,9 +50,6 @@ export default function MockPicker({ bankCounts }: { bankCounts: Record<string, 
               }`}
             >
               <span>{subject.name}</span>
-              <span className="text-xs font-semibold text-slate-500">
-                {count} question{count === 1 ? "" : "s"} ready
-              </span>
             </button>
           );
         })}

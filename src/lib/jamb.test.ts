@@ -381,11 +381,32 @@ describe("assembleMockAvailable", () => {
 });
 
 describe("assemblePractice", () => {
-  it("uses the whole bank by default, untimed", () => {
+  it("uses at most two-thirds of the bank by default, untimed", () => {
     const exam = assemblePractice("physics", makeBank("phy", 5), {});
-    expect(exam.questions.length).toBe(5);
+    expect(exam.questions.length).toBe(3);
     expect(exam.durationMin).toBeNull();
     expect(exam.mode).toBe("practice");
+  });
+
+  it("caps a 280-question bank at 186, timed at 186 minutes", () => {
+    const exam = assemblePractice("physics", makeBank("phy", 280), { timed: true });
+    expect(exam.questions.length).toBe(186);
+    expect(exam.durationMin).toBe(186);
+  });
+
+  it("caps a 320-question bank at 213", () => {
+    const exam = assemblePractice("english", makeBank("eng", 320), {});
+    expect(exam.questions.length).toBe(213);
+  });
+
+  it("caps a requested count above two-thirds of the bank", () => {
+    const exam = assemblePractice("physics", makeBank("phy", 10), { count: 9 });
+    expect(exam.questions.length).toBe(6);
+  });
+
+  it("still gives a session from a tiny bank", () => {
+    expect(assemblePractice("physics", makeBank("phy", 1), {}).questions.length).toBe(1);
+    expect(assemblePractice("physics", makeBank("phy", 2), {}).questions.length).toBe(1);
   });
 
   it("caps at the requested count and times at 1 minute per question", () => {

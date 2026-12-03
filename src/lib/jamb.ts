@@ -369,11 +369,23 @@ export function assembleMockAvailable(
 }
 
 /**
- * Assemble a single-subject practice session: up to
- * `count` questions from that subject's bank (fewer when the
- * bank is still small — the seed banks hold 5 each). Timed
- * practice runs 1 minute per question; untimed practice has no
- * timer. Practice is never auto-submitted for leaving the page.
+ * The most questions one practice session may use from a subject's
+ * bank: two-thirds of the bank, so a session never shows the whole
+ * bank at once and a timed session never runs as long as the full
+ * bank would take (1 minute per question). At least 1, so a tiny
+ * bank still gives a session.
+ */
+export function maxPracticeQuestions(bankLength: number): number {
+  return Math.max(1, Math.floor((bankLength * 2) / 3));
+}
+
+/**
+ * Assemble a single-subject practice session: up to two-thirds of
+ * that subject's bank — never the whole bank, so a session always
+ * leaves fresh questions for next time and a timed session stays
+ * well under the full bank's minutes. Timed practice runs 1 minute
+ * per question; untimed practice has no timer. Practice is never
+ * auto-submitted for leaving the page.
  */
 export function assemblePractice(
   slug: SubjectSlug,
@@ -384,7 +396,8 @@ export function assemblePractice(
   const subject = subjectBySlug(slug);
   if (!subject) throw new Error(`Unknown subject: ${slug}.`);
   if (!bank || bank.length === 0) throw new Error(`No question bank loaded for ${subject.name}.`);
-  const count = Math.min(options.count ?? bank.length, bank.length);
+  const max = maxPracticeQuestions(bank.length);
+  const count = Math.min(options.count ?? max, max);
   const questions = pickBalancedQuestions(bank, count, options.shuffle ?? false, random).map(
     (q) => ({
       ...q,

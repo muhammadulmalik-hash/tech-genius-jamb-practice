@@ -14,7 +14,8 @@ export const metadata: Metadata = pageMetadata(PRACTICE_SEO);
  * Practice by subject: untimed by default, with a timed option
  * (1 minute per question). Practice is never auto-submitted for
  * leaving the page — that rule is for the timed mock only.
- * The session uses every question in the subject's bank so far.
+ * A session uses at most two-thirds of the subject's bank, so
+ * there are always fresh questions left for next time.
  */
 export default async function PracticePage({
   searchParams,
