@@ -16,7 +16,7 @@ describe("LockedLink", () => {
     container = document.createElement("div");
     document.body.appendChild(container);
     root = createRoot(container);
-    setExamActive(false);
+    setExamActive(null);
   });
 
   afterEach(async () => {
@@ -24,7 +24,7 @@ describe("LockedLink", () => {
       root.unmount();
     });
     container.remove();
-    setExamActive(false);
+    setExamActive(null);
   });
 
   async function render() {
@@ -47,7 +47,7 @@ describe("LockedLink", () => {
 
   it("renders plain text, not a link, while an exam is on", async () => {
     await act(async () => {
-      setExamActive(true);
+      setExamActive("mock");
     });
     await render();
     expect(container.querySelector("a")).toBeNull();
@@ -61,13 +61,13 @@ describe("LockedLink", () => {
     expect(container.querySelector("a")).not.toBeNull();
 
     await act(async () => {
-      setExamActive(true);
+      setExamActive("mock");
     });
     expect(container.querySelector("a")).toBeNull();
     expect(container.querySelector('span[aria-disabled="true"]')).not.toBeNull();
 
     await act(async () => {
-      setExamActive(false);
+      setExamActive(null);
     });
     expect(container.querySelector("a")).not.toBeNull();
   });

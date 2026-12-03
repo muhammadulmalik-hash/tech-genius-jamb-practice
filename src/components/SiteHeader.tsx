@@ -3,27 +3,30 @@
 import { useEffect, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { isExamActive, subscribeExamActive } from "@/lib/examLock";
+import { getExamKind, isExamActive, subscribeExamActive, subscribeExamKind, type ExamKind } from "@/lib/examLock";
 
 const linkClass =
   "rounded-full px-3.5 py-2 text-sm font-semibold text-tg-blue-deep transition-colors hover:bg-tg-mist";
 const disabledClass = "rounded-full px-3.5 py-2 text-sm font-semibold text-slate-400";
 
 /**
- * Site header. While a student is taking a mock exam, the exam room
- * sets the exam-active flag (see examLock), and this header locks
- * its navigation: the logo and the page links become plain text, and
- * a "Mock exam in progress" note is shown instead. The student
- * cannot open another page mid-exam. As soon as the exam ends, the
- * flag clears and the links come back.
+ * Site header. While a student is taking a test — a mock exam or a
+ * practice session — the exam room sets the exam-active flag (see
+ * examLock), and this header locks its navigation: the logo and the
+ * page links become plain text, and a note naming the test in
+ * progress is shown instead. The student cannot open another page
+ * mid-test. As soon as the test ends, the flag clears and the links
+ * come back.
  */
 export default function SiteHeader({ signedIn }: { signedIn: boolean }) {
   // Read the flag on first render, so the header starts locked when
-  // the exam page is already running; the subscription below keeps
+  // the exam page is already running; the subscriptions below keep
   // it in step afterwards.
   const [locked, setLocked] = useState(() => isExamActive());
+  const [kind, setKind] = useState<ExamKind | null>(() => getExamKind());
 
   useEffect(() => subscribeExamActive(setLocked), []);
+  useEffect(() => subscribeExamKind(setKind), []);
 
   const brand = (
     <>
@@ -65,7 +68,7 @@ export default function SiteHeader({ signedIn }: { signedIn: boolean }) {
                 Practise by subject
               </span>
               <span className="rounded-full bg-amber-50 px-3.5 py-2 text-xs font-bold text-amber-900 ring-1 ring-amber-200">
-                Mock exam in progress
+                {kind === "practice" ? "Practice in progress" : "Mock exam in progress"}
               </span>
             </>
           ) : (

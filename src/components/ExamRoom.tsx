@@ -289,9 +289,11 @@ export default function ExamRoom({
   // clears when the session ends or this page unmounts, so
   // navigation always comes back. At the paywall the header is
   // UNLOCKED — the student has to leave for the subscribe page.
+  // The flag carries which kind of test it is, so the header names
+  // the right one ("Mock exam in progress" vs "Practice in progress").
   useEffect(() => {
-    setExamActive(stage === "taking");
-    return () => setExamActive(false);
+    setExamActive(stage === "taking" ? (examRef.current?.mode ?? null) : null);
+    return () => setExamActive(null);
   }, [stage]);
 
   const finish = useCallback(
