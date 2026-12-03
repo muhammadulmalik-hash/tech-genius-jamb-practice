@@ -71,6 +71,9 @@ model Subscription {
 
 /// One Paystack payment. `reference` is unique, so the same payment
 /// can never grant access twice — the grant is idempotent on it.
+/// `receiptSentAt` is set when the subscription receipt email for
+/// this payment is sent (see src/lib/subscriptionReceipt.ts);
+/// null until then, so a receipt is sent exactly once per payment.
 model Payment {
   id         String    @id @default(cuid())
   userId     String
@@ -79,6 +82,7 @@ model Payment {
   currency   String    @default("NGN")
   status     String    @default("initialized")
   paidAt     DateTime?
+  receiptSentAt DateTime?
   createdAt  DateTime  @default(now())
 
   user User @relation(fields: [userId], references: [id], onDelete: Cascade)

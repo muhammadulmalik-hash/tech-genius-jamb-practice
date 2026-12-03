@@ -3,6 +3,10 @@ import { prisma } from "@/lib/prisma";
 import { getCurrentUser } from "@/lib/auth";
 import { createPaystackClient, getPaystackSecretKey } from "@/lib/paystack";
 import { grantSubscriptionFromPayment } from "@/lib/subscription";
+import {
+  sendSubscriptionReceiptOnce,
+  subscriptionStartsAt,
+} from "@/lib/subscriptionReceipt";
 
 function unavailable() {
   return NextResponse.json(
@@ -48,6 +52,20 @@ export async function POST(request: Request) {
   const result = await grantSubscriptionFromPayment(user.id, reference, verified);
   if (!result.granted) {
     return NextResponse.json({ error: result.reason }, { status: 402 });
+  }
+  // Fresh grant only: a repeat verification must not re-send. The
+  // receipt is best-effort — the subscription is already granted,
+  // so a failed email never fails this response.
+  if (!result.alreadyGranted) {
+    await sendSubscriptionReceiptOnce(prisma, {
+      reference,
+      studentName: user.name,
+      studentEmail: user.email,
+      amountKobo: verified.amountKobo,
+      startsAt: subscriptionStartsAt(result.endsAt),
+      endsAt: result.endsAt,
+      date: verified.paidAt ?? new Date(),
+    });
   }
   return NextResponse.json({
     ok: true,

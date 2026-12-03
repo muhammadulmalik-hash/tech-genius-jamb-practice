@@ -2,6 +2,10 @@ import { NextResponse } from "next/server";
 import { prisma } from "@/lib/prisma";
 import { createPaystackClient, getPaystackSecretKey } from "@/lib/paystack";
 import { grantSubscriptionFromPayment } from "@/lib/subscription";
+import {
+  sendSubscriptionReceiptOnce,
+  subscriptionStartsAt,
+} from "@/lib/subscriptionReceipt";
 
 /**
  * Paystack webhook: charge.success grants the subscription, exactly
@@ -35,7 +39,30 @@ export async function POST(request: Request) {
   if (!payment) return NextResponse.json({ ok: true });
   try {
     const verified = await client.verifyPayment(reference);
-    await grantSubscriptionFromPayment(payment.userId, reference, verified);
+    const result = await grantSubscriptionFromPayment(payment.userId, reference, verified);
+    // Fresh grant only: a repeat webhook must not re-send. The
+    // receipt is best-effort and never changes the 200 response.
+    if (result.granted && !result.alreadyGranted) {
+      try {
+        const student = await prisma.user.findUnique({
+          where: { id: payment.userId },
+          select: { name: true, email: true },
+        });
+        if (student) {
+          await sendSubscriptionReceiptOnce(prisma, {
+            reference,
+            studentName: student.name,
+            studentEmail: student.email,
+            amountKobo: verified.amountKobo,
+            startsAt: subscriptionStartsAt(result.endsAt),
+            endsAt: result.endsAt,
+            date: verified.paidAt ?? new Date(),
+          });
+        }
+      } catch (err) {
+        console.error("subscription receipt: could not send receipt", err);
+      }
+    }
   } catch {
     // Verification failed this time — Paystack will retry the
     // webhook, and the callback verification is the other path in.
