@@ -4,7 +4,7 @@ import { useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { RESULT_STORAGE_KEY, type StoredResult } from "@/components/ExamRoom";
-import { MISTAKES_STORAGE_KEY, freeRetryQuestions, wrongQuestions, type StoredMistakes } from "@/lib/mistakes";
+import { MISTAKES_STORAGE_KEY, freeRetryQuestions, reviewQuestions, wrongQuestions, type StoredMistakes } from "@/lib/mistakes";
 import { directionFor } from "@/lib/rtl";
 import { subjectBySlug } from "@/lib/jamb";
 
@@ -75,6 +75,11 @@ export default function ResultsPage() {
   const wrong = isSubscribed
     ? wrongQuestions(exam, result.answers)
     : freeRetryQuestions(exam, result.answers);
+  // The review follows the same rule: subscribers review the whole
+  // exam, anyone else only the questions in their free retry set —
+  // the correct answers and explanations for the rest stay behind
+  // the subscription.
+  const reviewEntries = reviewQuestions(exam, result.answers, isSubscribed);
 
   function startRetry() {
     const storedMistakes: StoredMistakes = { questions: wrong, attemptTitle: result.title };
@@ -160,8 +165,15 @@ export default function ResultsPage() {
 
       <div className="mt-6">
         <h2 className="section-title">Review your answers</h2>
+        {!isSubscribed && (
+          <p className="mt-2 text-sm text-slate-600">
+            {reviewEntries.length > 0
+              ? `Showing ${reviewEntries.length} of ${exam.questions.length} questions — the ones from your free retry. Subscribe to review the rest.`
+              : "You got all of your free answers right. Subscribe to review the rest of the exam."}
+          </p>
+        )}
         <div className="mt-4 space-y-4">
-          {exam.questions.map((q, i) => {
+          {reviewEntries.map(({ question: q, index: i }) => {
             const chosen = result.answers[i];
             const isCorrect = chosen === q.answer;
             const subject = subjectBySlug(q.subject);

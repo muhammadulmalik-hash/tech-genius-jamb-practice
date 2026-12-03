@@ -15,7 +15,10 @@ import { FREE_ANSWERS, type AssembledExam, type ExamQuestion } from "./jamb";
  * the rest of the exam stays behind the subscription. One
  * exception: a student who submitted with nothing answered at all
  * retries the first 10 questions of the exam instead — still just
- * 10, never the whole exam.
+ * 10, never the whole exam. The results review follows the same
+ * rule (see reviewQuestions): the correct answers and
+ * explanations for the rest of the exam stay behind the
+ * subscription too.
  */
 
 /** sessionStorage key for the questions to retry. */
@@ -27,6 +30,13 @@ export interface StoredMistakes {
   questions: ExamQuestion[];
   /** The title of the session they came from, for display. */
   attemptTitle: string;
+}
+
+/** One question in the results review, with its position in the exam. */
+export interface ReviewEntry {
+  question: ExamQuestion;
+  /** Position in the exam (0-based): the question number and the answer lookup. */
+  index: number;
 }
 
 /**
@@ -72,4 +82,27 @@ export function freeRetryQuestions(
   }
   if (answered === 0) return exam.questions.slice(0, FREE_ANSWERS);
   return wrong;
+}
+
+/**
+ * The questions shown in the results review: subscribers see the
+ * whole exam; anyone else sees only their free retry set — the
+ * questions they got wrong among their first 10 free answers (or
+ * the first 10 questions when nothing was answered). The review
+ * shows the correct answer and the explanation, so showing the
+ * whole exam would give away the rest of the test for free.
+ * Pure — it reads nothing and writes nothing.
+ */
+export function reviewQuestions(
+  exam: AssembledExam,
+  answers: (number | null)[],
+  subscribed: boolean,
+): ReviewEntry[] {
+  if (subscribed) {
+    return exam.questions.map((question, index) => ({ question, index }));
+  }
+  return freeRetryQuestions(exam, answers).map((question) => ({
+    question,
+    index: exam.questions.indexOf(question),
+  }));
 }

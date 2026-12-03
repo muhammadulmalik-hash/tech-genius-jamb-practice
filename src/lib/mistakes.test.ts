@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { freeRetryQuestions, wrongQuestions } from "./mistakes";
+import { freeRetryQuestions, reviewQuestions, wrongQuestions } from "./mistakes";
 import type { AssembledExam, ExamQuestion, PracticeQuestion } from "./jamb";
 
 function makeQuestion(id: string, subject: "english" | "mathematics", answer = 0): ExamQuestion {
@@ -147,5 +147,45 @@ describe("freeRetryQuestions", () => {
     expect(freeRetryQuestions(exam, [null, null, null, null, null]).map((q) => q.id)).toEqual([
       "q1", "q2", "q3", "q4", "q5",
     ]);
+  });
+});
+
+describe("reviewQuestions", () => {
+  // Every question's correct option is 0, so 1 means wrong.
+  function manyQuestions(count: number): ExamQuestion[] {
+    return Array.from({ length: count }, (_, i) =>
+      makeQuestion(`q${i + 1}`, i % 2 === 0 ? "english" : "mathematics", 0),
+    );
+  }
+
+  it("shows the whole exam, in order, to a subscriber", () => {
+    const exam = fakeExam(manyQuestions(5));
+    expect(reviewQuestions(exam, [0, 1, null, 0, 1], true)).toEqual(
+      exam.questions.map((question, index) => ({ question, index })),
+    );
+  });
+
+  it("shows only the wrong ones from the first 10 free answers, with their exam positions", () => {
+    const exam = fakeExam(manyQuestions(15));
+    // 10 answered (wrong at 1 and 3), the last 5 left unanswered.
+    const answers: (number | null)[] = [1, 0, 1, 0, 0, 0, 0, 0, 0, 0, null, null, null, null, null];
+    const review = reviewQuestions(exam, answers, false);
+    expect(review.map((e) => [e.question.id, e.index])).toEqual([
+      ["q1", 0],
+      ["q3", 2],
+    ]);
+  });
+
+  it("shows the first 10 questions when nothing was answered", () => {
+    const exam = fakeExam(manyQuestions(15));
+    const review = reviewQuestions(exam, Array(15).fill(null), false);
+    expect(review.map((e) => [e.question.id, e.index])).toEqual(
+      Array.from({ length: 10 }, (_, i) => [`q${i + 1}`, i]),
+    );
+  });
+
+  it("shows nothing when all 10 free answers are correct", () => {
+    const exam = fakeExam(manyQuestions(10));
+    expect(reviewQuestions(exam, [0, 0, 0, 0, 0, 0, 0, 0, 0, 0], false)).toEqual([]);
   });
 });
