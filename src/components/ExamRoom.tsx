@@ -34,6 +34,22 @@ export interface StoredResult {
   savedToAccount?: boolean;
   /** Whether the student had an active subscription when they finished. */
   subscribed?: boolean;
+  /**
+   * The order the student saw the questions in (order[pos] is the
+   * assembled index shown at display position pos) — kept so the
+   * results review numbers the questions the way the student saw
+   * them, instead of the assembled order. Absent on results from
+   * before this was recorded; the review then falls back to the
+   * assembled order.
+   */
+  order?: number[] | null;
+  /**
+   * The session this result came from. The exam room checks it on
+   * mount: a saved session for a test that already has a result
+   * here is a leftover from before the submit, never a session to
+   * resume.
+   */
+  sessionKey?: string;
 }
 
 type Stage = "ready" | "taking" | "paywall";
@@ -71,7 +87,14 @@ type Stage = "ready" | "taking" | "paywall";
  *   answers, the order, the position and the start time — is saved
  *   to sessionStorage under it, so a student who leaves to pay and
  *   comes back resumes THIS test from where they stopped, with no
- *   answer lost. The save is cleared when the test is submitted.
+ *   answer lost. The save is cleared when the test is submitted,
+ *   and the save effect stops writing once submitted — otherwise
+ *   the re-render from submitting a subject would write the
+ *   session straight back after the clear, and reopening the test
+ *   would resume a finished exam. On mount the room also checks
+ *   the stored result: a result for this exact test proves it is
+ *   finished, so any saved session left for it is dropped instead
+ *   of resumed.
  * - `priceNgn`: the monthly price, shown only on the paywall.
  */
 export default function ExamRoom({
@@ -131,6 +154,14 @@ export default function ExamRoom({
   const questionRef = useRef<HTMLDivElement | null>(null);
   const answersRef = useRef<(number | null)[]>([]);
   const examRef = useRef<AssembledExam | null>(null);
+  // The display order, mirrored for finish(): the order is state,
+  // and finish runs from timers and leave handlers outside a
+  // render, so it reads the ref, not the state.
+  const orderRef = useRef<number[] | null>(null);
+  // True once this attempt has been submitted — the save effect
+  // below stops writing then, so a submitted session is never
+  // saved back into storage by a later re-render.
+  const submittedRef = useRef(false);
   // Mirrors the paywall stage for the leave handlers, which run
   // outside React state: leaving to pay must NOT auto-submit.
   const paywallRef = useRef(false);
@@ -138,6 +169,10 @@ export default function ExamRoom({
   useEffect(() => {
     answersRef.current = answers;
   }, [answers]);
+
+  useEffect(() => {
+    orderRef.current = order;
+  }, [order]);
 
   useEffect(() => {
     examRef.current = effectiveExam;
@@ -158,6 +193,28 @@ export default function ExamRoom({
   // the one extra render is invisible.
   /* eslint-disable react-hooks/set-state-in-effect -- client-only restore, see above */
   useEffect(() => {
+    // A test this student already submitted must never resume.
+    // The submit clears the saved session, but a save left from
+    // before that fix — or written back after the clear by the
+    // re-render that submitted the last subject — can still be
+    // here. A stored result for this exact test proves it is
+    // finished, so drop the leftover instead of resuming it.
+    let alreadyFinished = false;
+    try {
+      const raw = sessionStorage.getItem(RESULT_STORAGE_KEY);
+      if (raw) {
+        const prev = JSON.parse(raw) as Partial<StoredResult>;
+        alreadyFinished = prev?.sessionKey === sessionKey;
+      }
+    } catch {
+      // An unreadable result is treated as no result: the saved
+      // session below is what decides.
+    }
+    if (alreadyFinished) {
+      clearInProgress(sessionStorage, sessionKey);
+      setBooted(true);
+      return;
+    }
     const saved = loadInProgress(sessionStorage, sessionKey);
     if (saved) {
       setRestoredExam(saved.exam);
@@ -199,7 +256,11 @@ export default function ExamRoom({
 
   // Keep the in-progress session saved as the student answers, so
   // leaving to pay (or leaving a practice session) loses nothing.
+  // Once submitted, nothing more is written: the submit already
+  // cleared the save, and a write here would bring the finished
+  // session back to life on the next visit.
   useEffect(() => {
+    if (submittedRef.current) return;
     if (!booted || (stage !== "taking" && stage !== "paywall") || !order) return;
     saveInProgress(sessionStorage, sessionKey, {
       exam: effectiveExam,
@@ -226,12 +287,20 @@ export default function ExamRoom({
     async (finalAnswers: (number | null)[], wasAuto: boolean) => {
       const examNow = examRef.current;
       if (!examNow || !submitterRef.current.tryClaim()) return;
-      // The test is done — drop the saved session so a later visit
-      // starts a fresh test instead of resuming this one.
+      // The test is done — stop the save effect writing anything
+      // more, then drop the saved session so a later visit starts
+      // a fresh test instead of resuming this one.
+      submittedRef.current = true;
       clearInProgress(sessionStorage, sessionKey);
       const result = scoreExam(examNow, finalAnswers);
       result.autoSubmitted = wasAuto;
-      const stored: StoredResult = { result, exam: examNow, subscribed };
+      const stored: StoredResult = {
+        result,
+        exam: examNow,
+        subscribed,
+        order: orderRef.current ?? undefined,
+        sessionKey,
+      };
       if (persist) {
         try {
           const res = await fetch("/api/attempts", {

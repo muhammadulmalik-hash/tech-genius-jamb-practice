@@ -71,15 +71,19 @@ export default function ResultsPage() {
   // Subscribers retry everything they got wrong; anyone else retries
   // only the wrong ones from their 10 free answers. A stored result
   // from before this change has no flag and counts as not subscribed.
+  // The order is the order the student saw the questions in, so the
+  // retry and the review follow the exam room, not the assembled
+  // exam; a result from before it was recorded has none and falls
+  // back to the assembled order.
   const isSubscribed = stored.subscribed === true;
   const wrong = isSubscribed
-    ? wrongQuestions(exam, result.answers)
-    : freeRetryQuestions(exam, result.answers);
+    ? wrongQuestions(exam, result.answers, stored.order)
+    : freeRetryQuestions(exam, result.answers, stored.order);
   // The review follows the same rule: subscribers review the whole
   // exam, anyone else only the questions in their free retry set —
   // the correct answers and explanations for the rest stay behind
   // the subscription.
-  const reviewEntries = reviewQuestions(exam, result.answers, isSubscribed);
+  const reviewEntries = reviewQuestions(exam, result.answers, isSubscribed, stored.order);
 
   function startRetry() {
     const storedMistakes: StoredMistakes = { questions: wrong, attemptTitle: result.title };
@@ -173,7 +177,7 @@ export default function ResultsPage() {
           </p>
         )}
         <div className="mt-4 space-y-4">
-          {reviewEntries.map(({ question: q, index: i }) => {
+          {reviewEntries.map(({ question: q, index: i, displayNumber }) => {
             const chosen = result.answers[i];
             const isCorrect = chosen === q.answer;
             const subject = subjectBySlug(q.subject);
@@ -181,7 +185,7 @@ export default function ResultsPage() {
               <article key={q.id} className="card">
                 <div className="flex flex-wrap items-baseline justify-between gap-2">
                   <h3 className="text-sm font-bold text-tg-blue-deep">
-                    Question {i + 1} · {subject?.name}
+                    Question {displayNumber} · {subject?.name}
                     {q.topic ? ` · ${q.topic}` : ""}
                   </h3>
                   <span

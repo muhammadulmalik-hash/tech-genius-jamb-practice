@@ -82,6 +82,21 @@ describe("wrongQuestions", () => {
       ["eng-2", "english"],
     ]);
   });
+
+  it("returns the wrong ones in the order the student saw them", () => {
+    // Assembled: eng-1, eng-2, mat-1, mat-2. The student saw
+    // eng-2 first, then eng-1, then mat-2, then mat-1.
+    const questions = [
+      makeQuestion("eng-1", "english", 0),
+      makeQuestion("eng-2", "english", 0),
+      makeQuestion("mat-1", "mathematics", 0),
+      makeQuestion("mat-2", "mathematics", 0),
+    ];
+    const exam = fakeExam(questions);
+    // eng-1 right, eng-2 wrong, mat-1 right, mat-2 wrong.
+    const wrong = wrongQuestions(exam, [0, 1, 0, 1], [1, 0, 3, 2]);
+    expect(wrong.map((q) => q.id)).toEqual(["eng-2", "mat-2"]);
+  });
 });
 
 describe("freeRetryQuestions", () => {
@@ -148,6 +163,32 @@ describe("freeRetryQuestions", () => {
       "q1", "q2", "q3", "q4", "q5",
     ]);
   });
+
+  it("returns the wrong ones in the order the student saw them", () => {
+    const questions = [
+      makeQuestion("eng-1", "english", 0),
+      makeQuestion("eng-2", "english", 0),
+      makeQuestion("mat-1", "mathematics", 0),
+      makeQuestion("mat-2", "mathematics", 0),
+    ];
+    const exam = fakeExam(questions);
+    // eng-1 right, eng-2 wrong, mat-1 right, mat-2 wrong; the
+    // student saw eng-2, eng-1, mat-2, mat-1.
+    const wrong = freeRetryQuestions(exam, [0, 1, 0, 1], [1, 0, 3, 2]);
+    expect(wrong.map((q) => q.id)).toEqual(["eng-2", "mat-2"]);
+  });
+
+  it("returns the first 10 the student saw when nothing was answered", () => {
+    const questions = [
+      makeQuestion("eng-1", "english", 0),
+      makeQuestion("eng-2", "english", 0),
+      makeQuestion("mat-1", "mathematics", 0),
+      makeQuestion("mat-2", "mathematics", 0),
+    ];
+    const exam = fakeExam(questions);
+    const retry = freeRetryQuestions(exam, [null, null, null, null], [1, 0, 3, 2]);
+    expect(retry.map((q) => q.id)).toEqual(["eng-2", "eng-1", "mat-2", "mat-1"]);
+  });
 });
 
 describe("reviewQuestions", () => {
@@ -160,8 +201,14 @@ describe("reviewQuestions", () => {
 
   it("shows the whole exam, in order, to a subscriber", () => {
     const exam = fakeExam(manyQuestions(5));
+    // No shuffle: the numbers are the assembled numbers — 1, 2, 3
+    // in English, then 1, 2 in Mathematics.
     expect(reviewQuestions(exam, [0, 1, null, 0, 1], true)).toEqual(
-      exam.questions.map((question, index) => ({ question, index })),
+      exam.questions.map((question, index) => ({
+        question,
+        index,
+        displayNumber: [1, 2, 3, 1, 2][index],
+      })),
     );
   });
 
@@ -170,22 +217,74 @@ describe("reviewQuestions", () => {
     // 10 answered (wrong at 1 and 3), the last 5 left unanswered.
     const answers: (number | null)[] = [1, 0, 1, 0, 0, 0, 0, 0, 0, 0, null, null, null, null, null];
     const review = reviewQuestions(exam, answers, false);
-    expect(review.map((e) => [e.question.id, e.index])).toEqual([
-      ["q1", 0],
-      ["q3", 2],
+    expect(review.map((e) => [e.question.id, e.index, e.displayNumber])).toEqual([
+      ["q1", 0, 1],
+      ["q3", 2, 3],
     ]);
   });
 
   it("shows the first 10 questions when nothing was answered", () => {
     const exam = fakeExam(manyQuestions(15));
     const review = reviewQuestions(exam, Array(15).fill(null), false);
-    expect(review.map((e) => [e.question.id, e.index])).toEqual(
-      Array.from({ length: 10 }, (_, i) => [`q${i + 1}`, i]),
+    expect(review.map((e) => [e.question.id, e.index, e.displayNumber])).toEqual(
+      Array.from({ length: 10 }, (_, i) => [`q${i + 1}`, i, [1, 2, 3, 4, 5, 6, 7, 8, 1, 2][i]]),
     );
   });
 
   it("shows nothing when all 10 free answers are correct", () => {
     const exam = fakeExam(manyQuestions(10));
     expect(reviewQuestions(exam, [0, 0, 0, 0, 0, 0, 0, 0, 0, 0], false)).toEqual([]);
+  });
+
+  it("numbers the review the way the student saw the questions", () => {
+    // Assembled: eng-1, eng-2, mat-1, mat-2. The student saw
+    // eng-2 as Question 1 and eng-1 as Question 2 in English,
+    // mat-2 as Question 1 and mat-1 as Question 2 in Mathematics.
+    const questions = [
+      makeQuestion("eng-1", "english", 0),
+      makeQuestion("eng-2", "english", 0),
+      makeQuestion("mat-1", "mathematics", 0),
+      makeQuestion("mat-2", "mathematics", 0),
+    ];
+    const exam = fakeExam(questions);
+    const review = reviewQuestions(exam, [0, 1, 0, 1], true, [1, 0, 3, 2]);
+    expect(review.map((e) => [e.question.id, e.index, e.displayNumber])).toEqual([
+      ["eng-2", 1, 1],
+      ["eng-1", 0, 2],
+      ["mat-2", 3, 1],
+      ["mat-1", 2, 2],
+    ]);
+  });
+
+  it("numbers only the free retry set the same way for a non-subscriber", () => {
+    const questions = [
+      makeQuestion("eng-1", "english", 0),
+      makeQuestion("eng-2", "english", 0),
+      makeQuestion("mat-1", "mathematics", 0),
+      makeQuestion("mat-2", "mathematics", 0),
+    ];
+    const exam = fakeExam(questions);
+    // eng-1 right, eng-2 wrong, mat-1 right, mat-2 wrong.
+    const review = reviewQuestions(exam, [0, 1, 0, 1], false, [1, 0, 3, 2]);
+    expect(review.map((e) => [e.question.id, e.index, e.displayNumber])).toEqual([
+      ["eng-2", 1, 1],
+      ["mat-2", 3, 1],
+    ]);
+  });
+
+  it("falls back to the assembled order when the display order is unusable", () => {
+    const questions = [
+      makeQuestion("eng-1", "english", 0),
+      makeQuestion("eng-2", "english", 0),
+    ];
+    const exam = fakeExam(questions);
+    // A repeated index, and one of the wrong length: both are
+    // ignored, and the review comes back in assembled order.
+    expect(
+      reviewQuestions(exam, [1, 0], true, [0, 0]).map((e) => e.question.id),
+    ).toEqual(["eng-1", "eng-2"]);
+    expect(
+      reviewQuestions(exam, [1, 0], true, [0]).map((e) => e.question.id),
+    ).toEqual(["eng-1", "eng-2"]);
   });
 });
