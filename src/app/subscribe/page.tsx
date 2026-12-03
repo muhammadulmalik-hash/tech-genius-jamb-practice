@@ -3,7 +3,7 @@ import Link from "next/link";
 import SubscribeButton from "@/components/SubscribeButton";
 import { requireUser } from "@/lib/gating";
 import { getActiveSubscription, getLatestSubscription } from "@/lib/subscription";
-import { formatNaira, getMonthlyPriceNgn } from "@/lib/pricing";
+import { formatNaira, getMonthlyPriceNgn, SUBSCRIPTION_DAYS } from "@/lib/pricing";
 import { getPaystackSecretKey } from "@/lib/paystack";
 import { pageMetadata } from "@/lib/seo";
 
@@ -55,8 +55,16 @@ export default async function SubscribePage({
             .
           </p>
           <p className="mt-3 text-sm leading-relaxed text-slate-600">
-            Your subscription renews when you pay again — a new payment extends your access for
-            30 days from the payment date.
+            Extending adds 30 days onto the end of your current subscription — extend now and
+            your access will run until{" "}
+            {new Date(
+              active.endsAt.getTime() + SUBSCRIPTION_DAYS * 24 * 60 * 60 * 1000,
+            ).toLocaleDateString("en-GB", {
+              day: "numeric",
+              month: "long",
+              year: "numeric",
+            })}
+            .
           </p>
           <div className="mt-4 flex flex-wrap gap-3">
             <Link href="/mock" className="btn btn-primary">
@@ -66,9 +74,12 @@ export default async function SubscribePage({
               Practise by subject
             </Link>
           </div>
-          <p className="mt-4 text-sm text-slate-600">Want to renew early?</p>
+          <p className="mt-4 text-sm text-slate-600">Want to extend it?</p>
           {paymentsReady ? (
-            <SubscribeButton label={`Renew — ${formatNaira(price)} for 30 days`} next={next} />
+            <SubscribeButton
+              label={`Extend subscription — ${formatNaira(price)} for 30 days`}
+              next={next}
+            />
           ) : (
             <p className="alert alert-warn mt-4">
               Payments are not set up yet — try again later.
@@ -111,7 +122,14 @@ export default async function SubscribePage({
           )}
           {paymentsReady ? (
             <>
-              <SubscribeButton label={`Pay ${formatNaira(price)} with Paystack`} next={next} />
+              <SubscribeButton
+                label={
+                  latest
+                    ? `Renew subscription — ${formatNaira(price)} for 30 days`
+                    : `Pay ${formatNaira(price)} with Paystack`
+                }
+                next={next}
+              />
               <p className="mt-2 text-xs text-slate-500">
                 Charged in Naira. Your access starts only after the payment is verified — you
                 will be taken back here once it is confirmed.

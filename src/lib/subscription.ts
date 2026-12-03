@@ -11,8 +11,10 @@
  *   idempotent on the Paystack reference: the Payment row is
  *   unique on reference, so a second verification of the same
  *   payment finds the row already marked success and does nothing.
- * - A month is 30 days. Renewal extends from the payment date:
- *   endsAt is paidAt + 30 days.
+ * - A month is 30 days. Extending adds 30 days onto the end of a
+ *   still-active subscription, so renewing early never wastes days;
+ *   when nothing is active, a payment starts a fresh 30 days from
+ *   the payment date.
  * - The amount is checked against the decided monthly price
  *   (₦3,000, see ./pricing): a payment for less never grants.
  */
@@ -67,6 +69,12 @@ export type GrantResult =
  * success and creates the Subscription — or, when the reference was
  * already granted, reports alreadyGranted without creating a second
  * subscription.
+ *
+ * Extending vs renewing: when the student still has an active
+ * subscription, the new month is added onto the end of it
+ * (startsAt is the current endsAt), so days are never lost by
+ * paying early. When nothing is active — expired or never had
+ * one — the month starts fresh from the payment date.
  */
 export async function grantSubscriptionFromPayment(
   userId: string,
@@ -98,14 +106,22 @@ export async function grantSubscriptionFromPayment(
     };
   }
   const paidAt = verified.paidAt ?? new Date();
-  const endsAt = new Date(paidAt.getTime() + SUBSCRIPTION_DAYS * 24 * 60 * 60 * 1000);
+  const latest = await prisma.subscription.findFirst({
+    where: { userId },
+    orderBy: { endsAt: "desc" },
+  });
+  // Still subscribed? The extra month starts when the current one
+  // ends, so paying early loses no days. Otherwise a fresh month
+  // starts from the payment date.
+  const startsAt = latest && latest.endsAt > paidAt ? latest.endsAt : paidAt;
+  const endsAt = new Date(startsAt.getTime() + SUBSCRIPTION_DAYS * 24 * 60 * 60 * 1000);
   await prisma.$transaction([
     prisma.payment.update({
       where: { reference },
       data: { status: "success", paidAt },
     }),
     prisma.subscription.create({
-      data: { userId, startsAt: paidAt, endsAt },
+      data: { userId, startsAt, endsAt },
     }),
   ]);
   return { granted: true, endsAt, alreadyGranted: false };

@@ -95,7 +95,7 @@ export default async function AccountPage() {
                 Take a mock exam
               </Link>
               <Link href="/subscribe" className="btn btn-secondary">
-                Renew
+                Extend subscription
               </Link>
             </div>
           </>
@@ -116,7 +116,7 @@ export default async function AccountPage() {
               {formatNaira(getMonthlyPriceNgn())} per month.
             </p>
             <Link href="/subscribe" className="btn btn-primary mt-4">
-              Renew for full usage — {formatNaira(getMonthlyPriceNgn())} per month
+              Renew subscription — {formatNaira(getMonthlyPriceNgn())} per month
             </Link>
           </>
         ) : (
