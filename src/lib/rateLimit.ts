@@ -71,18 +71,6 @@ export const FORGOT_IP_RULE: RateLimitRule = {
   blockMs: 60 * 60 * 1000,
 };
 
-/**
- * 30 failed Google callbacks in 15 minutes → that address is
- * blocked for 15 minutes. Only failures count (a bad state, a
- * failed code exchange, an unverified Google email) — a student
- * who signs in fine, or who cancels at Google, is never counted.
- */
-export const GOOGLE_CALLBACK_IP_RULE: RateLimitRule = {
-  max: 30,
-  windowMs: 15 * 60 * 1000,
-  blockMs: 15 * 60 * 1000,
-};
-
 export function signinAccountKey(email: string): string {
   return `signin:account:${email}`;
 }
@@ -101,10 +89,6 @@ export function resendIpKey(ip: string): string {
 
 export function forgotIpKey(ip: string): string {
   return `forgot:ip:${ip}`;
-}
-
-export function googleCallbackIpKey(ip: string): string {
-  return `google-callback:ip:${ip}`;
 }
 
 /** The caller's address: the first entry of x-forwarded-for
