@@ -1,0 +1,3642 @@
+[
+  {
+    "id": "cst-b2-001",
+    "topic": "History of Computing",
+    "question": "What was the earliest counting device?",
+    "options": [
+      "Pascaline",
+      "abacus",
+      "analytical engine",
+      "slide rule"
+    ],
+    "answer": 1,
+    "explanation": "The abacus, used thousands of years ago, is the earliest known counting device."
+  },
+  {
+    "id": "cst-b2-002",
+    "topic": "History of Computing",
+    "question": "The Pascaline, invented by Blaise Pascal, was a device for",
+    "options": [
+      "storing large data",
+      "printing text",
+      "addition and subtraction",
+      "playing music"
+    ],
+    "answer": 2,
+    "explanation": "Pascal's calculator of 1642 could add and subtract numbers mechanically."
+  },
+  {
+    "id": "cst-b2-003",
+    "topic": "History of Computing",
+    "question": "The analytical engine was designed by",
+    "options": [
+      "Charles Babbage",
+      "Bill Gates",
+      "Alan Turing",
+      "John von Neumann"
+    ],
+    "answer": 0,
+    "explanation": "Charles Babbage designed the analytical engine in the 1830s; he is called the father of the computer."
+  },
+  {
+    "id": "cst-b2-004",
+    "topic": "History of Computing",
+    "question": "Ada Lovelace is known in computing history as the",
+    "options": [
+      "designer of the abacus",
+      "founder of Microsoft",
+      "inventor of the mouse",
+      "first computer programmer"
+    ],
+    "answer": 3,
+    "explanation": "Ada Lovelace wrote the first algorithm intended for Babbage's analytical engine."
+  },
+  {
+    "id": "cst-b2-005",
+    "topic": "History of Computing",
+    "question": "What did first-generation computers use?",
+    "options": [
+      "integrated circuits",
+      "transistors",
+      "microprocessors",
+      "vacuum tubes"
+    ],
+    "answer": 3,
+    "explanation": "First-generation computers (1940s-1950s) used vacuum tubes and were large and hot."
+  },
+  {
+    "id": "cst-b2-006",
+    "topic": "History of Computing",
+    "question": "Which technology powered second-generation computers?",
+    "options": [
+      "artificial intelligence",
+      "vacuum tubes",
+      "transistors",
+      "microprocessors"
+    ],
+    "answer": 2,
+    "explanation": "Transistors replaced vacuum tubes in second-generation computers, making them smaller and faster."
+  },
+  {
+    "id": "cst-b2-007",
+    "topic": "History of Computing",
+    "question": "What are fourth-generation computers based on?",
+    "options": [
+      "microprocessors",
+      "vacuum tubes",
+      "integrated circuits only",
+      "transistors"
+    ],
+    "answer": 0,
+    "explanation": "Fourth-generation computers use microprocessors (VLSI chips), which put a whole CPU on one chip."
+  },
+  {
+    "id": "cst-b2-008",
+    "topic": "Classification of Computing Devices",
+    "question": "Computers are classified by size into microcomputers, minicomputers, mainframes and",
+    "options": [
+      "laptops",
+      "supercomputers",
+      "tablets",
+      "desktops"
+    ],
+    "answer": 1,
+    "explanation": "By size and power, computers range from microcomputers to supercomputers."
+  },
+  {
+    "id": "cst-b2-009",
+    "topic": "Classification of Computing Devices",
+    "question": "A supercomputer is used mainly for",
+    "options": [
+      "complex scientific calculations",
+      "word processing at home",
+      "storing personal photos",
+      "playing simple games"
+    ],
+    "answer": 0,
+    "explanation": "Supercomputers perform massive calculations for weather forecasting, research and simulations."
+  },
+  {
+    "id": "cst-b2-010",
+    "topic": "Classification of Computing Devices",
+    "question": "A mainframe computer is best suited for",
+    "options": [
+      "a small shop",
+      "a single home user",
+      "playing games only",
+      "large organisations processing huge data volumes"
+    ],
+    "answer": 3,
+    "explanation": "Mainframes serve banks and large organisations, handling many users and huge data."
+  },
+  {
+    "id": "cst-b2-011",
+    "topic": "Classification of Computing Devices",
+    "question": "A microcomputer is a computer designed for",
+    "options": [
+      "industrial robots only",
+      "use by hundreds of users",
+      "use by one person at a time",
+      "controlling a satellite only"
+    ],
+    "answer": 2,
+    "explanation": "Microcomputers, including desktops and laptops, are personal computers for individual use."
+  },
+  {
+    "id": "cst-b2-012",
+    "topic": "Classification of Computing Devices",
+    "question": "A laptop computer is an example of a",
+    "options": [
+      "mainframe",
+      "microcomputer",
+      "minicomputer",
+      "supercomputer"
+    ],
+    "answer": 1,
+    "explanation": "Laptops are portable microcomputers designed for personal use."
+  },
+  {
+    "id": "cst-b2-013",
+    "topic": "Classification of Computing Devices",
+    "question": "An analogue computer works with",
+    "options": [
+      "discrete digits only",
+      "text only",
+      "binary numbers only",
+      "continuously varying physical quantities"
+    ],
+    "answer": 3,
+    "explanation": "Analogue computers measure continuous quantities such as temperature and pressure."
+  },
+  {
+    "id": "cst-b2-014",
+    "topic": "Classification of Computing Devices",
+    "question": "A digital computer processes data in the form of",
+    "options": [
+      "sound only",
+      "discrete digits (0s and 1s)",
+      "light only",
+      "continuous waves"
+    ],
+    "answer": 1,
+    "explanation": "Digital computers work with discrete binary digits, giving exact results."
+  },
+  {
+    "id": "cst-b2-015",
+    "topic": "Classification of Computing Devices",
+    "question": "A hybrid computer combines the features of",
+    "options": [
+      "hardware and software only",
+      "a mouse and a keyboard",
+      "analogue and digital computers",
+      "a laptop and a tablet"
+    ],
+    "answer": 2,
+    "explanation": "Hybrid computers use analogue measurement and digital processing, as in hospital monitoring systems."
+  },
+  {
+    "id": "cst-b2-016",
+    "topic": "Overview of Computing Systems",
+    "question": "A computer system consists of",
+    "options": [
+      "hardware, software and people",
+      "the CPU only",
+      "software only",
+      "hardware only"
+    ],
+    "answer": 0,
+    "explanation": "A complete computer system combines hardware, software, data and users."
+  },
+  {
+    "id": "cst-b2-017",
+    "topic": "Overview of Computing Systems",
+    "question": "Hardware refers to the",
+    "options": [
+      "programs that run a computer",
+      "users of a computer",
+      "data stored in a computer",
+      "physical parts of a computer"
+    ],
+    "answer": 3,
+    "explanation": "Hardware is the tangible parts, such as the keyboard, monitor and CPU."
+  },
+  {
+    "id": "cst-b2-018",
+    "topic": "Overview of Computing Systems",
+    "question": "Software refers to the",
+    "options": [
+      "programs that instruct the hardware",
+      "electricity supply",
+      "physical parts of a computer",
+      "people using the computer"
+    ],
+    "answer": 0,
+    "explanation": "Software is the set of instructions that tells the hardware what to do."
+  },
+  {
+    "id": "cst-b2-019",
+    "topic": "Overview of Computing Systems",
+    "question": "The CPU is known as the brain of the computer because it",
+    "options": [
+      "displays information on screen",
+      "stores all data permanently",
+      "controls and processes all operations",
+      "supplies power to the system"
+    ],
+    "answer": 2,
+    "explanation": "The central processing unit carries out instructions and controls the other parts."
+  },
+  {
+    "id": "cst-b2-020",
+    "topic": "Overview of Computing Systems",
+    "question": "The two main parts of the CPU are the control unit and the",
+    "options": [
+      "output unit",
+      "arithmetic and logic unit",
+      "memory unit",
+      "input unit"
+    ],
+    "answer": 1,
+    "explanation": "The CPU has a control unit and an arithmetic and logic unit (ALU)."
+  },
+  {
+    "id": "cst-b2-021",
+    "topic": "Overview of Computing Systems",
+    "question": "What does the control unit of the CPU do?",
+    "options": [
+      "storing files",
+      "directing the flow of data and instructions",
+      "performing calculations",
+      "printing documents"
+    ],
+    "answer": 1,
+    "explanation": "The control unit fetches, decodes and coordinates instructions."
+  },
+  {
+    "id": "cst-b2-022",
+    "topic": "Overview of Computing Systems",
+    "question": "The arithmetic and logic unit (ALU) performs",
+    "options": [
+      "storage of data",
+      "display of output",
+      "calculations and logical comparisons",
+      "input of data"
+    ],
+    "answer": 2,
+    "explanation": "The ALU carries out arithmetic operations and logical comparisons such as greater than."
+  },
+  {
+    "id": "cst-b2-023",
+    "topic": "Overview of Computing Systems",
+    "question": "What is the main memory (RAM) used for?",
+    "options": [
+      "a part of the monitor",
+      "used only for printing",
+      "permanent storage for all files",
+      "temporary storage used while the computer is on"
+    ],
+    "answer": 3,
+    "explanation": "RAM holds data and programs in use; its contents are lost when power goes off."
+  },
+  {
+    "id": "cst-b2-024",
+    "topic": "Data and Information",
+    "question": "Data are best defined as",
+    "options": [
+      "raw facts and figures that have not been processed",
+      "numbers only",
+      "processed facts useful for decisions",
+      "information stored in a file"
+    ],
+    "answer": 0,
+    "explanation": "Data are raw, unprocessed facts; processing turns them into information."
+  },
+  {
+    "id": "cst-b2-025",
+    "topic": "Data and Information",
+    "question": "Information is data that has been",
+    "options": [
+      "stored on a disk",
+      "processed into a meaningful and useful form",
+      "typed into a computer",
+      "deleted from memory"
+    ],
+    "answer": 1,
+    "explanation": "Information is processed data that is meaningful and useful for decision making."
+  },
+  {
+    "id": "cst-b2-026",
+    "topic": "Data and Information",
+    "question": "Which of the following is an example of data?",
+    "options": [
+      "The scores 45, 67, 89 written on paper",
+      "A bar chart of results",
+      "A summary of examination results",
+      "A report on class performance"
+    ],
+    "answer": 0,
+    "explanation": "Raw scores are data; the report, chart and summary are information made from them."
+  },
+  {
+    "id": "cst-b2-027",
+    "topic": "Data and Information",
+    "question": "The process of converting data into information is called",
+    "options": [
+      "data storage",
+      "data collection",
+      "data processing",
+      "data transmission"
+    ],
+    "answer": 2,
+    "explanation": "Data processing organises, sorts and calculates raw data to produce information."
+  },
+  {
+    "id": "cst-b2-028",
+    "topic": "Data and Information",
+    "question": "The smallest unit of data in a computer is the",
+    "options": [
+      "byte",
+      "kilobyte",
+      "megabyte",
+      "bit"
+    ],
+    "answer": 3,
+    "explanation": "A bit is a single binary digit, 0 or 1; eight bits make a byte."
+  },
+  {
+    "id": "cst-b2-029",
+    "topic": "Data and Information",
+    "question": "One byte is made up of",
+    "options": [
+      "2 bits",
+      "8 bits",
+      "4 bits",
+      "16 bits"
+    ],
+    "answer": 1,
+    "explanation": "A byte consists of eight bits and can represent one character."
+  },
+  {
+    "id": "cst-b2-030",
+    "topic": "Data and Information",
+    "question": "One kilobyte is equal to",
+    "options": [
+      "1024 bytes",
+      "1024 bits",
+      "1000 bytes exactly",
+      "1000 bits"
+    ],
+    "answer": 0,
+    "explanation": "In computing, one kilobyte is 1024 bytes (2 to the power of 10)."
+  },
+  {
+    "id": "cst-b2-031",
+    "topic": "Data and Information",
+    "question": "The correct order of storage units from smallest to largest is",
+    "options": [
+      "kilobyte, byte, bit, gigabyte, megabyte",
+      "megabyte, gigabyte, kilobyte, byte, bit",
+      "byte, bit, megabyte, kilobyte, gigabyte",
+      "bit, byte, kilobyte, megabyte, gigabyte"
+    ],
+    "answer": 3,
+    "explanation": "Storage grows as bit, byte (8 bits), kilobyte (1024 bytes), megabyte, gigabyte, terabyte."
+  },
+  {
+    "id": "cst-b2-032",
+    "topic": "Word Processing Package",
+    "question": "What is a word processing package used for?",
+    "options": [
+      "designing web pages",
+      "managing databases",
+      "creating and editing text documents",
+      "calculating numbers in tables"
+    ],
+    "answer": 2,
+    "explanation": "Word processors, such as Microsoft Word, create, edit and format text documents."
+  },
+  {
+    "id": "cst-b2-033",
+    "topic": "Word Processing Package",
+    "question": "Name a word processing package",
+    "options": [
+      "Microsoft Excel",
+      "Microsoft Access",
+      "Microsoft PowerPoint",
+      "Microsoft Word"
+    ],
+    "answer": 3,
+    "explanation": "Microsoft Word is a word processor; Excel is a spreadsheet, Access a database, PowerPoint a presentation package."
+  },
+  {
+    "id": "cst-b2-034",
+    "topic": "Word Processing Package",
+    "question": "The blinking vertical line that shows where text will appear is called the",
+    "options": [
+      "cursor",
+      "pointer",
+      "ruler",
+      "scroll bar"
+    ],
+    "answer": 0,
+    "explanation": "The insertion point (cursor) marks where typed text will appear in a document."
+  },
+  {
+    "id": "cst-b2-035",
+    "topic": "Word Processing Package",
+    "question": "To make selected text bold in most word processors, the shortcut is",
+    "options": [
+      "Ctrl + I",
+      "Ctrl + B",
+      "Ctrl + S",
+      "Ctrl + U"
+    ],
+    "answer": 1,
+    "explanation": "Ctrl+B applies bold; Ctrl+I is italic, Ctrl+U is underline, Ctrl+S is save."
+  },
+  {
+    "id": "cst-b2-036",
+    "topic": "Word Processing Package",
+    "question": "The feature that moves text to the next line automatically when it reaches the margin is",
+    "options": [
+      "line spacing",
+      "word count",
+      "word wrap",
+      "justification"
+    ],
+    "answer": 2,
+    "explanation": "Word wrap automatically carries text to the next line without pressing Enter."
+  },
+  {
+    "id": "cst-b2-037",
+    "topic": "Word Processing Package",
+    "question": "Copying text in a word processor means",
+    "options": [
+      "duplicating it to another location while keeping the original",
+      "moving it and deleting the original",
+      "deleting it permanently",
+      "changing its font"
+    ],
+    "answer": 0,
+    "explanation": "Copy (Ctrl+C) duplicates selected text; cut (Ctrl+X) moves it by removing the original."
+  },
+  {
+    "id": "cst-b2-038",
+    "topic": "Word Processing Package",
+    "question": "The spell checker in a word processor is used to",
+    "options": [
+      "change the font size",
+      "print the document",
+      "find and correct spelling errors",
+      "count the words in a document"
+    ],
+    "answer": 2,
+    "explanation": "The spell checker highlights words not found in its dictionary so the user can correct them."
+  },
+  {
+    "id": "cst-b2-039",
+    "topic": "Word Processing Package",
+    "question": "Saving a document in a word processor is important because it",
+    "options": [
+      "changes the font",
+      "stores the work for later use",
+      "deletes the document",
+      "prints the document"
+    ],
+    "answer": 1,
+    "explanation": "Saving writes the document to disk so it is not lost when the computer is switched off."
+  },
+  {
+    "id": "cst-b2-040",
+    "topic": "Spreadsheet Package",
+    "question": "What kind of work is a spreadsheet package made for?",
+    "options": [
+      "creating databases",
+      "making slide shows",
+      "writing letters",
+      "working with numbers in rows and columns"
+    ],
+    "answer": 3,
+    "explanation": "Spreadsheets, such as Microsoft Excel, organise data in cells for calculations and analysis."
+  },
+  {
+    "id": "cst-b2-041",
+    "topic": "Spreadsheet Package",
+    "question": "Name a spreadsheet package",
+    "options": [
+      "Microsoft Word",
+      "Microsoft PowerPoint",
+      "Microsoft Excel",
+      "Microsoft Access"
+    ],
+    "answer": 2,
+    "explanation": "Microsoft Excel is a spreadsheet; Word is a word processor, Access a database, PowerPoint for presentations."
+  },
+  {
+    "id": "cst-b2-042",
+    "topic": "Spreadsheet Package",
+    "question": "What is the box where a row meets a column in a spreadsheet?",
+    "options": [
+      "cell",
+      "formula",
+      "range",
+      "worksheet"
+    ],
+    "answer": 0,
+    "explanation": "A cell is the box formed where a row meets a column, identified by its address."
+  },
+  {
+    "id": "cst-b2-043",
+    "topic": "Spreadsheet Package",
+    "question": "The address of the cell in column B and row 3 is",
+    "options": [
+      "B-3",
+      "B3",
+      "3B",
+      "3-B"
+    ],
+    "answer": 1,
+    "explanation": "A cell address combines its column letter and row number, as in B3."
+  },
+  {
+    "id": "cst-b2-044",
+    "topic": "Spreadsheet Package",
+    "question": "What sign must a spreadsheet formula start with?",
+    "options": [
+      "asterisk (*)",
+      "dollar sign ($)",
+      "plus sign (+)",
+      "equals sign (=)"
+    ],
+    "answer": 3,
+    "explanation": "Formulas start with = so the program knows to calculate rather than store text."
+  },
+  {
+    "id": "cst-b2-045",
+    "topic": "Spreadsheet Package",
+    "question": "The formula =SUM(A1:A5) in a spreadsheet calculates the",
+    "options": [
+      "number of cells from A1 to A5",
+      "average of A1 to A5",
+      "total of the values in cells A1 to A5",
+      "largest value in A1 to A5"
+    ],
+    "answer": 2,
+    "explanation": "SUM adds all the values in the range A1:A5."
+  },
+  {
+    "id": "cst-b2-046",
+    "topic": "Spreadsheet Package",
+    "question": "The function used to find the average of values in a spreadsheet is",
+    "options": [
+      "AVERAGE",
+      "MAX",
+      "SUM",
+      "COUNT"
+    ],
+    "answer": 0,
+    "explanation": "AVERAGE finds the mean of a range; SUM totals it, MAX finds the largest, COUNT counts numbers."
+  },
+  {
+    "id": "cst-b2-047",
+    "topic": "Spreadsheet Package",
+    "question": "Why would you make a chart in a spreadsheet?",
+    "options": [
+      "print a document",
+      "edit text",
+      "store raw data",
+      "present data in graphical form"
+    ],
+    "answer": 3,
+    "explanation": "Charts turn numbers into graphs such as bar or pie charts for easy understanding."
+  },
+  {
+    "id": "cst-b2-048",
+    "topic": "Database Package",
+    "question": "What is a database?",
+    "options": [
+      "unrelated files on a disk",
+      "related data organised for easy access",
+      "printed documents only",
+      "computer programs only"
+    ],
+    "answer": 1,
+    "explanation": "A database stores related data in an organised way so it can be retrieved and updated easily."
+  },
+  {
+    "id": "cst-b2-049",
+    "topic": "Database Package",
+    "question": "Name a database package",
+    "options": [
+      "Microsoft Word",
+      "Microsoft Access",
+      "Microsoft Excel",
+      "Microsoft PowerPoint"
+    ],
+    "answer": 1,
+    "explanation": "Microsoft Access is a database management system; Word, Excel and PowerPoint are other package types."
+  },
+  {
+    "id": "cst-b2-050",
+    "topic": "Database Package",
+    "question": "Each horizontal line of a database table is a what?",
+    "options": [
+      "field",
+      "key",
+      "record",
+      "form"
+    ],
+    "answer": 2,
+    "explanation": "Each row in a table is a record (one item, such as one student); each column is a field."
+  },
+  {
+    "id": "cst-b2-051",
+    "topic": "Database Package",
+    "question": "In a database table, a column is also called a",
+    "options": [
+      "query",
+      "record",
+      "key",
+      "field"
+    ],
+    "answer": 3,
+    "explanation": "A column (field) holds one attribute, such as Name or Age, for every record."
+  },
+  {
+    "id": "cst-b2-052",
+    "topic": "Database Package",
+    "question": "What does a primary key do in a database?",
+    "options": [
+      "uniquely identifies each record",
+      "stores pictures only",
+      "links two tables loosely",
+      "holds the largest value"
+    ],
+    "answer": 0,
+    "explanation": "A primary key, such as an admission number, has a unique value for every record."
+  },
+  {
+    "id": "cst-b2-053",
+    "topic": "Database Package",
+    "question": "How do you get specific information out of a database?",
+    "options": [
+      "retrieve specific information from the tables",
+      "enter new records only",
+      "print the whole database",
+      "design the table layout"
+    ],
+    "answer": 0,
+    "explanation": "A query asks the database for records that meet stated conditions."
+  },
+  {
+    "id": "cst-b2-054",
+    "topic": "Database Package",
+    "question": "What is a form for in a database package?",
+    "options": [
+      "creating reports",
+      "storing data permanently",
+      "entering and viewing data easily",
+      "sorting records"
+    ],
+    "answer": 2,
+    "explanation": "Forms give a user-friendly screen for entering and editing records."
+  },
+  {
+    "id": "cst-b2-055",
+    "topic": "Database Package",
+    "question": "What is a database report used for?",
+    "options": [
+      "create a new table",
+      "delete records",
+      "enter new data",
+      "present selected data in a printable format"
+    ],
+    "answer": 3,
+    "explanation": "Reports organise and print data, such as a list of students, in a readable layout."
+  },
+  {
+    "id": "cst-b2-056",
+    "topic": "Graphics Package",
+    "question": "What is a graphics package used to make?",
+    "options": [
+      "managing data",
+      "creating and editing images",
+      "writing letters",
+      "calculating figures"
+    ],
+    "answer": 1,
+    "explanation": "Graphics packages, such as CorelDRAW and Photoshop, create and edit pictures and designs."
+  },
+  {
+    "id": "cst-b2-057",
+    "topic": "Graphics Package",
+    "question": "Name a graphics package",
+    "options": [
+      "Microsoft Word",
+      "Microsoft Access",
+      "Microsoft Excel",
+      "CorelDRAW"
+    ],
+    "answer": 3,
+    "explanation": "CorelDRAW is a graphics package; the others are word processing, spreadsheet and database packages."
+  },
+  {
+    "id": "cst-b2-058",
+    "topic": "Graphics Package",
+    "question": "A picture made up of tiny dots is described as",
+    "options": [
+      "a bitmap (raster) image",
+      "a text file",
+      "a sound file",
+      "a vector image"
+    ],
+    "answer": 0,
+    "explanation": "Bitmap images are grids of pixels; enlarging them too much makes them look blocky."
+  },
+  {
+    "id": "cst-b2-059",
+    "topic": "Graphics Package",
+    "question": "Vector graphics are images defined by",
+    "options": [
+      "photographs",
+      "dots of colour",
+      "mathematical lines and curves",
+      "scanned pages"
+    ],
+    "answer": 2,
+    "explanation": "Vector images use mathematical shapes, so they can be resized without losing quality."
+  },
+  {
+    "id": "cst-b2-060",
+    "topic": "Graphics Package",
+    "question": "The tool used to draw a straight line in a graphics package is the",
+    "options": [
+      "text tool",
+      "line tool",
+      "eraser",
+      "paint bucket"
+    ],
+    "answer": 1,
+    "explanation": "The line tool draws straight lines; the paint bucket fills areas with colour."
+  },
+  {
+    "id": "cst-b2-061",
+    "topic": "Graphics Package",
+    "question": "The fill tool in a graphics package is used to",
+    "options": [
+      "colour an enclosed area",
+      "erase part of an image",
+      "draw a circle",
+      "type text"
+    ],
+    "answer": 0,
+    "explanation": "The fill (paint bucket) tool pours colour into a closed shape or area."
+  },
+  {
+    "id": "cst-b2-062",
+    "topic": "Graphics Package",
+    "question": "Cropping an image means",
+    "options": [
+      "rotating it by 90 degrees",
+      "changing its colours",
+      "enlarging the whole image",
+      "cutting off unwanted outer parts"
+    ],
+    "answer": 3,
+    "explanation": "Cropping trims the edges of an image to remove unwanted parts."
+  },
+  {
+    "id": "cst-b2-063",
+    "topic": "Graphics Package",
+    "question": "One common file format for photographs is",
+    "options": [
+      "DOCX",
+      "JPEG",
+      "XLSX",
+      "MP3"
+    ],
+    "answer": 1,
+    "explanation": "JPEG is a common image format; DOCX is a document, XLSX a spreadsheet, MP3 an audio format."
+  },
+  {
+    "id": "cst-b2-064",
+    "topic": "Presentation Package",
+    "question": "A presentation package is software used for creating",
+    "options": [
+      "letters",
+      "databases",
+      "slide shows",
+      "spreadsheets"
+    ],
+    "answer": 2,
+    "explanation": "Presentation packages, such as Microsoft PowerPoint, make slides for talks and lectures."
+  },
+  {
+    "id": "cst-b2-065",
+    "topic": "Presentation Package",
+    "question": "Name a presentation package",
+    "options": [
+      "Microsoft PowerPoint",
+      "Microsoft Word",
+      "Microsoft Excel",
+      "Microsoft Access"
+    ],
+    "answer": 0,
+    "explanation": "PowerPoint is the presentation package; Word, Excel and Access serve other purposes."
+  },
+  {
+    "id": "cst-b2-066",
+    "topic": "Presentation Package",
+    "question": "Each page of a presentation is called a",
+    "options": [
+      "record",
+      "cell",
+      "sheet",
+      "slide"
+    ],
+    "answer": 3,
+    "explanation": "A presentation is made of slides, each holding text, images or other content."
+  },
+  {
+    "id": "cst-b2-067",
+    "topic": "Presentation Package",
+    "question": "A slide layout determines the",
+    "options": [
+      "colour of the computer screen",
+      "arrangement of text and objects on a slide",
+      "speed of the slide show",
+      "size of the file"
+    ],
+    "answer": 1,
+    "explanation": "Layouts place title, text and pictures in set positions on a slide."
+  },
+  {
+    "id": "cst-b2-068",
+    "topic": "Presentation Package",
+    "question": "Animation in a presentation is used to",
+    "options": [
+      "save the file",
+      "print the slides",
+      "add movement to text or objects",
+      "change the slide size"
+    ],
+    "answer": 2,
+    "explanation": "Animation makes text or objects appear, move or disappear during a show."
+  },
+  {
+    "id": "cst-b2-069",
+    "topic": "Presentation Package",
+    "question": "A slide transition is an effect applied when moving from",
+    "options": [
+      "one file to another",
+      "one font to another",
+      "one slide to the next",
+      "one cell to another"
+    ],
+    "answer": 2,
+    "explanation": "Transitions, such as fade or wipe, control how one slide changes to the next."
+  },
+  {
+    "id": "cst-b2-070",
+    "topic": "Presentation Package",
+    "question": "The slide show view in a presentation package is used to",
+    "options": [
+      "create a new slide",
+      "print handouts",
+      "edit the slide content",
+      "display the slides full screen for an audience"
+    ],
+    "answer": 3,
+    "explanation": "Slide show view runs the presentation full screen for the audience."
+  },
+  {
+    "id": "cst-b2-071",
+    "topic": "Web Design Package",
+    "question": "What can you build with a web design package?",
+    "options": [
+      "spreadsheets",
+      "web pages and websites",
+      "databases",
+      "printed letters"
+    ],
+    "answer": 1,
+    "explanation": "Web design packages build pages that can be published on the internet."
+  },
+  {
+    "id": "cst-b2-072",
+    "topic": "Web Design Package",
+    "question": "The language used to structure content on a web page is",
+    "options": [
+      "HTML",
+      "SQL",
+      "Python only",
+      "CSS only"
+    ],
+    "answer": 0,
+    "explanation": "HTML (HyperText Markup Language) marks up headings, paragraphs, links and images on a page."
+  },
+  {
+    "id": "cst-b2-073",
+    "topic": "Web Design Package",
+    "question": "HTML stands for",
+    "options": [
+      "Hyperlink Text Mode Language",
+      "HyperText Markup Language",
+      "HighText Machine Language",
+      "Home Tool Markup Language"
+    ],
+    "answer": 1,
+    "explanation": "HTML is HyperText Markup Language, the standard language for web pages."
+  },
+  {
+    "id": "cst-b2-074",
+    "topic": "Web Design Package",
+    "question": "CSS is used in web design mainly to",
+    "options": [
+      "create images",
+      "run programs on a server",
+      "store data in tables",
+      "control the style and layout of a web page"
+    ],
+    "answer": 3,
+    "explanation": "CSS (Cascading Style Sheets) sets colours, fonts, spacing and layout of web pages."
+  },
+  {
+    "id": "cst-b2-075",
+    "topic": "Web Design Package",
+    "question": "What is a hyperlink?",
+    "options": [
+      "heading on the page",
+      "picture on the page",
+      "link that takes the user to another page or resource",
+      "form for entering data"
+    ],
+    "answer": 2,
+    "explanation": "A hyperlink is clickable text or an image that jumps to another page or file."
+  },
+  {
+    "id": "cst-b2-076",
+    "topic": "Web Design Package",
+    "question": "The software used to view web pages is called a",
+    "options": [
+      "web browser",
+      "web server",
+      "search engine",
+      "word processor"
+    ],
+    "answer": 0,
+    "explanation": "A browser, such as Chrome or Firefox, displays web pages to the user."
+  },
+  {
+    "id": "cst-b2-077",
+    "topic": "Web Design Package",
+    "question": "A domain name is the",
+    "options": [
+      "title of a web page",
+      "password of a website",
+      "name of a computer file",
+      "address used to find a website on the internet"
+    ],
+    "answer": 3,
+    "explanation": "A domain name, such as example.com, is the human-readable address of a website."
+  },
+  {
+    "id": "cst-b2-078",
+    "topic": "Web Design Package",
+    "question": "The first page of a website, usually called the home page, is the page that",
+    "options": [
+      "lists all the products",
+      "loads first when the site is opened",
+      "holds the site map",
+      "contains the contact form"
+    ],
+    "answer": 1,
+    "explanation": "The home page is the main entry page of a website."
+  },
+  {
+    "id": "cst-b2-079",
+    "topic": "Concept of Computer Files",
+    "question": "A computer file is a collection of",
+    "options": [
+      "printed pages",
+      "hardware parts",
+      "related data stored under one name",
+      "unrelated programs"
+    ],
+    "answer": 2,
+    "explanation": "A file is a named collection of data stored on a disk, such as a document or a picture."
+  },
+  {
+    "id": "cst-b2-080",
+    "topic": "Concept of Computer Files",
+    "question": "A folder (directory) in a computer is used to",
+    "options": [
+      "organise files into groups",
+      "run programs",
+      "store the operating system only",
+      "print documents"
+    ],
+    "answer": 0,
+    "explanation": "Folders group related files together so they can be found easily."
+  },
+  {
+    "id": "cst-b2-081",
+    "topic": "Concept of Computer Files",
+    "question": "The name given to a file usually consists of the filename and the",
+    "options": [
+      "file date",
+      "file size",
+      "file extension",
+      "file colour"
+    ],
+    "answer": 2,
+    "explanation": "A file name has a name and an extension, such as .docx, which shows its type."
+  },
+  {
+    "id": "cst-b2-082",
+    "topic": "Concept of Computer Files",
+    "question": "The file extension .txt indicates a",
+    "options": [
+      "video file",
+      "picture file",
+      "sound file",
+      "text file"
+    ],
+    "answer": 3,
+    "explanation": "The .txt extension marks a plain text file; .jpg is a picture, .mp3 is sound, .mp4 is video."
+  },
+  {
+    "id": "cst-b2-083",
+    "topic": "Concept of Computer Files",
+    "question": "The file extension .xlsx belongs to a",
+    "options": [
+      "spreadsheet file",
+      "picture file",
+      "database file",
+      "word document"
+    ],
+    "answer": 0,
+    "explanation": "The .xlsx extension is an Excel spreadsheet file; .docx is a Word document."
+  },
+  {
+    "id": "cst-b2-084",
+    "topic": "Concept of Computer Files",
+    "question": "A file path shows the",
+    "options": [
+      "date the file was made",
+      "location of a file in the folder structure",
+      "content of the file",
+      "size of the file"
+    ],
+    "answer": 1,
+    "explanation": "A file path lists the folders leading to a file, such as Documents/School/report.docx."
+  },
+  {
+    "id": "cst-b2-085",
+    "topic": "Concept of Computer Files",
+    "question": "The root directory of a storage device is the",
+    "options": [
+      "smallest folder on the disk",
+      "top-level folder that holds all other folders",
+      "folder for system files only",
+      "folder for deleted files"
+    ],
+    "answer": 1,
+    "explanation": "The root directory is the highest level of a disk, containing all other folders and files."
+  },
+  {
+    "id": "cst-b2-086",
+    "topic": "Concept of Computer Files",
+    "question": "A file that is marked read-only can be",
+    "options": [
+      "moved anywhere",
+      "renamed freely",
+      "opened and read but not changed",
+      "deleted easily"
+    ],
+    "answer": 2,
+    "explanation": "A read-only file can be opened and read, but changes cannot be saved to it."
+  },
+  {
+    "id": "cst-b2-087",
+    "topic": "Handling Computer Files",
+    "question": "To copy a file in Windows, the keyboard shortcut is",
+    "options": [
+      "Ctrl + C",
+      "Ctrl + X",
+      "Ctrl + Z",
+      "Ctrl + V"
+    ],
+    "answer": 0,
+    "explanation": "Ctrl+C copies, Ctrl+X cuts, Ctrl+V pastes, Ctrl+Z undoes."
+  },
+  {
+    "id": "cst-b2-088",
+    "topic": "Handling Computer Files",
+    "question": "Pasting a copied file is done with the shortcut",
+    "options": [
+      "Ctrl + A",
+      "Ctrl + X",
+      "Ctrl + C",
+      "Ctrl + V"
+    ],
+    "answer": 3,
+    "explanation": "Ctrl+V pastes the copied or cut item into the current location."
+  },
+  {
+    "id": "cst-b2-089",
+    "topic": "Handling Computer Files",
+    "question": "Deleting a file in Windows usually moves it first to the",
+    "options": [
+      "Control Panel",
+      "Documents folder",
+      "Desktop",
+      "Recycle Bin"
+    ],
+    "answer": 3,
+    "explanation": "Deleted files go to the Recycle Bin, from where they can be restored or permanently removed."
+  },
+  {
+    "id": "cst-b2-090",
+    "topic": "Handling Computer Files",
+    "question": "To permanently delete a file without sending it to the Recycle Bin, use",
+    "options": [
+      "Ctrl + Shift",
+      "Shift + Delete",
+      "Ctrl + Delete",
+      "Alt + Delete"
+    ],
+    "answer": 1,
+    "explanation": "Shift+Delete removes a file permanently instead of sending it to the Recycle Bin."
+  },
+  {
+    "id": "cst-b2-091",
+    "topic": "Handling Computer Files",
+    "question": "Renaming a file means",
+    "options": [
+      "moving it to another folder",
+      "deleting it",
+      "giving it a new name",
+      "making a copy of it"
+    ],
+    "answer": 2,
+    "explanation": "Renaming changes the file's name while its contents and location stay the same."
+  },
+  {
+    "id": "cst-b2-092",
+    "topic": "Handling Computer Files",
+    "question": "Compressing a file is done to",
+    "options": [
+      "reduce its size for storage or sending",
+      "change its content",
+      "increase its size",
+      "delete it"
+    ],
+    "answer": 0,
+    "explanation": "Compression (zipping) shrinks a file so it takes less space and sends faster."
+  },
+  {
+    "id": "cst-b2-093",
+    "topic": "Handling Computer Files",
+    "question": "The file format ZIP is used for",
+    "options": [
+      "word documents",
+      "videos",
+      "compressed files and folders",
+      "pictures"
+    ],
+    "answer": 2,
+    "explanation": "A ZIP file holds one or more files in compressed form."
+  },
+  {
+    "id": "cst-b2-094",
+    "topic": "Handling Computer Files",
+    "question": "Backing up files means",
+    "options": [
+      "making extra copies to protect against loss",
+      "renaming files",
+      "moving files to the desktop",
+      "deleting old files"
+    ],
+    "answer": 0,
+    "explanation": "A backup is a spare copy of data kept so work can be recovered after loss or damage."
+  },
+  {
+    "id": "cst-b2-095",
+    "topic": "Booting and Shutting Down Process",
+    "question": "Booting a computer means",
+    "options": [
+      "formatting the hard disk",
+      "starting it up and loading the operating system",
+      "switching it off",
+      "installing new software"
+    ],
+    "answer": 1,
+    "explanation": "Booting is the process of starting the computer and loading the operating system into memory."
+  },
+  {
+    "id": "cst-b2-096",
+    "topic": "Booting and Shutting Down Process",
+    "question": "The program that starts the computer and checks its hardware is the",
+    "options": [
+      "web browser",
+      "antivirus",
+      "word processor",
+      "BIOS"
+    ],
+    "answer": 3,
+    "explanation": "The BIOS (Basic Input/Output System) runs start-up checks and loads the operating system."
+  },
+  {
+    "id": "cst-b2-097",
+    "topic": "Booting and Shutting Down Process",
+    "question": "When is a computer cold booted?",
+    "options": [
+      "already running",
+      "restarting after a crash",
+      "in sleep mode",
+      "completely switched off"
+    ],
+    "answer": 3,
+    "explanation": "Cold booting powers on a computer from a fully off state; warm booting restarts one already on."
+  },
+  {
+    "id": "cst-b2-098",
+    "topic": "Booting and Shutting Down Process",
+    "question": "How is warm booting different from cold booting?",
+    "options": [
+      "starting a computer from off",
+      "shutting a computer down",
+      "restarting a computer that is already on",
+      "putting a computer to sleep"
+    ],
+    "answer": 2,
+    "explanation": "Warm booting restarts the system without switching the power off, often with Ctrl+Alt+Delete."
+  },
+  {
+    "id": "cst-b2-099",
+    "topic": "Booting and Shutting Down Process",
+    "question": "What does POST mean during booting?",
+    "options": [
+      "Power Off System Test",
+      "Power-On Self Test",
+      "Personal Output System Test",
+      "Program Operating System Test"
+    ],
+    "answer": 1,
+    "explanation": "POST is the Power-On Self Test, which checks the hardware before the operating system loads."
+  },
+  {
+    "id": "cst-b2-100",
+    "topic": "Booting and Shutting Down Process",
+    "question": "The correct way to switch off a computer is to",
+    "options": [
+      "use the shut down command in the operating system",
+      "press and hold the power button always",
+      "unplug the monitor",
+      "pull out the power plug"
+    ],
+    "answer": 0,
+    "explanation": "Using the shut down command lets the system close programs and save settings safely."
+  },
+  {
+    "id": "cst-b2-101",
+    "topic": "Booting and Shutting Down Process",
+    "question": "Restarting a computer means",
+    "options": [
+      "changing the password",
+      "shutting it down and starting it again",
+      "logging off a user",
+      "putting it to sleep"
+    ],
+    "answer": 1,
+    "explanation": "Restarting closes the system and boots it again, often to apply updates or clear problems."
+  },
+  {
+    "id": "cst-b2-102",
+    "topic": "Booting and Shutting Down Process",
+    "question": "Sleep mode in a computer is a state in which the computer",
+    "options": [
+      "is fully switched off",
+      "restarts automatically",
+      "deletes all open files",
+      "uses very little power and can resume quickly"
+    ],
+    "answer": 3,
+    "explanation": "Sleep mode keeps the session in memory at low power so work can resume quickly."
+  },
+  {
+    "id": "cst-b2-103",
+    "topic": "Computer Maintenance",
+    "question": "Computer maintenance is the practice of",
+    "options": [
+      "keeping the computer in good working condition",
+      "printing documents",
+      "buying a new computer",
+      "installing games"
+    ],
+    "answer": 0,
+    "explanation": "Maintenance includes cleaning, updating software and checking hardware to prevent faults."
+  },
+  {
+    "id": "cst-b2-104",
+    "topic": "Computer Maintenance",
+    "question": "One reason for regularly updating antivirus software is to",
+    "options": [
+      "increase the hard disk size",
+      "make the computer faster always",
+      "protect the computer from new viruses",
+      "change the operating system"
+    ],
+    "answer": 2,
+    "explanation": "Antivirus updates add detection for newly discovered viruses and malware."
+  },
+  {
+    "id": "cst-b2-105",
+    "topic": "Computer Maintenance",
+    "question": "Dust inside a computer should be removed because it can cause",
+    "options": [
+      "more storage space",
+      "overheating of parts",
+      "better display",
+      "faster processing"
+    ],
+    "answer": 1,
+    "explanation": "Dust blocks fans and vents, causing overheating that can damage components."
+  },
+  {
+    "id": "cst-b2-106",
+    "topic": "Computer Maintenance",
+    "question": "Disk defragmentation is done to",
+    "options": [
+      "delete all files",
+      "increase the disk size",
+      "reorganise files so the disk works faster",
+      "format the disk"
+    ],
+    "answer": 2,
+    "explanation": "Defragmentation gathers scattered file parts together so the disk reads them more quickly."
+  },
+  {
+    "id": "cst-b2-107",
+    "topic": "Computer Maintenance",
+    "question": "A surge protector is used with a computer to",
+    "options": [
+      "store more data",
+      "increase its speed",
+      "cool its processor",
+      "protect it from sudden power surges"
+    ],
+    "answer": 3,
+    "explanation": "A surge protector blocks voltage spikes that could damage the computer."
+  },
+  {
+    "id": "cst-b2-108",
+    "topic": "Computer Maintenance",
+    "question": "An uninterruptible power supply (UPS) gives a computer",
+    "options": [
+      "temporary power during an outage",
+      "faster internet",
+      "permanent electricity",
+      "extra storage"
+    ],
+    "answer": 0,
+    "explanation": "A UPS supplies battery power briefly during a blackout so work can be saved and the system shut down safely."
+  },
+  {
+    "id": "cst-b2-109",
+    "topic": "Computer Maintenance",
+    "question": "One way to prevent virus infection is to avoid",
+    "options": [
+      "updating software",
+      "using a password",
+      "opening attachments from unknown senders",
+      "backing up files"
+    ],
+    "answer": 2,
+    "explanation": "Attachments from unknown sources often carry viruses and other malware."
+  },
+  {
+    "id": "cst-b2-110",
+    "topic": "Computer Maintenance",
+    "question": "Regular backup of data is a maintenance practice that protects against",
+    "options": [
+      "loss of data from failure or attack",
+      "hardware theft only",
+      "slow internet",
+      "virus infection only"
+    ],
+    "answer": 0,
+    "explanation": "Backups let data be restored after hardware failure, accidental deletion or ransomware attack."
+  },
+  {
+    "id": "cst-b2-111",
+    "topic": "Computer Room Management",
+    "question": "A computer laboratory is a room specially set up with computers for",
+    "options": [
+      "storing old books",
+      "teaching and practical work",
+      "playing games only",
+      "holding meetings"
+    ],
+    "answer": 1,
+    "explanation": "A computer laboratory provides computers and space for learning and practice."
+  },
+  {
+    "id": "cst-b2-112",
+    "topic": "Computer Room Management",
+    "question": "One rule for users of a computer laboratory is to",
+    "options": [
+      "bring food to the lab",
+      "pour water on the floor",
+      "eat at the keyboard",
+      "avoid eating and drinking near computers"
+    ],
+    "answer": 3,
+    "explanation": "Food and drinks can spill into keyboards and attract pests, so they are not allowed near computers."
+  },
+  {
+    "id": "cst-b2-113",
+    "topic": "Computer Room Management",
+    "question": "Computers in a laboratory should be arranged to allow",
+    "options": [
+      "easy movement and supervision",
+      "blocking of the exits",
+      "crowding in one corner",
+      "facing the wall only"
+    ],
+    "answer": 0,
+    "explanation": "Good arrangement gives space to move, lets the teacher see all screens and keeps exits clear."
+  },
+  {
+    "id": "cst-b2-114",
+    "topic": "Computer Room Management",
+    "question": "Proper lighting in a computer room is important to reduce",
+    "options": [
+      "noise",
+      "eye strain",
+      "computer speed",
+      "heat from computers"
+    ],
+    "answer": 1,
+    "explanation": "Good lighting without glare on screens reduces eye strain for users."
+  },
+  {
+    "id": "cst-b2-115",
+    "topic": "Computer Room Management",
+    "question": "The temperature in a computer laboratory should be kept cool mainly to",
+    "options": [
+      "save electricity",
+      "reduce noise",
+      "make users sleep",
+      "prevent computers from overheating"
+    ],
+    "answer": 3,
+    "explanation": "Computers generate heat, so a cool room helps them work reliably."
+  },
+  {
+    "id": "cst-b2-116",
+    "topic": "Computer Room Management",
+    "question": "A fire extinguisher in a computer room should be of the type suitable for",
+    "options": [
+      "wood fires only",
+      "cooking fires only",
+      "electrical fires",
+      "paper fires only"
+    ],
+    "answer": 2,
+    "explanation": "Electrical fires need a non-conductive extinguisher, such as CO2 or dry powder, not water."
+  },
+  {
+    "id": "cst-b2-117",
+    "topic": "Computer Room Management",
+    "question": "The person in charge of a computer laboratory is the",
+    "options": [
+      "laboratory attendant or administrator",
+      "school principal",
+      "cleaner",
+      "security guard"
+    ],
+    "answer": 0,
+    "explanation": "The laboratory administrator manages the computers, users and maintenance of the room."
+  },
+  {
+    "id": "cst-b2-118",
+    "topic": "Communication Systems",
+    "question": "A communication system is a means of",
+    "options": [
+      "printing documents",
+      "playing music",
+      "storing data only",
+      "sending and receiving information"
+    ],
+    "answer": 3,
+    "explanation": "Communication systems move information between people or devices."
+  },
+  {
+    "id": "cst-b2-119",
+    "topic": "Communication Systems",
+    "question": "The sender in a communication system is the person or device that",
+    "options": [
+      "carries the message",
+      "receives the message",
+      "originates the message",
+      "stores the message"
+    ],
+    "answer": 2,
+    "explanation": "The sender creates and sends the message; the receiver is the one it is sent to."
+  },
+  {
+    "id": "cst-b2-120",
+    "topic": "Communication Systems",
+    "question": "The medium in a communication system is the",
+    "options": [
+      "message itself",
+      "channel through which the message travels",
+      "person receiving the message",
+      "person sending the message"
+    ],
+    "answer": 1,
+    "explanation": "The medium or channel, such as air, cable or radio waves, carries the message."
+  },
+  {
+    "id": "cst-b2-121",
+    "topic": "Communication Systems",
+    "question": "A telephone is an example of a communication device that transmits",
+    "options": [
+      "smell",
+      "voice",
+      "printed text only",
+      "images only"
+    ],
+    "answer": 1,
+    "explanation": "The telephone carries voice conversations over a network."
+  },
+  {
+    "id": "cst-b2-122",
+    "topic": "Communication Systems",
+    "question": "Radio communication uses",
+    "options": [
+      "electromagnetic waves",
+      "paper",
+      "wires only",
+      "sound in water"
+    ],
+    "answer": 0,
+    "explanation": "Radio sends information as electromagnetic waves through the air."
+  },
+  {
+    "id": "cst-b2-123",
+    "topic": "Communication Systems",
+    "question": "One advantage of the mobile phone over the fixed telephone is its",
+    "options": [
+      "higher call cost always",
+      "need for wires",
+      "portability",
+      "fixed location"
+    ],
+    "answer": 2,
+    "explanation": "A mobile phone can be carried and used anywhere with network coverage."
+  },
+  {
+    "id": "cst-b2-124",
+    "topic": "Communication Systems",
+    "question": "Satellite communication is used mainly for",
+    "options": [
+      "printing documents",
+      "local phone calls only",
+      "storing data",
+      "television broadcasting and long-distance links"
+    ],
+    "answer": 3,
+    "explanation": "Satellites relay TV signals and long-distance communication across continents."
+  },
+  {
+    "id": "cst-b2-125",
+    "topic": "Communication Systems",
+    "question": "The device that converts sound into electrical signals in a telephone is the",
+    "options": [
+      "battery",
+      "speaker",
+      "microphone",
+      "antenna"
+    ],
+    "answer": 2,
+    "explanation": "The microphone changes sound waves into electrical signals; the speaker does the reverse."
+  },
+  {
+    "id": "cst-b2-126",
+    "topic": "Application Areas of ICT",
+    "question": "How does ICT help in education?",
+    "options": [
+      "farming only",
+      "computer-aided learning and online classes",
+      "banking only",
+      "hospital treatment only"
+    ],
+    "answer": 1,
+    "explanation": "ICT supports e-learning, digital libraries and online examinations in education."
+  },
+  {
+    "id": "cst-b2-127",
+    "topic": "Application Areas of ICT",
+    "question": "What does ICT do for banks?",
+    "options": [
+      "growing crops",
+      "teaching students",
+      "treating patients",
+      "automated teller machines and online banking"
+    ],
+    "answer": 3,
+    "explanation": "ATMs, online banking and electronic transfers are ICT applications in banking."
+  },
+  {
+    "id": "cst-b2-128",
+    "topic": "Application Areas of ICT",
+    "question": "How is ICT used in medicine?",
+    "options": [
+      "patient records and diagnostic imaging",
+      "printing money",
+      "harvesting crops",
+      "teaching classes"
+    ],
+    "answer": 0,
+    "explanation": "Hospitals use ICT for electronic records, scans and telemedicine."
+  },
+  {
+    "id": "cst-b2-129",
+    "topic": "Application Areas of ICT",
+    "question": "E-commerce is an application of ICT in",
+    "options": [
+      "education only",
+      "medicine only",
+      "farming only",
+      "business and trade"
+    ],
+    "answer": 3,
+    "explanation": "E-commerce uses the internet for buying and selling goods and services."
+  },
+  {
+    "id": "cst-b2-130",
+    "topic": "Application Areas of ICT",
+    "question": "How can ICT help a farmer?",
+    "options": [
+      "weather forecasting and market information",
+      "printing textbooks",
+      "building houses",
+      "treating patients"
+    ],
+    "answer": 0,
+    "explanation": "Farmers use ICT for weather forecasts, prices and advice on crops and animals."
+  },
+  {
+    "id": "cst-b2-131",
+    "topic": "Application Areas of ICT",
+    "question": "How does ICT help transport?",
+    "options": [
+      "growing food",
+      "diagnosing diseases",
+      "traffic control and online ticketing",
+      "teaching lessons"
+    ],
+    "answer": 2,
+    "explanation": "ICT manages traffic lights, flight bookings and online transport tickets."
+  },
+  {
+    "id": "cst-b2-132",
+    "topic": "Application Areas of ICT",
+    "question": "What does e-government do for citizens?",
+    "options": [
+      "treat patients",
+      "deliver services to citizens online",
+      "sell goods in markets",
+      "teach in schools"
+    ],
+    "answer": 1,
+    "explanation": "E-government lets citizens apply for documents, pay taxes and get information online."
+  },
+  {
+    "id": "cst-b2-133",
+    "topic": "Application Areas of ICT",
+    "question": "ICT in entertainment includes",
+    "options": [
+      "hospital records",
+      "music streaming and video games",
+      "banking services",
+      "school examinations"
+    ],
+    "answer": 1,
+    "explanation": "Streaming, gaming and digital media are ICT applications in entertainment."
+  },
+  {
+    "id": "cst-b2-134",
+    "topic": "Internet",
+    "question": "What is the internet?",
+    "options": [
+      "telephone line",
+      "local network in one building",
+      "single computer",
+      "worldwide network of connected computers"
+    ],
+    "answer": 3,
+    "explanation": "The internet links networks around the world so computers can share information."
+  },
+  {
+    "id": "cst-b2-135",
+    "topic": "Internet",
+    "question": "The service on the internet used for sending and receiving messages is",
+    "options": [
+      "file transfer",
+      "the World Wide Web",
+      "electronic mail",
+      "video streaming"
+    ],
+    "answer": 2,
+    "explanation": "Electronic mail (email) sends written messages between users over the internet."
+  },
+  {
+    "id": "cst-b2-136",
+    "topic": "Internet",
+    "question": "A search engine on the internet is used to",
+    "options": [
+      "find information on the web",
+      "store files",
+      "send emails",
+      "make phone calls"
+    ],
+    "answer": 0,
+    "explanation": "Search engines, such as Google, locate web pages matching a user's query."
+  },
+  {
+    "id": "cst-b2-137",
+    "topic": "Internet",
+    "question": "The address of a website on the internet is called its",
+    "options": [
+      "IP address only",
+      "username",
+      "email address",
+      "URL"
+    ],
+    "answer": 3,
+    "explanation": "A URL (Uniform Resource Locator) is the address used to reach a web page."
+  },
+  {
+    "id": "cst-b2-138",
+    "topic": "Internet",
+    "question": "To connect to the internet, a computer needs an",
+    "options": [
+      "internet service provider (ISP)",
+      "scanner",
+      "printer",
+      "projector"
+    ],
+    "answer": 0,
+    "explanation": "An ISP provides the connection that links a computer or network to the internet."
+  },
+  {
+    "id": "cst-b2-139",
+    "topic": "Internet",
+    "question": "Downloading from the internet means",
+    "options": [
+      "deleting data online",
+      "copying data from the internet to your computer",
+      "printing a web page",
+      "sending data to the internet"
+    ],
+    "answer": 1,
+    "explanation": "Downloading brings a file from a server to your own device; uploading sends it the other way."
+  },
+  {
+    "id": "cst-b2-140",
+    "topic": "Internet",
+    "question": "One danger of using the internet is",
+    "options": [
+      "easy shopping",
+      "access to information",
+      "exposure to online fraud and harmful content",
+      "faster communication"
+    ],
+    "answer": 2,
+    "explanation": "The internet carries risks such as fraud, viruses and harmful content, so users need caution."
+  },
+  {
+    "id": "cst-b2-141",
+    "topic": "Electronic Mail",
+    "question": "Electronic mail (e-mail) is a method of sending messages",
+    "options": [
+      "over a computer network",
+      "by hand delivery",
+      "by telephone voice",
+      "by post"
+    ],
+    "answer": 0,
+    "explanation": "E-mail sends written messages and attachments between users over networks."
+  },
+  {
+    "id": "cst-b2-142",
+    "topic": "Electronic Mail",
+    "question": "An e-mail address consists of a username, the @ symbol and the",
+    "options": [
+      "street address",
+      "password",
+      "phone number",
+      "domain name"
+    ],
+    "answer": 3,
+    "explanation": "An address such as name@example.com has a username, @, and the domain of the mail provider."
+  },
+  {
+    "id": "cst-b2-143",
+    "topic": "Electronic Mail",
+    "question": "Where do incoming e-mails go?",
+    "options": [
+      "deleted messages",
+      "messages sent",
+      "messages received",
+      "draft messages"
+    ],
+    "answer": 2,
+    "explanation": "The inbox stores incoming mail; sent items hold outgoing mail, drafts hold unfinished mail."
+  },
+  {
+    "id": "cst-b2-144",
+    "topic": "Electronic Mail",
+    "question": "To send a copy of an e-mail to another person without the main recipient knowing, use",
+    "options": [
+      "Cc",
+      "Bcc",
+      "To",
+      "Subject"
+    ],
+    "answer": 1,
+    "explanation": "Bcc (blind carbon copy) sends a hidden copy; Cc sends a visible copy."
+  },
+  {
+    "id": "cst-b2-145",
+    "topic": "Electronic Mail",
+    "question": "Which file travels with an e-mail message?",
+    "options": [
+      "file sent along with the message",
+      "link to a website",
+      "copy of the inbox",
+      "picture in the signature"
+    ],
+    "answer": 0,
+    "explanation": "Attachments are files, such as documents or photos, sent with the email message."
+  },
+  {
+    "id": "cst-b2-146",
+    "topic": "Electronic Mail",
+    "question": "Spam e-mail refers to",
+    "options": [
+      "mail from friends",
+      "unwanted bulk messages sent to many people",
+      "important business mail",
+      "mail with attachments"
+    ],
+    "answer": 1,
+    "explanation": "Spam is unsolicited bulk mail, often advertising or scams."
+  },
+  {
+    "id": "cst-b2-147",
+    "topic": "Electronic Mail",
+    "question": "Why is e-mail better than ordinary post?",
+    "options": [
+      "less reliable",
+      "slower",
+      "more expensive",
+      "faster and cheaper"
+    ],
+    "answer": 3,
+    "explanation": "E-mail arrives in seconds and costs little, while post takes days."
+  },
+  {
+    "id": "cst-b2-148",
+    "topic": "Electronic Mail",
+    "question": "The subject line of an e-mail states the",
+    "options": [
+      "sender's name",
+      "date of sending",
+      "topic of the message",
+      "size of the attachment"
+    ],
+    "answer": 2,
+    "explanation": "The subject line briefly tells the recipient what the message is about."
+  },
+  {
+    "id": "cst-b2-149",
+    "topic": "Networking",
+    "question": "What is a computer network?",
+    "options": [
+      "made by one company",
+      "placed in the same room only",
+      "used by one person only",
+      "connected to share resources and information"
+    ],
+    "answer": 3,
+    "explanation": "A network links computers so they can share files, printers and internet access."
+  },
+  {
+    "id": "cst-b2-150",
+    "topic": "Networking",
+    "question": "A local area network (LAN) covers a",
+    "options": [
+      "single computer",
+      "whole country",
+      "small area such as an office or school",
+      "whole continent"
+    ],
+    "answer": 2,
+    "explanation": "A LAN connects computers in a building or campus; a WAN spans cities or countries."
+  },
+  {
+    "id": "cst-b2-151",
+    "topic": "Networking",
+    "question": "How large an area does a wide area network cover?",
+    "options": [
+      "large geographical area",
+      "single building",
+      "single room",
+      "single town only"
+    ],
+    "answer": 0,
+    "explanation": "A WAN links networks across cities, countries or continents, as the internet does."
+  },
+  {
+    "id": "cst-b2-152",
+    "topic": "Networking",
+    "question": "A network that connects computers in a city is called a",
+    "options": [
+      "wide area network",
+      "metropolitan area network (MAN)",
+      "personal area network",
+      "local area network"
+    ],
+    "answer": 1,
+    "explanation": "A MAN covers a city or large campus, larger than a LAN but smaller than a WAN."
+  },
+  {
+    "id": "cst-b2-153",
+    "topic": "Networking",
+    "question": "The device that connects different networks together is a",
+    "options": [
+      "router",
+      "keyboard",
+      "monitor",
+      "printer"
+    ],
+    "answer": 0,
+    "explanation": "A router forwards data between networks, such as a home network and the internet."
+  },
+  {
+    "id": "cst-b2-154",
+    "topic": "Networking",
+    "question": "A switch in a network is used to",
+    "options": [
+      "store files",
+      "connect devices within a network and direct data to the right device",
+      "connect to the internet",
+      "print documents"
+    ],
+    "answer": 1,
+    "explanation": "A switch links devices in a LAN and sends data only to the intended device."
+  },
+  {
+    "id": "cst-b2-155",
+    "topic": "Networking",
+    "question": "A network interface card (NIC) is used to",
+    "options": [
+      "supply power",
+      "store data",
+      "display images",
+      "connect a computer to a network"
+    ],
+    "answer": 3,
+    "explanation": "The NIC is the hardware that lets a computer send and receive data on a network."
+  },
+  {
+    "id": "cst-b2-156",
+    "topic": "Networking",
+    "question": "One advantage of networking computers is that it allows",
+    "options": [
+      "slower communication",
+      "each user to work alone",
+      "sharing of printers and files",
+      "higher cost for every user"
+    ],
+    "answer": 2,
+    "explanation": "Networks let many users share one printer, files and internet connection."
+  },
+  {
+    "id": "cst-b2-157",
+    "topic": "World Wide Web (www)",
+    "question": "What is the World Wide Web?",
+    "options": [
+      "interlinked documents accessed over the internet",
+      "emails in an inbox",
+      "files on a hard disk",
+      "computers in one office"
+    ],
+    "answer": 0,
+    "explanation": "The web is the collection of linked pages and resources reached through browsers."
+  },
+  {
+    "id": "cst-b2-158",
+    "topic": "World Wide Web (www)",
+    "question": "The World Wide Web was invented by",
+    "options": [
+      "Bill Gates",
+      "Tim Berners-Lee",
+      "Charles Babbage",
+      "Steve Jobs"
+    ],
+    "answer": 1,
+    "explanation": "Tim Berners-Lee invented the web in 1989 while working at CERN."
+  },
+  {
+    "id": "cst-b2-159",
+    "topic": "World Wide Web (www)",
+    "question": "What is a web page?",
+    "options": [
+      "sent by post",
+      "stored on a printer",
+      "printed on paper only",
+      "displayed by a web browser"
+    ],
+    "answer": 3,
+    "explanation": "A web page is a document, usually written in HTML, shown by a browser."
+  },
+  {
+    "id": "cst-b2-160",
+    "topic": "World Wide Web (www)",
+    "question": "What is a website?",
+    "options": [
+      "printed books",
+      "unrelated emails",
+      "related web pages under one domain",
+      "computer programs"
+    ],
+    "answer": 2,
+    "explanation": "A website groups related pages together under one domain name."
+  },
+  {
+    "id": "cst-b2-161",
+    "topic": "World Wide Web (www)",
+    "question": "HTTP is the protocol used for",
+    "options": [
+      "transferring web pages between servers and browsers",
+      "transferring files only",
+      "sending emails",
+      "making phone calls"
+    ],
+    "answer": 0,
+    "explanation": "HTTP (HyperText Transfer Protocol) carries web page requests and responses."
+  },
+  {
+    "id": "cst-b2-162",
+    "topic": "World Wide Web (www)",
+    "question": "The secure version of HTTP, used for safe browsing, is",
+    "options": [
+      "SMTP",
+      "HTTPS",
+      "TCP",
+      "FTP"
+    ],
+    "answer": 1,
+    "explanation": "HTTPS encrypts web traffic; FTP transfers files, SMTP sends mail, TCP is a transport protocol."
+  },
+  {
+    "id": "cst-b2-163",
+    "topic": "World Wide Web (www)",
+    "question": "A search engine is a website that helps users",
+    "options": [
+      "watch videos only",
+      "send emails",
+      "buy goods only",
+      "find information on the web"
+    ],
+    "answer": 3,
+    "explanation": "Search engines index web pages and return results matching a search query."
+  },
+  {
+    "id": "cst-b2-164",
+    "topic": "World Wide Web (www)",
+    "question": "A URL is the",
+    "options": [
+      "name of a browser",
+      "title of a web page",
+      "address of a resource on the web",
+      "password for a site"
+    ],
+    "answer": 2,
+    "explanation": "A Uniform Resource Locator gives the address used to reach a web page or file."
+  },
+  {
+    "id": "cst-b2-165",
+    "topic": "Cables and Connectors",
+    "question": "A cable in computing is used to",
+    "options": [
+      "process information",
+      "store data",
+      "carry data or power between devices",
+      "display images"
+    ],
+    "answer": 2,
+    "explanation": "Cables connect devices and carry signals or electricity between them."
+  },
+  {
+    "id": "cst-b2-166",
+    "topic": "Cables and Connectors",
+    "question": "Which port takes a flash drive or printer on a computer?",
+    "options": [
+      "network cables only",
+      "the monitor only",
+      "the power cable only",
+      "peripheral devices such as flash drives and printers"
+    ],
+    "answer": 3,
+    "explanation": "USB (Universal Serial Bus) connects keyboards, mice, flash drives, printers and more."
+  },
+  {
+    "id": "cst-b2-167",
+    "topic": "Cables and Connectors",
+    "question": "An HDMI cable is used mainly to connect a computer to a",
+    "options": [
+      "monitor or television for high-quality video and audio",
+      "keyboard",
+      "printer",
+      "mouse"
+    ],
+    "answer": 0,
+    "explanation": "HDMI carries high-definition video and audio to a display or TV."
+  },
+  {
+    "id": "cst-b2-168",
+    "topic": "Cables and Connectors",
+    "question": "The VGA port on a computer is used to connect a",
+    "options": [
+      "keyboard",
+      "monitor",
+      "flash drive",
+      "printer"
+    ],
+    "answer": 1,
+    "explanation": "VGA is an older analogue video port used to connect a monitor."
+  },
+  {
+    "id": "cst-b2-169",
+    "topic": "Cables and Connectors",
+    "question": "What does an Ethernet cable connect a computer to?",
+    "options": [
+      "wired network",
+      "printer only",
+      "speaker",
+      "power socket"
+    ],
+    "answer": 0,
+    "explanation": "Ethernet cables link computers to a wired local area network."
+  },
+  {
+    "id": "cst-b2-170",
+    "topic": "Cables and Connectors",
+    "question": "What does a power cable supply to a computer?",
+    "options": [
+      "sound",
+      "internet",
+      "electricity",
+      "data"
+    ],
+    "answer": 2,
+    "explanation": "The power cable brings mains electricity to the computer's power supply unit."
+  },
+  {
+    "id": "cst-b2-171",
+    "topic": "Cables and Connectors",
+    "question": "A connector is the part of a cable that",
+    "options": [
+      "stores the data",
+      "plugs into a port on a device",
+      "generates electricity",
+      "cools the device"
+    ],
+    "answer": 1,
+    "explanation": "Connectors are the plugs at the ends of cables that fit into ports."
+  },
+  {
+    "id": "cst-b2-172",
+    "topic": "Programming Language",
+    "question": "A programming language is a set of",
+    "options": [
+      "pictures on a screen",
+      "files on a disk",
+      "hardware parts of a computer",
+      "rules and symbols used to write instructions for a computer"
+    ],
+    "answer": 3,
+    "explanation": "A programming language lets people write instructions a computer can follow."
+  },
+  {
+    "id": "cst-b2-173",
+    "topic": "Programming Language",
+    "question": "Which code does the CPU understand directly?",
+    "options": [
+      "mathematical symbols",
+      "binary code of 0s and 1s",
+      "pictures",
+      "English words"
+    ],
+    "answer": 1,
+    "explanation": "Machine language is the lowest level, using binary instructions the CPU executes directly."
+  },
+  {
+    "id": "cst-b2-174",
+    "topic": "Programming Language",
+    "question": "What does assembly language use?",
+    "options": [
+      "flowcharts only",
+      "English sentences",
+      "only binary digits",
+      "mnemonic codes to represent machine instructions"
+    ],
+    "answer": 3,
+    "explanation": "Assembly language replaces binary codes with short mnemonics such as ADD and MOV."
+  },
+  {
+    "id": "cst-b2-175",
+    "topic": "Programming Language",
+    "question": "An assembler is a program that translates",
+    "options": [
+      "assembly language into machine language",
+      "machine language into assembly language",
+      "English into French",
+      "high-level language into machine language"
+    ],
+    "answer": 0,
+    "explanation": "An assembler converts assembly code into machine code the computer can run."
+  },
+  {
+    "id": "cst-b2-176",
+    "topic": "Programming Language",
+    "question": "A compiler translates a high-level language program into machine code",
+    "options": [
+      "one line at a time as it runs",
+      "after the program finishes",
+      "all at once before the program runs",
+      "only when an error occurs"
+    ],
+    "answer": 2,
+    "explanation": "A compiler converts the whole source program into machine code first; an interpreter translates line by line."
+  },
+  {
+    "id": "cst-b2-177",
+    "topic": "Programming Language",
+    "question": "An interpreter translates a program",
+    "options": [
+      "one statement at a time while it runs",
+      "only after it is compiled",
+      "all at once before running",
+      "into assembly language only"
+    ],
+    "answer": 0,
+    "explanation": "An interpreter executes each statement as it translates it, so errors show up during the run."
+  },
+  {
+    "id": "cst-b2-178",
+    "topic": "Programming Language",
+    "question": "A high-level language is called high-level because it is",
+    "options": [
+      "written in binary",
+      "closer to human language than to machine code",
+      "used only by experts",
+      "faster than machine code"
+    ],
+    "answer": 1,
+    "explanation": "High-level languages use English-like words, making them easier to write and read."
+  },
+  {
+    "id": "cst-b2-179",
+    "topic": "Programming Language",
+    "question": "The lowest level programming language is",
+    "options": [
+      "high-level language",
+      "fourth-generation language",
+      "machine language",
+      "assembly language"
+    ],
+    "answer": 2,
+    "explanation": "Machine language, in binary, is the lowest level; assembly is above it, high-level languages higher still."
+  },
+  {
+    "id": "cst-b2-180",
+    "topic": "High Level Languages (HLL)",
+    "question": "Which of the following is a high-level programming language?",
+    "options": [
+      "Assembly language",
+      "Machine code",
+      "Binary code",
+      "Python"
+    ],
+    "answer": 3,
+    "explanation": "Python is a high-level language; machine code and assembly are low-level."
+  },
+  {
+    "id": "cst-b2-181",
+    "topic": "High Level Languages (HLL)",
+    "question": "BASIC is a high-level language that was designed mainly for",
+    "options": [
+      "beginners learning to program",
+      "system programming only",
+      "building operating systems",
+      "controlling robots only"
+    ],
+    "answer": 0,
+    "explanation": "BASIC (Beginner's All-purpose Symbolic Instruction Code) was created to teach programming."
+  },
+  {
+    "id": "cst-b2-182",
+    "topic": "High Level Languages (HLL)",
+    "question": "C++ is a high-level language commonly used for",
+    "options": [
+      "making spreadsheets",
+      "system software and games",
+      "writing letters",
+      "browsing the web"
+    ],
+    "answer": 1,
+    "explanation": "C++ is used for operating systems, games and performance-critical software."
+  },
+  {
+    "id": "cst-b2-183",
+    "topic": "High Level Languages (HLL)",
+    "question": "Java is a high-level language known for being",
+    "options": [
+      "written in binary",
+      "a low-level language",
+      "platform independent",
+      "used only on Windows"
+    ],
+    "answer": 2,
+    "explanation": "Java programs run on the Java Virtual Machine, so they work on many platforms."
+  },
+  {
+    "id": "cst-b2-184",
+    "topic": "High Level Languages (HLL)",
+    "question": "Python is popular for beginners because it has",
+    "options": [
+      "no data types",
+      "no libraries",
+      "only binary code",
+      "simple, readable syntax"
+    ],
+    "answer": 3,
+    "explanation": "Python's clear syntax and large library make it easy to learn and widely used."
+  },
+  {
+    "id": "cst-b2-185",
+    "topic": "High Level Languages (HLL)",
+    "question": "What is FORTRAN mainly used for?",
+    "options": [
+      "scientific and engineering calculations",
+      "database management",
+      "word processing",
+      "web design"
+    ],
+    "answer": 0,
+    "explanation": "FORTRAN (Formula Translation) was built for numerical and scientific computing."
+  },
+  {
+    "id": "cst-b2-186",
+    "topic": "High Level Languages (HLL)",
+    "question": "Where is COBOL mainly used?",
+    "options": [
+      "scientific research",
+      "business data processing",
+      "games",
+      "robotics"
+    ],
+    "answer": 1,
+    "explanation": "COBOL (Common Business-Oriented Language) is used for business and financial data processing."
+  },
+  {
+    "id": "cst-b2-187",
+    "topic": "High Level Languages (HLL)",
+    "question": "One advantage of high-level languages over machine language is that they are",
+    "options": [
+      "faster to execute",
+      "closer to the hardware",
+      "smaller in size",
+      "easier to learn, write and debug"
+    ],
+    "answer": 3,
+    "explanation": "High-level programs are easier for people to write and understand, though they run slower than machine code."
+  },
+  {
+    "id": "cst-b2-188",
+    "topic": "Algorithm and Flowcharts",
+    "question": "What is an algorithm?",
+    "options": [
+      "computer program",
+      "flowchart only",
+      "step-by-step procedure for solving a problem",
+      "type of hardware"
+    ],
+    "answer": 2,
+    "explanation": "An algorithm is a clear, finite sequence of steps that solves a problem."
+  },
+  {
+    "id": "cst-b2-189",
+    "topic": "Algorithm and Flowcharts",
+    "question": "A flowchart is a",
+    "options": [
+      "list of data",
+      "written program",
+      "diagram that shows the steps of an algorithm with symbols",
+      "type of computer"
+    ],
+    "answer": 2,
+    "explanation": "A flowchart represents an algorithm graphically using standard symbols and arrows."
+  },
+  {
+    "id": "cst-b2-190",
+    "topic": "Algorithm and Flowcharts",
+    "question": "The flowchart symbol for start or stop is the",
+    "options": [
+      "oval (terminator)",
+      "diamond",
+      "parallelogram",
+      "rectangle"
+    ],
+    "answer": 0,
+    "explanation": "The oval (terminator) marks the start and end of a flowchart."
+  },
+  {
+    "id": "cst-b2-191",
+    "topic": "Algorithm and Flowcharts",
+    "question": "The flowchart symbol for a process or calculation is the",
+    "options": [
+      "diamond",
+      "parallelogram",
+      "oval",
+      "rectangle"
+    ],
+    "answer": 3,
+    "explanation": "A rectangle shows a process step, such as a calculation or assignment."
+  },
+  {
+    "id": "cst-b2-192",
+    "topic": "Algorithm and Flowcharts",
+    "question": "The flowchart symbol for input or output is the",
+    "options": [
+      "rectangle",
+      "parallelogram",
+      "diamond",
+      "oval"
+    ],
+    "answer": 1,
+    "explanation": "A parallelogram represents input from or output to the user."
+  },
+  {
+    "id": "cst-b2-193",
+    "topic": "Algorithm and Flowcharts",
+    "question": "The flowchart symbol for a decision is the",
+    "options": [
+      "diamond",
+      "parallelogram",
+      "rectangle",
+      "oval"
+    ],
+    "answer": 0,
+    "explanation": "A diamond shows a decision with two or more paths, such as yes or no."
+  },
+  {
+    "id": "cst-b2-194",
+    "topic": "Algorithm and Flowcharts",
+    "question": "Arrows in a flowchart show the",
+    "options": [
+      "data values",
+      "end of the program",
+      "direction of flow of control",
+      "start of the program"
+    ],
+    "answer": 2,
+    "explanation": "Arrows (flow lines) show the order in which steps are carried out."
+  },
+  {
+    "id": "cst-b2-195",
+    "topic": "Algorithm and Flowcharts",
+    "question": "One characteristic of a good algorithm is that it must be",
+    "options": [
+      "ambiguous",
+      "finite, with a clear end",
+      "endless",
+      "written in code only"
+    ],
+    "answer": 1,
+    "explanation": "A good algorithm is definite, finite, effective and produces the correct output for valid input."
+  },
+  {
+    "id": "cst-b2-196",
+    "topic": "Programming Language Structure",
+    "question": "What do programmers call a named storage location for data?",
+    "options": [
+      "printed output",
+      "fixed number",
+      "type of loop",
+      "named storage location for data"
+    ],
+    "answer": 3,
+    "explanation": "A variable holds a value that can change while the program runs."
+  },
+  {
+    "id": "cst-b2-197",
+    "topic": "Programming Language Structure",
+    "question": "What is a constant in programming?",
+    "options": [
+      "changes every time",
+      "is stored on disk",
+      "is always zero",
+      "does not change during the program"
+    ],
+    "answer": 3,
+    "explanation": "A constant keeps the same value throughout the program, such as pi = 3.14."
+  },
+  {
+    "id": "cst-b2-198",
+    "topic": "Programming Language Structure",
+    "question": "Which data type holds whole numbers?",
+    "options": [
+      "string",
+      "boolean",
+      "integer",
+      "real"
+    ],
+    "answer": 2,
+    "explanation": "Integers are whole numbers; real (float) is for decimals, string for text, boolean for true/false."
+  },
+  {
+    "id": "cst-b2-199",
+    "topic": "Programming Language Structure",
+    "question": "The data type used for text in programming is",
+    "options": [
+      "string",
+      "real",
+      "boolean",
+      "integer"
+    ],
+    "answer": 0,
+    "explanation": "A string holds a sequence of characters, such as a name or a sentence."
+  },
+  {
+    "id": "cst-b2-200",
+    "topic": "Programming Language Structure",
+    "question": "What values can a boolean hold?",
+    "options": [
+      "any number",
+      "true or false",
+      "any text",
+      "0 to 9"
+    ],
+    "answer": 1,
+    "explanation": "Boolean values are true or false, used for conditions and decisions."
+  },
+  {
+    "id": "cst-b2-201",
+    "topic": "Programming Language Structure",
+    "question": "An assignment statement in programming is used to",
+    "options": [
+      "print output",
+      "read input",
+      "give a value to a variable",
+      "end the program"
+    ],
+    "answer": 2,
+    "explanation": "Assignment, such as x = 5, stores a value in a variable."
+  },
+  {
+    "id": "cst-b2-202",
+    "topic": "Programming Language Structure",
+    "question": "An operator in programming is a symbol that",
+    "options": [
+      "prints a value",
+      "ends a program",
+      "stores a value",
+      "performs an operation on values"
+    ],
+    "answer": 3,
+    "explanation": "Operators such as +, -, * and = carry out arithmetic, comparison or assignment."
+  },
+  {
+    "id": "cst-b2-203",
+    "topic": "Programming Language Structure",
+    "question": "The arithmetic operator for division in most programming languages is the",
+    "options": [
+      "forward slash (/)",
+      "percent sign (%)",
+      "backslash (\\)",
+      "caret (^)"
+    ],
+    "answer": 0,
+    "explanation": "The forward slash divides numbers; % gives the remainder, ^ often means power."
+  },
+  {
+    "id": "cst-b2-204",
+    "topic": "Program Development",
+    "question": "Program development is the process of",
+    "options": [
+      "installing an operating system",
+      "creating a working program to solve a problem",
+      "buying a computer",
+      "printing a document"
+    ],
+    "answer": 1,
+    "explanation": "Program development covers analysing a problem, designing, coding, testing and documenting a solution."
+  },
+  {
+    "id": "cst-b2-205",
+    "topic": "Program Development",
+    "question": "Where does program development begin?",
+    "options": [
+      "defining the problem",
+      "writing the code",
+      "testing the program",
+      "drawing a flowchart"
+    ],
+    "answer": 0,
+    "explanation": "Development begins by clearly stating what problem the program must solve."
+  },
+  {
+    "id": "cst-b2-206",
+    "topic": "Program Development",
+    "question": "After defining a problem, the next step in program development is to",
+    "options": [
+      "test the program",
+      "write the code immediately",
+      "publish the program",
+      "analyse the problem and design a solution"
+    ],
+    "answer": 3,
+    "explanation": "Analysis breaks the problem into inputs, processes and outputs before coding starts."
+  },
+  {
+    "id": "cst-b2-207",
+    "topic": "Program Development",
+    "question": "Testing a program is done to",
+    "options": [
+      "increase its size",
+      "delete the code",
+      "find and correct errors",
+      "make it run slower"
+    ],
+    "answer": 2,
+    "explanation": "Testing runs the program with sample data to detect errors (bugs) before use."
+  },
+  {
+    "id": "cst-b2-208",
+    "topic": "Program Development",
+    "question": "What does debugging a program mean?",
+    "options": [
+      "compiling the code",
+      "finding and fixing errors in it",
+      "writing the code",
+      "documenting the code"
+    ],
+    "answer": 1,
+    "explanation": "Debugging locates and removes errors so the program works correctly."
+  },
+  {
+    "id": "cst-b2-209",
+    "topic": "Program Development",
+    "question": "Why is program documentation important?",
+    "options": [
+      "hides the source code",
+      "makes the program run faster",
+      "increases the program size",
+      "explains how the program works for users and maintainers"
+    ],
+    "answer": 3,
+    "explanation": "Documentation describes the program's purpose, design and use for future maintenance."
+  },
+  {
+    "id": "cst-b2-210",
+    "topic": "Program Development",
+    "question": "Maintenance of a program involves",
+    "options": [
+      "rewriting it every day",
+      "hiding it from users",
+      "updating and correcting it after it is in use",
+      "deleting it after one use"
+    ],
+    "answer": 2,
+    "explanation": "Maintenance fixes faults found in use and adapts the program to new needs."
+  },
+  {
+    "id": "cst-b2-211",
+    "topic": "System Development Life Cycle (SDLC)",
+    "question": "What does the SDLC describe?",
+    "options": [
+      "series of stages for building an information system",
+      "type of computer hardware",
+      "database package",
+      "programming language"
+    ],
+    "answer": 0,
+    "explanation": "SDLC is the structured process of planning, analysing, designing, implementing and maintaining a system."
+  },
+  {
+    "id": "cst-b2-212",
+    "topic": "System Development Life Cycle (SDLC)",
+    "question": "The first stage of the SDLC is",
+    "options": [
+      "maintenance",
+      "planning (feasibility study)",
+      "coding",
+      "testing"
+    ],
+    "answer": 1,
+    "explanation": "SDLC starts with planning, where the need for a system and its feasibility are studied."
+  },
+  {
+    "id": "cst-b2-213",
+    "topic": "System Development Life Cycle (SDLC)",
+    "question": "During the analysis stage of the SDLC, the analyst",
+    "options": [
+      "installs the hardware",
+      "writes the program code",
+      "studies the current system and gathers requirements",
+      "trains the users"
+    ],
+    "answer": 2,
+    "explanation": "Analysis investigates the existing system and records what the new system must do."
+  },
+  {
+    "id": "cst-b2-214",
+    "topic": "System Development Life Cycle (SDLC)",
+    "question": "What happens during the design stage of the SDLC?",
+    "options": [
+      "writing the code",
+      "buying the computers",
+      "testing the system",
+      "deciding how the new system will work"
+    ],
+    "answer": 3,
+    "explanation": "Design turns requirements into a plan for inputs, outputs, files and processes."
+  },
+  {
+    "id": "cst-b2-215",
+    "topic": "System Development Life Cycle (SDLC)",
+    "question": "Implementation in the SDLC means",
+    "options": [
+      "building, testing and installing the new system",
+      "analysing the old system",
+      "designing the outputs",
+      "planning the system"
+    ],
+    "answer": 0,
+    "explanation": "Implementation covers coding, testing, installation and user training."
+  },
+  {
+    "id": "cst-b2-216",
+    "topic": "System Development Life Cycle (SDLC)",
+    "question": "The maintenance stage of the SDLC involves",
+    "options": [
+      "writing the first code",
+      "correcting faults and updating the system after installation",
+      "planning the project",
+      "gathering requirements"
+    ],
+    "answer": 1,
+    "explanation": "Maintenance keeps the system working and adapts it to changing needs."
+  },
+  {
+    "id": "cst-b2-217",
+    "topic": "System Development Life Cycle (SDLC)",
+    "question": "A feasibility study in the SDLC checks whether the proposed system is",
+    "options": [
+      "technically, economically and operationally possible",
+      "the fastest to build",
+      "the cheapest option only",
+      "liked by all staff"
+    ],
+    "answer": 0,
+    "explanation": "Feasibility studies weigh technical, economic and operational viability before building starts."
+  },
+  {
+    "id": "cst-b2-218",
+    "topic": "System Development Life Cycle (SDLC)",
+    "question": "The waterfall model of the SDLC is one in which stages are carried out",
+    "options": [
+      "without testing",
+      "in reverse order",
+      "all at the same time",
+      "one after another in sequence"
+    ],
+    "answer": 3,
+    "explanation": "In the waterfall model, each stage is finished before the next begins."
+  },
+  {
+    "id": "cst-b2-219",
+    "topic": "System Development Life Cycle (SDLC)",
+    "question": "User training is part of the SDLC stage of",
+    "options": [
+      "planning",
+      "implementation",
+      "analysis",
+      "design"
+    ],
+    "answer": 1,
+    "explanation": "During implementation, users are trained to operate the new system."
+  },
+  {
+    "id": "cst-b2-220",
+    "topic": "Definition of AI",
+    "question": "Artificial Intelligence (AI) is the ability of machines to",
+    "options": [
+      "store large amounts of data",
+      "work without electricity",
+      "perform tasks that normally require human intelligence",
+      "replace all human workers"
+    ],
+    "answer": 2,
+    "explanation": "AI gives machines capabilities such as learning, reasoning and problem solving."
+  },
+  {
+    "id": "cst-b2-221",
+    "topic": "Definition of AI",
+    "question": "In which year did the Dartmouth Conference launch AI as a field?",
+    "options": [
+      "1976",
+      "1946",
+      "1966",
+      "1956"
+    ],
+    "answer": 3,
+    "explanation": "The Dartmouth Conference of 1956 is regarded as the birth of AI as a field of study."
+  },
+  {
+    "id": "cst-b2-222",
+    "topic": "Definition of AI",
+    "question": "How does machine learning work?",
+    "options": [
+      "are programmed line by line only",
+      "learn from data without being explicitly programmed",
+      "cannot improve over time",
+      "work without data"
+    ],
+    "answer": 1,
+    "explanation": "Machine learning lets systems improve their performance by learning patterns from data."
+  },
+  {
+    "id": "cst-b2-223",
+    "topic": "Definition of AI",
+    "question": "An intelligent agent in AI is a system that",
+    "options": [
+      "cannot make decisions",
+      "only stores data",
+      "perceives its environment and acts to achieve goals",
+      "works without sensors"
+    ],
+    "answer": 2,
+    "explanation": "An intelligent agent senses its surroundings and takes actions towards its goals."
+  },
+  {
+    "id": "cst-b2-224",
+    "topic": "Definition of AI",
+    "question": "Natural language processing (NLP) is the AI field that enables computers to",
+    "options": [
+      "understand and generate human language",
+      "move robots",
+      "play chess only",
+      "see images"
+    ],
+    "answer": 0,
+    "explanation": "NLP lets computers read, understand and produce human language."
+  },
+  {
+    "id": "cst-b2-225",
+    "topic": "Definition of AI",
+    "question": "Computer vision in AI is the ability of machines to",
+    "options": [
+      "move objects",
+      "interpret images and video",
+      "store data",
+      "understand speech only"
+    ],
+    "answer": 1,
+    "explanation": "Computer vision lets machines identify objects, faces and scenes in images."
+  },
+  {
+    "id": "cst-b2-226",
+    "topic": "Definition of AI",
+    "question": "A Turing test is used to judge whether a machine can",
+    "options": [
+      "run fast",
+      "store more data",
+      "behave intelligently like a human",
+      "use less power"
+    ],
+    "answer": 2,
+    "explanation": "In the Turing test, a machine passes if a human judge cannot tell it apart from a person in conversation."
+  },
+  {
+    "id": "cst-b2-227",
+    "topic": "Branches of AI",
+    "question": "Which of the following is a branch of artificial intelligence?",
+    "options": [
+      "Word processing",
+      "File management",
+      "Spreadsheet analysis",
+      "Machine learning"
+    ],
+    "answer": 3,
+    "explanation": "Machine learning, expert systems, robotics and natural language processing are branches of AI."
+  },
+  {
+    "id": "cst-b2-228",
+    "topic": "Branches of AI",
+    "question": "Expert systems are AI programs that",
+    "options": [
+      "mimic the decision making of a human expert",
+      "store files",
+      "play games only",
+      "browse the web"
+    ],
+    "answer": 0,
+    "explanation": "Expert systems use a knowledge base and rules to solve problems in a specialist field, like a human expert."
+  },
+  {
+    "id": "cst-b2-229",
+    "topic": "Branches of AI",
+    "question": "Which organ inspired the design of neural networks?",
+    "options": [
+      "human brain",
+      "human eye only",
+      "computer keyboard",
+      "hard disk"
+    ],
+    "answer": 0,
+    "explanation": "Neural networks are made of connected units inspired by neurons in the brain."
+  },
+  {
+    "id": "cst-b2-230",
+    "topic": "Branches of AI",
+    "question": "How does deep learning work?",
+    "options": [
+      "manual calculations",
+      "neural networks with many layers",
+      "simple rules only",
+      "paper records"
+    ],
+    "answer": 1,
+    "explanation": "Deep learning uses multi-layered neural networks to learn complex patterns from large data."
+  },
+  {
+    "id": "cst-b2-231",
+    "topic": "Branches of AI",
+    "question": "Robotics as a branch of AI deals with the design and use of",
+    "options": [
+      "websites",
+      "computer games",
+      "machines that sense and act in the physical world",
+      "spreadsheets"
+    ],
+    "answer": 2,
+    "explanation": "Robotics combines AI with mechanical systems that can perceive and act."
+  },
+  {
+    "id": "cst-b2-232",
+    "topic": "Branches of AI",
+    "question": "Fuzzy logic in AI is used to handle",
+    "options": [
+      "exact calculations only",
+      "storage of data",
+      "printing of documents",
+      "reasoning with uncertain or approximate information"
+    ],
+    "answer": 3,
+    "explanation": "Fuzzy logic works with degrees of truth, useful when information is vague or imprecise."
+  },
+  {
+    "id": "cst-b2-233",
+    "topic": "Branches of AI",
+    "question": "Genetic algorithms in AI are inspired by",
+    "options": [
+      "database design",
+      "natural evolution and selection",
+      "computer hardware",
+      "human language"
+    ],
+    "answer": 1,
+    "explanation": "Genetic algorithms evolve solutions by selection, crossover and mutation, mimicking evolution."
+  },
+  {
+    "id": "cst-b2-234",
+    "topic": "Applications of AI",
+    "question": "How is AI used in healthcare?",
+    "options": [
+      "building roads",
+      "printing books",
+      "growing crops",
+      "diagnosing diseases from medical images"
+    ],
+    "answer": 3,
+    "explanation": "AI helps doctors detect diseases in scans, predict risks and manage patient records."
+  },
+  {
+    "id": "cst-b2-235",
+    "topic": "Applications of AI",
+    "question": "Chatbots are AI applications used mainly for",
+    "options": [
+      "answering customer questions automatically",
+      "storing files",
+      "printing documents",
+      "playing music"
+    ],
+    "answer": 0,
+    "explanation": "Chatbots use natural language processing to hold conversations and answer queries."
+  },
+  {
+    "id": "cst-b2-236",
+    "topic": "Applications of AI",
+    "question": "How does AI help farmers?",
+    "options": [
+      "harvesting by hand",
+      "selling goods in markets",
+      "predicting crop yields and detecting plant diseases",
+      "writing letters"
+    ],
+    "answer": 2,
+    "explanation": "AI analyses satellite images and sensor data to guide farming decisions."
+  },
+  {
+    "id": "cst-b2-237",
+    "topic": "Applications of AI",
+    "question": "Self-driving cars use AI for",
+    "options": [
+      "perceiving the road and making driving decisions",
+      "washing the car",
+      "changing tyres",
+      "storing fuel"
+    ],
+    "answer": 0,
+    "explanation": "Autonomous vehicles use computer vision and sensors to navigate and avoid obstacles."
+  },
+  {
+    "id": "cst-b2-238",
+    "topic": "Applications of AI",
+    "question": "What can AI do for banks?",
+    "options": [
+      "growing crops",
+      "teaching children",
+      "detecting fraud in transactions",
+      "building houses"
+    ],
+    "answer": 2,
+    "explanation": "Banks use AI to spot unusual transactions, assess credit and automate trading."
+  },
+  {
+    "id": "cst-b2-239",
+    "topic": "Applications of AI",
+    "question": "Voice assistants such as Siri are AI applications that",
+    "options": [
+      "store passwords only",
+      "print documents",
+      "only play music",
+      "understand spoken commands and respond"
+    ],
+    "answer": 3,
+    "explanation": "Voice assistants use speech recognition and natural language processing to help users."
+  },
+  {
+    "id": "cst-b2-240",
+    "topic": "Applications of AI",
+    "question": "How does AI help schools?",
+    "options": [
+      "building classrooms",
+      "personalised learning and automated marking",
+      "printing textbooks",
+      "paying school fees"
+    ],
+    "answer": 1,
+    "explanation": "AI tutors adapt lessons to each learner and can mark objective questions automatically."
+  },
+  {
+    "id": "cst-b2-241",
+    "topic": "Fundamentals of Robotics",
+    "question": "What is a robot?",
+    "options": [
+      "sense its environment, decide and act on its own",
+      "only store data",
+      "work without any power",
+      "only display pictures"
+    ],
+    "answer": 0,
+    "explanation": "A robot is a programmable machine that senses, processes information and performs physical actions."
+  },
+  {
+    "id": "cst-b2-242",
+    "topic": "Fundamentals of Robotics",
+    "question": "The word robot was first used in the play R.U.R. by",
+    "options": [
+      "Isaac Asimov",
+      "Karel Capek",
+      "Alan Turing",
+      "Charles Babbage"
+    ],
+    "answer": 1,
+    "explanation": "Karel Capek introduced the word robot in his 1920 play Rossum's Universal Robots."
+  },
+  {
+    "id": "cst-b2-243",
+    "topic": "Fundamentals of Robotics",
+    "question": "The main parts of a robot are sensors, actuators and a",
+    "options": [
+      "printer",
+      "keyboard",
+      "controller",
+      "monitor"
+    ],
+    "answer": 2,
+    "explanation": "A robot has sensors to perceive, a controller to decide, and actuators to move."
+  },
+  {
+    "id": "cst-b2-244",
+    "topic": "Fundamentals of Robotics",
+    "question": "What do sensors do in a robot?",
+    "options": [
+      "move the robot's arms",
+      "supply power",
+      "store programs",
+      "detect information about the environment"
+    ],
+    "answer": 3,
+    "explanation": "Sensors, such as cameras and touch sensors, give the robot information about its surroundings."
+  },
+  {
+    "id": "cst-b2-245",
+    "topic": "Fundamentals of Robotics",
+    "question": "Actuators in a robot are the parts that",
+    "options": [
+      "process information",
+      "produce movement",
+      "store data",
+      "detect light"
+    ],
+    "answer": 1,
+    "explanation": "Actuators, such as motors, convert energy into motion in the robot's joints and wheels."
+  },
+  {
+    "id": "cst-b2-246",
+    "topic": "Fundamentals of Robotics",
+    "question": "The controller of a robot functions as its",
+    "options": [
+      "hand",
+      "leg",
+      "eye",
+      "brain"
+    ],
+    "answer": 3,
+    "explanation": "The controller processes sensor data and sends commands to the actuators."
+  },
+  {
+    "id": "cst-b2-247",
+    "topic": "Fundamentals of Robotics",
+    "question": "Industrial robots are used mainly in factories for",
+    "options": [
+      "welding, painting and assembly",
+      "writing letters",
+      "farming by hand",
+      "teaching children"
+    ],
+    "answer": 0,
+    "explanation": "Industrial robots do repetitive, precise or dangerous factory tasks such as welding and assembly."
+  },
+  {
+    "id": "cst-b2-248",
+    "topic": "Fundamentals of Robotics",
+    "question": "A humanoid robot is a robot designed to",
+    "options": [
+      "swim underwater",
+      "look like an animal",
+      "resemble the human body in shape",
+      "fly in the air"
+    ],
+    "answer": 2,
+    "explanation": "Humanoid robots have a head, torso, arms and legs like a person."
+  },
+  {
+    "id": "cst-b2-249",
+    "topic": "Fundamentals of Robotics",
+    "question": "Why are robots useful in industry?",
+    "options": [
+      "work continuously without tiring",
+      "need no maintenance",
+      "replace all engineers",
+      "cost nothing to run"
+    ],
+    "answer": 0,
+    "explanation": "Robots can work long hours with consistent precision, though they need maintenance and power."
+  },
+  {
+    "id": "cst-b2-250",
+    "topic": "Ethical Issues",
+    "question": "Ethics in computing refers to the",
+    "options": [
+      "rules of a computer game",
+      "moral principles guiding the use of computers",
+      "laws of the country only",
+      "design of hardware"
+    ],
+    "answer": 1,
+    "explanation": "Computer ethics cover right and wrong in how technology is used."
+  },
+  {
+    "id": "cst-b2-251",
+    "topic": "Ethical Issues",
+    "question": "What is software piracy?",
+    "options": [
+      "legal purchase of software",
+      "sharing of free software",
+      "illegal copying and use of software",
+      "writing of new software"
+    ],
+    "answer": 2,
+    "explanation": "Piracy is making or using unauthorised copies of software, which violates copyright."
+  },
+  {
+    "id": "cst-b2-252",
+    "topic": "Ethical Issues",
+    "question": "Plagiarism in computing means",
+    "options": [
+      "writing your own work",
+      "using free software",
+      "quoting with acknowledgement",
+      "presenting another person's work as your own"
+    ],
+    "answer": 3,
+    "explanation": "Plagiarism is copying text, code or ideas without giving credit to the source."
+  },
+  {
+    "id": "cst-b2-253",
+    "topic": "Ethical Issues",
+    "question": "Respecting the privacy of others when using a computer means not",
+    "options": [
+      "accessing their files without permission",
+      "using a password",
+      "sharing your own files",
+      "sending them emails"
+    ],
+    "answer": 0,
+    "explanation": "Privacy means not reading, copying or sharing other people's data without their consent."
+  },
+  {
+    "id": "cst-b2-254",
+    "topic": "Ethical Issues",
+    "question": "Cyberbullying is the use of digital platforms to",
+    "options": [
+      "make new friends",
+      "harass or threaten others",
+      "share useful information",
+      "teach online"
+    ],
+    "answer": 1,
+    "explanation": "Cyberbullying uses phones and the internet to intimidate or embarrass people."
+  },
+  {
+    "id": "cst-b2-255",
+    "topic": "Ethical Issues",
+    "question": "Netiquette refers to the",
+    "options": [
+      "cost of data",
+      "laws of a country",
+      "speed of the internet",
+      "rules of polite behaviour on the internet"
+    ],
+    "answer": 3,
+    "explanation": "Netiquette is the accepted etiquette for communicating online, such as being respectful and not shouting in capitals."
+  },
+  {
+    "id": "cst-b2-256",
+    "topic": "Ethical Issues",
+    "question": "One ethical duty of a computer user is to",
+    "options": [
+      "share every password",
+      "copy all software freely",
+      "avoid spreading false information online",
+      "read other people's mail"
+    ],
+    "answer": 2,
+    "explanation": "Responsible users verify information before sharing and respect others' rights and privacy."
+  },
+  {
+    "id": "cst-b2-257",
+    "topic": "Computer Security",
+    "question": "What does computer security protect against?",
+    "options": [
+      "unauthorised access and damage",
+      "slow internet only",
+      "dust only",
+      "power failure only"
+    ],
+    "answer": 0,
+    "explanation": "Computer security guards hardware, software and data against theft, damage and unauthorised use."
+  },
+  {
+    "id": "cst-b2-258",
+    "topic": "Computer Security",
+    "question": "A password is used in computer security to",
+    "options": [
+      "speed up the computer",
+      "store files",
+      "connect to a network",
+      "prove the identity of a user"
+    ],
+    "answer": 3,
+    "explanation": "Passwords authenticate users so only authorised people can access a system."
+  },
+  {
+    "id": "cst-b2-259",
+    "topic": "Computer Security",
+    "question": "What makes a password strong?",
+    "options": [
+      "a single word",
+      "your name only",
+      "long and a mix of letters, numbers and symbols",
+      "shared with friends"
+    ],
+    "answer": 2,
+    "explanation": "Strong passwords are long, unpredictable and not shared with others."
+  },
+  {
+    "id": "cst-b2-260",
+    "topic": "Computer Security",
+    "question": "Two-factor authentication improves security by requiring",
+    "options": [
+      "two computers",
+      "two different proofs of identity",
+      "two passwords only",
+      "two usernames"
+    ],
+    "answer": 1,
+    "explanation": "Two-factor authentication combines something you know (password) with something you have (phone code)."
+  },
+  {
+    "id": "cst-b2-261",
+    "topic": "Computer Security",
+    "question": "What is a computer virus?",
+    "options": [
+      "speeds up a computer",
+      "protects data",
+      "harms a computer by copying itself into other programs",
+      "stores files safely"
+    ],
+    "answer": 2,
+    "explanation": "A virus attaches itself to files and spreads, damaging or disrupting the system."
+  },
+  {
+    "id": "cst-b2-262",
+    "topic": "Computer Security",
+    "question": "Antivirus software is used to",
+    "options": [
+      "store data",
+      "create new programs",
+      "speed up the internet",
+      "detect and remove malicious programs"
+    ],
+    "answer": 3,
+    "explanation": "Antivirus programs scan for known malware and remove or quarantine it."
+  },
+  {
+    "id": "cst-b2-263",
+    "topic": "Computer Security",
+    "question": "What does a firewall do?",
+    "options": [
+      "stores passwords",
+      "controls traffic between networks",
+      "prints documents",
+      "cools the computer"
+    ],
+    "answer": 1,
+    "explanation": "A firewall filters incoming and outgoing network traffic to block unauthorised access."
+  },
+  {
+    "id": "cst-b2-264",
+    "topic": "Computer Security",
+    "question": "Encryption of data means",
+    "options": [
+      "converting it into a coded form that only authorised people can read",
+      "deleting it",
+      "compressing it",
+      "copying it to another disk"
+    ],
+    "answer": 0,
+    "explanation": "Encryption scrambles data so it is unreadable without the correct key."
+  },
+  {
+    "id": "cst-b2-265",
+    "topic": "Computer Security",
+    "question": "A backup is important for computer security because it allows data to be",
+    "options": [
+      "deleted quickly",
+      "encrypted always",
+      "recovered after loss or attack",
+      "shared with everyone"
+    ],
+    "answer": 2,
+    "explanation": "Backups let an organisation restore data after hardware failure or a ransomware attack."
+  },
+  {
+    "id": "cst-b2-266",
+    "topic": "Cyber Risks and Protection",
+    "question": "A cyber risk is a threat that arises from",
+    "options": [
+      "the use of computers and networks",
+      "fire in a building",
+      "power failure only",
+      "physical theft only"
+    ],
+    "answer": 0,
+    "explanation": "Cyber risks include hacking, malware, phishing and data breaches on digital systems."
+  },
+  {
+    "id": "cst-b2-267",
+    "topic": "Cyber Risks and Protection",
+    "question": "What is hacking?",
+    "options": [
+      "writing a program",
+      "backing up data",
+      "installing software",
+      "gaining unauthorised access to a computer system"
+    ],
+    "answer": 3,
+    "explanation": "Hacking breaks into systems without permission, often to steal or damage data."
+  },
+  {
+    "id": "cst-b2-268",
+    "topic": "Cyber Risks and Protection",
+    "question": "What is phishing?",
+    "options": [
+      "shut down a network",
+      "trick people into revealing passwords or bank details",
+      "damage hardware physically",
+      "steal a computer"
+    ],
+    "answer": 1,
+    "explanation": "Phishing uses fake emails or websites that look genuine to steal personal information."
+  },
+  {
+    "id": "cst-b2-269",
+    "topic": "Cyber Risks and Protection",
+    "question": "Malware is a general term for",
+    "options": [
+      "hardware faults",
+      "useful software",
+      "network cables",
+      "malicious software such as viruses and spyware"
+    ],
+    "answer": 3,
+    "explanation": "Malware includes viruses, worms, trojans, ransomware and spyware."
+  },
+  {
+    "id": "cst-b2-270",
+    "topic": "Cyber Risks and Protection",
+    "question": "What is ransomware?",
+    "options": [
+      "steals passwords only",
+      "deletes files at once",
+      "locks a victim's files and demands payment to release them",
+      "slows the computer only"
+    ],
+    "answer": 2,
+    "explanation": "Ransomware encrypts files and demands a ransom for the decryption key."
+  },
+  {
+    "id": "cst-b2-271",
+    "topic": "Cyber Risks and Protection",
+    "question": "Spyware is malware that secretly",
+    "options": [
+      "monitors a user's activities and collects information",
+      "deletes all files",
+      "locks the computer",
+      "prints documents"
+    ],
+    "answer": 0,
+    "explanation": "Spyware watches what a user does, such as keystrokes and browsing, and sends the data to attackers."
+  },
+  {
+    "id": "cst-b2-272",
+    "topic": "Cyber Risks and Protection",
+    "question": "One way to protect against phishing is to",
+    "options": [
+      "share passwords by email",
+      "verify the sender before clicking links or giving details",
+      "click every link in emails",
+      "reply to all unknown messages"
+    ],
+    "answer": 1,
+    "explanation": "Users should check senders, hover over links and never give passwords in response to emails."
+  },
+  {
+    "id": "cst-b2-273",
+    "topic": "Cyber Risks and Protection",
+    "question": "Keeping software updated helps protect a computer because updates",
+    "options": [
+      "remove all programs",
+      "delete user files",
+      "make the computer slower",
+      "fix security weaknesses"
+    ],
+    "answer": 3,
+    "explanation": "Updates patch vulnerabilities that attackers could exploit."
+  },
+  {
+    "id": "cst-b2-274",
+    "topic": "Potentials for Computing",
+    "question": "One potential of computing in the future is",
+    "options": [
+      "slower machines",
+      "less data storage",
+      "greater use of artificial intelligence in daily life",
+      "the end of all computers"
+    ],
+    "answer": 2,
+    "explanation": "Computing is expected to bring smarter AI, faster networks and wider automation."
+  },
+  {
+    "id": "cst-b2-275",
+    "topic": "Potentials for Computing",
+    "question": "Quantum computing has the potential to solve problems that are",
+    "options": [
+      "too complex for ordinary computers",
+      "already solved easily",
+      "unrelated to numbers",
+      "simple and routine"
+    ],
+    "answer": 0,
+    "explanation": "Quantum computers could tackle very hard problems in science, medicine and cryptography."
+  },
+  {
+    "id": "cst-b2-276",
+    "topic": "Potentials for Computing",
+    "question": "The Internet of Things (IoT) refers to",
+    "options": [
+      "mobile phones only",
+      "everyday devices connected to the internet",
+      "computers in offices only",
+      "the World Wide Web only"
+    ],
+    "answer": 1,
+    "explanation": "IoT links devices such as fridges, cars and farm sensors so they can share data."
+  },
+  {
+    "id": "cst-b2-277",
+    "topic": "Potentials for Computing",
+    "question": "Cloud computing allows users to",
+    "options": [
+      "own large servers",
+      "store and access data over the internet",
+      "work without internet",
+      "avoid all costs"
+    ],
+    "answer": 1,
+    "explanation": "Cloud computing provides storage and software online, accessible from anywhere."
+  },
+  {
+    "id": "cst-b2-278",
+    "topic": "Potentials for Computing",
+    "question": "One potential benefit of computing in Nigeria is",
+    "options": [
+      "fewer jobs for youths",
+      "slower communication",
+      "growth of digital jobs and online businesses",
+      "less access to information"
+    ],
+    "answer": 2,
+    "explanation": "Computing can create jobs in software, e-commerce and digital services across Nigeria."
+  },
+  {
+    "id": "cst-b2-279",
+    "topic": "Potentials for Computing",
+    "question": "Big data refers to",
+    "options": [
+      "small files on a disk",
+      "data stored on paper",
+      "a single spreadsheet",
+      "very large sets of data analysed to find patterns"
+    ],
+    "answer": 3,
+    "explanation": "Big data involves huge, fast-growing data sets analysed for trends and decisions."
+  },
+  {
+    "id": "cst-b2-280",
+    "topic": "Potentials for Computing",
+    "question": "A future potential of computing in medicine is",
+    "options": [
+      "remote surgery using robotic systems",
+      "paper-based records",
+      "manual diagnosis only",
+      "the end of hospitals"
+    ],
+    "answer": 0,
+    "explanation": "Robotic and AI-assisted systems may allow specialists to operate on patients from a distance."
+  }
+]

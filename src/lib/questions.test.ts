@@ -47,7 +47,7 @@ describe("loadAllBanks", () => {
 });
 
 describe("question sets (batches)", () => {
-  it("batch 2 loads the -batch2 files: a full fresh set in every subject that has one", async () => {
+  it("batch 2 loads the -batch2 files: a full fresh set in every subject", async () => {
     const banks = await loadAllBanks(2);
     expect(Object.keys(banks)).toHaveLength(26);
     expect(banks.english.length).toBe(320);
@@ -63,24 +63,6 @@ describe("question sets (batches)", () => {
       "geography",
       "principles-of-accounts",
       "statistics",
-    ] as const;
-    for (const slug of withSecondSet.slice(1)) {
-      expect(banks[slug].length).toBe(280);
-    }
-    // Every batch-2 id carries the -b2- marker, and no batch-2
-    // question is a batch-1 question.
-    const batch1 = await loadAllBanks(1);
-    for (const slug of withSecondSet) {
-      const ids2 = new Set(banks[slug].map((q) => q.id));
-      expect([...ids2].every((id) => id.includes("-b2-"))).toBe(true);
-      for (const q of batch1[slug]) expect(ids2.has(q.id)).toBe(false);
-      const texts2 = new Set(banks[slug].map((q) => q.question));
-      for (const q of batch1[slug]) expect(texts2.has(q.question)).toBe(false);
-    }
-    // Subjects with only one set so far fall back to it in month 2
-    // — the same questions, not a fresh set — until a second set
-    // is built for them.
-    for (const slug of [
       "agricultural-science",
       "arabic",
       "art",
@@ -96,12 +78,22 @@ describe("question sets (batches)", () => {
       "music",
       "physical-and-health-education",
       "yoruba",
-    ] as const) {
+    ] as const;
+    for (const slug of withSecondSet.slice(1)) {
       expect(banks[slug].length).toBe(280);
-      expect(banks[slug].map((q) => q.id)).toEqual(
-        batch1[slug].map((q) => q.id),
-      );
     }
+    // Every batch-2 id carries the -b2- marker, and no batch-2
+    // question is a batch-1 question.
+    const batch1 = await loadAllBanks(1);
+    for (const slug of withSecondSet) {
+      const ids2 = new Set(banks[slug].map((q) => q.id));
+      expect([...ids2].every((id) => id.includes("-b2-"))).toBe(true);
+      for (const q of batch1[slug]) expect(ids2.has(q.id)).toBe(false);
+      const texts2 = new Set(banks[slug].map((q) => q.question));
+      for (const q of batch1[slug]) expect(texts2.has(q.question)).toBe(false);
+    }
+    // The missing-file fallback itself is still covered in
+    // questions-fallback.test.ts, which fakes a batch-2 file away.
   });
 
   it("batch 2 is cached per set — a second load returns the same object, different from batch 1", async () => {
