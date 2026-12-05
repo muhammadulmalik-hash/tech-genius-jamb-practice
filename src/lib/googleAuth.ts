@@ -51,6 +51,7 @@
  */
 
 import { createHash, randomBytes, timingSafeEqual } from "node:crypto";
+import { findUserByEmail, normaliseEmail } from "./auth";
 import { prisma } from "./prisma";
 import { SITE_URL } from "./authEmail";
 
@@ -270,10 +271,18 @@ export type GoogleAccountResult = {
  * - By googleId: the student signed in with Google before.
  * - By email: a password account with this email links the
  *   Google id to itself (and becomes verified, because Google
- *   has just proved the email) — never a second account.
+ *   has just proved the email) — never a second account. The
+ *   lookup goes through findUserByEmail, so a dotted or "+"
+ *   Gmail address finds the canonical account: Google returns
+ *   the account's literal email (firstname.lastname@gmail.com),
+ *   and without normalising it a second account would be
+ *   created beside the password one — one inbox, two accounts,
+ *   two free trials. A Google-created account stored before
+ *   this fix with a dotted address is found by the raw email
+ *   and migrated to the normalised form.
  * - Otherwise a new account is created: verified at once, no
  *   password, name from Google (or the email's local part when
- *   Google sent no name).
+ *   Google sent no name), stored under the normalised email.
  */
 export async function resolveGoogleAccount(profile: GoogleProfile): Promise<GoogleAccountResult> {
   if (!prisma) throw new Error("Account storage is not set up yet (DATABASE_URL is missing).");
@@ -281,7 +290,7 @@ export async function resolveGoogleAccount(profile: GoogleProfile): Promise<Goog
   if (byGoogleId) {
     return { userId: byGoogleId.id, isNew: false, needsOnboarding: !byGoogleId.course };
   }
-  const byEmail = await prisma.user.findUnique({ where: { email: profile.email } });
+  const byEmail = await findUserByEmail(profile.email);
   if (byEmail) {
     const linked = await prisma.user.update({
       where: { id: byEmail.id },
@@ -289,11 +298,12 @@ export async function resolveGoogleAccount(profile: GoogleProfile): Promise<Goog
     });
     return { userId: linked.id, isNew: false, needsOnboarding: !linked.course };
   }
-  const name = profile.name || profile.email.split("@")[0] || "Student";
+  const email = normaliseEmail(profile.email);
+  const name = profile.name || email.split("@")[0] || "Student";
   const created = await prisma.user.create({
     data: {
       name,
-      email: profile.email,
+      email,
       passwordHash: null,
       googleId: profile.sub,
       emailVerified: true,
