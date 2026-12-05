@@ -58,9 +58,11 @@ export interface ReviewEntry {
  * display order is only trusted when it is a full permutation of
  * the exam — the right length, every index in range, no repeats —
  * otherwise the assembled order is used, so a bad value never
- * drops or doubles a question.
+ * drops or doubles a question. Exported for the server review
+ * builder (src/lib/scoring.ts), which numbers the review the
+ * same way — one rule, in one place.
  */
-function displayPositions(exam: AssembledExam, order?: number[] | null): number[] {
+export function displayPositions(exam: AssembledExam, order?: number[] | null): number[] {
   const identity = exam.questions.map((_, i) => i);
   if (!Array.isArray(order) || order.length !== exam.questions.length) return identity;
   const seen = new Set<number>();
@@ -77,9 +79,9 @@ function displayPositions(exam: AssembledExam, order?: number[] | null): number[
  * The number the student saw on the question at display position
  * pos: 1..N inside its subject, counting from the start of that
  * subject's run — the same number the exam room shows while the
- * test is running.
+ * test is running. Exported with displayPositions (see above).
  */
-function displayNumberFor(exam: AssembledExam, displayPos: number): number {
+export function displayNumberFor(exam: AssembledExam, displayPos: number): number {
   let start = 0;
   for (const section of exam.sections) {
     if (displayPos >= start && displayPos < start + section.questions.length) {

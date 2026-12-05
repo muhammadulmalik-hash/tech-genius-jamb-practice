@@ -1,7 +1,9 @@
 import { NextResponse } from "next/server";
+import type { Prisma } from "@prisma/client";
 import { prisma } from "@/lib/prisma";
 import { getCurrentUser } from "@/lib/auth";
-import { FREE_ANSWERS } from "@/lib/jamb";
+import { FREE_ANSWERS, type ScoreSubmission, type SubjectSlug, type SubmittedAnswer } from "@/lib/jamb";
+import { scoreSubmission, ScoringError } from "@/lib/scoring";
 import { hasActiveSubscription } from "@/lib/subscription";
 
 function unavailable() {
@@ -12,20 +14,28 @@ function unavailable() {
 }
 
 /**
- * Save a finished mock or practice session to the student's
- * progress history. The score is computed in the browser by the
- * exam room and sent here with the questions and answers, so the
- * account page can review it later. Requires sign-in; the attempt
+ * Score a finished mock or practice session and save it to the
+ * student's progress history. The browser sends ONLY question ids
+ * + chosen answers (see ScoreSubmission in src/lib/jamb) — no
+ * score, no correct answers, no question text. The score is
+ * computed HERE, by looking every question up in the server's
+ * own banks (see src/lib/scoring), so a tampered client cannot
+ * inflate it: there is no client-sent totalScore to trust, and
+ * the old {result, exam} body is rejected outright. The attempt
  * is only ever saved to the signed-in student's own account.
- * Body: { result, exam } — the same stored result the results page
- * reads from sessionStorage.
+ * Body: a ScoreSubmission. Returns { ok, id, savedToAccount,
+ * result, review } — the server-computed result and the review
+ * (correct answers only for the questions the student may
+ * review; the rest come back locked).
  *
  * The free-answers rule is enforced here as well as in the exam
- * room: a student without an active subscription may only save a
+ * room: a student without an active subscription may only SAVE a
  * session with at most 10 answered questions. The exam room stops
  * them answering an 11th; this stops a tampered client saving a
- * full session it never paid for. A short session (10 or fewer
- * answers) always saves.
+ * full session it never paid for. When the save is blocked the
+ * score and review are STILL returned — the results page needs
+ * them to show the attempt — but nothing is written to the
+ * account, and savedToAccount is false.
  */
 export async function POST(request: Request) {
   if (!prisma) return unavailable();
@@ -38,61 +48,100 @@ export async function POST(request: Request) {
     return NextResponse.json({ error: "Invalid JSON." }, { status: 400 });
   }
   const data = body as {
-    result?: {
-      mode?: unknown;
-      title?: unknown;
-      answers?: unknown;
-      subjects?: unknown;
-      totalScore?: unknown;
-      totalPossible?: unknown;
-      autoSubmitted?: unknown;
-    };
-    exam?: { questions?: unknown };
+    mode?: unknown;
+    title?: unknown;
+    durationMin?: unknown;
+    subjects?: unknown;
+    answers?: unknown;
+    order?: unknown;
+    autoSubmitted?: unknown;
+    sessionKey?: unknown;
+    save?: unknown;
   };
-  const result = data.result;
-  const questions = data.exam?.questions;
+  // The outer shape. The inner shape — every answer an id + a
+  // chosen option, no duplicates — is checked by scoreSubmission.
+  // Anything else in the body (a client-sent result, a
+  // totalScore, a saved exam) is ignored: it is never read.
   if (
-    !result ||
-    (result.mode !== "mock" && result.mode !== "practice") ||
-    typeof result.title !== "string" ||
-    !Array.isArray(result.answers) ||
-    !Array.isArray(result.subjects) ||
-    typeof result.totalScore !== "number" ||
-    typeof result.totalPossible !== "number" ||
-    !Array.isArray(questions)
+    (data.mode !== "mock" && data.mode !== "practice") ||
+    typeof data.title !== "string" ||
+    !data.title.trim() ||
+    (data.durationMin !== null &&
+      (typeof data.durationMin !== "number" ||
+        !Number.isFinite(data.durationMin) ||
+        data.durationMin < 0)) ||
+    !Array.isArray(data.subjects) ||
+    data.subjects.some((s) => typeof s !== "string") ||
+    !Array.isArray(data.answers) ||
+    (data.order !== undefined &&
+      data.order !== null &&
+      (!Array.isArray(data.order) || data.order.some((o) => typeof o !== "number"))) ||
+    (data.autoSubmitted !== undefined && typeof data.autoSubmitted !== "boolean") ||
+    (data.sessionKey !== undefined && typeof data.sessionKey !== "string") ||
+    (data.save !== undefined && typeof data.save !== "boolean")
   ) {
     return NextResponse.json({ error: "Invalid attempt." }, { status: 400 });
   }
-  const subjects = result.subjects as { subject?: unknown; correct?: unknown; total?: unknown; score?: unknown }[];
-  if (subjects.some((s) => typeof s.subject !== "string" || typeof s.correct !== "number" || typeof s.total !== "number" || typeof s.score !== "number")) {
-    return NextResponse.json({ error: "Invalid attempt." }, { status: 400 });
+  const submission: ScoreSubmission = {
+    mode: data.mode,
+    title: data.title,
+    durationMin: data.durationMin as number | null,
+    subjects: data.subjects as SubjectSlug[],
+    answers: data.answers as SubmittedAnswer[],
+    order: Array.isArray(data.order) ? (data.order as number[]) : null,
+    autoSubmitted: data.autoSubmitted === true,
+    sessionKey: typeof data.sessionKey === "string" ? data.sessionKey : undefined,
+    save: data.save !== false,
+  };
+  const subscribed = await hasActiveSubscription(user.id);
+  let scored: Awaited<ReturnType<typeof scoreSubmission>>;
+  try {
+    scored = await scoreSubmission(submission, subscribed);
+  } catch (err) {
+    // A malformed submission, or questions the banks do not hold.
+    if (err instanceof ScoringError) {
+      return NextResponse.json({ error: err.message }, { status: 400 });
+    }
+    throw err;
   }
-  const answeredCount = (result.answers as unknown[]).filter((a) => a !== null).length;
-  if (answeredCount > FREE_ANSWERS && !(await hasActiveSubscription(user.id))) {
-    return NextResponse.json(
-      { error: "Subscribe for full usage to save a session with more than 10 answered questions." },
-      { status: 402 },
-    );
+  const { result, review, exam, answers } = scored;
+  const answeredCount = answers.filter((a) => a !== null).length;
+  const maySave =
+    submission.save !== false && (answeredCount <= FREE_ANSWERS || subscribed);
+  let attemptId: string | null = null;
+  if (maySave) {
+    const correct = result.subjects.reduce((sum, s) => sum + s.correct, 0);
+    const total = result.subjects.reduce((sum, s) => sum + s.total, 0);
+    // The saved attempt keeps the server-looked-up questions
+    // (with their answers) and the server-computed score — that
+    // is the student's own saved attempt, served server-side, so
+    // the account page review still works. Nothing here came from
+    // the client except the chosen options.
+    const attempt = await prisma.attempt.create({
+      data: {
+        userId: user.id,
+        mode: result.mode,
+        title: result.title,
+        subjects: result.subjects.map((s) => s.subject),
+        totalScore: result.totalScore,
+        totalPossible: result.totalPossible,
+        correct,
+        total,
+        breakdown: result.subjects as unknown as Prisma.InputJsonValue,
+        answers,
+        questions: exam.questions as unknown as Prisma.InputJsonValue,
+        autoSubmitted: result.autoSubmitted,
+      },
+    });
+    attemptId = attempt.id;
   }
-  const correct = subjects.reduce((sum, s) => sum + (s.correct as number), 0);
-  const total = subjects.reduce((sum, s) => sum + (s.total as number), 0);
-  const attempt = await prisma.attempt.create({
-    data: {
-      userId: user.id,
-      mode: result.mode,
-      title: result.title,
-      subjects: subjects.map((s) => s.subject as string),
-      totalScore: result.totalScore,
-      totalPossible: result.totalPossible,
-      correct,
-      total,
-      breakdown: result.subjects,
-      answers: result.answers,
-      questions,
-      autoSubmitted: result.autoSubmitted === true,
-    },
+  return NextResponse.json({
+    ok: true,
+    id: attemptId,
+    savedToAccount: attemptId !== null,
+    result,
+    review,
   });
-  return NextResponse.json({ ok: true, id: attempt.id });
 }
 
 /**

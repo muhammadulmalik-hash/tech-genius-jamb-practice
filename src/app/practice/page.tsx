@@ -4,7 +4,7 @@ import ExamRoom from "@/components/ExamRoom";
 import LockedLink from "@/components/LockedLink";
 import PracticeCountPicker from "@/components/PracticeCountPicker";
 import { PRACTICE_SEO, pageMetadata } from "@/lib/seo";
-import { PRACTICE_SUBJECTS, assemblePractice, practiceSubjectBySlug, storyPathForSubject, type SubjectSlug } from "@/lib/jamb";
+import { PRACTICE_SUBJECTS, assemblePractice, practiceSubjectBySlug, storyPathForSubject, toClientExam, type SubjectSlug } from "@/lib/jamb";
 import { loadQuestionBank } from "@/lib/questions";
 import { requireUser } from "@/lib/gating";
 import { hasActiveSubscription, getQuestionBatch } from "@/lib/subscription";
@@ -147,7 +147,10 @@ export default async function PracticePage({
         . Your answers are marked when you submit, with an explanation for each question.
       </p>
       <ExamRoom
-        exam={exam}
+        // Only the client-safe exam reaches the browser: the
+        // questions without their correct answers (see
+        // toClientExam). The answer key never leaves the server.
+        exam={toClientExam(exam)}
         shuffle={shuffle}
         autoSubmitOnLeave={false}
         persist

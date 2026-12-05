@@ -1,27 +1,42 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { RESULT_STORAGE_KEY, type StoredResult } from "@/components/ExamRoom";
-import { MISTAKES_STORAGE_KEY, freeRetryQuestions, reviewQuestions, wrongQuestions, type StoredMistakes } from "@/lib/mistakes";
+import {
+  PENDING_STORAGE_KEY,
+  RESULT_STORAGE_KEY,
+  type PendingSubmission,
+  type StoredResult,
+} from "@/components/ExamRoom";
+import { MISTAKES_STORAGE_KEY, type StoredMistakes } from "@/lib/mistakes";
 import { directionFor } from "@/lib/rtl";
-import { practiceSubjectBySlug } from "@/lib/jamb";
+import { practiceSubjectBySlug, type ExamQuestion, type ReviewItem } from "@/lib/jamb";
 
 /**
  * Results — read from sessionStorage, where the exam room stored
- * the finished attempt. The attempt was also saved to the
- * student's account when the exam room could reach the server; the
- * session copy is what this page shows, so a direct visit (or a
- * cleared session) has no result to show and says so plainly.
+ * the finished attempt (the server-computed result and the
+ * review it sent back). The attempt was also saved to the
+ * student's account when the exam room could reach the server;
+ * the session copy is what this page shows, so a direct visit (or
+ * a cleared session) has no result to show and says so plainly.
  *
  * Shows the total out of 400 (mock) or 100 (practice), the
- * per-subject breakdown, and a full review: every question with the
- * correct answer, the student's answer, and the explanation.
+ * per-subject breakdown, and the review from the server: every
+ * question with the student's answer, and the correct answer and
+ * explanation for the ones they are allowed to review. A locked
+ * question shows the question and the student's own answer, but
+ * never which option was correct — the correct answer never
+ * reached this browser at all.
+ *
+ * A submit whose score never came back (the page was closed or
+ * refreshed mid-submit) is re-scored here, from the pending
+ * submission the exam room stored — without saving again, so the
+ * attempt the submit already saved is never doubled.
  */
 export default function ResultsPage() {
   const router = useRouter();
-  const [stored] = useState<StoredResult | null | undefined>(() => {
+  const [stored, setStored] = useState<StoredResult | null | undefined>(() => {
     if (typeof window === "undefined") return undefined;
     try {
       const raw = sessionStorage.getItem(RESULT_STORAGE_KEY);
@@ -30,11 +45,76 @@ export default function ResultsPage() {
       return null;
     }
   });
+  // Re-scoring a pending submission after a mid-submit page death.
+  const [recovering, setRecovering] = useState(false);
+  const [recoverError, setRecoverError] = useState<string | null>(null);
 
-  if (stored === undefined) {
+  /* eslint-disable react-hooks/set-state-in-effect -- client-only recovery, see above */
+  useEffect(() => {
+    if (stored !== null) return;
+    let pending: PendingSubmission | null = null;
+    try {
+      const raw = sessionStorage.getItem(PENDING_STORAGE_KEY);
+      pending = raw ? (JSON.parse(raw) as PendingSubmission) : null;
+    } catch {
+      pending = null;
+    }
+    if (!pending?.submission) return;
+    setRecovering(true);
+    setRecoverError(null);
+    // Score it, but do not save it: the submit that left this
+    // pending already saved the attempt (or never reached the
+    // server, in which case the account simply misses that one
+    // auto-submitted session — the result below still shows).
+    const submission = { ...pending.submission, save: false };
+    fetch("/api/attempts", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(submission),
+    })
+      .then(async (res) => {
+        if (!res.ok) throw new Error("Score failed.");
+        const data = (await res.json()) as {
+          result?: unknown;
+          review?: unknown;
+          savedToAccount?: unknown;
+        };
+        if (!data.result || typeof data.result !== "object" || !Array.isArray(data.review)) {
+          throw new Error("Bad score.");
+        }
+        const recovered: StoredResult = {
+          result: data.result as StoredResult["result"],
+          review: data.review as ReviewItem[],
+          subscribed: pending.subscribed,
+          order: pending.submission.order ?? undefined,
+          sessionKey: pending.submission.sessionKey,
+          savedToAccount: data.savedToAccount === true,
+        };
+        try {
+          sessionStorage.setItem(RESULT_STORAGE_KEY, JSON.stringify(recovered));
+          sessionStorage.removeItem(PENDING_STORAGE_KEY);
+        } catch {
+          // sessionStorage unavailable — the result shows on this
+          // page; it just will not survive a refresh.
+        }
+        setStored(recovered);
+      })
+      .catch(() => {
+        setRecoverError(
+          "Your result could not be scored just now — check your connection and try again.",
+        );
+      })
+      .finally(() => setRecovering(false));
+    // Runs once, when there is no stored result to show.
+  }, [stored]);
+  /* eslint-enable react-hooks/set-state-in-effect */
+
+  if (stored === undefined || recovering) {
     return (
       <div className="card mt-6">
-        <p className="text-sm text-slate-500">Loading your result…</p>
+        <p className="text-sm text-slate-500">
+          {recovering ? "Scoring your result…" : "Loading your result…"}
+        </p>
       </div>
     );
   }
@@ -46,24 +126,44 @@ export default function ResultsPage() {
           <h1 className="page-title">Your result</h1>
         </div>
         <div className="card mt-6">
-          <p className="text-sm leading-relaxed text-slate-600">
-            There is no result to show here — results live only in your browser for the session
-            you just finished. Take a mock exam or practise a subject to see your score.
-          </p>
-          <div className="mt-4 flex flex-wrap gap-3">
-            <Link href="/mock" className="btn btn-primary">
-              Take a mock exam
-            </Link>
-            <Link href="/practice" className="btn btn-secondary">
-              Practise by subject
-            </Link>
-          </div>
+          {recoverError ? (
+            <>
+              <p className="text-sm leading-relaxed text-slate-600">{recoverError}</p>
+              <div className="mt-4 flex flex-wrap gap-3">
+                <button
+                  type="button"
+                  onClick={() => window.location.reload()}
+                  className="btn btn-primary"
+                >
+                  Try scoring again
+                </button>
+                <Link href="/account" className="btn btn-secondary">
+                  See your saved sessions
+                </Link>
+              </div>
+            </>
+          ) : (
+            <>
+              <p className="text-sm leading-relaxed text-slate-600">
+                There is no result to show here — results live only in your browser for the session
+                you just finished. Take a mock exam or practise a subject to see your score.
+              </p>
+              <div className="mt-4 flex flex-wrap gap-3">
+                <Link href="/mock" className="btn btn-primary">
+                  Take a mock exam
+                </Link>
+                <Link href="/practice" className="btn btn-secondary">
+                  Practise by subject
+                </Link>
+              </div>
+            </>
+          )}
         </div>
       </div>
     );
   }
 
-  const { result, exam } = stored;
+  const { result } = stored;
   const correctTotal = result.subjects.reduce((sum, s) => sum + s.correct, 0);
   const questionTotal = result.subjects.reduce((sum, s) => sum + s.total, 0);
   const percent =
@@ -71,22 +171,32 @@ export default function ResultsPage() {
   // Subscribers retry everything they got wrong; anyone else retries
   // only the wrong ones from their 10 free answers. A stored result
   // from before this change has no flag and counts as not subscribed.
-  // The order is the order the student saw the questions in, so the
-  // retry and the review follow the exam room, not the assembled
-  // exam; a result from before it was recorded has none and falls
-  // back to the assembled order.
   const isSubscribed = stored.subscribed === true;
-  const wrong = isSubscribed
-    ? wrongQuestions(exam, result.answers, stored.order)
-    : freeRetryQuestions(exam, result.answers, stored.order);
-  // The review follows the same rule: subscribers review the whole
-  // exam, anyone else only the questions in their free retry set —
-  // the correct answers and explanations for the rest stay behind
-  // the subscription.
-  const reviewEntries = reviewQuestions(exam, result.answers, isSubscribed, stored.order);
+  // The review the server sent back — or none, for a result
+  // finished before the review existed. The retry is seeded from
+  // the review only: the wrong or unanswered questions among the
+  // ones the student may review. Their correct answers were
+  // already shown in this review, so the retry discloses nothing
+  // new — and it can never contain a question outside the review
+  // set, so the full answer key never reaches the retry room.
+  const review = stored.review ?? [];
+  const unlockedCount = review.filter((e) => !e.locked).length;
+  const retryEntries = review.filter(
+    (e) => !e.locked && e.correctAnswer !== undefined && e.chosen !== e.correctAnswer,
+  );
+  const wrong = retryEntries;
 
   function startRetry() {
-    const storedMistakes: StoredMistakes = { questions: wrong, attemptTitle: result.title };
+    const questions: ExamQuestion[] = retryEntries.map((e) => ({
+      id: e.id,
+      topic: e.topic,
+      question: e.question,
+      options: e.options,
+      answer: e.correctAnswer as number,
+      explanation: e.explanation,
+      subject: e.subject,
+    }));
+    const storedMistakes: StoredMistakes = { questions, attemptTitle: result.title };
     sessionStorage.setItem(MISTAKES_STORAGE_KEY, JSON.stringify(storedMistakes));
     router.push("/practice/mistakes");
   }
@@ -169,72 +279,131 @@ export default function ResultsPage() {
 
       <div className="mt-6">
         <h2 className="section-title">Review your answers</h2>
-        {!isSubscribed && (
+        {stored.review === undefined ? (
           <p className="mt-2 text-sm text-slate-600">
-            {reviewEntries.length > 0
-              ? `Showing ${reviewEntries.length} of ${exam.questions.length} questions — the ones from your free retry. Subscribe to review the rest.`
-              : "You got all of your free answers right. Subscribe to review the rest of the exam."}
+            The question review is not available for this result — it was finished before the
+            review was added. Take a new test to see the full review.
           </p>
-        )}
-        <div className="mt-4 space-y-4">
-          {reviewEntries.map(({ question: q, index: i, displayNumber }) => {
-            const chosen = result.answers[i];
-            const isCorrect = chosen === q.answer;
-            const subject = practiceSubjectBySlug(q.subject);
-            return (
-              <article key={q.id} className="card">
-                <div className="flex flex-wrap items-baseline justify-between gap-2">
-                  <h3 className="text-sm font-bold text-tg-blue-deep">
-                    Question {displayNumber} · {subject?.name}
-                    {q.topic ? ` · ${q.topic}` : ""}
-                  </h3>
-                  <span
-                    className={`badge ${isCorrect ? "badge-ok" : "badge-off"}`}
-                  >
-                    <span className="badge-dot" />
-                    {chosen === null
-                      ? "Not answered"
-                      : isCorrect
-                        ? "Correct"
-                        : "Wrong"}
-                  </span>
-                </div>
-                <p className="mt-2 text-[15px] leading-relaxed" dir={directionFor(q.question)}>
-                  {q.question}
-                </p>
-                <div className="mt-3 space-y-1.5">
-                  {q.options.map((opt, oi) => {
-                    const isAnswer = oi === q.answer;
-                    const isChosen = oi === chosen;
-                    return (
-                      <p
-                        key={oi}
-                        dir={directionFor(opt)}
-                        className={`rounded-lg border px-3 py-2 text-sm ${
-                          isAnswer
-                            ? "border-green-300 bg-green-50 font-semibold text-green-900"
-                            : isChosen
-                              ? "border-red-300 bg-red-50 font-semibold text-red-900"
-                              : "border-slate-200 text-slate-700"
-                        }`}
-                      >
-                        <strong>{String.fromCharCode(65 + oi)}.</strong> {opt}
-                        {isAnswer ? " — correct answer" : ""}
-                        {isChosen && !isAnswer ? " — your answer" : ""}
-                        {isChosen && isAnswer ? " — your answer" : ""}
+        ) : (
+          <>
+            {!isSubscribed && (
+              <p className="mt-2 text-sm text-slate-600">
+                {unlockedCount > 0
+                  ? `Showing ${unlockedCount} of ${review.length} questions with answers — the ones from your free retry. The rest are locked: subscribe to review them.`
+                  : "You got all of your free answers right. The questions below are locked — subscribe to review them."}
+              </p>
+            )}
+            <div className="mt-4 space-y-4">
+              {review.map((entry) => {
+                const subject = practiceSubjectBySlug(entry.subject);
+                if (entry.locked) {
+                  // Locked: the question and the student's own
+                  // answer, but never which option was correct and
+                  // never the explanation — and no Correct/Wrong
+                  // mark either, since that would give the answer
+                  // away by elimination.
+                  return (
+                    <article key={entry.id} className="card">
+                      <div className="flex flex-wrap items-baseline justify-between gap-2">
+                        <h3 className="text-sm font-bold text-tg-blue-deep">
+                          Question {entry.displayNumber} · {subject?.name}
+                          {entry.topic ? ` · ${entry.topic}` : ""}
+                        </h3>
+                        <span className="badge bg-slate-100 text-slate-600">
+                          <span className="badge-dot" />
+                          Locked
+                        </span>
+                      </div>
+                      <p className="mt-2 text-[15px] leading-relaxed" dir={directionFor(entry.question)}>
+                        {entry.question}
                       </p>
-                    );
-                  })}
-                </div>
-                {q.explanation && (
-                  <p className="mt-3 rounded-lg bg-tg-mist px-3 py-2 text-sm leading-relaxed text-tg-blue-deep">
-                    <strong>Why:</strong> {q.explanation}
-                  </p>
-                )}
-              </article>
-            );
-          })}
-        </div>
+                      <div className="mt-3 space-y-1.5">
+                        {entry.options.map((opt, oi) => {
+                          const isChosen = oi === entry.chosen;
+                          return (
+                            <p
+                              key={oi}
+                              dir={directionFor(opt)}
+                              className={`rounded-lg border px-3 py-2 text-sm ${
+                                isChosen
+                                  ? "border-slate-400 bg-slate-50 font-semibold text-slate-800"
+                                  : "border-slate-200 text-slate-700"
+                              }`}
+                            >
+                              <strong>{String.fromCharCode(65 + oi)}.</strong> {opt}
+                              {isChosen ? " — your answer" : ""}
+                            </p>
+                          );
+                        })}
+                      </div>
+                      <p className="mt-3 text-sm text-slate-600">
+                        Subscribe to review this question — the correct answer and explanation
+                        are behind the subscription.{" "}
+                        <Link href="/subscribe" className="font-bold text-tg-blue underline">
+                          Subscribe for full usage
+                        </Link>
+                      </p>
+                    </article>
+                  );
+                }
+                const chosen = entry.chosen;
+                const isCorrect = chosen === entry.correctAnswer;
+                return (
+                  <article key={entry.id} className="card">
+                    <div className="flex flex-wrap items-baseline justify-between gap-2">
+                      <h3 className="text-sm font-bold text-tg-blue-deep">
+                        Question {entry.displayNumber} · {subject?.name}
+                        {entry.topic ? ` · ${entry.topic}` : ""}
+                      </h3>
+                      <span
+                        className={`badge ${isCorrect ? "badge-ok" : "badge-off"}`}
+                      >
+                        <span className="badge-dot" />
+                        {chosen === null
+                          ? "Not answered"
+                          : isCorrect
+                            ? "Correct"
+                            : "Wrong"}
+                      </span>
+                    </div>
+                    <p className="mt-2 text-[15px] leading-relaxed" dir={directionFor(entry.question)}>
+                      {entry.question}
+                    </p>
+                    <div className="mt-3 space-y-1.5">
+                      {entry.options.map((opt, oi) => {
+                        const isAnswer = oi === entry.correctAnswer;
+                        const isChosen = oi === chosen;
+                        return (
+                          <p
+                            key={oi}
+                            dir={directionFor(opt)}
+                            className={`rounded-lg border px-3 py-2 text-sm ${
+                              isAnswer
+                                ? "border-green-300 bg-green-50 font-semibold text-green-900"
+                                : isChosen
+                                  ? "border-red-300 bg-red-50 font-semibold text-red-900"
+                                  : "border-slate-200 text-slate-700"
+                            }`}
+                          >
+                            <strong>{String.fromCharCode(65 + oi)}.</strong> {opt}
+                            {isAnswer ? " — correct answer" : ""}
+                            {isChosen && !isAnswer ? " — your answer" : ""}
+                            {isChosen && isAnswer ? " — your answer" : ""}
+                          </p>
+                        );
+                      })}
+                    </div>
+                    {entry.explanation && (
+                      <p className="mt-3 rounded-lg bg-tg-mist px-3 py-2 text-sm leading-relaxed text-tg-blue-deep">
+                        <strong>Why:</strong> {entry.explanation}
+                      </p>
+                    )}
+                  </article>
+                );
+              })}
+            </div>
+          </>
+        )}
       </div>
     </div>
   );

@@ -25,6 +25,7 @@ import {
   SUBJECTS,
   subjectBySlug,
   storyPathForSubject,
+  toClientExam,
   validateQuestion,
   validateQuestionBank,
   type AssembledExam,
@@ -636,6 +637,101 @@ describe("scoring", () => {
     const result = scoreExam(exam, answers);
     expect(result.subjects[0].correct).toBe(58);
     expect(result.subjects[0].score).toBe(97); // 58 * 100 / 60 = 96.67 -> 97
+  });
+});
+
+describe("toClientExam", () => {
+  function fakeExam(): AssembledExam {
+    const sections: ExamSection[] = [
+      { subject: "english" as const, questions: makeBank("eng", 60).map((q) => ({ ...q, subject: "english" as const })) },
+      { subject: "mathematics" as const, questions: makeBank("mat", 40).map((q) => ({ ...q, subject: "mathematics" as const })) },
+      { subject: "physics" as const, questions: makeBank("phy", 40).map((q) => ({ ...q, subject: "physics" as const })) },
+      { subject: "chemistry" as const, questions: makeBank("che", 40).map((q) => ({ ...q, subject: "chemistry" as const })) },
+    ];
+    return {
+      mode: "mock",
+      title: "JAMB Mock Exam",
+      durationMin: 120,
+      sections,
+      questions: sections.flatMap((s) => s.questions),
+    };
+  }
+
+  /** No key named "answer" or "explanation" anywhere in the value, however deep. */
+  function assertNoAnswerKeys(value: unknown): void {
+    if (Array.isArray(value)) {
+      for (const item of value) assertNoAnswerKeys(item);
+      return;
+    }
+    if (value && typeof value === "object") {
+      for (const [key, item] of Object.entries(value as Record<string, unknown>)) {
+        expect(key).not.toBe("answer");
+        expect(key).not.toBe("explanation");
+        assertNoAnswerKeys(item);
+      }
+    }
+  }
+
+  it("strips the correct answer and the explanation from every question", () => {
+    const exam = fakeExam();
+    const client = toClientExam(exam);
+    // Flat list and sections alike — the answer key must not
+    // survive in either copy of the questions.
+    assertNoAnswerKeys(client);
+    expect(client.questions).toHaveLength(180);
+    expect(client.sections.map((s) => s.questions.length)).toEqual([60, 40, 40, 40]);
+  });
+
+  it("keeps everything the student needs to answer", () => {
+    const exam = fakeExam();
+    const client = toClientExam(exam);
+    expect(client.mode).toBe("mock");
+    expect(client.title).toBe("JAMB Mock Exam");
+    expect(client.durationMin).toBe(120);
+    expect(client.sections.map((s) => s.subject)).toEqual([
+      "english",
+      "mathematics",
+      "physics",
+      "chemistry",
+    ]);
+    expect(client.questions[0]).toEqual({
+      id: "eng-1",
+      topic: "Test Topic",
+      question: "Question eng-1?",
+      options: ["A", "B", "C", "D"],
+      subject: "english",
+    });
+  });
+
+  it("does not mutate the original exam", () => {
+    const exam = fakeExam();
+    const before = JSON.stringify(exam);
+    toClientExam(exam);
+    expect(JSON.stringify(exam)).toBe(before);
+    expect(exam.questions[0].answer).toBe(0);
+    expect(exam.questions[0].explanation).toBe("Because.");
+  });
+
+  it("stripping an already client-safe exam is harmless (an old save loads safe)", () => {
+    const client = toClientExam(fakeExam());
+    expect(toClientExam(client)).toEqual(client);
+    assertNoAnswerKeys(toClientExam(client));
+  });
+
+  it("a real mock stripped for the browser carries no answer key", async () => {
+    const { loadAllBanks } = await import("./questions");
+    const banks = await loadAllBanks();
+    const mock = assembleMock(["mathematics", "geography", "statistics"], banks, false);
+    expect(mock.questions).toHaveLength(180);
+    // The full exam has an answer key; the stripped one must not.
+    expect(mock.questions.every((q) => typeof q.answer === "number")).toBe(true);
+    const client = toClientExam(mock);
+    assertNoAnswerKeys(client);
+    // And the student can still answer: every question keeps its
+    // text and its four options.
+    expect(
+      client.questions.every((q) => q.options.length === 4 && q.question.length > 0),
+    ).toBe(true);
   });
 });
 
