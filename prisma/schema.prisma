@@ -47,6 +47,7 @@ model User {
   attempts          Attempt[]
   verificationTokens VerificationToken[]
   passwordResets    PasswordReset[]
+  googleAppHandoffTokens GoogleAppHandoffToken[]
 }
 
 /// One signed-in session: the token itself lives only in the
@@ -172,4 +173,38 @@ model AuthRateLimit {
   windowStart  DateTime @default(now())
   blockedUntil DateTime?
   updatedAt    DateTime @updatedAt
+}
+
+/// One pending native-app Google authorization (see
+/// src/lib/googleAuth.ts): the Android app's PKCE flow stores its
+/// state + S256 code challenge here for 10 minutes, so the code
+/// can only be exchanged with the matching verifier. Deleted on
+/// exchange — single-use. `next` is the return path after sign-in.
+model GoogleAppAuthFlow {
+  id            String   @id @default(cuid())
+  state         String   @unique
+  codeChallenge String
+  next          String   @default("/account")
+  expiresAt     DateTime
+  createdAt     DateTime @default(now())
+
+  @@index([expiresAt])
+}
+
+/// One one-time handoff token for native-app Google sign-in:
+/// app-exchange issues it after resolving the Google account;
+/// app-finish consumes it to create the session. Only the
+/// SHA-256 hash is stored; the token itself goes back to the app
+/// over its own call, never in a URL. Single-use, 5 minutes.
+model GoogleAppHandoffToken {
+  id          String   @id @default(cuid())
+  userId      String
+  tokenHash   String   @unique
+  destination String   @default("/account")
+  expiresAt   DateTime
+  createdAt   DateTime @default(now())
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
 }
