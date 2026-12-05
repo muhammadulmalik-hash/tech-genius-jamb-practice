@@ -28,14 +28,17 @@ function unavailable() {
  * (correct answers only for the questions the student may
  * review; the rest come back locked).
  *
- * The free-answers rule is enforced here as well as in the exam
- * room: a student without an active subscription may only SAVE a
- * session with at most 10 answered questions. The exam room stops
- * them answering an 11th; this stops a tampered client saving a
- * full session it never paid for. When the save is blocked the
- * score and review are STILL returned — the results page needs
- * them to show the attempt — but nothing is written to the
- * account, and savedToAccount is false.
+ * The free-answers rule is enforced HERE, on the server, BEFORE
+ * any scoring: a student without an active subscription may only
+ * submit at most 10 answered questions. The exam room stops them
+ * answering an 11th; this stops a tampered client that calls this
+ * endpoint directly. A non-subscriber who submits more than 10
+ * answered questions gets a 402 and NO score and NO review at all
+ * — the score itself is the paid value of a mock, so returning it
+ * would hand the core of the product to a non-payer for free.
+ * (A subscriber, or a non-subscriber within the 10 free answers,
+ * is scored and returned as before; a non-subscriber within the
+ * allowance still saves to the account, and savedToAccount says so.)
  */
 export async function POST(request: Request) {
   if (!prisma) return unavailable();
@@ -94,6 +97,20 @@ export async function POST(request: Request) {
     save: data.save !== false,
   };
   const subscribed = await hasActiveSubscription(user.id);
+  // Paywall, enforced before any scoring: a non-subscriber may
+  // submit at most FREE_ANSWERS answered questions. Count from
+  // the submitted ids + chosen answers (the same count the
+  // scorer would produce), so a tampered client that answers
+  // more gets nothing back — no score, no review, no save.
+  const submittedAnsweredCount = submission.answers.filter(
+    (a) => a.chosen !== null,
+  ).length;
+  if (!subscribed && submittedAnsweredCount > FREE_ANSWERS) {
+    return NextResponse.json(
+      { error: "Subscribe for full usage to answer more than 10 questions." },
+      { status: 402 },
+    );
+  }
   let scored: Awaited<ReturnType<typeof scoreSubmission>>;
   try {
     scored = await scoreSubmission(submission, subscribed);

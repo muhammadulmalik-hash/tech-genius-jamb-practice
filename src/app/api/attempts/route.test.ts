@@ -166,7 +166,7 @@ describe("POST /api/attempts", () => {
     expect(mocks.create).not.toHaveBeenCalled();
   });
 
-  it("a non-subscriber who answered more than 10 gets a score but no save", async () => {
+  it("a non-subscriber who answered more than 10 gets a 402 and no score at all", async () => {
     mocks.getCurrentUser.mockResolvedValue({ id: "user-1" });
     mocks.hasActiveSubscription.mockResolvedValue(false);
     mocks.create.mockClear();
@@ -175,22 +175,22 @@ describe("POST /api/attempts", () => {
       i === 1 || i === 3 ? (q.answer + 1) % 4 : q.answer,
     );
     const res = await POST(postRequest(body));
-    expect(res.status).toBe(200);
+    // The paywall is enforced before scoring: no score and no
+    // review come back at all — the score itself is the paid
+    // value of a mock, so returning it would hand the product
+    // to a non-payer for free. Nothing is written either.
+    expect(res.status).toBe(402);
     const data = (await res.json()) as {
-      savedToAccount: boolean;
-      id: string | null;
-      result: { totalScore: number };
-      review: { locked: boolean }[];
+      error?: string;
+      result?: unknown;
+      review?: unknown;
+      savedToAccount?: boolean;
     };
-    // The score still comes back — the results page needs it —
-    // but nothing is written to the account.
-    expect(data.result.totalScore).toBe(83); // 10 of 12 right
-    expect(data.savedToAccount).toBe(false);
-    expect(data.id).toBeNull();
+    expect(data.error).toMatch(/Subscribe for full usage/);
+    expect(data.result).toBeUndefined();
+    expect(data.review).toBeUndefined();
+    expect(data.savedToAccount).toBeUndefined();
     expect(mocks.create).not.toHaveBeenCalled();
-    // And the review still withholds the rest: only the wrong
-    // ones from the first 10 answered are unlocked.
-    expect(data.review.filter((e) => !e.locked)).toHaveLength(2);
   });
 
   it("a non-subscriber with 10 or fewer answers saves normally", async () => {
