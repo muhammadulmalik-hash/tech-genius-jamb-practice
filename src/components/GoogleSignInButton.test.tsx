@@ -17,6 +17,24 @@ vi.mock("next/navigation", () => ({
   }),
 }));
 
+// No existing user-agent stub pattern in this repo: jsdom lets us
+// replace navigator.userAgent on the instance (it is a prototype
+// getter), and we restore it after every test.
+const originalUserAgent = window.navigator.userAgent;
+
+function setUserAgent(value: string) {
+  Object.defineProperty(window.navigator, "userAgent", { value, configurable: true });
+}
+
+function setCapacitor() {
+  (window as Window & { Capacitor?: unknown }).Capacitor = {};
+}
+
+const CAPACITOR_USER_AGENT =
+  "Mozilla/5.0 (Linux; Android 14; Pixel 8) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Mobile Safari/537.36 Capacitor";
+const ELECTRON_USER_AGENT =
+  "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36 Electron/28.0.0";
+
 describe("GoogleSignInButton", () => {
   let container: HTMLDivElement;
   let root: Root;
@@ -33,6 +51,8 @@ describe("GoogleSignInButton", () => {
       root.unmount();
     });
     container.remove();
+    setUserAgent(originalUserAgent);
+    delete (window as Window & { Capacitor?: unknown }).Capacitor;
   });
 
   async function render() {
@@ -54,5 +74,41 @@ describe("GoogleSignInButton", () => {
     await render();
     const link = container.querySelector("a");
     expect(link?.getAttribute("href")).toBe("/api/auth/google?next=%2Fmock");
+  });
+
+  it("in a normal browser renders a plain link with no target and no note", async () => {
+    await render();
+    const link = container.querySelector("a");
+    expect(link?.getAttribute("target")).toBeNull();
+    expect(link?.getAttribute("rel")).toBeNull();
+    expect(container.textContent).not.toContain("Opens in your browser");
+  });
+
+  it("in the Capacitor app (user agent) opens in the system browser and says so", async () => {
+    setUserAgent(CAPACITOR_USER_AGENT);
+    await render();
+    const link = container.querySelector("a");
+    expect(link?.getAttribute("href")).toBe("/api/auth/google");
+    expect(link?.getAttribute("target")).toBe("_blank");
+    expect(link?.getAttribute("rel")).toBe("noopener noreferrer");
+    expect(container.textContent).toContain("Opens in your browser to finish signing in.");
+  });
+
+  it("in the Capacitor app (window.Capacitor) opens in the system browser and says so", async () => {
+    setCapacitor();
+    await render();
+    const link = container.querySelector("a");
+    expect(link?.getAttribute("target")).toBe("_blank");
+    expect(link?.getAttribute("rel")).toBe("noopener noreferrer");
+    expect(container.textContent).toContain("Opens in your browser to finish signing in.");
+  });
+
+  it("on desktop (Electron user agent) keeps the plain link — desktop is untouched", async () => {
+    setUserAgent(ELECTRON_USER_AGENT);
+    await render();
+    const link = container.querySelector("a");
+    expect(link?.getAttribute("target")).toBeNull();
+    expect(link?.getAttribute("rel")).toBeNull();
+    expect(container.textContent).not.toContain("Opens in your browser");
   });
 });
