@@ -138,8 +138,14 @@ export async function grantSubscriptionFromPayment(
   if (verified.currency !== "NGN") {
     return { granted: false, reason: `Payment was charged in ${verified.currency || "an unknown currency"}, not Naira.` };
   }
-  if (verified.amountKobo !== getMonthlyPriceKobo()) {
-    return { granted: false, reason: "Payment amount does not match the ₦3,000 monthly price." };
+  // Paystack can charge more than the price when the checkout passes
+  // the transaction fee on to the payer — ₦3,000 plus the 1.5% +
+  // ₦100 fee is ₦3,147.21 — so a payment that covers the monthly
+  // price grants access. Paying less than the price never does. The
+  // subscription is one fixed month either way, so overpaying buys
+  // no extra access.
+  if (verified.amountKobo < getMonthlyPriceKobo()) {
+    return { granted: false, reason: "Payment is less than the ₦3,000 monthly price." };
   }
   const payment = await prisma.payment.findUnique({ where: { reference } });
   if (!payment) return { granted: false, reason: "No payment with that reference." };
