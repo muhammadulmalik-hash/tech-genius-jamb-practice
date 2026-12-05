@@ -52,6 +52,19 @@ export default async function RootLayout({ children }: { children: ReactNode }) 
         <SiteHeader signedIn={user !== null} />
         <main className="mx-auto w-full max-w-6xl flex-1 px-4 py-8 sm:px-6 sm:py-10">{children}</main>
         <footer className="border-t border-slate-200 bg-white">
+          <div className="hero-gradient px-4 py-8 text-center text-white sm:px-6">
+            <p className="text-xl font-extrabold tracking-tight sm:text-2xl">Get the Windows app</p>
+            <p className="mx-auto mt-2 max-w-xl text-sm leading-relaxed text-blue-100 sm:text-base">
+              Download the Tech Genius JAMB Practice desktop app for Windows — the same practice
+              platform, right on your computer.
+            </p>
+            <a
+              href="https://github.com/muhammadulmalik-hash/tech-genius-desktop/releases/download/v1.0/Tech.Genius.JAMB.Practice-1.0.0-setup.exe"
+              className="btn btn-accent mt-5 shadow-lg"
+            >
+              Download for Windows
+            </a>
+          </div>
           <div className="mx-auto w-full max-w-6xl px-4 py-10 sm:px-6">
             <div className="flex flex-col items-center gap-6 text-center sm:flex-row sm:items-start sm:justify-between sm:text-left">
               <div>
