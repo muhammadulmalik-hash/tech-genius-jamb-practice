@@ -29,9 +29,28 @@
  * - Until GOOGLE_CLIENT_ID and GOOGLE_CLIENT_SECRET are set,
  *   isGoogleConfigured is false: the button is hidden and both
  *   routes refuse, so a missing setup never crashes a sign-in.
+ *
+ * NATIVE APP (Android, Capacitor) — the same Google sign-in, but
+ * the system browser cannot share the WebView's state cookie, so
+ * the web flow's cookie check cannot work there. Instead the app
+ * runs a PKCE flow (see the app-* routes):
+ * - app-start stores the app's state + S256 code challenge in
+ *   GoogleAppAuthFlow (10 minutes) and returns Google's URL.
+ * - app-callback only redirects the browser to the app's deep
+ *   link (com.techgenius.jambpractice://auth/google) with the
+ *   code + state — it exchanges nothing and creates no session.
+ * - app-exchange checks the state, verifies the code_verifier
+ *   against the stored challenge, deletes the flow (single-use),
+ *   exchanges the code, and returns a one-time handoff token
+ *   (only its hash is stored, 5 minutes).
+ * - app-finish consumes that token, creates the session exactly
+ *   as the web callback does, and redirects into the app.
+ * The verifier is never in the authorization URL — only its
+ * challenge — and the code is exchanged only with the matching
+ * verifier. The web flow is untouched.
  */
 
-import { randomBytes, timingSafeEqual } from "node:crypto";
+import { createHash, randomBytes, timingSafeEqual } from "node:crypto";
 import { prisma } from "./prisma";
 import { SITE_URL } from "./authEmail";
 
@@ -44,6 +63,12 @@ export const GOOGLE_USERINFO_URL = "https://openidconnect.googleapis.com/v1/user
 
 /** The random state token lives this long in its cookie. */
 export const GOOGLE_STATE_MINUTES = 10;
+/** A pending native-app flow lives this long in the database. */
+export const GOOGLE_APP_FLOW_MINUTES = 10;
+/** A handoff token lives this long in the database. */
+export const GOOGLE_HANDOFF_MINUTES = 5;
+/** The Android app's deep-link scheme (see app-callback). */
+export const GOOGLE_APP_SCHEME = "com.techgenius.jambpractice";
 /** Name of the cookie holding the state token. */
 export const GOOGLE_STATE_COOKIE = "tg-jamb-google-state";
 /** Name of the cookie holding the return path after sign-in. */
@@ -52,6 +77,28 @@ export const GOOGLE_NEXT_COOKIE = "tg-jamb-google-next";
 /** The exact redirect URI registered with Google. */
 export function googleCallbackUrl(): string {
   return `${SITE_URL}/api/auth/google/callback`;
+}
+
+/** The redirect URI for the native app's PKCE flow: Google sends
+ * the code here, and this route only forwards it to the app's
+ * deep link. Registered with Google alongside the web callback. */
+export function googleAppCallbackUrl(): string {
+  return `${SITE_URL}/api/auth/google/app-callback`;
+}
+
+/** The deep link the app listens for, e.g.
+ * com.techgenius.jambpractice://auth/google?code=...&state=...
+ * (or ?error=...&state=... when Google refused). */
+export function googleAppAuthDeepLink(params: {
+  code?: string;
+  state?: string;
+  error?: string;
+}): string {
+  const query = new URLSearchParams();
+  if (params.code) query.set("code", params.code);
+  if (params.error) query.set("error", params.error);
+  if (params.state) query.set("state", params.state);
+  return `${GOOGLE_APP_SCHEME}://auth/google?${query.toString()}`;
 }
 
 /** True only when both Google OAuth credentials are set. */
@@ -69,17 +116,28 @@ export function newGoogleState(): string {
  * always shows the account picker. Throws when Google is not
  * configured — the route checks first, so this never runs live
  * without credentials.
+ *
+ * The native app passes its PKCE challenge (codeChallenge) and
+ * the app-callback redirect URI; the verifier itself is never
+ * in this URL. With no options the web flow is exactly as before.
  */
-export function buildGoogleAuthUrl(state: string): string {
+export function buildGoogleAuthUrl(
+  state: string,
+  options?: { codeChallenge?: string; redirectUri?: string },
+): string {
   const clientId = process.env.GOOGLE_CLIENT_ID;
   if (!clientId) throw new Error("Google sign-in is not set up yet (GOOGLE_CLIENT_ID is missing).");
   const url = new URL(GOOGLE_AUTH_URL);
   url.searchParams.set("client_id", clientId);
-  url.searchParams.set("redirect_uri", googleCallbackUrl());
+  url.searchParams.set("redirect_uri", options?.redirectUri ?? googleCallbackUrl());
   url.searchParams.set("response_type", "code");
   url.searchParams.set("scope", "openid email profile");
   url.searchParams.set("state", state);
   url.searchParams.set("prompt", "select_account");
+  if (options?.codeChallenge) {
+    url.searchParams.set("code_challenge", options.codeChallenge);
+    url.searchParams.set("code_challenge_method", "S256");
+  }
   return url.toString();
 }
 
@@ -121,10 +179,16 @@ function isRecord(value: unknown): value is Record<string, unknown> {
 
 /** Exchange the authorization code for an access token. The
  * token is used once, immediately, to fetch the profile — it is
- * never stored. */
+ * never stored.
+ *
+ * The native app passes its code_verifier and the app-callback
+ * redirect URI: Google requires the token-exchange redirect_uri
+ * to match the authorization request's, and the code to be
+ * exchanged with the verifier that matches the challenge. */
 export async function exchangeGoogleCode(
   code: string,
   fetchFn: FetchFn = fetch,
+  options?: { codeVerifier?: string; redirectUri?: string },
 ): Promise<{ ok: true; accessToken: string } | { ok: false; reason: "exchange" }> {
   const clientId = process.env.GOOGLE_CLIENT_ID;
   const clientSecret = process.env.GOOGLE_CLIENT_SECRET;
@@ -138,8 +202,9 @@ export async function exchangeGoogleCode(
         code,
         client_id: clientId,
         client_secret: clientSecret,
-        redirect_uri: googleCallbackUrl(),
+        redirect_uri: options?.redirectUri ?? googleCallbackUrl(),
         grant_type: "authorization_code",
+        ...(options?.codeVerifier ? { code_verifier: options.codeVerifier } : {}),
       }),
     });
   } catch {
@@ -235,4 +300,161 @@ export async function resolveGoogleAccount(profile: GoogleProfile): Promise<Goog
     },
   });
   return { userId: created.id, isNew: true, needsOnboarding: true };
+}
+
+/* ------------------------------------------------------------------ */
+/* Native-app PKCE + handoff (the app-* routes)                        */
+/* ------------------------------------------------------------------ */
+
+/**
+ * The S256 code challenge for a verifier: SHA-256 of the ASCII
+ * verifier, base64url-encoded without padding (RFC 7636 §4.2).
+ * The client derives the same value with crypto.subtle — the
+ * RFC 7636 Appendix B vector is covered in googleAuth.test.ts.
+ */
+export function pkceCodeChallenge(verifier: string): string {
+  return createHash("sha256").update(verifier, "ascii").digest("base64url");
+}
+
+/** Timing-safe check that a verifier matches a stored S256
+ * challenge — false when they differ in length, so no length
+ * leak either. */
+export function verifierMatchesChallenge(verifier: string, challenge: string): boolean {
+  const derived = Buffer.from(pkceCodeChallenge(verifier), "utf8");
+  const expected = Buffer.from(challenge, "utf8");
+  if (derived.length !== expected.length) return false;
+  return timingSafeEqual(derived, expected);
+}
+
+/** A state the app sends must be a short token, not an arbitrary
+ * string — the app generates 64 hex characters. */
+export function isValidGoogleAppState(state: unknown): state is string {
+  return typeof state === "string" && /^[A-Za-z0-9_-]{1,128}$/.test(state);
+}
+
+/** An S256 challenge is exactly 43 base64url characters. */
+export function isValidCodeChallenge(challenge: unknown): challenge is string {
+  return typeof challenge === "string" && /^[A-Za-z0-9_-]{43}$/.test(challenge);
+}
+
+/** A code_verifier is 43–128 characters from the unreserved set. */
+export function isValidCodeVerifier(verifier: unknown): verifier is string {
+  return typeof verifier === "string" && /^[A-Za-z0-9_~.-]{43,128}$/.test(verifier);
+}
+
+export type ConsumeAppFlowResult =
+  | { ok: true; next: string }
+  | { ok: false; reason: "invalid" | "expired" };
+
+/**
+ * Store a pending native-app authorization: the app's state and
+ * S256 challenge, for GOOGLE_APP_FLOW_MINUTES. A repeated start
+ * with the same state replaces the old one — the app only ever
+ * has one live flow per state.
+ */
+export async function createGoogleAppAuthFlow(
+  state: string,
+  codeChallenge: string,
+  next: string,
+  now = new Date(),
+): Promise<void> {
+  if (!prisma) throw new Error("Account storage is not set up yet (DATABASE_URL is missing).");
+  await prisma.googleAppAuthFlow.deleteMany({ where: { state } });
+  await prisma.googleAppAuthFlow.create({
+    data: {
+      state,
+      codeChallenge,
+      next,
+      expiresAt: new Date(now.getTime() + GOOGLE_APP_FLOW_MINUTES * 60 * 1000),
+      createdAt: now,
+    },
+  });
+}
+
+/**
+ * Consume a pending flow: it must exist, be fresh, and the
+ * verifier must match the stored challenge. The row is deleted
+ * on every terminal outcome — success, expiry, or a wrong
+ * verifier — so a flow can never be exchanged twice or probed
+ * repeatedly.
+ */
+export async function consumeGoogleAppAuthFlow(
+  state: string,
+  codeVerifier: string,
+  now = new Date(),
+): Promise<ConsumeAppFlowResult> {
+  if (!prisma) throw new Error("Account storage is not set up yet (DATABASE_URL is missing).");
+  const flow = await prisma.googleAppAuthFlow.findUnique({ where: { state } });
+  if (!flow) return { ok: false, reason: "invalid" };
+  if (flow.expiresAt.getTime() <= now.getTime()) {
+    await prisma.googleAppAuthFlow.delete({ where: { id: flow.id } });
+    return { ok: false, reason: "expired" };
+  }
+  if (!verifierMatchesChallenge(codeVerifier, flow.codeChallenge)) {
+    await prisma.googleAppAuthFlow.delete({ where: { id: flow.id } });
+    return { ok: false, reason: "invalid" };
+  }
+  await prisma.googleAppAuthFlow.delete({ where: { id: flow.id } });
+  return { ok: true, next: flow.next };
+}
+
+/** A fresh handoff token (hex) — the raw token goes back to the
+ * app over its own call; only its hash is ever stored. */
+export function newGoogleAppHandoffToken(): string {
+  return randomBytes(32).toString("hex");
+}
+
+/** The hash stored in the database — never the token itself. */
+export function hashGoogleAppHandoffToken(token: string): string {
+  return createHash("sha256").update(token).digest("hex");
+}
+
+export type ConsumeHandoffResult =
+  | { ok: true; userId: string; destination: string }
+  | { ok: false; reason: "invalid" | "expired" };
+
+/**
+ * Issue a one-time handoff token for a resolved account, valid
+ * for GOOGLE_HANDOFF_MINUTES. Returns the raw token — the caller
+ * sends it to the app, and app-finish consumes it.
+ */
+export async function issueGoogleAppHandoffToken(
+  userId: string,
+  destination: string,
+  now = new Date(),
+): Promise<string> {
+  if (!prisma) throw new Error("Account storage is not set up yet (DATABASE_URL is missing).");
+  const token = newGoogleAppHandoffToken();
+  await prisma.googleAppHandoffToken.create({
+    data: {
+      userId,
+      tokenHash: hashGoogleAppHandoffToken(token),
+      destination,
+      expiresAt: new Date(now.getTime() + GOOGLE_HANDOFF_MINUTES * 60 * 1000),
+      createdAt: now,
+    },
+  });
+  return token;
+}
+
+/**
+ * Consume a handoff token: it must exist and be fresh. The row
+ * is deleted on success — and when found expired — so a token
+ * can never create two sessions.
+ */
+export async function consumeGoogleAppHandoffToken(
+  token: string,
+  now = new Date(),
+): Promise<ConsumeHandoffResult> {
+  if (!prisma) throw new Error("Account storage is not set up yet (DATABASE_URL is missing).");
+  const stored = await prisma.googleAppHandoffToken.findUnique({
+    where: { tokenHash: hashGoogleAppHandoffToken(token) },
+  });
+  if (!stored) return { ok: false, reason: "invalid" };
+  if (stored.expiresAt.getTime() <= now.getTime()) {
+    await prisma.googleAppHandoffToken.delete({ where: { id: stored.id } });
+    return { ok: false, reason: "expired" };
+  }
+  await prisma.googleAppHandoffToken.delete({ where: { id: stored.id } });
+  return { ok: true, userId: stored.userId, destination: stored.destination };
 }
