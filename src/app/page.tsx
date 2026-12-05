@@ -41,12 +41,6 @@ export default async function HomePage() {
           <Link href="/practice" className="btn border border-white/60 text-white hover:bg-white/10">
             Practise by subject
           </Link>
-          <Link
-            href="https://github.com/muhammadulmalik-hash/tech-genius-desktop/releases/download/v1.0/Tech.Genius.JAMB.Practice-1.0.0-setup.exe"
-            className="btn border border-white/60 text-white hover:bg-white/10"
-          >
-            Download Windows app
-          </Link>
         </div>
       </section>
 
