@@ -107,6 +107,75 @@ describe("POST /api/auth/signup", () => {
     expect(mocks.userCreate).not.toHaveBeenCalled();
   });
 
+  it("refuses a dotted Gmail variant of a verified account with 409", async () => {
+    // Gmail ignores dots: ke.n.nedy@gmail.com is the same inbox
+    // as kennedy@gmail.com, so it is the same account — not a
+    // fresh 10 free answers.
+    mocks.userFindUnique.mockImplementation(
+      async ({ where: { email } }: { where: { email: string } }) =>
+        email === "kennedy@gmail.com" ? { id: "user-1", emailVerified: true } : null,
+    );
+    const res = await post({
+      name: "Kennedy",
+      email: "ke.n.nedy@gmail.com",
+      password: "correct horse battery staple",
+    });
+    expect(res.status).toBe(409);
+    expect(mocks.userCreate).not.toHaveBeenCalled();
+  });
+
+  it("refuses a +tag Gmail variant and a googlemail variant with 409", async () => {
+    mocks.userFindUnique.mockImplementation(
+      async ({ where: { email } }: { where: { email: string } }) =>
+        email === "kennedy@gmail.com" ? { id: "user-1", emailVerified: true } : null,
+    );
+    const plus = await post({
+      name: "Kennedy",
+      email: "kennedy+1@gmail.com",
+      password: "correct horse battery staple",
+    });
+    expect(plus.status).toBe(409);
+    const googlemail = await post({
+      name: "Kennedy",
+      email: "kennedy@googlemail.com",
+      password: "correct horse battery staple",
+    });
+    expect(googlemail.status).toBe(409);
+    expect(mocks.userCreate).not.toHaveBeenCalled();
+  });
+
+  it("stores the normalised Gmail address for a dotted +tag sign-up", async () => {
+    const res = await post({
+      name: "Kennedy",
+      email: "Ke.N.Nedy+1@Gmail.com",
+      password: "correct horse battery staple",
+    });
+    expect(res.status).toBe(200);
+    expect(await res.json()).toMatchObject({ ok: true, email: "kennedy@gmail.com" });
+    const created = mocks.userCreate.mock.calls[0][0].data as Record<string, unknown>;
+    expect(created.email).toBe("kennedy@gmail.com");
+  });
+
+  it("a pre-fix dotted unverified account is refreshed, not duplicated", async () => {
+    // The account was stored as ke.n.nedy@gmail.com before Gmail
+    // normalisation; signing up again with that address finds it
+    // via the raw fallback and refreshes it instead of creating
+    // a second account for the same inbox.
+    mocks.userFindUnique.mockImplementation(
+      async ({ where: { email } }: { where: { email: string } }) =>
+        email === "ke.n.nedy@gmail.com" ? { id: "user-1", emailVerified: false } : null,
+    );
+    const res = await post({
+      name: "Kennedy",
+      email: "ke.n.nedy@gmail.com",
+      password: "brand new passphrase here",
+    });
+    expect(res.status).toBe(200);
+    expect(await res.json()).toMatchObject({ ok: true, needsVerification: true });
+    expect(mocks.userCreate).not.toHaveBeenCalled();
+    expect(mocks.tokenCreate).toHaveBeenCalledOnce();
+  });
+
   it("an unverified email gets a fresh code instead of a 409", async () => {
     mocks.userFindUnique.mockResolvedValue({ id: "user-1", emailVerified: false });
     const res = await post({

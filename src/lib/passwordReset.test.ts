@@ -128,10 +128,10 @@ function wireStore() {
 const NOW = new Date("2026-12-03T12:00:00.000Z");
 const MINUTE = 60 * 1000;
 
-function seedUser(emailVerified = true): UserRow {
+function seedUser(emailVerified = true, email = "aisha@example.com"): UserRow {
   const user: UserRow = {
     id: "user-1",
-    email: "aisha@example.com",
+    email,
     emailVerified,
     passwordHash: "scrypt$old$hash",
   };
@@ -229,5 +229,32 @@ describe("password reset", () => {
       ok: false,
       reason: "invalid",
     });
+  });
+
+  it("a pre-fix dotted Gmail account gets its reset link and is migrated", async () => {
+    // The account was stored as ke.n.nedy@gmail.com before Gmail
+    // normalisation. Asking with that address finds it via the
+    // raw fallback, migrates the stored email, and the link goes
+    // to the canonical address (the same inbox).
+    seedUser(true, "ke.n.nedy@gmail.com");
+    const mailer = fakeMailer();
+    const requested = await requestPasswordReset("ke.n.nedy@gmail.com", mailer as never, NOW);
+    expect(requested).toEqual({ ok: true, sent: true });
+    expect(users.get("user-1")?.email).toBe("kennedy@gmail.com");
+    const sentTo = (mailer.sendMail.mock.calls[0][0] as { to: string }).to;
+    expect(sentTo).toBe("kennedy@gmail.com");
+    // And the link in that email works.
+    const token = tokenFromMail(mailer);
+    const used = await consumePasswordReset(token, "scrypt$new$hash", new Date(NOW.getTime() + MINUTE));
+    expect(used).toEqual({ ok: true, userId: "user-1" });
+  });
+
+  it("a +tag Gmail variant reaches the canonical account's reset flow", async () => {
+    seedUser(true, "kennedy@gmail.com");
+    const mailer = fakeMailer();
+    const requested = await requestPasswordReset("kennedy+1@gmail.com", mailer as never, NOW);
+    expect(requested).toEqual({ ok: true, sent: true });
+    const sentTo = (mailer.sendMail.mock.calls[0][0] as { to: string }).to;
+    expect(sentTo).toBe("kennedy@gmail.com");
   });
 });

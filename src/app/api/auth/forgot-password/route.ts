@@ -44,11 +44,15 @@ export async function POST(request: Request) {
     return NextResponse.json({ error: "Invalid JSON." }, { status: 400 });
   }
   const data = body as { email?: unknown };
-  const email = typeof data.email === "string" ? normaliseEmail(data.email) : "";
+  const rawEmail = typeof data.email === "string" ? data.email : "";
+  const email = normaliseEmail(rawEmail);
   if (!isValidEmail(email)) {
     return NextResponse.json({ ok: true, message: GENERIC_MESSAGE });
   }
   await recordHit(ipKey, FORGOT_IP_RULE);
-  await requestPasswordReset(email);
+  // Pass the raw address: requestPasswordReset normalises it and
+  // falls back to the raw form for accounts stored before Gmail
+  // normalisation.
+  await requestPasswordReset(rawEmail);
   return NextResponse.json({ ok: true, message: GENERIC_MESSAGE });
 }

@@ -23,6 +23,7 @@
 import { randomBytes, createHash } from "node:crypto";
 import type { Transporter } from "nodemailer";
 import { prisma } from "./prisma";
+import { findUserByEmail } from "./auth";
 import { SITE_URL, sendPasswordResetEmail } from "./authEmail";
 
 /** A reset link is valid for 1 hour. */
@@ -54,7 +55,11 @@ export async function requestPasswordReset(
   now = new Date(),
 ): Promise<{ ok: true; sent: boolean }> {
   if (!prisma) throw new Error("Account storage is not set up yet (DATABASE_URL is missing).");
-  const user = await prisma.user.findUnique({ where: { email } });
+  // The lookup goes through findUserByEmail: a dotted or "+"
+  // variant of a Gmail address finds the canonical account, and
+  // an account stored before Gmail normalisation is found via
+  // the raw address and migrated to the normalised form.
+  const user = await findUserByEmail(email);
   if (!user || !user.emailVerified) return { ok: true, sent: false };
   const latest = await prisma.passwordReset.findFirst({
     where: { userId: user.id },
@@ -80,8 +85,12 @@ export async function requestPasswordReset(
   });
   let sent = false;
   try {
+    // Send to the stored address (migrated to normalised form
+    // when the fallback found a pre-fix account) — the same inbox
+    // either way, but the canonical address is what the account
+    // holds now.
     const result = await sendPasswordResetEmail(
-      email,
+      user.email,
       `${SITE_URL}/reset-password?token=${token}`,
       RESET_TOKEN_MINUTES,
       transporter,
