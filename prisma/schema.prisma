@@ -33,6 +33,10 @@ model User {
   passwordHash  String?
   googleId      String?  @unique
   emailVerified Boolean  @default(false)
+  /// When the welcome email was sent (null until it is sent).
+  /// One welcome per account, claimed atomically — see
+  /// src/lib/welcomeEmail.ts.
+  welcomeSentAt DateTime?
   course        String?
   /// JAMB subject slugs to practise, e.g. ["english","biology",
   /// "chemistry","physics"]. Auto-selected from the course's JAMB

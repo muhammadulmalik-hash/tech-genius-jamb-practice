@@ -11,6 +11,7 @@ import {
   issueGoogleAppHandoffToken,
   resolveGoogleAccount,
 } from "@/lib/googleAuth";
+import { sendWelcomeEmailOnce } from "@/lib/welcomeEmail";
 
 /**
  * Finish native-app Google sign-in, step 1 (POST): the app sends
@@ -72,6 +73,16 @@ export async function POST(request: Request) {
     return NextResponse.json({ error: "google-unverified" }, { status: 400 });
   }
   const account = await resolveGoogleAccount(profile);
+  // Best-effort welcome, only when this sign-in created a
+  // brand-new account — same rule as the web callback. A failed
+  // welcome never breaks sign-in.
+  if (account.isNew) {
+    await sendWelcomeEmailOnce(prisma, {
+      userId: account.userId,
+      studentName: profile.name || profile.email.split("@")[0],
+      studentEmail: profile.email,
+    });
+  }
   const destination =
     account.isNew || account.needsOnboarding ? "/onboarding" : flow.next;
   const handoffToken = await issueGoogleAppHandoffToken(account.userId, destination);
