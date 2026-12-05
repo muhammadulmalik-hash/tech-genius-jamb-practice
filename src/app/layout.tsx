@@ -1,6 +1,5 @@
 import type { Metadata, Viewport } from "next";
 import type { ReactNode } from "react";
-import FooterDownloadBand from "@/components/FooterDownloadBand";
 import JsonLd from "@/components/JsonLd";
 import LockedLink from "@/components/LockedLink";
 import ServiceWorkerRegister from "@/components/ServiceWorkerRegister";
@@ -53,7 +52,6 @@ export default async function RootLayout({ children }: { children: ReactNode }) 
         <SiteHeader signedIn={user !== null} />
         <main className="mx-auto w-full max-w-6xl flex-1 px-4 py-8 sm:px-6 sm:py-10">{children}</main>
         <footer className="border-t border-slate-200 bg-white">
-          <FooterDownloadBand />
           <div className="mx-auto w-full max-w-6xl px-4 py-10 sm:px-6">
             <div className="flex flex-col items-center gap-6 text-center sm:flex-row sm:items-start sm:justify-between sm:text-left">
               <div>
