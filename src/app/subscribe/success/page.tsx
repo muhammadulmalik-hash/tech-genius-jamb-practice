@@ -1,9 +1,14 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { prisma } from "@/lib/prisma";
 import { requireUser } from "@/lib/gating";
 import { createPaystackClient, getPaystackSecretKey } from "@/lib/paystack";
 import { firstSearchParam } from "@/lib/searchParams";
 import { grantSubscriptionFromPayment } from "@/lib/subscription";
+import {
+  sendSubscriptionReceiptOnce,
+  subscriptionStartsAt,
+} from "@/lib/subscriptionReceipt";
 import { isSafeReturnPath } from "@/lib/returnPath";
 
 export const metadata: Metadata = {
@@ -49,6 +54,26 @@ export default async function SubscribeSuccessPage({
     try {
       const verified = await createPaystackClient(secretKey).verifyPayment(reference);
       const result = await grantSubscriptionFromPayment(user.id, reference, verified);
+      // Fresh grant only: a repeat confirmation must not re-send.
+      // The receipt is best-effort — the subscription is already
+      // granted, so a failed email never fails this page. Without
+      // this, a payment confirmed here (rather than by the webhook
+      // or the verify API) grants access but never emails a receipt.
+      if (result.granted && !result.alreadyGranted && prisma) {
+        try {
+          await sendSubscriptionReceiptOnce(prisma, {
+            reference,
+            studentName: user.name,
+            studentEmail: user.email,
+            amountKobo: verified.amountKobo,
+            startsAt: subscriptionStartsAt(result.endsAt),
+            endsAt: result.endsAt,
+            date: verified.paidAt ?? new Date(),
+          });
+        } catch (err) {
+          console.error("subscription receipt: could not send receipt", err);
+        }
+      }
       state = result.granted
         ? {
             ok: true,
