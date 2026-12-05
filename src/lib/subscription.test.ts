@@ -115,6 +115,26 @@ describe("grantSubscriptionFromPayment", () => {
     expect(result.granted).toBe(false);
     expect(mocks.create).not.toHaveBeenCalled();
   });
+
+  it("grants a payment that covers the price plus the Paystack fee", async () => {
+    // Paystack charges ₦3,147.21 when the 1.5% + ₦100 fee is passed
+    // on to the payer — that still buys the same one-month subscription.
+    const paidAt = new Date("2026-12-03T10:00:00.000Z");
+    mocks.findUnique.mockResolvedValue({ userId: "user-1", status: "pending" });
+    mocks.findFirst.mockResolvedValue(null);
+    const result = await grantSubscriptionFromPayment("user-1", "ref-6", {
+      ...verified(paidAt),
+      amountKobo: 314721,
+    });
+    expect(result.granted).toBe(true);
+    expect(mocks.create).toHaveBeenCalledWith({
+      data: {
+        userId: "user-1",
+        startsAt: paidAt,
+        endsAt: new Date(paidAt.getTime() + 30 * DAY),
+      },
+    });
+  });
 });
 
 describe("questionBatchFor — the automatic question set", () => {
