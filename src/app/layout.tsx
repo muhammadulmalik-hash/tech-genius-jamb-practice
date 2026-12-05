@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import type { ReactNode } from "react";
+import Script from "next/script";
 import JsonLd from "@/components/JsonLd";
 import LockedLink from "@/components/LockedLink";
 import ServiceWorkerRegister from "@/components/ServiceWorkerRegister";
@@ -33,6 +34,8 @@ export const metadata: Metadata = {
   // "mobile-web-app-capable" above; this covers older iPhones too).
   other: {
     "apple-mobile-web-app-capable": "yes",
+    // Bing Webmaster Tools site verification.
+    "msvalidate.01": "63BC001DCE52EA75C93F46F7B95C2930",
   },
 };
 
@@ -46,6 +49,8 @@ export default async function RootLayout({ children }: { children: ReactNode }) 
   return (
     <html lang="en">
       <body className="flex min-h-screen flex-col antialiased">
+        {/* Microsoft Clarity analytics for this site. */}
+        <Script src="https://www.clarity.ms/tag/zois55csav" strategy="afterInteractive" />
         <ServiceWorkerRegister />
         <JsonLd data={organizationJsonLd()} />
         <JsonLd data={webSiteJsonLd()} />
