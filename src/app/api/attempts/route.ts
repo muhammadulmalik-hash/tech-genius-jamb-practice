@@ -3,6 +3,16 @@ import type { Prisma } from "@prisma/client";
 import { prisma } from "@/lib/prisma";
 import { getCurrentUser } from "@/lib/auth";
 import { FREE_ANSWERS, type ScoreSubmission, type SubjectSlug, type SubmittedAnswer } from "@/lib/jamb";
+import {
+  ATTEMPTS_IP_RULE,
+  ATTEMPTS_USER_RULE,
+  attemptsIpKey,
+  attemptsUserKey,
+  clientIp,
+  isBlocked,
+  recordHit,
+  retryAfterMessage,
+} from "@/lib/rateLimit";
 import { scoreSubmission, ScoringError } from "@/lib/scoring";
 import { hasActiveSubscription } from "@/lib/subscription";
 
@@ -97,6 +107,30 @@ export async function POST(request: Request) {
     save: data.save !== false,
   };
   const subscribed = await hasActiveSubscription(user.id);
+  // Scoring is the most expensive thing a signed-in student can
+  // ask for, and it had no limit at all — one account could
+  // hammer it and run the server (and the serverless bill) up.
+  // A real student scores once per finished test, so 30 an hour
+  // per account (120 per address, for a classroom behind one
+  // connection) is generous and only stops abuse. Checked here,
+  // before any scoring; counted below, only for requests that
+  // actually reach the scorer.
+  const userKey = attemptsUserKey(user.id);
+  const ipKey = attemptsIpKey(clientIp(request));
+  const [userBlocked, ipBlocked] = await Promise.all([
+    isBlocked(userKey),
+    isBlocked(ipKey),
+  ]);
+  if (userBlocked.blocked || ipBlocked.blocked) {
+    const retryAfterSeconds = Math.max(
+      userBlocked.retryAfterSeconds,
+      ipBlocked.retryAfterSeconds,
+    );
+    return NextResponse.json(
+      { error: `Too many scoring requests. ${retryAfterMessage(retryAfterSeconds)}` },
+      { status: 429 },
+    );
+  }
   // Paywall, enforced before any scoring: a non-subscriber may
   // submit at most FREE_ANSWERS answered questions. Count from
   // the submitted ids + chosen answers (the same count the
@@ -111,6 +145,10 @@ export async function POST(request: Request) {
       { status: 402 },
     );
   }
+  // Count this scoring against both limits — the request passed
+  // the paywall, so it is about to do the expensive work.
+  await recordHit(userKey, ATTEMPTS_USER_RULE);
+  await recordHit(ipKey, ATTEMPTS_IP_RULE);
   let scored: Awaited<ReturnType<typeof scoreSubmission>>;
   try {
     scored = await scoreSubmission(submission, subscribed);

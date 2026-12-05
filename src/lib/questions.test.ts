@@ -44,6 +44,15 @@ describe("loadAllBanks", () => {
     const second = await loadAllBanks();
     expect(second).toBe(first);
   });
+
+  it("a single bank is cached too — scoring reuses it instead of re-reading the file", async () => {
+    const first = await loadQuestionBank("physics", 1);
+    const second = await loadQuestionBank("physics", 1);
+    expect(second).toBe(first);
+    const otherBatch = await loadQuestionBank("physics", 2);
+    expect(otherBatch).not.toBe(first);
+    expect(otherBatch).toBe(await loadQuestionBank("physics", 2));
+  });
 });
 
 describe("question sets (batches)", () => {

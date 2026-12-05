@@ -73,8 +73,14 @@ export function buildReview(
   // for a subscriber, only the free-retry set for anyone else —
   // the same rule as the results review (see reviewQuestions in
   // ./mistakes), so the review and the retry always agree.
+  // The unlock decision uses the ASSEMBLED order (the order the
+  // server scored in), never the client-supplied display order:
+  // a tampered client could otherwise reorder `order` to choose
+  // which 10 answers get unlocked — putting the questions it
+  // wants revealed first. The display order is still used below,
+  // only for the numbering the student saw.
   const unlocked = new Set(
-    reviewQuestions(exam, answers, subscribed, order).map((e) => e.question.id),
+    reviewQuestions(exam, answers, subscribed, null).map((e) => e.question.id),
   );
   const positions = displayPositions(exam, order);
   return positions.map((assembled, displayPos) => {

@@ -307,4 +307,44 @@ describe("buildReview", () => {
       ["mat-1", 2],
     ]);
   });
+
+  it("the free unlock follows the assembled order, not a reordered client order", () => {
+    // 12 questions, all answered: the first 10 wrong, the last 2 right.
+    const questions = Array.from({ length: 12 }, (_, i) => ({
+      id: `eng-${i + 1}`,
+      topic: "T",
+      question: `Q${i + 1}?`,
+      options: ["A", "B", "C", "D"] as [string, string, string, string],
+      answer: 0,
+      explanation: `Why ${i + 1}.`,
+      subject: "english" as const,
+    }));
+    const exam: AssembledExam = {
+      mode: "mock",
+      title: "JAMB Mock Exam",
+      durationMin: 120,
+      sections: [{ subject: "english", questions }],
+      questions,
+    };
+    const answers = questions.map((_, i) => (i < 10 ? 1 : 0));
+    // The client claims it saw the exam backwards. Under the old
+    // code that would unlock the wrong ones from the END of the
+    // exam (eng-3..eng-10) — the client choosing which answers
+    // get revealed. The unlock must come from the assembled
+    // order, which the server scored in.
+    const reversedOrder = questions.map((_, i) => questions.length - 1 - i);
+    const review = buildReview(exam, answers, false, reversedOrder);
+    const unlocked = review.filter((e) => !e.locked);
+    expect(unlocked).toHaveLength(10);
+    const unlockedIds = new Set(unlocked.map((e) => e.id));
+    for (let i = 1; i <= 10; i += 1) expect(unlockedIds.has(`eng-${i}`)).toBe(true);
+    expect(unlockedIds.has("eng-11")).toBe(false);
+    expect(unlockedIds.has("eng-12")).toBe(false);
+    // But the review is still numbered the way the student saw
+    // it: the reversed display puts eng-12 first.
+    expect(review[0].id).toBe("eng-12");
+    expect(review[0].displayNumber).toBe(1);
+    expect(review[11].id).toBe("eng-1");
+    expect(review[11].displayNumber).toBe(12);
+  });
 });
