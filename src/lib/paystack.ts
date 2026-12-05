@@ -46,6 +46,19 @@ export function generatePaymentReference(): string {
   return `TGJAMB-${time}-${random}`;
 }
 
+/**
+ * The address Paystack returns the student to after checkout. The
+ * payment reference is deliberately NOT in it: Paystack appends
+ * `reference` itself when it redirects, so including it here makes
+ * the address carry the reference twice — and the success page
+ * then sees two values, verifies a doubled reference Paystack
+ * does not recognise, and wrongly reports the payment as not
+ * confirmed. `next` is the only thing we add.
+ */
+export function buildSubscribeSuccessUrl(siteUrl: string, next: string): string {
+  return `${siteUrl}/subscribe/success?next=${encodeURIComponent(next)}`;
+}
+
 export type PaystackInitializeInput = {
   email: string;
   /** Amount in kobo (300,000 for the ₦3,000 monthly subscription). */

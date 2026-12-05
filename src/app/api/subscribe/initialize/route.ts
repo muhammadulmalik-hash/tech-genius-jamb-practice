@@ -1,7 +1,7 @@
 import { NextResponse } from "next/server";
 import { prisma } from "@/lib/prisma";
 import { getCurrentUser } from "@/lib/auth";
-import { createPaystackClient, generatePaymentReference, getPaystackSecretKey } from "@/lib/paystack";
+import { createPaystackClient, buildSubscribeSuccessUrl, generatePaymentReference, getPaystackSecretKey } from "@/lib/paystack";
 import { formatNaira, getMonthlyPriceKobo, getMonthlyPriceNgn } from "@/lib/pricing";
 import { isSafeReturnPath } from "@/lib/returnPath";
 import { SITE_URL } from "@/lib/seo";
@@ -65,7 +65,7 @@ export async function POST(request: Request) {
       email: user.email,
       amountKobo,
       reference,
-      callbackUrl: `${SITE_URL}/subscribe/success?reference=${encodeURIComponent(reference)}&next=${encodeURIComponent(next)}`,
+      callbackUrl: buildSubscribeSuccessUrl(SITE_URL, next),
       customerName: user.name,
     }));
   } catch {
