@@ -30,7 +30,8 @@ model User {
   id            String   @id @default(cuid())
   email         String   @unique
   name          String
-  passwordHash  String
+  passwordHash  String?
+  googleId      String?  @unique
   emailVerified Boolean  @default(false)
   course        String?
   /// JAMB subject slugs to practise, e.g. ["english","biology",
