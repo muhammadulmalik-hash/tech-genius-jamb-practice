@@ -20,6 +20,7 @@ import {
   resolveGoogleAccount,
   statesMatch,
 } from "@/lib/googleAuth";
+import { sendWelcomeEmailOnce } from "@/lib/welcomeEmail";
 
 /**
  * Google's way back: the student arrives with a code (or with an
@@ -93,6 +94,17 @@ export async function GET(request: Request) {
   }
   const account = await resolveGoogleAccount(profile);
   await createSession(account.userId);
+  // Best-effort welcome, only when this sign-in created a
+  // brand-new account: linking Google to an existing account, or
+  // signing in again, sends nothing. A failed welcome never
+  // breaks sign-in — the student is already signed in by now.
+  if (account.isNew) {
+    await sendWelcomeEmailOnce(prisma, {
+      userId: account.userId,
+      studentName: profile.name || profile.email.split("@")[0],
+      studentEmail: profile.email,
+    });
+  }
   await clearLimit(ipKey);
   const next = store.get(GOOGLE_NEXT_COOKIE)?.value;
   const destination =

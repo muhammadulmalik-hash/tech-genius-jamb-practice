@@ -2,6 +2,7 @@ import { NextResponse } from "next/server";
 import { prisma } from "@/lib/prisma";
 import { createSession, isValidEmail, normaliseEmail } from "@/lib/auth";
 import { verifyCode } from "@/lib/verification";
+import { sendWelcomeEmailOnce } from "@/lib/welcomeEmail";
 
 function unavailable() {
   return NextResponse.json(
@@ -53,5 +54,25 @@ export async function POST(request: Request) {
     );
   }
   await createSession(result.userId);
+  // Best-effort welcome for email + password sign-ups only: the
+  // account is verified and the student is signed in by now, so a
+  // failed welcome never breaks this response. Google accounts
+  // have no password and never confirm a code — they get their
+  // welcome from the Google callback instead.
+  try {
+    const user = await prisma.user.findUnique({
+      where: { id: result.userId },
+      select: { name: true, email: true, passwordHash: true },
+    });
+    if (user?.passwordHash) {
+      await sendWelcomeEmailOnce(prisma, {
+        userId: result.userId,
+        studentName: user.name,
+        studentEmail: user.email,
+      });
+    }
+  } catch (err) {
+    console.error("welcome email: could not send welcome", err);
+  }
   return NextResponse.json({ ok: true });
 }
