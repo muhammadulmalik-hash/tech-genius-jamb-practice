@@ -211,6 +211,136 @@ export interface AssembledExam {
   questions: ExamQuestion[];
 }
 
+/**
+ * A question as the browser is allowed to see it: everything the
+ * student needs to answer — id, topic, text, options, subject —
+ * and NOTHING that gives the answer away. There is no `answer`
+ * and no `explanation` here, on purpose: the full question (with
+ * its correct option) is assembled server-side and the answer key
+ * never leaves the server. A student who opens View Source or
+ * DevTools finds the questions and their own answers, never the
+ * correct ones. Anything that needs a correct answer — scoring,
+ * the results review, the retry — asks the server. See
+ * toClientExam and src/lib/scoring.ts.
+ */
+export interface ClientQuestion {
+  id: string;
+  topic: string;
+  question: string;
+  options: [string, string, string, string];
+  subject: SubjectSlug;
+}
+
+/** One subject's slice of a client-safe exam. */
+export interface ClientExamSection {
+  subject: SubjectSlug;
+  questions: ClientQuestion[];
+}
+
+/** An assembled exam safe to send to the browser. */
+export interface ClientExam {
+  mode: "mock" | "practice";
+  title: string;
+  durationMin: number | null;
+  sections: ClientExamSection[];
+  questions: ClientQuestion[];
+}
+
+/**
+ * Strip an assembled exam down to what the browser may see: the
+ * same questions in the same order and sections, with the correct
+ * option and the explanation removed from every one. The server
+ * keeps the full exam; the exam room, the saved in-progress
+ * session and the results review are all built from this shape
+ * plus what the server sends back after scoring. The input may
+ * already be client-safe (a saved session from after this fix) —
+ * stripping it again is harmless, which is what makes old saves
+ * safe to load (see src/lib/inProgress.ts).
+ */
+export function toClientExam(exam: AssembledExam | ClientExam): ClientExam {
+  const strip = (q: ClientQuestion): ClientQuestion => ({
+    id: q.id,
+    topic: q.topic,
+    question: q.question,
+    options: q.options,
+    subject: q.subject,
+  });
+  return {
+    mode: exam.mode,
+    title: exam.title,
+    durationMin: exam.durationMin,
+    sections: exam.sections.map((s) => ({ subject: s.subject, questions: s.questions.map(strip) })),
+    questions: exam.questions.map(strip),
+  };
+}
+
+/** One answer in a submission to the scoring route: the
+ * question's id and the chosen option index, null when the
+ * student left it unanswered. */
+export interface SubmittedAnswer {
+  id: string;
+  chosen: number | null;
+}
+
+/**
+ * What the exam room sends to POST /api/attempts when a test is
+ * finished: question ids + chosen answers only. No scores, no
+ * correct answers, no question text — the server looks every
+ * question up by id in its own banks and computes the score, so
+ * a tampered client cannot inflate it (there is no totalScore
+ * field here to lie about). Small by design — a few KB for a
+ * full mock, instead of ~140KB for the whole exam — so it also
+ * fits the keepalive limit on a page-leaving submit.
+ */
+export interface ScoreSubmission {
+  mode: "mock" | "practice";
+  title: string;
+  durationMin: number | null;
+  /** Subject slugs, in section order — English first for a mock. */
+  subjects: SubjectSlug[];
+  /** One entry per question in the exam, in exam order. */
+  answers: SubmittedAnswer[];
+  /** Display order the student saw, for numbering the review. */
+  order?: number[] | null;
+  /** True when the attempt ended by auto-submit. */
+  autoSubmitted?: boolean;
+  /** The session this result came from. */
+  sessionKey?: string;
+  /** False means "score it, but do not save it to the account". */
+  save?: boolean;
+}
+
+/**
+ * One question in the results review, as the server sends it
+ * back after scoring. `locked` means the correct answer stays
+ * behind the subscription: the question and the student's own
+ * answer are shown, but never which option was correct and never
+ * the explanation. A locked entry carries no `correctAnswer` and
+ * no `explanation` at all — the data never reaches the browser,
+ * it is not merely hidden by the UI. Which questions are locked
+ * follows the same rule as the free retry (see
+ * src/lib/mistakes.ts): subscribers unlock everything; anyone
+ * else unlocks only the wrong ones from their first 10 free
+ * answers.
+ */
+export interface ReviewItem {
+  id: string;
+  subject: SubjectSlug;
+  topic: string;
+  question: string;
+  options: [string, string, string, string];
+  /** The student's chosen option index, null when unanswered. */
+  chosen: number | null;
+  /** The number the student saw on this question (1..N inside its subject). */
+  displayNumber: number;
+  /** True when the correct answer is withheld (see above). */
+  locked: boolean;
+  /** Correct option index — present only when not locked. */
+  correctAnswer?: number;
+  /** Explanation — present only when not locked and the bank has one. */
+  explanation?: string;
+}
+
 /** Validate one stored question. Throws with a plain message. */
 export function validateQuestion(q: PracticeQuestion, file: string): void {
   if (!q || typeof q !== "object") throw new Error(`${file}: a question is not an object.`);

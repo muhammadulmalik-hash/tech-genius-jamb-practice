@@ -15,10 +15,18 @@
  * just starts a fresh test.
  */
 
-import type { AssembledExam } from "./jamb";
+import { toClientExam, type ClientExam } from "./jamb";
 
 export interface InProgressSession {
-  exam: AssembledExam;
+  /**
+   * The exam as the student is taking it — client-safe, with no
+   * correct answers and no explanations (see toClientExam). The
+   * answers the student gave are what is saved, never the answer
+   * key: a saved session a student reads back from storage must
+   * not hand them the answers to the questions they have not
+   * answered yet.
+   */
+  exam: ClientExam;
   /** Chosen option index per question, null when unanswered. */
   answers: (number | null)[];
   /** Display order: order[pos] is the question shown at position pos + 1. */
@@ -96,7 +104,13 @@ export function loadInProgress(
         : s.activeSection === null
           ? null
           : undefined;
-    return { ...(s as InProgressSession), finishedSections, activeSection };
+    // The exam is re-stripped on load: a save written before the
+    // answers were kept server-side still carries the answer key,
+    // and loading it as-is would hand the student the answers to
+    // the questions they have not answered yet. Stripping is
+    // harmless on a save that is already client-safe.
+    const exam = toClientExam(s.exam);
+    return { ...(s as InProgressSession), exam, finishedSections, activeSection };
   } catch {
     return null;
   }

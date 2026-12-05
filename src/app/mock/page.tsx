@@ -4,7 +4,7 @@ import ExamRoom from "@/components/ExamRoom";
 import LockedLink from "@/components/LockedLink";
 import MockPicker from "@/components/MockPicker";
 import { MOCK_SEO, pageMetadata } from "@/lib/seo";
-import { MOCK_QUESTION_COUNT, assembleMockAvailable, subjectBySlug, type SubjectSlug } from "@/lib/jamb";
+import { MOCK_QUESTION_COUNT, assembleMockAvailable, subjectBySlug, toClientExam, type SubjectSlug } from "@/lib/jamb";
 import { loadAllBanks } from "@/lib/questions";
 import { requireUser } from "@/lib/gating";
 import { hasActiveSubscription, getQuestionBatch } from "@/lib/subscription";
@@ -127,7 +127,10 @@ export default async function MockPage({
         </p>
       )}
       <ExamRoom
-        exam={exam}
+        // Only the client-safe exam reaches the browser: the
+        // questions without their correct answers (see
+        // toClientExam). The answer key never leaves the server.
+        exam={toClientExam(exam)}
         shuffle={shuffle}
         autoSubmitOnLeave
         persist

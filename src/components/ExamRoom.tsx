@@ -9,10 +9,11 @@ import {
   paywallReached,
   questionDisplayOrder,
   questionNavigator,
-  scoreExam,
   practiceSubjectBySlug,
-  type AssembledExam,
+  type ClientExam,
   type ExamResult,
+  type ReviewItem,
+  type ScoreSubmission,
 } from "@/lib/jamb";
 import {
   clearInProgress,
@@ -24,12 +25,36 @@ import { directionFor } from "@/lib/rtl";
 import { setExamActive } from "@/lib/examLock";
 import LabBackground from "@/components/LabBackground";
 
-/** sessionStorage key for the finished attempt (result + questions, for review). */
+/** sessionStorage key for the finished attempt (result + review, for the results page). */
 export const RESULT_STORAGE_KEY = "tg-jamb-result";
+
+/**
+ * sessionStorage key for a submission whose score never came
+ * back — the page was closed or refreshed mid-submit. The
+ * results page re-scores it from here (without saving again)
+ * instead of losing the attempt.
+ */
+export const PENDING_STORAGE_KEY = "tg-jamb-pending-submit";
+
+/** A submission waiting to be re-scored by the results page. */
+export interface PendingSubmission {
+  submission: ScoreSubmission;
+  /** Whether the student had an active subscription when they finished. */
+  subscribed: boolean;
+}
 
 export interface StoredResult {
   result: ExamResult;
-  exam: AssembledExam;
+  /**
+   * The review the server sent back with the score: every
+   * question with the student's answer, and the correct answer
+   * and explanation for the ones they are allowed to review.
+   * Locked questions carry no correct answer — the data never
+   * reached this browser. A result from before this review
+   * existed has no review: the results page shows the score
+   * without one.
+   */
+  review?: ReviewItem[];
   /** True when the attempt was also saved to the student's account. */
   savedToAccount?: boolean;
   /** Whether the student had an active subscription when they finished. */
@@ -72,21 +97,26 @@ type Stage = "ready" | "taking" | "paywall";
  *   Practice sessions are never auto-submitted.
  * - A timed session counts down from a fixed deadline, so a slow
  *   tab cannot stretch it, and submits itself when time runs out.
- * - On submit the result is scored in the browser and stored in
- *   sessionStorage only — nothing is sent to a server or stored
- *   anywhere — and the student is taken to /results. When `persist`
- *   is set, the attempt is ALSO saved to the student's account
- *   (POST /api/attempts) for their progress history; the session
- *   result still shows even if that save fails. The normal save is
- *   an awaited fetch with NO keepalive: a keepalive request may
- *   only carry ~64KB, and a full exam is about 140KB (every
- *   question twice — the flat list and the subject sections — with
- *   explanations), so keepalive had the save rejected for every
- *   mock and every large practice. A student who leaves mid-mock
- *   is auto-submitted instead, and that save goes by sendBeacon
- *   with a small body (no sections, no explanations — about 54KB
- *   for a mock), which is the only kind of request that survives
- *   the page going away.
+ * - On submit the exam room sends ONLY question ids + chosen
+ *   answers to POST /api/attempts, and the server scores it
+ *   there — the score is never computed in the browser, because
+ *   the browser never holds the correct answers (see
+ *   src/lib/jamb.ts toClientExam and src/lib/scoring.ts). The
+ *   server sends back the result and the review, which are stored
+ *   in sessionStorage, and the student is taken to /results.
+ *   When `persist` is set, the attempt is ALSO saved to the
+ *   student's account for their progress history. The submission
+ *   is a few KB (ids + answers only), so it fits the keepalive
+ *   limit: the submit is one awaited fetch with keepalive, which
+ *   also survives the page going away when a student leaves
+ *   mid-mock — no sendBeacon, no second code path. The
+ *   submission is written to sessionStorage first, before the
+ *   request, so if the page dies before the score comes back the
+ *   results page can re-score it from there (without saving
+ *   again) instead of losing the attempt.
+ * - The exam the room works with is client-safe: questions
+ *   without answers (see toClientExam). Nothing in this room
+ *   ever reads a correct answer — there is none to read.
  * - `subscribed`: whether the student has an active subscription.
  *   Without one, the first 10 answers are free; on the 10th answer
  *   the test pauses at the paywall and the student must subscribe
@@ -117,7 +147,7 @@ export default function ExamRoom({
   sessionKey,
   priceNgn,
 }: {
-  exam: AssembledExam;
+  exam: ClientExam;
   shuffle: boolean;
   autoSubmitOnLeave: boolean;
   persist?: boolean;
@@ -150,7 +180,7 @@ export default function ExamRoom({
   const [secondsLeft, setSecondsLeft] = useState(0);
   // The exam actually being taken: the saved one when resuming a
   // session, otherwise the freshly assembled exam from the page.
-  const [restoredExam, setRestoredExam] = useState<AssembledExam | null>(null);
+  const [restoredExam, setRestoredExam] = useState<ClientExam | null>(null);
   const effectiveExam = restoredExam ?? exam;
   // False until the first client-side check for a saved session has
   // run — the room shows a loading note until then, so a resumed
@@ -164,7 +194,7 @@ export default function ExamRoom({
   const submitterRef = useRef(createSubmitOnce());
   const questionRef = useRef<HTMLDivElement | null>(null);
   const answersRef = useRef<(number | null)[]>([]);
-  const examRef = useRef<AssembledExam | null>(null);
+  const examRef = useRef<ClientExam | null>(null);
   // The display order, mirrored for finish(): the order is state,
   // and finish runs from timers and leave handlers outside a
   // render, so it reads the ref, not the state.
@@ -297,7 +327,7 @@ export default function ExamRoom({
   }, [stage]);
 
   const finish = useCallback(
-    async (finalAnswers: (number | null)[], wasAuto: boolean, viaBeacon = false) => {
+    async (finalAnswers: (number | null)[], wasAuto: boolean) => {
       const examNow = examRef.current;
       if (!examNow || !submitterRef.current.tryClaim()) return;
       // The test is done — stop the save effect writing anything
@@ -305,75 +335,89 @@ export default function ExamRoom({
       // a fresh test instead of resuming this one.
       submittedRef.current = true;
       clearInProgress(sessionStorage, sessionKey);
-      const result = scoreExam(examNow, finalAnswers);
-      result.autoSubmitted = wasAuto;
-      const stored: StoredResult = {
-        result,
-        exam: examNow,
-        subscribed,
+      // Send ONLY question ids + chosen answers. The correct
+      // answers are not in this browser to send, and the score is
+      // computed by the server from its own banks — a tampered
+      // client cannot inflate it, because there is no score field
+      // here to lie about. See POST /api/attempts.
+      const submission: ScoreSubmission = {
+        mode: examNow.mode,
+        title: examNow.title,
+        durationMin: examNow.durationMin,
+        subjects: examNow.sections.map((s) => s.subject),
+        answers: examNow.questions.map((q, i) => ({
+          id: q.id,
+          chosen: finalAnswers[i] ?? null,
+        })),
         order: orderRef.current ?? undefined,
+        autoSubmitted: wasAuto,
         sessionKey,
+        save: persist === true,
       };
-      if (persist) {
-        if (viaBeacon) {
-          // Leaving the page: a normal fetch may die with the
-          // page, and the full exam is far over the ~64KB a
-          // page-leaving request may carry — so this save goes by
-          // sendBeacon with a small body: the flat questions only
-          // (no subject sections, which repeat them) and no
-          // explanations. The server only reads the flat
-          // questions; the session copy in this browser still has
-          // everything for the review. The account copy of an
-          // auto-submitted session keeps the questions, answers
-          // and score — its retry room just shows no "Why" line.
-          try {
-            const beaconBody = {
-              result: stored.result,
-              exam: {
-                mode: examNow.mode,
-                title: examNow.title,
-                durationMin: examNow.durationMin,
-                questions: examNow.questions.map((q) => ({
-                  id: q.id,
-                  topic: q.topic,
-                  question: q.question,
-                  options: q.options,
-                  answer: q.answer,
-                  subject: q.subject,
-                })),
-              },
-              subscribed: stored.subscribed,
+      // Write the submission to storage BEFORE the request, while
+      // this page is still alive: if the page dies before the
+      // score comes back (tab closed mid-submit), the results
+      // page re-scores it from here instead of losing the attempt.
+      // It is cleared below once the score is in.
+      try {
+        const pending: PendingSubmission = { submission, subscribed };
+        sessionStorage.setItem(PENDING_STORAGE_KEY, JSON.stringify(pending));
+      } catch {
+        // sessionStorage unavailable — the score still comes back
+        // on this page; only the mid-submit recovery is lost.
+      }
+      let stored: StoredResult | null = null;
+      try {
+        // One awaited fetch, with keepalive: the body is a few KB
+        // (ids + answers only), so it fits the keepalive limit —
+        // and keepalive is what lets this request survive the
+        // page going away when a student leaves mid-mock. There
+        // is no beacon path and no second body shape.
+        const res = await fetch("/api/attempts", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(submission),
+          keepalive: true,
+        });
+        if (res.ok) {
+          const data = (await res.json()) as {
+            result?: unknown;
+            review?: unknown;
+            savedToAccount?: unknown;
+          };
+          if (
+            data.result &&
+            typeof data.result === "object" &&
+            Array.isArray(data.review)
+          ) {
+            stored = {
+              result: data.result as StoredResult["result"],
+              review: data.review as ReviewItem[],
+              subscribed,
+              order: orderRef.current ?? undefined,
+              sessionKey,
+              savedToAccount: data.savedToAccount === true,
             };
-            stored.savedToAccount = navigator.sendBeacon(
-              "/api/attempts",
-              new Blob([JSON.stringify(beaconBody)], { type: "application/json" }),
-            );
-          } catch {
-            stored.savedToAccount = false;
-          }
-        } else {
-          // No keepalive here: a keepalive request may only carry
-          // ~64KB, and a full exam is about 140KB, so keepalive
-          // had this save rejected for every mock and every large
-          // practice. The page is still alive on a normal submit,
-          // so a plain awaited fetch carries the whole exam.
-          try {
-            const res = await fetch("/api/attempts", {
-              method: "POST",
-              headers: { "Content-Type": "application/json" },
-              body: JSON.stringify(stored),
-            });
-            stored.savedToAccount = res.ok;
-          } catch {
-            stored.savedToAccount = false;
+            try {
+              sessionStorage.removeItem(PENDING_STORAGE_KEY);
+            } catch {
+              // Nothing to clear, or the store is unavailable.
+            }
           }
         }
-      }
-      try {
-        sessionStorage.setItem(RESULT_STORAGE_KEY, JSON.stringify(stored));
       } catch {
-        // sessionStorage full or unavailable — the results page will
-        // say the result could not be kept and offer a fresh start.
+        // The request never reached the server (or the score
+        // never came back) — the pending submission above is what
+        // the results page re-scores from. The attempt is not
+        // lost: the results page retries the same submission.
+      }
+      if (stored) {
+        try {
+          sessionStorage.setItem(RESULT_STORAGE_KEY, JSON.stringify(stored));
+        } catch {
+          // sessionStorage full or unavailable — the results page will
+          // say the result could not be kept and offer a fresh start.
+        }
       }
       router.push("/results");
     },
@@ -385,11 +429,12 @@ export default function ExamRoom({
   // or otherwise left the page. Fires at most once per attempt.
   // Never fires at the paywall: leaving to subscribe is not
   // leaving the test, and the saved session is what brings them back.
-  // The save goes by sendBeacon (see finish): a normal fetch may
-  // die with the page, and only a beacon survives it.
+  // The submit goes by fetch with keepalive (see finish): the
+  // small ids-and-answers body fits the keepalive limit, so the
+  // request survives the page going away.
   const fireAutoSubmit = useCallback(() => {
     if (!autoSubmitOnLeave || paywallRef.current) return;
-    finish(answersRef.current, true, true);
+    finish(answersRef.current, true);
   }, [autoSubmitOnLeave, finish]);
 
   // Leaving a timed mock while it is still going submits the

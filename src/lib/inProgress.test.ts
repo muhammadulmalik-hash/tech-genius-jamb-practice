@@ -5,7 +5,7 @@ import {
   saveInProgress,
   type InProgressSession,
 } from "./inProgress";
-import type { AssembledExam, PracticeQuestion } from "./jamb";
+import type { ClientExam, ClientQuestion } from "./jamb";
 
 /** A small in-memory stand-in for sessionStorage. */
 function memoryStorage(): Storage {
@@ -26,21 +26,18 @@ function memoryStorage(): Storage {
   };
 }
 
-function makeQuestion(id: string): PracticeQuestion {
+function makeQuestion(id: string): ClientQuestion {
   return {
     id,
     topic: "Test Topic",
     question: `Question ${id}?`,
     options: ["A", "B", "C", "D"],
-    answer: 0,
-    explanation: "Because.",
+    subject: "physics",
   };
 }
 
-function makeExam(): AssembledExam {
-  const questions = [makeQuestion("q-1"), makeQuestion("q-2"), makeQuestion("q-3")].map(
-    (q) => ({ ...q, subject: "physics" as const }),
-  );
+function makeExam(): ClientExam {
+  const questions = [makeQuestion("q-1"), makeQuestion("q-2"), makeQuestion("q-3")];
   return {
     mode: "practice",
     title: "Physics Practice",
@@ -114,6 +111,43 @@ describe("in-progress session storage", () => {
     expect(loaded).not.toBeNull();
     expect(loaded?.finishedSections).toEqual([]);
     expect(loaded?.activeSection).toBeUndefined();
+  });
+
+  it("strips the answer key from a save written before the fix", () => {
+    // A session saved before the answers were kept server-side
+    // still carries the answer key. Loading it must not hand the
+    // student the answers to the questions they have not
+    // answered yet.
+    const storage = memoryStorage();
+    const session = makeSession();
+    const oldStyle = {
+      ...session,
+      exam: {
+        ...session.exam,
+        questions: session.exam.questions.map((q) => ({
+          ...q,
+          answer: 0,
+          explanation: "Because.",
+        })),
+        sections: session.exam.sections.map((s) => ({
+          ...s,
+          questions: s.questions.map((q) => ({ ...q, answer: 0, explanation: "Because." })),
+        })),
+      },
+    };
+    storage.setItem("tg-jamb-in-progress:old-save", JSON.stringify(oldStyle));
+    const loaded = loadInProgress(storage, "old-save");
+    expect(loaded).not.toBeNull();
+    for (const q of loaded!.exam.questions) {
+      expect(q).not.toHaveProperty("answer");
+      expect(q).not.toHaveProperty("explanation");
+    }
+    expect(JSON.stringify(loaded!.exam)).not.toContain("answer");
+    // The rest of the session still loads: same answers, order
+    // and position, so the student resumes where they stopped.
+    expect(loaded!.answers).toEqual(session.answers);
+    expect(loaded!.order).toEqual(session.order);
+    expect(loaded!.current).toBe(session.current);
   });
 
   it("clearing drops the saved session so a later visit starts fresh", () => {
