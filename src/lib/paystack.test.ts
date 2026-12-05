@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { createHmac } from "node:crypto";
 import {
+  buildSubscribeSuccessUrl,
   createPaystackClient,
   generatePaymentReference,
   getPaystackSecretKey,
@@ -31,6 +32,16 @@ describe("generatePaymentReference", () => {
     const b = generatePaymentReference();
     expect(a).toMatch(/^TGJAMB-[0-9a-z]+-[0-9a-f]{8}$/);
     expect(a).not.toBe(b);
+  });
+});
+
+describe("buildSubscribeSuccessUrl", () => {
+  it("carries next but never the reference — Paystack appends that itself", () => {
+    const url = buildSubscribeSuccessUrl("https://tech-genius-jamb-practice.vercel.app", "/practice");
+    expect(url).toBe(
+      "https://tech-genius-jamb-practice.vercel.app/subscribe/success?next=%2Fpractice",
+    );
+    expect(url).not.toContain("reference");
   });
 });
 

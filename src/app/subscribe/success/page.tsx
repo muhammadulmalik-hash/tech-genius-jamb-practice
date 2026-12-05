@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { requireUser } from "@/lib/gating";
 import { createPaystackClient, getPaystackSecretKey } from "@/lib/paystack";
+import { firstSearchParam } from "@/lib/searchParams";
 import { grantSubscriptionFromPayment } from "@/lib/subscription";
 import { isSafeReturnPath } from "@/lib/returnPath";
 
@@ -25,12 +26,15 @@ export const metadata: Metadata = {
 export default async function SubscribeSuccessPage({
   searchParams,
 }: {
-  searchParams: Promise<{ reference?: string; next?: string }>;
+  searchParams: Promise<{ reference?: string | string[]; next?: string | string[] }>;
 }) {
   const params = await searchParams;
   const user = await requireUser("/subscribe/success");
-  const reference = params.reference ?? "";
-  const next = isSafeReturnPath(params.next) ? params.next : "/mock";
+  // Paystack appends `reference` to the return address, so a
+  // repeated parameter arrives as an array — take the first value.
+  const reference = firstSearchParam(params.reference);
+  const nextParam = firstSearchParam(params.next);
+  const next = isSafeReturnPath(nextParam) ? nextParam : "/mock";
   const secretKey = getPaystackSecretKey();
 
   let state: { ok: boolean; message: string; endsAt?: string; already?: boolean } = {
