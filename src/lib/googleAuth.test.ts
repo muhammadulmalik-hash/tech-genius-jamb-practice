@@ -65,6 +65,12 @@ vi.mock("@/lib/prisma", () => ({
   },
 }));
 
+// googleAuth now imports ./auth (normaliseEmail / findUserByEmail),
+// which reads cookies from next/headers — mocked here as in auth.test.ts.
+vi.mock("next/headers", () => ({
+  cookies: vi.fn(async () => ({ set: vi.fn(), get: vi.fn(), delete: vi.fn() })),
+}));
+
 function jsonResponse(body: unknown, ok = true): Response {
   return new Response(JSON.stringify(body), { status: ok ? 200 : 400 });
 }
@@ -283,6 +289,70 @@ describe("Google sign-in lib", () => {
     await resolveGoogleAccount({ ...PROFILE, name: "" });
     expect(mocks.userCreate).toHaveBeenCalledWith({
       data: expect.objectContaining({ name: "aisha" }),
+    });
+  });
+
+  it("a dotted Gmail Google profile links to the normalised password account, not a second one", async () => {
+    // Google returns the account's literal email — aisha.bello@
+    // gmail.com — while the password account is stored under the
+    // normalised aishabello@gmail.com. Without normalising, the
+    // lookup would miss and a second account would be created:
+    // one inbox, two accounts, two free trials.
+    mocks.userFindUnique.mockImplementation(
+      async ({ where: { email } }: { where: { email: string } }) =>
+        email === "aishabello@gmail.com"
+          ? { id: "user-1", email: "aishabello@gmail.com", passwordHash: "scrypt$abc$def", emailVerified: true, course: null }
+          : null,
+    );
+    const result = await resolveGoogleAccount({
+      ...PROFILE,
+      email: "aisha.bello@gmail.com",
+    });
+    expect(result).toEqual({ userId: "user-1", isNew: false, needsOnboarding: true });
+    // The lookup used the normalised email, not the dotted one.
+    expect(mocks.userFindUnique).toHaveBeenCalledWith({
+      where: { email: "aishabello@gmail.com" },
+    });
+    expect(mocks.userCreate).not.toHaveBeenCalled();
+  });
+
+  it("a dotted Gmail Google profile creates the account under the normalised email", async () => {
+    const result = await resolveGoogleAccount({
+      ...PROFILE,
+      email: "aisha.bello+school@gmail.com",
+    });
+    expect(result).toEqual({ userId: "user-new", isNew: true, needsOnboarding: true });
+    expect(mocks.userCreate).toHaveBeenCalledWith({
+      data: expect.objectContaining({ email: "aishabello@gmail.com" }),
+    });
+  });
+
+  it("a Google-created account stored with a dotted email is found and migrated", async () => {
+    // A Google account created before this fix is stored under
+    // the dotted address. The normalised lookup misses, the raw
+    // lookup finds it, and the stored email is refreshed to the
+    // normalised form — so the next sign-in finds it directly.
+    mocks.userFindUnique.mockImplementation(
+      async ({ where: { email } }: { where: { email: string } }) =>
+        email === "aisha.bello@gmail.com"
+          ? { id: "user-1", email: "aisha.bello@gmail.com", passwordHash: null, emailVerified: true, course: null }
+          : null,
+    );
+    const result = await resolveGoogleAccount({
+      ...PROFILE,
+      email: "aisha.bello@gmail.com",
+    });
+    expect(result).toEqual({ userId: "user-1", isNew: false, needsOnboarding: true });
+    expect(mocks.userCreate).not.toHaveBeenCalled();
+    // One update migrates the stored email to the normalised
+    // form, another links the Google id.
+    expect(mocks.userUpdate).toHaveBeenCalledWith({
+      where: { id: "user-1" },
+      data: { email: "aishabello@gmail.com" },
+    });
+    expect(mocks.userUpdate).toHaveBeenCalledWith({
+      where: { id: "user-1" },
+      data: { googleId: "google-sub-123", emailVerified: true },
     });
   });
 
