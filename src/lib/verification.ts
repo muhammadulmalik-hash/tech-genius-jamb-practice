@@ -20,6 +20,7 @@
 import { randomInt, createHash, timingSafeEqual } from "node:crypto";
 import type { Transporter } from "nodemailer";
 import { prisma } from "./prisma";
+import { findUserByEmail } from "./auth";
 import { sendVerificationCodeEmail } from "./authEmail";
 
 /** A code is valid for 20 minutes. */
@@ -119,7 +120,11 @@ export async function verifyCode(
   now = new Date(),
 ): Promise<VerifyCodeResult> {
   if (!prisma) throw new Error("Account storage is not set up yet (DATABASE_URL is missing).");
-  const user = await prisma.user.findUnique({ where: { email } });
+  // The lookup goes through findUserByEmail: a dotted or "+"
+  // variant of a Gmail address finds the canonical account, and
+  // an account stored before Gmail normalisation is found via
+  // the raw address and migrated to the normalised form.
+  const user = await findUserByEmail(email);
   if (!user) return { ok: false, reason: "invalid" };
   const token = await prisma.verificationToken.findFirst({
     where: { userId: user.id },
@@ -172,9 +177,12 @@ export async function resendVerificationCode(
   now = new Date(),
 ): Promise<ResendResult> {
   if (!prisma) throw new Error("Account storage is not set up yet (DATABASE_URL is missing).");
-  const user = await prisma.user.findUnique({ where: { email } });
+  const user = await findUserByEmail(email);
   if (!user || user.emailVerified) return { ok: true, sent: false };
-  const issued = await issueVerificationCode(user.id, email, transporter, now);
+  // Send to the stored address (migrated to normalised form when
+  // the fallback found a pre-fix account) — the same inbox either
+  // way, but the canonical address is what the account holds now.
+  const issued = await issueVerificationCode(user.id, user.email, transporter, now);
   if (!issued.ok) return issued;
   return { ok: true, sent: issued.emailSent };
 }

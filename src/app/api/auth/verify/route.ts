@@ -25,12 +25,15 @@ export async function POST(request: Request) {
     return NextResponse.json({ error: "Invalid JSON." }, { status: 400 });
   }
   const data = body as { email?: unknown; code?: unknown };
-  const email = typeof data.email === "string" ? normaliseEmail(data.email) : "";
+  const rawEmail = typeof data.email === "string" ? data.email : "";
+  const email = normaliseEmail(rawEmail);
   const code = typeof data.code === "string" ? data.code.trim() : "";
   if (!isValidEmail(email) || !/^\d{6}$/.test(code)) {
     return NextResponse.json({ error: "Enter the 6-digit code we sent to your email." }, { status: 400 });
   }
-  const result = await verifyCode(email, code);
+  // Pass the raw address: verifyCode normalises it and falls back
+  // to the raw form for accounts stored before Gmail normalisation.
+  const result = await verifyCode(rawEmail, code);
   if (!result.ok) {
     if (result.reason === "expired") {
       return NextResponse.json(

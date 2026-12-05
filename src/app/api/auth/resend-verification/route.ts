@@ -47,12 +47,16 @@ export async function POST(request: Request) {
     return NextResponse.json({ error: "Invalid JSON." }, { status: 400 });
   }
   const data = body as { email?: unknown };
-  const email = typeof data.email === "string" ? normaliseEmail(data.email) : "";
+  const rawEmail = typeof data.email === "string" ? data.email : "";
+  const email = normaliseEmail(rawEmail);
   if (!isValidEmail(email)) {
     return NextResponse.json({ error: "Enter a valid email address." }, { status: 400 });
   }
   await recordHit(ipKey, RESEND_IP_RULE);
-  const result = await resendVerificationCode(email);
+  // Pass the raw address: resendVerificationCode normalises it
+  // and falls back to the raw form for accounts stored before
+  // Gmail normalisation.
+  const result = await resendVerificationCode(rawEmail);
   if (!result.ok) {
     return NextResponse.json(
       { error: "A code was just sent to that email. Wait a minute before asking again." },

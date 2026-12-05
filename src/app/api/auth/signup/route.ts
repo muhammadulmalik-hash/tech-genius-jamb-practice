@@ -1,6 +1,6 @@
 import { NextResponse } from "next/server";
 import { prisma } from "@/lib/prisma";
-import { hashPassword, isValidEmail, MIN_PASSWORD_LENGTH, normaliseEmail } from "@/lib/auth";
+import { findUserByEmail, hashPassword, isValidEmail, MIN_PASSWORD_LENGTH, normaliseEmail } from "@/lib/auth";
 import { isCommonPassword } from "@/lib/commonPasswords";
 import {
   clientIp,
@@ -53,7 +53,8 @@ export async function POST(request: Request) {
   }
   const data = body as { name?: unknown; email?: unknown; password?: unknown };
   const name = typeof data.name === "string" ? data.name.trim() : "";
-  const email = typeof data.email === "string" ? normaliseEmail(data.email) : "";
+  const rawEmail = typeof data.email === "string" ? data.email : "";
+  const email = normaliseEmail(rawEmail);
   const password = typeof data.password === "string" ? data.password : "";
   if (!name) return NextResponse.json({ error: "Enter your name." }, { status: 400 });
   if (!isValidEmail(email)) {
@@ -71,7 +72,11 @@ export async function POST(request: Request) {
       { status: 400 },
     );
   }
-  const existing = await prisma.user.findUnique({ where: { email } });
+  // The lookup goes through findUserByEmail so a dotted or "+"
+  // variant of an already-registered Gmail address is rejected
+  // too — and so an unverified account stored before Gmail
+  // normalisation is refreshed instead of duplicated.
+  const existing = await findUserByEmail(rawEmail);
   if (existing) {
     if (existing.emailVerified) {
       return NextResponse.json(

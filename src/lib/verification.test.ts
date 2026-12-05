@@ -125,8 +125,8 @@ function wireStore() {
 const NOW = new Date("2026-12-03T12:00:00.000Z");
 const MINUTE = 60 * 1000;
 
-function seedUser(emailVerified = false): UserRow {
-  const user: UserRow = { id: "user-1", email: "aisha@example.com", emailVerified };
+function seedUser(emailVerified = false, email = "aisha@example.com"): UserRow {
+  const user: UserRow = { id: "user-1", email, emailVerified };
   users.set(user.id, user);
   return user;
 }
@@ -286,5 +286,35 @@ describe("email verification", () => {
     );
     expect(issued).toEqual({ ok: true, emailSent: false });
     expect(tokens.size).toBe(1);
+  });
+
+  it("a pre-fix dotted Gmail account verifies with its dotted address and is migrated", async () => {
+    // The account was stored as ke.n.nedy@gmail.com before Gmail
+    // normalisation. The code went to that address; entering it
+    // with the dotted address finds the account via the raw
+    // fallback and migrates the stored email.
+    seedUser(false, "ke.n.nedy@gmail.com");
+    const mailer = fakeMailer();
+    await issueVerificationCode("user-1", "ke.n.nedy@gmail.com", mailer as never, NOW);
+    const code = codeFromMail(mailer);
+    const result = await verifyCode("ke.n.nedy@gmail.com", code, new Date(NOW.getTime() + MINUTE));
+    expect(result).toEqual({ ok: true, userId: "user-1" });
+    expect(users.get("user-1")?.emailVerified).toBe(true);
+    expect(users.get("user-1")?.email).toBe("kennedy@gmail.com");
+  });
+
+  it("resend to a pre-fix dotted Gmail account sends to the migrated address", async () => {
+    seedUser(false, "ke.n.nedy@gmail.com");
+    const mailer = fakeMailer();
+    await issueVerificationCode("user-1", "ke.n.nedy@gmail.com", mailer as never, NOW);
+    const again = await resendVerificationCode(
+      "ke.n.nedy@gmail.com",
+      mailer as never,
+      new Date(NOW.getTime() + 61 * 1000),
+    );
+    expect(again).toEqual({ ok: true, sent: true });
+    expect(users.get("user-1")?.email).toBe("kennedy@gmail.com");
+    const sentTo = (mailer.sendMail.mock.calls[1][0] as { to: string }).to;
+    expect(sentTo).toBe("kennedy@gmail.com");
   });
 });

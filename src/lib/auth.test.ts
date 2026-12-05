@@ -1,5 +1,6 @@
-import { describe, expect, it, vi } from "vitest";
+import { describe, expect, it, vi, beforeEach } from "vitest";
 import {
+  findUserByEmail,
   hashPassword,
   hashSessionToken,
   isValidEmail,
@@ -9,6 +10,13 @@ import {
   verifyPassword,
 } from "./auth";
 
+type StoredUser = { id: string; email: string };
+
+const userStore = vi.hoisted(() => ({
+  users: new Map<string, StoredUser>(),
+  failUpdate: false,
+}));
+
 vi.mock("./prisma", () => {
   const deleteMany = vi.fn().mockResolvedValue({ count: 1 });
   const create = vi.fn().mockResolvedValue({});
@@ -17,8 +25,25 @@ vi.mock("./prisma", () => {
     for (const op of ops) await op;
     return [];
   });
+  const userFindUnique = vi.fn(
+    async ({ where: { email } }: { where: { email: string } }) =>
+      [...userStore.users.values()].find((u) => u.email === email) ?? null,
+  );
+  const userUpdate = vi.fn(
+    async ({ where: { id }, data }: { where: { id: string }; data: Partial<StoredUser> }) => {
+      if (userStore.failUpdate) throw new Error("unique constraint");
+      const user = userStore.users.get(id);
+      if (!user) throw new Error("user not found");
+      Object.assign(user, data);
+      return { ...user };
+    },
+  );
   return {
-    prisma: { session: { deleteMany, create }, $transaction },
+    prisma: {
+      session: { deleteMany, create },
+      user: { findUnique: userFindUnique, update: userUpdate },
+      $transaction,
+    },
   };
 });
 
@@ -58,6 +83,109 @@ describe("emails", () => {
     expect(isValidEmail("not-an-email")).toBe(false);
     expect(isValidEmail("a@b")).toBe(false);
     expect(normaliseEmail("  Aisha@Example.COM ")).toBe("aisha@example.com");
+  });
+
+  it("strips Gmail dots and +tags: all variants are one inbox", () => {
+    // The TikTok free-trial bypass: without this, kennedy,
+    // ke.n.nedy and kennedy+1 are three accounts for one inbox.
+    expect(normaliseEmail("ke.n.nedy@gmail.com")).toBe("kennedy@gmail.com");
+    expect(normaliseEmail("kennedy+1@gmail.com")).toBe("kennedy@gmail.com");
+    expect(normaliseEmail("ke.n.nedy+news@gmail.com")).toBe("kennedy@gmail.com");
+    expect(normaliseEmail("kennedy@gmail.com")).toBe("kennedy@gmail.com");
+  });
+
+  it("maps googlemail.com to gmail.com, with case and spaces", () => {
+    expect(normaliseEmail("kennedy@googlemail.com")).toBe("kennedy@gmail.com");
+    expect(normaliseEmail("  Ke.N.Nedy+Tag@GoogleMail.com ")).toBe("kennedy@gmail.com");
+  });
+
+  it("leaves non-Gmail addresses exactly as typed (dots and +tags count there)", () => {
+    expect(normaliseEmail("john.doe+news@yahoo.com")).toBe("john.doe+news@yahoo.com");
+    expect(normaliseEmail("first.last@outlook.com")).toBe("first.last@outlook.com");
+    expect(normaliseEmail("  Aisha+Tag@Example.COM ")).toBe("aisha+tag@example.com");
+  });
+
+  it("is total: a string without @ comes back trimmed and lowercased", () => {
+    expect(normaliseEmail("  NotAnEmail ")).toBe("notanemail");
+    expect(normaliseEmail("")).toBe("");
+  });
+});
+
+describe("findUserByEmail", () => {
+  async function store() {
+    const mod = await import("./prisma");
+    return mod.prisma!;
+  }
+
+  function seed(email: string, id = "user-1") {
+    userStore.users.set(id, { id, email });
+  }
+
+  beforeEach(() => {
+    userStore.users.clear();
+    userStore.failUpdate = false;
+    vi.clearAllMocks();
+  });
+
+  it("finds the canonical account from a dotted Gmail variant, with no migration", async () => {
+    seed("kennedy@gmail.com");
+    const found = await findUserByEmail("ke.n.nedy@gmail.com");
+    expect(found?.id).toBe("user-1");
+    expect(found?.email).toBe("kennedy@gmail.com");
+    const db = await store();
+    expect(db.user.update).not.toHaveBeenCalled();
+  });
+
+  it("finds the canonical account from a +tag and a googlemail variant", async () => {
+    seed("kennedy@gmail.com");
+    expect((await findUserByEmail("kennedy+99@gmail.com"))?.id).toBe("user-1");
+    expect((await findUserByEmail("kennedy@googlemail.com"))?.id).toBe("user-1");
+  });
+
+  it("finds a pre-fix dotted account via the fallback and migrates its stored email", async () => {
+    // The student signs in with the dotted address they
+    // registered with: the normalised lookup misses, the raw
+    // lookup finds the pre-fix row, and it is migrated.
+    seed("ke.n.nedy@gmail.com");
+    const found = await findUserByEmail("ke.n.nedy@gmail.com");
+    expect(found?.id).toBe("user-1");
+    // The returned account already carries the normalised address.
+    expect(found?.email).toBe("kennedy@gmail.com");
+    // And the stored row was migrated, so the next lookup is direct.
+    expect(userStore.users.get("user-1")?.email).toBe("kennedy@gmail.com");
+    const db = await store();
+    expect(db.user.update).toHaveBeenCalledWith({
+      where: { id: "user-1" },
+      data: { email: "kennedy@gmail.com" },
+    });
+    expect((await findUserByEmail("kennedy@gmail.com"))?.id).toBe("user-1");
+    expect(db.user.update).toHaveBeenCalledTimes(1);
+  });
+
+  it("returns null for an unknown email, with no migration attempt", async () => {
+    expect(await findUserByEmail("ghost@gmail.com")).toBeNull();
+    const db = await store();
+    expect(db.user.update).not.toHaveBeenCalled();
+  });
+
+  it("does a single lookup for a non-Gmail address (raw and normalised are the same)", async () => {
+    seed("john.doe@yahoo.com");
+    const found = await findUserByEmail("john.doe@yahoo.com");
+    expect(found?.id).toBe("user-1");
+    const db = await store();
+    expect(db.user.findUnique).toHaveBeenCalledTimes(1);
+    expect(db.user.update).not.toHaveBeenCalled();
+  });
+
+  it("returns the legacy account as-is when the migration update fails", async () => {
+    // Another account already owns the normalised address — the
+    // duplicate is left alone for a human decision, not merged.
+    seed("ke.n.nedy@gmail.com");
+    userStore.failUpdate = true;
+    const found = await findUserByEmail("ke.n.nedy@gmail.com");
+    expect(found?.id).toBe("user-1");
+    expect(found?.email).toBe("ke.n.nedy@gmail.com");
+    expect(userStore.users.get("user-1")?.email).toBe("ke.n.nedy@gmail.com");
   });
 });
 

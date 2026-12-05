@@ -1,6 +1,6 @@
 import { NextResponse } from "next/server";
 import { prisma } from "@/lib/prisma";
-import { createSession, isValidEmail, normaliseEmail, verifyPassword } from "@/lib/auth";
+import { createSession, findUserByEmail, isValidEmail, normaliseEmail, verifyPassword } from "@/lib/auth";
 import {
   clearLimit,
   clientIp,
@@ -40,7 +40,8 @@ export async function POST(request: Request) {
     return NextResponse.json({ error: "Invalid JSON." }, { status: 400 });
   }
   const data = body as { email?: unknown; password?: unknown };
-  const email = typeof data.email === "string" ? normaliseEmail(data.email) : "";
+  const rawEmail = typeof data.email === "string" ? data.email : "";
+  const email = normaliseEmail(rawEmail);
   const password = typeof data.password === "string" ? data.password : "";
   if (!isValidEmail(email) || !password) {
     return NextResponse.json({ error: "Enter your email and password." }, { status: 400 });
@@ -61,7 +62,11 @@ export async function POST(request: Request) {
       { status: 429 },
     );
   }
-  const user = await prisma.user.findUnique({ where: { email } });
+  // The lookup goes through findUserByEmail: a dotted or "+"
+  // variant of a Gmail address finds the canonical account, and
+  // an account stored before Gmail normalisation is found via
+  // the raw address and migrated to the normalised form.
+  const user = await findUserByEmail(rawEmail);
   const wrong = NextResponse.json(
     { error: "That email and password do not match an account." },
     { status: 401 },

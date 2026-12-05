@@ -4,6 +4,7 @@ import { hashPassword } from "@/lib/auth";
 
 const mocks = vi.hoisted(() => ({
   userFindUnique: vi.fn(),
+  userUpdate: vi.fn(),
   limitFindUnique: vi.fn(),
   limitUpsert: vi.fn(),
   limitUpdate: vi.fn(),
@@ -13,7 +14,7 @@ const mocks = vi.hoisted(() => ({
 
 vi.mock("@/lib/prisma", () => ({
   prisma: {
-    user: { findUnique: mocks.userFindUnique },
+    user: { findUnique: mocks.userFindUnique, update: mocks.userUpdate },
     authRateLimit: {
       findUnique: mocks.limitFindUnique,
       upsert: mocks.limitUpsert,
@@ -61,6 +62,7 @@ describe("POST /api/auth/signin", () => {
     mocks.limitUpsert.mockResolvedValue({});
     mocks.limitUpdate.mockResolvedValue({});
     mocks.limitDeleteMany.mockResolvedValue({ count: 1 });
+    mocks.userUpdate.mockResolvedValue({});
     mocks.createSession.mockResolvedValue(undefined);
   });
 
@@ -75,6 +77,79 @@ describe("POST /api/auth/signin", () => {
     expect(mocks.limitDeleteMany).toHaveBeenCalledWith({
       where: { key: "signin:account:aisha@example.com" },
     });
+  });
+
+  it("signs in with a dotted Gmail variant of the canonical account", async () => {
+    // Gmail ignores dots: ke.n.nedy@gmail.com is the same inbox
+    // as kennedy@gmail.com, so it signs into that account.
+    mocks.userFindUnique.mockImplementation(
+      async ({ where: { email } }: { where: { email: string } }) =>
+        email === "kennedy@gmail.com"
+          ? {
+              id: "user-1",
+              name: "Kennedy",
+              email: "kennedy@gmail.com",
+              passwordHash,
+              emailVerified: true,
+            }
+          : null,
+    );
+    const res = await post({ email: "ke.n.nedy@gmail.com", password: PASSWORD });
+    expect(res.status).toBe(200);
+    expect(await res.json()).toEqual({
+      ok: true,
+      user: { id: "user-1", name: "Kennedy", email: "kennedy@gmail.com" },
+    });
+    expect(mocks.createSession).toHaveBeenCalledWith("user-1");
+    // The canonical account was already stored normalised, so no
+    // migration ran.
+    expect(mocks.userUpdate).not.toHaveBeenCalled();
+  });
+
+  it("a pre-fix dotted account still signs in, and its stored email is migrated", async () => {
+    // The account was stored as ke.n.nedy@gmail.com before Gmail
+    // normalisation; signing in with that address finds it via
+    // the raw fallback and migrates the stored email.
+    mocks.userFindUnique.mockImplementation(
+      async ({ where: { email } }: { where: { email: string } }) =>
+        email === "ke.n.nedy@gmail.com"
+          ? {
+              id: "user-1",
+              name: "Kennedy",
+              email: "ke.n.nedy@gmail.com",
+              passwordHash,
+              emailVerified: true,
+            }
+          : null,
+    );
+    const res = await post({ email: "ke.n.nedy@gmail.com", password: PASSWORD });
+    expect(res.status).toBe(200);
+    expect(await res.json()).toEqual({
+      ok: true,
+      user: { id: "user-1", name: "Kennedy", email: "kennedy@gmail.com" },
+    });
+    expect(mocks.userUpdate).toHaveBeenCalledWith({
+      where: { id: "user-1" },
+      data: { email: "kennedy@gmail.com" },
+    });
+    expect(mocks.createSession).toHaveBeenCalledWith("user-1");
+  });
+
+  it("a non-Gmail dotted address is looked up exactly once, as typed", async () => {
+    mocks.userFindUnique.mockResolvedValue({
+      id: "user-1",
+      name: "John Doe",
+      email: "john.doe@yahoo.com",
+      passwordHash,
+      emailVerified: true,
+    });
+    const res = await post({ email: "john.doe@yahoo.com", password: PASSWORD });
+    expect(res.status).toBe(200);
+    // Dots are significant outside Gmail, so raw and normalised
+    // are the same address and there is no second lookup.
+    expect(mocks.userFindUnique).toHaveBeenCalledTimes(1);
+    expect(mocks.userFindUnique).toHaveBeenCalledWith({ where: { email: "john.doe@yahoo.com" } });
+    expect(mocks.userUpdate).not.toHaveBeenCalled();
   });
 
   it("a wrong password reads exactly like an unknown email", async () => {
