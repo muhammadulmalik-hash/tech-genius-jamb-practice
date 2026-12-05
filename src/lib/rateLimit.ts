@@ -29,6 +29,7 @@
  *   counted at all.
  */
 
+import { randomBytes } from "node:crypto";
 import { prisma } from "./prisma";
 
 export type RateLimitRule = {
@@ -82,6 +83,27 @@ export const GOOGLE_CALLBACK_IP_RULE: RateLimitRule = {
   blockMs: 15 * 60 * 1000,
 };
 
+/** 30 scorings in 1 hour per account → blocked for 1 hour.
+ * Scoring re-reads and re-validates the banks, so it is the
+ * most expensive thing a signed-in student can ask for — but
+ * a real student only scores once per finished test (a mock is
+ * 2 hours), so 30 an hour is generous and only stops abuse. */
+export const ATTEMPTS_USER_RULE: RateLimitRule = {
+  max: 30,
+  windowMs: 60 * 60 * 1000,
+  blockMs: 60 * 60 * 1000,
+};
+
+/** 120 scorings in 1 hour per address → blocked for 1 hour.
+ * Generous on purpose: a classroom behind one school
+ * connection scores a mock each, and they must not be stopped
+ * — while one address hammering the scorer is. */
+export const ATTEMPTS_IP_RULE: RateLimitRule = {
+  max: 120,
+  windowMs: 60 * 60 * 1000,
+  blockMs: 60 * 60 * 1000,
+};
+
 export function signinAccountKey(email: string): string {
   return `signin:account:${email}`;
 }
@@ -106,17 +128,38 @@ export function googleCallbackIpKey(ip: string): string {
   return `google-callback:ip:${ip}`;
 }
 
-/** The caller's address: the first entry of x-forwarded-for
- * (set by Vercel), else x-real-ip, else "unknown". */
+export function attemptsUserKey(userId: string): string {
+  return `attempts:user:${userId}`;
+}
+
+export function attemptsIpKey(ip: string): string {
+  return `attempts:ip:${ip}`;
+}
+
+/** The caller's address: the LAST entry of x-forwarded-for,
+ * else x-real-ip. Vercel appends the real client IP at the END
+ * of x-forwarded-for, so the first entry is one the caller can
+ * forge — trusting it let an attacker dodge the IP limits, or
+ * get a victim's address blocked so they could not sign in.
+ * When neither header is present there is no address to limit
+ * by, so a fresh random value is returned: unrelated requests
+ * must never share one key, or one abuser could block every
+ * header-less request — and a block on a shared key would lock
+ * out users who never did anything. (On Vercel the headers are
+ * always present; this only bites in local dev and tests.) */
 export function clientIp(request: Request): string {
   const forwarded = request.headers.get("x-forwarded-for");
   if (forwarded) {
-    const first = forwarded.split(",")[0]?.trim();
-    if (first) return first;
+    const entries = forwarded
+      .split(",")
+      .map((entry) => entry.trim())
+      .filter(Boolean);
+    const last = entries[entries.length - 1];
+    if (last) return last;
   }
   const real = request.headers.get("x-real-ip");
   if (real?.trim()) return real.trim();
-  return "unknown";
+  return `unknown-${randomBytes(8).toString("hex")}`;
 }
 
 /** "Try again in 3 minutes." — never less than a minute. */

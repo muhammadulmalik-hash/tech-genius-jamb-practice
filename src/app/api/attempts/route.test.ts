@@ -1,4 +1,4 @@
-import { describe, expect, it, vi } from "vitest";
+import { beforeEach, describe, expect, it, vi } from "vitest";
 import { DELETE, POST } from "./route";
 import { assembleMockAvailable } from "@/lib/jamb";
 import { loadAllBanks, loadQuestionBank } from "@/lib/questions";
@@ -8,6 +8,12 @@ const mocks = vi.hoisted(() => ({
   deleteMany: vi.fn().mockResolvedValue({ count: 3 }),
   getCurrentUser: vi.fn(),
   hasActiveSubscription: vi.fn(),
+}));
+
+const rateLimitMocks = vi.hoisted(() => ({
+  isBlocked: vi.fn(),
+  recordHit: vi.fn(),
+  clientIp: vi.fn(),
 }));
 
 vi.mock("@/lib/prisma", () => ({
@@ -21,6 +27,32 @@ vi.mock("@/lib/auth", () => ({
 vi.mock("@/lib/subscription", () => ({
   hasActiveSubscription: mocks.hasActiveSubscription,
 }));
+
+/** Scoring is rate-limited (see src/lib/rateLimit) — the route
+ * counts every scoring against the account and the address.
+ * The limiter itself is tested in rateLimit.test.ts; here it is
+ * mocked so the scoring tests run without the database, and two
+ * tests prove the route actually consults it. */
+vi.mock("@/lib/rateLimit", () => ({
+  ATTEMPTS_USER_RULE: { max: 30, windowMs: 60 * 60 * 1000, blockMs: 60 * 60 * 1000 },
+  ATTEMPTS_IP_RULE: { max: 120, windowMs: 60 * 60 * 1000, blockMs: 60 * 60 * 1000 },
+  attemptsUserKey: (userId: string) => `attempts:user:${userId}`,
+  attemptsIpKey: (ip: string) => `attempts:ip:${ip}`,
+  clientIp: rateLimitMocks.clientIp,
+  isBlocked: rateLimitMocks.isBlocked,
+  recordHit: rateLimitMocks.recordHit,
+  retryAfterMessage: (seconds: number) =>
+    `Try again in ${Math.max(1, Math.ceil(seconds / 60))} minute(s).`,
+}));
+
+beforeEach(() => {
+  rateLimitMocks.isBlocked.mockClear();
+  rateLimitMocks.recordHit.mockClear();
+  rateLimitMocks.clientIp.mockClear();
+  rateLimitMocks.isBlocked.mockResolvedValue({ blocked: false, retryAfterSeconds: 0 });
+  rateLimitMocks.recordHit.mockResolvedValue({ blocked: false, retryAfterSeconds: 0 });
+  rateLimitMocks.clientIp.mockReturnValue("1.2.3.4");
+});
 
 function postRequest(body: unknown): Request {
   return new Request("http://localhost/api/attempts", {
@@ -203,6 +235,43 @@ describe("POST /api/attempts", () => {
     const data = (await res.json()) as { savedToAccount: boolean };
     expect(data.savedToAccount).toBe(true);
     expect(mocks.create).toHaveBeenCalledTimes(1);
+  });
+
+  it("counts a scoring against the account and the address limits", async () => {
+    mocks.getCurrentUser.mockResolvedValue({ id: "user-1" });
+    mocks.hasActiveSubscription.mockResolvedValue(true);
+    mocks.create.mockResolvedValue({ id: "attempt-1" });
+    const body = await physicsSubmission(3, (q) => q.answer);
+    const res = await POST(postRequest(body));
+    expect(res.status).toBe(200);
+    // One hit per limit, for the account that scored and the
+    // address it came from — the limiter itself is tested in
+    // rateLimit.test.ts; this proves the route consults it.
+    expect(rateLimitMocks.recordHit).toHaveBeenCalledTimes(2);
+    expect(rateLimitMocks.recordHit).toHaveBeenCalledWith(
+      "attempts:user:user-1",
+      expect.any(Object),
+    );
+    expect(rateLimitMocks.recordHit).toHaveBeenCalledWith(
+      "attempts:ip:1.2.3.4",
+      expect.any(Object),
+    );
+  });
+
+  it("refuses a scoring when the account or the address is rate-limited", async () => {
+    mocks.getCurrentUser.mockResolvedValue({ id: "user-1" });
+    mocks.hasActiveSubscription.mockResolvedValue(true);
+    mocks.create.mockClear();
+    rateLimitMocks.isBlocked.mockResolvedValue({ blocked: true, retryAfterSeconds: 120 });
+    const body = await physicsSubmission(3, (q) => q.answer);
+    const res = await POST(postRequest(body));
+    expect(res.status).toBe(429);
+    const data = (await res.json()) as { error?: string };
+    expect(data.error).toMatch(/Too many scoring requests/);
+    // Nothing was scored or saved — the limiter stopped it
+    // before the expensive work.
+    expect(rateLimitMocks.recordHit).not.toHaveBeenCalled();
+    expect(mocks.create).not.toHaveBeenCalled();
   });
 
   it("scores a full real mock 400/400 when every answer is right", async () => {

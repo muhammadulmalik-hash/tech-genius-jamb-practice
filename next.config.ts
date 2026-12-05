@@ -18,6 +18,65 @@ const nextConfig: NextConfig = {
       },
     ],
   },
+  /**
+   * Security headers, on every route.
+   *
+   * - Content-Security-Policy: scripts, styles and images only
+   *   from this site and the third parties the site actually
+   *   uses — Paystack (checkout + API), Google (sign-in), the
+   *   Tech Genius CBT site (header logo) and Wikimedia (JAMB
+   *   logo). 'unsafe-inline' stays for scripts and styles:
+   *   Next.js needs inline scripts to hydrate, and removing it
+   *   would break the exam room — so the policy blocks foreign
+   *   scripts, it does not yet block all inline ones.
+   * - Strict-Transport-Security: the site is HTTPS-only, and the
+   *   header tells browsers to refuse plain HTTP for a year
+   *   (preload-ready; includeSubDomains is off because the site
+   *   is a single Vercel host, not a whole domain).
+   * - X-Frame-Options DENY + frame-ancestors 'none': the site
+   *   can never be framed, so no clickjacking.
+   * - Referrer-Policy same-origin: no full URL leaks to other
+   *   sites. Permissions-Policy: no camera, microphone or
+   *   geolocation anywhere on the site.
+   * After deploying, check Paystack checkout and Google sign-in
+   * live: both are top-level redirects (not frames or scripts),
+   * so the policy should not touch them — but verify, don't
+   * assume.
+   */
+  async headers() {
+    const csp = [
+      "default-src 'self'",
+      "script-src 'self' 'unsafe-inline' https://*.paystack.com https://accounts.google.com",
+      "style-src 'self' 'unsafe-inline'",
+      "img-src 'self' data: https://tech-genius-cbt.vercel.app https://upload.wikimedia.org",
+      "font-src 'self'",
+      "connect-src 'self' https://*.paystack.com https://accounts.google.com",
+      "frame-src https://*.paystack.com",
+      "frame-ancestors 'none'",
+      "form-action 'self'",
+      "base-uri 'self'",
+      "object-src 'none'",
+    ].join("; ");
+    return [
+      {
+        source: "/(.*)",
+        headers: [
+          { key: "Content-Security-Policy", value: csp },
+          {
+            key: "Strict-Transport-Security",
+            value: "max-age=31536000",
+          },
+          { key: "X-Frame-Options", value: "DENY" },
+          { key: "X-Content-Type-Options", value: "nosniff" },
+          { key: "Referrer-Policy", value: "same-origin" },
+          {
+            key: "Permissions-Policy",
+            value: "camera=(), microphone=(), geolocation=()",
+          },
+        ],
+      },
+    ];
+  },
 };
 
 export default nextConfig;

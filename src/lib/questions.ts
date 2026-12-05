@@ -46,12 +46,36 @@ export function bankFileName(slug: SubjectSlug, batch: number): string {
   return batch === 1 ? `${slug}.json` : `${slug}-batch${batch}.json`;
 }
 
+/** One subject's bank, cached per set like loadAllBanks: the
+ * banks are static (they change only on redeploy), so a parsed
+ * bank is reused across requests instead of being re-read,
+ * re-parsed and re-validated every time a test is scored.
+ * Without this, every POST /api/attempts re-read up to 8 bank
+ * files (one per subject per set) just to look the submitted
+ * answers up. A failed load is not cached — the next call
+ * retries the read instead of serving the same failure. */
+const bankCaches = new Map<string, Promise<PracticeQuestion[]>>();
+export async function loadQuestionBank(
+  slug: SubjectSlug,
+  batch = 1,
+): Promise<PracticeQuestion[]> {
+  const key = `${slug}:${batch}`;
+  const cached = bankCaches.get(key);
+  if (cached) return cached;
+  const loaded = loadQuestionBankUncached(slug, batch);
+  bankCaches.set(key, loaded);
+  loaded.catch(() => {
+    if (bankCaches.get(key) === loaded) bankCaches.delete(key);
+  });
+  return loaded;
+}
+
 /** Load and validate one subject's bank file, from the given set.
  * A subject with no file for a later set yet falls back to Set 1
  * for that set instead of failing. A bad set number still throws,
  * and a corrupt file still throws; only a missing later-set file
  * falls back. */
-export async function loadQuestionBank(
+async function loadQuestionBankUncached(
   slug: SubjectSlug,
   batch = 1,
 ): Promise<PracticeQuestion[]> {

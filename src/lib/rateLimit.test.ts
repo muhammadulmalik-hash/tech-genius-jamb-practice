@@ -4,6 +4,8 @@ import {
   isBlocked,
   recordHit,
   retryAfterMessage,
+  ATTEMPTS_IP_RULE,
+  ATTEMPTS_USER_RULE,
   SIGNIN_ACCOUNT_RULE,
   clientIp,
 } from "./rateLimit";
@@ -153,13 +155,44 @@ describe("rate limiting", () => {
     expect(retryAfterMessage(900)).toBe("Try again in 15 minutes.");
   });
 
-  it("clientIp reads x-forwarded-for first", () => {
+  it("the attempts rules cap scoring per account and per address", async () => {
+    const start = new Date("2026-12-03T12:00:00.000Z");
+    const userKey = "attempts:user:user-1";
+    for (let i = 0; i < 29; i += 1) {
+      const hit = await recordHit(userKey, ATTEMPTS_USER_RULE, new Date(start.getTime() + i * 1000));
+      expect(hit.blocked).toBe(false);
+    }
+    const thirtieth = await recordHit(
+      userKey,
+      ATTEMPTS_USER_RULE,
+      new Date(start.getTime() + 30000),
+    );
+    expect(thirtieth.blocked).toBe(true);
+    expect((await isBlocked(userKey, new Date(start.getTime() + 31000))).blocked).toBe(true);
+    // The address cap is higher — a classroom behind one
+    // connection scores a mock each — but it is still a cap.
+    expect(ATTEMPTS_IP_RULE.max).toBe(120);
+  });
+
+  it("clientIp reads the LAST x-forwarded-for entry — the first can be forged", () => {
+    // Vercel appends the real client IP at the end, so the first
+    // entry is one the caller can put there themselves.
     const req = new Request("https://example.com", {
       headers: { "x-forwarded-for": "203.0.113.7, 198.51.100.2", "x-real-ip": "198.51.100.2" },
     });
-    expect(clientIp(req)).toBe("203.0.113.7");
+    expect(clientIp(req)).toBe("198.51.100.2");
     const req2 = new Request("https://example.com", { headers: { "x-real-ip": "198.51.100.3" } });
     expect(clientIp(req2)).toBe("198.51.100.3");
-    expect(clientIp(new Request("https://example.com"))).toBe("unknown");
+  });
+
+  it("clientIp never shares one key between header-less requests", () => {
+    // With no address to limit by, each request gets its own
+    // key — otherwise one abuser could block every request
+    // that arrives without headers.
+    const a = clientIp(new Request("https://example.com"));
+    const b = clientIp(new Request("https://example.com"));
+    expect(a).toMatch(/^unknown-[0-9a-f]{16}$/);
+    expect(b).toMatch(/^unknown-[0-9a-f]{16}$/);
+    expect(a).not.toBe(b);
   });
 });
