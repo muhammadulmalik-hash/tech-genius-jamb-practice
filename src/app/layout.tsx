@@ -71,6 +71,9 @@ export default async function RootLayout({ children }: { children: ReactNode }) 
                 <LockedLink href="/" className="transition-colors hover:text-tg-blue-deep">
                   Home
                 </LockedLink>
+                <LockedLink href="/privacy" className="transition-colors hover:text-tg-blue-deep">
+                  Privacy
+                </LockedLink>
               </nav>
             </div>
           </div>
