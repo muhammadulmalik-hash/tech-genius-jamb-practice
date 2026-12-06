@@ -41,7 +41,7 @@ export type SeoPage = {
 export const HOME_SEO: SeoPage = {
   title: "JAMB CBT Practice — Free Mock Exams & Questions | Tech Genius",
   description:
-    "JAMB CBT practice: sit a full 180-question mock exam in 2 hours, or practise one subject at a time. Original practice questions in JAMB style, scored out of 400.",
+    "JAMB CBT practice with real past questions (2012–2025): sit a full 180-question mock exam in 2 hours, or practise one subject at a time. Scored out of 400.",
   path: "/",
 };
 
@@ -109,6 +109,11 @@ export function pageMetadata(page: SeoPage): Metadata {
  * disagree. Every answer is a fact already true of the platform.
  */
 export const FAQ_ITEMS: { question: string; answer: string }[] = [
+  {
+    question: "Are the questions real JAMB past questions?",
+    answer:
+      "Yes — the practice questions are real JAMB past questions from 2012 to 2025, taken from actual UTME papers, with answers and explanations. Statistics and The Lekki Headmaster are the exceptions: Statistics has no JAMB paper of its own, and the Lekki Headmaster questions are written from the novel itself.",
+  },
   {
     question: "What is Tech Genius JAMB Practice?",
     answer:
