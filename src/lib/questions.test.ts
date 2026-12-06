@@ -59,7 +59,7 @@ describe("question sets (batches)", () => {
   it("batch 2 loads the -batch2 files: a full fresh set in every subject", async () => {
     const banks = await loadAllBanks(2);
     expect(Object.keys(banks)).toHaveLength(26);
-    expect(banks.english.length).toBe(320);
+    expect(banks.english.length).toBe(420);
     const withSecondSet = [
       "english",
       "mathematics",
