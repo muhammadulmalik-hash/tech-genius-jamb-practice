@@ -1,9 +1,10 @@
 import { describe, expect, it, vi } from "vitest";
-import { grantSubscriptionFromPayment, getQuestionBatch, questionBatchFor } from "./subscription";
+import { grantSubscriptionFromPayment, getCompletedMockCount, getMockGroup, getQuestionBatch, questionBatchFor } from "./subscription";
 
 const mocks = vi.hoisted(() => ({
   findUnique: vi.fn(),
   findFirst: vi.fn(),
+  count: vi.fn().mockResolvedValue(0),
   update: vi.fn().mockResolvedValue({}),
   create: vi.fn().mockResolvedValue({}),
   $transaction: vi.fn(async (ops: unknown[]) => {
@@ -17,6 +18,7 @@ vi.mock("./prisma", () => ({
   prisma: {
     payment: { findUnique: mocks.findUnique, update: mocks.update },
     subscription: { findFirst: mocks.findFirst, create: mocks.create },
+    attempt: { count: mocks.count },
     $transaction: mocks.$transaction,
   },
 }));
@@ -212,5 +214,28 @@ describe("getQuestionBatch", () => {
   it("first subscription 100 days ago → Set 2 (month 4 of the rotation)", async () => {
     mocks.findFirst.mockResolvedValue({ startsAt: new Date(Date.now() - 100 * DAY) });
     expect(await getQuestionBatch("user-1")).toBe(2);
+  });
+});
+
+describe("getMockGroup", () => {
+  it("counts finished mocks from the Attempt rows and cycles 1..7", async () => {
+    // The count is the finished mocks: 0 → group 1, 1 → group 2,
+    // 6 → group 7, 7 → group 1 again, 13 → group 7, 14 → group 1.
+    const cases: [number, number][] = [
+      [0, 1],
+      [1, 2],
+      [6, 7],
+      [7, 1],
+      [13, 7],
+      [14, 1],
+    ];
+    for (const [count, group] of cases) {
+      mocks.count.mockResolvedValue(count);
+      expect(await getMockGroup("user-1")).toBe(group);
+      expect(await getCompletedMockCount("user-1")).toBe(count);
+    }
+    // Only finished mocks count: the query is scoped to mode "mock",
+    // so finished practice sessions never move the group on.
+    expect(mocks.count).toHaveBeenCalledWith({ where: { userId: "user-1", mode: "mock" } });
   });
 });

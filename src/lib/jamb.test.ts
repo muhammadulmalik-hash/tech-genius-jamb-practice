@@ -6,13 +6,16 @@ import {
   createSubmitOnce,
   formatDuration,
   FREE_ANSWERS,
+  groupForMockIndex,
   isPracticeOnlySubject,
   LEKKI_STORY_PATH,
   MOCK_DURATION_MIN,
+  MOCK_GROUP_COUNT,
   MOCK_QUESTION_COUNT,
   MOCK_TOTAL_SCORE,
   paywallReached,
   pickBalancedQuestions,
+  pickMockSectionQuestions,
   pickQuestions,
   practiceDurationMin,
   PRACTICE_ONLY_SUBJECTS,
@@ -20,6 +23,7 @@ import {
   practiceSubjectBySlug,
   questionDisplayOrder,
   questionNavigator,
+  questionsInGroup,
   scoreExam,
   scoreSubject,
   SUBJECTS,
@@ -292,6 +296,20 @@ describe("validateQuestion", () => {
     expect(() => validateQuestion(q, "x.json")).not.toThrow();
   });
 
+  it("accepts a group from 1 to 7, and no group at all", () => {
+    expect(() => validateQuestion({ ...makeQuestion("x-1"), group: 1 }, "x.json")).not.toThrow();
+    expect(() => validateQuestion({ ...makeQuestion("x-1"), group: 7 }, "x.json")).not.toThrow();
+    expect(() => validateQuestion(makeQuestion("x-1"), "x.json")).not.toThrow();
+  });
+
+  it("rejects a group of 0, 8, a fraction or a string", () => {
+    for (const group of [0, 8, 1.5, "2"]) {
+      expect(() =>
+        validateQuestion({ ...makeQuestion("x-1"), group: group as unknown as number }, "x.json"),
+      ).toThrow("group must be a whole number");
+    }
+  });
+
   it("rejects a non-string image value", () => {
     const q = { ...makeQuestion("x-1"), image: 42 as unknown as string };
     expect(() => validateQuestion(q, "x.json")).toThrow("image must be a URL string");
@@ -561,6 +579,173 @@ describe("assembleMockAvailable", () => {
     };
     const exam = assembleMockAvailable(["mathematics", "physics", "chemistry"], full, false);
     expect(exam.questions.length).toBe(MOCK_QUESTION_COUNT);
+  });
+});
+
+/** A bank split into `groups` groups, each holding `perTopic`
+ * questions per topic — so every group covers every topic, as the
+ * grouped bank design requires. */
+function makeGroupedBank(
+  prefix: string,
+  groups: number,
+  topics: string[],
+  perTopic: number,
+): PracticeQuestion[] {
+  const bank: PracticeQuestion[] = [];
+  for (let g = 1; g <= groups; g += 1) {
+    for (const topic of topics) {
+      for (let i = 0; i < perTopic; i += 1) {
+        bank.push({
+          id: `${prefix}-g${g}-${topic}-${i + 1}`,
+          topic,
+          question: `Question ${prefix}-g${g}-${topic}-${i + 1}?`,
+          options: ["A", "B", "C", "D"],
+          answer: bank.length % 4,
+          explanation: "Because.",
+          group: g,
+        });
+      }
+    }
+  }
+  return bank;
+}
+
+describe("question groups", () => {
+  it("has 7 groups per set", () => {
+    expect(MOCK_GROUP_COUNT).toBe(7);
+  });
+
+  it("cycles the group 1..7 and back to 1 with the mock number", () => {
+    expect([0, 1, 2, 3, 4, 5, 6, 7, 8, 13, 14].map(groupForMockIndex)).toEqual([
+      1, 2, 3, 4, 5, 6, 7, 1, 2, 7, 1,
+    ]);
+    // A negative count is a first mock, not a crash.
+    expect(groupForMockIndex(-3)).toBe(1);
+  });
+
+  it("returns only one group's questions, and none from an ungrouped bank", () => {
+    const bank = makeGroupedBank("q", 7, ["A", "B", "C"], 2);
+    expect(questionsInGroup(bank, 3).map((q) => q.id)).toEqual([
+      "q-g3-A-1",
+      "q-g3-A-2",
+      "q-g3-B-1",
+      "q-g3-B-2",
+      "q-g3-C-1",
+      "q-g3-C-2",
+    ]);
+    expect(questionsInGroup(makeBank("q", 10), 1)).toEqual([]);
+  });
+
+  it("draws a mock section from the student's group only", () => {
+    const bank = makeGroupedBank("q", 7, ["A", "B", "C"], 15);
+    const picked = pickMockSectionQuestions(bank, 40, 2, false);
+    expect(picked).toHaveLength(40);
+    expect(picked.every((q) => q.group === 2)).toBe(true);
+    // Every topic is still covered inside the group.
+    expect(new Set(picked.map((q) => q.topic))).toEqual(new Set(["A", "B", "C"]));
+  });
+
+  it("falls back to the whole set when the bank has no groups", () => {
+    const bank = makeBank("q", 80);
+    const picked = pickMockSectionQuestions(bank, 40, 3, false);
+    expect(picked).toHaveLength(40);
+    // No group at all on these questions — the whole-set draw.
+    expect(picked.every((q) => q.group === undefined)).toBe(true);
+    expect(picked.map((q) => q.id)).toEqual(bank.slice(0, 40).map((q) => q.id));
+  });
+
+  it("falls back to the whole set when the group is too small", () => {
+    // Group 1 holds 6 questions, the rest of the bank holds the
+    // others — a 40-question draw cannot come from group 1 alone.
+    const bank = [
+      ...makeGroupedBank("q", 1, ["A"], 6),
+      ...makeBank("r", 74),
+    ];
+    const picked = pickMockSectionQuestions(bank, 40, 1, false);
+    expect(picked).toHaveLength(40);
+    expect(picked.some((q) => q.group !== 1)).toBe(true);
+  });
+
+  it("falls back to the whole set when the group does not exist, or is out of range", () => {
+    // Only groups 1–3 exist; the student needs group 5.
+    const bank = makeGroupedBank("q", 3, ["A", "B"], 20);
+    for (const group of [5, 0, 8, undefined]) {
+      const picked = pickMockSectionQuestions(bank, 40, group, false);
+      expect(picked).toHaveLength(40);
+      expect(picked.some((q) => q.group === undefined || q.group !== 5)).toBe(true);
+    }
+  });
+
+  it("assembles a mock from one group, falling back per subject", () => {
+    const banks = {
+      english: makeGroupedBank("eng", 7, ["Lexis", "Comprehension", "Oral"], 20),
+      mathematics: makeGroupedBank("mat", 7, ["Algebra", "Geometry", "Trig"], 14),
+      // Physics has no groups yet: it falls back to the whole set
+      // while the other subjects draw from group 2.
+      physics: makeTopicBank("phy", [
+        ["Mechanics", 30],
+        ["Waves", 30],
+        ["Electricity", 20],
+      ]),
+      chemistry: makeGroupedBank("che", 7, ["Organic", "Inorganic", "Physical"], 14),
+    };
+    const exam = assembleMockAvailable(
+      ["mathematics", "physics", "chemistry"],
+      banks,
+      false,
+      Math.random,
+      2,
+    );
+    expect(exam.questions.length).toBe(MOCK_QUESTION_COUNT);
+    const [eng, mat, phy, che] = exam.sections;
+    expect(eng.questions.every((q) => q.group === 2)).toBe(true);
+    expect(mat.questions.every((q) => q.group === 2)).toBe(true);
+    expect(phy.questions.every((q) => q.group === undefined)).toBe(true);
+    expect(che.questions.every((q) => q.group === 2)).toBe(true);
+    // Every section still covers every topic.
+    for (const section of exam.sections) {
+      expect(new Set(section.questions.map((q) => q.topic)).size).toBe(3);
+    }
+  });
+
+  it("assembles a full strict mock from one group", () => {
+    const banks = {
+      english: makeGroupedBank("eng", 7, ["Lexis", "Comprehension", "Oral"], 20),
+      mathematics: makeGroupedBank("mat", 7, ["Algebra", "Geometry", "Trig"], 14),
+      physics: makeGroupedBank("phy", 7, ["Mechanics", "Waves", "Electricity"], 14),
+      chemistry: makeGroupedBank("che", 7, ["Organic", "Inorganic", "Physical"], 14),
+    };
+    const exam = assembleMock(
+      ["mathematics", "physics", "chemistry"],
+      banks,
+      false,
+      Math.random,
+      7,
+    );
+    expect(exam.questions.length).toBe(MOCK_QUESTION_COUNT);
+    for (const section of exam.sections) {
+      expect(section.questions.every((q) => q.group === 7)).toBe(true);
+    }
+  });
+
+  it("leaves practice untouched: it still shuffles the whole bank", () => {
+    // Groups alternate 1, 2, 1, 2… — a practice draw from the
+    // whole bank spans both groups; a group-scoped draw never could.
+    const bank: PracticeQuestion[] = [];
+    for (let i = 0; i < 10; i += 1) {
+      bank.push({
+        id: `p-${i + 1}`,
+        topic: "Topic",
+        question: `Question p-${i + 1}?`,
+        options: ["A", "B", "C", "D"],
+        answer: i % 4,
+        explanation: "Because.",
+        group: (i % 2) + 1,
+      });
+    }
+    const exam = assemblePractice("mathematics", bank, { count: 4, shuffle: false });
+    expect(exam.questions).toHaveLength(4);
+    expect(new Set(exam.questions.map((q) => q.group))).toEqual(new Set([1, 2]));
   });
 });
 
