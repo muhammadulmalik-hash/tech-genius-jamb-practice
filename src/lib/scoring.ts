@@ -96,6 +96,11 @@ export function buildReview(
       displayNumber: displayNumberFor(exam, displayPos),
       locked: !open,
     };
+    // The image is part of the question stem, not the answer, so
+    // it goes on every entry — locked ones included. A diagram
+    // gives nothing away; without it the student could not even
+    // understand the question they are reviewing.
+    if (q.image !== undefined) item.image = q.image;
     // A locked entry carries no correct answer and no
     // explanation at all — the data never reaches the browser,
     // it is not merely hidden by the UI.

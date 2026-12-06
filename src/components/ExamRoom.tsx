@@ -24,6 +24,7 @@ import { formatNaira } from "@/lib/pricing";
 import { directionFor } from "@/lib/rtl";
 import { setExamActive } from "@/lib/examLock";
 import LabBackground from "@/components/LabBackground";
+import QuestionImage from "@/components/QuestionImage";
 
 /** sessionStorage key for the finished attempt (result + review, for the results page). */
 export const RESULT_STORAGE_KEY = "tg-jamb-result";
@@ -948,6 +949,7 @@ export default function ExamRoom({
                 <p className="mt-3 text-[15px] leading-relaxed" dir={directionFor(currentQuestion.question)}>
                   {currentQuestion.question}
                 </p>
+                <QuestionImage image={currentQuestion.image} />
                 <div className="mt-4 space-y-2">
                   {currentQuestion.options.map((opt, oi) => (
                     <label
