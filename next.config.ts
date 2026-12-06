@@ -1,6 +1,8 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
+  // Hide the X-Powered-By: Next.js response header (fingerprinting).
+  poweredByHeader: false,
   images: {
     // The logo is served from the Tech Genius CBT site (see src/lib/seo.ts):
     // the two image files could not be uploaded to this repo (GitHub's web
