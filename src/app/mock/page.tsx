@@ -7,7 +7,7 @@ import { MOCK_SEO, pageMetadata } from "@/lib/seo";
 import { MOCK_QUESTION_COUNT, assembleMockAvailable, subjectBySlug, toClientExam, type SubjectSlug } from "@/lib/jamb";
 import { loadAllBanks } from "@/lib/questions";
 import { requireUser } from "@/lib/gating";
-import { hasActiveSubscription, getQuestionBatch } from "@/lib/subscription";
+import { hasActiveSubscription, getQuestionBatch, getMockGroup } from "@/lib/subscription";
 import { getMonthlyPriceNgn } from "@/lib/pricing";
 
 export const metadata: Metadata = pageMetadata(MOCK_SEO);
@@ -28,6 +28,12 @@ export default async function MockPage({
   // Set 1 in month 1, Set 2 in month 2, Set 1 again in month 3,
   // and so on, automatically — there is no button anywhere.
   const batch = await getQuestionBatch(user.id);
+  // Which group of the set this mock draws from: the groups cycle
+  // 1..7 with every finished mock (see getMockGroup) — the set
+  // rotation above stays exactly as it is; groups apply within the
+  // current set. A bank with no groups yet draws from the whole
+  // set, exactly as before.
+  const group = await getMockGroup(user.id);
   const banks = await loadAllBanks(batch);
 
   // ?pick=1 shows the subject picker even when the student already
@@ -108,14 +114,15 @@ export default async function MockPage({
     );
   }
 
-  const exam = assembleMockAvailable(subjects, banks, shuffle);
+  const exam = assembleMockAvailable(subjects, banks, shuffle, Math.random, group);
   const full = exam.questions.length === MOCK_QUESTION_COUNT;
-  // The identity of this test: the same subjects, shuffle and
-  // question set pick up the same saved session, so a student who
-  // leaves to pay and comes back resumes this exact test. The
-  // batch is part of the key so switching sets mid-test cannot
-  // corrupt a session stored under the old set.
-  const sessionKey = `mock:${subjects.join(",")}:shuffle=${shuffle ? 1 : 0}:batch=${batch}`;
+  // The identity of this test: the same subjects, shuffle, question
+  // set and group pick up the same saved session, so a student who
+  // leaves to pay and comes back resumes this exact test. The batch
+  // and group are part of the key so switching sets — or moving on
+  // to the next group — mid-test cannot corrupt a session stored
+  // under the old set or group.
+  const sessionKey = `mock:${subjects.join(",")}:shuffle=${shuffle ? 1 : 0}:batch=${batch}:group=${group}`;
 
   return (
     <div>

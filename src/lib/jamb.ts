@@ -146,6 +146,17 @@ export function storyPathForSubject(slug: string): string | null {
 export const MOCK_SUBJECT_COUNT = 3;
 /** Questions in a full mock: 60 English + 3 x 40. */
 export const MOCK_QUESTION_COUNT = 180;
+/**
+ * How many groups one question set is split into: 7 groups of 60
+ * English / 40 per other subject — 420 English and 280 per other
+ * subject per set. Each group covers every topic of its subject,
+ * so one group is one complete mock's worth of questions. A
+ * student's mocks cycle through the groups in order (see
+ * groupForMockIndex), and the shuffle still happens inside the
+ * group. Practice-by-subject ignores groups entirely — it still
+ * shuffles the whole bank whenever it opens.
+ */
+export const MOCK_GROUP_COUNT = 7;
 /** A full mock runs for 2 hours. */
 export const MOCK_DURATION_MIN = 120;
 /** Maximum JAMB score: 4 subjects x 100. */
@@ -183,8 +194,14 @@ export function paywallReached(answeredCount: number, subscribed: boolean): bool
  * its own, so the URL is served straight from its source for now).
  * A question without one renders exactly as before: no image, no
  * placeholder, nothing image-related at all (see
- * src/components/QuestionImage.tsx). `topic` must match a NERDC
- * syllabus topic for the subject — or, for the practice-only
+ * src/components/QuestionImage.tsx). `group` is optional too:
+ * which of the set's 7 groups this question belongs to (1–7).
+ * Each group covers every topic of its subject, so one group is
+ * one mock's worth of questions (60 English, 40 per other
+ * subject). A question without a group belongs to no group — a
+ * bank with no groups at all behaves exactly as before, the mock
+ * drawing from the whole set (see pickMockSectionQuestions).
+ * `topic` must match a NERDC syllabus topic for the subject — or, for the practice-only
  * novel subject, a chapter title of "The Lekki Headmaster".
  */
 export interface PracticeQuestion {
@@ -196,6 +213,8 @@ export interface PracticeQuestion {
   explanation?: string;
   /** Source URL of the diagram/map/notation for this question, when it has one. */
   image?: string;
+  /** Which of the set's 7 groups this question belongs to (1–7), when the bank is grouped. */
+  group?: number;
 }
 
 /** A question inside an assembled exam, tagged with its subject. */
@@ -386,6 +405,14 @@ export function validateQuestion(q: PracticeQuestion, file: string): void {
   if (q.image !== undefined && typeof q.image !== "string") {
     throw new Error(`${file} (${q.id}): the image must be a URL string.`);
   }
+  if (
+    q.group !== undefined &&
+    (!Number.isInteger(q.group) || q.group < 1 || q.group > MOCK_GROUP_COUNT)
+  ) {
+    throw new Error(
+      `${file} (${q.id}): the group must be a whole number from 1 to ${MOCK_GROUP_COUNT}.`,
+    );
+  }
 }
 
 /** Validate a whole subject file: every question, and no duplicate ids. */
@@ -527,10 +554,75 @@ export function pickBalancedQuestions(
 }
 
 /**
+ * Which group a student's next mock draws from, from how many
+ * mocks they have already finished (0-based): the 1st mock uses
+ * group 1, the 2nd group 2, … the 7th group 7, the 8th group 1
+ * again, and so on — the groups cycle without end. Pure, so the
+ * rule is testable without a database; see getMockGroup in
+ * ./subscription for the count behind it (one finished mock per
+ * Attempt row with mode "mock").
+ */
+export function groupForMockIndex(mockIndex: number): number {
+  const index = Math.max(0, Math.floor(mockIndex));
+  return (index % MOCK_GROUP_COUNT) + 1;
+}
+
+/**
+ * The questions of one group from a set's bank. A question
+ * belongs to a group only when its `group` field says so —
+ * questions without one belong to no group. Returns an empty
+ * list when the bank carries no groups at all (the bank predates
+ * groups), which is what makes the fallback in
+ * pickMockSectionQuestions work.
+ */
+export function questionsInGroup(bank: PracticeQuestion[], group: number): PracticeQuestion[] {
+  return bank.filter((q) => q.group === group);
+}
+
+/**
+ * Pick `count` questions for one subject of a mock, from the
+ * student's group when the bank has it — otherwise from the whole
+ * set, exactly as before. The draw inside the group is the same
+ * topic-balanced draw with the topic-order shuffle as the
+ * whole-set draw, so every topic is still covered in every group.
+ *
+ * A mock must never fail or come up short because a group is
+ * missing: when the bank carries no groups at all, when the
+ * student's group does not exist in it, or when the group holds
+ * fewer questions than the mock needs, the whole-set draw is used
+ * instead. A `group` outside 1..7 — or no group at all — is
+ * treated the same way. Throws when the bank itself is too small,
+ * exactly like pickBalancedQuestions.
+ */
+export function pickMockSectionQuestions(
+  bank: PracticeQuestion[],
+  count: number,
+  group: number | undefined,
+  shuffle: boolean,
+  random: () => number = Math.random,
+): PracticeQuestion[] {
+  if (
+    group !== undefined &&
+    Number.isInteger(group) &&
+    group >= 1 &&
+    group <= MOCK_GROUP_COUNT
+  ) {
+    const grouped = questionsInGroup(bank, group);
+    if (grouped.length >= count) {
+      return pickBalancedQuestions(grouped, count, shuffle, random);
+    }
+  }
+  return pickBalancedQuestions(bank, count, shuffle, random);
+}
+
+/**
  * Assemble a full mock: English (60) + each chosen subject (40),
  * 180 questions in subject order — English first, then the three
  * chosen subjects in the order picked. `banks` maps each subject
- * slug to its loaded question bank. Throws when the choice is not
+ * slug to its loaded question bank. `group` is the student's mock
+ * group (see groupForMockIndex): each subject is drawn from that
+ * group when the bank has it, falling back to the whole set when
+ * it does not (see pickMockSectionQuestions). Throws when the choice is not
  * exactly 3 subjects other than English, or a bank is too small.
  */
 export function assembleMock(
@@ -538,6 +630,7 @@ export function assembleMock(
   banks: Record<string, PracticeQuestion[]>,
   shuffle: boolean,
   random: () => number = Math.random,
+  group?: number,
 ): AssembledExam {
   if (chosen.length !== MOCK_SUBJECT_COUNT) {
     throw new Error(`A JAMB mock needs exactly ${MOCK_SUBJECT_COUNT} subjects besides English.`);
@@ -560,10 +653,12 @@ export function assembleMock(
     const bank = banks[slug];
     if (!subject) throw new Error(`Unknown subject: ${slug}.`);
     if (!bank) throw new Error(`No question bank loaded for ${subject.name}.`);
-    const questions = pickBalancedQuestions(bank, subject.mockCount, shuffle, random).map((q) => ({
-      ...q,
-      subject: slug,
-    }));
+    const questions = pickMockSectionQuestions(bank, subject.mockCount, group, shuffle, random).map(
+      (q) => ({
+        ...q,
+        subject: slug,
+      }),
+    );
     return { subject: slug, questions };
   });
   return {
@@ -581,13 +676,17 @@ export function assembleMock(
  * being filled this is a short mock, clearly labelled with its
  * question count; once every bank reaches its mock count it is the
  * full 180-question mock, with no code change — scoring scales per
- * subject whatever the count (see scoreSubject).
+ * subject whatever the count (see scoreSubject). `group` is the
+ * student's mock group (see groupForMockIndex): each subject is
+ * drawn from that group when the bank has it, falling back to the
+ * whole set when it does not (see pickMockSectionQuestions).
  */
 export function assembleMockAvailable(
   chosen: SubjectSlug[],
   banks: Record<string, PracticeQuestion[]>,
   shuffle: boolean,
   random: () => number = Math.random,
+  group?: number,
 ): AssembledExam {
   if (chosen.length !== MOCK_SUBJECT_COUNT) {
     throw new Error(`A JAMB mock needs exactly ${MOCK_SUBJECT_COUNT} subjects besides English.`);
@@ -611,7 +710,7 @@ export function assembleMockAvailable(
     if (!subject) throw new Error(`Unknown subject: ${slug}.`);
     if (!bank || bank.length === 0) throw new Error(`No question bank loaded for ${subject.name}.`);
     const count = Math.min(subject.mockCount, bank.length);
-    const questions = pickBalancedQuestions(bank, count, shuffle, random).map((q) => ({
+    const questions = pickMockSectionQuestions(bank, count, group, shuffle, random).map((q) => ({
       ...q,
       subject: slug,
     }));

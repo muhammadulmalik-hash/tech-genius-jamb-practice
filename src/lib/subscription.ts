@@ -22,6 +22,7 @@
 import { prisma } from "./prisma";
 import { getMonthlyPriceKobo, SUBSCRIPTION_DAYS } from "./pricing";
 import { QUESTION_BATCH_COUNT } from "./questions";
+import { groupForMockIndex } from "./jamb";
 import type { PaystackVerifyResult } from "./paystack";
 
 export type ActiveSubscription = {
@@ -96,6 +97,30 @@ export async function getQuestionBatch(userId: string): Promise<number> {
     select: { startsAt: true },
   });
   return questionBatchFor(first?.startsAt ?? null);
+}
+
+/**
+ * How many mocks a student has finished: one Attempt row with
+ * mode "mock" per finished mock (see POST /api/attempts — a mock
+ * that is started but never submitted creates no row, so the
+ * student retries the same group when they come back). Without a
+ * database the count is 0, so the first group.
+ */
+export async function getCompletedMockCount(userId: string): Promise<number> {
+  if (!prisma) return 0;
+  return prisma.attempt.count({ where: { userId, mode: "mock" } });
+}
+
+/**
+ * Which group of the current set the student's next mock draws
+ * from — 1st mock group 1, 2nd group 2, … 7th group 7, 8th group
+ * 1 again (see groupForMockIndex in ./jamb). The set rotation by
+ * subscription month (getQuestionBatch) is untouched: groups apply
+ * WITHIN the current set, so a student in Set 2 cycles through
+ * Set 2's groups.
+ */
+export async function getMockGroup(userId: string): Promise<number> {
+  return groupForMockIndex(await getCompletedMockCount(userId));
 }
 
 /** The student's most recent subscription, active or expired, for display. */
