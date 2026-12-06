@@ -230,8 +230,8 @@ describe("scoreSubmission", () => {
 describe("buildReview", () => {
   function fakeExam(): AssembledExam {
     const questions = [
-      { id: "eng-1", topic: "T", question: "Q1?", options: ["A", "B", "C", "D"] as [string, string, string, string], answer: 0, explanation: "Why 1.", subject: "english" as const },
-      { id: "eng-2", topic: "T", question: "Q2?", options: ["A", "B", "C", "D"] as [string, string, string, string], answer: 1, explanation: "Why 2.", subject: "english" as const },
+      { id: "eng-1", topic: "T", question: "Q1?", options: ["A", "B", "C", "D"] as [string, string, string, string], answer: 0, explanation: "Why 1.", image: "https://example.com/diagram.png", subject: "english" as const },
+      { id: "eng-2", topic: "T", question: "Q2?", options: ["A", "B", "C", "D"] as [string, string, string, string], answer: 1, explanation: "Why 2.", image: "https://example.com/map.png", subject: "english" as const },
       { id: "mat-1", topic: "T", question: "Q3?", options: ["A", "B", "C", "D"] as [string, string, string, string], answer: 2, subject: "mathematics" as const },
       { id: "mat-2", topic: "T", question: "Q4?", options: ["A", "B", "C", "D"] as [string, string, string, string], answer: 3, explanation: "Why 4.", subject: "mathematics" as const },
     ];
@@ -257,6 +257,23 @@ describe("buildReview", () => {
     // No explanation in the bank means no explanation in the review.
     expect(review[2].explanation).toBeUndefined();
     expect(review.map((e) => e.displayNumber)).toEqual([1, 2, 1, 2]);
+  });
+
+  it("carries the image onto every review entry, locked or not", () => {
+    const exam = fakeExam();
+    // All 4 answered: eng-1 right (locked for a non-subscriber),
+    // the other three wrong (unlocked).
+    const review = buildReview(exam, [0, 0, 0, 0], false);
+    const locked = review.find((e) => e.id === "eng-1");
+    const unlocked = review.find((e) => e.id === "eng-2");
+    // The image is part of the stem, not the answer: it is shown
+    // even on the locked entry, and it gives nothing away.
+    expect(locked?.image).toBe("https://example.com/diagram.png");
+    expect(locked?.correctAnswer).toBeUndefined();
+    expect(unlocked?.image).toBe("https://example.com/map.png");
+    // A question without an image carries no image key at all.
+    expect(review.find((e) => e.id === "mat-1")?.image).toBeUndefined();
+    expect("image" in (review.find((e) => e.id === "mat-1") ?? {})).toBe(false);
   });
 
   it("locks every question outside the free-retry set for a non-subscriber", () => {

@@ -11,6 +11,7 @@ import {
 } from "@/components/ExamRoom";
 import { MISTAKES_STORAGE_KEY, type StoredMistakes } from "@/lib/mistakes";
 import { directionFor } from "@/lib/rtl";
+import QuestionImage from "@/components/QuestionImage";
 import { practiceSubjectBySlug, type ExamQuestion, type ReviewItem } from "@/lib/jamb";
 
 /**
@@ -317,6 +318,7 @@ export default function ResultsPage() {
                       <p className="mt-2 text-[15px] leading-relaxed" dir={directionFor(entry.question)}>
                         {entry.question}
                       </p>
+                      <QuestionImage image={entry.image} />
                       <div className="mt-3 space-y-1.5">
                         {entry.options.map((opt, oi) => {
                           const isChosen = oi === entry.chosen;
@@ -369,6 +371,7 @@ export default function ResultsPage() {
                     <p className="mt-2 text-[15px] leading-relaxed" dir={directionFor(entry.question)}>
                       {entry.question}
                     </p>
+                    <QuestionImage image={entry.image} />
                     <div className="mt-3 space-y-1.5">
                       {entry.options.map((opt, oi) => {
                         const isAnswer = oi === entry.correctAnswer;

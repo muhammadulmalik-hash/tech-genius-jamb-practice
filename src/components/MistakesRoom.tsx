@@ -5,6 +5,7 @@ import Link from "next/link";
 import { directionFor } from "@/lib/rtl";
 import { MISTAKES_STORAGE_KEY, type StoredMistakes } from "@/lib/mistakes";
 import { practiceSubjectBySlug } from "@/lib/jamb";
+import QuestionImage from "@/components/QuestionImage";
 
 /**
  * Retry your mistakes — a review room, not a new attempt.
@@ -130,6 +131,7 @@ export default function MistakesRoom() {
         <p className="text-[15px] leading-relaxed" dir={directionFor(q.question)}>
           {q.question}
         </p>
+        <QuestionImage image={q.image} />
         <div className="mt-4 space-y-2">
           {q.options.map((opt, oi) => {
             const isAnswer = oi === q.answer;

@@ -287,6 +287,16 @@ describe("validateQuestion", () => {
     expect(() => validateQuestion(q, "x.json")).not.toThrow();
   });
 
+  it("accepts a question with an image URL", () => {
+    const q = { ...makeQuestion("x-1"), image: "https://example.com/diagram.png" };
+    expect(() => validateQuestion(q, "x.json")).not.toThrow();
+  });
+
+  it("rejects a non-string image value", () => {
+    const q = { ...makeQuestion("x-1"), image: 42 as unknown as string };
+    expect(() => validateQuestion(q, "x.json")).toThrow("image must be a URL string");
+  });
+
   it("rejects fewer than four options", () => {
     const q = { ...makeQuestion("x-1"), options: ["A", "B", "C"] as unknown as [string, string, string, string] };
     expect(() => validateQuestion(q, "x.json")).toThrow("four options");
@@ -726,6 +736,19 @@ describe("toClientExam", () => {
       options: ["A", "B", "C", "D"],
       subject: "english",
     });
+  });
+
+  it("carries an image URL to the browser when the question has one, and nothing when it doesn't", () => {
+    const exam = fakeExam();
+    exam.questions[0].image = "https://example.com/diagram.png";
+    exam.sections[0].questions[0].image = "https://example.com/diagram.png";
+    const client = toClientExam(exam);
+    expect(client.questions[0].image).toBe("https://example.com/diagram.png");
+    expect(client.sections[0].questions[0].image).toBe("https://example.com/diagram.png");
+    // The rest carry no image key at all — a question without an
+    // image carries nothing image-related to the browser.
+    expect(client.questions[1].image).toBeUndefined();
+    expect("image" in client.questions[1]).toBe(false);
   });
 
   it("does not mutate the original exam", () => {

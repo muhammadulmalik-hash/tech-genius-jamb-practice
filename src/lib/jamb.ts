@@ -177,7 +177,13 @@ export function paywallReached(answeredCount: number, subscribed: boolean): bool
  *
  * `answer` is the 0-based index of the correct option.
  * `explanation` is optional but encouraged — it is shown when the
- * student reviews their answers. `topic` must match a NERDC
+ * student reviews their answers. `image` is optional too: a source
+ * URL for a diagram, map or notation the question depends on
+ * (real past questions often do — the bank has no image field of
+ * its own, so the URL is served straight from its source for now).
+ * A question without one renders exactly as before: no image, no
+ * placeholder, nothing image-related at all (see
+ * src/components/QuestionImage.tsx). `topic` must match a NERDC
  * syllabus topic for the subject — or, for the practice-only
  * novel subject, a chapter title of "The Lekki Headmaster".
  */
@@ -188,6 +194,8 @@ export interface PracticeQuestion {
   options: [string, string, string, string];
   answer: number;
   explanation?: string;
+  /** Source URL of the diagram/map/notation for this question, when it has one. */
+  image?: string;
 }
 
 /** A question inside an assembled exam, tagged with its subject. */
@@ -213,7 +221,8 @@ export interface AssembledExam {
 
 /**
  * A question as the browser is allowed to see it: everything the
- * student needs to answer — id, topic, text, options, subject —
+ * student needs to answer — id, topic, text, options, subject,
+ * and the image when the question has one —
  * and NOTHING that gives the answer away. There is no `answer`
  * and no `explanation` here, on purpose: the full question (with
  * its correct option) is assembled server-side and the answer key
@@ -229,6 +238,8 @@ export interface ClientQuestion {
   question: string;
   options: [string, string, string, string];
   subject: SubjectSlug;
+  /** Source URL of the diagram/map/notation for this question, when it has one. */
+  image?: string;
 }
 
 /** One subject's slice of a client-safe exam. */
@@ -264,6 +275,11 @@ export function toClientExam(exam: AssembledExam | ClientExam): ClientExam {
     question: q.question,
     options: q.options,
     subject: q.subject,
+    // The image is part of the question stem, not the answer, so it
+    // travels to the browser when the question has one — and is left
+    // off entirely when it doesn't, so a question without an image
+    // carries nothing image-related at all.
+    ...(q.image !== undefined ? { image: q.image } : {}),
   });
   return {
     mode: exam.mode,
@@ -335,6 +351,8 @@ export interface ReviewItem {
   displayNumber: number;
   /** True when the correct answer is withheld (see above). */
   locked: boolean;
+  /** Source URL of the diagram/map/notation for this question, when it has one. The image is part of the stem, so it is shown even when the entry is locked — it gives nothing away. */
+  image?: string;
   /** Correct option index — present only when not locked. */
   correctAnswer?: number;
   /** Explanation — present only when not locked and the bank has one. */
@@ -364,6 +382,9 @@ export function validateQuestion(q: PracticeQuestion, file: string): void {
   }
   if (q.explanation !== undefined && typeof q.explanation !== "string") {
     throw new Error(`${file} (${q.id}): the explanation must be text.`);
+  }
+  if (q.image !== undefined && typeof q.image !== "string") {
+    throw new Error(`${file} (${q.id}): the image must be a URL string.`);
   }
 }
 
