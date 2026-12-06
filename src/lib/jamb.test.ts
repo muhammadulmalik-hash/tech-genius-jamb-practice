@@ -227,11 +227,21 @@ describe("the real question banks", () => {
     const banks = await loadAllBanks(2);
     const mock = assembleMock(["mathematics", "geography", "statistics"], banks, false);
     expect(mock.questions).toHaveLength(180);
-    // Every question in the mock comes from the batch-2 files.
-    expect(mock.questions.every((q) => q.id.includes("-b2-"))).toBe(true);
+    // Every question in the mock comes from the batch-2 files:
+    // its text appears in the batch-2 bank for its subject. Ids
+    // are not the check — the real past questions keep source ids
+    // that repeat across sets, while the texts never do.
+    const textsBySubject = new Map(
+      Object.entries(banks).map(([slug, bank]) => [slug, new Set(bank.map((q) => q.question))]),
+    );
+    expect(mock.questions.every((q) => textsBySubject.get(q.subject)?.has(q.question))).toBe(
+      true,
+    );
     const practice = assemblePractice("physics", banks.physics, { count: 40 });
     expect(practice.questions).toHaveLength(40);
-    expect(practice.questions.every((q) => q.id.includes("-b2-"))).toBe(true);
+    expect(
+      practice.questions.every((q) => banks.physics.some((bq) => bq.question === q.question)),
+    ).toBe(true);
   });
 
   it("loads the Lekki Headmaster bank: 100 questions across all 12 chapters", async () => {

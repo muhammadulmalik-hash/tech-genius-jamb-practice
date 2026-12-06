@@ -91,13 +91,13 @@ describe("question sets (batches)", () => {
     for (const slug of withSecondSet.slice(1)) {
       expect(banks[slug].length).toBe(280);
     }
-    // Every batch-2 id carries the -b2- marker, and no batch-2
-    // question is a batch-1 question.
+    // Batch 2 is a fresh set: no batch-2 question text appears in
+    // batch 1. Ids are NOT the freshness check any more — the real
+    // past questions keep their source ids, and the same id scheme
+    // is reused across sets (e.g. geo-001 exists in both sets as a
+    // different question), so only the texts prove freshness.
     const batch1 = await loadAllBanks(1);
     for (const slug of withSecondSet) {
-      const ids2 = new Set(banks[slug].map((q) => q.id));
-      expect([...ids2].every((id) => id.includes("-b2-"))).toBe(true);
-      for (const q of batch1[slug]) expect(ids2.has(q.id)).toBe(false);
       const texts2 = new Set(banks[slug].map((q) => q.question));
       for (const q of batch1[slug]) expect(texts2.has(q.question)).toBe(false);
     }
