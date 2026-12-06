@@ -446,6 +446,18 @@ export function pickBalancedQuestions(
     else byTopic.set(q.topic, [q]);
   }
   const topics = [...byTopic.keys()];
+  // Shuffle the topic order before allocating, so the topics that
+  // get the extra question — and the topics that get nothing when
+  // there are more topics than questions — change from mock to mock
+  // instead of always being the same ones. Only when shuffling: the
+  // unshuffled path stays in bank order, so its allocation is
+  // deterministic.
+  if (shuffle) {
+    for (let i = topics.length - 1; i > 0; i -= 1) {
+      const j = Math.floor(random() * (i + 1));
+      [topics[i], topics[j]] = [topics[j], topics[i]];
+    }
+  }
   const topicCount = topics.length;
   // Even allocation: floor(count / T) each, one extra for the first
   // (count % T) topics.

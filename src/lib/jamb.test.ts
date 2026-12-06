@@ -441,6 +441,31 @@ describe("pickBalancedQuestions", () => {
     expect(other.map((q) => q.id)).not.toEqual(first.map((q) => q.id));
   });
 
+  it("rotates which topics are skipped when there are more topics than questions", () => {
+    // 5 topics, 3 questions: two topics get nothing in every mock.
+    // Without shuffling, the skipped ones are always the last two
+    // (D and E). With a shuffle, the topic order — and so which
+    // topics are skipped — changes: a random that always returns 0
+    // moves A to the back, so B, C and D are picked and A and E sit out.
+    const bank = makeTopicBank("q", [
+      ["A", 10],
+      ["B", 10],
+      ["C", 10],
+      ["D", 10],
+      ["E", 10],
+    ]);
+    const unshuffled = pickBalancedQuestions(bank, 3, false);
+    expect(new Set(unshuffled.map((q) => q.topic))).toEqual(new Set(["A", "B", "C"]));
+    const shuffled = pickBalancedQuestions(bank, 3, true, () => 0);
+    expect(shuffled).toHaveLength(3);
+    expect(new Set(shuffled.map((q) => q.topic))).toEqual(new Set(["B", "C", "D"]));
+    // Every topic still gets at most one question: no topic is
+    // favoured, the skipped ones just rotate.
+    for (const topic of ["B", "C", "D"]) {
+      expect(shuffled.filter((q) => q.topic === topic)).toHaveLength(1);
+    }
+  });
+
   it("throws when the bank is too small", () => {
     expect(() => pickBalancedQuestions(makeTopicBank("q", [["A", 2]]), 5, false)).toThrow(
       "are needed",
