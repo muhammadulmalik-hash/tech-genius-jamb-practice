@@ -1,0 +1,260 @@
+import { beforeEach, describe, expect, it, vi } from "vitest";
+import {
+  getExamPin,
+  getOrCreateExamPin,
+  getPinnedQuestion,
+  pinFromExam,
+  pinFromRow,
+  pinToShell,
+  EXAM_SESSION_TTL_MS,
+  type ExamPin,
+} from "./examSession";
+import {
+  assembleMockAvailable,
+  assemblePractice,
+  type AssembledExam,
+  type SubjectSlug,
+} from "./jamb";
+import { loadAllBanks, loadQuestionBank } from "./questions";
+
+const mocks = vi.hoisted(() => ({
+  findUnique: vi.fn(),
+  create: vi.fn(),
+}));
+
+vi.mock("@/lib/prisma", () => ({
+  prisma: { examSession: { findUnique: mocks.findUnique, create: mocks.create } },
+}));
+
+function fixedRandom(): () => number {
+  let n = 0;
+  const seq = [0.11, 0.73, 0.29, 0.58, 0.94, 0.37, 0.62, 0.05, 0.81, 0.44];
+  return () => seq[n++ % seq.length];
+}
+
+function makeExam(): AssembledExam {
+  const q = (id: string, subject: SubjectSlug) => ({
+    id,
+    topic: "Topic",
+    question: `Question ${id}?`,
+    options: ["A", "B", "C", "D"] as [string, string, string, string],
+    answer: 0,
+    subject,
+  });
+  return {
+    mode: "mock",
+    title: "JAMB Mock Exam",
+    durationMin: 120,
+    sections: [
+      { subject: "english", questions: [q("eng-1", "english"), q("eng-2", "english")] },
+      { subject: "physics", questions: [q("phy-1", "physics")] },
+    ],
+    questions: [q("eng-1", "english"), q("eng-2", "english"), q("phy-1", "physics")],
+  };
+}
+
+function rowFromPin(pin: ExamPin) {
+  return {
+    userId: pin.userId,
+    sessionKey: pin.sessionKey,
+    mode: pin.mode,
+    title: pin.title,
+    durationMin: pin.durationMin,
+    subjects: pin.subjects,
+    sections: pin.sections,
+    batch: pin.batch,
+    expiresAt: pin.expiresAt,
+  };
+}
+
+const NOW = new Date("2026-12-07T12:00:00Z");
+
+beforeEach(() => {
+  mocks.findUnique.mockClear();
+  mocks.create.mockClear();
+  mocks.findUnique.mockResolvedValue(null);
+  mocks.create.mockResolvedValue({ id: "pin-1" });
+});
+
+describe("pinFromExam", () => {
+  it("records the batch and the exact ordered ids — nothing else", () => {
+    const exam = makeExam();
+    const pin = pinFromExam("user-1", "mock:english,physics:shuffle=1:batch=2:group=3", exam, 2, NOW);
+    expect(pin.batch).toBe(2);
+    expect(pin.mode).toBe("mock");
+    expect(pin.subjects).toEqual(["english", "physics"]);
+    expect(pin.sections).toEqual([
+      { subject: "english", questionIds: ["eng-1", "eng-2"] },
+      { subject: "physics", questionIds: ["phy-1"] },
+    ]);
+    expect(pin.expiresAt.getTime()).toBe(NOW.getTime() + EXAM_SESSION_TTL_MS);
+    // The pin holds ids only — no stem, no option, no answer.
+    expect(JSON.stringify(pin)).not.toContain("Question eng-1?");
+    expect(JSON.stringify(pin)).not.toContain("answer");
+  });
+
+  it("turns into a shell with the same ids in the same order", () => {
+    const pin = pinFromExam("user-1", "k", makeExam(), 1, NOW);
+    expect(pinToShell(pin).questionIds).toEqual(["eng-1", "eng-2", "phy-1"]);
+  });
+});
+
+describe("pinFromRow", () => {
+  it("reads a stored pin back", () => {
+    const pin = pinFromExam("user-1", "k", makeExam(), 2, NOW);
+    expect(pinFromRow(rowFromPin(pin), NOW)).toEqual(pin);
+  });
+
+  it("rejects an expired pin", () => {
+    const pin = pinFromExam("user-1", "k", makeExam(), 1, NOW);
+    const expired = { ...rowFromPin(pin), expiresAt: new Date(NOW.getTime() - 1000) };
+    expect(pinFromRow(expired, NOW)).toBeNull();
+  });
+
+  it("rejects a row whose subjects do not match its sections", () => {
+    const pin = pinFromExam("user-1", "k", makeExam(), 1, NOW);
+    const wrong = { ...rowFromPin(pin), subjects: ["physics", "english"] };
+    expect(pinFromRow(wrong, NOW)).toBeNull();
+  });
+
+  it("rejects a row with a duplicated id or a bad batch", () => {
+    const pin = pinFromExam("user-1", "k", makeExam(), 1, NOW);
+    const dup = {
+      ...rowFromPin(pin),
+      sections: [
+        { subject: "english", questionIds: ["eng-1", "eng-1"] },
+        { subject: "physics", questionIds: ["phy-1"] },
+      ],
+    };
+    expect(pinFromRow(dup, NOW)).toBeNull();
+    expect(pinFromRow({ ...rowFromPin(pin), batch: 0 }, NOW)).toBeNull();
+  });
+});
+
+describe("getOrCreateExamPin — the pin, not a re-assembly", () => {
+  it("creates and stores the pin on the first visit", async () => {
+    const exam = makeExam();
+    const pin = await getOrCreateExamPin("user-1", "k", exam, 2, NOW);
+    expect(mocks.create).toHaveBeenCalledTimes(1);
+    const data = mocks.create.mock.calls[0][0].data as Record<string, unknown>;
+    expect(data.userId).toBe("user-1");
+    expect(data.sessionKey).toBe("k");
+    expect(data.batch).toBe(2);
+    expect(data.sections).toEqual([
+      { subject: "english", questionIds: ["eng-1", "eng-2"] },
+      { subject: "physics", questionIds: ["phy-1"] },
+    ]);
+    expect(pin.batch).toBe(2);
+    expect(pinToShell(pin).questionIds).toEqual(["eng-1", "eng-2", "phy-1"]);
+  });
+
+  it("reuses the stored pin on a later visit, even when the assembly would draw differently", async () => {
+    const first = makeExam();
+    const stored = pinFromExam("user-1", "k", first, 2, NOW);
+    mocks.findUnique.mockResolvedValue(rowFromPin(stored));
+    // A different exam — different order, different ids — for
+    // the same test: the pin must win, so the student gets the
+    // first exam back, not a fresh draw.
+    const second = makeExam();
+    second.sections[0].questions = second.sections[0].questions.slice().reverse();
+    second.questions = [second.questions[1], second.questions[0], second.questions[2]];
+    const pin = await getOrCreateExamPin("user-1", "k", second, 2, NOW);
+    expect(mocks.create).not.toHaveBeenCalled();
+    expect(pinToShell(pin).questionIds).toEqual(["eng-1", "eng-2", "phy-1"]);
+    expect(pin.batch).toBe(2);
+  });
+
+  it("pins a fresh exam when the stored pin has expired", async () => {
+    const stored = pinFromExam("user-1", "k", makeExam(), 1, NOW);
+    mocks.findUnique.mockResolvedValue({
+      ...rowFromPin(stored),
+      expiresAt: new Date(NOW.getTime() - 1000),
+    });
+    const pin = await getOrCreateExamPin("user-1", "k", makeExam(), 1, NOW);
+    expect(mocks.create).toHaveBeenCalledTimes(1);
+    expect(pin.expiresAt.getTime()).toBe(NOW.getTime() + EXAM_SESSION_TTL_MS);
+  });
+
+  it("two visits racing to pin the same test both get the one row that lands first", async () => {
+    const stored = pinFromExam("user-1", "k", makeExam(), 1, NOW);
+    const p2002 = Object.assign(new Error("Unique constraint failed"), { code: "P2002" });
+    mocks.create.mockRejectedValueOnce(p2002);
+    mocks.findUnique
+      .mockResolvedValueOnce(null)
+      .mockResolvedValueOnce(rowFromPin(stored));
+    const pin = await getOrCreateExamPin("user-1", "k", makeExam(), 1, NOW);
+    expect(pinToShell(pin).questionIds).toEqual(["eng-1", "eng-2", "phy-1"]);
+  });
+});
+
+describe("getExamPin", () => {
+  it("returns null when nothing is pinned", async () => {
+    expect(await getExamPin("user-1", "missing", NOW)).toBeNull();
+    expect(mocks.findUnique).toHaveBeenCalledWith({
+      where: { userId_sessionKey: { userId: "user-1", sessionKey: "missing" } },
+    });
+  });
+});
+
+describe("getPinnedQuestion", () => {
+  it("serves the question at an index of the pinned exam, and nothing outside it", async () => {
+    const stored = pinFromExam("user-1", "k", makeExam(), 2, NOW);
+    mocks.findUnique.mockResolvedValue(rowFromPin(stored));
+    expect(await getPinnedQuestion("user-1", "k", 0, NOW)).toEqual({
+      id: "eng-1",
+      subject: "english",
+      batch: 2,
+      mode: "mock",
+      title: "JAMB Mock Exam",
+      durationMin: 120,
+    });
+    expect(await getPinnedQuestion("user-1", "k", 2, NOW)).toMatchObject({
+      id: "phy-1",
+      subject: "physics",
+    });
+    // Outside the exam: the third question is the last one.
+    expect(await getPinnedQuestion("user-1", "k", 3, NOW)).toBeNull();
+    expect(await getPinnedQuestion("user-1", "k", -1, NOW)).toBeNull();
+    expect(await getPinnedQuestion("user-1", "k", 1.5, NOW)).toBeNull();
+  });
+
+  it("returns null when there is no pin at all", async () => {
+    expect(await getPinnedQuestion("user-1", "k", 0, NOW)).toBeNull();
+  });
+});
+
+describe("pinning a real mock and a real practice session", () => {
+  it("a mock keeps the same batch, group and shuffled order across fetches", async () => {
+    const banks = await loadAllBanks(2);
+    const exam = assembleMockAvailable(
+      ["mathematics", "physics", "chemistry"],
+      banks,
+      true,
+      fixedRandom(),
+      5,
+    );
+    const pin = pinFromExam("user-1", "mock:english,mathematics,physics,chemistry:shuffle=1:batch=2:group=5", exam, 2, NOW);
+    // Batch 2, group 5: every pinned id is a batch-2 question
+    // from group 5 — the pin records the draw, it does not
+    // re-draw it.
+    const byId = new Map<string, { group?: number }>();
+    for (const slug of ["english", "mathematics", "physics", "chemistry"] as const) {
+      for (const q of banks[slug]) byId.set(q.id, q);
+    }
+    for (const id of pinToShell(pin).questionIds) {
+      expect(byId.get(id)?.group).toBe(5);
+    }
+    expect(pinToShell(pin).questionIds).toEqual(exam.questions.map((q) => q.id));
+    expect(pinToShell(pin).questionIds).toHaveLength(180);
+  });
+
+  it("a practice session keeps the same batch and shuffled order across fetches", async () => {
+    const bank = await loadQuestionBank("chemistry", 2);
+    const exam = assemblePractice("chemistry", bank, { count: 40, shuffle: true }, fixedRandom());
+    const pin = pinFromExam("user-1", "practice:chemistry:count=40:timed=0:shuffle=1:batch=2", exam, 2, NOW);
+    const ids = new Set(bank.map((q) => q.id));
+    expect(pinToShell(pin).questionIds).toHaveLength(40);
+    expect(pinToShell(pin).questionIds.every((id) => ids.has(id))).toBe(true);
+    expect(pinToShell(pin).questionIds).toEqual(exam.questions.map((q) => q.id));
+  });
+});

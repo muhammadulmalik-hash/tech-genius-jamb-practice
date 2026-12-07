@@ -49,6 +49,7 @@ model User {
   subscriptions     Subscription[]
   payments          Payment[]
   attempts          Attempt[]
+  examSessions      ExamSession[]
   verificationTokens VerificationToken[]
   passwordResets    PasswordReset[]
   googleAppHandoffTokens GoogleAppHandoffToken[]
@@ -130,6 +131,45 @@ model Attempt {
   user User @relation(fields: [userId], references: [id], onDelete: Cascade)
 
   @@index([userId, createdAt])
+}
+
+/// One pinned exam: the exact questions for one student's one
+/// test, recorded when the test first starts — the question ids
+/// in the order the assembly produced them, per subject section,
+/// with the batch (question set) they came from. The mock and
+/// practice pages assemble the exam once, with the existing
+/// batch rotation, group cycling and shuffle, and pin it here;
+/// the exam room then fetches each question's stem from the
+/// server by index into this pin (see src/lib/examSession.ts
+/// and GET /api/exam-questions), instead of receiving all 180
+/// (or 280) stems in the page. One row per (student, session):
+/// a later visit to the same test reuses the pin, so the student
+/// always gets the same batch, the same group and the same
+/// shuffled order — never a fresh draw. Rows expire 30 days
+/// after the test starts (the length of one subscription month
+/// and one sign-in session); an expired pin is treated as no
+/// pin, so the next visit pins a fresh exam.
+model ExamSession {
+  id          String   @id @default(cuid())
+  userId      String
+  sessionKey  String
+  mode        String
+  title       String
+  durationMin Int?
+  subjects    String[]
+  /// Per-section ordered question ids:
+  /// [{ subject: "english", questionIds: ["eng-1", ...] }, ...]
+  /// — ids only, never stems, answers or explanations.
+  sections    Json
+  /// The question set (batch) the exam was assembled from.
+  batch       Int
+  createdAt   DateTime @default(now())
+  expiresAt   DateTime
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, sessionKey])
+  @@index([expiresAt])
 }
 
 /// One 6-digit email verification code, sent at sign-up (see

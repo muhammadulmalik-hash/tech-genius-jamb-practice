@@ -11,10 +11,12 @@ import {
   questionNavigator,
   practiceSubjectBySlug,
   type ClientExam,
+  type ClientQuestion,
   type ExamResult,
   type ReviewItem,
   type ScoreSubmission,
 } from "@/lib/jamb";
+import type { ExamShell } from "@/lib/examDelivery";
 import {
   clearInProgress,
   loadInProgress,
@@ -116,9 +118,21 @@ type Stage = "ready" | "taking" | "paywall";
  *   request, so if the page dies before the score comes back the
  *   results page can re-score it from there (without saving
  *   again) instead of losing the attempt.
- * - The exam the room works with is client-safe: questions
- *   without answers (see toClientExam). Nothing in this room
- *   ever reads a correct answer — there is none to read.
+ * - The exam the room works with is the exam SHELL: the mode,
+ *   title, timing, and — per subject — the question ids, in exam
+ *   order (see src/lib/examDelivery). No stems reach the browser
+ *   at page load: each stem is fetched one at a time from
+ *   GET /api/exam-questions, by its index into the pinned exam
+ *   on the server, only when the student opens that question.
+ *   The browser holds the stems the student has actually opened
+ *   — never the whole mock or the whole practice subject at
+ *   once. Nothing in this room ever reads a correct answer —
+ *   there is none to read: the stems arrive without answers
+ *   (see toClientExam), and the score is computed server-side.
+ * - A saved session from before this delivery change still
+ *   holds the full client-safe exam, and still resumes exactly
+ *   as before — its questions are already in the save, so no
+ *   fetch is needed for them (see src/lib/inProgress).
  * - `subscribed`: whether the student has an active subscription.
  *   Without one, the first 10 answers are free; on the 10th answer
  *   the test pauses at the paywall and the student must subscribe
@@ -126,7 +140,8 @@ type Stage = "ready" | "taking" | "paywall";
  *   they gave, so the session is saved and shows in their account
  *   like any paid session. A subscriber is never stopped.
  * - `sessionKey`: the identity of this test (subjects, timing,
- *   shuffle). The in-progress session — the assembled exam, the
+ *   shuffle). The in-progress session — the exam shell (or the
+ *   assembled exam, on saves from before the delivery fix), the
  *   answers, the order, the position and the start time — is saved
  *   to sessionStorage under it, so a student who leaves to pay and
  *   comes back resumes THIS test from where they stopped, with no
@@ -141,7 +156,7 @@ type Stage = "ready" | "taking" | "paywall";
  * - `priceNgn`: the monthly price, shown only on the paywall.
  */
 export default function ExamRoom({
-  exam,
+  shell,
   shuffle,
   autoSubmitOnLeave,
   persist,
@@ -149,7 +164,7 @@ export default function ExamRoom({
   sessionKey,
   priceNgn,
 }: {
-  exam: ClientExam;
+  shell: ExamShell;
   shuffle: boolean;
   autoSubmitOnLeave: boolean;
   persist?: boolean;
@@ -180,10 +195,41 @@ export default function ExamRoom({
   // student can hide it to get it out of the way.
   const [navOpen, setNavOpen] = useState(true);
   const [secondsLeft, setSecondsLeft] = useState(0);
-  // The exam actually being taken: the saved one when resuming a
-  // session, otherwise the freshly assembled exam from the page.
+  // The exam actually being taken, on a resume from before the
+  // delivery fix: that save still holds the full client-safe
+  // exam, so its questions are already here and nothing is
+  // fetched for them. New saves hold only the shell — the page
+  // prop below is the exam then, and each stem is fetched as
+  // the student opens its question (see the fetch effect).
   const [restoredExam, setRestoredExam] = useState<ClientExam | null>(null);
-  const effectiveExam = restoredExam ?? exam;
+  // The sections of the test being taken — subject and length —
+  // from the restored exam on a legacy resume, otherwise from
+  // the shell. Everything below (ranges, counts, the submit)
+  // reads these, never a question stem.
+  const sectionDefs = restoredExam
+    ? restoredExam.sections.map((s) => ({ subject: s.subject, length: s.questions.length }))
+    : shell.sections.map((s) => ({ subject: s.subject, length: s.questionIds.length }));
+  const totalQuestions = sectionDefs.reduce((sum, s) => sum + s.length, 0);
+  const examMode = restoredExam?.mode ?? shell.mode;
+  const examTitle = restoredExam?.title ?? shell.title;
+  const examDurationMin = restoredExam?.durationMin ?? shell.durationMin;
+  const examQuestionIds = restoredExam
+    ? restoredExam.questions.map((q) => q.id)
+    : shell.questionIds;
+  const examSubjects = sectionDefs.map((s) => s.subject);
+  // The stems fetched so far, by assembled question index: only
+  // the questions the student has actually opened. A question
+  // is fetched once and kept for the rest of the attempt, so
+  // going back to it never refetches — but nothing the student
+  // has not opened is ever in here.
+  const [loaded, setLoaded] = useState<Map<number, ClientQuestion>>(new Map());
+  // The fetch for the question on screen failed (the test is
+  // gone from the server, or the network dropped). The student
+  // can retry it — nothing else about the attempt is lost.
+  const [loadError, setLoadError] = useState<string | null>(null);
+  // Bumped by the retry button so the fetch effect runs again
+  // for the same question.
+  const [fetchAttempt, setFetchAttempt] = useState(0);
   // False until the first client-side check for a saved session has
   // run — the room shows a loading note until then, so a resumed
   // test never flashes the wrong ready screen first.
@@ -196,7 +242,18 @@ export default function ExamRoom({
   const submitterRef = useRef(createSubmitOnce());
   const questionRef = useRef<HTMLDivElement | null>(null);
   const answersRef = useRef<(number | null)[]>([]);
-  const examRef = useRef<ClientExam | null>(null);
+  // The test identity finish() needs — mode, title, timing, the
+  // question ids in exam order and the subjects — mirrored for
+  // finish(): the values are props and state, and finish runs
+  // from timers and leave handlers outside a render, so it reads
+  // the ref, not the render.
+  const examMetaRef = useRef<{
+    mode: "mock" | "practice";
+    title: string;
+    durationMin: number | null;
+    questionIds: string[];
+    subjects: typeof examSubjects;
+  } | null>(null);
   // The display order, mirrored for finish(): the order is state,
   // and finish runs from timers and leave handlers outside a
   // render, so it reads the ref, not the state.
@@ -218,8 +275,14 @@ export default function ExamRoom({
   }, [order]);
 
   useEffect(() => {
-    examRef.current = effectiveExam;
-  }, [effectiveExam]);
+    examMetaRef.current = {
+      mode: examMode,
+      title: examTitle,
+      durationMin: examDurationMin,
+      questionIds: examQuestionIds,
+      subjects: examSubjects,
+    };
+  }, [examMode, examTitle, examDurationMin, examQuestionIds, examSubjects]);
 
   useEffect(() => {
     paywallRef.current = stage === "paywall";
@@ -260,7 +323,25 @@ export default function ExamRoom({
     }
     const saved = loadInProgress(sessionStorage, sessionKey);
     if (saved) {
-      setRestoredExam(saved.exam);
+      // A shell save is this test only when its ids are the
+      // ids of the test on this page: the pinned exam is the
+      // same for every visit to this test, so a shell with
+      // different ids is a stale save from an expired pin, not
+      // this test — starting fresh is safer than resuming
+      // answers against the wrong questions. A legacy save
+      // (full exam, from before the delivery fix) resumes
+      // exactly as before: its questions are already in it.
+      const savedShell = saved.shell;
+      if (
+        savedShell &&
+        (savedShell.questionIds.length !== shell.questionIds.length ||
+          savedShell.questionIds.some((id, i) => id !== shell.questionIds[i]))
+      ) {
+        clearInProgress(sessionStorage, sessionKey);
+        setBooted(true);
+        return;
+      }
+      if (saved.exam) setRestoredExam(saved.exam);
       setOrder(saved.order);
       setAnswers(saved.answers);
       setCurrent(saved.current);
@@ -271,10 +352,15 @@ export default function ExamRoom({
       } else {
         // A save from before subjects were locked: resume in the
         // section the student was on.
+        const savedSections = savedShell
+          ? savedShell.sections.map((s) => s.questionIds.length)
+          : saved.exam
+            ? saved.exam.sections.map((s) => s.questions.length)
+            : [];
         let start = 0;
         let idx = 0;
-        for (let i = 0; i < saved.exam.sections.length; i += 1) {
-          const len = saved.exam.sections[i].questions.length;
+        for (let i = 0; i < savedSections.length; i += 1) {
+          const len = savedSections[i];
           if (saved.current >= start && saved.current < start + len) {
             idx = i;
             break;
@@ -305,8 +391,12 @@ export default function ExamRoom({
   useEffect(() => {
     if (submittedRef.current) return;
     if (!booted || (stage !== "taking" && stage !== "paywall") || !order) return;
+    // A legacy resume saves the restored exam back, exactly as
+    // before; a new session saves only the shell — the stems are
+    // fetched again from the pinned exam on resume, so the save
+    // never holds questions the student has not opened yet.
     saveInProgress(sessionStorage, sessionKey, {
-      exam: effectiveExam,
+      ...(restoredExam ? { exam: restoredExam } : { shell }),
       answers,
       order,
       current,
@@ -314,7 +404,7 @@ export default function ExamRoom({
       finishedSections,
       activeSection,
     });
-  }, [answers, order, current, stage, booted, sessionKey, effectiveExam, finishedSections, activeSection]);
+  }, [answers, order, current, stage, booted, sessionKey, shell, restoredExam, finishedSections, activeSection]);
 
   // While the session is going, the site header locks its
   // navigation (logo and page links become plain text). The flag
@@ -324,13 +414,13 @@ export default function ExamRoom({
   // The flag carries which kind of test it is, so the header names
   // the right one ("Mock exam in progress" vs "Practice in progress").
   useEffect(() => {
-    setExamActive(stage === "taking" ? (examRef.current?.mode ?? null) : null);
+    setExamActive(stage === "taking" ? (examMetaRef.current?.mode ?? null) : null);
     return () => setExamActive(null);
   }, [stage]);
 
   const finish = useCallback(
     async (finalAnswers: (number | null)[], wasAuto: boolean) => {
-      const examNow = examRef.current;
+      const examNow = examMetaRef.current;
       if (!examNow || !submitterRef.current.tryClaim()) return;
       // The test is done — stop the save effect writing anything
       // more, then drop the saved session so a later visit starts
@@ -346,9 +436,9 @@ export default function ExamRoom({
         mode: examNow.mode,
         title: examNow.title,
         durationMin: examNow.durationMin,
-        subjects: examNow.sections.map((s) => s.subject),
-        answers: examNow.questions.map((q, i) => ({
-          id: q.id,
+        subjects: examNow.subjects,
+        answers: examNow.questionIds.map((id, i) => ({
+          id,
           chosen: finalAnswers[i] ?? null,
         })),
         order: orderRef.current ?? undefined,
@@ -468,8 +558,9 @@ export default function ExamRoom({
   }, [stage, autoSubmitOnLeave]);
 
   function startSession() {
+    // eslint-disable-next-line react-hooks/purity -- starting the test is a user gesture, not a render: the start time is read once, when the student taps Start, and the timer is a fixed deadline from it.
     startedAtRef.current = Date.now();
-    if (effectiveExam.durationMin !== null) setSecondsLeft(effectiveExam.durationMin * 60);
+    if (examDurationMin !== null) setSecondsLeft(examDurationMin * 60);
     // Shuffle once, here, when the student starts — inside each
     // subject only, so English stays first and the other subjects
     // follow one after the other, each with its own random order.
@@ -477,11 +568,11 @@ export default function ExamRoom({
     // this is the assembled order.
     setOrder(
       questionDisplayOrder(
-        effectiveExam.sections.map((s) => s.questions.length),
+        sectionDefs.map((s) => s.length),
         shuffle,
       ),
     );
-    setAnswers(Array(effectiveExam.questions.length).fill(null));
+    setAnswers(Array(totalQuestions).fill(null));
     // English first — the other subjects open one after the other,
     // each only once the one before it is submitted.
     setFinishedSections([]);
@@ -527,8 +618,8 @@ export default function ExamRoom({
   // the paywall (they cannot answer meanwhile); on return, the
   // remaining time is what is left of the original 2 hours.
   useEffect(() => {
-    if (stage !== "taking" || !effectiveExam || effectiveExam.durationMin === null) return;
-    const endsAt = startedAtRef.current + effectiveExam.durationMin * 60 * 1000;
+    if (stage !== "taking" || examDurationMin === null) return;
+    const endsAt = startedAtRef.current + examDurationMin * 60 * 1000;
     const tick = () => {
       const left = Math.max(0, Math.ceil((endsAt - Date.now()) / 1000));
       setSecondsLeft(left);
@@ -538,7 +629,7 @@ export default function ExamRoom({
     const timer = setInterval(tick, 1000);
     return () => clearInterval(timer);
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [stage, effectiveExam]);
+  }, [stage, examDurationMin]);
 
   const answeredCount = answers.filter((a) => a !== null).length;
   // The original question shown at the current display position.
@@ -550,12 +641,10 @@ export default function ExamRoom({
   // then the other subjects one after the other. Each section holds
   // a contiguous run of display positions, because the display order
   // only shuffles inside a section, never across one.
-  const sectionRanges = effectiveExam.sections.map((section, i) => ({
+  const sectionRanges = sectionDefs.map((section, i) => ({
     subject: section.subject,
-    start: effectiveExam.sections
-      .slice(0, i)
-      .reduce((sum, s) => sum + s.questions.length, 0),
-    length: section.questions.length,
+    start: sectionDefs.slice(0, i).reduce((sum, s) => sum + s.length, 0),
+    length: section.length,
   }));
   const currentSectionIndex =
     activeSection ??
@@ -566,9 +655,9 @@ export default function ExamRoom({
       ),
     );
   const currentSection = sectionRanges[currentSectionIndex] ?? {
-    subject: effectiveExam.sections[0]?.subject ?? "english",
+    subject: sectionDefs[0]?.subject ?? "english",
     start: 0,
-    length: effectiveExam.questions.length,
+    length: totalQuestions,
   };
   // The question number inside this subject (1..N in the section),
   // which is what the student sees on the question and the navigator.
@@ -638,17 +727,66 @@ export default function ExamRoom({
   const navEntries = questionNavigator(
     order
       ? order.slice(currentSection.start, currentSection.start + currentSection.length)
-      : effectiveExam.questions
-          .map((_, i) => i)
-          .slice(currentSection.start, currentSection.start + currentSection.length),
+      : Array.from({ length: totalQuestions }, (_, i) => i).slice(
+          currentSection.start,
+          currentSection.start + currentSection.length,
+        ),
     withinSection,
     answers,
   ).map((entry) => ({
     ...entry,
     displayPosition: entry.displayPosition + currentSection.start,
   }));
-  const currentQuestion = effectiveExam.questions[displayIndex];
-  const currentSubject = currentQuestion ? practiceSubjectBySlug(currentQuestion.subject) : undefined;
+  // The question on screen: from the restored exam on a legacy
+  // resume, otherwise from the stems fetched so far — undefined
+  // while its fetch is still running, or when it failed.
+  const currentQuestion = restoredExam
+    ? restoredExam.questions[displayIndex]
+    : loaded.get(displayIndex);
+  const currentSubject = currentQuestion
+    ? practiceSubjectBySlug(currentQuestion.subject)
+    : practiceSubjectBySlug(currentSection.subject);
+  // Fetch the stem of the question on screen, one at a time,
+  // from the pinned exam on the server. On a legacy resume the
+  // questions are already in the restored exam and nothing is
+  // fetched. A failed fetch leaves the answers alone — the
+  // student retries from the card below, and moving to another
+  // question fetches that one instead.
+  /* eslint-disable react-hooks/set-state-in-effect -- fetch result lands in state, see above */
+  useEffect(() => {
+    if (restoredExam) return;
+    if (stage !== "taking" || activeSection === null || !order) return;
+    const index = order[current];
+    if (index === undefined || loaded.has(index)) return;
+    let cancelled = false;
+    setLoadError(null);
+    fetch(`/api/exam-questions?sessionKey=${encodeURIComponent(sessionKey)}&index=${index}`)
+      .then(async (res) => {
+        if (!res.ok) throw new Error(`Question ${res.status}`);
+        const data = (await res.json()) as { question?: ClientQuestion };
+        if (!data.question || typeof data.question !== "object") {
+          throw new Error("Bad question");
+        }
+        return data.question;
+      })
+      .then((question) => {
+        if (cancelled) return;
+        setLoaded((prev) => {
+          const next = new Map(prev);
+          next.set(index, question);
+          return next;
+        });
+      })
+      .catch(() => {
+        if (!cancelled) {
+          setLoadError("Could not load this question. Check your connection and try again.");
+        }
+      });
+    return () => {
+      cancelled = true;
+    };
+  }, [stage, activeSection, current, order, restoredExam, loaded, sessionKey, fetchAttempt]);
+  /* eslint-enable react-hooks/set-state-in-effect */
   // Where the student comes back to after paying: this exact test,
   // with its subjects, shuffle and timing in the address. The saved
   // session in sessionStorage is what restores the same questions
@@ -663,7 +801,7 @@ export default function ExamRoom({
       <div>
         <LabBackground />
         <div className="page-heading-panel">
-          <h1 className="page-title">{effectiveExam.title}</h1>
+          <h1 className="page-title">{examTitle}</h1>
         </div>
         <div className="card mt-6">
           <p className="text-sm text-slate-600">Loading your test…</p>
@@ -676,7 +814,7 @@ export default function ExamRoom({
     <div>
       <LabBackground />
       <div className="page-heading-panel">
-        <h1 className="page-title">{effectiveExam.title}</h1>
+        <h1 className="page-title">{examTitle}</h1>
       </div>
 
       {stage === "ready" && (
@@ -684,25 +822,25 @@ export default function ExamRoom({
           <dl className="mt-1 grid gap-3 text-sm sm:grid-cols-3">
             <div>
               <dt className="text-xs font-semibold uppercase tracking-wide text-slate-500">Questions</dt>
-              <dd className="font-bold">{effectiveExam.questions.length}</dd>
+              <dd className="font-bold">{totalQuestions}</dd>
             </div>
             <div>
               <dt className="text-xs font-semibold uppercase tracking-wide text-slate-500">Time</dt>
               <dd className="font-bold">
-                {effectiveExam.durationMin === null
+                {examDurationMin === null
                   ? "Untimed"
-                  : `${effectiveExam.durationMin} minutes`}
+                  : `${examDurationMin} minutes`}
               </dd>
             </div>
             <div>
               <dt className="text-xs font-semibold uppercase tracking-wide text-slate-500">Subjects</dt>
               <dd className="font-bold">
-                {effectiveExam.sections.map((s) => practiceSubjectBySlug(s.subject)?.name).join(" · ")}
+                {examSubjects.map((s) => practiceSubjectBySlug(s)?.name).join(" · ")}
               </dd>
             </div>
           </dl>
 
-          {effectiveExam.mode === "mock" && (
+          {examMode === "mock" && (
             <div className="alert alert-warn mt-4" role="alert">
               <p className="font-bold">Do not leave this page once you start.</p>
               <p className="mt-1">
@@ -712,18 +850,18 @@ export default function ExamRoom({
               </p>
             </div>
           )}
-          {effectiveExam.mode === "practice" && (
+          {examMode === "practice" && (
             <p className="alert alert-info mt-4">
               Practise at your own pace — your answers are marked when you submit, with an
               explanation for each question. Your result is saved to your account.
             </p>
           )}
           <button type="button" onClick={startSession} className="btn btn-primary mt-4">
-            Start {effectiveExam.mode === "mock" ? "mock exam" : "practice"}
-            {effectiveExam.durationMin !== null ? ` — ${effectiveExam.durationMin} minutes` : ""}
+            Start {examMode === "mock" ? "mock exam" : "practice"}
+            {examDurationMin !== null ? ` — ${examDurationMin} minutes` : ""}
           </button>
           <p className="mt-2 text-xs text-slate-500">
-            {effectiveExam.durationMin !== null
+            {examDurationMin !== null
               ? "Once you start, the timer runs until you submit or time runs out."
               : "There is no timer — submit whenever you are ready."}
           </p>
@@ -736,7 +874,7 @@ export default function ExamRoom({
           <h2 className="section-title mt-1">You have used your 10 free answers</h2>
           <p className="mt-3 text-sm leading-relaxed text-slate-600">
             Subscribe for full usage — {formatNaira(priceNgn)} per month — to keep answering this{" "}
-            {effectiveExam.mode === "mock" ? "mock exam" : "practice session"}. Your first 10
+            {examMode === "mock" ? "mock exam" : "practice session"}. Your first 10
             answers are saved, and you will pick up from where you stopped.
           </p>
           <div className="mt-4 flex flex-wrap gap-3">
@@ -779,23 +917,23 @@ export default function ExamRoom({
         <div className="mt-6">
           <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl bg-gradient-to-r from-tg-blue-deep to-tg-blue px-5 py-3.5 text-white shadow-[var(--shadow-card)]">
             <div>
-              <p className="text-sm font-bold">{effectiveExam.title}</p>
+              <p className="text-sm font-bold">{examTitle}</p>
               <p className="text-xs text-tg-mist">
                 {activeSection === null ? (
                   <>
                     Choose your next subject · {answeredCount} of{" "}
-                    {effectiveExam.questions.length} answered
+                    {totalQuestions} answered
                   </>
                 ) : (
                   <>
                     Question {withinSection + 1} of {currentSection.length}
                     {currentSubject ? ` · ${currentSubject.name}` : ""} · {answeredCount} of{" "}
-                    {effectiveExam.questions.length} answered
+                    {totalQuestions} answered
                   </>
                 )}
               </p>
             </div>
-            {effectiveExam.durationMin !== null && (
+            {examDurationMin !== null && (
               <p
                 className={`font-mono text-2xl font-extrabold tabular-nums ${secondsLeft < 60 ? "text-red-300" : ""}`}
               >
@@ -803,7 +941,7 @@ export default function ExamRoom({
               </p>
             )}
           </div>
-          {effectiveExam.sections.length > 1 && (
+          {sectionDefs.length > 1 && (
             <div className="mt-4 flex flex-wrap gap-2" role="tablist" aria-label="Subjects">
               {sectionRanges.map((range, i) => {
                 const subject = practiceSubjectBySlug(range.subject);
@@ -1015,7 +1153,27 @@ export default function ExamRoom({
               </button>
             </div>
           </div>
-        ) : null}
+          ) : (
+            <div className="card mt-4">
+              <h2 className="text-lg font-extrabold tracking-tight text-tg-blue-deep">
+                Question {withinSection + 1}.
+              </h2>
+              {loadError ? (
+                <>
+                  <p className="alert alert-warn mt-3">{loadError}</p>
+                  <button
+                    type="button"
+                    onClick={() => setFetchAttempt((n) => n + 1)}
+                    className="btn btn-primary mt-3"
+                  >
+                    Try loading the question again
+                  </button>
+                </>
+              ) : (
+                <p className="mt-3 text-sm text-slate-600">Loading question…</p>
+              )}
+            </div>
+          )}
         </div>
       )}
     </div>

@@ -6,6 +6,7 @@ import {
   type InProgressSession,
 } from "./inProgress";
 import type { ClientExam, ClientQuestion } from "./jamb";
+import type { ExamShell } from "./examDelivery";
 
 /** A small in-memory stand-in for sessionStorage. */
 function memoryStorage(): Storage {
@@ -67,6 +68,75 @@ describe("in-progress session storage", () => {
     expect(loadInProgress(storage, "practice:physics:timed=0:shuffle=0")).toEqual(session);
   });
 
+  it("round-trips a shell save — ids only, never a stem", () => {
+    // A save written after the delivery fix holds the shell,
+    // so resuming refetches the stems from the pinned exam
+    // instead of reading them out of storage.
+    const storage = memoryStorage();
+    const shell: ExamShell = {
+      mode: "practice",
+      title: "Physics Practice",
+      durationMin: null,
+      sections: [{ subject: "physics", questionIds: ["q-1", "q-2", "q-3"] }],
+      questionIds: ["q-1", "q-2", "q-3"],
+    };
+    const session: InProgressSession = {
+      shell,
+      answers: [0, null, 2],
+      order: [2, 0, 1],
+      current: 1,
+      startedAt: 1700000000000,
+      finishedSections: [],
+      activeSection: 0,
+    };
+    saveInProgress(storage, "practice:physics:timed=0:shuffle=0", session);
+    const raw = storage.getItem("tg-jamb-in-progress:practice:physics:timed=0:shuffle=0")!;
+    expect(raw).not.toContain("Question q-1?");
+    const loaded = loadInProgress(storage, "practice:physics:timed=0:shuffle=0");
+    expect(loaded).toEqual(session);
+    expect(loaded?.shell).toEqual(shell);
+    expect(loaded?.exam).toBeUndefined();
+  });
+
+  it("rejects a shell save whose ids do not fit its sections", () => {
+    const storage = memoryStorage();
+    const session = {
+      shell: {
+        mode: "practice",
+        title: "Physics Practice",
+        durationMin: null,
+        sections: [{ subject: "physics", questionIds: ["q-1", "q-1"] }],
+        questionIds: ["q-1", "q-1"],
+      },
+      answers: [0, null],
+      order: [1, 0],
+      current: 0,
+      startedAt: 1700000000000,
+    };
+    storage.setItem("tg-jamb-in-progress:bad-shell", JSON.stringify(session));
+    expect(loadInProgress(storage, "bad-shell")).toBeNull();
+  });
+
+  it("prefers the shell when a save carries both a shell and an exam", () => {
+    const storage = memoryStorage();
+    const session = makeSession();
+    const both = {
+      ...session,
+      shell: {
+        mode: "practice",
+        title: "Physics Practice",
+        durationMin: null,
+        sections: [{ subject: "physics", questionIds: ["q-1", "q-2", "q-3"] }],
+        questionIds: ["q-1", "q-2", "q-3"],
+      },
+    };
+    storage.setItem("tg-jamb-in-progress:both", JSON.stringify(both));
+    const loaded = loadInProgress(storage, "both");
+    expect(loaded?.shell?.questionIds).toEqual(["q-1", "q-2", "q-3"]);
+    expect(loaded?.exam).toBeUndefined();
+    expect(loaded?.answers).toEqual(session.answers);
+  });
+
   it("returns null when nothing was saved", () => {
     expect(loadInProgress(memoryStorage(), "mock:english:shuffle=1")).toBeNull();
   });
@@ -120,16 +190,17 @@ describe("in-progress session storage", () => {
     // answered yet.
     const storage = memoryStorage();
     const session = makeSession();
+    const exam = session.exam!;
     const oldStyle = {
       ...session,
       exam: {
-        ...session.exam,
-        questions: session.exam.questions.map((q) => ({
+        ...exam,
+        questions: exam.questions.map((q) => ({
           ...q,
           answer: 0,
           explanation: "Because.",
         })),
-        sections: session.exam.sections.map((s) => ({
+        sections: exam.sections.map((s) => ({
           ...s,
           questions: s.questions.map((q) => ({ ...q, answer: 0, explanation: "Because." })),
         })),
@@ -138,11 +209,12 @@ describe("in-progress session storage", () => {
     storage.setItem("tg-jamb-in-progress:old-save", JSON.stringify(oldStyle));
     const loaded = loadInProgress(storage, "old-save");
     expect(loaded).not.toBeNull();
-    for (const q of loaded!.exam.questions) {
+    const loadedExam = loaded!.exam!;
+    for (const q of loadedExam.questions) {
       expect(q).not.toHaveProperty("answer");
       expect(q).not.toHaveProperty("explanation");
     }
-    expect(JSON.stringify(loaded!.exam)).not.toContain("answer");
+    expect(JSON.stringify(loadedExam)).not.toContain("answer");
     // The rest of the session still loads: same answers, order
     // and position, so the student resumes where they stopped.
     expect(loaded!.answers).toEqual(session.answers);

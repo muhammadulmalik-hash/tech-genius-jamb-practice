@@ -4,7 +4,8 @@ import ExamRoom from "@/components/ExamRoom";
 import LockedLink from "@/components/LockedLink";
 import PracticeCountPicker from "@/components/PracticeCountPicker";
 import { PRACTICE_SEO, pageMetadata } from "@/lib/seo";
-import { PRACTICE_SUBJECTS, assemblePractice, practiceSubjectBySlug, storyPathForSubject, toClientExam, type SubjectSlug } from "@/lib/jamb";
+import { PRACTICE_SUBJECTS, assemblePractice, practiceSubjectBySlug, storyPathForSubject, type SubjectSlug } from "@/lib/jamb";
+import { getOrCreateExamPin, pinToShell } from "@/lib/examSession";
 import { loadQuestionBank } from "@/lib/questions";
 import { requireUser } from "@/lib/gating";
 import { hasActiveSubscription, getQuestionBatch } from "@/lib/subscription";
@@ -135,6 +136,16 @@ export default async function PracticePage({
   // this exact session. The batch is part of the key so switching
   // sets mid-test cannot corrupt a session stored under the old set.
   const sessionKey = `practice:${subject.slug}:count=${chosenCount}:timed=${timed ? 1 : 0}:shuffle=${shuffle ? 1 : 0}:batch=${batch}`;
+  // Pin the exam just assembled — its batch and its shuffled
+  // order, recorded as ordered question ids (see
+  // src/lib/examSession). A later visit to this session reuses
+  // the pin instead of assembling again, so the student always
+  // gets this exact session back. Only the shell reaches the
+  // browser: the subject and the question ids, no stems — each
+  // stem is fetched one at a time from the pinned exam while
+  // the session runs (see GET /api/exam-questions). The answer
+  // key never leaves the server, exactly as before.
+  const shell = pinToShell(await getOrCreateExamPin(userId, sessionKey, exam, batch));
 
   return (
     <div>
@@ -147,10 +158,12 @@ export default async function PracticePage({
         . Your answers are marked when you submit, with an explanation for each question.
       </p>
       <ExamRoom
-        // Only the client-safe exam reaches the browser: the
-        // questions without their correct answers (see
-        // toClientExam). The answer key never leaves the server.
-        exam={toClientExam(exam)}
+        // Only the shell reaches the browser: the subject and
+        // the question ids, no stems and no answers (see
+        // src/lib/examDelivery). Each stem is fetched one at a
+        // time from the pinned exam while the session runs, so
+        // the whole subject never sits in the page data at once.
+        shell={shell}
         shuffle={shuffle}
         autoSubmitOnLeave={false}
         persist
