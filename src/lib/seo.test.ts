@@ -17,10 +17,11 @@ describe("home page SEO — past questions", () => {
     expect(meta.twitter?.description).toBe(HOME_SEO.description);
   });
 
-  it("answers the past-questions question in the FAQ, with the two exceptions", () => {
+  it("answers the past-questions question in the FAQ", () => {
     const item = FAQ_ITEMS.find((f) => f.question.includes("past questions"));
     expect(item).toBeDefined();
-    expect(item?.answer).toContain("Statistics");
-    expect(item?.answer).toContain("Lekki Headmaster");
+    expect(item?.answer).toContain("real JAMB past questions");
+    expect(item?.answer).not.toContain("Statistics");
+    expect(item?.answer).not.toContain("Lekki Headmaster");
   });
 });
