@@ -14,6 +14,20 @@
   "group": 1
  },
  {
+  "id": "agr-gen-001",
+  "topic": "Meaning and Scope of Agriculture",
+  "question": "Agriculture is defined as",
+  "options": [
+   "the art and science of cultivating crops and rearing animals for man's use",
+   "the cutting down of trees for timber only",
+   "the catching of fish in rivers only",
+   "the processing of crude oil"
+  ],
+  "answer": 0,
+  "explanation": "Agriculture is the art and science of cultivating crops and rearing animals for man's use.",
+  "group": 1
+ },
+ {
   "id": "agr-097",
   "topic": "Agricultural Ecology",
   "question": "The ecological zones of West Africa include the",
@@ -42,6 +56,20 @@
   "group": 1
  },
  {
+  "id": "agr-107",
+  "topic": "Crop Improvement",
+  "question": "Crop improvement aims at producing crop varieties that",
+  "options": [
+   "need more water than before",
+   "are easily attacked by pests",
+   "grow slowly and yield less",
+   "give higher yields and resist pests and diseases"
+  ],
+  "answer": 3,
+  "explanation": "Improved varieties yield more, mature early and withstand diseases and drought.",
+  "group": 1
+ },
+ {
   "id": "agr-099",
   "topic": "Farm Inputs",
   "question": "Which of the following is a farm input?",
@@ -56,18 +84,18 @@
   "group": 1
  },
  {
-  "id": "agr-100",
+  "id": "agr-gen-005",
   "topic": "History of Agricultural Development in West Africa",
-  "question": "Operation Feed the Nation was launched in Nigeria in",
+  "question": "Agriculture in West Africa before the coming of the Europeans was mainly",
   "options": [
-   "1976",
-   "1999",
-   "1985",
-   "1960"
+   "subsistence",
+   "commercial",
+   "mechanised",
+   "industrial"
   ],
   "answer": 0,
-  "explanation": "Operation Feed the Nation was introduced in 1976 to boost food production.",
-  "group": 4
+  "explanation": "Before European contact, farming in West Africa was mainly subsistence, producing food for the farmer's family.",
+  "group": 1
  },
  {
   "id": "agr-069",
@@ -81,20 +109,6 @@
   ],
   "answer": 1,
   "explanation": "Government supports agriculture with subsidies, development programmes and farm settlements, but training farmers' children is not one of its roles.",
-  "group": 1
- },
- {
-  "id": "agr-101",
-  "topic": "Rocks and Soil Formation",
-  "question": "Soil is formed mainly through the",
-  "options": [
-   "planting of trees",
-   "burning of vegetation",
-   "flooding of rivers",
-   "weathering of rocks"
-  ],
-  "answer": 3,
-  "explanation": "Weathering breaks rocks into small particles which, mixed with organic matter, form soil.",
   "group": 1
  },
  {
@@ -126,6 +140,49 @@
   "group": 1
  },
  {
+  "id": "agr-101",
+  "topic": "Rocks and Soil Formation",
+  "question": "Soil is formed mainly through the",
+  "options": [
+   "planting of trees",
+   "burning of vegetation",
+   "flooding of rivers",
+   "weathering of rocks"
+  ],
+  "answer": 3,
+  "explanation": "Weathering breaks rocks into small particles which, mixed with organic matter, form soil.",
+  "group": 1
+ },
+ {
+  "id": "agr-gen-011",
+  "topic": "Land Preparation and Soil Tillage",
+  "question": "The first operation in land preparation is",
+  "options": [
+   "land clearing",
+   "ploughing",
+   "harrowing",
+   "ridging"
+  ],
+  "answer": 0,
+  "explanation": "Land preparation begins with clearing the land of trees, stumps and weeds before ploughing.",
+  "group": 1
+ },
+ {
+  "id": "agr-015",
+  "topic": "Plant Forms and Functions",
+  "question": "Use the diagram below to this answer The structure labeled I represents a",
+  "options": [
+   "root tuber",
+   "groundnut",
+   "root nodule",
+   "root hair."
+  ],
+  "answer": 3,
+  "explanation": "The structure labelled I is a root hair, a fine outgrowth of the root epidermis that absorbs water and mineral salts.",
+  "group": 1,
+  "image": "https://myschool.ng/storage/classroom/18509764793_tree.png"
+ },
+ {
   "id": "agr-017",
   "topic": "Growth, Development and Reproduction",
   "question": "Self-pollination takes place when grains are transferred from the",
@@ -138,20 +195,6 @@
   "answer": 2,
   "explanation": "Self-pollination is the transfer of pollen from the anther to the stigma of the same flower or plant.",
   "group": 1
- },
- {
-  "id": "agr-083",
-  "topic": "Plant Propagation Methods",
-  "question": "In crop production, ginger is propagated by",
-  "options": [
-   "seeds",
-   "bulbs",
-   "rhizome",
-   "corn"
-  ],
-  "answer": 2,
-  "explanation": "Ginger is propagated by planting pieces of its underground rhizome.",
-  "group": 3
  },
  {
   "id": "agr-102",
@@ -238,31 +281,31 @@
   "group": 1
  },
  {
-  "id": "agr-002",
-  "topic": "Forest Management (Silviculture)",
-  "question": "Which of the following groups of crops are mostly cultivated in the rainforest zone of Nigeria?",
+  "id": "agr-003",
+  "topic": "Anatomy and Physiology of Farm Animals",
+  "question": "In farm animals, gonads are organs associated with",
   "options": [
-   "Millet, yam and coconut",
-   "Maize, cocoyam and cassava",
-   "Sorghum, sweet potato and date",
-   "Wheat, Irish potato and groundnut"
+   "circulation",
+   "excretion",
+   "respiration",
+   "reproduction."
   ],
-  "answer": 1,
-  "explanation": "Maize, cocoyam and cassava are rainforest crops that need the heavy rainfall of the forest zone; millet, sorghum and wheat are savanna crops.",
+  "answer": 3,
+  "explanation": "Gonads (testes in males, ovaries in females) produce gametes and sex hormones, so they belong to reproduction.",
   "group": 1
  },
  {
-  "id": "agr-107",
-  "topic": "Crop Improvement",
-  "question": "Crop improvement aims at producing crop varieties that",
+  "id": "agr-063",
+  "topic": "Animal Nutrition",
+  "question": "The correct sequence of feed utilization in farm animals is",
   "options": [
-   "need more water than before",
-   "are easily attacked by pests",
-   "grow slowly and yield less",
-   "give higher yields and resist pests and diseases"
+   "digestion-ingestion-absorption-assimilation",
+   "ingestion-digestion-assimilation-absorption",
+   "ingestion-digestion-absorption-assimilation",
+   "digestion-assimilation-ingestion-absorption"
   ],
-  "answer": 3,
-  "explanation": "Improved varieties yield more, mature early and withstand diseases and drought.",
+  "answer": 2,
+  "explanation": "Feed is first ingested (taken in), then digested (broken down into soluble nutrients), then absorbed through the wall of the small intestine into the bloodstream, and finally assimilated - used by the body cells for energy, growth and repair. Option B swaps the last two stages: nutrients must be absorbed into the blood before the cells can use them.",
   "group": 1
  },
  {
@@ -294,46 +337,32 @@
   "group": 1
  },
  {
-  "id": "agr-003",
-  "topic": "Anatomy and Physiology of Farm Animals",
-  "question": "In farm animals, gonads are organs associated with",
+  "id": "agr-gen-012",
+  "topic": "Forms and Classification of Major Farm Animals in West Africa",
+  "question": "Which of the following is a monogastric animal?",
   "options": [
-   "circulation",
-   "excretion",
-   "respiration",
-   "reproduction."
+   "Goat",
+   "Pig",
+   "Cow",
+   "Sheep"
   ],
-  "answer": 3,
-  "explanation": "Gonads (testes in males, ovaries in females) produce gametes and sex hormones, so they belong to reproduction.",
+  "answer": 1,
+  "explanation": "The pig has a single stomach (monogastric); the goat, cow and sheep are ruminants with four stomach compartments.",
   "group": 1
  },
  {
-  "id": "agr-110",
+  "id": "agr-gen-013",
   "topic": "Reproduction in Farm Animals",
-  "question": "Oestrus in farm animals is the period when the female is",
+  "question": "The gestation period of a cow is approximately",
   "options": [
-   "giving birth",
-   "pregnant",
-   "producing milk",
-   "ready to mate and accept the male"
+   "114 days",
+   "150 days",
+   "280 days",
+   "365 days"
   ],
-  "answer": 3,
-  "explanation": "Oestrus, or heat, is the period of sexual receptivity in the female.",
-  "group": 5
- },
- {
-  "id": "agr-035",
-  "topic": "Animal Health",
-  "question": "The causative organism of Avian influenza is a",
-  "options": [
-   "bacterium",
-   "virus",
-   "fungus",
-   "protozoan."
-  ],
-  "answer": 1,
-  "explanation": "Avian influenza (bird flu) is caused by a virus.",
-  "group": 2
+  "answer": 2,
+  "explanation": "The gestation period of a cow is about 280 days (nine months).",
+  "group": 1
  },
  {
   "id": "agr-036",
@@ -350,31 +379,17 @@
   "group": 1
  },
  {
-  "id": "agr-111",
-  "topic": "Bee-keeping (Apiculture)",
-  "question": "Apiculture is the rearing of",
+  "id": "agr-gen-015",
+  "topic": "Fisheries and Wildlife",
+  "question": "Fish is an important source of",
   "options": [
-   "silkworms for silk",
-   "bees for honey and beeswax",
-   "fish in ponds",
-   "poultry for eggs"
+   "animal protein",
+   "carbohydrate",
+   "vitamin C",
+   "roughage"
   ],
-  "answer": 1,
-  "explanation": "Beekeeping, or apiculture, manages bees to harvest honey, wax and other products.",
-  "group": 4
- },
- {
-  "id": "agr-112",
-  "topic": "Animal Improvement",
-  "question": "Animal improvement aims at producing animals that",
-  "options": [
-   "grow slowly and yield less",
-   "give higher yields of meat, milk or eggs",
-   "are more prone to disease",
-   "eat more feed for less output"
-  ],
-  "answer": 1,
-  "explanation": "Breeding improves productivity, growth rate, disease resistance and feed efficiency.",
+  "answer": 0,
+  "explanation": "Fish is rich in animal protein needed for growth and repair of body tissues.",
   "group": 1
  },
  {
@@ -389,6 +404,20 @@
   ],
   "answer": 2,
   "explanation": "Land is the most important factor in crop farming because all crops must be grown on land.",
+  "group": 1
+ },
+ {
+  "id": "agr-044",
+  "topic": "Agricultural Extension",
+  "question": "The most effective method of disseminating information among farmers is through",
+  "options": [
+   "individual method",
+   "group method",
+   "mass method",
+   "cooperative method"
+  ],
+  "answer": 2,
+  "explanation": "The mass method (radio, television, newspapers) reaches many farmers at once, making it the most effective way to spread information.",
   "group": 1
  },
  {
@@ -448,17 +477,17 @@
   "group": 1
  },
  {
-  "id": "agr-044",
-  "topic": "Agricultural Extension",
-  "question": "The most effective method of disseminating information among farmers is through",
+  "id": "agr-054",
+  "topic": "Mechanization and Sources of Farm Power",
+  "question": "Limitations of farm mechanization in West Africa do not include",
   "options": [
-   "individual method",
-   "group method",
-   "mass method",
-   "cooperative method"
+   "land fragmentation",
+   "high capital investment",
+   "availability of spare parts",
+   "Purchase of machines"
   ],
   "answer": 2,
-  "explanation": "The mass method (radio, television, newspapers) reaches many farmers at once, making it the most effective way to spread information.",
+  "explanation": "Land fragmentation, high capital cost and buying machines all limit mechanization, but the availability of spare parts helps mechanization rather than limiting it.",
   "group": 1
  },
  {
@@ -504,20 +533,6 @@
   "group": 1
  },
  {
-  "id": "agr-054",
-  "topic": "Mechanization and Sources of Farm Power",
-  "question": "Limitations of farm mechanization in West Africa do not include",
-  "options": [
-   "land fragmentation",
-   "high capital investment",
-   "availability of spare parts",
-   "Purchase of machines"
-  ],
-  "answer": 2,
-  "explanation": "Land fragmentation, high capital cost and buying machines all limit mechanization, but the availability of spare parts helps mechanization rather than limiting it.",
-  "group": 1
- },
- {
   "id": "agr-120",
   "topic": "Processing and Storage",
   "question": "Processing of farm produce is done to",
@@ -546,20 +561,6 @@
   "group": 1
  },
  {
-  "id": "agr-122",
-  "topic": "Introduction to Agricultural Research and Statistics",
-  "question": "Agricultural research is carried out to",
-  "options": [
-   "find better ways of producing crops and animals",
-   "close down research stations",
-   "reduce the number of farmers",
-   "increase the price of food"
-  ],
-  "answer": 0,
-  "explanation": "Research develops improved varieties, methods and tools for farmers.",
-  "group": 1
- },
- {
   "id": "agr-123",
   "topic": "Meaning and Scope of Agriculture",
   "question": "Agriculture is best defined as the",
@@ -571,6 +572,20 @@
   ],
   "answer": 1,
   "explanation": "Agriculture covers the growing of crops and the rearing of animals for food, raw materials and other uses.",
+  "group": 2
+ },
+ {
+  "id": "agr-gen-002",
+  "topic": "Importance of Agriculture",
+  "question": "One importance of agriculture to a nation is that it",
+  "options": [
+   "provides raw materials for industries",
+   "increases the importation of food",
+   "reduces the labour force",
+   "encourages rural-urban migration"
+  ],
+  "answer": 0,
+  "explanation": "Agriculture supplies raw materials, such as cotton, cocoa and rubber, to local industries.",
   "group": 2
  },
  {
@@ -599,6 +614,20 @@
   ],
   "answer": 2,
   "explanation": "In the F2 generation the hidden (recessive) trait reappears in 1 out of 4 plants, giving the 3 dominant : 1 recessive ratio.",
+  "group": 2
+ },
+ {
+  "id": "agr-133",
+  "topic": "Crop Improvement",
+  "question": "Selection as a method of crop improvement involves",
+  "options": [
+   "crossing two different varieties",
+   "introducing a foreign variety",
+   "choosing the best plants for breeding",
+   "using chemicals to kill pests"
+  ],
+  "answer": 2,
+  "explanation": "Farmers and breeders select plants with desirable traits to multiply or breed from.",
   "group": 2
  },
  {
@@ -714,6 +743,20 @@
   "group": 2
  },
  {
+  "id": "agr-049",
+  "topic": "Plant Propagation Methods",
+  "question": "The process of grafting in crop production involves",
+  "options": [
+   "The fusion of gametes of two crops",
+   "Inducing rooting from stems",
+   "The transfer of a bud from one crop to another",
+   "The joining of two parts from related crops."
+  ],
+  "answer": 3,
+  "explanation": "Grafting joins a scion from one plant to a rootstock of a related plant.",
+  "group": 2
+ },
+ {
   "id": "agr-019",
   "topic": "Cropping Systems, Planting Patterns and Plant Densities",
   "question": "The most suitable planting pattern for a mechanized farm which is mono cropped is",
@@ -770,20 +813,6 @@
   "group": 2
  },
  {
-  "id": "agr-132",
-  "topic": "Weeds",
-  "question": "A weed is a plant growing",
-  "options": [
-   "where it is not wanted",
-   "only in forests",
-   "only in nurseries",
-   "only in water"
-  ],
-  "answer": 0,
-  "explanation": "Any plant growing in a place where it is unwanted, such as a crop field, is a weed.",
-  "group": 2
- },
- {
   "id": "agr-024",
   "topic": "Crop Diseases",
   "question": "Cassava mosaic disease is transmitted by",
@@ -798,31 +827,45 @@
   "group": 2
  },
  {
-  "id": "agr-090",
-  "topic": "Forest Management (Silviculture)",
-  "question": "The forest management system which involves the planting of both food crops and forest trees on the same piece of land at the same time is known as",
+  "id": "agr-132",
+  "topic": "Weeds",
+  "question": "A weed is a plant growing",
   "options": [
-   "Selective exploitation",
-   "Taungya",
-   "Slips",
-   "cuttings"
+   "where it is not wanted",
+   "only in forests",
+   "only in nurseries",
+   "only in water"
   ],
-  "answer": 1,
-  "explanation": "Taungya is the system in which food crops and forest trees are grown together on the same land at the same time.",
+  "answer": 0,
+  "explanation": "Any plant growing in a place where it is unwanted, such as a crop field, is a weed.",
   "group": 2
  },
  {
-  "id": "agr-133",
-  "topic": "Crop Improvement",
-  "question": "Selection as a method of crop improvement involves",
+  "id": "agr-031",
+  "topic": "Reproduction in Farm Animals",
+  "question": "The process of mating in poultry is referred to as",
   "options": [
-   "crossing two different varieties",
-   "introducing a foreign variety",
-   "choosing the best plants for breeding",
-   "using chemicals to kill pests"
+   "servicing",
+   "kidding",
+   "tupping",
+   "treading"
   ],
-  "answer": 2,
-  "explanation": "Farmers and breeders select plants with desirable traits to multiply or breed from.",
+  "answer": 3,
+  "explanation": "Mating in poultry is called treading.",
+  "group": 2
+ },
+ {
+  "id": "agr-035",
+  "topic": "Animal Health",
+  "question": "The causative organism of Avian influenza is a",
+  "options": [
+   "bacterium",
+   "virus",
+   "fungus",
+   "protozoan."
+  ],
+  "answer": 1,
+  "explanation": "Avian influenza (bird flu) is caused by a virus.",
   "group": 2
  },
  {
@@ -868,34 +911,6 @@
   "group": 2
  },
  {
-  "id": "agr-031",
-  "topic": "Reproduction in Farm Animals",
-  "question": "The process of mating in poultry is referred to as",
-  "options": [
-   "servicing",
-   "kidding",
-   "tupping",
-   "treading"
-  ],
-  "answer": 3,
-  "explanation": "Mating in poultry is called treading.",
-  "group": 2
- },
- {
-  "id": "agr-063",
-  "topic": "Animal Nutrition",
-  "question": "The correct sequence of feed utilization in farm animals is",
-  "options": [
-   "digestion-ingestion-absorption-assimilation",
-   "ingestion-digestion-assimilation-absorption",
-   "ingestion-digestion-absorption-assimilation",
-   "digestion-assimilation-ingestion-absorption"
-  ],
-  "answer": 2,
-  "explanation": "Feed is first ingested (taken in), then digested (broken down into soluble nutrients), then absorbed through the wall of the small intestine into the bloodstream, and finally assimilated - used by the body cells for energy, growth and repair. Option B swaps the last two stages: nutrients must be absorbed into the blood before the cells can use them.",
-  "group": 1
- },
- {
   "id": "agr-137",
   "topic": "Livestock Management",
   "question": "Intensive management of livestock means animals are",
@@ -924,17 +939,17 @@
   "group": 2
  },
  {
-  "id": "agr-037",
-  "topic": "Animal Improvement",
-  "question": "Selection based on the performance of ancestors is referred to as",
+  "id": "agr-gen-016",
+  "topic": "Fisheries and Wildlife",
+  "question": "The rearing of fish in ponds is called",
   "options": [
-   "family selection",
-   "pedigree selection",
-   "progeny selection",
-   "line selection."
+   "Pisciculture",
+   "Apiculture",
+   "Silviculture",
+   "Horticulture"
   ],
-  "answer": 1,
-  "explanation": "Pedigree selection judges an animal by the performance of its ancestors recorded in its pedigree.",
+  "answer": 0,
+  "explanation": "Pisciculture is the rearing of fish in ponds or other controlled water bodies.",
   "group": 2
  },
  {
@@ -1064,20 +1079,6 @@
   "group": 2
  },
  {
-  "id": "agr-056",
-  "topic": "Mechanization and Sources of Farm Power",
-  "question": "The use of animal traction is limited in the forest zones of West Africa because of the",
-  "options": [
-   "Topography of the forest land",
-   "presence of tsetse flies",
-   "High amount of rainfall",
-   "culture of the people"
-  ],
-  "answer": 1,
-  "explanation": "Tsetse flies spread trypanosomiasis, which kills draught animals, so animal traction is limited in the forest zones where the flies thrive.",
-  "group": 6
- },
- {
   "id": "agr-146",
   "topic": "Processing and Storage",
   "question": "Garri is processed from cassava by",
@@ -1120,20 +1121,6 @@
   "group": 2
  },
  {
-  "id": "agr-149",
-  "topic": "Meaning and Scope of Agriculture",
-  "question": "Which of the following is a branch of agriculture?",
-  "options": [
-   "Banking",
-   "Textile weaving",
-   "Crop production",
-   "Civil engineering"
-  ],
-  "answer": 2,
-  "explanation": "The branches of agriculture include crop production, animal production, forestry and fisheries.",
-  "group": 3
- },
- {
   "id": "agr-059",
   "topic": "Importance of Agriculture",
   "question": "Which of the following statements about agricultural development are true? It leads to I. increased processing of produce II. Increased food production. III. High productivity. IV. Increased agricultural labour force.",
@@ -1148,6 +1135,34 @@
   "group": 3
  },
  {
+  "id": "agr-149",
+  "topic": "Meaning and Scope of Agriculture",
+  "question": "Which of the following is a branch of agriculture?",
+  "options": [
+   "Banking",
+   "Textile weaving",
+   "Crop production",
+   "Civil engineering"
+  ],
+  "answer": 2,
+  "explanation": "The branches of agriculture include crop production, animal production, forestry and fisheries.",
+  "group": 3
+ },
+ {
+  "id": "agr-gen-003",
+  "topic": "Agricultural Ecology",
+  "question": "The earthworm is described as a friend of the farmer because it",
+  "options": [
+   "eats crop roots",
+   "improves soil aeration and fertility",
+   "spreads plant diseases",
+   "competes with crops for nutrients"
+  ],
+  "answer": 1,
+  "explanation": "Earthworms burrow through the soil, improving aeration and drainage, and their castings enrich the soil.",
+  "group": 3
+ },
+ {
   "id": "agr-150",
   "topic": "Genetics",
   "question": "Mendel's first law, the law of segregation, states that",
@@ -1159,6 +1174,20 @@
   ],
   "answer": 1,
   "explanation": "Each gamete receives only one allele of each pair, so offspring get one allele from each parent.",
+  "group": 3
+ },
+ {
+  "id": "agr-160",
+  "topic": "Crop Improvement",
+  "question": "Crossing in crop improvement is the",
+  "options": [
+   "planting of one variety alone",
+   "introduction of a variety from abroad",
+   "selection of seeds from a store",
+   "mating of two different varieties to combine their good traits"
+  ],
+  "answer": 3,
+  "explanation": "Hybridisation crosses parents with different qualities to produce superior offspring.",
   "group": 3
  },
  {
@@ -1204,18 +1233,18 @@
   "group": 3
  },
  {
-  "id": "agr-011",
-  "topic": "Rocks and Soil Formation",
-  "question": "An example of igneous rock is",
+  "id": "agr-026",
+  "topic": "Soil Fertility",
+  "question": "The fertility of soils under forest is sustained mainly by",
   "options": [
-   "marble",
-   "basalt",
-   "slate",
-   "dolomite."
+   "nutrient recycling",
+   "rodent activities",
+   "being protected from direct rays of the sun",
+   "preventing raindrops from directly hitting the soil."
   ],
-  "answer": 1,
-  "explanation": "Basalt forms when molten lava cools and solidifies, so it is an igneous rock; marble and slate are metamorphic, dolomite is sedimentary.",
-  "group": 6
+  "answer": 0,
+  "explanation": "Fallen leaves and dead plants rot and return nutrients to the soil, so nutrient recycling keeps forest soils fertile.",
+  "group": 3
  },
  {
   "id": "agr-154",
@@ -1232,17 +1261,17 @@
   "group": 3
  },
  {
-  "id": "agr-026",
+  "id": "agr-gen-010",
   "topic": "Soil Fertility",
-  "question": "The fertility of soils under forest is sustained mainly by",
+  "question": "Which of the following improves soil fertility?",
   "options": [
-   "nutrient recycling",
-   "rodent activities",
-   "being protected from direct rays of the sun",
-   "preventing raindrops from directly hitting the soil."
+   "Application of organic manure",
+   "Continuous cropping without fallow",
+   "Burning of vegetation",
+   "Removal of topsoil"
   ],
   "answer": 0,
-  "explanation": "Fallen leaves and dead plants rot and return nutrients to the soil, so nutrient recycling keeps forest soils fertile.",
+  "explanation": "Organic manure adds nutrients and humus to the soil and so improves its fertility.",
   "group": 3
  },
  {
@@ -1260,6 +1289,20 @@
   "group": 3
  },
  {
+  "id": "agr-083",
+  "topic": "Plant Propagation Methods",
+  "question": "In crop production, ginger is propagated by",
+  "options": [
+   "seeds",
+   "bulbs",
+   "rhizome",
+   "corn"
+  ],
+  "answer": 2,
+  "explanation": "Ginger is propagated by planting pieces of its underground rhizome.",
+  "group": 3
+ },
+ {
   "id": "agr-155",
   "topic": "Plant Forms and Functions",
   "question": "A monocotyledonous plant has",
@@ -1274,17 +1317,17 @@
   "group": 3
  },
  {
-  "id": "agr-156",
-  "topic": "Growth, Development and Reproduction",
-  "question": "Pollination is the transfer of pollen grains from the",
+  "id": "agr-tp-012",
+  "topic": "Cropping Systems, Planting Patterns and Plant Densities",
+  "question": "A farmer plants maize at a spacing of 75 cm by 25 cm. The plant population per hectare is",
   "options": [
-   "sepal to the petal",
-   "stigma to the anther",
-   "anther to the stigma of a flower",
-   "ovary to the petal"
+   "53,333",
+   "53,000",
+   "13,333",
+   "26,667"
   ],
-  "answer": 2,
-  "explanation": "Pollination moves pollen from the male anther to the female stigma, after which fertilisation can occur.",
+  "answer": 0,
+  "explanation": "Area occupied by one stand = 0.75 m x 0.25 m = 0.1875 m². Plant population per hectare = 10,000 m² ÷ 0.1875 m² = 53,333 stands.",
   "group": 3
  },
  {
@@ -1330,20 +1373,6 @@
   "group": 3
  },
  {
-  "id": "agr-158",
-  "topic": "Weeds",
-  "question": "Spear grass is a common weed known scientifically as",
-  "options": [
-   "Chromolaena odorata",
-   "Imperata cylindrica",
-   "Cyperus rotundus",
-   "Eichhornia crassipes"
-  ],
-  "answer": 1,
-  "explanation": "Imperata cylindrica, or spear grass, is a troublesome perennial grass weed.",
-  "group": 3
- },
- {
   "id": "agr-051",
   "topic": "Crop Diseases",
   "question": "A regulatory control of diseases in crop production is",
@@ -1358,31 +1387,17 @@
   "group": 3
  },
  {
-  "id": "agr-159",
-  "topic": "Crop Pests",
-  "question": "The cotton bollworm attacks the",
+  "id": "agr-158",
+  "topic": "Weeds",
+  "question": "Spear grass is a common weed known scientifically as",
   "options": [
-   "leaves of yam only",
-   "stems of cocoa only",
-   "roots of cassava",
-   "bolls and fruits of cotton and other crops"
+   "Chromolaena odorata",
+   "Imperata cylindrica",
+   "Cyperus rotundus",
+   "Eichhornia crassipes"
   ],
-  "answer": 3,
-  "explanation": "Bollworm larvae feed on cotton bolls, tomatoes and other fruits.",
-  "group": 3
- },
- {
-  "id": "agr-160",
-  "topic": "Crop Improvement",
-  "question": "Crossing in crop improvement is the",
-  "options": [
-   "planting of one variety alone",
-   "introduction of a variety from abroad",
-   "selection of seeds from a store",
-   "mating of two different varieties to combine their good traits"
-  ],
-  "answer": 3,
-  "explanation": "Hybridisation crosses parents with different qualities to produce superior offspring.",
+  "answer": 1,
+  "explanation": "Imperata cylindrica, or spear grass, is a troublesome perennial grass weed.",
   "group": 3
  },
  {
@@ -1397,34 +1412,6 @@
   ],
   "answer": 0,
   "explanation": "The Yankasa is the most widespread sheep breed in Nigeria and is found in all parts of the country.",
-  "group": 3
- },
- {
-  "id": "agr-161",
-  "topic": "General Terminology in Animal Production",
-  "question": "A castrated male chicken is called a",
-  "options": [
-   "rooster",
-   "pullet",
-   "cockerel",
-   "capon"
-  ],
-  "answer": 3,
-  "explanation": "A capon is a castrated cockerel, kept for meat production.",
-  "group": 3
- },
- {
-  "id": "agr-162",
-  "topic": "Anatomy and Physiology of Farm Animals",
-  "question": "The largest compartment of the ruminant stomach is the",
-  "options": [
-   "abomasum",
-   "rumen",
-   "omasum",
-   "reticulum"
-  ],
-  "answer": 1,
-  "explanation": "The rumen is the biggest chamber, where microbes ferment food and the cud is formed.",
   "group": 3
  },
  {
@@ -1453,6 +1440,34 @@
   ],
   "answer": 2,
   "explanation": "Weight gain = 45 - 25 = 20 kg. FCR = feed / gain = 60 / 20 = 3, so the ratio is 3:1.",
+  "group": 3
+ },
+ {
+  "id": "agr-161",
+  "topic": "General Terminology in Animal Production",
+  "question": "A castrated male chicken is called a",
+  "options": [
+   "rooster",
+   "pullet",
+   "cockerel",
+   "capon"
+  ],
+  "answer": 3,
+  "explanation": "A capon is a castrated cockerel, kept for meat production.",
+  "group": 3
+ },
+ {
+  "id": "agr-162",
+  "topic": "Anatomy and Physiology of Farm Animals",
+  "question": "The largest compartment of the ruminant stomach is the",
+  "options": [
+   "abomasum",
+   "rumen",
+   "omasum",
+   "reticulum"
+  ],
+  "answer": 1,
+  "explanation": "The rumen is the biggest chamber, where microbes ferment food and the cud is formed.",
   "group": 3
  },
  {
@@ -1498,20 +1513,6 @@
   "group": 3
  },
  {
-  "id": "agr-165",
-  "topic": "Factors of Agricultural Production",
-  "question": "The factors of agricultural production are",
-  "options": [
-   "land, water, air and sunlight",
-   "seeds, fertiliser, tools and chemicals",
-   "rainfall, soil, crops and animals",
-   "land, labour, capital and management"
-  ],
-  "answer": 3,
-  "explanation": "Land, labour, capital and management are the resources combined to produce farm output.",
-  "group": 3
- },
- {
   "id": "agr-039",
   "topic": "Basic Economic Principles",
   "question": "From the curve above, at what point is it advisable for the farmer to stop further addition of input?",
@@ -1523,7 +1524,21 @@
   ],
   "answer": 2,
   "explanation": "At point III the marginal product of the input becomes negative, so adding more input reduces total output and the farmer should stop.",
-  "image": "https://myschool.ng/storage/classroom/18509821655_Picture1.png",
+  "group": 3,
+  "image": "https://myschool.ng/storage/classroom/18509821655_Picture1.png"
+ },
+ {
+  "id": "agr-165",
+  "topic": "Factors of Agricultural Production",
+  "question": "The factors of agricultural production are",
+  "options": [
+   "land, water, air and sunlight",
+   "seeds, fertiliser, tools and chemicals",
+   "rainfall, soil, crops and animals",
+   "land, labour, capital and management"
+  ],
+  "answer": 3,
+  "explanation": "Land, labour, capital and management are the resources combined to produce farm output.",
   "group": 3
  },
  {
@@ -1583,6 +1598,20 @@
   "group": 3
  },
  {
+  "id": "agr-064",
+  "topic": "Mechanization and Sources of Farm Power",
+  "question": "Which of the following statements is a disadvantage of human power? It",
+  "options": [
+   "controls other sources of farm power",
+   "brings about least damage",
+   "is easily available and controlled",
+   "has low output."
+  ],
+  "answer": 3,
+  "explanation": "Human power has low output because a person can only do a small amount of work in a given time.",
+  "group": 3
+ },
+ {
   "id": "agr-082",
   "topic": "Farm Surveying and Farmstead Planning",
   "question": "The instrument which enables a surveyor to find the direction of a base line is",
@@ -1625,20 +1654,6 @@
   "group": 3
  },
  {
-  "id": "agr-064",
-  "topic": "Mechanization and Sources of Farm Power",
-  "question": "Which of the following statements is a disadvantage of human power? It",
-  "options": [
-   "controls other sources of farm power",
-   "brings about least damage",
-   "is easily available and controlled",
-   "has low output."
-  ],
-  "answer": 3,
-  "explanation": "Human power has low output because a person can only do a small amount of work in a given time.",
-  "group": 3
- },
- {
   "id": "agr-172",
   "topic": "Processing and Storage",
   "question": "Palm oil is extracted from oil palm fruits by",
@@ -1667,18 +1682,18 @@
   "group": 3
  },
  {
-  "id": "agr-174",
-  "topic": "Application of ICT in Agriculture",
-  "question": "A farmer can use a mobile phone to",
+  "id": "agr-073",
+  "topic": "Importance of Agriculture",
+  "question": "Agriculture contributes to the economy of West African countries through the following means except",
   "options": [
-   "harvest his crops",
-   "plough his farm",
-   "store his grains",
-   "receive weather forecasts and market prices"
+   "Reduction of poverty through job creation",
+   "Supply of armament for territorial defence",
+   "Provision of foreign exchange",
+   "supply of raw materials to industries"
   ],
-  "answer": 3,
-  "explanation": "Phones give farmers access to weather, prices and advice through calls and messages.",
-  "group": 3
+  "answer": 1,
+  "explanation": "Agriculture earns foreign exchange, supplies raw materials and creates jobs, but it does not supply armament for defence.",
+  "group": 4
  },
  {
   "id": "agr-175",
@@ -1692,20 +1707,6 @@
   ],
   "answer": 1,
   "explanation": "Forestry involves planting, managing and harvesting trees for timber and other products.",
-  "group": 4
- },
- {
-  "id": "agr-073",
-  "topic": "Importance of Agriculture",
-  "question": "Agriculture contributes to the economy of West African countries through the following means except",
-  "options": [
-   "Reduction of poverty through job creation",
-   "Supply of armament for territorial defence",
-   "Provision of foreign exchange",
-   "supply of raw materials to industries"
-  ],
-  "answer": 1,
-  "explanation": "Agriculture earns foreign exchange, supplies raw materials and creates jobs, but it does not supply armament for defence.",
   "group": 4
  },
  {
@@ -1723,6 +1724,34 @@
   "group": 4
  },
  {
+  "id": "agr-112",
+  "topic": "Animal Improvement",
+  "question": "Animal improvement aims at producing animals that",
+  "options": [
+   "grow slowly and yield less",
+   "give higher yields of meat, milk or eggs",
+   "are more prone to disease",
+   "eat more feed for less output"
+  ],
+  "answer": 1,
+  "explanation": "Breeding improves productivity, growth rate, disease resistance and feed efficiency.",
+  "group": 4
+ },
+ {
+  "id": "agr-190",
+  "topic": "Animal Improvement",
+  "question": "Selection in animal breeding means choosing animals with",
+  "options": [
+   "no regard for their traits",
+   "desirable traits as parents of the next generation",
+   "the lowest yields for breeding",
+   "the oldest age for breeding"
+  ],
+  "answer": 1,
+  "explanation": "Animals with good milk yield, growth or egg laying are selected to breed.",
+  "group": 4
+ },
+ {
   "id": "agr-177",
   "topic": "Farm Inputs",
   "question": "One use of fertiliser on the farm is to",
@@ -1737,6 +1766,20 @@
   "group": 4
  },
  {
+  "id": "agr-100",
+  "topic": "History of Agricultural Development in West Africa",
+  "question": "Operation Feed the Nation was launched in Nigeria in",
+  "options": [
+   "1976",
+   "1999",
+   "1985",
+   "1960"
+  ],
+  "answer": 0,
+  "explanation": "Operation Feed the Nation was introduced in 1976 to boost food production.",
+  "group": 4
+ },
+ {
   "id": "agr-178",
   "topic": "Roles of Government and NGOs in Agricultural Development",
   "question": "One agricultural law in Nigeria is the",
@@ -1748,6 +1791,20 @@
   ],
   "answer": 1,
   "explanation": "The Land Use Act of 1978 governs land ownership and use, which affects farming.",
+  "group": 4
+ },
+ {
+  "id": "agr-052",
+  "topic": "Soil Fertility",
+  "question": "Which of the following statements about soil organisms is false?",
+  "options": [
+   "Soil pH will affect the population of soil organisms",
+   "Population of soil living organisms is increased with increase in soil organic matter",
+   "Soil with good texture and structure cannot harbour soil microbes",
+   "Soil temperature affects the activities of soil organisms."
+  ],
+  "answer": 0,
+  "explanation": "Soils with good texture and structure support many microbes, so this statement is false. The others are true.",
   "group": 4
  },
  {
@@ -1779,20 +1836,6 @@
   "group": 4
  },
  {
-  "id": "agr-052",
-  "topic": "Soil Fertility",
-  "question": "Which of the following statements about soil organisms is false?",
-  "options": [
-   "Soil pH will affect the population of soil organisms",
-   "Population of soil living organisms is increased with increase in soil organic matter",
-   "Soil with good texture and structure cannot harbour soil microbes",
-   "Soil temperature affects the activities of soil organisms."
-  ],
-  "answer": 0,
-  "explanation": "Soils with good texture and structure support many microbes, so this statement is false. The others are true.",
-  "group": 4
- },
- {
   "id": "agr-180",
   "topic": "Land Preparation and Soil Tillage",
   "question": "Tillage is the",
@@ -1807,19 +1850,18 @@
   "group": 4
  },
  {
-  "id": "agr-015",
-  "topic": "Plant Forms and Functions",
-  "question": "Use the diagram below to this answer The structure labeled I represents a",
+  "id": "agr-156",
+  "topic": "Growth, Development and Reproduction",
+  "question": "Pollination is the transfer of pollen grains from the",
   "options": [
-   "root tuber",
-   "groundnut",
-   "root nodule",
-   "root hair."
+   "sepal to the petal",
+   "stigma to the anther",
+   "anther to the stigma of a flower",
+   "ovary to the petal"
   ],
-  "answer": 3,
-  "explanation": "The structure labelled I is a root hair, a fine outgrowth of the root epidermis that absorbs water and mineral salts.",
-  "image": "https://myschool.ng/storage/classroom/18509764793_tree.png",
-  "group": 1
+  "answer": 2,
+  "explanation": "Pollination moves pollen from the male anther to the female stigma, after which fertilisation can occur.",
+  "group": 4
  },
  {
   "id": "agr-181",
@@ -1850,20 +1892,6 @@
   "group": 4
  },
  {
-  "id": "agr-182",
-  "topic": "Pasture and Forage Crops",
-  "question": "One example of a pasture legume is",
-  "options": [
-   "Guinea grass",
-   "Stylosanthes",
-   "Elephant grass",
-   "Spear grass"
-  ],
-  "answer": 1,
-  "explanation": "Stylosanthes is a legume used in pastures, while Guinea grass and elephant grass are pasture grasses.",
-  "group": 4
- },
- {
   "id": "agr-022",
   "topic": "Floriculture",
   "question": "Floriculture deals with the study of",
@@ -1878,17 +1906,31 @@
   "group": 4
  },
  {
-  "id": "agr-183",
-  "topic": "Weeds",
-  "question": "Siam weed is known scientifically as",
+  "id": "agr-094",
+  "topic": "Forest Management (Silviculture)",
+  "question": "The main objective of establishing forest in the arid region is to",
   "options": [
-   "Panicum maximum",
-   "Imperata cylindrica",
-   "Commelina benghalensis",
-   "Chromolaena odorata"
+   "check desert encroachment",
+   "provide firewood for cooking",
+   "provide bush-meat",
+   "improve the beauty of the environment."
   ],
-  "answer": 3,
-  "explanation": "Chromolaena odorata, or Siam weed, is a fast-spreading shrubby weed of farmland.",
+  "answer": 0,
+  "explanation": "Planting forests in arid regions forms a shelterbelt that checks desert encroachment.",
+  "group": 4
+ },
+ {
+  "id": "agr-182",
+  "topic": "Pasture and Forage Crops",
+  "question": "One example of a pasture legume is",
+  "options": [
+   "Guinea grass",
+   "Stylosanthes",
+   "Elephant grass",
+   "Spear grass"
+  ],
+  "answer": 1,
+  "explanation": "Stylosanthes is a legume used in pastures, while Guinea grass and elephant grass are pasture grasses.",
   "group": 4
  },
  {
@@ -1906,31 +1948,45 @@
   "group": 4
  },
  {
-  "id": "agr-184",
-  "topic": "Crop Pests",
-  "question": "Aphids damage crops mainly by",
+  "id": "agr-183",
+  "topic": "Weeds",
+  "question": "Siam weed is known scientifically as",
   "options": [
-   "eating stored seeds",
-   "cutting roots",
-   "boring into stems",
-   "sucking sap from tender shoots and leaves"
+   "Panicum maximum",
+   "Imperata cylindrica",
+   "Commelina benghalensis",
+   "Chromolaena odorata"
   ],
   "answer": 3,
-  "explanation": "Aphids suck plant sap, weaken the plant and spread virus diseases.",
+  "explanation": "Chromolaena odorata, or Siam weed, is a fast-spreading shrubby weed of farmland.",
   "group": 4
  },
  {
-  "id": "agr-094",
-  "topic": "Forest Management (Silviculture)",
-  "question": "The main objective of establishing forest in the arid region is to",
+  "id": "agr-057",
+  "topic": "Reproduction in Farm Animals",
+  "question": "In preparing for parturition of a sow, warmth should be provided to",
   "options": [
-   "check desert encroachment",
-   "provide firewood for cooking",
-   "provide bush-meat",
-   "improve the beauty of the environment."
+   "Promote growth of hair of the young",
+   "make the young suckle colostrum's",
+   "prevent anaemia in the young",
+   "prevent chilling of the young."
+  ],
+  "answer": 3,
+  "explanation": "Warmth (e.g. a creep heater) prevents chilling of newborn piglets.",
+  "group": 4
+ },
+ {
+  "id": "agr-095",
+  "topic": "Animal Nutrition",
+  "question": "The data for feed consumption and weighing gain of four farm animals labelled P, Q, R and S are shown below. P-50kg feed consumed and 20kg weight gained Q-90kg feed consumed and 30kg weight gained R-100kg feed consumed and 25kg weight gained S - 150kg feed consumed and 30kg weight gained. The feed conversion efficiency of the poorest weight gainer is",
+  "options": [
+   "0.4",
+   "0.33",
+   "0.25",
+   "0.2"
   ],
   "answer": 0,
-  "explanation": "Planting forests in arid regions forms a shelterbelt that checks desert encroachment.",
+  "explanation": "The poorest weight gainer is P, which gained only 20 kg. Its feed conversion efficiency = gain / feed = 20 / 50 = 0.4.",
   "group": 4
  },
  {
@@ -1976,34 +2032,6 @@
   "group": 4
  },
  {
-  "id": "agr-057",
-  "topic": "Reproduction in Farm Animals",
-  "question": "In preparing for parturition of a sow, warmth should be provided to",
-  "options": [
-   "Promote growth of hair of the young",
-   "make the young suckle colostrum's",
-   "prevent anaemia in the young",
-   "prevent chilling of the young."
-  ],
-  "answer": 3,
-  "explanation": "Warmth (e.g. a creep heater) prevents chilling of newborn piglets.",
-  "group": 4
- },
- {
-  "id": "agr-095",
-  "topic": "Animal Nutrition",
-  "question": "The data for feed consumption and weighing gain of four farm animals labelled P, Q, R and S are shown below. P-50kg feed consumed and 20kg weight gained Q-90kg feed consumed and 30kg weight gained R-100kg feed consumed and 25kg weight gained S - 150kg feed consumed and 30kg weight gained. The feed conversion efficiency of the poorest weight gainer is",
-  "options": [
-   "0.4",
-   "0.33",
-   "0.25",
-   "0.2"
-  ],
-  "answer": 0,
-  "explanation": "The poorest weight gainer is P, which gained only 20 kg. Its feed conversion efficiency = gain / feed = 20 / 50 = 0.4.",
-  "group": 4
- },
- {
   "id": "agr-188",
   "topic": "Livestock Management",
   "question": "Semi-intensive management of livestock combines",
@@ -2018,17 +2046,17 @@
   "group": 4
  },
  {
-  "id": "agr-067",
-  "topic": "Animal Health",
-  "question": "Which of the following diseases commonly occurs during brooding? I. Yolk sac infection II. Coccidiosis III. Fowl pox IV. Pullorum",
+  "id": "agr-111",
+  "topic": "Bee-keeping (Apiculture)",
+  "question": "Apiculture is the rearing of",
   "options": [
-   "I, II and III only",
-   "I, II and IV only",
-   "I, III and IV only",
-   "I, II and IV."
+   "silkworms for silk",
+   "bees for honey and beeswax",
+   "fish in ponds",
+   "poultry for eggs"
   ],
-  "answer": 2,
-  "explanation": "Yolk sac infection, fowl pox and pullorum strike chicks in the brooder, while coccidiosis is mainly a disease of older growing birds.",
+  "answer": 1,
+  "explanation": "Beekeeping, or apiculture, manages bees to harvest honey, wax and other products.",
   "group": 4
  },
  {
@@ -2043,20 +2071,6 @@
   ],
   "answer": 0,
   "explanation": "Fish farming, or aquaculture, raises fish such as catfish and tilapia in ponds, tanks or cages.",
-  "group": 4
- },
- {
-  "id": "agr-190",
-  "topic": "Animal Improvement",
-  "question": "Selection in animal breeding means choosing animals with",
-  "options": [
-   "no regard for their traits",
-   "desirable traits as parents of the next generation",
-   "the lowest yields for breeding",
-   "the oldest age for breeding"
-  ],
-  "answer": 1,
-  "explanation": "Animals with good milk yield, growth or egg laying are selected to breed.",
   "group": 4
  },
  {
@@ -2144,20 +2158,6 @@
   "group": 4
  },
  {
-  "id": "agr-196",
-  "topic": "Simple Farm Tools",
-  "question": "A sickle is used on the farm for",
-  "options": [
-   "digging the soil",
-   "planting seeds",
-   "harvesting cereals and cutting grass",
-   "spraying pesticides"
-  ],
-  "answer": 2,
-  "explanation": "The curved blade of a sickle cuts rice, millet and grasses at harvest.",
-  "group": 4
- },
- {
   "id": "agr-047",
   "topic": "Farm Machinery and Implements",
   "question": "Which of the following routine maintenance in a tractor is necessary on daily basis?",
@@ -2169,6 +2169,20 @@
   ],
   "answer": 3,
   "explanation": "Checking the engine oil level is a daily routine maintenance task on a tractor; the others are done at longer intervals.",
+  "group": 4
+ },
+ {
+  "id": "agr-196",
+  "topic": "Simple Farm Tools",
+  "question": "A sickle is used on the farm for",
+  "options": [
+   "digging the soil",
+   "planting seeds",
+   "harvesting cereals and cutting grass",
+   "spraying pesticides"
+  ],
+  "answer": 2,
+  "explanation": "The curved blade of a sickle cuts rice, millet and grasses at harvest.",
   "group": 4
  },
  {
@@ -2212,20 +2226,6 @@
   "answer": 0,
   "explanation": "Genes are moved between organisms to give a crop or animal a desired trait.",
   "group": 4
- },
- {
-  "id": "agr-008",
-  "topic": "Application of ICT in Agriculture",
-  "question": "The desktop computer used for data management in agri-business is",
-  "options": [
-   "an analog computer",
-   "a super computer",
-   "a hybrid computer",
-   "a mainframe computer"
-  ],
-  "answer": 2,
-  "explanation": "A hybrid computer combines analogue and digital processing, so it can handle both measured data and discrete records - the mix of data involved in managing an agri-business. The JAMB key gives hybrid computer (option C).",
-  "group": 1
  },
  {
   "id": "agr-200",
@@ -2298,6 +2298,48 @@
   "group": 5
  },
  {
+  "id": "agr-213",
+  "topic": "Crop Improvement",
+  "question": "Introduction as a method of crop improvement means",
+  "options": [
+   "selecting seeds from a farm",
+   "bringing a new variety from another place for trial",
+   "grafting one plant on another",
+   "crossing two local varieties"
+  ],
+  "answer": 1,
+  "explanation": "New varieties are introduced from other regions and tested before being released to farmers.",
+  "group": 5
+ },
+ {
+  "id": "agr-gen-004",
+  "topic": "Farm Inputs",
+  "question": "Which of the following is NOT a farm input?",
+  "options": [
+   "Seeds",
+   "Fertilizers",
+   "Farm produce for sale",
+   "Pesticides"
+  ],
+  "answer": 2,
+  "explanation": "Seeds, fertilizers and pesticides are inputs used in production; farm produce for sale is an output of the farm.",
+  "group": 5
+ },
+ {
+  "id": "agr-gen-006",
+  "topic": "History of Agricultural Development in West Africa",
+  "question": "The main system of farming practised in West Africa in the early days was",
+  "options": [
+   "shifting cultivation",
+   "mixed farming",
+   "plantation agriculture",
+   "irrigation farming"
+  ],
+  "answer": 0,
+  "explanation": "Early farming in West Africa was shifting cultivation, in which land was cropped for a few years and then left fallow.",
+  "group": 5
+ },
+ {
   "id": "agr-204",
   "topic": "Roles of Government and NGOs in Agricultural Development",
   "question": "Non-governmental organisations contribute to agricultural development by",
@@ -2309,6 +2351,20 @@
   ],
   "answer": 1,
   "explanation": "NGOs run training, distribute seeds and tools, and support rural communities.",
+  "group": 5
+ },
+ {
+  "id": "agr-068",
+  "topic": "Soil Fertility",
+  "question": "A detrimental effect of bush burning is that it",
+  "options": [
+   "destroys soil organic matter",
+   "Destroys weed seeds",
+   "sterilizes the soil",
+   "adds potash to the soil"
+  ],
+  "answer": 0,
+  "explanation": "Bush burning destroys the organic matter in the soil, lowering its fertility.",
   "group": 5
  },
  {
@@ -2340,20 +2396,6 @@
   "group": 5
  },
  {
-  "id": "agr-068",
-  "topic": "Soil Fertility",
-  "question": "A detrimental effect of bush burning is that it",
-  "options": [
-   "destroys soil organic matter",
-   "Destroys weed seeds",
-   "sterilizes the soil",
-   "adds potash to the soil"
-  ],
-  "answer": 0,
-  "explanation": "Bush burning destroys the organic matter in the soil, lowering its fertility.",
-  "group": 5
- },
- {
   "id": "agr-206",
   "topic": "Land Preparation and Soil Tillage",
   "question": "Zero tillage means planting crops",
@@ -2379,8 +2421,8 @@
   ],
   "answer": 0,
   "explanation": "The root shown is that of a legume, whose root nodules house Rhizobium bacteria that fix atmospheric nitrogen.",
-  "image": "https://myschool.ng/storage/classroom/8542969608_tree.png",
-  "group": 5
+  "group": 5,
+  "image": "https://myschool.ng/storage/classroom/8542969608_tree.png"
  },
  {
   "id": "agr-207",
@@ -2394,21 +2436,6 @@
   ],
   "answer": 1,
   "explanation": "The fertilised ovary swells to become the fruit, while the ovules become seeds.",
-  "group": 5
- },
- {
-  "id": "agr-046",
-  "topic": "Plant Propagation Methods",
-  "question": "Use the following diagram below to answer this question During which of the following plant propagation methods is the tool represented used?",
-  "options": [
-   "Seed planting.",
-   "Seedling transplant",
-   "Budding.",
-   "Layering."
-  ],
-  "answer": 2,
-  "explanation": "The tool shown is a budding knife, used to make the cut in the stock and insert the bud during budding.",
-  "image": "https://myschool.ng/storage/classroom/24205165488_ke.png",
   "group": 5
  },
  {
@@ -2454,6 +2481,20 @@
   "group": 5
  },
  {
+  "id": "agr-212",
+  "topic": "Forest Management (Silviculture)",
+  "question": "Silviculture is the",
+  "options": [
+   "rearing of fish in ponds",
+   "keeping of bees",
+   "cultivation and management of forests",
+   "growing of flowers"
+  ],
+  "answer": 2,
+  "explanation": "Silviculture covers the planting, tending and harvesting of trees.",
+  "group": 5
+ },
+ {
   "id": "agr-210",
   "topic": "Weeds",
   "question": "One harmful effect of weeds on crops is that they",
@@ -2482,48 +2523,6 @@
   "group": 5
  },
  {
-  "id": "agr-025",
-  "topic": "Crop Pests",
-  "question": "A serious pest of sweet potato whose larvae destroy the foliage is",
-  "options": [
-   "leaf miners",
-   "weevils mea",
-   "mealy bugs",
-   "aphids."
-  ],
-  "answer": 0,
-  "explanation": "Leaf miners lay eggs in sweet potato leaves and their larvae tunnel through and destroy the foliage.",
-  "group": 5
- },
- {
-  "id": "agr-212",
-  "topic": "Forest Management (Silviculture)",
-  "question": "Silviculture is the",
-  "options": [
-   "rearing of fish in ponds",
-   "keeping of bees",
-   "cultivation and management of forests",
-   "growing of flowers"
-  ],
-  "answer": 2,
-  "explanation": "Silviculture covers the planting, tending and harvesting of trees.",
-  "group": 5
- },
- {
-  "id": "agr-213",
-  "topic": "Crop Improvement",
-  "question": "Introduction as a method of crop improvement means",
-  "options": [
-   "selecting seeds from a farm",
-   "bringing a new variety from another place for trial",
-   "grafting one plant on another",
-   "crossing two local varieties"
-  ],
-  "answer": 1,
-  "explanation": "New varieties are introduced from other regions and tested before being released to farmers.",
-  "group": 5
- },
- {
   "id": "agr-029",
   "topic": "General Terminology in Animal Production",
   "question": "A female cattle which has not had a calf or developed into the mature form of a cow is referred to as",
@@ -2535,20 +2534,6 @@
   ],
   "answer": 3,
   "explanation": "A young female cow that has not yet calved is called a heifer.",
-  "group": 5
- },
- {
-  "id": "agr-214",
-  "topic": "Anatomy and Physiology of Farm Animals",
-  "question": "Rumination is the process by which a ruminant",
-  "options": [
-   "digests food in the abomasum",
-   "swallows food without chewing",
-   "regurgitates food and chews it again",
-   "absorbs water in the colon"
-  ],
-  "answer": 2,
-  "explanation": "Ruminants bring back the cud from the rumen to chew it thoroughly a second time.",
   "group": 5
  },
  {
@@ -2594,6 +2579,34 @@
   "group": 5
  },
  {
+  "id": "agr-110",
+  "topic": "Reproduction in Farm Animals",
+  "question": "Oestrus in farm animals is the period when the female is",
+  "options": [
+   "giving birth",
+   "pregnant",
+   "producing milk",
+   "ready to mate and accept the male"
+  ],
+  "answer": 3,
+  "explanation": "Oestrus, or heat, is the period of sexual receptivity in the female.",
+  "group": 5
+ },
+ {
+  "id": "agr-214",
+  "topic": "Anatomy and Physiology of Farm Animals",
+  "question": "Rumination is the process by which a ruminant",
+  "options": [
+   "digests food in the abomasum",
+   "swallows food without chewing",
+   "regurgitates food and chews it again",
+   "absorbs water in the colon"
+  ],
+  "answer": 2,
+  "explanation": "Ruminants bring back the cud from the rumen to chew it thoroughly a second time.",
+  "group": 5
+ },
+ {
   "id": "agr-215",
   "topic": "Fisheries and Wildlife",
   "question": "The commonest fish reared in ponds in Nigeria is the",
@@ -2608,17 +2621,31 @@
   "group": 5
  },
  {
-  "id": "agr-216",
-  "topic": "Animal Improvement",
-  "question": "Cross-breeding in animals is the mating of animals of",
+  "id": "agr-gen-017",
+  "topic": "Bee-keeping (Apiculture)",
+  "question": "The housing of bees is called",
   "options": [
-   "the same breed",
-   "the same family",
-   "two different breeds",
-   "different species"
+   "a hive",
+   "a pen",
+   "a hutch",
+   "a sty"
   ],
-  "answer": 2,
-  "explanation": "Crossing breeds combines their good qualities, often giving hybrid vigour in the offspring.",
+  "answer": 0,
+  "explanation": "Bees are housed in a hive, where they produce honey and beeswax.",
+  "group": 5
+ },
+ {
+  "id": "agr-041",
+  "topic": "Labour Management",
+  "question": "Farm labour is usually measured in terms of",
+  "options": [
+   "amount of wages paid to labour",
+   "hours or days of work by labour",
+   "level of education of labour",
+   "type of work done by labour."
+  ],
+  "answer": 1,
+  "explanation": "Farm labour is measured in man-days or man-hours, that is, the hours or days of work done.",
   "group": 5
  },
  {
@@ -2647,20 +2674,6 @@
   ],
   "answer": 2,
   "explanation": "The farmer takes production decisions and also does much of the work.",
-  "group": 5
- },
- {
-  "id": "agr-041",
-  "topic": "Labour Management",
-  "question": "Farm labour is usually measured in terms of",
-  "options": [
-   "amount of wages paid to labour",
-   "hours or days of work by labour",
-   "level of education of labour",
-   "type of work done by labour."
-  ],
-  "answer": 1,
-  "explanation": "Farm labour is measured in man-days or man-hours, that is, the hours or days of work done.",
   "group": 5
  },
  {
@@ -2706,6 +2719,20 @@
   "group": 5
  },
  {
+  "id": "agr-048",
+  "topic": "Mechanization and Sources of Farm Power",
+  "question": "The type of energy obtain from the sun is",
+  "options": [
+   "hydro energy",
+   "solar energy",
+   "thermal energy",
+   "wind energy."
+  ],
+  "answer": 1,
+  "explanation": "Solar energy is the energy obtained from the sun.",
+  "group": 5
+ },
+ {
   "id": "agr-222",
   "topic": "Farm Surveying and Farmstead Planning",
   "question": "A measuring tape is used in farm surveying to measure",
@@ -2731,20 +2758,6 @@
   ],
   "answer": 2,
   "explanation": "The sprayer, carried on the back, applies chemicals as a fine spray.",
-  "group": 5
- },
- {
-  "id": "agr-048",
-  "topic": "Mechanization and Sources of Farm Power",
-  "question": "The type of energy obtain from the sun is",
-  "options": [
-   "hydro energy",
-   "solar energy",
-   "thermal energy",
-   "wind energy."
-  ],
-  "answer": 1,
-  "explanation": "Solar energy is the energy obtained from the sun.",
   "group": 5
  },
  {
@@ -2788,20 +2801,6 @@
   "answer": 2,
   "explanation": "GPS helps in mapping fields and in precision farming operations.",
   "group": 5
- },
- {
-  "id": "agr-009",
-  "topic": "Introduction to Agricultural Research and Statistics",
-  "question": "A hypothesis can be described as",
-  "options": [
-   "predictive statement relating to experimental variables",
-   "a postulate of general acceptance",
-   "a research reasoning based on an accurate statement about the population",
-   "a postulate based on experimental samples"
-  ],
-  "answer": 0,
-  "explanation": "A hypothesis is a testable, predictive statement linking the variables of an experiment.",
-  "group": 1
  },
  {
   "id": "agr-227",
@@ -2860,6 +2859,20 @@
   "group": 6
  },
  {
+  "id": "agr-239",
+  "topic": "Crop Improvement",
+  "question": "Quarantine in crop improvement is important because it",
+  "options": [
+   "reduces the cost of seeds",
+   "increases the yield of crops",
+   "prevents the entry of pests and diseases with introduced plants",
+   "speeds up germination"
+  ],
+  "answer": 2,
+  "explanation": "Imported plant materials are inspected and held in quarantine to keep out foreign pests and diseases.",
+  "group": 6
+ },
+ {
   "id": "agr-230",
   "topic": "Farm Inputs",
   "question": "A farmer should handle agrochemicals with care because they",
@@ -2885,6 +2898,34 @@
   ],
   "answer": 2,
   "explanation": "ADPs provide farmers with improved seeds, fertilisers, credit and extension services.",
+  "group": 6
+ },
+ {
+  "id": "agr-gen-007",
+  "topic": "Roles of Government and NGOs in Agricultural Development",
+  "question": "One role of the government in agricultural development is to",
+  "options": [
+   "provide credit facilities to farmers",
+   "fix prices of farm produce below cost",
+   "ban all agricultural research",
+   "take over all farmland"
+  ],
+  "answer": 0,
+  "explanation": "The government supports farmers by providing credit facilities, inputs, extension services and good roads.",
+  "group": 6
+ },
+ {
+  "id": "agr-011",
+  "topic": "Rocks and Soil Formation",
+  "question": "An example of igneous rock is",
+  "options": [
+   "marble",
+   "basalt",
+   "slate",
+   "dolomite."
+  ],
+  "answer": 1,
+  "explanation": "Basalt forms when molten lava cools and solidifies, so it is an igneous rock; marble and slate are metamorphic, dolomite is sedimentary.",
   "group": 6
  },
  {
@@ -2958,20 +2999,6 @@
   "group": 6
  },
  {
-  "id": "agr-049",
-  "topic": "Plant Propagation Methods",
-  "question": "The process of grafting in crop production involves",
-  "options": [
-   "The fusion of gametes of two crops",
-   "Inducing rooting from stems",
-   "The transfer of a bud from one crop to another",
-   "The joining of two parts from related crops."
-  ],
-  "answer": 3,
-  "explanation": "Grafting joins a scion from one plant to a rootstock of a related plant.",
-  "group": 1
- },
- {
   "id": "agr-234",
   "topic": "Cropping Systems, Planting Patterns and Plant Densities",
   "question": "Intercropping is a system in which",
@@ -3014,6 +3041,20 @@
   "group": 6
  },
  {
+  "id": "agr-238",
+  "topic": "Forest Management (Silviculture)",
+  "question": "One importance of forests is that they",
+  "options": [
+   "destroy wildlife habitats",
+   "provide timber and protect the soil and climate",
+   "increase desertification",
+   "reduce rainfall"
+  ],
+  "answer": 1,
+  "explanation": "Forests supply timber and fuelwood, prevent erosion, and influence rainfall and climate.",
+  "group": 6
+ },
+ {
   "id": "agr-236",
   "topic": "Weeds",
   "question": "Weeds can be controlled by",
@@ -3042,48 +3083,6 @@
   "group": 6
  },
  {
-  "id": "agr-085",
-  "topic": "Crop Pests",
-  "question": "Crop rotation decreases the incidence of pests by",
-  "options": [
-   "breaking life cycles of pests",
-   "attracting pest predators",
-   "Sterilizing the soil",
-   "maintaining soil fertility."
-  ],
-  "answer": 0,
-  "explanation": "Rotating crops breaks pest life cycles because pests that fed on one crop do not find their host when a different crop is planted.",
-  "group": 6
- },
- {
-  "id": "agr-238",
-  "topic": "Forest Management (Silviculture)",
-  "question": "One importance of forests is that they",
-  "options": [
-   "destroy wildlife habitats",
-   "provide timber and protect the soil and climate",
-   "increase desertification",
-   "reduce rainfall"
-  ],
-  "answer": 1,
-  "explanation": "Forests supply timber and fuelwood, prevent erosion, and influence rainfall and climate.",
-  "group": 6
- },
- {
-  "id": "agr-239",
-  "topic": "Crop Improvement",
-  "question": "Quarantine in crop improvement is important because it",
-  "options": [
-   "reduces the cost of seeds",
-   "increases the yield of crops",
-   "prevents the entry of pests and diseases with introduced plants",
-   "speeds up germination"
-  ],
-  "answer": 2,
-  "explanation": "Imported plant materials are inspected and held in quarantine to keep out foreign pests and diseases.",
-  "group": 6
- },
- {
   "id": "agr-030",
   "topic": "Forms and Classification of Major Farm Animals in West Africa",
   "question": "Which of the following farm animals is considered as monogastric?",
@@ -3095,20 +3094,6 @@
   ],
   "answer": 1,
   "explanation": "The pig has a single-chambered stomach, so it is monogastric; goats, cows and sheep are ruminants.",
-  "group": 6
- },
- {
-  "id": "agr-240",
-  "topic": "Anatomy and Physiology of Farm Animals",
-  "question": "The gizzard is found in",
-  "options": [
-   "pigs",
-   "poultry",
-   "sheep",
-   "cattle"
-  ],
-  "answer": 1,
-  "explanation": "Birds have a muscular gizzard that grinds food, often with the help of grit.",
   "group": 6
  },
  {
@@ -3154,6 +3139,34 @@
   "group": 6
  },
  {
+  "id": "agr-240",
+  "topic": "Anatomy and Physiology of Farm Animals",
+  "question": "The gizzard is found in",
+  "options": [
+   "pigs",
+   "poultry",
+   "sheep",
+   "cattle"
+  ],
+  "answer": 1,
+  "explanation": "Birds have a muscular gizzard that grinds food, often with the help of grit.",
+  "group": 6
+ },
+ {
+  "id": "agr-gen-014",
+  "topic": "Animal Health",
+  "question": "Which of the following is a symptom of Newcastle disease in poultry?",
+  "options": [
+   "Greenish diarrhoea and twisted neck",
+   "Swollen udder",
+   "Lameness in cattle",
+   "Wool loss in sheep"
+  ],
+  "answer": 0,
+  "explanation": "Newcastle disease in poultry causes greenish diarrhoea, respiratory distress and twisting of the neck.",
+  "group": 6
+ },
+ {
   "id": "agr-241",
   "topic": "Fisheries and Wildlife",
   "question": "Tilapia is a fish commonly reared in ponds because it",
@@ -3182,17 +3195,17 @@
   "group": 6
  },
  {
-  "id": "agr-243",
-  "topic": "Animal Improvement",
-  "question": "In-breeding in animals is the mating of",
+  "id": "agr-042",
+  "topic": "Farm Management",
+  "question": "A piece of information contained in payroll record of farms is",
   "options": [
-   "unrelated animals",
-   "closely related animals",
-   "animals of different breeds",
-   "animals of different species"
+   "date of employment",
+   "equity",
+   "income generated",
+   "total credit."
   ],
-  "answer": 1,
-  "explanation": "In-breeding can fix desirable traits but may also bring out harmful recessive traits.",
+  "answer": 0,
+  "explanation": "A farm payroll records each worker's pay details, including the date of employment.",
   "group": 6
  },
  {
@@ -3238,20 +3251,6 @@
   "group": 6
  },
  {
-  "id": "agr-042",
-  "topic": "Farm Management",
-  "question": "A piece of information contained in payroll record of farms is",
-  "options": [
-   "date of employment",
-   "equity",
-   "income generated",
-   "total credit."
-  ],
-  "answer": 0,
-  "explanation": "A farm payroll records each worker's pay details, including the date of employment.",
-  "group": 2
- },
- {
   "id": "agr-247",
   "topic": "Marketing of Agricultural Produce",
   "question": "Grading of farm produce means",
@@ -3277,6 +3276,34 @@
   ],
   "answer": 3,
   "explanation": "Field days let many farmers observe and discuss a new practice at once.",
+  "group": 6
+ },
+ {
+  "id": "agr-006",
+  "topic": "Processing and Storage",
+  "question": "The storage facility that is not suitable for grains is the",
+  "options": [
+   "silos",
+   "rumbus",
+   "barns",
+   "sacs."
+  ],
+  "answer": 2,
+  "explanation": "Barns are used for storing root crops such as yams, not grains; grains are stored in silos, rhombus and sacks.",
+  "group": 6
+ },
+ {
+  "id": "agr-056",
+  "topic": "Mechanization and Sources of Farm Power",
+  "question": "The use of animal traction is limited in the forest zones of West Africa because of the",
+  "options": [
+   "Topography of the forest land",
+   "presence of tsetse flies",
+   "High amount of rainfall",
+   "culture of the people"
+  ],
+  "answer": 1,
+  "explanation": "Tsetse flies spread trypanosomiasis, which kills draught animals, so animal traction is limited in the forest zones where the flies thrive.",
   "group": 6
  },
  {
@@ -3308,20 +3335,6 @@
   "group": 6
  },
  {
-  "id": "agr-006",
-  "topic": "Processing and Storage",
-  "question": "The storage facility that is not suitable for grains is the",
-  "options": [
-   "silos",
-   "rumbus",
-   "barns",
-   "sacs."
-  ],
-  "answer": 2,
-  "explanation": "Barns are used for storing root crops such as yams, not grains; grains are stored in silos, rhombus and sacks.",
-  "group": 6
- },
- {
   "id": "agr-251",
   "topic": "Introduction to Biotechnology",
   "question": "One benefit of biotechnology in agriculture is the production of crops that are",
@@ -3347,20 +3360,6 @@
   ],
   "answer": 2,
   "explanation": "Satellite and aerial images show crop health, soil moisture and land use over large areas.",
-  "group": 6
- },
- {
-  "id": "agr-253",
-  "topic": "Introduction to Agricultural Research and Statistics",
-  "question": "The mean of 4, 6, 8 and 10 is",
-  "options": [
-   "28",
-   "7",
-   "8",
-   "6"
-  ],
-  "answer": 1,
-  "explanation": "The sum is 4 + 6 + 8 + 10 = 28, and 28 divided by 4 is 7.",
   "group": 6
  },
  {
@@ -3420,6 +3419,20 @@
   "group": 7
  },
  {
+  "id": "agr-266",
+  "topic": "Crop Improvement",
+  "question": "A hybrid crop variety is produced by",
+  "options": [
+   "selecting seeds from one plant",
+   "crossing two parent varieties with different traits",
+   "grafting a scion on a stock",
+   "planting seeds from a market"
+  ],
+  "answer": 1,
+  "explanation": "Hybrids combine the qualities of both parents and often show higher vigour and yield.",
+  "group": 7
+ },
+ {
   "id": "agr-004",
   "topic": "Farm Inputs",
   "question": "Which of the following combinations of farm inputs enhances the healthy growth of crop?",
@@ -3476,6 +3489,34 @@
   "group": 7
  },
  {
+  "id": "agr-gen-008",
+  "topic": "Rocks and Soil Formation",
+  "question": "The breaking down of rocks into soil particles is called",
+  "options": [
+   "Weathering",
+   "Erosion",
+   "Leaching",
+   "Sedimentation"
+  ],
+  "answer": 0,
+  "explanation": "Weathering is the breaking down of rocks into smaller particles that form soil.",
+  "group": 7
+ },
+ {
+  "id": "agr-gen-009",
+  "topic": "Soil Water and Soil Conservation",
+  "question": "Which of the following is a method of soil conservation?",
+  "options": [
+   "Terracing",
+   "Bush burning",
+   "Overgrazing",
+   "Clean clearing"
+  ],
+  "answer": 0,
+  "explanation": "Terracing reduces the speed of run-off on slopes and so conserves the soil.",
+  "group": 7
+ },
+ {
   "id": "agr-014",
   "topic": "Land Preparation and Soil Tillage",
   "question": "The kind of tillage method most suitable for maize is",
@@ -3515,20 +3556,6 @@
   ],
   "answer": 0,
   "explanation": "Seeds need moisture, oxygen and warmth to germinate; most seeds do not need light.",
-  "group": 7
- },
- {
-  "id": "agr-061",
-  "topic": "Plant Propagation Methods",
-  "question": "Pineapple is widely propagated using",
-  "options": [
-   "seeds",
-   "suckets",
-   "Slips",
-   "cuttings"
-  ],
-  "answer": 1,
-  "explanation": "Pineapple is mainly propagated by suckers (and slips and crowns).",
   "group": 7
  },
  {
@@ -3588,20 +3615,6 @@
   "group": 7
  },
  {
-  "id": "agr-264",
-  "topic": "Crop Diseases",
-  "question": "Maize smut is a disease caused by a",
-  "options": [
-   "bacterium",
-   "nematode",
-   "virus",
-   "fungus"
-  ],
-  "answer": 3,
-  "explanation": "Smut is a fungal disease that produces black powdery galls on maize ears and tassels.",
-  "group": 7
- },
- {
   "id": "agr-086",
   "topic": "Crop Pests",
   "question": "The following are advantages of sub-surface irrigation except that",
@@ -3616,59 +3629,31 @@
   "group": 7
  },
  {
-  "id": "agr-265",
-  "topic": "Forest Management (Silviculture)",
-  "question": "Deforestation is the",
+  "id": "agr-264",
+  "topic": "Crop Diseases",
+  "question": "Maize smut is a disease caused by a",
   "options": [
-   "harvesting of mature trees only",
-   "protection of forest reserves",
-   "indiscriminate cutting down of trees without replacement",
-   "planting of trees in rows"
+   "bacterium",
+   "nematode",
+   "virus",
+   "fungus"
+  ],
+  "answer": 3,
+  "explanation": "Smut is a fungal disease that produces black powdery galls on maize ears and tassels.",
+  "group": 7
+ },
+ {
+  "id": "agr-067",
+  "topic": "Animal Health",
+  "question": "Which of the following diseases commonly occurs during brooding? I. Yolk sac infection II. Coccidiosis III. Fowl pox IV. Pullorum",
+  "options": [
+   "I, II and III only",
+   "I, II and IV only",
+   "I, III and IV only",
+   "I, II and IV."
   ],
   "answer": 2,
-  "explanation": "Uncontrolled felling destroys forests and leads to erosion and loss of wildlife.",
-  "group": 7
- },
- {
-  "id": "agr-266",
-  "topic": "Crop Improvement",
-  "question": "A hybrid crop variety is produced by",
-  "options": [
-   "selecting seeds from one plant",
-   "crossing two parent varieties with different traits",
-   "grafting a scion on a stock",
-   "planting seeds from a market"
-  ],
-  "answer": 1,
-  "explanation": "Hybrids combine the qualities of both parents and often show higher vigour and yield.",
-  "group": 7
- },
- {
-  "id": "agr-267",
-  "topic": "Forms and Classification of Major Farm Animals in West Africa",
-  "question": "The N'dama breed of cattle is valued because it is",
-  "options": [
-   "kept only for milk",
-   "the largest cattle breed",
-   "resistant to trypanosomiasis",
-   "a foreign breed only"
-  ],
-  "answer": 2,
-  "explanation": "N'dama cattle tolerate the tsetse fly disease, trypanosomiasis, which kills other breeds.",
-  "group": 7
- },
- {
-  "id": "agr-074",
-  "topic": "General Terminology in Animal Production",
-  "question": "In animal production, newly-born rabbits are called",
-  "options": [
-   "Bunnies",
-   "Kids",
-   "Pouts",
-   "Lambs"
-  ],
-  "answer": 0,
-  "explanation": "Newborn rabbits are called bunnies (kits).",
+  "explanation": "Yolk sac infection, fowl pox and pullorum strike chicks in the brooder, while coccidiosis is mainly a disease of older growing birds.",
   "group": 7
  },
  {
@@ -3697,6 +3682,34 @@
   ],
   "answer": 1,
   "explanation": "Pastures, diseases and rainfall affect where cattle can live, but light does not influence their distribution.",
+  "group": 7
+ },
+ {
+  "id": "agr-074",
+  "topic": "General Terminology in Animal Production",
+  "question": "In animal production, newly-born rabbits are called",
+  "options": [
+   "Bunnies",
+   "Kids",
+   "Pouts",
+   "Lambs"
+  ],
+  "answer": 0,
+  "explanation": "Newborn rabbits are called bunnies (kits).",
+  "group": 7
+ },
+ {
+  "id": "agr-267",
+  "topic": "Forms and Classification of Major Farm Animals in West Africa",
+  "question": "The N'dama breed of cattle is valued because it is",
+  "options": [
+   "kept only for milk",
+   "the largest cattle breed",
+   "resistant to trypanosomiasis",
+   "a foreign breed only"
+  ],
+  "answer": 2,
+  "explanation": "N'dama cattle tolerate the tsetse fly disease, trypanosomiasis, which kills other breeds.",
   "group": 7
  },
  {
@@ -3742,17 +3755,17 @@
   "group": 7
  },
  {
-  "id": "agr-270",
-  "topic": "Animal Improvement",
-  "question": "Artificial insemination helps animal improvement because it",
+  "id": "agr-043",
+  "topic": "Marketing of Agricultural Produce",
+  "question": "Retailers may create artificial scarcity of goods by",
   "options": [
-   "reduces the number of offspring",
-   "makes breeding more expensive only",
-   "allows one superior male to serve many females",
-   "prevents the spread of good genes"
+   "price hiking",
+   "hoarding",
+   "under producing",
+   "processing."
   ],
-  "answer": 2,
-  "explanation": "Semen from a proven sire can be used on many females, spreading good traits widely.",
+  "answer": 1,
+  "explanation": "Retailers hoard goods to keep them off the market, creating artificial scarcity that pushes prices up.",
   "group": 7
  },
  {
@@ -3812,20 +3825,6 @@
   "group": 7
  },
  {
-  "id": "agr-043",
-  "topic": "Marketing of Agricultural Produce",
-  "question": "Retailers may create artificial scarcity of goods by",
-  "options": [
-   "price hiking",
-   "hoarding",
-   "under producing",
-   "processing."
-  ],
-  "answer": 1,
-  "explanation": "Retailers hoard goods to keep them off the market, creating artificial scarcity that pushes prices up.",
-  "group": 7
- },
- {
   "id": "agr-275",
   "topic": "Agricultural Extension",
   "question": "One objective of agricultural extension is to",
@@ -3837,6 +3836,20 @@
   ],
   "answer": 0,
   "explanation": "Extension spreads knowledge that raises yields, income and rural welfare.",
+  "group": 7
+ },
+ {
+  "id": "agr-007",
+  "topic": "Introduction to Biotechnology",
+  "question": "In biotechnology, propagation is mainly by",
+  "options": [
+   "grafting",
+   "aerial layering",
+   "binary fission",
+   "cell culture."
+  ],
+  "answer": 3,
+  "explanation": "In biotechnology, plants are propagated mainly by cell (tissue) culture, growing new plants from small pieces of plant tissue.",
   "group": 7
  },
  {
@@ -3879,20 +3892,6 @@
   ],
   "answer": 0,
   "explanation": "Threshers beat or rub harvested crops to free the grain from the husk and straw.",
-  "group": 7
- },
- {
-  "id": "agr-007",
-  "topic": "Introduction to Biotechnology",
-  "question": "In biotechnology, propagation is mainly by",
-  "options": [
-   "grafting",
-   "aerial layering",
-   "binary fission",
-   "cell culture."
-  ],
-  "answer": 3,
-  "explanation": "In biotechnology, plants are propagated mainly by cell (tissue) culture, growing new plants from small pieces of plant tissue.",
   "group": 7
  },
  {
