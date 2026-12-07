@@ -1,49 +1,5 @@
 [
  {
-  "id": "mus-001",
-  "topic": "Transcription and Transposition",
-  "question": "When transposed up a tone, the passage will be in the key of",
-  "options": [
-   "G major",
-   "A major",
-   "F major",
-   "D major"
-  ],
-  "answer": 3,
-  "explanation": "The passage has no sharps or flats, so it is in C major. Raising every note by a tone (two semitones) moves C major to D major.",
-  "image": "https://myschool.ng/storage/classroom/mY0UzXWPsAhdE8mgUvZfDc0ceQS4FHeUPa0uVGTe.png",
-  "group": 1
- },
- {
-  "id": "mus-002",
-  "topic": "Music Notes/Rests and Their Values",
-  "question": "The correct sol-fa notation for the passage is",
-  "options": [
-   "2/4 s : s | m : r | d . r : t | d : - ||",
-   "2/4 s : s | m : -. r | d . r : t₁ | d : - ||",
-   "2/4 s : s | m : -. r | d . r : t | d : - ||",
-   "2/4 s : s | m : -. r | d : t₁ | d : - ||"
-  ],
-  "answer": 1,
-  "explanation": "The key signature of one sharp is G major, so doh is G. Reading the notes against G as doh gives s : s | m : -. r | d . r : t1 | d : -. The third bar ends on the low ti (F sharp below doh), which is why option b, not c, is correct.",
-  "image": "https://myschool.ng/storage/classroom/MjuWSz5ImzxjsV5gZ26Eb9HiIWb9rne17gbaavYd.png",
-  "group": 2
- },
- {
-  "id": "mus-003",
-  "topic": "Music Forms and Media",
-  "question": "The musical form of the Nigerian National Anthem is",
-  "options": [
-   "ternary",
-   "responsorial",
-   "allegro",
-   "stanzaic"
-  ],
-  "answer": 3,
-  "explanation": "The Nigerian National Anthem is sung to the same melody with different verses (stanzas), which is the stanzaic (strophic) form.",
-  "group": 4
- },
- {
   "id": "mus-004",
   "topic": "The Staff",
   "question": "The lines of the treble stave, from the bottom, are",
@@ -55,6 +11,553 @@
   ],
   "answer": 0,
   "explanation": "The treble lines spell EGBDF from the bottom.",
+  "group": 1
+ },
+ {
+  "id": "mus-019",
+  "topic": "Music Notes/Rests and Their Values",
+  "question": "How many semiquavers are there in a minim?",
+  "options": [
+   "Two",
+   "Four",
+   "Sixteen",
+   "Eight"
+  ],
+  "answer": 3,
+  "explanation": "A minim is worth eight semiquavers.",
+  "group": 1
+ },
+ {
+  "id": "mus-028",
+  "topic": "Time/Time Signature",
+  "question": "Music written in 5/4 is in which kind of time?",
+  "options": [
+   "simple time",
+   "irregular time",
+   "compound time",
+   "common time"
+  ],
+  "answer": 1,
+  "explanation": "5/4 has an irregular grouping of beats, so it is irregular time.",
+  "group": 1
+ },
+ {
+  "id": "mus-031",
+  "topic": "Time/Time Signature",
+  "question": "A piece in 3/2 time is written in",
+  "options": [
+   "simple triple time",
+   "compound triple time",
+   "simple duple time",
+   "compound duple time"
+  ],
+  "answer": 0,
+  "explanation": "3/2 has three minim beats, so it is simple triple time.",
+  "group": 1
+ },
+ {
+  "id": "mus-037",
+  "topic": "Key Signatures and Scales",
+  "question": "Which major key has four sharps?",
+  "options": [
+   "B major",
+   "A major",
+   "E major",
+   "F sharp major"
+  ],
+  "answer": 2,
+  "explanation": "Four sharps (F#, C#, G#, D#) give the key of E major.",
+  "group": 1
+ },
+ {
+  "id": "mus-gen-013",
+  "topic": "Key Signatures and Scales",
+  "question": "The key of E major has",
+  "options": [
+   "four sharps",
+   "three sharps",
+   "two sharps",
+   "one flat"
+  ],
+  "answer": 0,
+  "explanation": "E major has four sharps in its key signature: F sharp, C sharp, G sharp and D sharp.",
+  "group": 1
+ },
+ {
+  "id": "mus-046",
+  "topic": "Keyboard Setting",
+  "question": "F flat sounds the same as which note?",
+  "options": [
+   "D",
+   "F sharp",
+   "E flat",
+   "E"
+  ],
+  "answer": 3,
+  "explanation": "Fb is the same pitch as E natural.",
+  "group": 1
+ },
+ {
+  "id": "mus-055",
+  "topic": "Intervals",
+  "question": "The notes C and A flat make what kind of interval?",
+  "options": [
+   "minor 6th",
+   "major 6th",
+   "minor 7th",
+   "diminished 5th"
+  ],
+  "answer": 0,
+  "explanation": "C to Ab spans six letter names and eight semitones, a minor 6th.",
+  "group": 1
+ },
+ {
+  "id": "mus-gen-021",
+  "topic": "Intervals",
+  "question": "The interval between D and A is a",
+  "options": [
+   "perfect 5th",
+   "perfect 4th",
+   "major 6th",
+   "minor 3rd"
+  ],
+  "answer": 0,
+  "explanation": "Counting D-E-F-G-A gives five letter names, and D to A spans seven semitones, which is a perfect 5th.",
+  "group": 1
+ },
+ {
+  "id": "mus-064",
+  "topic": "Musical Terms, Signs and Abbreviations",
+  "question": "Vivace is a tempo mark meaning the music should be played",
+  "options": [
+   "slowly and sadly",
+   "lively and very fast",
+   "at walking pace",
+   "softly"
+  ],
+  "answer": 1,
+  "explanation": "Vivace means lively and brisk.",
+  "group": 1
+ },
+ {
+  "id": "mus-001",
+  "topic": "Transcription and Transposition",
+  "question": "When transposed up a tone, the passage will be in the key of",
+  "options": [
+   "G major",
+   "A major",
+   "F major",
+   "D major"
+  ],
+  "answer": 3,
+  "explanation": "The passage has no sharps or flats, so it is in C major. Raising every note by a tone (two semitones) moves C major to D major.",
+  "group": 1,
+  "image": "https://myschool.ng/storage/classroom/mY0UzXWPsAhdE8mgUvZfDc0ceQS4FHeUPa0uVGTe.png"
+ },
+ {
+  "id": "mus-079",
+  "topic": "Transcription and Transposition",
+  "question": "Transposing a C major melody down a major 2nd puts it in the key of",
+  "options": [
+   "B flat major",
+   "D major",
+   "G major",
+   "F major"
+  ],
+  "answer": 0,
+  "explanation": "Down a major 2nd from C is Bb, so the melody moves to Bb major.",
+  "group": 1
+ },
+ {
+  "id": "mus-088",
+  "topic": "Triads and Inversions",
+  "question": "The notes of the augmented triad built on C are",
+  "options": [
+   "C, E flat, G",
+   "C, E, G",
+   "C, E, G sharp",
+   "C, F, G"
+  ],
+  "answer": 2,
+  "explanation": "An augmented triad is two major 3rds: C-E-G#.",
+  "group": 1
+ },
+ {
+  "id": "mus-gen-037",
+  "topic": "Triads and Inversions",
+  "question": "A minor triad consists of",
+  "options": [
+   "a minor 3rd and a perfect 5th",
+   "a major 3rd and a perfect 5th",
+   "a minor 3rd and a diminished 5th",
+   "two minor 3rds"
+  ],
+  "answer": 0,
+  "explanation": "A minor triad is a root with a minor 3rd above it and a perfect 5th above the root (e.g. A-C-E).",
+  "group": 1
+ },
+ {
+  "id": "mus-097",
+  "topic": "Chord Progressions and the Dominant 7th",
+  "question": "The chords of the C major scale, in order, are",
+  "options": [
+   "Cm, D, Em, F, Gm, A, B",
+   "C, D, E, F, G, A, B",
+   "C, Dm, E, F, G, Am, Bdim",
+   "C, Dm, Em, F, G, Am, Bdim"
+  ],
+  "answer": 3,
+  "explanation": "The diatonic chords in C major are C, Dm, Em, F, G, Am and B diminished.",
+  "group": 1
+ },
+ {
+  "id": "mus-100",
+  "topic": "Chord Progressions and the Dominant 7th",
+  "question": "A plagal progression is made up of the chords",
+  "options": [
+   "I - V",
+   "V - I",
+   "IV - I",
+   "ii - V"
+  ],
+  "answer": 2,
+  "explanation": "The plagal progression moves from subdominant to tonic.",
+  "group": 1
+ },
+ {
+  "id": "mus-106",
+  "topic": "Kinds of Motion",
+  "question": "Consecutive 5ths by contrary motion are",
+  "options": [
+   "allowed in strict part-writing",
+   "forbidden in strict part-writing",
+   "allowed only in minor keys",
+   "the same as parallel 5ths"
+  ],
+  "answer": 0,
+  "explanation": "Only consecutive 5ths by similar or parallel motion are forbidden; contrary motion is allowed.",
+  "group": 1
+ },
+ {
+  "id": "mus-115",
+  "topic": "Cadences",
+  "question": "The chords of a perfect cadence in the key of G major are",
+  "options": [
+   "G major to D major",
+   "D major to G major",
+   "C major to G major",
+   "D major to C major"
+  ],
+  "answer": 1,
+  "explanation": "In G major, V is D major and I is G major.",
+  "group": 1
+ },
+ {
+  "id": "mus-121",
+  "topic": "Cadences",
+  "question": "The interrupted cadence is also known as the",
+  "options": [
+   "authentic cadence",
+   "half cadence",
+   "Amen cadence",
+   "deceptive cadence"
+  ],
+  "answer": 3,
+  "explanation": "The interrupted cadence deceives the ear by moving V to vi instead of I.",
+  "group": 1
+ },
+ {
+  "id": "mus-124",
+  "topic": "Non-Harmonic Tones",
+  "question": "An anticipation is a note that sounds",
+  "options": [
+   "passes between two chord notes",
+   "is held over from the previous chord",
+   "sounds just before the chord it belongs to",
+   "is repeated after the chord"
+  ],
+  "answer": 2,
+  "explanation": "An anticipation sounds early, just before its own chord arrives.",
+  "group": 1
+ },
+ {
+  "id": "mus-133",
+  "topic": "Modulation",
+  "question": "C major to A minor is a modulation to the",
+  "options": [
+   "parallel minor",
+   "dominant",
+   "subdominant",
+   "relative minor"
+  ],
+  "answer": 3,
+  "explanation": "A minor is the relative minor of C major, sharing its key signature.",
+  "group": 1
+ },
+ {
+  "id": "mus-142",
+  "topic": "Elementary Composition",
+  "question": "A pair of phrases that form a complete musical sentence is called a",
+  "options": [
+   "period",
+   "sequence",
+   "canon",
+   "coda"
+  ],
+  "answer": 0,
+  "explanation": "A period is an antecedent phrase followed by a consequent phrase.",
+  "group": 1
+ },
+ {
+  "id": "mus-158",
+  "topic": "Nigerian Folksongs",
+  "question": "In through-composed form, the music",
+  "options": [
+   "is new for every verse of the song",
+   "repeats the same tune for every verse",
+   "has no melody",
+   "is sung without words"
+  ],
+  "answer": 0,
+  "explanation": "Through-composed songs have fresh music for each section, unlike strophic songs.",
+  "group": 1
+ },
+ {
+  "id": "mus-gen-061",
+  "topic": "Nigerian Folksongs",
+  "question": "Nigerian folksongs are often sung during",
+  "options": [
+   "festivals, work and storytelling",
+   "only at state functions",
+   "only in cathedrals",
+   "only during examinations"
+  ],
+  "answer": 0,
+  "explanation": "Folksongs accompany everyday life in Nigerian communities: festivals, farm work, storytelling, naming and burial ceremonies.",
+  "group": 1
+ },
+ {
+  "id": "mus-167",
+  "topic": "Nigerian Traditional Music and Arts",
+  "question": "Which of the following best describes the role of music in Nigerian traditional festivals?",
+  "options": [
+   "It accompanies dances, songs and rituals",
+   "It is performed only by children",
+   "It is banned during harvest festivals",
+   "It uses only imported instruments"
+  ],
+  "answer": 0,
+  "explanation": "Music in Nigerian traditional festivals accompanies dances, songs and rituals; it is an integral part of the celebration, not restricted to children or banned at harvest.",
+  "group": 1
+ },
+ {
+  "id": "mus-170",
+  "topic": "Nigerian Traditional Music and Arts",
+  "question": "Which of the following is a traditional Nigerian dance?",
+  "options": [
+   "Bata dance",
+   "Ballet",
+   "Tango",
+   "Waltz"
+  ],
+  "answer": 0,
+  "explanation": "Bata is a traditional Nigerian dance of the Yoruba people; ballet, tango and waltz are foreign dances.",
+  "group": 1
+ },
+ {
+  "id": "mus-176",
+  "topic": "Nigerian Traditional Musical Instruments",
+  "question": "The bata drum of the Yoruba is classified as a",
+  "options": [
+   "chordophone",
+   "aerophone",
+   "membranophone",
+   "idiophone"
+  ],
+  "answer": 2,
+  "explanation": "The bata is a double-headed drum, sounding from a stretched membrane, so it is a membranophone.",
+  "group": 1
+ },
+ {
+  "id": "mus-185",
+  "topic": "African Traditional Musicians",
+  "question": "Comfort Omoge sang her traditional music in the",
+  "options": [
+   "Efik language",
+   "Hausa language",
+   "Igbo language",
+   "Yoruba language"
+  ],
+  "answer": 3,
+  "explanation": "Comfort Omoge was a Yoruba traditional singer.",
+  "group": 1
+ },
+ {
+  "id": "mus-194",
+  "topic": "Evolution and Development of African Popular Music",
+  "question": "Fuji music was pioneered by",
+  "options": [
+   "Sikiru Ayinde Barrister",
+   "Fela Anikulapo Kuti",
+   "Ebenezer Obey",
+   "I. K. Dairo"
+  ],
+  "answer": 0,
+  "explanation": "Sikiru Ayinde Barrister developed were music into fuji.",
+  "group": 1
+ },
+ {
+  "id": "mus-203",
+  "topic": "African Popular Musicians",
+  "question": "Fela Anikulapo Kuti's famous album 'Zombie' was a criticism of",
+  "options": [
+   "the church",
+   "the Nigerian military",
+   "foreign traders",
+   "the cinema"
+  ],
+  "answer": 1,
+  "explanation": "'Zombie' (1976) mocked the blind obedience of soldiers.",
+  "group": 1
+ },
+ {
+  "id": "mus-212",
+  "topic": "African Art Musicians",
+  "question": "Fela Sowande is regarded as the",
+  "options": [
+   "king of highlife",
+   "father of Afrobeat",
+   "father of Nigerian art music",
+   "pioneer of fuji music"
+  ],
+  "answer": 2,
+  "explanation": "Fela Sowande, composer of 'African Suite', is regarded as the father of Nigerian art music.",
+  "group": 1
+ },
+ {
+  "id": "mus-228",
+  "topic": "Historical Development of Western Music Styles",
+  "question": "The 20th century saw the rise of",
+  "options": [
+   "only sonata form",
+   "only Gregorian chant",
+   "atonal and experimental music",
+   "only monophony"
+  ],
+  "answer": 2,
+  "explanation": "20th-century composers explored atonality, jazz influences and new sounds.",
+  "group": 1
+ },
+ {
+  "id": "mus-gen-077",
+  "topic": "Historical Development of Western Music Styles",
+  "question": "The Medieval period in Western music is generally dated",
+  "options": [
+   "before 1400",
+   "1600–1750",
+   "1750–1820",
+   "1820–1900"
+  ],
+  "answer": 0,
+  "explanation": "The Medieval period covers Western music from about 500 to 1400, the age of Gregorian chant and early polyphony.",
+  "group": 1
+ },
+ {
+  "id": "mus-237",
+  "topic": "Western Composers",
+  "question": "Giuseppe Verdi was an Italian Romantic composer best known for his",
+  "options": [
+   "piano sonatas",
+   "symphonies",
+   "string quartets",
+   "operas, including 'Aida'"
+  ],
+  "answer": 3,
+  "explanation": "Verdi's operas, such as 'Aida' and 'La Traviata', dominate Italian opera.",
+  "group": 1
+ },
+ {
+  "id": "mus-240",
+  "topic": "Western Composers",
+  "question": "Claude Debussy's music is the classic example of which style?",
+  "options": [
+   "the Medieval period",
+   "the Baroque period",
+   "Impressionism",
+   "the Classical period"
+  ],
+  "answer": 2,
+  "explanation": "Debussy's 'Clair de Lune' is a leading work of musical Impressionism.",
+  "group": 1
+ },
+ {
+  "id": "mus-245",
+  "topic": "Music Forms and Media",
+  "question": "A symphony is a large work for",
+  "options": [
+   "string quartet only",
+   "solo piano only",
+   "choir only",
+   "orchestra, usually in four movements"
+  ],
+  "answer": 3,
+  "explanation": "A symphony is an orchestral work, usually with four movements.",
+  "group": 1
+ },
+ {
+  "id": "mus-254",
+  "topic": "Black Musicians in the Diaspora",
+  "question": "Ella Fitzgerald was known as the",
+  "options": [
+   "Queen of Soul",
+   "First Lady of Song",
+   "Godmother of Soul",
+   "Queen of Pop"
+  ],
+  "answer": 1,
+  "explanation": "Ella Fitzgerald, famed for her scat singing, was the First Lady of Song.",
+  "group": 1
+ },
+ {
+  "id": "mus-263",
+  "topic": "Musical Forms and Genres",
+  "question": "Rock and roll first appeared in the United States in the",
+  "options": [
+   "1920s",
+   "1850s",
+   "1950s",
+   "1980s"
+  ],
+  "answer": 2,
+  "explanation": "Rock and roll emerged in the USA in the 1950s from blues, country and R&B.",
+  "group": 1
+ },
+ {
+  "id": "mus-gen-093",
+  "topic": "Musical Forms and Genres",
+  "question": "A fugue is a musical form in which",
+  "options": [
+   "a theme is introduced and then imitated in different voices",
+   "a single melody is repeated unchanged",
+   "the music is improvised freely",
+   "two choirs sing in unison"
+  ],
+  "answer": 0,
+  "explanation": "In a fugue a subject is announced in one voice and then taken up in turn by the other voices, overlapping in counterpoint.",
+  "group": 1
+ },
+ {
+  "id": "mus-272",
+  "topic": "Nigerian Nationalism in Music",
+  "question": "Who composed the music of 'Nigeria We Hail Thee', Nigeria's first national anthem?",
+  "options": [
+   "Fela Sowande",
+   "Lillian Jean Williams",
+   "Benedict Odiase",
+   "Frances Benda"
+  ],
+  "answer": 3,
+  "explanation": "Frances Benda composed the music of 'Nigeria We Hail Thee'.",
   "group": 1
  },
  {
@@ -72,6 +575,553 @@
   "group": 2
  },
  {
+  "id": "mus-002",
+  "topic": "Music Notes/Rests and Their Values",
+  "question": "The correct sol-fa notation for the passage is",
+  "options": [
+   "2/4 s : s | m : r | d . r : t | d : - ||",
+   "2/4 s : s | m : -. r | d . r : t₁ | d : - ||",
+   "2/4 s : s | m : -. r | d . r : t | d : - ||",
+   "2/4 s : s | m : -. r | d : t₁ | d : - ||"
+  ],
+  "answer": 1,
+  "explanation": "The key signature of one sharp is G major, so doh is G. Reading the notes against G as doh gives s : s | m : -. r | d . r : t1 | d : -. The third bar ends on the low ti (F sharp below doh), which is why option b, not c, is correct.",
+  "group": 2,
+  "image": "https://myschool.ng/storage/classroom/MjuWSz5ImzxjsV5gZ26Eb9HiIWb9rne17gbaavYd.png"
+ },
+ {
+  "id": "mus-029",
+  "topic": "Time/Time Signature",
+  "question": "A bar that begins with an incomplete first bar is said to begin with",
+  "options": [
+   "a coda",
+   "a repeat",
+   "an anacrusis (upbeat)",
+   "a fermata"
+  ],
+  "answer": 2,
+  "explanation": "An anacrusis is a note or notes before the first full bar.",
+  "group": 2
+ },
+ {
+  "id": "mus-032",
+  "topic": "Time/Time Signature",
+  "question": "In 3/8 time, the beat is the",
+  "options": [
+   "crotchet",
+   "quaver",
+   "minim",
+   "semibreve"
+  ],
+  "answer": 1,
+  "explanation": "The lower number 8 means the quaver gets one beat.",
+  "group": 2
+ },
+ {
+  "id": "mus-038",
+  "topic": "Key Signatures and Scales",
+  "question": "Which minor key shares its key signature with C major?",
+  "options": [
+   "F minor",
+   "E minor",
+   "D minor",
+   "A minor"
+  ],
+  "answer": 3,
+  "explanation": "The relative minor is a minor 3rd below the major tonic, so A minor shares C major's key signature.",
+  "group": 2
+ },
+ {
+  "id": "mus-gen-014",
+  "topic": "Key Signatures and Scales",
+  "question": "The sixth degree of the C major scale is",
+  "options": [
+   "A",
+   "F",
+   "G",
+   "E"
+  ],
+  "answer": 0,
+  "explanation": "Counting up the C major scale C(1)-D(2)-E(3)-F(4)-G(5)-A(6), the sixth degree is A.",
+  "group": 2
+ },
+ {
+  "id": "mus-047",
+  "topic": "Keyboard Setting",
+  "question": "Raising a note with a double sharp adds",
+  "options": [
+   "two semitones",
+   "one semitone",
+   "one tone",
+   "three semitones"
+  ],
+  "answer": 0,
+  "explanation": "A double sharp (x) raises a note by two semitones, or a whole tone.",
+  "group": 2
+ },
+ {
+  "id": "mus-056",
+  "topic": "Intervals",
+  "question": "C to F sharp forms what sort of interval?",
+  "options": [
+   "perfect 4th",
+   "augmented 4th",
+   "diminished 5th",
+   "major 4th"
+  ],
+  "answer": 1,
+  "explanation": "C to F# spans four letter names and six semitones, an augmented 4th, also called a tritone.",
+  "group": 2
+ },
+ {
+  "id": "mus-060",
+  "topic": "Intervals",
+  "question": "The inversion of a perfect 5th is a",
+  "options": [
+   "perfect 5th",
+   "perfect 4th",
+   "major 4th",
+   "diminished 5th"
+  ],
+  "answer": 1,
+  "explanation": "A 5th inverts to a 4th (5 + 4 = 9), and perfect stays perfect.",
+  "group": 2
+ },
+ {
+  "id": "mus-065",
+  "topic": "Musical Terms, Signs and Abbreviations",
+  "question": "Moderato directs the performer to play at",
+  "options": [
+   "very quickly",
+   "very slowly",
+   "at a moderate pace",
+   "gradually slower"
+  ],
+  "answer": 2,
+  "explanation": "Moderato means at a moderate speed.",
+  "group": 2
+ },
+ {
+  "id": "mus-073",
+  "topic": "Transcription and Transposition",
+  "question": "In tonic sol-fa, ray is the name for the",
+  "options": [
+   "mediant",
+   "tonic",
+   "supertonic (2nd degree)",
+   "dominant"
+  ],
+  "answer": 2,
+  "explanation": "Ray is the second degree of the scale, the supertonic.",
+  "group": 2
+ },
+ {
+  "id": "mus-080",
+  "topic": "Transcription and Transposition",
+  "question": "A C major melody moved up a perfect 4th is in the key of",
+  "options": [
+   "G major",
+   "F major",
+   "D major",
+   "B flat major"
+  ],
+  "answer": 1,
+  "explanation": "Up a perfect 4th from C is F, so the melody moves to F major.",
+  "group": 2
+ },
+ {
+  "id": "mus-082",
+  "topic": "Triads and Inversions",
+  "question": "In root position, which note of the triad is in the bass?",
+  "options": [
+   "root of the chord",
+   "3rd of the chord",
+   "5th of the chord",
+   "7th of the chord"
+  ],
+  "answer": 0,
+  "explanation": "A triad in root position has its root in the bass.",
+  "group": 2
+ },
+ {
+  "id": "mus-gen-038",
+  "topic": "Triads and Inversions",
+  "question": "The notes of the dominant triad in G major are",
+  "options": [
+   "D-F sharp-A",
+   "G-B-D",
+   "E-G-B",
+   "C-E-G"
+  ],
+  "answer": 0,
+  "explanation": "The dominant triad is built on the fifth degree; in G major the fifth degree is D, giving D-F sharp-A.",
+  "group": 2
+ },
+ {
+  "id": "mus-098",
+  "topic": "Chord Progressions and the Dominant 7th",
+  "question": "In four-part writing, the voices from highest to lowest are",
+  "options": [
+   "soprano, alto, tenor, bass",
+   "soprano, tenor, alto, bass",
+   "alto, soprano, bass, tenor",
+   "tenor, soprano, alto, bass"
+  ],
+  "answer": 0,
+  "explanation": "SATB order from highest to lowest is soprano, alto, tenor, bass.",
+  "group": 2
+ },
+ {
+  "id": "mus-101",
+  "topic": "Chord Progressions and the Dominant 7th",
+  "question": "The chord built on the 7th degree of a major scale is",
+  "options": [
+   "augmented",
+   "major",
+   "minor",
+   "diminished"
+  ],
+  "answer": 3,
+  "explanation": "The vii chord in a major key is a diminished triad.",
+  "group": 2
+ },
+ {
+  "id": "mus-107",
+  "topic": "Kinds of Motion",
+  "question": "In strict part-writing, similar motion into a perfect 5th is",
+  "options": [
+   "always forbidden",
+   "allowed, but used with care",
+   "allowed only in the bass",
+   "the same as a parallel 5th"
+  ],
+  "answer": 1,
+  "explanation": "Similar motion to a perfect 5th is permitted, though consecutive 5ths are not.",
+  "group": 2
+ },
+ {
+  "id": "mus-116",
+  "topic": "Cadences",
+  "question": "The chords of a plagal cadence in the key of F major are",
+  "options": [
+   "F major to C major",
+   "C major to F major",
+   "B flat major to F major",
+   "B flat major to C major"
+  ],
+  "answer": 2,
+  "explanation": "In F major, IV is Bb major and I is F major.",
+  "group": 2
+ },
+ {
+  "id": "mus-gen-053",
+  "topic": "Cadences",
+  "question": "The cadence V–I is called a",
+  "options": [
+   "perfect cadence",
+   "plagal cadence",
+   "imperfect cadence",
+   "interrupted cadence"
+  ],
+  "answer": 0,
+  "explanation": "The progression from the dominant (V) to the tonic (I) is the perfect cadence.",
+  "group": 2
+ },
+ {
+  "id": "mus-125",
+  "topic": "Non-Harmonic Tones",
+  "question": "A pedal note is",
+  "options": [
+   "a note that resolves by leap",
+   "a note that passes between two chord notes",
+   "a note repeated after its chord",
+   "a long-held note, usually the tonic or dominant, under changing harmonies"
+  ],
+  "answer": 3,
+  "explanation": "A pedal note (pedal point) is held, usually tonic or dominant, while harmonies change above it.",
+  "group": 2
+ },
+ {
+  "id": "mus-134",
+  "topic": "Modulation",
+  "question": "Going from A minor up to its relative major is a modulation to the",
+  "options": [
+   "relative major",
+   "dominant",
+   "subdominant",
+   "parallel major"
+  ],
+  "answer": 0,
+  "explanation": "C major is the relative major of A minor, sharing its key signature.",
+  "group": 2
+ },
+ {
+  "id": "mus-143",
+  "topic": "Elementary Composition",
+  "question": "A melodic pattern repeated at a higher or lower pitch is called a",
+  "options": [
+   "canon",
+   "sequence",
+   "imitation",
+   "variation"
+  ],
+  "answer": 1,
+  "explanation": "A sequence repeats a melodic pattern at a different pitch level.",
+  "group": 2
+ },
+ {
+  "id": "mus-152",
+  "topic": "Nigerian Folksongs",
+  "question": "A lullaby is a folksong sung to",
+  "options": [
+   "mourn the dead",
+   "praise a king",
+   "put a child to sleep",
+   "celebrate a harvest"
+  ],
+  "answer": 2,
+  "explanation": "A lullaby is a gentle song sung to soothe a child to sleep.",
+  "group": 2
+ },
+ {
+  "id": "mus-gen-062",
+  "topic": "Nigerian Folksongs",
+  "question": "A dirge is a folksong sung to",
+  "options": [
+   "mourn the dead",
+   "put a child to sleep",
+   "praise a king",
+   "celebrate a harvest"
+  ],
+  "answer": 0,
+  "explanation": "A dirge is a song of lament sung at funerals to mourn the dead.",
+  "group": 2
+ },
+ {
+  "id": "mus-168",
+  "topic": "Nigerian Traditional Music and Arts",
+  "question": "The Leboku festival is a yam festival of the Yakurr people of",
+  "options": [
+   "Kano State",
+   "Lagos State",
+   "Cross River State",
+   "Enugu State"
+  ],
+  "answer": 2,
+  "explanation": "Leboku is the new yam festival of the Yakurr people in Cross River State.",
+  "group": 2
+ },
+ {
+  "id": "mus-171",
+  "topic": "Nigerian Traditional Music and Arts",
+  "question": "The Ofala festival is the annual festival of the Obi of",
+  "options": [
+   "Lagos",
+   "Onitsha",
+   "Kano",
+   "Ibadan"
+  ],
+  "answer": 1,
+  "explanation": "Ofala is the annual festival of the Obi of Onitsha.",
+  "group": 2
+ },
+ {
+  "id": "mus-177",
+  "topic": "Nigerian Traditional Musical Instruments",
+  "question": "The kontigi, a Hausa lute, is classified as a",
+  "options": [
+   "membranophone",
+   "aerophone",
+   "idiophone",
+   "chordophone"
+  ],
+  "answer": 3,
+  "explanation": "The kontigi produces sound from vibrating strings, so it is a chordophone.",
+  "group": 2
+ },
+ {
+  "id": "mus-186",
+  "topic": "African Traditional Musicians",
+  "question": "Olanrewaju Adepoju is best known as a performer of",
+  "options": [
+   "ewi (Yoruba oral poetry)",
+   "apala music",
+   "highlife music",
+   "fuji music"
+  ],
+  "answer": 0,
+  "explanation": "Adepoju was a Yoruba oral poet who performed ewi.",
+  "group": 2
+ },
+ {
+  "id": "mus-195",
+  "topic": "Evolution and Development of African Popular Music",
+  "question": "Waka music was popularised by the female singer",
+  "options": [
+   "Onyeka Onwenu",
+   "Salawa Abeni",
+   "Christy Essien-Igbokwe",
+   "Comfort Omoge"
+  ],
+  "answer": 1,
+  "explanation": "Salawa Abeni, the Queen of Waka, popularised waka music.",
+  "group": 2
+ },
+ {
+  "id": "mus-204",
+  "topic": "African Popular Musicians",
+  "question": "Ebenezer Obey is associated with the juju style called",
+  "options": [
+   "Apala music",
+   "Fuji music",
+   "Miliki music",
+   "Sakara music"
+  ],
+  "answer": 2,
+  "explanation": "Obey developed the Miliki style of juju music.",
+  "group": 2
+ },
+ {
+  "id": "mus-213",
+  "topic": "African Art Musicians",
+  "question": "Fela Sowande's best-known orchestral work is",
+  "options": [
+   "'The Music of Africa'",
+   "'Yen Ara Asase Ni'",
+   "'Chaka'",
+   "'African Suite'"
+  ],
+  "answer": 3,
+  "explanation": "'African Suite' (1944) is Sowande's best-known orchestral work.",
+  "group": 2
+ },
+ {
+  "id": "mus-222",
+  "topic": "Historical Development of Western Music Styles",
+  "question": "Gregorian chant belongs to the",
+  "options": [
+   "Medieval period",
+   "Renaissance period",
+   "Baroque period",
+   "Classical period"
+  ],
+  "answer": 0,
+  "explanation": "Gregorian chant, the plainchant of the church, is music of the Medieval period.",
+  "group": 2
+ },
+ {
+  "id": "mus-gen-078",
+  "topic": "Historical Development of Western Music Styles",
+  "question": "The development of polyphony in Western music began in the",
+  "options": [
+   "Medieval period",
+   "Baroque period",
+   "Classical period",
+   "Romantic period"
+  ],
+  "answer": 0,
+  "explanation": "Polyphony began in the Medieval period with organum, in which a second voice was added to Gregorian chant.",
+  "group": 2
+ },
+ {
+  "id": "mus-238",
+  "topic": "Western Composers",
+  "question": "Richard Wagner was a German Romantic composer best known for",
+  "options": [
+   "his operas, including the 'Ring' cycle",
+   "his symphonies",
+   "his piano sonatas",
+   "his ballets"
+  ],
+  "answer": 0,
+  "explanation": "Wagner's four-opera 'Ring' cycle is his greatest achievement.",
+  "group": 2
+ },
+ {
+  "id": "mus-241",
+  "topic": "Western Composers",
+  "question": "Igor Stravinsky shocked audiences in 1913 with the ballet",
+  "options": [
+   "'Aida'",
+   "'Swan Lake'",
+   "'The Four Seasons'",
+   "'The Rite of Spring'"
+  ],
+  "answer": 3,
+  "explanation": "Stravinsky's 'The Rite of Spring' (1913) caused a famous riot at its premiere.",
+  "group": 2
+ },
+ {
+  "id": "mus-246",
+  "topic": "Music Forms and Media",
+  "question": "A concerto is a work for",
+  "options": [
+   "a solo instrument with orchestra, usually in three movements",
+   "choir and organ only",
+   "orchestra without soloist",
+   "two pianos only"
+  ],
+  "answer": 0,
+  "explanation": "A concerto features a soloist against the orchestra, usually in three movements.",
+  "group": 2
+ },
+ {
+  "id": "mus-255",
+  "topic": "Black Musicians in the Diaspora",
+  "question": "B. B. King was an American musician famous for his",
+  "options": [
+   "reggae singing",
+   "jazz trumpet playing",
+   "blues guitar playing",
+   "classical piano"
+  ],
+  "answer": 2,
+  "explanation": "B. B. King was a legendary blues guitarist, famous for his guitar 'Lucille'.",
+  "group": 2
+ },
+ {
+  "id": "mus-264",
+  "topic": "Musical Forms and Genres",
+  "question": "Hip-hop music began in the",
+  "options": [
+   "Lagos in the 1980s",
+   "Jamaica in the 1950s",
+   "London in the 1960s",
+   "Bronx, New York, in the 1970s"
+  ],
+  "answer": 3,
+  "explanation": "Hip-hop began at block parties in the Bronx in the 1970s.",
+  "group": 2
+ },
+ {
+  "id": "mus-268",
+  "topic": "Musical Forms and Genres",
+  "question": "'Swing Low, Sweet Chariot' is an example of a",
+  "options": [
+   "blues song",
+   "gospel hymn",
+   "calypso song",
+   "spiritual"
+  ],
+  "answer": 3,
+  "explanation": "'Swing Low, Sweet Chariot' is a well-known African-American spiritual.",
+  "group": 2
+ },
+ {
+  "id": "mus-273",
+  "topic": "Nigerian Nationalism in Music",
+  "question": "The words of 'Arise, O Compatriots' were written by",
+  "options": [
+   "five Nigerians, including John A. Ilechukwu",
+   "Lillian Jean Williams",
+   "Frances Benda",
+   "Benedict Odiase"
+  ],
+  "answer": 0,
+  "explanation": "The words of 'Arise, O Compatriots' were written by five Nigerians, led by John A. Ilechukwu.",
+  "group": 2
+ },
+ {
   "id": "mus-006",
   "topic": "The Staff",
   "question": "Which notes sit on the five lines of the bass stave, from the bottom?",
@@ -83,104 +1133,6 @@
   ],
   "answer": 2,
   "explanation": "The bass lines spell GBDFA from the bottom.",
-  "group": 3
- },
- {
-  "id": "mus-007",
-  "topic": "The Staff",
-  "question": "Which letters do the spaces of the bass stave spell, from the bottom?",
-  "options": [
-   "GBDF",
-   "FACE",
-   "EGBD",
-   "ACEG"
-  ],
-  "answer": 3,
-  "explanation": "The four bass spaces spell ACEG from the bottom.",
-  "group": 4
- },
- {
-  "id": "mus-008",
-  "topic": "The Staff",
-  "question": "Short lines added above or below the stave for notes outside its range are called",
-  "options": [
-   "ledger lines",
-   "bar lines",
-   "tie lines",
-   "brace lines"
-  ],
-  "answer": 0,
-  "explanation": "Ledger lines extend the stave for notes above or below it.",
-  "group": 5
- },
- {
-  "id": "mus-009",
-  "topic": "The Staff",
-  "question": "A thin line drawn across the stave to divide it into bars is a",
-  "options": [
-   "ledger line",
-   "bar line",
-   "brace",
-   "double bar line"
-  ],
-  "answer": 1,
-  "explanation": "Bar lines divide music into bars (measures).",
-  "group": 6
- },
- {
-  "id": "mus-010",
-  "topic": "The Staff",
-  "question": "The pair of lines, one thin and one thick, that marks the end of a piece is the",
-  "options": [
-   "brace",
-   "single bar line",
-   "double bar line",
-   "repeat sign"
-  ],
-  "answer": 2,
-  "explanation": "A final double bar line, thin then thick, ends a piece.",
-  "group": 7
- },
- {
-  "id": "mus-011",
-  "topic": "The Staff",
-  "question": "The bracket that joins the treble and bass staves of the grand staff is called the",
-  "options": [
-   "tie",
-   "bar line",
-   "slur",
-   "brace"
-  ],
-  "answer": 3,
-  "explanation": "A brace joins the two staves of the grand staff together.",
-  "group": 1
- },
- {
-  "id": "mus-012",
-  "topic": "The Staff",
-  "question": "Middle C sits on which line in the tenor clef?",
-  "options": [
-   "fourth line of the stave",
-   "third line of the stave",
-   "first line of the stave",
-   "second space of the stave"
-  ],
-  "answer": 0,
-  "explanation": "The tenor clef centres on the fourth line, which becomes middle C.",
-  "group": 2
- },
- {
-  "id": "mus-013",
-  "topic": "The Staff",
-  "question": "In the soprano clef, the C clef is centred on the",
-  "options": [
-   "third line of the stave",
-   "first line of the stave",
-   "fourth line of the stave",
-   "fifth line of the stave"
-  ],
-  "answer": 1,
-  "explanation": "The soprano clef centres on the first line, which becomes middle C.",
   "group": 3
  },
  {
@@ -198,118 +1150,6 @@
   "group": 3
  },
  {
-  "id": "mus-015",
-  "topic": "Music Notes/Rests and Their Values",
-  "question": "A demisemiquaver lasts for",
-  "options": [
-   "two crotchet beats",
-   "one-quarter of a crotchet beat",
-   "half a crotchet beat",
-   "one-eighth of a crotchet beat"
-  ],
-  "answer": 3,
-  "explanation": "A demisemiquaver is half a semiquaver, or one-eighth of a crotchet.",
-  "group": 4
- },
- {
-  "id": "mus-016",
-  "topic": "Music Notes/Rests and Their Values",
-  "question": "A dotted quaver lasts for how many crotchet beats?",
-  "options": [
-   "Three-quarters of a beat",
-   "One and a half beats",
-   "Half a beat",
-   "Two beats"
-  ],
-  "answer": 0,
-  "explanation": "A dot adds half the value: a quaver (half a beat) plus a semiquaver gives three-quarters of a beat.",
-  "group": 5
- },
- {
-  "id": "mus-017",
-  "topic": "Music Notes/Rests and Their Values",
-  "question": "A dotted semiquaver lasts for",
-  "options": [
-   "one and a half quavers",
-   "three-quarters of a quaver",
-   "half a quaver",
-   "two quavers"
-  ],
-  "answer": 1,
-  "explanation": "A dot adds half the value of a semiquaver, giving three-quarters of a quaver.",
-  "group": 6
- },
- {
-  "id": "mus-018",
-  "topic": "Music Notes/Rests and Their Values",
-  "question": "How many quavers are there in a semibreve?",
-  "options": [
-   "Sixteen",
-   "Four",
-   "Eight",
-   "Two"
-  ],
-  "answer": 2,
-  "explanation": "A semibreve is worth eight quavers.",
-  "group": 7
- },
- {
-  "id": "mus-019",
-  "topic": "Music Notes/Rests and Their Values",
-  "question": "How many semiquavers are there in a minim?",
-  "options": [
-   "Two",
-   "Four",
-   "Sixteen",
-   "Eight"
-  ],
-  "answer": 3,
-  "explanation": "A minim is worth eight semiquavers.",
-  "group": 1
- },
- {
-  "id": "mus-020",
-  "topic": "Music Notes/Rests and Their Values",
-  "question": "The semibreve rest, used as a whole-bar rest, is drawn",
-  "options": [
-   "hanging from a line of the stave",
-   "sitting on a line of the stave",
-   "as a squiggle",
-   "as a thick diagonal stroke"
-  ],
-  "answer": 0,
-  "explanation": "A semibreve rest hangs down from a stave line.",
-  "group": 4
- },
- {
-  "id": "mus-021",
-  "topic": "Music Notes/Rests and Their Values",
-  "question": "The minim rest is drawn",
-  "options": [
-   "hanging from a line of the stave",
-   "sitting on a line of the stave",
-   "as a squiggle",
-   "as a thick diagonal stroke"
-  ],
-  "answer": 1,
-  "explanation": "A minim rest sits on top of a stave line.",
-  "group": 5
- },
- {
-  "id": "mus-022",
-  "topic": "Music Notes/Rests and Their Values",
-  "question": "The crotchet rest is drawn as",
-  "options": [
-   "a rectangle sitting on a line",
-   "a rectangle hanging from a line",
-   "a squiggle-like symbol",
-   "a thick vertical stroke"
-  ],
-  "answer": 2,
-  "explanation": "The crotchet rest has a distinctive squiggle shape.",
-  "group": 6
- },
- {
   "id": "mus-023",
   "topic": "Time/Time Signature",
   "question": "The time signature 2/2 is also known as",
@@ -324,214 +1164,18 @@
   "group": 3
  },
  {
-  "id": "mus-024",
+  "id": "mus-gen-005",
   "topic": "Time/Time Signature",
-  "question": "The sign C with a vertical line through it stands for",
+  "question": "In 4/4 time, a semibreve lasts for",
   "options": [
-   "common time, four crotchet beats",
-   "alla breve, two minim beats in a bar",
-   "compound time",
-   "a repeat of the previous bar"
-  ],
-  "answer": 1,
-  "explanation": "Cut common time (alla breve) has two minim beats per bar.",
-  "group": 4
- },
- {
-  "id": "mus-025",
-  "topic": "Time/Time Signature",
-  "question": "In compound time, the beats divide into",
-  "options": [
-   "four",
-   "two",
-   "three",
-   "five"
-  ],
-  "answer": 2,
-  "explanation": "Compound beats divide into three parts, unlike simple beats which divide into two.",
-  "group": 5
- },
- {
-  "id": "mus-026",
-  "topic": "Time/Time Signature",
-  "question": "In 9/8 time, each main beat is a",
-  "options": [
-   "crotchet",
-   "minim",
-   "quaver",
-   "dotted crotchet"
-  ],
-  "answer": 3,
-  "explanation": "9/8 is compound triple time with three main beats in a bar, and each main beat is a dotted crotchet (three quavers).",
-  "group": 6
- },
- {
-  "id": "mus-027",
-  "topic": "Time/Time Signature",
-  "question": "12/8 is a time signature of which kind?",
-  "options": [
-   "compound quadruple time",
-   "simple quadruple time",
-   "compound triple time",
-   "simple duple time"
+   "four crotchet beats",
+   "two crotchet beats",
+   "one crotchet beat",
+   "eight crotchet beats"
   ],
   "answer": 0,
-  "explanation": "12/8 has four dotted-crotchet beats, so it is compound quadruple time.",
-  "group": 7
- },
- {
-  "id": "mus-028",
-  "topic": "Time/Time Signature",
-  "question": "Music written in 5/4 is in which kind of time?",
-  "options": [
-   "simple time",
-   "irregular time",
-   "compound time",
-   "common time"
-  ],
-  "answer": 1,
-  "explanation": "5/4 has an irregular grouping of beats, so it is irregular time.",
-  "group": 1
- },
- {
-  "id": "mus-029",
-  "topic": "Time/Time Signature",
-  "question": "A bar that begins with an incomplete first bar is said to begin with",
-  "options": [
-   "a coda",
-   "a repeat",
-   "an anacrusis (upbeat)",
-   "a fermata"
-  ],
-  "answer": 2,
-  "explanation": "An anacrusis is a note or notes before the first full bar.",
-  "group": 2
- },
- {
-  "id": "mus-030",
-  "topic": "Time/Time Signature",
-  "question": "In 6/8 time, there are how many main beats in a bar?",
-  "options": [
-   "Four",
-   "Six",
-   "Three",
-   "Two"
-  ],
-  "answer": 3,
-  "explanation": "6/8 has two dotted-crotchet beats per bar.",
-  "group": 7
- },
- {
-  "id": "mus-031",
-  "topic": "Time/Time Signature",
-  "question": "A piece in 3/2 time is written in",
-  "options": [
-   "simple triple time",
-   "compound triple time",
-   "simple duple time",
-   "compound duple time"
-  ],
-  "answer": 0,
-  "explanation": "3/2 has three minim beats, so it is simple triple time.",
-  "group": 1
- },
- {
-  "id": "mus-032",
-  "topic": "Time/Time Signature",
-  "question": "In 3/8 time, the beat is the",
-  "options": [
-   "crotchet",
-   "quaver",
-   "minim",
-   "semibreve"
-  ],
-  "answer": 1,
-  "explanation": "The lower number 8 means the quaver gets one beat.",
-  "group": 2
- },
- {
-  "id": "mus-033",
-  "topic": "Key Signatures and Scales",
-  "question": "Sharps appear in key signatures in the order",
-  "options": [
-   "C sharp, G sharp, D sharp, A sharp, E sharp, B sharp, F sharp",
-   "B sharp, E sharp, A sharp, D sharp, G sharp, C sharp, F sharp",
-   "F sharp, C sharp, G sharp, D sharp, A sharp, E sharp, B sharp",
-   "F sharp, G sharp, A sharp, B sharp, C sharp, D sharp, E sharp"
-  ],
-  "answer": 2,
-  "explanation": "Sharps enter in the order F#, C#, G#, D#, A#, E#, B#.",
-  "group": 4
- },
- {
-  "id": "mus-034",
-  "topic": "Key Signatures and Scales",
-  "question": "The order in which flats appear in key signatures is",
-  "options": [
-   "E flat, B flat, A flat, D flat, G flat, C flat, F flat",
-   "F flat, C flat, G flat, D flat, A flat, E flat, B flat",
-   "B flat, A flat, G flat, F flat, E flat, D flat, C flat",
-   "B flat, E flat, A flat, D flat, G flat, C flat, F flat"
-  ],
-  "answer": 3,
-  "explanation": "Flats enter in the order Bb, Eb, Ab, Db, Gb, Cb, Fb.",
-  "group": 5
- },
- {
-  "id": "mus-035",
-  "topic": "Key Signatures and Scales",
-  "question": "Three sharps in a key signature give the key of",
-  "options": [
-   "A major",
-   "E major",
-   "B major",
-   "D major"
-  ],
-  "answer": 0,
-  "explanation": "Three sharps (F#, C#, G#) give the key of A major.",
-  "group": 6
- },
- {
-  "id": "mus-036",
-  "topic": "Key Signatures and Scales",
-  "question": "Which major key has three flats?",
-  "options": [
-   "B flat major",
-   "E flat major",
-   "A flat major",
-   "C minor"
-  ],
-  "answer": 1,
-  "explanation": "Three flats (Bb, Eb, Ab) give the key of E flat major.",
-  "group": 7
- },
- {
-  "id": "mus-037",
-  "topic": "Key Signatures and Scales",
-  "question": "Which major key has four sharps?",
-  "options": [
-   "B major",
-   "A major",
-   "E major",
-   "F sharp major"
-  ],
-  "answer": 2,
-  "explanation": "Four sharps (F#, C#, G#, D#) give the key of E major.",
-  "group": 1
- },
- {
-  "id": "mus-038",
-  "topic": "Key Signatures and Scales",
-  "question": "Which minor key shares its key signature with C major?",
-  "options": [
-   "F minor",
-   "E minor",
-   "D minor",
-   "A minor"
-  ],
-  "answer": 3,
-  "explanation": "The relative minor is a minor 3rd below the major tonic, so A minor shares C major's key signature.",
-  "group": 2
+  "explanation": "A semibreve equals two minims or four crotchets, so in 4/4 it fills a whole bar of four crotchet beats.",
+  "group": 3
  },
  {
   "id": "mus-039",
@@ -562,6 +1206,552 @@
   "group": 3
  },
  {
+  "id": "mus-048",
+  "topic": "Keyboard Setting",
+  "question": "Lowering a note with a double flat takes away",
+  "options": [
+   "one semitone",
+   "two semitones",
+   "one tone",
+   "three semitones"
+  ],
+  "answer": 1,
+  "explanation": "A double flat (bb) lowers a note by two semitones, or a whole tone.",
+  "group": 3
+ },
+ {
+  "id": "mus-057",
+  "topic": "Intervals",
+  "question": "Counting from C up to G flat gives what interval?",
+  "options": [
+   "augmented 4th",
+   "perfect 5th",
+   "diminished 5th",
+   "minor 6th"
+  ],
+  "answer": 2,
+  "explanation": "C to Gb spans five letter names and six semitones, a diminished 5th.",
+  "group": 3
+ },
+ {
+  "id": "mus-061",
+  "topic": "Intervals",
+  "question": "An interval larger than an octave, such as C to the D above the octave, is called a",
+  "options": [
+   "inverted interval",
+   "simple interval",
+   "compound interval",
+   "diminished interval"
+  ],
+  "answer": 2,
+  "explanation": "Intervals wider than an octave are compound intervals.",
+  "group": 3
+ },
+ {
+  "id": "mus-066",
+  "topic": "Musical Terms, Signs and Abbreviations",
+  "question": "Prestissimo calls for the music to be played",
+  "options": [
+   "with great force",
+   "as slowly as possible",
+   "at a walking pace",
+   "as fast as possible"
+  ],
+  "answer": 3,
+  "explanation": "Prestissimo is faster than presto: as fast as possible.",
+  "group": 3
+ },
+ {
+  "id": "mus-074",
+  "topic": "Transcription and Transposition",
+  "question": "In tonic sol-fa, me stands for the",
+  "options": [
+   "leading note",
+   "subdominant",
+   "dominant",
+   "mediant (3rd degree)"
+  ],
+  "answer": 3,
+  "explanation": "Me is the third degree of the scale, the mediant.",
+  "group": 3
+ },
+ {
+  "id": "mus-081",
+  "topic": "Transcription and Transposition",
+  "question": "Moving a G major melody down a perfect 5th puts it in the key of",
+  "options": [
+   "F major",
+   "D major",
+   "C major",
+   "A major"
+  ],
+  "answer": 2,
+  "explanation": "Down a perfect 5th from G is C, so the melody moves to C major.",
+  "group": 3
+ },
+ {
+  "id": "mus-083",
+  "topic": "Triads and Inversions",
+  "question": "Which notes make up the tonic triad in D major?",
+  "options": [
+   "D, F, A",
+   "D, F sharp, A",
+   "D, F sharp, A sharp",
+   "D, E, F sharp"
+  ],
+  "answer": 1,
+  "explanation": "The D major triad is D-F#-A, following the key signature of two sharps.",
+  "group": 3
+ },
+ {
+  "id": "mus-gen-039",
+  "topic": "Triads and Inversions",
+  "question": "In second inversion, the bass note of a triad is the",
+  "options": [
+   "5th of the chord",
+   "root of the chord",
+   "3rd of the chord",
+   "7th of the chord"
+  ],
+  "answer": 0,
+  "explanation": "In second inversion the 5th of the chord is in the bass (e.g. G in a C major triad C-E-G).",
+  "group": 3
+ },
+ {
+  "id": "mus-092",
+  "topic": "Chord Progressions and the Dominant 7th",
+  "question": "Which notes make up the dominant 7th chord in G major?",
+  "options": [
+   "D, F, A, C",
+   "G, B, D, F",
+   "D, F sharp, A, C",
+   "G, B, D, F sharp"
+  ],
+  "answer": 2,
+  "explanation": "The dominant 7th in G major is built on D: D-F#-A-C.",
+  "group": 3
+ },
+ {
+  "id": "mus-gen-045",
+  "topic": "Chord Progressions and the Dominant 7th",
+  "question": "The most common chord progression used to close a phrase is",
+  "options": [
+   "V–I",
+   "I–V",
+   "IV–V",
+   "II–III"
+  ],
+  "answer": 0,
+  "explanation": "The progression from the dominant (V) to the tonic (I) is the perfect cadence, the usual way to close a phrase with finality.",
+  "group": 3
+ },
+ {
+  "id": "mus-108",
+  "topic": "Kinds of Motion",
+  "question": "When two voices cross over each other, it is called",
+  "options": [
+   "voice doubling",
+   "voice leading",
+   "voice crossing",
+   "voice exchange"
+  ],
+  "answer": 2,
+  "explanation": "Voice crossing is when a lower voice rises above a higher voice.",
+  "group": 3
+ },
+ {
+  "id": "mus-117",
+  "topic": "Cadences",
+  "question": "A cadence that ends a phrase on the dominant chord is called",
+  "options": [
+   "interrupted cadence",
+   "perfect cadence",
+   "plagal cadence",
+   "imperfect (half) cadence"
+  ],
+  "answer": 3,
+  "explanation": "Ending on V leaves the phrase open, so it is an imperfect or half cadence.",
+  "group": 3
+ },
+ {
+  "id": "mus-gen-054",
+  "topic": "Cadences",
+  "question": "The cadence IV–I is called a",
+  "options": [
+   "plagal cadence",
+   "perfect cadence",
+   "imperfect cadence",
+   "interrupted cadence"
+  ],
+  "answer": 0,
+  "explanation": "The progression from the subdominant (IV) to the tonic (I) is the plagal cadence.",
+  "group": 3
+ },
+ {
+  "id": "mus-126",
+  "topic": "Non-Harmonic Tones",
+  "question": "A 4-3 suspension resolves from a 4th above the bass to a",
+  "options": [
+   "3rd above the bass",
+   "5th above the bass",
+   "2nd above the bass",
+   "6th above the bass"
+  ],
+  "answer": 0,
+  "explanation": "In a 4-3 suspension, the suspended 4th falls by step to the 3rd.",
+  "group": 3
+ },
+ {
+  "id": "mus-135",
+  "topic": "Modulation",
+  "question": "Which key is closely related to G major?",
+  "options": [
+   "E flat major",
+   "D major",
+   "B flat major",
+   "F sharp major"
+  ],
+  "answer": 1,
+  "explanation": "D major, the dominant key, is closely related to G major.",
+  "group": 3
+ },
+ {
+  "id": "mus-144",
+  "topic": "Elementary Composition",
+  "question": "Setting one syllable of text to several notes is called",
+  "options": [
+   "staccato",
+   "recitative",
+   "melisma",
+   "word-painting"
+  ],
+  "answer": 2,
+  "explanation": "Melisma is singing several notes on one syllable.",
+  "group": 3
+ },
+ {
+  "id": "mus-153",
+  "topic": "Nigerian Folksongs",
+  "question": "A moonlight song is sung",
+  "options": [
+   "at a royal court",
+   "at a funeral",
+   "by workers in the field",
+   "by children at play in the moonlight"
+  ],
+  "answer": 3,
+  "explanation": "Moonlight songs are recreational songs sung during evening play.",
+  "group": 3
+ },
+ {
+  "id": "mus-gen-063",
+  "topic": "Nigerian Folksongs",
+  "question": "Nigerian folksongs commonly use which of these rhythmic features?",
+  "options": [
+   "call and response",
+   "strict sonata form",
+   "figured bass",
+   "twelve-tone rows"
+  ],
+  "answer": 0,
+  "explanation": "Call and response is a central feature of Nigerian (and wider African) folksong performance.",
+  "group": 3
+ },
+ {
+  "id": "mus-162",
+  "topic": "Nigerian Traditional Music and Arts",
+  "question": "The Durbar festival is a Hausa festival famous for",
+  "options": [
+   "horse riding displays",
+   "fishing competitions",
+   "masquerade dances",
+   "yam offerings"
+  ],
+  "answer": 0,
+  "explanation": "Durbar features colourful horse-riding parades by emirs and their horsemen.",
+  "group": 3
+ },
+ {
+  "id": "mus-gen-069",
+  "topic": "Nigerian Traditional Music and Arts",
+  "question": "In traditional Nigerian music, the master drummer",
+  "options": [
+   "leads the ensemble and communicates with the dancers",
+   "only plays the piano",
+   "reads the music from staff notation",
+   "conducts a symphony orchestra"
+  ],
+  "answer": 0,
+  "explanation": "The master drummer leads the ensemble: his rhythms direct the dancers, signal changes and can even mimic speech tones.",
+  "group": 3
+ },
+ {
+  "id": "mus-178",
+  "topic": "Nigerian Traditional Musical Instruments",
+  "question": "The goje, a Hausa fiddle, has how many strings?",
+  "options": [
+   "One",
+   "Two",
+   "Three",
+   "Four"
+  ],
+  "answer": 0,
+  "explanation": "The goje is a one-stringed Hausa fiddle.",
+  "group": 3
+ },
+ {
+  "id": "mus-187",
+  "topic": "African Traditional Musicians",
+  "question": "Kokoro, the Yoruba minstrel, was known as a",
+  "options": [
+   "court drummer",
+   "blind singer",
+   "royal dancer",
+   "praise poet"
+  ],
+  "answer": 1,
+  "explanation": "Kokoro was a blind Yoruba minstrel who sang with the talking drum.",
+  "group": 3
+ },
+ {
+  "id": "mus-196",
+  "topic": "Evolution and Development of African Popular Music",
+  "question": "Sakara music is a Yoruba popular genre pioneered by",
+  "options": [
+   "King Sunny Ade",
+   "Ebenezer Obey",
+   "Yusuf Olatunji",
+   "Fela Anikulapo Kuti"
+  ],
+  "answer": 2,
+  "explanation": "Yusuf Olatunji pioneered sakara music with its distinctive goje and sakara drum.",
+  "group": 3
+ },
+ {
+  "id": "mus-205",
+  "topic": "African Popular Musicians",
+  "question": "Ebenezer Obey performed with the band called",
+  "options": [
+   "The Blue Spots",
+   "Africa 70",
+   "The Tempos",
+   "Inter-Reformers"
+  ],
+  "answer": 3,
+  "explanation": "Obey's band was the Inter-Reformers.",
+  "group": 3
+ },
+ {
+  "id": "mus-214",
+  "topic": "African Art Musicians",
+  "question": "Akin Euba composed the opera",
+  "options": [
+   "'Chaka'",
+   "'African Suite'",
+   "'Yen Ara Asase Ni'",
+   "'Zombie'"
+  ],
+  "answer": 0,
+  "explanation": "Akin Euba's opera 'Chaka' (1970) is based on the story of the Zulu king.",
+  "group": 3
+ },
+ {
+  "id": "mus-223",
+  "topic": "Historical Development of Western Music Styles",
+  "question": "Music of the Medieval period was mainly",
+  "options": [
+   "fully orchestral",
+   "monophonic (a single melody line)",
+   "electronic",
+   "written for piano"
+  ],
+  "answer": 1,
+  "explanation": "Medieval music began as monophony, a single unaccompanied melody line.",
+  "group": 3
+ },
+ {
+  "id": "mus-gen-079",
+  "topic": "Historical Development of Western Music Styles",
+  "question": "The Renaissance period in Western music is generally dated",
+  "options": [
+   "1400–1600",
+   "1600–1750",
+   "1750–1820",
+   "1820–1900"
+  ],
+  "answer": 0,
+  "explanation": "The Renaissance in music runs from about 1400 to 1600, the age of Palestrina, Lassus and Byrd.",
+  "group": 3
+ },
+ {
+  "id": "mus-232",
+  "topic": "Western Composers",
+  "question": "Antonio Vivaldi was a Baroque composer best known for",
+  "options": [
+   "'The Magic Flute'",
+   "'Messiah'",
+   "'The Four Seasons'",
+   "'Swan Lake'"
+  ],
+  "answer": 2,
+  "explanation": "Vivaldi's 'The Four Seasons' (1725) is a set of four violin concertos.",
+  "group": 3
+ },
+ {
+  "id": "mus-gen-085",
+  "topic": "Western Composers",
+  "question": "The composer known as the “Father of the Symphony” is",
+  "options": [
+   "Joseph Haydn",
+   "J. S. Bach",
+   "George Frideric Handel",
+   "Giovanni Palestrina"
+  ],
+  "answer": 0,
+  "explanation": "Haydn wrote over 100 symphonies and established the form, earning him the title “Father of the Symphony”.",
+  "group": 3
+ },
+ {
+  "id": "mus-247",
+  "topic": "Music Forms and Media",
+  "question": "A string quartet is made up of",
+  "options": [
+   "four violins",
+   "two violins, viola and cello",
+   "violin, viola, cello and double bass",
+   "two violins and two cellos"
+  ],
+  "answer": 1,
+  "explanation": "The standard string quartet is two violins, viola and cello.",
+  "group": 3
+ },
+ {
+  "id": "mus-256",
+  "topic": "Black Musicians in the Diaspora",
+  "question": "Chuck Berry was an American musician regarded as a pioneer of",
+  "options": [
+   "soul",
+   "reggae",
+   "gospel",
+   "rock and roll"
+  ],
+  "answer": 3,
+  "explanation": "Chuck Berry's guitar riffs helped create rock and roll in the 1950s.",
+  "group": 3
+ },
+ {
+  "id": "mus-265",
+  "topic": "Musical Forms and Genres",
+  "question": "Reggae music is characterised by",
+  "options": [
+   "an offbeat (skank) rhythm",
+   "a fast polka beat",
+   "unaccompanied chanting",
+   "a 12-bar blues pattern"
+  ],
+  "answer": 0,
+  "explanation": "Reggae's rhythm stresses the offbeat, played by guitar or piano.",
+  "group": 3
+ },
+ {
+  "id": "mus-269",
+  "topic": "Musical Forms and Genres",
+  "question": "Bebop is a style of",
+  "options": [
+   "fast, complex jazz",
+   "slow gospel music",
+   "country music",
+   "reggae music"
+  ],
+  "answer": 0,
+  "explanation": "Bebop, led by Charlie Parker and Dizzy Gillespie, is fast and harmonically complex jazz.",
+  "group": 3
+ },
+ {
+  "id": "mus-274",
+  "topic": "Nigerian Nationalism in Music",
+  "question": "'Arise, O Compatriots' became Nigeria's national anthem in",
+  "options": [
+   "1960",
+   "1978",
+   "1999",
+   "2024"
+  ],
+  "answer": 1,
+  "explanation": "'Arise, O Compatriots' replaced 'Nigeria We Hail Thee' in 1978.",
+  "group": 3
+ },
+ {
+  "id": "mus-007",
+  "topic": "The Staff",
+  "question": "Which letters do the spaces of the bass stave spell, from the bottom?",
+  "options": [
+   "GBDF",
+   "FACE",
+   "EGBD",
+   "ACEG"
+  ],
+  "answer": 3,
+  "explanation": "The four bass spaces spell ACEG from the bottom.",
+  "group": 4
+ },
+ {
+  "id": "mus-015",
+  "topic": "Music Notes/Rests and Their Values",
+  "question": "A demisemiquaver lasts for",
+  "options": [
+   "two crotchet beats",
+   "one-quarter of a crotchet beat",
+   "half a crotchet beat",
+   "one-eighth of a crotchet beat"
+  ],
+  "answer": 3,
+  "explanation": "A demisemiquaver is half a semiquaver, or one-eighth of a crotchet.",
+  "group": 4
+ },
+ {
+  "id": "mus-024",
+  "topic": "Time/Time Signature",
+  "question": "The sign C with a vertical line through it stands for",
+  "options": [
+   "common time, four crotchet beats",
+   "alla breve, two minim beats in a bar",
+   "compound time",
+   "a repeat of the previous bar"
+  ],
+  "answer": 1,
+  "explanation": "Cut common time (alla breve) has two minim beats per bar.",
+  "group": 4
+ },
+ {
+  "id": "mus-gen-006",
+  "topic": "Time/Time Signature",
+  "question": "The bottom number of a time signature indicates",
+  "options": [
+   "the number of beats in the bar",
+   "the type of note that gets one beat",
+   "the speed of the music",
+   "the key of the music"
+  ],
+  "answer": 1,
+  "explanation": "The upper number gives the number of beats in the bar, while the lower number shows which note value (2 = minim, 4 = crotchet, 8 = quaver) receives one beat.",
+  "group": 4
+ },
+ {
+  "id": "mus-033",
+  "topic": "Key Signatures and Scales",
+  "question": "Sharps appear in key signatures in the order",
+  "options": [
+   "C sharp, G sharp, D sharp, A sharp, E sharp, B sharp, F sharp",
+   "B sharp, E sharp, A sharp, D sharp, G sharp, C sharp, F sharp",
+   "F sharp, C sharp, G sharp, D sharp, A sharp, E sharp, B sharp",
+   "F sharp, G sharp, A sharp, B sharp, C sharp, D sharp, E sharp"
+  ],
+  "answer": 2,
+  "explanation": "Sharps enter in the order F#, C#, G#, D#, A#, E#, B#.",
+  "group": 4
+ },
+ {
   "id": "mus-041",
   "topic": "Key Signatures and Scales",
   "question": "The pentatonic scale contains how many notes?",
@@ -574,6 +1764,552 @@
   "answer": 2,
   "explanation": "A pentatonic scale has five notes per octave.",
   "group": 4
+ },
+ {
+  "id": "mus-049",
+  "topic": "Keyboard Setting",
+  "question": "A standard piano has how many keys?",
+  "options": [
+   "61",
+   "76",
+   "88",
+   "96"
+  ],
+  "answer": 2,
+  "explanation": "A standard piano has 88 keys, 52 white and 36 black.",
+  "group": 4
+ },
+ {
+  "id": "mus-058",
+  "topic": "Intervals",
+  "question": "When an interval is inverted, the two interval numbers add up to",
+  "options": [
+   "ten",
+   "eight",
+   "seven",
+   "nine"
+  ],
+  "answer": 3,
+  "explanation": "Inversion: a 2nd becomes a 7th, a 3rd a 6th, and so on, always totalling nine.",
+  "group": 4
+ },
+ {
+  "id": "mus-062",
+  "topic": "Intervals",
+  "question": "C to the D above it, an octave higher, makes what interval?",
+  "options": [
+   "perfect 8th",
+   "major 2nd",
+   "minor 9th",
+   "major 9th"
+  ],
+  "answer": 3,
+  "explanation": "A compound 2nd is a 9th; C to the D above the octave is a major 9th.",
+  "group": 4
+ },
+ {
+  "id": "mus-067",
+  "topic": "Musical Terms, Signs and Abbreviations",
+  "question": "The dynamic marking pianissimo (pp) means the music should be played",
+  "options": [
+   "very softly",
+   "very loudly",
+   "moderately softly",
+   "moderately loudly"
+  ],
+  "answer": 0,
+  "explanation": "Pianissimo (pp) means very soft.",
+  "group": 4
+ },
+ {
+  "id": "mus-075",
+  "topic": "Transcription and Transposition",
+  "question": "The tonic sol-fa note fah is the",
+  "options": [
+   "subdominant (4th degree)",
+   "mediant",
+   "dominant",
+   "supertonic"
+  ],
+  "answer": 0,
+  "explanation": "Fah is the fourth degree of the scale, the subdominant.",
+  "group": 4
+ },
+ {
+  "id": "mus-gen-029",
+  "topic": "Transcription and Transposition",
+  "question": "A melody in D major transposed up a tone will be in the key of",
+  "options": [
+   "E major",
+   "F major",
+   "C major",
+   "A major"
+  ],
+  "answer": 0,
+  "explanation": "A tone above D is E, so the melody moves from D major to E major.",
+  "group": 4
+ },
+ {
+  "id": "mus-084",
+  "topic": "Triads and Inversions",
+  "question": "The tonic triad in G major consists of the notes",
+  "options": [
+   "G, A, B",
+   "G, B flat, D",
+   "G, B, D",
+   "G, B, D sharp"
+  ],
+  "answer": 2,
+  "explanation": "The G major triad is G-B-D.",
+  "group": 4
+ },
+ {
+  "id": "mus-089",
+  "topic": "Triads and Inversions",
+  "question": "Which triads are the secondary triads of a major key?",
+  "options": [
+   "I, IV and V",
+   "I, ii and V",
+   "IV, V and vi",
+   "ii, iii and vi"
+  ],
+  "answer": 3,
+  "explanation": "The secondary triads are built on the supertonic, mediant and submediant: ii, iii and vi; the primary triads are I, IV and V.",
+  "group": 4
+ },
+ {
+  "id": "mus-093",
+  "topic": "Chord Progressions and the Dominant 7th",
+  "question": "The dominant 7th chord of F major contains the notes",
+  "options": [
+   "F, A, C, E flat",
+   "F, A, C, E",
+   "C, E, G, B",
+   "C, E, G, B flat"
+  ],
+  "answer": 3,
+  "explanation": "The dominant 7th in F major is built on C: C-E-G-Bb.",
+  "group": 4
+ },
+ {
+  "id": "mus-gen-046",
+  "topic": "Chord Progressions and the Dominant 7th",
+  "question": "The dominant 7th chord in G major is",
+  "options": [
+   "D-F sharp-A-C",
+   "G-B-D-F",
+   "C-E-G-B flat",
+   "D-F-A-C"
+  ],
+  "answer": 0,
+  "explanation": "The dominant of G major is D, and its seventh chord is D-F sharp-A-C.",
+  "group": 4
+ },
+ {
+  "id": "mus-102",
+  "topic": "Kinds of Motion",
+  "question": "Two parts that move in opposite directions are in",
+  "options": [
+   "contrary motion",
+   "similar motion",
+   "parallel motion",
+   "oblique motion"
+  ],
+  "answer": 0,
+  "explanation": "Contrary motion is when parts move in opposite directions.",
+  "group": 4
+ },
+ {
+  "id": "mus-118",
+  "topic": "Cadences",
+  "question": "A minor piece that ends with a major tonic chord uses a",
+  "options": [
+   "Tierce de Picardie",
+   "plagal cadence",
+   "interrupted cadence",
+   "perfect cadence"
+  ],
+  "answer": 0,
+  "explanation": "The Tierce de Picardie is a raised 3rd that turns the final minor tonic into major.",
+  "group": 4
+ },
+ {
+  "id": "mus-gen-055",
+  "topic": "Cadences",
+  "question": "Which of the following progressions is an imperfect cadence?",
+  "options": [
+   "I–V",
+   "V–I",
+   "IV–I",
+   "V–VI"
+  ],
+  "answer": 0,
+  "explanation": "An imperfect cadence ends on the dominant: I–V leaves the phrase unfinished, while V–I is perfect, IV–I is plagal and V–VI is interrupted.",
+  "group": 4
+ },
+ {
+  "id": "mus-127",
+  "topic": "Non-Harmonic Tones",
+  "question": "A 9-8 suspension resolves from a 9th above the bass to an",
+  "options": [
+   "7th above the bass",
+   "octave above the bass",
+   "6th above the bass",
+   "3rd above the bass"
+  ],
+  "answer": 1,
+  "explanation": "In a 9-8 suspension, the suspended 9th falls by step to the octave.",
+  "group": 4
+ },
+ {
+  "id": "mus-136",
+  "topic": "Modulation",
+  "question": "F major shares a close relationship with which key?",
+  "options": [
+   "D major",
+   "G major",
+   "C major",
+   "E major"
+  ],
+  "answer": 2,
+  "explanation": "C major, the dominant key, is closely related to F major.",
+  "group": 4
+ },
+ {
+  "id": "mus-145",
+  "topic": "Elementary Composition",
+  "question": "Word-painting in a vocal piece means",
+  "options": [
+   "the singer paints a picture",
+   "the words are painted on the score",
+   "each syllable gets exactly one note",
+   "the music imitates the meaning of the words"
+  ],
+  "answer": 3,
+  "explanation": "Word-painting makes the music reflect the literal meaning of the text.",
+  "group": 4
+ },
+ {
+  "id": "mus-154",
+  "topic": "Nigerian Folksongs",
+  "question": "War songs are sung to",
+  "options": [
+   "encourage warriors before or during battle",
+   "put a child to sleep",
+   "praise a farmer",
+   "mourn the dead"
+  ],
+  "answer": 0,
+  "explanation": "War songs rouse courage and celebrate victory in battle.",
+  "group": 4
+ },
+ {
+  "id": "mus-159",
+  "topic": "Nigerian Folksongs",
+  "question": "A solo-and-chorus folksong is shared between",
+  "options": [
+   "two lead singers only",
+   "a lead singer and a responding group",
+   "a choir and an orchestra",
+   "a drummer and a dancer"
+  ],
+  "answer": 1,
+  "explanation": "In solo-and-chorus form, a lead singer calls and the group responds.",
+  "group": 4
+ },
+ {
+  "id": "mus-163",
+  "topic": "Nigerian Traditional Music and Arts",
+  "question": "The Sharo festival is a festival of the",
+  "options": [
+   "Igbo people",
+   "Fulani people",
+   "Yoruba people",
+   "Efik people"
+  ],
+  "answer": 1,
+  "explanation": "Sharo, the Fulani flogging festival, tests endurance and courage.",
+  "group": 4
+ },
+ {
+  "id": "mus-gen-070",
+  "topic": "Nigerian Traditional Music and Arts",
+  "question": "Which of the following is a function of traditional music in Nigerian society?",
+  "options": [
+   "entertainment, communication and the marking of ceremonies",
+   "the teaching of European history",
+   "the replacement of spoken language",
+   "the performance of opera"
+  ],
+  "answer": 0,
+  "explanation": "Traditional music entertains, passes messages, and marks births, marriages, festivals and funerals in Nigerian society.",
+  "group": 4
+ },
+ {
+  "id": "mus-172",
+  "topic": "Nigerian Traditional Musical Instruments",
+  "question": "The algaita produces its sound from a",
+  "options": [
+   "vibrating string",
+   "stretched skin",
+   "vibrating reed",
+   "shaking body"
+  ],
+  "answer": 2,
+  "explanation": "The algaita is a Hausa double-reed wind instrument; its sound comes from the vibrating reed, so it is an aerophone.",
+  "group": 4
+ },
+ {
+  "id": "mus-188",
+  "topic": "African Traditional Musicians",
+  "question": "Ezigbo Obiligbo were a duo of",
+  "options": [
+   "Hausa praise singers",
+   "Yoruba fuji singers",
+   "Igbo highlife brothers",
+   "Ghanaian palm-wine guitarists"
+  ],
+  "answer": 2,
+  "explanation": "Ezigbo Obiligbo were Igbo brothers who played highlife music.",
+  "group": 4
+ },
+ {
+  "id": "mus-197",
+  "topic": "Evolution and Development of African Popular Music",
+  "question": "Makossa was popularised internationally by the Cameroonian musician",
+  "options": [
+   "Oliver De Coque",
+   "Fela Anikulapo Kuti",
+   "E. T. Mensah",
+   "Manu Dibango"
+  ],
+  "answer": 3,
+  "explanation": "Manu Dibango's 'Soul Makossa' (1972) took makossa around the world.",
+  "group": 4
+ },
+ {
+  "id": "mus-206",
+  "topic": "African Popular Musicians",
+  "question": "King Sunny Ade's hit album 'Ja Funmi' was released in",
+  "options": [
+   "1982",
+   "1972",
+   "1992",
+   "1962"
+  ],
+  "answer": 0,
+  "explanation": "Sunny Ade's international breakthrough album 'Ja Funmi' came out in 1982.",
+  "group": 4
+ },
+ {
+  "id": "mus-215",
+  "topic": "African Art Musicians",
+  "question": "J. H. Kwabena Nketia wrote the famous book",
+  "options": [
+   "'African Suite'",
+   "'The Music of Africa'",
+   "'Foundation of Nigerian Traditional Music'",
+   "'Yen Ara Asase Ni'"
+  ],
+  "answer": 1,
+  "explanation": "Nketia's 'The Music of Africa' (1974) is a landmark study of African music.",
+  "group": 4
+ },
+ {
+  "id": "mus-224",
+  "topic": "Historical Development of Western Music Styles",
+  "question": "Polyphony, with several independent melody lines, flourished in the",
+  "options": [
+   "Romantic period",
+   "Medieval period only",
+   "Renaissance period",
+   "20th century"
+  ],
+  "answer": 2,
+  "explanation": "Renaissance music is noted for its rich polyphony.",
+  "group": 4
+ },
+ {
+  "id": "mus-229",
+  "topic": "Historical Development of Western Music Styles",
+  "question": "Opera as a form began in the",
+  "options": [
+   "Romantic period",
+   "Medieval period",
+   "Classical period",
+   "late Renaissance and early Baroque"
+  ],
+  "answer": 3,
+  "explanation": "Opera was invented around 1600, at the end of the Renaissance and start of the Baroque.",
+  "group": 4
+ },
+ {
+  "id": "mus-233",
+  "topic": "Western Composers",
+  "question": "Claudio Monteverdi composed the early opera",
+  "options": [
+   "'Carmen'",
+   "'Messiah'",
+   "'Aida'",
+   "'L'Orfeo'"
+  ],
+  "answer": 3,
+  "explanation": "Monteverdi's 'L'Orfeo' (1607) is one of the earliest great operas.",
+  "group": 4
+ },
+ {
+  "id": "mus-gen-086",
+  "topic": "Western Composers",
+  "question": "Frédéric Chopin was known mainly for his works for the",
+  "options": [
+   "piano",
+   "violin",
+   "organ",
+   "orchestra"
+  ],
+  "answer": 0,
+  "explanation": "Chopin wrote almost entirely for the solo piano: nocturnes, études, preludes, waltzes and ballades.",
+  "group": 4
+ },
+ {
+  "id": "mus-003",
+  "topic": "Music Forms and Media",
+  "question": "The musical form of the Nigerian National Anthem is",
+  "options": [
+   "ternary",
+   "responsorial",
+   "allegro",
+   "stanzaic"
+  ],
+  "answer": 3,
+  "explanation": "The Nigerian National Anthem is sung to the same melody with different verses (stanzas), which is the stanzaic (strophic) form.",
+  "group": 4
+ },
+ {
+  "id": "mus-257",
+  "topic": "Black Musicians in the Diaspora",
+  "question": "Nina Simone was an American singer and pianist known for",
+  "options": [
+   "songs of the civil rights movement",
+   "opera in Italian",
+   "reggae in Jamaica",
+   "country music"
+  ],
+  "answer": 0,
+  "explanation": "Nina Simone's songs, such as 'Mississippi Goddam', became civil rights anthems.",
+  "group": 4
+ },
+ {
+  "id": "mus-266",
+  "topic": "Musical Forms and Genres",
+  "question": "Ska is a Jamaican music style that came",
+  "options": [
+   "after hip-hop",
+   "before reggae",
+   "from Nigeria",
+   "from Ghana"
+  ],
+  "answer": 1,
+  "explanation": "Ska was the fast Jamaican style that led to rocksteady and then reggae.",
+  "group": 4
+ },
+ {
+  "id": "mus-270",
+  "topic": "Musical Forms and Genres",
+  "question": "Swing is a style of jazz played by",
+  "options": [
+   "solo singers only",
+   "big bands for dancing",
+   "church choirs",
+   "string quartets"
+  ],
+  "answer": 1,
+  "explanation": "Swing was the big-band dance jazz of the 1930s and 1940s.",
+  "group": 4
+ },
+ {
+  "id": "mus-275",
+  "topic": "Nigerian Nationalism in Music",
+  "question": "Musical nationalism in Nigeria means composers",
+  "options": [
+   "avoid all Nigerian material",
+   "use only Western folk tunes",
+   "use local folk tunes and patriotic themes",
+   "write only in foreign languages"
+  ],
+  "answer": 2,
+  "explanation": "Nationalist composers draw on Nigerian folk music and patriotic subjects.",
+  "group": 4
+ },
+ {
+  "id": "mus-008",
+  "topic": "The Staff",
+  "question": "Short lines added above or below the stave for notes outside its range are called",
+  "options": [
+   "ledger lines",
+   "bar lines",
+   "tie lines",
+   "brace lines"
+  ],
+  "answer": 0,
+  "explanation": "Ledger lines extend the stave for notes above or below it.",
+  "group": 5
+ },
+ {
+  "id": "mus-016",
+  "topic": "Music Notes/Rests and Their Values",
+  "question": "A dotted quaver lasts for how many crotchet beats?",
+  "options": [
+   "Three-quarters of a beat",
+   "One and a half beats",
+   "Half a beat",
+   "Two beats"
+  ],
+  "answer": 0,
+  "explanation": "A dot adds half the value: a quaver (half a beat) plus a semiquaver gives three-quarters of a beat.",
+  "group": 5
+ },
+ {
+  "id": "mus-025",
+  "topic": "Time/Time Signature",
+  "question": "In compound time, the beats divide into",
+  "options": [
+   "four",
+   "two",
+   "three",
+   "five"
+  ],
+  "answer": 2,
+  "explanation": "Compound beats divide into three parts, unlike simple beats which divide into two.",
+  "group": 5
+ },
+ {
+  "id": "mus-gen-007",
+  "topic": "Time/Time Signature",
+  "question": "How many quavers are there in a bar of 3/8 time?",
+  "options": [
+   "Three",
+   "Six",
+   "Eight",
+   "Two"
+  ],
+  "answer": 0,
+  "explanation": "In 3/8 there are three beats in the bar and each beat is a quaver, so a bar holds three quavers.",
+  "group": 5
+ },
+ {
+  "id": "mus-034",
+  "topic": "Key Signatures and Scales",
+  "question": "The order in which flats appear in key signatures is",
+  "options": [
+   "E flat, B flat, A flat, D flat, G flat, C flat, F flat",
+   "F flat, C flat, G flat, D flat, A flat, E flat, B flat",
+   "B flat, A flat, G flat, F flat, E flat, D flat, C flat",
+   "B flat, E flat, A flat, D flat, G flat, C flat, F flat"
+  ],
+  "answer": 3,
+  "explanation": "Flats enter in the order Bb, Eb, Ab, Db, Gb, Cb, Fb.",
+  "group": 5
  },
  {
   "id": "mus-042",
@@ -604,216 +2340,6 @@
   "group": 5
  },
  {
-  "id": "mus-044",
-  "topic": "Keyboard Setting",
-  "question": "Which note is enharmonically the same as G sharp?",
-  "options": [
-   "G flat",
-   "A flat",
-   "F sharp",
-   "B flat"
-  ],
-  "answer": 1,
-  "explanation": "G# and Ab are the same pitch with different names.",
-  "group": 6
- },
- {
-  "id": "mus-045",
-  "topic": "Keyboard Setting",
-  "question": "A sharp and which note sound the same?",
-  "options": [
-   "G sharp",
-   "A flat",
-   "B flat",
-   "C flat"
-  ],
-  "answer": 2,
-  "explanation": "A# and Bb are the same pitch with different names.",
-  "group": 7
- },
- {
-  "id": "mus-046",
-  "topic": "Keyboard Setting",
-  "question": "F flat sounds the same as which note?",
-  "options": [
-   "D",
-   "F sharp",
-   "E flat",
-   "E"
-  ],
-  "answer": 3,
-  "explanation": "Fb is the same pitch as E natural.",
-  "group": 1
- },
- {
-  "id": "mus-047",
-  "topic": "Keyboard Setting",
-  "question": "Raising a note with a double sharp adds",
-  "options": [
-   "two semitones",
-   "one semitone",
-   "one tone",
-   "three semitones"
-  ],
-  "answer": 0,
-  "explanation": "A double sharp (x) raises a note by two semitones, or a whole tone.",
-  "group": 2
- },
- {
-  "id": "mus-048",
-  "topic": "Keyboard Setting",
-  "question": "Lowering a note with a double flat takes away",
-  "options": [
-   "one semitone",
-   "two semitones",
-   "one tone",
-   "three semitones"
-  ],
-  "answer": 1,
-  "explanation": "A double flat (bb) lowers a note by two semitones, or a whole tone.",
-  "group": 3
- },
- {
-  "id": "mus-049",
-  "topic": "Keyboard Setting",
-  "question": "A standard piano has how many keys?",
-  "options": [
-   "61",
-   "76",
-   "88",
-   "96"
-  ],
-  "answer": 2,
-  "explanation": "A standard piano has 88 keys, 52 white and 36 black.",
-  "group": 4
- },
- {
-  "id": "mus-050",
-  "topic": "Keyboard Setting",
-  "question": "The black keys on a piano keyboard fall into groups of",
-  "options": [
-   "fours and fives",
-   "threes and fours",
-   "ones and twos",
-   "twos and threes"
-  ],
-  "answer": 3,
-  "explanation": "Black keys fall in repeating groups of two and three.",
-  "group": 6
- },
- {
-  "id": "mus-051",
-  "topic": "Keyboard Setting",
-  "question": "The note C that lies between the treble and bass staves is called",
-  "options": [
-   "middle C",
-   "high C",
-   "low C",
-   "tenor C"
-  ],
-  "answer": 0,
-  "explanation": "Middle C is the C nearest the middle of the piano keyboard.",
-  "group": 7
- },
- {
-  "id": "mus-052",
-  "topic": "Keyboard Setting",
-  "question": "The interval between two adjacent keys on the piano, white or black, is a",
-  "options": [
-   "tone",
-   "semitone",
-   "minor 3rd",
-   "major 3rd"
-  ],
-  "answer": 1,
-  "explanation": "Adjacent piano keys are a semitone apart.",
-  "group": 1
- },
- {
-  "id": "mus-053",
-  "topic": "Intervals",
-  "question": "What kind of interval is formed by the notes C and D?",
-  "options": [
-   "major 3rd",
-   "minor 2nd",
-   "major 2nd",
-   "perfect 4th"
-  ],
-  "answer": 2,
-  "explanation": "C to D spans two letter names and two semitones, a major 2nd.",
-  "group": 6
- },
- {
-  "id": "mus-054",
-  "topic": "Intervals",
-  "question": "C to A is an interval of what kind?",
-  "options": [
-   "perfect 5th",
-   "minor 6th",
-   "major 7th",
-   "major 6th"
-  ],
-  "answer": 3,
-  "explanation": "C to A spans six letter names and nine semitones, a major 6th.",
-  "group": 7
- },
- {
-  "id": "mus-055",
-  "topic": "Intervals",
-  "question": "The notes C and A flat make what kind of interval?",
-  "options": [
-   "minor 6th",
-   "major 6th",
-   "minor 7th",
-   "diminished 5th"
-  ],
-  "answer": 0,
-  "explanation": "C to Ab spans six letter names and eight semitones, a minor 6th.",
-  "group": 1
- },
- {
-  "id": "mus-056",
-  "topic": "Intervals",
-  "question": "C to F sharp forms what sort of interval?",
-  "options": [
-   "perfect 4th",
-   "augmented 4th",
-   "diminished 5th",
-   "major 4th"
-  ],
-  "answer": 1,
-  "explanation": "C to F# spans four letter names and six semitones, an augmented 4th, also called a tritone.",
-  "group": 2
- },
- {
-  "id": "mus-057",
-  "topic": "Intervals",
-  "question": "Counting from C up to G flat gives what interval?",
-  "options": [
-   "augmented 4th",
-   "perfect 5th",
-   "diminished 5th",
-   "minor 6th"
-  ],
-  "answer": 2,
-  "explanation": "C to Gb spans five letter names and six semitones, a diminished 5th.",
-  "group": 3
- },
- {
-  "id": "mus-058",
-  "topic": "Intervals",
-  "question": "When an interval is inverted, the two interval numbers add up to",
-  "options": [
-   "ten",
-   "eight",
-   "seven",
-   "nine"
-  ],
-  "answer": 3,
-  "explanation": "Inversion: a 2nd becomes a 7th, a 3rd a 6th, and so on, always totalling nine.",
-  "group": 4
- },
- {
   "id": "mus-059",
   "topic": "Intervals",
   "question": "The inversion of a major 3rd is a",
@@ -828,116 +2354,18 @@
   "group": 5
  },
  {
-  "id": "mus-060",
+  "id": "mus-gen-022",
   "topic": "Intervals",
-  "question": "The inversion of a perfect 5th is a",
+  "question": "An octave contains",
   "options": [
-   "perfect 5th",
-   "perfect 4th",
-   "major 4th",
-   "diminished 5th"
-  ],
-  "answer": 1,
-  "explanation": "A 5th inverts to a 4th (5 + 4 = 9), and perfect stays perfect.",
-  "group": 2
- },
- {
-  "id": "mus-061",
-  "topic": "Intervals",
-  "question": "An interval larger than an octave, such as C to the D above the octave, is called a",
-  "options": [
-   "inverted interval",
-   "simple interval",
-   "compound interval",
-   "diminished interval"
-  ],
-  "answer": 2,
-  "explanation": "Intervals wider than an octave are compound intervals.",
-  "group": 3
- },
- {
-  "id": "mus-062",
-  "topic": "Intervals",
-  "question": "C to the D above it, an octave higher, makes what interval?",
-  "options": [
-   "perfect 8th",
-   "major 2nd",
-   "minor 9th",
-   "major 9th"
-  ],
-  "answer": 3,
-  "explanation": "A compound 2nd is a 9th; C to the D above the octave is a major 9th.",
-  "group": 4
- },
- {
-  "id": "mus-063",
-  "topic": "Musical Terms, Signs and Abbreviations",
-  "question": "The tempo mark largo means",
-  "options": [
-   "very slowly",
-   "very quickly",
-   "at a moderate pace",
-   "gradually faster"
+   "twelve semitones",
+   "eight semitones",
+   "six semitones",
+   "ten semitones"
   ],
   "answer": 0,
-  "explanation": "Largo means very slow and broad.",
-  "group": 7
- },
- {
-  "id": "mus-064",
-  "topic": "Musical Terms, Signs and Abbreviations",
-  "question": "Vivace is a tempo mark meaning the music should be played",
-  "options": [
-   "slowly and sadly",
-   "lively and very fast",
-   "at walking pace",
-   "softly"
-  ],
-  "answer": 1,
-  "explanation": "Vivace means lively and brisk.",
-  "group": 1
- },
- {
-  "id": "mus-065",
-  "topic": "Musical Terms, Signs and Abbreviations",
-  "question": "Moderato directs the performer to play at",
-  "options": [
-   "very quickly",
-   "very slowly",
-   "at a moderate pace",
-   "gradually slower"
-  ],
-  "answer": 2,
-  "explanation": "Moderato means at a moderate speed.",
-  "group": 2
- },
- {
-  "id": "mus-066",
-  "topic": "Musical Terms, Signs and Abbreviations",
-  "question": "Prestissimo calls for the music to be played",
-  "options": [
-   "with great force",
-   "as slowly as possible",
-   "at a walking pace",
-   "as fast as possible"
-  ],
-  "answer": 3,
-  "explanation": "Prestissimo is faster than presto: as fast as possible.",
-  "group": 3
- },
- {
-  "id": "mus-067",
-  "topic": "Musical Terms, Signs and Abbreviations",
-  "question": "The dynamic marking pianissimo (pp) means the music should be played",
-  "options": [
-   "very softly",
-   "very loudly",
-   "moderately softly",
-   "moderately loudly"
-  ],
-  "answer": 0,
-  "explanation": "Pianissimo (pp) means very soft.",
-  "group": 4
+  "explanation": "An octave spans eight letter names and twelve semitones (e.g. C to the next C).",
+  "group": 5
  },
  {
   "id": "mus-068",
@@ -954,104 +2382,6 @@
   "group": 5
  },
  {
-  "id": "mus-069",
-  "topic": "Musical Terms, Signs and Abbreviations",
-  "question": "The marking crescendo (cresc.) tells the player to",
-  "options": [
-   "suddenly get louder",
-   "gradually get softer",
-   "gradually get louder",
-   "play faster"
-  ],
-  "answer": 2,
-  "explanation": "Crescendo means a gradual increase in loudness.",
-  "group": 6
- },
- {
-  "id": "mus-070",
-  "topic": "Musical Terms, Signs and Abbreviations",
-  "question": "The marking diminuendo (dim.) tells the player to",
-  "options": [
-   "play slower",
-   "gradually get louder",
-   "suddenly get softer",
-   "gradually get softer"
-  ],
-  "answer": 3,
-  "explanation": "Diminuendo means a gradual decrease in loudness.",
-  "group": 5
- },
- {
-  "id": "mus-071",
-  "topic": "Musical Terms, Signs and Abbreviations",
-  "question": "A dot placed above or below a note (staccato) means it should be played",
-  "options": [
-   "short and detached",
-   "smoothly and joined up",
-   "with an accent",
-   "held for its full value"
-  ],
-  "answer": 0,
-  "explanation": "Staccato notes are played short and detached.",
-  "group": 6
- },
- {
-  "id": "mus-072",
-  "topic": "Musical Terms, Signs and Abbreviations",
-  "question": "Which term means the opposite of legato?",
-  "options": [
-   "Legato",
-   "Staccato",
-   "Forte",
-   "Piano"
-  ],
-  "answer": 1,
-  "explanation": "Staccato means short and detached, the opposite of legato, which means smooth and joined.",
-  "group": 7
- },
- {
-  "id": "mus-073",
-  "topic": "Transcription and Transposition",
-  "question": "In tonic sol-fa, ray is the name for the",
-  "options": [
-   "mediant",
-   "tonic",
-   "supertonic (2nd degree)",
-   "dominant"
-  ],
-  "answer": 2,
-  "explanation": "Ray is the second degree of the scale, the supertonic.",
-  "group": 2
- },
- {
-  "id": "mus-074",
-  "topic": "Transcription and Transposition",
-  "question": "In tonic sol-fa, me stands for the",
-  "options": [
-   "leading note",
-   "subdominant",
-   "dominant",
-   "mediant (3rd degree)"
-  ],
-  "answer": 3,
-  "explanation": "Me is the third degree of the scale, the mediant.",
-  "group": 3
- },
- {
-  "id": "mus-075",
-  "topic": "Transcription and Transposition",
-  "question": "The tonic sol-fa note fah is the",
-  "options": [
-   "subdominant (4th degree)",
-   "mediant",
-   "dominant",
-   "supertonic"
-  ],
-  "answer": 0,
-  "explanation": "Fah is the fourth degree of the scale, the subdominant.",
-  "group": 4
- },
- {
   "id": "mus-076",
   "topic": "Transcription and Transposition",
   "question": "Soh in tonic sol-fa is the",
@@ -1066,116 +2396,18 @@
   "group": 5
  },
  {
-  "id": "mus-077",
+  "id": "mus-gen-030",
   "topic": "Transcription and Transposition",
-  "question": "Lah stands for which degree of the scale in tonic sol-fa?",
+  "question": "In transposition, the intervals between the notes of a melody",
   "options": [
-   "dominant",
-   "leading note",
-   "submediant (6th degree)",
-   "mediant"
-  ],
-  "answer": 2,
-  "explanation": "Lah is the sixth degree of the scale, the submediant.",
-  "group": 6
- },
- {
-  "id": "mus-078",
-  "topic": "Transcription and Transposition",
-  "question": "Te, in tonic sol-fa, is the name of the",
-  "options": [
-   "tonic",
-   "submediant",
-   "dominant",
-   "leading note (7th degree)"
-  ],
-  "answer": 3,
-  "explanation": "Te is the seventh degree of the scale, the leading note.",
-  "group": 7
- },
- {
-  "id": "mus-079",
-  "topic": "Transcription and Transposition",
-  "question": "Transposing a C major melody down a major 2nd puts it in the key of",
-  "options": [
-   "B flat major",
-   "D major",
-   "G major",
-   "F major"
+   "remain the same",
+   "are doubled",
+   "are halved",
+   "are reversed"
   ],
   "answer": 0,
-  "explanation": "Down a major 2nd from C is Bb, so the melody moves to Bb major.",
-  "group": 1
- },
- {
-  "id": "mus-080",
-  "topic": "Transcription and Transposition",
-  "question": "A C major melody moved up a perfect 4th is in the key of",
-  "options": [
-   "G major",
-   "F major",
-   "D major",
-   "B flat major"
-  ],
-  "answer": 1,
-  "explanation": "Up a perfect 4th from C is F, so the melody moves to F major.",
-  "group": 2
- },
- {
-  "id": "mus-081",
-  "topic": "Transcription and Transposition",
-  "question": "Moving a G major melody down a perfect 5th puts it in the key of",
-  "options": [
-   "F major",
-   "D major",
-   "C major",
-   "A major"
-  ],
-  "answer": 2,
-  "explanation": "Down a perfect 5th from G is C, so the melody moves to C major.",
-  "group": 3
- },
- {
-  "id": "mus-082",
-  "topic": "Triads and Inversions",
-  "question": "In root position, which note of the triad is in the bass?",
-  "options": [
-   "root of the chord",
-   "3rd of the chord",
-   "5th of the chord",
-   "7th of the chord"
-  ],
-  "answer": 0,
-  "explanation": "A triad in root position has its root in the bass.",
-  "group": 2
- },
- {
-  "id": "mus-083",
-  "topic": "Triads and Inversions",
-  "question": "Which notes make up the tonic triad in D major?",
-  "options": [
-   "D, F, A",
-   "D, F sharp, A",
-   "D, F sharp, A sharp",
-   "D, E, F sharp"
-  ],
-  "answer": 1,
-  "explanation": "The D major triad is D-F#-A, following the key signature of two sharps.",
-  "group": 3
- },
- {
-  "id": "mus-084",
-  "topic": "Triads and Inversions",
-  "question": "The tonic triad in G major consists of the notes",
-  "options": [
-   "G, A, B",
-   "G, B flat, D",
-   "G, B, D",
-   "G, B, D sharp"
-  ],
-  "answer": 2,
-  "explanation": "The G major triad is G-B-D.",
-  "group": 4
+  "explanation": "Transposition moves every note by the same interval, so the pattern of intervals — and therefore the shape of the melody — is unchanged.",
+  "group": 5
  },
  {
   "id": "mus-085",
@@ -1192,62 +2424,6 @@
   "group": 5
  },
  {
-  "id": "mus-086",
-  "topic": "Triads and Inversions",
-  "question": "The notes of the tonic triad in A minor are",
-  "options": [
-   "A, C, E",
-   "A, C sharp, E",
-   "A, B, C",
-   "A, C, E flat"
-  ],
-  "answer": 0,
-  "explanation": "The A minor triad is A-C-E, with a minor 3rd above the root.",
-  "group": 6
- },
- {
-  "id": "mus-087",
-  "topic": "Triads and Inversions",
-  "question": "The notes of the diminished triad built on B in the key of C major are",
-  "options": [
-   "B, D sharp, F sharp",
-   "B, D, F",
-   "B, D, F sharp",
-   "B, C, D"
-  ],
-  "answer": 1,
-  "explanation": "The vii triad in C major, B-D-F, is diminished.",
-  "group": 7
- },
- {
-  "id": "mus-088",
-  "topic": "Triads and Inversions",
-  "question": "The notes of the augmented triad built on C are",
-  "options": [
-   "C, E flat, G",
-   "C, E, G",
-   "C, E, G sharp",
-   "C, F, G"
-  ],
-  "answer": 2,
-  "explanation": "An augmented triad is two major 3rds: C-E-G#.",
-  "group": 1
- },
- {
-  "id": "mus-089",
-  "topic": "Triads and Inversions",
-  "question": "Which triads are the secondary triads of a major key?",
-  "options": [
-   "I, IV and V",
-   "I, ii and V",
-   "IV, V and vi",
-   "ii, iii and vi"
-  ],
-  "answer": 3,
-  "explanation": "The secondary triads are built on the supertonic, mediant and submediant: ii, iii and vi; the primary triads are I, IV and V.",
-  "group": 4
- },
- {
   "id": "mus-090",
   "topic": "Triads and Inversions",
   "question": "In figured bass, a triad in root position is shown as",
@@ -1260,48 +2436,6 @@
   "answer": 0,
   "explanation": "Root position is figured 5/3, the intervals above the bass note.",
   "group": 5
- },
- {
-  "id": "mus-091",
-  "topic": "Triads and Inversions",
-  "question": "In figured bass, a triad in first inversion is shown as",
-  "options": [
-   "5/3",
-   "6/3",
-   "6/4",
-   "4/2"
-  ],
-  "answer": 1,
-  "explanation": "First inversion is figured 6/3, the intervals above the bass note.",
-  "group": 6
- },
- {
-  "id": "mus-092",
-  "topic": "Chord Progressions and the Dominant 7th",
-  "question": "Which notes make up the dominant 7th chord in G major?",
-  "options": [
-   "D, F, A, C",
-   "G, B, D, F",
-   "D, F sharp, A, C",
-   "G, B, D, F sharp"
-  ],
-  "answer": 2,
-  "explanation": "The dominant 7th in G major is built on D: D-F#-A-C.",
-  "group": 3
- },
- {
-  "id": "mus-093",
-  "topic": "Chord Progressions and the Dominant 7th",
-  "question": "The dominant 7th chord of F major contains the notes",
-  "options": [
-   "F, A, C, E flat",
-   "F, A, C, E",
-   "C, E, G, B",
-   "C, E, G, B flat"
-  ],
-  "answer": 3,
-  "explanation": "The dominant 7th in F major is built on C: C-E-G-Bb.",
-  "group": 4
  },
  {
   "id": "mus-094",
@@ -1318,116 +2452,18 @@
   "group": 5
  },
  {
-  "id": "mus-095",
+  "id": "mus-gen-047",
   "topic": "Chord Progressions and the Dominant 7th",
-  "question": "Which chord is the dominant 7th in the key of D major?",
+  "question": "The chord built on the fourth degree of the scale is called the",
   "options": [
-   "E7",
-   "A7",
-   "D7",
-   "B7"
-  ],
-  "answer": 1,
-  "explanation": "In D major the dominant (V) chord is A major, so the dominant 7th is A7 (A, C sharp, E, G).",
-  "group": 6
- },
- {
-  "id": "mus-096",
-  "topic": "Chord Progressions and the Dominant 7th",
-  "question": "The progression ii - V - I is most often used",
-  "options": [
-   "to end a piece in the minor",
-   "to modulate to a distant key",
-   "to establish a key firmly",
-   "to avoid the tonic chord"
-  ],
-  "answer": 2,
-  "explanation": "ii-V-I is the standard progression that establishes a key.",
-  "group": 7
- },
- {
-  "id": "mus-097",
-  "topic": "Chord Progressions and the Dominant 7th",
-  "question": "The chords of the C major scale, in order, are",
-  "options": [
-   "Cm, D, Em, F, Gm, A, B",
-   "C, D, E, F, G, A, B",
-   "C, Dm, E, F, G, Am, Bdim",
-   "C, Dm, Em, F, G, Am, Bdim"
-  ],
-  "answer": 3,
-  "explanation": "The diatonic chords in C major are C, Dm, Em, F, G, Am and B diminished.",
-  "group": 1
- },
- {
-  "id": "mus-098",
-  "topic": "Chord Progressions and the Dominant 7th",
-  "question": "In four-part writing, the voices from highest to lowest are",
-  "options": [
-   "soprano, alto, tenor, bass",
-   "soprano, tenor, alto, bass",
-   "alto, soprano, bass, tenor",
-   "tenor, soprano, alto, bass"
+   "subdominant",
+   "dominant",
+   "tonic",
+   "supertonic"
   ],
   "answer": 0,
-  "explanation": "SATB order from highest to lowest is soprano, alto, tenor, bass.",
-  "group": 2
- },
- {
-  "id": "mus-099",
-  "topic": "Chord Progressions and the Dominant 7th",
-  "question": "The cadential 6/4 chord is used",
-  "options": [
-   "at the very start of a piece",
-   "just before the dominant at a cadence",
-   "only in minor keys",
-   "to replace the tonic chord"
-  ],
-  "answer": 1,
-  "explanation": "The cadential 6/4 (Ic) leads into the dominant at a perfect cadence.",
-  "group": 7
- },
- {
-  "id": "mus-100",
-  "topic": "Chord Progressions and the Dominant 7th",
-  "question": "A plagal progression is made up of the chords",
-  "options": [
-   "I - V",
-   "V - I",
-   "IV - I",
-   "ii - V"
-  ],
-  "answer": 2,
-  "explanation": "The plagal progression moves from subdominant to tonic.",
-  "group": 1
- },
- {
-  "id": "mus-101",
-  "topic": "Chord Progressions and the Dominant 7th",
-  "question": "The chord built on the 7th degree of a major scale is",
-  "options": [
-   "augmented",
-   "major",
-   "minor",
-   "diminished"
-  ],
-  "answer": 3,
-  "explanation": "The vii chord in a major key is a diminished triad.",
-  "group": 2
- },
- {
-  "id": "mus-102",
-  "topic": "Kinds of Motion",
-  "question": "Two parts that move in opposite directions are in",
-  "options": [
-   "contrary motion",
-   "similar motion",
-   "parallel motion",
-   "oblique motion"
-  ],
-  "answer": 0,
-  "explanation": "Contrary motion is when parts move in opposite directions.",
-  "group": 4
+  "explanation": "The chord on the fourth degree is the subdominant (IV); the tonic is I, the supertonic is II and the dominant is V.",
+  "group": 5
  },
  {
   "id": "mus-103",
@@ -1441,118 +2477,6 @@
   ],
   "answer": 1,
   "explanation": "Parallel motion keeps the same interval between the parts.",
-  "group": 5
- },
- {
-  "id": "mus-104",
-  "topic": "Kinds of Motion",
-  "question": "Two parts that move in the same direction by different intervals are in",
-  "options": [
-   "contrary motion",
-   "parallel motion",
-   "similar motion",
-   "oblique motion"
-  ],
-  "answer": 2,
-  "explanation": "Similar motion moves the same way but changes the interval.",
-  "group": 6
- },
- {
-  "id": "mus-105",
-  "topic": "Kinds of Motion",
-  "question": "In oblique motion, how many of the two parts move?",
-  "options": [
-   "None",
-   "Two",
-   "Three",
-   "One"
-  ],
-  "answer": 3,
-  "explanation": "In oblique motion one part moves up or down while the other remains on the same pitch, so only one of the two parts moves.",
-  "group": 7
- },
- {
-  "id": "mus-106",
-  "topic": "Kinds of Motion",
-  "question": "Consecutive 5ths by contrary motion are",
-  "options": [
-   "allowed in strict part-writing",
-   "forbidden in strict part-writing",
-   "allowed only in minor keys",
-   "the same as parallel 5ths"
-  ],
-  "answer": 0,
-  "explanation": "Only consecutive 5ths by similar or parallel motion are forbidden; contrary motion is allowed.",
-  "group": 1
- },
- {
-  "id": "mus-107",
-  "topic": "Kinds of Motion",
-  "question": "In strict part-writing, similar motion into a perfect 5th is",
-  "options": [
-   "always forbidden",
-   "allowed, but used with care",
-   "allowed only in the bass",
-   "the same as a parallel 5th"
-  ],
-  "answer": 1,
-  "explanation": "Similar motion to a perfect 5th is permitted, though consecutive 5ths are not.",
-  "group": 2
- },
- {
-  "id": "mus-108",
-  "topic": "Kinds of Motion",
-  "question": "When two voices cross over each other, it is called",
-  "options": [
-   "voice doubling",
-   "voice leading",
-   "voice crossing",
-   "voice exchange"
-  ],
-  "answer": 2,
-  "explanation": "Voice crossing is when a lower voice rises above a higher voice.",
-  "group": 3
- },
- {
-  "id": "mus-109",
-  "topic": "Kinds of Motion",
-  "question": "In four-part writing, the bass part is allowed to",
-  "options": [
-   "double the leading note",
-   "move only by step",
-   "cross above the tenor freely",
-   "leap more freely than the upper voices"
-  ],
-  "answer": 3,
-  "explanation": "The bass may leap more freely, while upper voices move mostly by step.",
-  "group": 3
- },
- {
-  "id": "mus-110",
-  "topic": "Kinds of Motion",
-  "question": "The leading note in four-part writing should",
-  "options": [
-   "rise to the tonic",
-   "fall to the subdominant",
-   "be doubled",
-   "stay on the same note"
-  ],
-  "answer": 0,
-  "explanation": "The leading note normally resolves upwards by step to the tonic.",
-  "group": 4
- },
- {
-  "id": "mus-111",
-  "topic": "Kinds of Motion",
-  "question": "Motion in which both parts move together keeping the same interval throughout is",
-  "options": [
-   "oblique motion",
-   "parallel motion",
-   "contrary motion",
-   "similar motion"
-  ],
-  "answer": 1,
-  "explanation": "Parallel motion keeps the same interval between the two parts.",
   "group": 5
  },
  {
@@ -1570,214 +2494,18 @@
   "group": 5
  },
  {
-  "id": "mus-113",
+  "id": "mus-gen-056",
   "topic": "Cadences",
-  "question": "An imperfect cadence can end on the chords",
-  "options": [
-   "V - vi",
-   "V - I",
-   "IV - I",
-   "I - V"
-  ],
-  "answer": 3,
-  "explanation": "An imperfect cadence ends on V, for example I-V or IV-V.",
-  "group": 6
- },
- {
-  "id": "mus-114",
-  "topic": "Cadences",
-  "question": "An interrupted cadence in a minor key is formed by the chords",
-  "options": [
-   "V - VI",
-   "V - i",
-   "iv - i",
-   "i - V"
-  ],
-  "answer": 0,
-  "explanation": "In minor, the interrupted cadence moves V to VI.",
-  "group": 7
- },
- {
-  "id": "mus-115",
-  "topic": "Cadences",
-  "question": "The chords of a perfect cadence in the key of G major are",
-  "options": [
-   "G major to D major",
-   "D major to G major",
-   "C major to G major",
-   "D major to C major"
-  ],
-  "answer": 1,
-  "explanation": "In G major, V is D major and I is G major.",
-  "group": 1
- },
- {
-  "id": "mus-116",
-  "topic": "Cadences",
-  "question": "The chords of a plagal cadence in the key of F major are",
-  "options": [
-   "F major to C major",
-   "C major to F major",
-   "B flat major to F major",
-   "B flat major to C major"
-  ],
-  "answer": 2,
-  "explanation": "In F major, IV is Bb major and I is F major.",
-  "group": 2
- },
- {
-  "id": "mus-117",
-  "topic": "Cadences",
-  "question": "A cadence that ends a phrase on the dominant chord is called",
+  "question": "The cadence V–VI is called an",
   "options": [
    "interrupted cadence",
    "perfect cadence",
    "plagal cadence",
-   "imperfect (half) cadence"
-  ],
-  "answer": 3,
-  "explanation": "Ending on V leaves the phrase open, so it is an imperfect or half cadence.",
-  "group": 3
- },
- {
-  "id": "mus-118",
-  "topic": "Cadences",
-  "question": "A minor piece that ends with a major tonic chord uses a",
-  "options": [
-   "Tierce de Picardie",
-   "plagal cadence",
-   "interrupted cadence",
-   "perfect cadence"
+   "imperfect cadence"
   ],
   "answer": 0,
-  "explanation": "The Tierce de Picardie is a raised 3rd that turns the final minor tonic into major.",
-  "group": 4
- },
- {
-  "id": "mus-119",
-  "topic": "Cadences",
-  "question": "A cadence is best defined as",
-  "options": [
-   "a single chord at the start of a piece",
-   "a sequence of chords that closes a musical phrase",
-   "a change of key in the middle of a piece",
-   "a repeated melodic pattern"
-  ],
-  "answer": 1,
-  "explanation": "A cadence is the chord progression that brings a phrase to a close.",
-  "group": 6
- },
- {
-  "id": "mus-120",
-  "topic": "Cadences",
-  "question": "Which pair of chords forms an imperfect cadence?",
-  "options": [
-   "IV - I",
-   "V - I",
-   "IV - V",
-   "V - vi"
-  ],
-  "answer": 2,
-  "explanation": "IV-V ends on the dominant, making it an imperfect cadence.",
-  "group": 7
- },
- {
-  "id": "mus-121",
-  "topic": "Cadences",
-  "question": "The interrupted cadence is also known as the",
-  "options": [
-   "authentic cadence",
-   "half cadence",
-   "Amen cadence",
-   "deceptive cadence"
-  ],
-  "answer": 3,
-  "explanation": "The interrupted cadence deceives the ear by moving V to vi instead of I.",
-  "group": 1
- },
- {
-  "id": "mus-122",
-  "topic": "Non-Harmonic Tones",
-  "question": "A suspension is a note that is",
-  "options": [
-   "prepared in the previous chord, held over, then resolved by step down",
-   "approached by leap and left by leap",
-   "played before its chord and repeated in it",
-   "a note that belongs to the chord"
-  ],
-  "answer": 0,
-  "explanation": "A suspension is held from the previous chord and resolves downwards by step.",
-  "group": 6
- },
- {
-  "id": "mus-123",
-  "topic": "Non-Harmonic Tones",
-  "question": "An appoggiatura is a note that",
-  "options": [
-   "passes between two chord notes",
-   "leans on a chord note and resolves by step",
-   "is repeated after its chord",
-   "is held over from the previous chord"
-  ],
-  "answer": 1,
-  "explanation": "An appoggiatura is an accented leaning note that resolves by step to a chord note.",
-  "group": 7
- },
- {
-  "id": "mus-124",
-  "topic": "Non-Harmonic Tones",
-  "question": "An anticipation is a note that sounds",
-  "options": [
-   "passes between two chord notes",
-   "is held over from the previous chord",
-   "sounds just before the chord it belongs to",
-   "is repeated after the chord"
-  ],
-  "answer": 2,
-  "explanation": "An anticipation sounds early, just before its own chord arrives.",
-  "group": 1
- },
- {
-  "id": "mus-125",
-  "topic": "Non-Harmonic Tones",
-  "question": "A pedal note is",
-  "options": [
-   "a note that resolves by leap",
-   "a note that passes between two chord notes",
-   "a note repeated after its chord",
-   "a long-held note, usually the tonic or dominant, under changing harmonies"
-  ],
-  "answer": 3,
-  "explanation": "A pedal note (pedal point) is held, usually tonic or dominant, while harmonies change above it.",
-  "group": 2
- },
- {
-  "id": "mus-126",
-  "topic": "Non-Harmonic Tones",
-  "question": "A 4-3 suspension resolves from a 4th above the bass to a",
-  "options": [
-   "3rd above the bass",
-   "5th above the bass",
-   "2nd above the bass",
-   "6th above the bass"
-  ],
-  "answer": 0,
-  "explanation": "In a 4-3 suspension, the suspended 4th falls by step to the 3rd.",
-  "group": 3
- },
- {
-  "id": "mus-127",
-  "topic": "Non-Harmonic Tones",
-  "question": "A 9-8 suspension resolves from a 9th above the bass to an",
-  "options": [
-   "7th above the bass",
-   "octave above the bass",
-   "6th above the bass",
-   "3rd above the bass"
-  ],
-  "answer": 1,
-  "explanation": "In a 9-8 suspension, the suspended 9th falls by step to the octave.",
-  "group": 4
+  "explanation": "V–VI is the interrupted cadence: the dominant sets up a final close, but the music moves to chord VI instead of the expected tonic.",
+  "group": 5
  },
  {
   "id": "mus-128",
@@ -1794,118 +2522,6 @@
   "group": 5
  },
  {
-  "id": "mus-129",
-  "topic": "Non-Harmonic Tones",
-  "question": "Changing notes (double neighbours) are",
-  "options": [
-   "two suspensions in a row",
-   "two chord notes a 3rd apart",
-   "a pair of passing notes",
-   "two non-harmonic notes that turn around a chord note"
-  ],
-  "answer": 3,
-  "explanation": "Changing notes surround a chord note, stepping away and back from both sides.",
-  "group": 2
- },
- {
-  "id": "mus-130",
-  "topic": "Non-Harmonic Tones",
-  "question": "Passing notes normally move",
-  "options": [
-   "by step between two chord notes",
-   "by leap between two chord notes",
-   "by repeating the same note",
-   "by jumping an octave"
-  ],
-  "answer": 0,
-  "explanation": "A passing note fills the step between two chord notes a 3rd apart.",
-  "group": 3
- },
- {
-  "id": "mus-131",
-  "topic": "Non-Harmonic Tones",
-  "question": "Non-harmonic tones are also called",
-  "options": [
-   "chord tones",
-   "non-chord tones",
-   "primary tones",
-   "scale tones"
-  ],
-  "answer": 1,
-  "explanation": "Non-harmonic tones are notes that do not belong to the chord sounding with them.",
-  "group": 4
- },
- {
-  "id": "mus-132",
-  "topic": "Modulation",
-  "question": "A chord that belongs to both the old and the new key and links them is called a",
-  "options": [
-   "passing chord",
-   "dominant chord",
-   "pivot chord",
-   "pedal chord"
-  ],
-  "answer": 2,
-  "explanation": "A pivot chord is common to both keys and smooths the modulation.",
-  "group": 7
- },
- {
-  "id": "mus-133",
-  "topic": "Modulation",
-  "question": "C major to A minor is a modulation to the",
-  "options": [
-   "parallel minor",
-   "dominant",
-   "subdominant",
-   "relative minor"
-  ],
-  "answer": 3,
-  "explanation": "A minor is the relative minor of C major, sharing its key signature.",
-  "group": 1
- },
- {
-  "id": "mus-134",
-  "topic": "Modulation",
-  "question": "Going from A minor up to its relative major is a modulation to the",
-  "options": [
-   "relative major",
-   "dominant",
-   "subdominant",
-   "parallel major"
-  ],
-  "answer": 0,
-  "explanation": "C major is the relative major of A minor, sharing its key signature.",
-  "group": 2
- },
- {
-  "id": "mus-135",
-  "topic": "Modulation",
-  "question": "Which key is closely related to G major?",
-  "options": [
-   "E flat major",
-   "D major",
-   "B flat major",
-   "F sharp major"
-  ],
-  "answer": 1,
-  "explanation": "D major, the dominant key, is closely related to G major.",
-  "group": 3
- },
- {
-  "id": "mus-136",
-  "topic": "Modulation",
-  "question": "F major shares a close relationship with which key?",
-  "options": [
-   "D major",
-   "G major",
-   "C major",
-   "E major"
-  ],
-  "answer": 2,
-  "explanation": "C major, the dominant key, is closely related to F major.",
-  "group": 4
- },
- {
   "id": "mus-137",
   "topic": "Modulation",
   "question": "The dominant key of D major is",
@@ -1918,118 +2534,6 @@
   "answer": 3,
   "explanation": "The dominant of D is A, a perfect 5th above.",
   "group": 5
- },
- {
-  "id": "mus-138",
-  "topic": "Modulation",
-  "question": "The subdominant key of F major is",
-  "options": [
-   "B flat major",
-   "C major",
-   "G major",
-   "D minor"
-  ],
-  "answer": 0,
-  "explanation": "The subdominant of F is Bb, a perfect 4th above (a perfect 5th below).",
-  "group": 6
- },
- {
-  "id": "mus-139",
-  "topic": "Modulation",
-  "question": "A short, passing change of key that soon returns to the original key is called",
-  "options": [
-   "a pivot modulation",
-   "tonicisation",
-   "a direct modulation",
-   "a perfect cadence"
-  ],
-  "answer": 1,
-  "explanation": "Tonicisation briefly treats another chord as a tonic without a full modulation.",
-  "group": 5
- },
- {
-  "id": "mus-140",
-  "topic": "Modulation",
-  "question": "A modulation that moves suddenly to a new key without a pivot chord is called",
-  "options": [
-   "tonicisation",
-   "pivot modulation",
-   "direct modulation",
-   "relative modulation"
-  ],
-  "answer": 2,
-  "explanation": "Direct modulation changes key abruptly, with no common chord to link the keys.",
-  "group": 6
- },
- {
-  "id": "mus-141",
-  "topic": "Modulation",
-  "question": "The closely related keys of C major are",
-  "options": [
-   "G, D, A and E",
-   "D, E, A, B and F#",
-   "Bb, Eb, Ab and Db",
-   "G, F, Am, Dm and Em"
-  ],
-  "answer": 3,
-  "explanation": "The closely related keys to C major are its dominant, subdominant and relative minors: G, F, Am, Dm and Em.",
-  "group": 7
- },
- {
-  "id": "mus-142",
-  "topic": "Elementary Composition",
-  "question": "A pair of phrases that form a complete musical sentence is called a",
-  "options": [
-   "period",
-   "sequence",
-   "canon",
-   "coda"
-  ],
-  "answer": 0,
-  "explanation": "A period is an antecedent phrase followed by a consequent phrase.",
-  "group": 1
- },
- {
-  "id": "mus-143",
-  "topic": "Elementary Composition",
-  "question": "A melodic pattern repeated at a higher or lower pitch is called a",
-  "options": [
-   "canon",
-   "sequence",
-   "imitation",
-   "variation"
-  ],
-  "answer": 1,
-  "explanation": "A sequence repeats a melodic pattern at a different pitch level.",
-  "group": 2
- },
- {
-  "id": "mus-144",
-  "topic": "Elementary Composition",
-  "question": "Setting one syllable of text to several notes is called",
-  "options": [
-   "staccato",
-   "recitative",
-   "melisma",
-   "word-painting"
-  ],
-  "answer": 2,
-  "explanation": "Melisma is singing several notes on one syllable.",
-  "group": 3
- },
- {
-  "id": "mus-145",
-  "topic": "Elementary Composition",
-  "question": "Word-painting in a vocal piece means",
-  "options": [
-   "the singer paints a picture",
-   "the words are painted on the score",
-   "each syllable gets exactly one note",
-   "the music imitates the meaning of the words"
-  ],
-  "answer": 3,
-  "explanation": "Word-painting makes the music reflect the literal meaning of the text.",
-  "group": 4
  },
  {
   "id": "mus-146",
@@ -2046,118 +2550,6 @@
   "group": 5
  },
  {
-  "id": "mus-147",
-  "topic": "Elementary Composition",
-  "question": "The range of notes a melody covers is called its",
-  "options": [
-   "tessitura",
-   "compass (range)",
-   "register",
-   "scale"
-  ],
-  "answer": 1,
-  "explanation": "The compass of a melody is the distance from its lowest to its highest note.",
-  "group": 6
- },
- {
-  "id": "mus-148",
-  "topic": "Elementary Composition",
-  "question": "A consequent phrase usually ends with a",
-  "options": [
-   "interrupted cadence",
-   "imperfect cadence",
-   "perfect cadence",
-   "half cadence"
-  ],
-  "answer": 2,
-  "explanation": "The consequent phrase closes the period, usually with a perfect cadence.",
-  "group": 7
- },
- {
-  "id": "mus-149",
-  "topic": "Elementary Composition",
-  "question": "The antecedent phrase of a melody usually ends with a",
-  "options": [
-   "final cadence",
-   "perfect cadence",
-   "plagal cadence",
-   "imperfect cadence"
-  ],
-  "answer": 3,
-  "explanation": "The antecedent phrase ends openly, usually with an imperfect cadence.",
-  "group": 1
- },
- {
-  "id": "mus-150",
-  "topic": "Elementary Composition",
-  "question": "Imitation in composition is when",
-  "options": [
-   "a later voice copies a melody first heard in another voice",
-   "two voices play the same notes together",
-   "a melody is repeated exactly",
-   "the rhythm is copied but not the notes"
-  ],
-  "answer": 0,
-  "explanation": "Imitation is the copying of a melody by another voice after it is first heard.",
-  "group": 2
- },
- {
-  "id": "mus-151",
-  "topic": "Elementary Composition",
-  "question": "A canon is a strict form of",
-  "options": [
-   "sequence",
-   "imitation",
-   "variation",
-   "repetition"
-  ],
-  "answer": 1,
-  "explanation": "A canon is strict imitation, with each voice copying the leader exactly.",
-  "group": 3
- },
- {
-  "id": "mus-152",
-  "topic": "Nigerian Folksongs",
-  "question": "A lullaby is a folksong sung to",
-  "options": [
-   "mourn the dead",
-   "praise a king",
-   "put a child to sleep",
-   "celebrate a harvest"
-  ],
-  "answer": 2,
-  "explanation": "A lullaby is a gentle song sung to soothe a child to sleep.",
-  "group": 2
- },
- {
-  "id": "mus-153",
-  "topic": "Nigerian Folksongs",
-  "question": "A moonlight song is sung",
-  "options": [
-   "at a royal court",
-   "at a funeral",
-   "by workers in the field",
-   "by children at play in the moonlight"
-  ],
-  "answer": 3,
-  "explanation": "Moonlight songs are recreational songs sung during evening play.",
-  "group": 3
- },
- {
-  "id": "mus-154",
-  "topic": "Nigerian Folksongs",
-  "question": "War songs are sung to",
-  "options": [
-   "encourage warriors before or during battle",
-   "put a child to sleep",
-   "praise a farmer",
-   "mourn the dead"
-  ],
-  "answer": 0,
-  "explanation": "War songs rouse courage and celebrate victory in battle.",
-  "group": 4
- },
- {
   "id": "mus-155",
   "topic": "Nigerian Folksongs",
   "question": "At a wedding, songs are sung to",
@@ -2170,62 +2562,6 @@
   "answer": 1,
   "explanation": "Marriage songs are performed at wedding ceremonies.",
   "group": 5
- },
- {
-  "id": "mus-156",
-  "topic": "Nigerian Folksongs",
-  "question": "A naming ceremony song is sung to",
-  "options": [
-   "celebrate a harvest",
-   "mourn the dead",
-   "welcome a new baby",
-   "praise a warrior"
-  ],
-  "answer": 2,
-  "explanation": "Naming ceremony songs welcome a newborn child into the family.",
-  "group": 6
- },
- {
-  "id": "mus-157",
-  "topic": "Nigerian Folksongs",
-  "question": "Folksongs are usually passed on by",
-  "options": [
-   "school textbooks only",
-   "written scores in libraries",
-   "radio broadcasts only",
-   "oral tradition from one generation to the next"
-  ],
-  "answer": 3,
-  "explanation": "Folksongs are transmitted orally and learned by ear.",
-  "group": 7
- },
- {
-  "id": "mus-158",
-  "topic": "Nigerian Folksongs",
-  "question": "In through-composed form, the music",
-  "options": [
-   "is new for every verse of the song",
-   "repeats the same tune for every verse",
-   "has no melody",
-   "is sung without words"
-  ],
-  "answer": 0,
-  "explanation": "Through-composed songs have fresh music for each section, unlike strophic songs.",
-  "group": 1
- },
- {
-  "id": "mus-159",
-  "topic": "Nigerian Folksongs",
-  "question": "A solo-and-chorus folksong is shared between",
-  "options": [
-   "two lead singers only",
-   "a lead singer and a responding group",
-   "a choir and an orchestra",
-   "a drummer and a dancer"
-  ],
-  "answer": 1,
-  "explanation": "In solo-and-chorus form, a lead singer calls and the group responds.",
-  "group": 4
  },
  {
   "id": "mus-160",
@@ -2242,48 +2578,6 @@
   "group": 5
  },
  {
-  "id": "mus-161",
-  "topic": "Nigerian Folksongs",
-  "question": "A recreational folksong is sung mainly for",
-  "options": [
-   "praising a king",
-   "mourning the dead",
-   "worshipping a god",
-   "entertainment and enjoyment"
-  ],
-  "answer": 3,
-  "explanation": "Recreational songs are sung for pleasure and entertainment.",
-  "group": 6
- },
- {
-  "id": "mus-162",
-  "topic": "Nigerian Traditional Music and Arts",
-  "question": "The Durbar festival is a Hausa festival famous for",
-  "options": [
-   "horse riding displays",
-   "fishing competitions",
-   "masquerade dances",
-   "yam offerings"
-  ],
-  "answer": 0,
-  "explanation": "Durbar features colourful horse-riding parades by emirs and their horsemen.",
-  "group": 3
- },
- {
-  "id": "mus-163",
-  "topic": "Nigerian Traditional Music and Arts",
-  "question": "The Sharo festival is a festival of the",
-  "options": [
-   "Igbo people",
-   "Fulani people",
-   "Yoruba people",
-   "Efik people"
-  ],
-  "answer": 1,
-  "explanation": "Sharo, the Fulani flogging festival, tests endurance and courage.",
-  "group": 4
- },
- {
   "id": "mus-164",
   "topic": "Nigerian Traditional Music and Arts",
   "question": "The Gelede festival is associated with the",
@@ -2298,116 +2592,18 @@
   "group": 5
  },
  {
-  "id": "mus-165",
+  "id": "mus-gen-071",
   "topic": "Nigerian Traditional Music and Arts",
-  "question": "The Sango festival is held in honour of the god of thunder at",
+  "question": "A masquerade performance in Nigeria combines",
   "options": [
-   "Enugu",
-   "Lagos",
-   "Kano",
-   "Oyo"
-  ],
-  "answer": 3,
-  "explanation": "The Sango festival is celebrated at Oyo, the home of the Sango cult.",
-  "group": 6
- },
- {
-  "id": "mus-166",
-  "topic": "Nigerian Traditional Music and Arts",
-  "question": "The Ojude Oba festival is celebrated by the Ijebu people at",
-  "options": [
-   "Ijebu-Ode",
-   "Lagos",
-   "Ibadan",
-   "Abeokuta"
+   "music, dance, drama and visual art",
+   "only drumming",
+   "only singing",
+   "only acrobatics"
   ],
   "answer": 0,
-  "explanation": "Ojude Oba is the Ijebu festival of homage to the Awujale at Ijebu-Ode.",
-  "group": 7
- },
- {
-  "id": "mus-167",
-  "topic": "Nigerian Traditional Music and Arts",
-  "question": "The Egungun festival honours",
-  "options": [
-   "the god of iron",
-   "ancestral spirits",
-   "the goddess of the river",
-   "the god of thunder"
-  ],
-  "answer": 1,
-  "explanation": "Egungun masquerades represent the spirits of ancestors returning to bless the community.",
-  "group": 1
- },
- {
-  "id": "mus-168",
-  "topic": "Nigerian Traditional Music and Arts",
-  "question": "The Leboku festival is a yam festival of the Yakurr people of",
-  "options": [
-   "Kano State",
-   "Lagos State",
-   "Cross River State",
-   "Enugu State"
-  ],
-  "answer": 2,
-  "explanation": "Leboku is the new yam festival of the Yakurr people in Cross River State.",
-  "group": 2
- },
- {
-  "id": "mus-169",
-  "topic": "Nigerian Traditional Music and Arts",
-  "question": "The Eyo masquerade is traditionally dressed in",
-  "options": [
-   "green hunter outfits",
-   "red warrior costumes",
-   "black raffia costumes",
-   "white flowing robes"
-  ],
-  "answer": 3,
-  "explanation": "Eyo masquerades wear white agbada and a wide-brimmed hat.",
-  "group": 7
- },
- {
-  "id": "mus-170",
-  "topic": "Nigerian Traditional Music and Arts",
-  "question": "The Argungu Fishing Festival is held in",
-  "options": [
-   "Kebbi State",
-   "Lagos State",
-   "Oyo State",
-   "Rivers State"
-  ],
-  "answer": 0,
-  "explanation": "Argungu is a town in Kebbi State, famous for its fishing festival.",
-  "group": 1
- },
- {
-  "id": "mus-171",
-  "topic": "Nigerian Traditional Music and Arts",
-  "question": "The Ofala festival is the annual festival of the Obi of",
-  "options": [
-   "Lagos",
-   "Onitsha",
-   "Kano",
-   "Ibadan"
-  ],
-  "answer": 1,
-  "explanation": "Ofala is the annual festival of the Obi of Onitsha.",
-  "group": 2
- },
- {
-  "id": "mus-172",
-  "topic": "Nigerian Traditional Musical Instruments",
-  "question": "The algaita produces its sound from a",
-  "options": [
-   "vibrating string",
-   "stretched skin",
-   "vibrating reed",
-   "shaking body"
-  ],
-  "answer": 2,
-  "explanation": "The algaita is a Hausa double-reed wind instrument; its sound comes from the vibrating reed, so it is an aerophone.",
-  "group": 4
+  "explanation": "A masquerade is a total performance: masked dance, drumming, song, drama and costume art together.",
+  "group": 5
  },
  {
   "id": "mus-173",
@@ -2421,118 +2617,6 @@
   ],
   "answer": 3,
   "explanation": "The ekwe is a hollowed wooden slit drum, sounding from its own body, so it is an idiophone.",
-  "group": 5
- },
- {
-  "id": "mus-174",
-  "topic": "Nigerian Traditional Musical Instruments",
-  "question": "The ogene is an Igbo metal gong. In the Hornbostel-Sachs system it is classed as an",
-  "options": [
-   "idiophone",
-   "aerophone",
-   "chordophone",
-   "membranophone"
-  ],
-  "answer": 0,
-  "explanation": "The ogene is a metal bell/gong that sounds from its own body, so it is an idiophone.",
-  "group": 6
- },
- {
-  "id": "mus-175",
-  "topic": "Nigerian Traditional Musical Instruments",
-  "question": "The sekere makes its sound by",
-  "options": [
-   "vibrating a stretched skin",
-   "shaking its own beaded body",
-   "vibrating a string",
-   "blowing air through it"
-  ],
-  "answer": 1,
-  "explanation": "The sekere sounds when its beaded net shakes against the gourd; because the sound comes from its own body, it is an idiophone.",
-  "group": 7
- },
- {
-  "id": "mus-176",
-  "topic": "Nigerian Traditional Musical Instruments",
-  "question": "The bata drum of the Yoruba is classified as a",
-  "options": [
-   "chordophone",
-   "aerophone",
-   "membranophone",
-   "idiophone"
-  ],
-  "answer": 2,
-  "explanation": "The bata is a double-headed drum, sounding from a stretched membrane, so it is a membranophone.",
-  "group": 1
- },
- {
-  "id": "mus-177",
-  "topic": "Nigerian Traditional Musical Instruments",
-  "question": "The kontigi, a Hausa lute, is classified as a",
-  "options": [
-   "membranophone",
-   "aerophone",
-   "idiophone",
-   "chordophone"
-  ],
-  "answer": 3,
-  "explanation": "The kontigi produces sound from vibrating strings, so it is a chordophone.",
-  "group": 2
- },
- {
-  "id": "mus-178",
-  "topic": "Nigerian Traditional Musical Instruments",
-  "question": "The goje, a Hausa fiddle, has how many strings?",
-  "options": [
-   "One",
-   "Two",
-   "Three",
-   "Four"
-  ],
-  "answer": 0,
-  "explanation": "The goje is a one-stringed Hausa fiddle.",
-  "group": 3
- },
- {
-  "id": "mus-179",
-  "topic": "Nigerian Traditional Musical Instruments",
-  "question": "The agidigbo, a Yoruba thumb piano, is classified as an",
-  "options": [
-   "aerophone",
-   "idiophone",
-   "chordophone",
-   "membranophone"
-  ],
-  "answer": 1,
-  "explanation": "The agidigbo is a lamellaphone, sounding from its own plucked metal tongues, so it is an idiophone.",
-  "group": 3
- },
- {
-  "id": "mus-180",
-  "topic": "Nigerian Traditional Musical Instruments",
-  "question": "The igba, a large Igbo drum, is classified as a",
-  "options": [
-   "chordophone",
-   "aerophone",
-   "membranophone",
-   "idiophone"
-  ],
-  "answer": 2,
-  "explanation": "The igba is a membrane drum, sounding from a stretched skin, so it is a membranophone.",
-  "group": 4
- },
- {
-  "id": "mus-181",
-  "topic": "Nigerian Traditional Musical Instruments",
-  "question": "The four classes of instruments in the Hornbostel-Sachs system are",
-  "options": [
-   "idiophones, membranophones, lutes and flutes",
-   "strings, woodwind, brass and percussion",
-   "aerophones, chordophones, drums and bells",
-   "aerophones, chordophones, idiophones and membranophones"
-  ],
-  "answer": 3,
-  "explanation": "Hornbostel-Sachs classifies instruments by how sound is produced: air, strings, body or membrane.",
   "group": 5
  },
  {
@@ -2550,216 +2634,6 @@
   "group": 5
  },
  {
-  "id": "mus-183",
-  "topic": "African Traditional Musicians",
-  "question": "Dan Maraya Jos was a praise singer from",
-  "options": [
-   "Lagos State",
-   "Plateau State",
-   "Kano State",
-   "Rivers State"
-  ],
-  "answer": 1,
-  "explanation": "Dan Maraya Jos lived and performed around Jos in Plateau State.",
-  "group": 6
- },
- {
-  "id": "mus-184",
-  "topic": "African Traditional Musicians",
-  "question": "Mike Ejeagha's song 'Ka Esi Le Onye Isi Oche' became widely known as",
-  "options": [
-   "'Sweet Mother'",
-   "'Joromi'",
-   "'Gwo Gwo Gwo Ngwo'",
-   "'Zombie'"
-  ],
-  "answer": 2,
-  "explanation": "Ejeagha's folk song 'Ka Esi Le Onye Isi Oche' went viral as 'Gwo Gwo Gwo Ngwo'.",
-  "group": 7
- },
- {
-  "id": "mus-185",
-  "topic": "African Traditional Musicians",
-  "question": "Comfort Omoge sang her traditional music in the",
-  "options": [
-   "Efik language",
-   "Hausa language",
-   "Igbo language",
-   "Yoruba language"
-  ],
-  "answer": 3,
-  "explanation": "Comfort Omoge was a Yoruba traditional singer.",
-  "group": 1
- },
- {
-  "id": "mus-186",
-  "topic": "African Traditional Musicians",
-  "question": "Olanrewaju Adepoju is best known as a performer of",
-  "options": [
-   "ewi (Yoruba oral poetry)",
-   "apala music",
-   "highlife music",
-   "fuji music"
-  ],
-  "answer": 0,
-  "explanation": "Adepoju was a Yoruba oral poet who performed ewi.",
-  "group": 2
- },
- {
-  "id": "mus-187",
-  "topic": "African Traditional Musicians",
-  "question": "Kokoro, the Yoruba minstrel, was known as a",
-  "options": [
-   "court drummer",
-   "blind singer",
-   "royal dancer",
-   "praise poet"
-  ],
-  "answer": 1,
-  "explanation": "Kokoro was a blind Yoruba minstrel who sang with the talking drum.",
-  "group": 3
- },
- {
-  "id": "mus-188",
-  "topic": "African Traditional Musicians",
-  "question": "Ezigbo Obiligbo were a duo of",
-  "options": [
-   "Hausa praise singers",
-   "Yoruba fuji singers",
-   "Igbo highlife brothers",
-   "Ghanaian palm-wine guitarists"
-  ],
-  "answer": 2,
-  "explanation": "Ezigbo Obiligbo were Igbo brothers who played highlife music.",
-  "group": 4
- },
- {
-  "id": "mus-189",
-  "topic": "African Traditional Musicians",
-  "question": "Koo Nimo's palm-wine music is a style of",
-  "options": [
-   "Igbo masquerade music",
-   "Yoruba fuji music",
-   "Hausa praise singing",
-   "Ghanaian highlife guitar music"
-  ],
-  "answer": 3,
-  "explanation": "Koo Nimo played palm-wine highlife guitar music in Ghana.",
-  "group": 6
- },
- {
-  "id": "mus-190",
-  "topic": "African Traditional Musicians",
-  "question": "Sikiru Adepoju is a Nigerian musician famous for playing the",
-  "options": [
-   "bata drum",
-   "talking drum",
-   "kakaki trumpet",
-   "algaita"
-  ],
-  "answer": 0,
-  "explanation": "Sikiru Adepoju is a Grammy-winning Nigerian bata drummer.",
-  "group": 7
- },
- {
-  "id": "mus-191",
-  "topic": "African Traditional Musicians",
-  "question": "The Ghanaian musician Kwaa Mensah is best remembered for his work in",
-  "options": [
-   "fuji music",
-   "highlife music",
-   "apala music",
-   "juju music"
-  ],
-  "answer": 1,
-  "explanation": "Kwaa Mensah was a Ghanaian highlife musician.",
-  "group": 1
- },
- {
-  "id": "mus-192",
-  "topic": "Evolution and Development of African Popular Music",
-  "question": "Highlife music first developed in",
-  "options": [
-   "Congo in the 1950s",
-   "Nigeria in the 1970s",
-   "Ghana in the early 20th century",
-   "Jamaica in the 1960s"
-  ],
-  "answer": 2,
-  "explanation": "Highlife grew on the Gold Coast (Ghana) in the early 1900s before spreading to Nigeria.",
-  "group": 6
- },
- {
-  "id": "mus-193",
-  "topic": "Evolution and Development of African Popular Music",
-  "question": "E. T. Mensah was a Ghanaian musician known as the",
-  "options": [
-   "King of Fuji",
-   "King of Afrobeat",
-   "King of Juju",
-   "King of Highlife"
-  ],
-  "answer": 3,
-  "explanation": "E. T. Mensah led the Tempos band and was called the King of Highlife.",
-  "group": 7
- },
- {
-  "id": "mus-194",
-  "topic": "Evolution and Development of African Popular Music",
-  "question": "Fuji music was pioneered by",
-  "options": [
-   "Sikiru Ayinde Barrister",
-   "Fela Anikulapo Kuti",
-   "Ebenezer Obey",
-   "I. K. Dairo"
-  ],
-  "answer": 0,
-  "explanation": "Sikiru Ayinde Barrister developed were music into fuji.",
-  "group": 1
- },
- {
-  "id": "mus-195",
-  "topic": "Evolution and Development of African Popular Music",
-  "question": "Waka music was popularised by the female singer",
-  "options": [
-   "Onyeka Onwenu",
-   "Salawa Abeni",
-   "Christy Essien-Igbokwe",
-   "Comfort Omoge"
-  ],
-  "answer": 1,
-  "explanation": "Salawa Abeni, the Queen of Waka, popularised waka music.",
-  "group": 2
- },
- {
-  "id": "mus-196",
-  "topic": "Evolution and Development of African Popular Music",
-  "question": "Sakara music is a Yoruba popular genre pioneered by",
-  "options": [
-   "King Sunny Ade",
-   "Ebenezer Obey",
-   "Yusuf Olatunji",
-   "Fela Anikulapo Kuti"
-  ],
-  "answer": 2,
-  "explanation": "Yusuf Olatunji pioneered sakara music with its distinctive goje and sakara drum.",
-  "group": 3
- },
- {
-  "id": "mus-197",
-  "topic": "Evolution and Development of African Popular Music",
-  "question": "Makossa was popularised internationally by the Cameroonian musician",
-  "options": [
-   "Oliver De Coque",
-   "Fela Anikulapo Kuti",
-   "E. T. Mensah",
-   "Manu Dibango"
-  ],
-  "answer": 3,
-  "explanation": "Manu Dibango's 'Soul Makossa' (1972) took makossa around the world.",
-  "group": 4
- },
- {
   "id": "mus-198",
   "topic": "Evolution and Development of African Popular Music",
   "question": "Afrobeat music is characterised by",
@@ -2772,118 +2646,6 @@
   "answer": 0,
   "explanation": "Afrobeat blends Yoruba music with jazz, funk and highlife in big bands.",
   "group": 5
- },
- {
-  "id": "mus-199",
-  "topic": "Evolution and Development of African Popular Music",
-  "question": "The popular music genre soukous originated in",
-  "options": [
-   "Ghana",
-   "Congo",
-   "Nigeria",
-   "Senegal"
-  ],
-  "answer": 1,
-  "explanation": "Soukous, also called Congo rumba, developed in the Congo.",
-  "group": 2
- },
- {
-  "id": "mus-200",
-  "topic": "Evolution and Development of African Popular Music",
-  "question": "Juju music was pioneered in Nigeria by",
-  "options": [
-   "Sikiru Ayinde Barrister",
-   "Fela Anikulapo Kuti",
-   "I. K. Dairo",
-   "Sonny Okosun"
-  ],
-  "answer": 2,
-  "explanation": "I. K. Dairo pioneered modern juju music in the 1950s.",
-  "group": 3
- },
- {
-  "id": "mus-201",
-  "topic": "Evolution and Development of African Popular Music",
-  "question": "Highlife music is characterised by the use of",
-  "options": [
-   "synthesisers only",
-   "church organs only",
-   "talking drums only",
-   "guitars, brass and dance rhythms"
-  ],
-  "answer": 3,
-  "explanation": "Highlife features guitars, brass instruments and danceable rhythms.",
-  "group": 4
- },
- {
-  "id": "mus-202",
-  "topic": "African Popular Musicians",
-  "question": "Fela Anikulapo Kuti performed with the band called",
-  "options": [
-   "Africa 70",
-   "The Tempos",
-   "The Blue Spots",
-   "Inter-Reformers"
-  ],
-  "answer": 0,
-  "explanation": "Fela's band was Africa 70 (later Egypt 80).",
-  "group": 7
- },
- {
-  "id": "mus-203",
-  "topic": "African Popular Musicians",
-  "question": "Fela Anikulapo Kuti's famous album 'Zombie' was a criticism of",
-  "options": [
-   "the church",
-   "the Nigerian military",
-   "foreign traders",
-   "the cinema"
-  ],
-  "answer": 1,
-  "explanation": "'Zombie' (1976) mocked the blind obedience of soldiers.",
-  "group": 1
- },
- {
-  "id": "mus-204",
-  "topic": "African Popular Musicians",
-  "question": "Ebenezer Obey is associated with the juju style called",
-  "options": [
-   "Apala music",
-   "Fuji music",
-   "Miliki music",
-   "Sakara music"
-  ],
-  "answer": 2,
-  "explanation": "Obey developed the Miliki style of juju music.",
-  "group": 2
- },
- {
-  "id": "mus-205",
-  "topic": "African Popular Musicians",
-  "question": "Ebenezer Obey performed with the band called",
-  "options": [
-   "The Blue Spots",
-   "Africa 70",
-   "The Tempos",
-   "Inter-Reformers"
-  ],
-  "answer": 3,
-  "explanation": "Obey's band was the Inter-Reformers.",
-  "group": 3
- },
- {
-  "id": "mus-206",
-  "topic": "African Popular Musicians",
-  "question": "King Sunny Ade's hit album 'Ja Funmi' was released in",
-  "options": [
-   "1982",
-   "1972",
-   "1992",
-   "1962"
-  ],
-  "answer": 0,
-  "explanation": "Sunny Ade's international breakthrough album 'Ja Funmi' came out in 1982.",
-  "group": 4
  },
  {
   "id": "mus-207",
@@ -2900,118 +2662,6 @@
   "group": 5
  },
  {
-  "id": "mus-208",
-  "topic": "African Popular Musicians",
-  "question": "Victor Uwaifo's hit song 'Guitar Boy' was released in",
-  "options": [
-   "1956",
-   "1976",
-   "1966",
-   "1986"
-  ],
-  "answer": 2,
-  "explanation": "'Guitar Boy' (1966) was one of Victor Uwaifo's best-known songs.",
-  "group": 6
- },
- {
-  "id": "mus-209",
-  "topic": "African Popular Musicians",
-  "question": "Sonny Okosun's famous song 'Fire in Soweto' was about",
-  "options": [
-   "a harvest festival",
-   "a fire in Lagos",
-   "a football match",
-   "the struggle against apartheid in South Africa"
-  ],
-  "answer": 3,
-  "explanation": "'Fire in Soweto' supported the anti-apartheid struggle in South Africa.",
-  "group": 5
- },
- {
-  "id": "mus-210",
-  "topic": "African Popular Musicians",
-  "question": "Majek Fashek's best-known song is",
-  "options": [
-   "'Send Down the Rain'",
-   "'Sweet Mother'",
-   "'Joromi'",
-   "'Zombie'"
-  ],
-  "answer": 0,
-  "explanation": "Majek Fashek's reggae hit 'Send Down the Rain' (1988) made him famous.",
-  "group": 6
- },
- {
-  "id": "mus-211",
-  "topic": "African Popular Musicians",
-  "question": "Prince Nico Mbarga is best known for the song",
-  "options": [
-   "'Joromi'",
-   "'Sweet Mother'",
-   "'Zombie'",
-   "'Fire in Soweto'"
-  ],
-  "answer": 1,
-  "explanation": "'Sweet Mother' (1976) by Prince Nico Mbarga and Rocafil Jazz became one of Africa's best-selling records.",
-  "group": 7
- },
- {
-  "id": "mus-212",
-  "topic": "African Art Musicians",
-  "question": "Fela Sowande is regarded as the",
-  "options": [
-   "king of highlife",
-   "father of Afrobeat",
-   "father of Nigerian art music",
-   "pioneer of fuji music"
-  ],
-  "answer": 2,
-  "explanation": "Fela Sowande, composer of 'African Suite', is regarded as the father of Nigerian art music.",
-  "group": 1
- },
- {
-  "id": "mus-213",
-  "topic": "African Art Musicians",
-  "question": "Fela Sowande's best-known orchestral work is",
-  "options": [
-   "'The Music of Africa'",
-   "'Yen Ara Asase Ni'",
-   "'Chaka'",
-   "'African Suite'"
-  ],
-  "answer": 3,
-  "explanation": "'African Suite' (1944) is Sowande's best-known orchestral work.",
-  "group": 2
- },
- {
-  "id": "mus-214",
-  "topic": "African Art Musicians",
-  "question": "Akin Euba composed the opera",
-  "options": [
-   "'Chaka'",
-   "'African Suite'",
-   "'Yen Ara Asase Ni'",
-   "'Zombie'"
-  ],
-  "answer": 0,
-  "explanation": "Akin Euba's opera 'Chaka' (1970) is based on the story of the Zulu king.",
-  "group": 3
- },
- {
-  "id": "mus-215",
-  "topic": "African Art Musicians",
-  "question": "J. H. Kwabena Nketia wrote the famous book",
-  "options": [
-   "'African Suite'",
-   "'The Music of Africa'",
-   "'Foundation of Nigerian Traditional Music'",
-   "'Yen Ara Asase Ni'"
-  ],
-  "answer": 1,
-  "explanation": "Nketia's 'The Music of Africa' (1974) is a landmark study of African music.",
-  "group": 4
- },
- {
   "id": "mus-216",
   "topic": "African Art Musicians",
   "question": "Ephraim Amu's song 'Yen Ara Asase Ni' is regarded as Ghana's",
@@ -3024,118 +2674,6 @@
   "answer": 2,
   "explanation": "'Yen Ara Asase Ni' is loved in Ghana as an unofficial national anthem.",
   "group": 5
- },
- {
-  "id": "mus-217",
-  "topic": "African Art Musicians",
-  "question": "Ikoli Harcourt Whyte composed more than",
-  "options": [
-   "10 symphonies",
-   "20 sacred songs",
-   "50 operas",
-   "200 sacred songs and hymns"
-  ],
-  "answer": 3,
-  "explanation": "Harcourt Whyte composed over 200 hymns and sacred songs for the church.",
-  "group": 6
- },
- {
-  "id": "mus-218",
-  "topic": "African Art Musicians",
-  "question": "Sam Akpabot wrote the book",
-  "options": [
-   "'Foundation of Nigerian Traditional Music'",
-   "'The Music of Africa'",
-   "'African Suite'",
-   "'Yen Ara Asase Ni'"
-  ],
-  "answer": 0,
-  "explanation": "Sam Akpabot's 'Foundation of Nigerian Traditional Music' is a standard text on the subject.",
-  "group": 7
- },
- {
-  "id": "mus-219",
-  "topic": "African Art Musicians",
-  "question": "African art music is best described as music that",
-  "options": [
-   "uses only African traditional instruments",
-   "combines Western classical techniques with African musical materials",
-   "is sung only in African languages",
-   "has no written notation"
-  ],
-  "answer": 1,
-  "explanation": "African art music blends Western art-music techniques with African idioms.",
-  "group": 1
- },
- {
-  "id": "mus-220",
-  "topic": "African Art Musicians",
-  "question": "African pianism, developed by Akin Euba, is a style of",
-  "options": [
-   "guitar music for highlife bands",
-   "organ music for church services",
-   "piano music using African rhythmic and melodic materials",
-   "drumming for festivals"
-  ],
-  "answer": 2,
-  "explanation": "African pianism applies African musical ideas to the piano.",
-  "group": 2
- },
- {
-  "id": "mus-221",
-  "topic": "African Art Musicians",
-  "question": "Which of these is an African art music composer?",
-  "options": [
-   "Ebenezer Obey",
-   "Fela Anikulapo Kuti",
-   "King Sunny Ade",
-   "Fela Sowande"
-  ],
-  "answer": 3,
-  "explanation": "Fela Sowande composed art music, while the others are popular musicians.",
-  "group": 3
- },
- {
-  "id": "mus-222",
-  "topic": "Historical Development of Western Music Styles",
-  "question": "Gregorian chant belongs to the",
-  "options": [
-   "Medieval period",
-   "Renaissance period",
-   "Baroque period",
-   "Classical period"
-  ],
-  "answer": 0,
-  "explanation": "Gregorian chant, the plainchant of the church, is music of the Medieval period.",
-  "group": 2
- },
- {
-  "id": "mus-223",
-  "topic": "Historical Development of Western Music Styles",
-  "question": "Music of the Medieval period was mainly",
-  "options": [
-   "fully orchestral",
-   "monophonic (a single melody line)",
-   "electronic",
-   "written for piano"
-  ],
-  "answer": 1,
-  "explanation": "Medieval music began as monophony, a single unaccompanied melody line.",
-  "group": 3
- },
- {
-  "id": "mus-224",
-  "topic": "Historical Development of Western Music Styles",
-  "question": "Polyphony, with several independent melody lines, flourished in the",
-  "options": [
-   "Romantic period",
-   "Medieval period only",
-   "Renaissance period",
-   "20th century"
-  ],
-  "answer": 2,
-  "explanation": "Renaissance music is noted for its rich polyphony.",
-  "group": 4
  },
  {
   "id": "mus-225",
@@ -3152,62 +2690,6 @@
   "group": 5
  },
  {
-  "id": "mus-226",
-  "topic": "Historical Development of Western Music Styles",
-  "question": "Sonata form was developed and perfected in the",
-  "options": [
-   "Classical period",
-   "Medieval period",
-   "Renaissance period",
-   "Romantic period"
-  ],
-  "answer": 0,
-  "explanation": "Sonata form is the central structure of Classical-period music.",
-  "group": 6
- },
- {
-  "id": "mus-227",
-  "topic": "Historical Development of Western Music Styles",
-  "question": "Romantic-period music is characterised by",
-  "options": [
-   "strict monophony",
-   "strong emotion and expression",
-   "only church chant",
-   "electronic instruments"
-  ],
-  "answer": 1,
-  "explanation": "Romantic composers valued emotion, individuality and expression.",
-  "group": 7
- },
- {
-  "id": "mus-228",
-  "topic": "Historical Development of Western Music Styles",
-  "question": "The 20th century saw the rise of",
-  "options": [
-   "only sonata form",
-   "only Gregorian chant",
-   "atonal and experimental music",
-   "only monophony"
-  ],
-  "answer": 2,
-  "explanation": "20th-century composers explored atonality, jazz influences and new sounds.",
-  "group": 1
- },
- {
-  "id": "mus-229",
-  "topic": "Historical Development of Western Music Styles",
-  "question": "Opera as a form began in the",
-  "options": [
-   "Romantic period",
-   "Medieval period",
-   "Classical period",
-   "late Renaissance and early Baroque"
-  ],
-  "answer": 3,
-  "explanation": "Opera was invented around 1600, at the end of the Renaissance and start of the Baroque.",
-  "group": 4
- },
- {
   "id": "mus-230",
   "topic": "Historical Development of Western Music Styles",
   "question": "The Baroque period is known for its",
@@ -3220,48 +2702,6 @@
   "answer": 0,
   "explanation": "Baroque music is ornate, dramatic and richly decorated.",
   "group": 5
- },
- {
-  "id": "mus-231",
-  "topic": "Historical Development of Western Music Styles",
-  "question": "The Classical period valued",
-  "options": [
-   "extreme emotion above all",
-   "balance, clarity and form",
-   "monophony only",
-   "improvisation above all"
-  ],
-  "answer": 1,
-  "explanation": "Classical music prized balance, clarity and clear formal structures.",
-  "group": 6
- },
- {
-  "id": "mus-232",
-  "topic": "Western Composers",
-  "question": "Antonio Vivaldi was a Baroque composer best known for",
-  "options": [
-   "'The Magic Flute'",
-   "'Messiah'",
-   "'The Four Seasons'",
-   "'Swan Lake'"
-  ],
-  "answer": 2,
-  "explanation": "Vivaldi's 'The Four Seasons' (1725) is a set of four violin concertos.",
-  "group": 3
- },
- {
-  "id": "mus-233",
-  "topic": "Western Composers",
-  "question": "Claudio Monteverdi composed the early opera",
-  "options": [
-   "'Carmen'",
-   "'Messiah'",
-   "'Aida'",
-   "'L'Orfeo'"
-  ],
-  "answer": 3,
-  "explanation": "Monteverdi's 'L'Orfeo' (1607) is one of the earliest great operas.",
-  "group": 4
  },
  {
   "id": "mus-234",
@@ -3278,102 +2718,18 @@
   "group": 5
  },
  {
-  "id": "mus-235",
+  "id": "mus-gen-087",
   "topic": "Western Composers",
-  "question": "Franz Schubert, an early Romantic composer, is best remembered for his",
+  "question": "The composer of “The Four Seasons” is",
   "options": [
-   "operas",
-   "songs (lieder)",
-   "symphonies only",
-   "ballets"
-  ],
-  "answer": 1,
-  "explanation": "Schubert wrote over 600 songs (lieder), including 'Erlkönig'.",
-  "group": 6
- },
- {
-  "id": "mus-236",
-  "topic": "Western Composers",
-  "question": "The Romantic composer Frederic Chopin composed almost entirely for which instrument?",
-  "options": [
-   "violin",
-   "organ",
-   "piano",
-   "trumpet"
-  ],
-  "answer": 2,
-  "explanation": "Chopin wrote almost entirely for the piano.",
-  "group": 7
- },
- {
-  "id": "mus-237",
-  "topic": "Western Composers",
-  "question": "Giuseppe Verdi was an Italian Romantic composer best known for his",
-  "options": [
-   "piano sonatas",
-   "symphonies",
-   "string quartets",
-   "operas, including 'Aida'"
-  ],
-  "answer": 3,
-  "explanation": "Verdi's operas, such as 'Aida' and 'La Traviata', dominate Italian opera.",
-  "group": 1
- },
- {
-  "id": "mus-238",
-  "topic": "Western Composers",
-  "question": "Richard Wagner was a German Romantic composer best known for",
-  "options": [
-   "his operas, including the 'Ring' cycle",
-   "his symphonies",
-   "his piano sonatas",
-   "his ballets"
+   "Antonio Vivaldi",
+   "J. S. Bach",
+   "George Frideric Handel",
+   "Georg Philipp Telemann"
   ],
   "answer": 0,
-  "explanation": "Wagner's four-opera 'Ring' cycle is his greatest achievement.",
-  "group": 2
- },
- {
-  "id": "mus-239",
-  "topic": "Western Composers",
-  "question": "Pyotr Ilyich Tchaikovsky was a Russian Romantic composer best known for his",
-  "options": [
-   "operas in Italian",
-   "ballets, including 'Swan Lake'",
-   "Gregorian chant",
-   "jazz works"
-  ],
-  "answer": 1,
-  "explanation": "Tchaikovsky's ballets 'Swan Lake' and 'The Nutcracker' are world famous.",
-  "group": 7
- },
- {
-  "id": "mus-240",
-  "topic": "Western Composers",
-  "question": "Claude Debussy's music is the classic example of which style?",
-  "options": [
-   "the Medieval period",
-   "the Baroque period",
-   "Impressionism",
-   "the Classical period"
-  ],
-  "answer": 2,
-  "explanation": "Debussy's 'Clair de Lune' is a leading work of musical Impressionism.",
-  "group": 1
- },
- {
-  "id": "mus-241",
-  "topic": "Western Composers",
-  "question": "Igor Stravinsky shocked audiences in 1913 with the ballet",
-  "options": [
-   "'Aida'",
-   "'Swan Lake'",
-   "'The Four Seasons'",
-   "'The Rite of Spring'"
-  ],
-  "answer": 3,
-  "explanation": "Stravinsky's 'The Rite of Spring' (1913) caused a famous riot at its premiere.",
-  "group": 2
+  "explanation": "Vivaldi’s Four Seasons (1725) is a set of four violin concertos picturing spring, summer, autumn and winter.",
+  "group": 5
  },
  {
   "id": "mus-242",
@@ -3387,118 +2743,6 @@
   ],
   "answer": 0,
   "explanation": "In a fugue, each voice enters in turn with the subject.",
-  "group": 5
- },
- {
-  "id": "mus-243",
-  "topic": "Music Forms and Media",
-  "question": "A minuet and trio is a dance movement in",
-  "options": [
-   "two-four time",
-   "three-four time",
-   "six-eight time",
-   "four-four time"
-  ],
-  "answer": 1,
-  "explanation": "The minuet is a graceful dance in 3/4 time.",
-  "group": 6
- },
- {
-  "id": "mus-244",
-  "topic": "Music Forms and Media",
-  "question": "A suite is a collection of",
-  "options": [
-   "operas in one evening",
-   "songs without words",
-   "dance movements in the same key",
-   "symphonies in one concert"
-  ],
-  "answer": 2,
-  "explanation": "A Baroque suite groups dance movements, such as allemande and courante, in one key.",
-  "group": 7
- },
- {
-  "id": "mus-245",
-  "topic": "Music Forms and Media",
-  "question": "A symphony is a large work for",
-  "options": [
-   "string quartet only",
-   "solo piano only",
-   "choir only",
-   "orchestra, usually in four movements"
-  ],
-  "answer": 3,
-  "explanation": "A symphony is an orchestral work, usually with four movements.",
-  "group": 1
- },
- {
-  "id": "mus-246",
-  "topic": "Music Forms and Media",
-  "question": "A concerto is a work for",
-  "options": [
-   "a solo instrument with orchestra, usually in three movements",
-   "choir and organ only",
-   "orchestra without soloist",
-   "two pianos only"
-  ],
-  "answer": 0,
-  "explanation": "A concerto features a soloist against the orchestra, usually in three movements.",
-  "group": 2
- },
- {
-  "id": "mus-247",
-  "topic": "Music Forms and Media",
-  "question": "A string quartet is made up of",
-  "options": [
-   "four violins",
-   "two violins, viola and cello",
-   "violin, viola, cello and double bass",
-   "two violins and two cellos"
-  ],
-  "answer": 1,
-  "explanation": "The standard string quartet is two violins, viola and cello.",
-  "group": 3
- },
- {
-  "id": "mus-248",
-  "topic": "Music Forms and Media",
-  "question": "An oratorio differs from an opera because it is",
-  "options": [
-   "always comic",
-   "sung in Italian only",
-   "sacred and unstaged",
-   "performed without singers"
-  ],
-  "answer": 2,
-  "explanation": "An oratorio is a sacred work for voices and orchestra, performed without staging or costumes.",
-  "group": 3
- },
- {
-  "id": "mus-249",
-  "topic": "Music Forms and Media",
-  "question": "An overture is",
-  "options": [
-   "a dance in triple time",
-   "the final chorus of an opera",
-   "a solo song",
-   "an orchestral introduction to an opera or oratorio"
-  ],
-  "answer": 3,
-  "explanation": "An overture is the orchestral piece that opens an opera or oratorio.",
-  "group": 4
- },
- {
-  "id": "mus-250",
-  "topic": "Music Forms and Media",
-  "question": "In sonata form, the exposition presents the",
-  "options": [
-   "first and second subjects",
-   "development only",
-   "recapitulation only",
-   "coda only"
-  ],
-  "answer": 0,
-  "explanation": "The exposition of a sonata presents the first subject and the contrasting second subject.",
   "group": 5
  },
  {
@@ -3516,216 +2760,6 @@
   "group": 5
  },
  {
-  "id": "mus-252",
-  "topic": "Black Musicians in the Diaspora",
-  "question": "Ray Charles was known as the",
-  "options": [
-   "King of Reggae",
-   "King of Pop",
-   "Godfather of Soul",
-   "father of soul music"
-  ],
-  "answer": 3,
-  "explanation": "Ray Charles blended gospel, blues and jazz to create soul music.",
-  "group": 6
- },
- {
-  "id": "mus-253",
-  "topic": "Black Musicians in the Diaspora",
-  "question": "Duke Ellington was an American jazz",
-  "options": [
-   "bandleader and composer",
-   "reggae singer",
-   "rock guitarist",
-   "opera singer"
-  ],
-  "answer": 0,
-  "explanation": "Duke Ellington led his famous jazz orchestra for over 50 years.",
-  "group": 7
- },
- {
-  "id": "mus-254",
-  "topic": "Black Musicians in the Diaspora",
-  "question": "Ella Fitzgerald was known as the",
-  "options": [
-   "Queen of Soul",
-   "First Lady of Song",
-   "Godmother of Soul",
-   "Queen of Pop"
-  ],
-  "answer": 1,
-  "explanation": "Ella Fitzgerald, famed for her scat singing, was the First Lady of Song.",
-  "group": 1
- },
- {
-  "id": "mus-255",
-  "topic": "Black Musicians in the Diaspora",
-  "question": "B. B. King was an American musician famous for his",
-  "options": [
-   "reggae singing",
-   "jazz trumpet playing",
-   "blues guitar playing",
-   "classical piano"
-  ],
-  "answer": 2,
-  "explanation": "B. B. King was a legendary blues guitarist, famous for his guitar 'Lucille'.",
-  "group": 2
- },
- {
-  "id": "mus-256",
-  "topic": "Black Musicians in the Diaspora",
-  "question": "Chuck Berry was an American musician regarded as a pioneer of",
-  "options": [
-   "soul",
-   "reggae",
-   "gospel",
-   "rock and roll"
-  ],
-  "answer": 3,
-  "explanation": "Chuck Berry's guitar riffs helped create rock and roll in the 1950s.",
-  "group": 3
- },
- {
-  "id": "mus-257",
-  "topic": "Black Musicians in the Diaspora",
-  "question": "Nina Simone was an American singer and pianist known for",
-  "options": [
-   "songs of the civil rights movement",
-   "opera in Italian",
-   "reggae in Jamaica",
-   "country music"
-  ],
-  "answer": 0,
-  "explanation": "Nina Simone's songs, such as 'Mississippi Goddam', became civil rights anthems.",
-  "group": 4
- },
- {
-  "id": "mus-258",
-  "topic": "Black Musicians in the Diaspora",
-  "question": "Sam Cooke was an American singer known as the",
-  "options": [
-   "King of Pop",
-   "King of Soul",
-   "Godfather of Soul",
-   "King of Reggae"
-  ],
-  "answer": 1,
-  "explanation": "Sam Cooke, singer of 'A Change Is Gonna Come', was the King of Soul.",
-  "group": 6
- },
- {
-  "id": "mus-259",
-  "topic": "Black Musicians in the Diaspora",
-  "question": "Diana Ross first became famous as the lead singer of",
-  "options": [
-   "The Temptations",
-   "The Jackson 5",
-   "The Supremes",
-   "The Four Tops"
-  ],
-  "answer": 2,
-  "explanation": "Diana Ross led The Supremes, Motown's most successful group of the 1960s.",
-  "group": 7
- },
- {
-  "id": "mus-260",
-  "topic": "Black Musicians in the Diaspora",
-  "question": "Nat King Cole was an American singer and pianist famous for songs such as",
-  "options": [
-   "'No Woman, No Cry'",
-   "'Respect'",
-   "'I Will Always Love You'",
-   "'Unforgettable'"
-  ],
-  "answer": 3,
-  "explanation": "Nat King Cole's smooth voice made 'Unforgettable' a classic.",
-  "group": 1
- },
- {
-  "id": "mus-261",
-  "topic": "Musical Forms and Genres",
-  "question": "The blues is a music style that developed among African Americans in the",
-  "options": [
-   "Mississippi Delta",
-   "Caribbean islands",
-   "Nigerian savanna",
-   "English countryside"
-  ],
-  "answer": 0,
-  "explanation": "The blues grew in the Mississippi Delta in the late 19th century.",
-  "group": 6
- },
- {
-  "id": "mus-262",
-  "topic": "Musical Forms and Genres",
-  "question": "The blues is usually built on a",
-  "options": [
-   "4-bar chord pattern",
-   "12-bar chord pattern",
-   "32-bar chord pattern",
-   "8-bar chord pattern"
-  ],
-  "answer": 1,
-  "explanation": "The standard blues follows a 12-bar chord progression.",
-  "group": 7
- },
- {
-  "id": "mus-263",
-  "topic": "Musical Forms and Genres",
-  "question": "Rock and roll first appeared in the United States in the",
-  "options": [
-   "1920s",
-   "1850s",
-   "1950s",
-   "1980s"
-  ],
-  "answer": 2,
-  "explanation": "Rock and roll emerged in the USA in the 1950s from blues, country and R&B.",
-  "group": 1
- },
- {
-  "id": "mus-264",
-  "topic": "Musical Forms and Genres",
-  "question": "Hip-hop music began in the",
-  "options": [
-   "Lagos in the 1980s",
-   "Jamaica in the 1950s",
-   "London in the 1960s",
-   "Bronx, New York, in the 1970s"
-  ],
-  "answer": 3,
-  "explanation": "Hip-hop began at block parties in the Bronx in the 1970s.",
-  "group": 2
- },
- {
-  "id": "mus-265",
-  "topic": "Musical Forms and Genres",
-  "question": "Reggae music is characterised by",
-  "options": [
-   "an offbeat (skank) rhythm",
-   "a fast polka beat",
-   "unaccompanied chanting",
-   "a 12-bar blues pattern"
-  ],
-  "answer": 0,
-  "explanation": "Reggae's rhythm stresses the offbeat, played by guitar or piano.",
-  "group": 3
- },
- {
-  "id": "mus-266",
-  "topic": "Musical Forms and Genres",
-  "question": "Ska is a Jamaican music style that came",
-  "options": [
-   "after hip-hop",
-   "before reggae",
-   "from Nigeria",
-   "from Ghana"
-  ],
-  "answer": 1,
-  "explanation": "Ska was the fast Jamaican style that led to rocksteady and then reggae.",
-  "group": 4
- },
- {
   "id": "mus-267",
   "topic": "Musical Forms and Genres",
   "question": "Funk music was developed by James Brown and is characterised by",
@@ -3740,116 +2774,18 @@
   "group": 5
  },
  {
-  "id": "mus-268",
+  "id": "mus-gen-094",
   "topic": "Musical Forms and Genres",
-  "question": "'Swing Low, Sweet Chariot' is an example of a",
+  "question": "Jazz is a musical genre that originated among",
   "options": [
-   "blues song",
-   "gospel hymn",
-   "calypso song",
-   "spiritual"
-  ],
-  "answer": 3,
-  "explanation": "'Swing Low, Sweet Chariot' is a well-known African-American spiritual.",
-  "group": 2
- },
- {
-  "id": "mus-269",
-  "topic": "Musical Forms and Genres",
-  "question": "Bebop is a style of",
-  "options": [
-   "fast, complex jazz",
-   "slow gospel music",
-   "country music",
-   "reggae music"
+   "African-Americans in the United States",
+   "European court musicians",
+   "Asian temple dancers",
+   "South American cowboys"
   ],
   "answer": 0,
-  "explanation": "Bebop, led by Charlie Parker and Dizzy Gillespie, is fast and harmonically complex jazz.",
-  "group": 3
- },
- {
-  "id": "mus-270",
-  "topic": "Musical Forms and Genres",
-  "question": "Swing is a style of jazz played by",
-  "options": [
-   "solo singers only",
-   "big bands for dancing",
-   "church choirs",
-   "string quartets"
-  ],
-  "answer": 1,
-  "explanation": "Swing was the big-band dance jazz of the 1930s and 1940s.",
-  "group": 4
- },
- {
-  "id": "mus-271",
-  "topic": "Nigerian Nationalism in Music",
-  "question": "The words of Nigeria's first national anthem, 'Nigeria We Hail Thee', were written by",
-  "options": [
-   "Benedict Odiase",
-   "Frances Benda",
-   "Lillian Jean Williams",
-   "John Ilechukwu"
-  ],
-  "answer": 2,
-  "explanation": "Lillian Jean Williams, a British expatriate, wrote the words of 'Nigeria We Hail Thee'.",
-  "group": 7
- },
- {
-  "id": "mus-272",
-  "topic": "Nigerian Nationalism in Music",
-  "question": "Who composed the music of 'Nigeria We Hail Thee', Nigeria's first national anthem?",
-  "options": [
-   "Fela Sowande",
-   "Lillian Jean Williams",
-   "Benedict Odiase",
-   "Frances Benda"
-  ],
-  "answer": 3,
-  "explanation": "Frances Benda composed the music of 'Nigeria We Hail Thee'.",
-  "group": 1
- },
- {
-  "id": "mus-273",
-  "topic": "Nigerian Nationalism in Music",
-  "question": "The words of 'Arise, O Compatriots' were written by",
-  "options": [
-   "five Nigerians, including John A. Ilechukwu",
-   "Lillian Jean Williams",
-   "Frances Benda",
-   "Benedict Odiase"
-  ],
-  "answer": 0,
-  "explanation": "The words of 'Arise, O Compatriots' were written by five Nigerians, led by John A. Ilechukwu.",
-  "group": 2
- },
- {
-  "id": "mus-274",
-  "topic": "Nigerian Nationalism in Music",
-  "question": "'Arise, O Compatriots' became Nigeria's national anthem in",
-  "options": [
-   "1960",
-   "1978",
-   "1999",
-   "2024"
-  ],
-  "answer": 1,
-  "explanation": "'Arise, O Compatriots' replaced 'Nigeria We Hail Thee' in 1978.",
-  "group": 3
- },
- {
-  "id": "mus-275",
-  "topic": "Nigerian Nationalism in Music",
-  "question": "Musical nationalism in Nigeria means composers",
-  "options": [
-   "avoid all Nigerian material",
-   "use only Western folk tunes",
-   "use local folk tunes and patriotic themes",
-   "write only in foreign languages"
-  ],
-  "answer": 2,
-  "explanation": "Nationalist composers draw on Nigerian folk music and patriotic subjects.",
-  "group": 4
+  "explanation": "Jazz grew out of African-American musical traditions — blues, ragtime and spirituals — in New Orleans in the early 20th century.",
+  "group": 5
  },
  {
   "id": "mus-276",
@@ -3866,6 +2802,552 @@
   "group": 5
  },
  {
+  "id": "mus-009",
+  "topic": "The Staff",
+  "question": "A thin line drawn across the stave to divide it into bars is a",
+  "options": [
+   "ledger line",
+   "bar line",
+   "brace",
+   "double bar line"
+  ],
+  "answer": 1,
+  "explanation": "Bar lines divide music into bars (measures).",
+  "group": 6
+ },
+ {
+  "id": "mus-017",
+  "topic": "Music Notes/Rests and Their Values",
+  "question": "A dotted semiquaver lasts for",
+  "options": [
+   "one and a half quavers",
+   "three-quarters of a quaver",
+   "half a quaver",
+   "two quavers"
+  ],
+  "answer": 1,
+  "explanation": "A dot adds half the value of a semiquaver, giving three-quarters of a quaver.",
+  "group": 6
+ },
+ {
+  "id": "mus-026",
+  "topic": "Time/Time Signature",
+  "question": "In 9/8 time, each main beat is a",
+  "options": [
+   "crotchet",
+   "minim",
+   "quaver",
+   "dotted crotchet"
+  ],
+  "answer": 3,
+  "explanation": "9/8 is compound triple time with three main beats in a bar, and each main beat is a dotted crotchet (three quavers).",
+  "group": 6
+ },
+ {
+  "id": "mus-gen-008",
+  "topic": "Time/Time Signature",
+  "question": "A piece in 12/8 time has",
+  "options": [
+   "four beats of a dotted crotchet each",
+   "three crotchet beats",
+   "twelve crotchet beats",
+   "two minim beats"
+  ],
+  "answer": 0,
+  "explanation": "In 12/8 the twelve quavers group into four dotted-crotchet beats, so it is compound quadruple time with four main beats.",
+  "group": 6
+ },
+ {
+  "id": "mus-035",
+  "topic": "Key Signatures and Scales",
+  "question": "Three sharps in a key signature give the key of",
+  "options": [
+   "A major",
+   "E major",
+   "B major",
+   "D major"
+  ],
+  "answer": 0,
+  "explanation": "Three sharps (F#, C#, G#) give the key of A major.",
+  "group": 6
+ },
+ {
+  "id": "mus-gen-015",
+  "topic": "Key Signatures and Scales",
+  "question": "A minor scale with no sharps or flats in its key signature is",
+  "options": [
+   "A natural minor",
+   "E minor",
+   "D minor",
+   "B minor"
+  ],
+  "answer": 0,
+  "explanation": "A natural minor uses the same notes as C major and so has no sharps or flats; E minor has one sharp, D minor one flat and B minor two sharps.",
+  "group": 6
+ },
+ {
+  "id": "mus-044",
+  "topic": "Keyboard Setting",
+  "question": "Which note is enharmonically the same as G sharp?",
+  "options": [
+   "G flat",
+   "A flat",
+   "F sharp",
+   "B flat"
+  ],
+  "answer": 1,
+  "explanation": "G# and Ab are the same pitch with different names.",
+  "group": 6
+ },
+ {
+  "id": "mus-053",
+  "topic": "Intervals",
+  "question": "What kind of interval is formed by the notes C and D?",
+  "options": [
+   "major 3rd",
+   "minor 2nd",
+   "major 2nd",
+   "perfect 4th"
+  ],
+  "answer": 2,
+  "explanation": "C to D spans two letter names and two semitones, a major 2nd.",
+  "group": 6
+ },
+ {
+  "id": "mus-gen-023",
+  "topic": "Intervals",
+  "question": "The interval between E and B flat is a",
+  "options": [
+   "diminished 5th",
+   "perfect 5th",
+   "augmented 4th",
+   "minor 6th"
+  ],
+  "answer": 0,
+  "explanation": "E to B is a 5th; E to B natural is a perfect 5th of seven semitones, so lowering B to B flat by a semitone makes it a diminished 5th of six semitones.",
+  "group": 6
+ },
+ {
+  "id": "mus-069",
+  "topic": "Musical Terms, Signs and Abbreviations",
+  "question": "The marking crescendo (cresc.) tells the player to",
+  "options": [
+   "suddenly get louder",
+   "gradually get softer",
+   "gradually get louder",
+   "play faster"
+  ],
+  "answer": 2,
+  "explanation": "Crescendo means a gradual increase in loudness.",
+  "group": 6
+ },
+ {
+  "id": "mus-077",
+  "topic": "Transcription and Transposition",
+  "question": "Lah stands for which degree of the scale in tonic sol-fa?",
+  "options": [
+   "dominant",
+   "leading note",
+   "submediant (6th degree)",
+   "mediant"
+  ],
+  "answer": 2,
+  "explanation": "Lah is the sixth degree of the scale, the submediant.",
+  "group": 6
+ },
+ {
+  "id": "mus-gen-031",
+  "topic": "Transcription and Transposition",
+  "question": "When a passage in F major is transposed up a tone, it will be in the key of",
+  "options": [
+   "G major",
+   "E flat major",
+   "A major",
+   "C major"
+  ],
+  "answer": 0,
+  "explanation": "A tone above F is G, so the passage moves from F major to G major.",
+  "group": 6
+ },
+ {
+  "id": "mus-086",
+  "topic": "Triads and Inversions",
+  "question": "The notes of the tonic triad in A minor are",
+  "options": [
+   "A, C, E",
+   "A, C sharp, E",
+   "A, B, C",
+   "A, C, E flat"
+  ],
+  "answer": 0,
+  "explanation": "The A minor triad is A-C-E, with a minor 3rd above the root.",
+  "group": 6
+ },
+ {
+  "id": "mus-091",
+  "topic": "Triads and Inversions",
+  "question": "In figured bass, a triad in first inversion is shown as",
+  "options": [
+   "5/3",
+   "6/3",
+   "6/4",
+   "4/2"
+  ],
+  "answer": 1,
+  "explanation": "First inversion is figured 6/3, the intervals above the bass note.",
+  "group": 6
+ },
+ {
+  "id": "mus-095",
+  "topic": "Chord Progressions and the Dominant 7th",
+  "question": "Which chord is the dominant 7th in the key of D major?",
+  "options": [
+   "E7",
+   "A7",
+   "D7",
+   "B7"
+  ],
+  "answer": 1,
+  "explanation": "In D major the dominant (V) chord is A major, so the dominant 7th is A7 (A, C sharp, E, G).",
+  "group": 6
+ },
+ {
+  "id": "mus-gen-048",
+  "topic": "Chord Progressions and the Dominant 7th",
+  "question": "In the key of F major, the dominant chord is",
+  "options": [
+   "C major",
+   "B flat major",
+   "G minor",
+   "D minor"
+  ],
+  "answer": 0,
+  "explanation": "The dominant chord is built on the fifth degree; the fifth degree of F major is C, so the dominant chord is C major.",
+  "group": 6
+ },
+ {
+  "id": "mus-104",
+  "topic": "Kinds of Motion",
+  "question": "Two parts that move in the same direction by different intervals are in",
+  "options": [
+   "contrary motion",
+   "parallel motion",
+   "similar motion",
+   "oblique motion"
+  ],
+  "answer": 2,
+  "explanation": "Similar motion moves the same way but changes the interval.",
+  "group": 6
+ },
+ {
+  "id": "mus-113",
+  "topic": "Cadences",
+  "question": "An imperfect cadence can end on the chords",
+  "options": [
+   "V - vi",
+   "V - I",
+   "IV - I",
+   "I - V"
+  ],
+  "answer": 3,
+  "explanation": "An imperfect cadence ends on V, for example I-V or IV-V.",
+  "group": 6
+ },
+ {
+  "id": "mus-119",
+  "topic": "Cadences",
+  "question": "A cadence is best defined as",
+  "options": [
+   "a single chord at the start of a piece",
+   "a sequence of chords that closes a musical phrase",
+   "a change of key in the middle of a piece",
+   "a repeated melodic pattern"
+  ],
+  "answer": 1,
+  "explanation": "A cadence is the chord progression that brings a phrase to a close.",
+  "group": 6
+ },
+ {
+  "id": "mus-122",
+  "topic": "Non-Harmonic Tones",
+  "question": "A suspension is a note that is",
+  "options": [
+   "prepared in the previous chord, held over, then resolved by step down",
+   "approached by leap and left by leap",
+   "played before its chord and repeated in it",
+   "a note that belongs to the chord"
+  ],
+  "answer": 0,
+  "explanation": "A suspension is held from the previous chord and resolves downwards by step.",
+  "group": 6
+ },
+ {
+  "id": "mus-138",
+  "topic": "Modulation",
+  "question": "The subdominant key of F major is",
+  "options": [
+   "B flat major",
+   "C major",
+   "G major",
+   "D minor"
+  ],
+  "answer": 0,
+  "explanation": "The subdominant of F is Bb, a perfect 4th above (a perfect 5th below).",
+  "group": 6
+ },
+ {
+  "id": "mus-147",
+  "topic": "Elementary Composition",
+  "question": "The range of notes a melody covers is called its",
+  "options": [
+   "tessitura",
+   "compass (range)",
+   "register",
+   "scale"
+  ],
+  "answer": 1,
+  "explanation": "The compass of a melody is the distance from its lowest to its highest note.",
+  "group": 6
+ },
+ {
+  "id": "mus-156",
+  "topic": "Nigerian Folksongs",
+  "question": "A naming ceremony song is sung to",
+  "options": [
+   "celebrate a harvest",
+   "mourn the dead",
+   "welcome a new baby",
+   "praise a warrior"
+  ],
+  "answer": 2,
+  "explanation": "Naming ceremony songs welcome a newborn child into the family.",
+  "group": 6
+ },
+ {
+  "id": "mus-161",
+  "topic": "Nigerian Folksongs",
+  "question": "A recreational folksong is sung mainly for",
+  "options": [
+   "praising a king",
+   "mourning the dead",
+   "worshipping a god",
+   "entertainment and enjoyment"
+  ],
+  "answer": 3,
+  "explanation": "Recreational songs are sung for pleasure and entertainment.",
+  "group": 6
+ },
+ {
+  "id": "mus-165",
+  "topic": "Nigerian Traditional Music and Arts",
+  "question": "The Sango festival is held in honour of the god of thunder at",
+  "options": [
+   "Enugu",
+   "Lagos",
+   "Kano",
+   "Oyo"
+  ],
+  "answer": 3,
+  "explanation": "The Sango festival is celebrated at Oyo, the home of the Sango cult.",
+  "group": 6
+ },
+ {
+  "id": "mus-gen-072",
+  "topic": "Nigerian Traditional Music and Arts",
+  "question": "Which of these is a traditional Nigerian stringed instrument?",
+  "options": [
+   "kontigi",
+   "udu",
+   "gangan",
+   "sekere"
+  ],
+  "answer": 0,
+  "explanation": "The kontigi is a Hausa lute (a stringed instrument); the udu is a pot drum, the gangan a drum and the sekere a rattle.",
+  "group": 6
+ },
+ {
+  "id": "mus-174",
+  "topic": "Nigerian Traditional Musical Instruments",
+  "question": "The ogene is an Igbo metal gong. In the Hornbostel-Sachs system it is classed as an",
+  "options": [
+   "idiophone",
+   "aerophone",
+   "chordophone",
+   "membranophone"
+  ],
+  "answer": 0,
+  "explanation": "The ogene is a metal bell/gong that sounds from its own body, so it is an idiophone.",
+  "group": 6
+ },
+ {
+  "id": "mus-183",
+  "topic": "African Traditional Musicians",
+  "question": "Dan Maraya Jos was a praise singer from",
+  "options": [
+   "Lagos State",
+   "Plateau State",
+   "Kano State",
+   "Rivers State"
+  ],
+  "answer": 1,
+  "explanation": "Dan Maraya Jos lived and performed around Jos in Plateau State.",
+  "group": 6
+ },
+ {
+  "id": "mus-192",
+  "topic": "Evolution and Development of African Popular Music",
+  "question": "Highlife music first developed in",
+  "options": [
+   "Congo in the 1950s",
+   "Nigeria in the 1970s",
+   "Ghana in the early 20th century",
+   "Jamaica in the 1960s"
+  ],
+  "answer": 2,
+  "explanation": "Highlife grew on the Gold Coast (Ghana) in the early 1900s before spreading to Nigeria.",
+  "group": 6
+ },
+ {
+  "id": "mus-208",
+  "topic": "African Popular Musicians",
+  "question": "Victor Uwaifo's hit song 'Guitar Boy' was released in",
+  "options": [
+   "1956",
+   "1976",
+   "1966",
+   "1986"
+  ],
+  "answer": 2,
+  "explanation": "'Guitar Boy' (1966) was one of Victor Uwaifo's best-known songs.",
+  "group": 6
+ },
+ {
+  "id": "mus-217",
+  "topic": "African Art Musicians",
+  "question": "Ikoli Harcourt Whyte composed more than",
+  "options": [
+   "10 symphonies",
+   "20 sacred songs",
+   "50 operas",
+   "200 sacred songs and hymns"
+  ],
+  "answer": 3,
+  "explanation": "Harcourt Whyte composed over 200 hymns and sacred songs for the church.",
+  "group": 6
+ },
+ {
+  "id": "mus-226",
+  "topic": "Historical Development of Western Music Styles",
+  "question": "Sonata form was developed and perfected in the",
+  "options": [
+   "Classical period",
+   "Medieval period",
+   "Renaissance period",
+   "Romantic period"
+  ],
+  "answer": 0,
+  "explanation": "Sonata form is the central structure of Classical-period music.",
+  "group": 6
+ },
+ {
+  "id": "mus-231",
+  "topic": "Historical Development of Western Music Styles",
+  "question": "The Classical period valued",
+  "options": [
+   "extreme emotion above all",
+   "balance, clarity and form",
+   "monophony only",
+   "improvisation above all"
+  ],
+  "answer": 1,
+  "explanation": "Classical music prized balance, clarity and clear formal structures.",
+  "group": 6
+ },
+ {
+  "id": "mus-235",
+  "topic": "Western Composers",
+  "question": "Franz Schubert, an early Romantic composer, is best remembered for his",
+  "options": [
+   "operas",
+   "songs (lieder)",
+   "symphonies only",
+   "ballets"
+  ],
+  "answer": 1,
+  "explanation": "Schubert wrote over 600 songs (lieder), including 'Erlkönig'.",
+  "group": 6
+ },
+ {
+  "id": "mus-gen-088",
+  "topic": "Western Composers",
+  "question": "G. F. Handel was a composer of the",
+  "options": [
+   "Baroque period",
+   "Classical period",
+   "Romantic period",
+   "Renaissance period"
+  ],
+  "answer": 0,
+  "explanation": "Handel (1685–1759) was a contemporary of Bach and a leading composer of the Baroque period.",
+  "group": 6
+ },
+ {
+  "id": "mus-243",
+  "topic": "Music Forms and Media",
+  "question": "A minuet and trio is a dance movement in",
+  "options": [
+   "two-four time",
+   "three-four time",
+   "six-eight time",
+   "four-four time"
+  ],
+  "answer": 1,
+  "explanation": "The minuet is a graceful dance in 3/4 time.",
+  "group": 6
+ },
+ {
+  "id": "mus-252",
+  "topic": "Black Musicians in the Diaspora",
+  "question": "Ray Charles was known as the",
+  "options": [
+   "King of Reggae",
+   "King of Pop",
+   "Godfather of Soul",
+   "father of soul music"
+  ],
+  "answer": 3,
+  "explanation": "Ray Charles blended gospel, blues and jazz to create soul music.",
+  "group": 6
+ },
+ {
+  "id": "mus-261",
+  "topic": "Musical Forms and Genres",
+  "question": "The blues is a music style that developed among African Americans in the",
+  "options": [
+   "Mississippi Delta",
+   "Caribbean islands",
+   "Nigerian savanna",
+   "English countryside"
+  ],
+  "answer": 0,
+  "explanation": "The blues grew in the Mississippi Delta in the late 19th century.",
+  "group": 6
+ },
+ {
+  "id": "mus-gen-095",
+  "topic": "Musical Forms and Genres",
+  "question": "An anthem is a song",
+  "options": [
+   "of praise or patriotism sung by a group",
+   "sung to put a child to sleep",
+   "played on the organ only",
+   "composed for dancing"
+  ],
+  "answer": 0,
+  "explanation": "An anthem is a song of praise, loyalty or patriotism, such as a national anthem, sung by a group on formal occasions.",
+  "group": 6
+ },
+ {
   "id": "mus-277",
   "topic": "Nigerian Nationalism in Music",
   "question": "The patriotic song 'One Love' by Onyeka Onwenu preaches",
@@ -3880,45 +3362,563 @@
   "group": 6
  },
  {
-  "id": "mus-278",
-  "topic": "Nigerian Nationalism in Music",
-  "question": "Sonny Okosun's 'Which Way Nigeria?' is best described as",
+  "id": "mus-010",
+  "topic": "The Staff",
+  "question": "The pair of lines, one thin and one thick, that marks the end of a piece is the",
   "options": [
-   "a love song",
-   "a political commentary on Nigeria",
-   "a lullaby",
-   "a harvest song"
-  ],
-  "answer": 1,
-  "explanation": "'Which Way Nigeria?' questions the direction of the country.",
-  "group": 5
- },
- {
-  "id": "mus-279",
-  "topic": "Nigerian Nationalism in Music",
-  "question": "Veno Marioghae's 'Nigeria Go Survive' is sung mainly in",
-  "options": [
-   "Hausa only",
-   "French",
-   "Nigerian Pidgin",
-   "Latin"
+   "brace",
+   "single bar line",
+   "double bar line",
+   "repeat sign"
   ],
   "answer": 2,
-  "explanation": "'Nigeria Go Survive' is a hopeful song sung in Nigerian Pidgin.",
-  "group": 6
+  "explanation": "A final double bar line, thin then thick, ends a piece.",
+  "group": 7
  },
  {
-  "id": "mus-280",
-  "topic": "Nigerian Nationalism in Music",
-  "question": "The national anthem is usually sung at",
+  "id": "mus-018",
+  "topic": "Music Notes/Rests and Their Values",
+  "question": "How many quavers are there in a semibreve?",
   "options": [
-   "football matches only",
-   "weddings only",
-   "markets only",
-   "official national functions and school assemblies"
+   "Sixteen",
+   "Four",
+   "Eight",
+   "Two"
+  ],
+  "answer": 2,
+  "explanation": "A semibreve is worth eight quavers.",
+  "group": 7
+ },
+ {
+  "id": "mus-027",
+  "topic": "Time/Time Signature",
+  "question": "12/8 is a time signature of which kind?",
+  "options": [
+   "compound quadruple time",
+   "simple quadruple time",
+   "compound triple time",
+   "simple duple time"
+  ],
+  "answer": 0,
+  "explanation": "12/8 has four dotted-crotchet beats, so it is compound quadruple time.",
+  "group": 7
+ },
+ {
+  "id": "mus-030",
+  "topic": "Time/Time Signature",
+  "question": "In 6/8 time, there are how many main beats in a bar?",
+  "options": [
+   "Four",
+   "Six",
+   "Three",
+   "Two"
   ],
   "answer": 3,
-  "explanation": "The anthem is sung at official ceremonies, national events and school assemblies.",
+  "explanation": "6/8 has two dotted-crotchet beats per bar.",
+  "group": 7
+ },
+ {
+  "id": "mus-036",
+  "topic": "Key Signatures and Scales",
+  "question": "Which major key has three flats?",
+  "options": [
+   "B flat major",
+   "E flat major",
+   "A flat major",
+   "C minor"
+  ],
+  "answer": 1,
+  "explanation": "Three flats (Bb, Eb, Ab) give the key of E flat major.",
+  "group": 7
+ },
+ {
+  "id": "mus-gen-016",
+  "topic": "Key Signatures and Scales",
+  "question": "The key of E flat major has",
+  "options": [
+   "three flats",
+   "two flats",
+   "one flat",
+   "four flats"
+  ],
+  "answer": 0,
+  "explanation": "E flat major has three flats in its key signature: B flat, E flat and A flat.",
+  "group": 7
+ },
+ {
+  "id": "mus-045",
+  "topic": "Keyboard Setting",
+  "question": "A sharp and which note sound the same?",
+  "options": [
+   "G sharp",
+   "A flat",
+   "B flat",
+   "C flat"
+  ],
+  "answer": 2,
+  "explanation": "A# and Bb are the same pitch with different names.",
+  "group": 7
+ },
+ {
+  "id": "mus-054",
+  "topic": "Intervals",
+  "question": "C to A is an interval of what kind?",
+  "options": [
+   "perfect 5th",
+   "minor 6th",
+   "major 7th",
+   "major 6th"
+  ],
+  "answer": 3,
+  "explanation": "C to A spans six letter names and nine semitones, a major 6th.",
+  "group": 7
+ },
+ {
+  "id": "mus-gen-024",
+  "topic": "Intervals",
+  "question": "A major 3rd inverted becomes a",
+  "options": [
+   "minor 6th",
+   "major 6th",
+   "perfect 5th",
+   "minor 3rd"
+  ],
+  "answer": 0,
+  "explanation": "Inverting an interval subtracts its number from nine (9 − 3 = 6) and changes major to minor, so a major 3rd becomes a minor 6th.",
+  "group": 7
+ },
+ {
+  "id": "mus-063",
+  "topic": "Musical Terms, Signs and Abbreviations",
+  "question": "The tempo mark largo means",
+  "options": [
+   "very slowly",
+   "very quickly",
+   "at a moderate pace",
+   "gradually faster"
+  ],
+  "answer": 0,
+  "explanation": "Largo means very slow and broad.",
+  "group": 7
+ },
+ {
+  "id": "mus-078",
+  "topic": "Transcription and Transposition",
+  "question": "Te, in tonic sol-fa, is the name of the",
+  "options": [
+   "tonic",
+   "submediant",
+   "dominant",
+   "leading note (7th degree)"
+  ],
+  "answer": 3,
+  "explanation": "Te is the seventh degree of the scale, the leading note.",
+  "group": 7
+ },
+ {
+  "id": "mus-gen-032",
+  "topic": "Transcription and Transposition",
+  "question": "The tonic sol-fa of the major scale ascending is",
+  "options": [
+   "d r m f s l t d′",
+   "d m r f s l t d′",
+   "d r m s f l t d′",
+   "d r f m s l t d′"
+  ],
+  "answer": 0,
+  "explanation": "The major scale in tonic sol-fa is doh-ray-me-fah-soh-lah-te-doh: d r m f s l t d′.",
+  "group": 7
+ },
+ {
+  "id": "mus-087",
+  "topic": "Triads and Inversions",
+  "question": "The notes of the diminished triad built on B in the key of C major are",
+  "options": [
+   "B, D sharp, F sharp",
+   "B, D, F",
+   "B, D, F sharp",
+   "B, C, D"
+  ],
+  "answer": 1,
+  "explanation": "The vii triad in C major, B-D-F, is diminished.",
+  "group": 7
+ },
+ {
+  "id": "mus-gen-040",
+  "topic": "Triads and Inversions",
+  "question": "A diminished triad consists of",
+  "options": [
+   "a minor 3rd and a diminished 5th",
+   "a major 3rd and a perfect 5th",
+   "a minor 3rd and a perfect 5th",
+   "two major 3rds"
+  ],
+  "answer": 0,
+  "explanation": "A diminished triad stacks two minor 3rds, giving a minor 3rd and a diminished 5th above the root (e.g. B-D-F).",
+  "group": 7
+ },
+ {
+  "id": "mus-096",
+  "topic": "Chord Progressions and the Dominant 7th",
+  "question": "The progression ii - V - I is most often used",
+  "options": [
+   "to end a piece in the minor",
+   "to modulate to a distant key",
+   "to establish a key firmly",
+   "to avoid the tonic chord"
+  ],
+  "answer": 2,
+  "explanation": "ii-V-I is the standard progression that establishes a key.",
+  "group": 7
+ },
+ {
+  "id": "mus-099",
+  "topic": "Chord Progressions and the Dominant 7th",
+  "question": "The cadential 6/4 chord is used",
+  "options": [
+   "at the very start of a piece",
+   "just before the dominant at a cadence",
+   "only in minor keys",
+   "to replace the tonic chord"
+  ],
+  "answer": 1,
+  "explanation": "The cadential 6/4 (Ic) leads into the dominant at a perfect cadence.",
+  "group": 7
+ },
+ {
+  "id": "mus-105",
+  "topic": "Kinds of Motion",
+  "question": "In oblique motion, how many of the two parts move?",
+  "options": [
+   "None",
+   "Two",
+   "Three",
+   "One"
+  ],
+  "answer": 3,
+  "explanation": "In oblique motion one part moves up or down while the other remains on the same pitch, so only one of the two parts moves.",
+  "group": 7
+ },
+ {
+  "id": "mus-114",
+  "topic": "Cadences",
+  "question": "An interrupted cadence in a minor key is formed by the chords",
+  "options": [
+   "V - VI",
+   "V - i",
+   "iv - i",
+   "i - V"
+  ],
+  "answer": 0,
+  "explanation": "In minor, the interrupted cadence moves V to VI.",
+  "group": 7
+ },
+ {
+  "id": "mus-120",
+  "topic": "Cadences",
+  "question": "Which pair of chords forms an imperfect cadence?",
+  "options": [
+   "IV - I",
+   "V - I",
+   "IV - V",
+   "V - vi"
+  ],
+  "answer": 2,
+  "explanation": "IV-V ends on the dominant, making it an imperfect cadence.",
+  "group": 7
+ },
+ {
+  "id": "mus-123",
+  "topic": "Non-Harmonic Tones",
+  "question": "An appoggiatura is a note that",
+  "options": [
+   "passes between two chord notes",
+   "leans on a chord note and resolves by step",
+   "is repeated after its chord",
+   "is held over from the previous chord"
+  ],
+  "answer": 1,
+  "explanation": "An appoggiatura is an accented leaning note that resolves by step to a chord note.",
+  "group": 7
+ },
+ {
+  "id": "mus-132",
+  "topic": "Modulation",
+  "question": "A chord that belongs to both the old and the new key and links them is called a",
+  "options": [
+   "passing chord",
+   "dominant chord",
+   "pivot chord",
+   "pedal chord"
+  ],
+  "answer": 2,
+  "explanation": "A pivot chord is common to both keys and smooths the modulation.",
+  "group": 7
+ },
+ {
+  "id": "mus-148",
+  "topic": "Elementary Composition",
+  "question": "A consequent phrase usually ends with a",
+  "options": [
+   "interrupted cadence",
+   "imperfect cadence",
+   "perfect cadence",
+   "half cadence"
+  ],
+  "answer": 2,
+  "explanation": "The consequent phrase closes the period, usually with a perfect cadence.",
+  "group": 7
+ },
+ {
+  "id": "mus-157",
+  "topic": "Nigerian Folksongs",
+  "question": "Folksongs are usually passed on by",
+  "options": [
+   "school textbooks only",
+   "written scores in libraries",
+   "radio broadcasts only",
+   "oral tradition from one generation to the next"
+  ],
+  "answer": 3,
+  "explanation": "Folksongs are transmitted orally and learned by ear.",
+  "group": 7
+ },
+ {
+  "id": "mus-gen-064",
+  "topic": "Nigerian Folksongs",
+  "question": "Which of the following best explains why folksongs vary from one Nigerian community to another?",
+  "options": [
+   "Each community sings in its own language and reflects its own life",
+   "All folksongs are composed by one musician",
+   "Folksongs are forbidden outside their village",
+   "Folksongs are all written in London"
+  ],
+  "answer": 0,
+  "explanation": "Folksongs grow out of a community’s language, history, work and beliefs, so each community’s songs are different.",
+  "group": 7
+ },
+ {
+  "id": "mus-166",
+  "topic": "Nigerian Traditional Music and Arts",
+  "question": "The Ojude Oba festival is celebrated by the Ijebu people at",
+  "options": [
+   "Ijebu-Ode",
+   "Lagos",
+   "Ibadan",
+   "Abeokuta"
+  ],
+  "answer": 0,
+  "explanation": "Ojude Oba is the Ijebu festival of homage to the Awujale at Ijebu-Ode.",
+  "group": 7
+ },
+ {
+  "id": "mus-169",
+  "topic": "Nigerian Traditional Music and Arts",
+  "question": "The Eyo masquerade is traditionally dressed in",
+  "options": [
+   "green hunter outfits",
+   "red warrior costumes",
+   "black raffia costumes",
+   "white flowing robes"
+  ],
+  "answer": 3,
+  "explanation": "Eyo masquerades wear white agbada and a wide-brimmed hat.",
+  "group": 7
+ },
+ {
+  "id": "mus-175",
+  "topic": "Nigerian Traditional Musical Instruments",
+  "question": "The sekere makes its sound by",
+  "options": [
+   "vibrating a stretched skin",
+   "shaking its own beaded body",
+   "vibrating a string",
+   "blowing air through it"
+  ],
+  "answer": 1,
+  "explanation": "The sekere sounds when its beaded net shakes against the gourd; because the sound comes from its own body, it is an idiophone.",
+  "group": 7
+ },
+ {
+  "id": "mus-184",
+  "topic": "African Traditional Musicians",
+  "question": "Mike Ejeagha's song 'Ka Esi Le Onye Isi Oche' became widely known as",
+  "options": [
+   "'Sweet Mother'",
+   "'Joromi'",
+   "'Gwo Gwo Gwo Ngwo'",
+   "'Zombie'"
+  ],
+  "answer": 2,
+  "explanation": "Ejeagha's folk song 'Ka Esi Le Onye Isi Oche' went viral as 'Gwo Gwo Gwo Ngwo'.",
+  "group": 7
+ },
+ {
+  "id": "mus-193",
+  "topic": "Evolution and Development of African Popular Music",
+  "question": "E. T. Mensah was a Ghanaian musician known as the",
+  "options": [
+   "King of Fuji",
+   "King of Afrobeat",
+   "King of Juju",
+   "King of Highlife"
+  ],
+  "answer": 3,
+  "explanation": "E. T. Mensah led the Tempos band and was called the King of Highlife.",
+  "group": 7
+ },
+ {
+  "id": "mus-202",
+  "topic": "African Popular Musicians",
+  "question": "Fela Anikulapo Kuti performed with the band called",
+  "options": [
+   "Africa 70",
+   "The Tempos",
+   "The Blue Spots",
+   "Inter-Reformers"
+  ],
+  "answer": 0,
+  "explanation": "Fela's band was Africa 70 (later Egypt 80).",
+  "group": 7
+ },
+ {
+  "id": "mus-218",
+  "topic": "African Art Musicians",
+  "question": "Sam Akpabot wrote the book",
+  "options": [
+   "'Foundation of Nigerian Traditional Music'",
+   "'The Music of Africa'",
+   "'African Suite'",
+   "'Yen Ara Asase Ni'"
+  ],
+  "answer": 0,
+  "explanation": "Sam Akpabot's 'Foundation of Nigerian Traditional Music' is a standard text on the subject.",
+  "group": 7
+ },
+ {
+  "id": "mus-227",
+  "topic": "Historical Development of Western Music Styles",
+  "question": "Romantic-period music is characterised by",
+  "options": [
+   "strict monophony",
+   "strong emotion and expression",
+   "only church chant",
+   "electronic instruments"
+  ],
+  "answer": 1,
+  "explanation": "Romantic composers valued emotion, individuality and expression.",
+  "group": 7
+ },
+ {
+  "id": "mus-gen-080",
+  "topic": "Historical Development of Western Music Styles",
+  "question": "Which of the following is a characteristic of Baroque music?",
+  "options": [
+   "use of the basso continuo and ornamentation",
+   "use of the twelve-tone system",
+   "absence of harmony",
+   "use of electronic instruments"
+  ],
+  "answer": 0,
+  "explanation": "Baroque music is built on the basso continuo (a bass line with improvised harmony) and is rich in ornamentation.",
+  "group": 7
+ },
+ {
+  "id": "mus-236",
+  "topic": "Western Composers",
+  "question": "The Romantic composer Frederic Chopin composed almost entirely for which instrument?",
+  "options": [
+   "violin",
+   "organ",
+   "piano",
+   "trumpet"
+  ],
+  "answer": 2,
+  "explanation": "Chopin wrote almost entirely for the piano.",
+  "group": 7
+ },
+ {
+  "id": "mus-239",
+  "topic": "Western Composers",
+  "question": "Pyotr Ilyich Tchaikovsky was a Russian Romantic composer best known for his",
+  "options": [
+   "operas in Italian",
+   "ballets, including 'Swan Lake'",
+   "Gregorian chant",
+   "jazz works"
+  ],
+  "answer": 1,
+  "explanation": "Tchaikovsky's ballets 'Swan Lake' and 'The Nutcracker' are world famous.",
+  "group": 7
+ },
+ {
+  "id": "mus-244",
+  "topic": "Music Forms and Media",
+  "question": "A suite is a collection of",
+  "options": [
+   "operas in one evening",
+   "songs without words",
+   "dance movements in the same key",
+   "symphonies in one concert"
+  ],
+  "answer": 2,
+  "explanation": "A Baroque suite groups dance movements, such as allemande and courante, in one key.",
+  "group": 7
+ },
+ {
+  "id": "mus-253",
+  "topic": "Black Musicians in the Diaspora",
+  "question": "Duke Ellington was an American jazz",
+  "options": [
+   "bandleader and composer",
+   "reggae singer",
+   "rock guitarist",
+   "opera singer"
+  ],
+  "answer": 0,
+  "explanation": "Duke Ellington led his famous jazz orchestra for over 50 years.",
+  "group": 7
+ },
+ {
+  "id": "mus-262",
+  "topic": "Musical Forms and Genres",
+  "question": "The blues is usually built on a",
+  "options": [
+   "4-bar chord pattern",
+   "12-bar chord pattern",
+   "32-bar chord pattern",
+   "8-bar chord pattern"
+  ],
+  "answer": 1,
+  "explanation": "The standard blues follows a 12-bar chord progression.",
+  "group": 7
+ },
+ {
+  "id": "mus-gen-096",
+  "topic": "Musical Forms and Genres",
+  "question": "A march is a musical form characterised by",
+  "options": [
+   "a steady, regular beat for walking",
+   "a slow, free rhythm",
+   "improvised solos",
+   "unmetered chant"
+  ],
+  "answer": 0,
+  "explanation": "A march has a strong, regular duple beat that keeps soldiers or processions stepping in time.",
+  "group": 7
+ },
+ {
+  "id": "mus-271",
+  "topic": "Nigerian Nationalism in Music",
+  "question": "The words of Nigeria's first national anthem, 'Nigeria We Hail Thee', were written by",
+  "options": [
+   "Benedict Odiase",
+   "Frances Benda",
+   "Lillian Jean Williams",
+   "John Ilechukwu"
+  ],
+  "answer": 2,
+  "explanation": "Lillian Jean Williams, a British expatriate, wrote the words of 'Nigeria We Hail Thee'.",
   "group": 7
  }
 ]
