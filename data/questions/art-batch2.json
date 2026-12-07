@@ -42,20 +42,6 @@
   "group": 1
  },
  {
-  "id": "art-004",
-  "topic": "Classification of Art",
-  "question": "Of the four options below, which one is produced mainly for a practical purpose?",
-  "options": [
-   "Oil painting",
-   "Portrait sculpture",
-   "Textile design",
-   "Mural painting"
-  ],
-  "answer": 2,
-  "explanation": "Textile design is an applied art because the fabric produced serves a practical use as well as being decorative.",
-  "group": 1
- },
- {
   "id": "art-005",
   "topic": "Elements and Principles of Design",
   "question": "Which element of design is essential in drawing contour lines?",
@@ -95,6 +81,20 @@
   ],
   "answer": 0,
   "explanation": "In the RYB color model, used in traditional art, Red, Yellow, and Blue are the primary colors. They can’t be made by mixing other colors, but can be combined to create all other colors on the wheel.",
+  "group": 1
+ },
+ {
+  "id": "artgen-039",
+  "topic": "Elements and Principles of Design",
+  "question": "The distance between, around and within objects in a work of art is called",
+  "options": [
+   "space",
+   "balance",
+   "rhythm",
+   "unity"
+  ],
+  "answer": 0,
+  "explanation": "Space is the element of design dealing with the areas around, between and within objects, including positive space (occupied) and negative space (empty).",
   "group": 1
  },
  {
@@ -182,6 +182,34 @@
   "group": 1
  },
  {
+  "id": "artgen-043",
+  "topic": "Historical Dimensions of Art",
+  "question": "The Lascaux cave paintings are located in",
+  "options": [
+   "Spain",
+   "France",
+   "Italy",
+   "Egypt"
+  ],
+  "answer": 1,
+  "explanation": "The Lascaux caves in France contain famous prehistoric paintings of animals, made about 17,000 years ago.",
+  "group": 1
+ },
+ {
+  "id": "artgen-044",
+  "topic": "Historical Dimensions of Art",
+  "question": "Egyptian art was mainly created to serve",
+  "options": [
+   "trade",
+   "religion and the afterlife",
+   "entertainment",
+   "sport"
+  ],
+  "answer": 1,
+  "explanation": "Egyptian art served religious purposes and beliefs about the afterlife: tomb paintings, statues and pyramids were made to serve the dead and honour the gods.",
+  "group": 1
+ },
+ {
   "id": "art-014",
   "topic": "Traditional African Art",
   "question": "The Mossi people, known for their masks and figures, live mainly in",
@@ -263,6 +291,20 @@
   ],
   "answer": 0,
   "explanation": "The Jukun live mainly in Taraba State, where their masks and other art forms are found.",
+  "group": 1
+ },
+ {
+  "id": "artgen-057",
+  "topic": "Traditional Nigerian Art",
+  "question": "The Yoruba Gelede tradition is performed mainly to honour",
+  "options": [
+   "warriors",
+   "the 'Mothers' (powerful female ancestors)",
+   "kings only",
+   "children"
+  ],
+  "answer": 1,
+  "explanation": "Gelede honours the 'Mothers' — powerful female ancestors and witches — whose powers are acknowledged and appeased through mask, dance and song.",
   "group": 1
  },
  {
@@ -350,6 +392,20 @@
   "group": 1
  },
  {
+  "id": "artgen-063",
+  "topic": "Development in Contemporary Nigerian Arts and Artists",
+  "question": "Uche Okeke is best known for his contribution to",
+  "options": [
+   "the Zaria Art Society and the natural synthesis movement",
+   "the Benin Bronzes",
+   "Nok terracotta",
+   "Gelede masks"
+  ],
+  "answer": 0,
+  "explanation": "Uche Okeke was a founder of the Zaria Art Society and the leading theorist of 'natural synthesis', combining Igbo uli designs with modern art.",
+  "group": 1
+ },
+ {
   "id": "art-026",
   "topic": "Artistic Skills, Techniques and Processes",
   "question": "Which of the following is a subtractive sculptural process?",
@@ -389,6 +445,20 @@
   ],
   "answer": 1,
   "explanation": "Sculpture is three-dimensional, with height, width and depth, and can be viewed from all sides.",
+  "group": 1
+ },
+ {
+  "id": "artgen-070",
+  "topic": "Artistic Skills, Techniques and Processes",
+  "question": "In drawing, hatching is a technique used to",
+  "options": [
+   "mix colours",
+   "create shading with parallel lines",
+   "erase mistakes",
+   "stretch canvas"
+  ],
+  "answer": 1,
+  "explanation": "Hatching creates tone and shading with sets of parallel lines; closer lines give darker tones. Cross-hatching uses intersecting sets of lines.",
   "group": 1
  },
  {
@@ -462,20 +532,6 @@
   "group": 1
  },
  {
-  "id": "art-034",
-  "topic": "Art Appreciation",
-  "question": "Art appreciation in the Nigerian environment includes noticing",
-  "options": [
-   "both natural wonders and man-made works",
-   "only paintings in galleries",
-   "only imported artworks",
-   "only ancient objects"
-  ],
-  "answer": 0,
-  "explanation": "Art appreciation covers both natural wonders such as Zuma Rock and man-made works such as architecture.",
-  "group": 1
- },
- {
   "id": "art-035",
   "topic": "Meaning and Functions of Art in Society",
   "question": "Art preserves culture by",
@@ -490,34 +546,6 @@
   "group": 1
  },
  {
-  "id": "art-036",
-  "topic": "Meaning and Functions of Art in Society",
-  "question": "In the print media, art is used for",
-  "options": [
-   "making paper",
-   "illustrations and layout that aid reading",
-   "delivering newspapers",
-   "printing money"
-  ],
-  "answer": 1,
-  "explanation": "Illustrations, photographs and layout design make newspapers and books attractive and easier to read.",
-  "group": 1
- },
- {
-  "id": "art-037",
-  "topic": "Meaning and Functions of Art in Society",
-  "question": "Art used on banknotes and stamps serves a",
-  "options": [
-   "political and economic function",
-   "religious function",
-   "therapeutic function",
-   "recreational function"
-  ],
-  "answer": 0,
-  "explanation": "Banknotes and stamps carry national symbols and images, serving political identity and economic use.",
-  "group": 1
- },
- {
   "id": "art-038",
   "topic": "Art Entrepreneurship",
   "question": "In a museum, whose job is it to look after the collection?",
@@ -529,34 +557,6 @@
   ],
   "answer": 0,
   "explanation": "A curator cares for a museum or gallery collection and organises its exhibitions.",
-  "group": 1
- },
- {
-  "id": "art-039",
-  "topic": "Art Entrepreneurship",
-  "question": "After art school, a graduate might earn a living by doing what?",
-  "options": [
-   "farming",
-   "fishing",
-   "mining",
-   "teaching art in schools"
-  ],
-  "answer": 3,
-  "explanation": "Art graduates can work as art teachers in schools and colleges.",
-  "group": 1
- },
- {
-  "id": "art-040",
-  "topic": "Art Entrepreneurship",
-  "question": "A photographer can specialise in",
-  "options": [
-   "cooking",
-   "farming",
-   "portraits, events or journalism",
-   "building"
-  ],
-  "answer": 2,
-  "explanation": "Photographers can specialise in portraits, weddings and events, or photojournalism.",
   "group": 1
  },
  {
@@ -742,6 +742,34 @@
   "group": 2
  },
  {
+  "id": "artgen-045",
+  "topic": "Historical Dimensions of Art",
+  "question": "The Parthenon is a famous example of",
+  "options": [
+   "Roman architecture",
+   "Greek architecture",
+   "Egyptian architecture",
+   "Gothic architecture"
+  ],
+  "answer": 1,
+  "explanation": "The Parthenon, built in Athens in the 5th century BC, is the finest example of classical Greek temple architecture.",
+  "group": 2
+ },
+ {
+  "id": "artgen-046",
+  "topic": "Historical Dimensions of Art",
+  "question": "Roman portrait sculpture is noted for its",
+  "options": [
+   "idealisation",
+   "realism",
+   "abstraction",
+   "miniature size"
+  ],
+  "answer": 1,
+  "explanation": "Roman portrait sculpture is noted for its realism, showing the sitter's actual features including age and character, unlike the idealised Greek portraits.",
+  "group": 2
+ },
+ {
   "id": "art-054",
   "topic": "Traditional African Art",
   "question": "Fon art, including appliquéd banners, is associated with",
@@ -823,6 +851,20 @@
   ],
   "answer": 1,
   "explanation": "Akwanshi are stone monoliths carved by the Ekoi (Ejagham) people of Cross River State.",
+  "group": 2
+ },
+ {
+  "id": "artgen-058",
+  "topic": "Traditional Nigerian Art",
+  "question": "Which of the following materials is used in traditional Nigerian pottery?",
+  "options": [
+   "Bronze",
+   "Clay",
+   "Glass",
+   "Steel"
+  ],
+  "answer": 1,
+  "explanation": "Traditional Nigerian pottery is made from clay, shaped by hand or on a slow wheel, dried and fired; famous centres include Ilorin and Abuja (Gwari pottery).",
   "group": 2
  },
  {
@@ -910,6 +952,20 @@
   "group": 2
  },
  {
+  "id": "artgen-064",
+  "topic": "Development in Contemporary Nigerian Arts and Artists",
+  "question": "Yusuf Grillo is a Nigerian artist famous for his",
+  "options": [
+   "bronze sculptures",
+   "stained glass and paintings in blue tones",
+   "terracotta heads",
+   "wood carvings"
+  ],
+  "answer": 1,
+  "explanation": "Yusuf Grillo is celebrated for his paintings and stained-glass work, often in his signature blues, and for his teaching at Yaba College of Technology.",
+  "group": 2
+ },
+ {
   "id": "art-066",
   "topic": "Artistic Skills, Techniques and Processes",
   "question": "Which technique is most suitable for creating texture in a drawing?",
@@ -949,6 +1005,20 @@
   ],
   "answer": 3,
   "explanation": "The horizon line is drawn at the viewer's eye level and carries the vanishing points.",
+  "group": 2
+ },
+ {
+  "id": "artgen-071",
+  "topic": "Artistic Skills, Techniques and Processes",
+  "question": "The subtractive method in sculpture involves",
+  "options": [
+   "adding clay to build a form",
+   "removing material from a block",
+   "pouring molten metal",
+   "joining separate pieces"
+  ],
+  "answer": 1,
+  "explanation": "Subtractive sculpture, such as stone or wood carving, removes material from a block to reveal the form; modelling is additive.",
   "group": 2
  },
  {
@@ -1022,20 +1092,6 @@
   "group": 2
  },
  {
-  "id": "art-074",
-  "topic": "Art Appreciation",
-  "question": "The warm springs at Ikogosi are unusual because",
-  "options": [
-   "they are the hottest in the world",
-   "warm and cold springs flow side by side",
-   "they flow only at night",
-   "they are man-made"
-  ],
-  "answer": 1,
-  "explanation": "At Ikogosi, a warm spring and a cold spring flow side by side and meet without mixing their temperatures.",
-  "group": 2
- },
- {
   "id": "art-075",
   "topic": "Meaning and Functions of Art in Society",
   "question": "A political function of art is to",
@@ -1047,34 +1103,6 @@
   ],
   "answer": 3,
   "explanation": "Political art communicates ideas, honours leaders and records political events.",
-  "group": 2
- },
- {
-  "id": "art-076",
-  "topic": "Meaning and Functions of Art in Society",
-  "question": "In electronic media, art is used in",
-  "options": [
-   "repairing radios",
-   "building transmitters",
-   "television graphics and programme design",
-   "selling airtime"
-  ],
-  "answer": 2,
-  "explanation": "Television and digital media use graphics, animation and design to present programmes.",
-  "group": 2
- },
- {
-  "id": "art-077",
-  "topic": "Meaning and Functions of Art in Society",
-  "question": "Cultural festivals show the function of art in",
-  "options": [
-   "destroying culture",
-   "preserving tradition",
-   "stopping trade",
-   "closing schools"
-  ],
-  "answer": 1,
-  "explanation": "Festivals use music, dance, costume and decoration to preserve and celebrate tradition.",
   "group": 2
  },
  {
@@ -1092,32 +1120,18 @@
   "group": 2
  },
  {
-  "id": "art-079",
-  "topic": "Art Entrepreneurship",
-  "question": "What do we call turning art skills into a business that earns income?",
+  "id": "art-004",
+  "topic": "Classification of Art",
+  "question": "Of the four options below, which one is produced mainly for a practical purpose?",
   "options": [
-   "using art skills to create income and run a business",
-   "giving art away free",
-   "stopping all art production",
-   "copying other artists"
+   "Oil painting",
+   "Portrait sculpture",
+   "Textile design",
+   "Mural painting"
   ],
-  "answer": 0,
-  "explanation": "Art entrepreneurship is turning art skills into a business that earns income.",
-  "group": 2
- },
- {
-  "id": "art-080",
-  "topic": "Art Entrepreneurship",
-  "question": "Which job involves caring for artworks in a museum?",
-  "options": [
-   "Teacher",
-   "Driver",
-   "Cook",
-   "Curator"
-  ],
-  "answer": 3,
-  "explanation": "A curator cares for the artworks in a museum collection and organises exhibitions.",
-  "group": 2
+  "answer": 2,
+  "explanation": "Textile design is an applied art because the fabric produced serves a practical use as well as being decorative.",
+  "group": 3
  },
  {
   "id": "art-081",
@@ -1288,6 +1302,34 @@
   "group": 3
  },
  {
+  "id": "artgen-047",
+  "topic": "Historical Dimensions of Art",
+  "question": "The Renaissance is described as a rebirth of interest in",
+  "options": [
+   "medieval religion",
+   "classical Greek and Roman art and learning",
+   "prehistoric cave art",
+   "African masks"
+  ],
+  "answer": 1,
+  "explanation": "The Renaissance was a revival of classical Greek and Roman art, literature and learning, marked by humanism, perspective and naturalism.",
+  "group": 3
+ },
+ {
+  "id": "artgen-048",
+  "topic": "Historical Dimensions of Art",
+  "question": "Michelangelo's famous ceiling painting is in the",
+  "options": [
+   "Louvre, Paris",
+   "Sistine Chapel, Vatican",
+   "Uffizi, Florence",
+   "National Gallery, London"
+  ],
+  "answer": 1,
+  "explanation": "Michelangelo painted the ceiling of the Sistine Chapel in the Vatican (1508-1512), including the Creation of Adam.",
+  "group": 3
+ },
+ {
   "id": "art-093",
   "topic": "Traditional African Art",
   "question": "Helmet masks worn in Poro society ceremonies are the famous work of which people?",
@@ -1369,6 +1411,20 @@
   ],
   "answer": 2,
   "explanation": "Mbari are Igbo mud houses built as shrines and decorated with modelled figures.",
+  "group": 3
+ },
+ {
+  "id": "artgen-059",
+  "topic": "Traditional Nigerian Art",
+  "question": "The Igbo Mbari houses are known for their",
+  "options": [
+   "bronze plaques",
+   "mud sculptures of deities and spirits",
+   "stone monoliths",
+   "woven mats"
+  ],
+  "answer": 1,
+  "explanation": "Mbari houses are Igbo sacred mud structures filled with modelled clay figures of deities, spirits and everyday life, built as offerings to the earth goddess Ala.",
   "group": 3
  },
  {
@@ -1456,6 +1512,20 @@
   "group": 3
  },
  {
+  "id": "artgen-065",
+  "topic": "Development in Contemporary Nigerian Arts and Artists",
+  "question": "The Osogbo school of art was founded mainly through the work of",
+  "options": [
+   "Aina Onabolu",
+   "Ulli Beier and the Mbari Mbayo workshop",
+   "Ben Enwonwu",
+   "the Zaria Art Society"
+  ],
+  "answer": 1,
+  "explanation": "The Osogbo school grew from the Mbari Mbayo workshop organised by Ulli Beier in the 1960s, producing artists such as Twins Seven Seven and Jimoh Buraimoh.",
+  "group": 3
+ },
+ {
   "id": "art-105",
   "topic": "Artistic Skills, Techniques and Processes",
   "question": "What artistic skill is required to blend colours smoothly in a painting?",
@@ -1495,6 +1565,20 @@
   ],
   "answer": 0,
   "explanation": "The foreground is the part of a picture that appears closest to the viewer.",
+  "group": 3
+ },
+ {
+  "id": "artgen-072",
+  "topic": "Artistic Skills, Techniques and Processes",
+  "question": "Which of the following is a resist-dyeing technique?",
+  "options": [
+   "Batik",
+   "Fresco",
+   "Mosaic",
+   "Collage"
+  ],
+  "answer": 0,
+  "explanation": "Batik uses hot wax as a resist: the waxed areas keep out the dye, and the wax is removed after dyeing to reveal the pattern.",
   "group": 3
  },
  {
@@ -1540,20 +1624,6 @@
   "group": 3
  },
  {
-  "id": "art-111",
-  "topic": "Tools, Materials and Equipment",
-  "question": "An artist can improvise a brush from",
-  "options": [
-   "glass",
-   "iron rods",
-   "local fibres or feathers",
-   "plastic bottles"
-  ],
-  "answer": 2,
-  "explanation": "Brushes can be improvised from local fibres, animal hair or feathers when shop-bought brushes are unavailable.",
-  "group": 3
- },
- {
   "id": "art-112",
   "topic": "Art Appreciation",
   "question": "Architecture is appreciated as art because of its",
@@ -1582,20 +1652,6 @@
   "group": 3
  },
  {
-  "id": "art-114",
-  "topic": "Art Appreciation",
-  "question": "Zuma Rock is sometimes called",
-  "options": [
-   "the Rock of Lagos",
-   "the Gateway to Abuja",
-   "the Hill of Enugu",
-   "the Stone of Kano"
-  ],
-  "answer": 2,
-  "explanation": "Zuma Rock is often called the Gateway to Abuja because it stands at the entrance to the capital from the north.",
-  "group": 3
- },
- {
   "id": "art-115",
   "topic": "Meaning and Functions of Art in Society",
   "question": "Art can serve a therapeutic purpose by",
@@ -1610,34 +1666,6 @@
   "group": 3
  },
  {
-  "id": "art-116",
-  "topic": "Meaning and Functions of Art in Society",
-  "question": "A poster advertising a health campaign uses art to",
-  "options": [
-   "decorate the wall only",
-   "hide information",
-   "increase the cost of drugs",
-   "communicate a message clearly"
-  ],
-  "answer": 3,
-  "explanation": "Posters use pictures and design to communicate a message quickly and clearly.",
-  "group": 3
- },
- {
-  "id": "art-117",
-  "topic": "Meaning and Functions of Art in Society",
-  "question": "Why does art matter to a society as a whole?",
-  "options": [
-   "is only for the rich",
-   "has no practical value",
-   "records history, expresses beliefs and beautifies life",
-   "belongs only in museums"
-  ],
-  "answer": 2,
-  "explanation": "Art records history, expresses beliefs, preserves culture and beautifies everyday life.",
-  "group": 3
- },
- {
   "id": "art-118",
   "topic": "Art Entrepreneurship",
   "question": "Who designs the shape and look of things made in factories?",
@@ -1649,34 +1677,6 @@
   ],
   "answer": 2,
   "explanation": "An industrial designer designs the form and function of manufactured products such as chairs and appliances.",
-  "group": 3
- },
- {
-  "id": "art-119",
-  "topic": "Art Entrepreneurship",
-  "question": "A person who designs the look of manufactured goods is an",
-  "options": [
-   "accountant",
-   "industrial designer",
-   "lawyer",
-   "doctor"
-  ],
-  "answer": 1,
-  "explanation": "An industrial designer designs manufactured products, combining usefulness with attractive appearance.",
-  "group": 3
- },
- {
-  "id": "art-120",
-  "topic": "Art Entrepreneurship",
-  "question": "An illustrator differs from a cartoonist because the illustrator",
-  "options": [
-   "draws to explain or decorate texts",
-   "never draws people",
-   "only uses paint",
-   "works only outdoors"
-  ],
-  "answer": 0,
-  "explanation": "An illustrator draws to explain or decorate written texts, while a cartoonist draws mainly humorous pictures.",
   "group": 3
  },
  {
@@ -1862,6 +1862,34 @@
   "group": 4
  },
  {
+  "id": "artgen-049",
+  "topic": "Historical Dimensions of Art",
+  "question": "Rococo art is characterised by",
+  "options": [
+   "dark, dramatic scenes",
+   "light, playful and ornate decoration",
+   "strict geometric forms",
+   "large, heavy sculpture"
+  ],
+  "answer": 1,
+  "explanation": "Rococo, which followed the Baroque, is light, playful and highly ornamental, with pastel colours and delicate curves.",
+  "group": 4
+ },
+ {
+  "id": "artgen-050",
+  "topic": "Historical Dimensions of Art",
+  "question": "Romanticism in art emphasised",
+  "options": [
+   "reason and order",
+   "emotion, imagination and nature",
+   "scientific accuracy",
+   "industrial progress"
+  ],
+  "answer": 1,
+  "explanation": "Romantic artists such as Delacroix and Turner emphasised emotion, imagination, drama and the power of nature over Neoclassical reason and order.",
+  "group": 4
+ },
+ {
   "id": "art-134",
   "topic": "Traditional African Art",
   "question": "The Bambara people are noted for",
@@ -1943,6 +1971,20 @@
   ],
   "answer": 3,
   "explanation": "Nok terracotta dates from around 500 BC, making it the oldest known sculpture tradition in Nigeria.",
+  "group": 4
+ },
+ {
+  "id": "artgen-060",
+  "topic": "Traditional Nigerian Art",
+  "question": "Calabash decoration in northern Nigeria is mainly done by",
+  "options": [
+   "carving and burning designs into the gourd",
+   "painting with oil colours",
+   "weaving palm fibres",
+   "casting in bronze"
+  ],
+  "answer": 0,
+  "explanation": "Northern Nigerian calabashes are decorated by carving, incising and burning (pyrography) designs into the dried gourd shell.",
   "group": 4
  },
  {
@@ -2030,6 +2072,20 @@
   "group": 4
  },
  {
+  "id": "artgen-066",
+  "topic": "Development in Contemporary Nigerian Arts and Artists",
+  "question": "El Anatsui is internationally known for his",
+  "options": [
+   "oil portraits",
+   "large-scale sculptures made from bottle caps and metal",
+   "terracotta heads",
+   "watercolour landscapes"
+  ],
+  "answer": 1,
+  "explanation": "El Anatsui, based in Nigeria, creates monumental tapestries from discarded bottle caps and aluminium, which have been exhibited worldwide.",
+  "group": 4
+ },
+ {
   "id": "art-146",
   "topic": "Artistic Skills, Techniques and Processes",
   "question": "The process of forming a sculpture by removing material is called:",
@@ -2069,6 +2125,20 @@
   ],
   "answer": 1,
   "explanation": "In aerial perspective, distant objects appear paler, bluer and less detailed because of the atmosphere.",
+  "group": 4
+ },
+ {
+  "id": "artgen-073",
+  "topic": "Artistic Skills, Techniques and Processes",
+  "question": "A collage is a work of art made by",
+  "options": [
+   "carving a block of wood",
+   "gluing different materials onto a surface",
+   "firing clay in a kiln",
+   "casting bronze"
+  ],
+  "answer": 1,
+  "explanation": "A collage is made by sticking together different materials — paper, fabric, photographs — on a surface to form a picture.",
   "group": 4
  },
  {
@@ -2142,20 +2212,6 @@
   "group": 4
  },
  {
-  "id": "art-154",
-  "topic": "Art Appreciation",
-  "question": "Appreciating art helps a person to",
-  "options": [
-   "enjoy beauty and understand culture",
-   "forget all traditions",
-   "avoid nature",
-   "stop creating art"
-  ],
-  "answer": 0,
-  "explanation": "Art appreciation deepens enjoyment of beauty and understanding of the culture behind the work.",
-  "group": 4
- },
- {
   "id": "art-155",
   "topic": "Meaning and Functions of Art in Society",
   "question": "An economic function of art is that it",
@@ -2170,34 +2226,6 @@
   "group": 4
  },
  {
-  "id": "art-156",
-  "topic": "Meaning and Functions of Art in Society",
-  "question": "Art enhances societal values by",
-  "options": [
-   "promoting good conduct and cultural pride",
-   "encouraging bad behaviour",
-   "destroying traditions",
-   "dividing communities"
-  ],
-  "answer": 0,
-  "explanation": "Art celebrates good conduct and cultural identity, strengthening shared values.",
-  "group": 4
- },
- {
-  "id": "art-157",
-  "topic": "Meaning and Functions of Art in Society",
-  "question": "Which of these is a social function of art?",
-  "options": [
-   "Painting a portrait for sale",
-   "Making a pot for cooking",
-   "Firing clay in a kiln",
-   "Decorating a community hall for a festival"
-  ],
-  "answer": 3,
-  "explanation": "Decorating a community hall for a festival brings people together and serves a social function.",
-  "group": 4
- },
- {
   "id": "art-158",
   "topic": "Art Entrepreneurship",
   "question": "A sculptor is an artist who",
@@ -2209,34 +2237,6 @@
   ],
   "answer": 3,
   "explanation": "A sculptor creates three-dimensional works in wood, stone, metal or clay.",
-  "group": 4
- },
- {
-  "id": "art-159",
-  "topic": "Art Entrepreneurship",
-  "question": "Which of these is a job in the visual arts?",
-  "options": [
-   "Surgeon",
-   "Pilot",
-   "Curator",
-   "Lawyer"
-  ],
-  "answer": 2,
-  "explanation": "A curator works with art collections in a museum or gallery.",
-  "group": 4
- },
- {
-  "id": "art-160",
-  "topic": "Art Entrepreneurship",
-  "question": "A sculptor may work with",
-  "options": [
-   "paper only",
-   "wood, stone, metal or clay",
-   "water only",
-   "cloth only"
-  ],
-  "answer": 1,
-  "explanation": "Sculptors work with wood, stone, metal, clay and other three-dimensional materials.",
   "group": 4
  },
  {
@@ -2324,6 +2324,20 @@
   "group": 5
  },
  {
+  "id": "artgen-040",
+  "topic": "Elements and Principles of Design",
+  "question": "Warm colours include",
+  "options": [
+   "blue, green and violet",
+   "red, orange and yellow",
+   "black, white and grey",
+   "brown, beige and cream"
+  ],
+  "answer": 1,
+  "explanation": "Warm colours — red, orange and yellow — are associated with heat and energy; blue, green and violet are cool colours.",
+  "group": 5
+ },
+ {
   "id": "art-167",
   "topic": "Art Terms",
   "question": "What is the term for art made from small pieces of glass or tile?",
@@ -2408,6 +2422,34 @@
   "group": 5
  },
  {
+  "id": "artgen-051",
+  "topic": "Historical Dimensions of Art",
+  "question": "Post-Impressionism is associated with artists such as",
+  "options": [
+   "Monet and Renoir",
+   "Van Gogh, Gauguin and Cezanne",
+   "Picasso and Braque",
+   "Dali and Ernst"
+  ],
+  "answer": 1,
+  "explanation": "Post-Impressionists such as Van Gogh, Gauguin and Cezanne built on Impressionism but used stronger colour, emotion and structure.",
+  "group": 5
+ },
+ {
+  "id": "artgen-052",
+  "topic": "Historical Dimensions of Art",
+  "question": "Abstract art is art that",
+  "options": [
+   "copies nature exactly",
+   "does not represent recognisable objects",
+   "tells a religious story",
+   "uses only black and white"
+  ],
+  "answer": 1,
+  "explanation": "Abstract art uses shapes, colours and lines without representing recognisable objects, as in the work of Kandinsky and Mondrian.",
+  "group": 5
+ },
+ {
   "id": "art-173",
   "topic": "Traditional African Art",
   "question": "Pyramids and decorated tombs are the great works of which ancient civilisation?",
@@ -2450,20 +2492,6 @@
   "group": 5
  },
  {
-  "id": "art-176",
-  "topic": "Traditional African Art",
-  "question": "A common feature of traditional African art is that it is",
-  "options": [
-   "made only for museums",
-   "functional and symbolic rather than purely decorative",
-   "always painted in oil",
-   "made by machines"
-  ],
-  "answer": 1,
-  "explanation": "Traditional African art was functional and symbolic, serving religious and social purposes in the community.",
-  "group": 5
- },
- {
   "id": "art-177",
   "topic": "Traditional Nigerian Art",
   "question": "Which Nigerian ethnic group is associated with the famous Nok terracotta?",
@@ -2503,6 +2531,20 @@
   ],
   "answer": 0,
   "explanation": "The Benin bronzes, including plaques and commemorative heads, were made for the Oba's court.",
+  "group": 5
+ },
+ {
+  "id": "artgen-061",
+  "topic": "Traditional Nigerian Art",
+  "question": "The Tiv people of Nigeria are known for their",
+  "options": [
+   "bronze casting",
+   "blacksmithing and weaving",
+   "ivory carving",
+   "stone sculpture"
+  ],
+  "answer": 1,
+  "explanation": "The Tiv are noted for their blacksmithing (hoes, ornaments) and weaving, including the distinctive black-and-white striped cloth (anger).",
   "group": 5
  },
  {
@@ -2590,6 +2632,20 @@
   "group": 5
  },
  {
+  "id": "artgen-067",
+  "topic": "Development in Contemporary Nigerian Arts and Artists",
+  "question": "Which of the following is a modern Nigerian art institution?",
+  "options": [
+   "The National Gallery of Art, Abuja",
+   "The Nok Museum, Jos",
+   "The Benin Museum only",
+   "The Lascaux Centre"
+  ],
+  "answer": 0,
+  "explanation": "The National Gallery of Art in Abuja is Nigeria's national art institution, collecting and exhibiting modern and contemporary Nigerian art.",
+  "group": 5
+ },
+ {
   "id": "art-186",
   "topic": "Artistic Skills, Techniques and Processes",
   "question": "The process of melting metal and pouring it into a mold is called:",
@@ -2629,6 +2685,20 @@
   ],
   "answer": 2,
   "explanation": "Foreshortening shortens the lines of an object pointing towards the viewer to suggest depth.",
+  "group": 5
+ },
+ {
+  "id": "artgen-074",
+  "topic": "Artistic Skills, Techniques and Processes",
+  "question": "In ceramics, the first firing of clay is called the",
+  "options": [
+   "glaze firing",
+   "bisque firing",
+   "reduction firing",
+   "raku firing"
+  ],
+  "answer": 1,
+  "explanation": "Bisque firing is the first firing, which hardens the clay into bisqueware so it can be glazed and fired a second time.",
   "group": 5
  },
  {
@@ -2702,20 +2772,6 @@
   "group": 5
  },
  {
-  "id": "art-194",
-  "topic": "Art Appreciation",
-  "question": "The aesthetic quality of an object refers to its",
-  "options": [
-   "weight",
-   "beauty",
-   "price",
-   "age"
-  ],
-  "answer": 1,
-  "explanation": "Aesthetic quality is about beauty: how pleasing an object is to the senses.",
-  "group": 5
- },
- {
   "id": "art-195",
   "topic": "Meaning and Functions of Art in Society",
   "question": "In Nigerian art, masks are primarily used for:",
@@ -2730,34 +2786,6 @@
   "group": 5
  },
  {
-  "id": "art-196",
-  "topic": "Meaning and Functions of Art in Society",
-  "question": "On a billboard, what job do pictures and bold lettering do?",
-  "options": [
-   "hide products",
-   "raise prices",
-   "attract attention and sell products",
-   "confuse buyers"
-  ],
-  "answer": 2,
-  "explanation": "Advertising art attracts the eye and persuades people to buy products.",
-  "group": 5
- },
- {
-  "id": "art-197",
-  "topic": "Meaning and Functions of Art in Society",
-  "question": "Religious art includes",
-  "options": [
-   "market stalls",
-   "church paintings, mosque decoration and shrine objects",
-   "football jerseys",
-   "school uniforms"
-  ],
-  "answer": 1,
-  "explanation": "Religious art serves worship: church paintings, mosque decoration and shrine objects are examples.",
-  "group": 5
- },
- {
   "id": "art-198",
   "topic": "Art Entrepreneurship",
   "question": "A photographer earns a living by",
@@ -2769,34 +2797,6 @@
   ],
   "answer": 0,
   "explanation": "A photographer takes photographs for clients at events, for portraits or for publication.",
-  "group": 5
- },
- {
-  "id": "art-199",
-  "topic": "Art Entrepreneurship",
-  "question": "A textile designer may work in",
-  "options": [
-   "a hospital",
-   "a law court",
-   "a police station",
-   "a fashion or fabric company"
-  ],
-  "answer": 3,
-  "explanation": "Textile designers work for fashion houses, fabric manufacturers and interior design firms.",
-  "group": 5
- },
- {
-  "id": "art-200",
-  "topic": "Art Entrepreneurship",
-  "question": "Art graduates can find work as",
-  "options": [
-   "pilots",
-   "art teachers",
-   "surgeons",
-   "lawyers"
-  ],
-  "answer": 2,
-  "explanation": "Art graduates can work as art teachers in schools, colleges and art centres.",
   "group": 5
  },
  {
@@ -2884,6 +2884,20 @@
   "group": 6
  },
  {
+  "id": "artgen-041",
+  "topic": "Elements and Principles of Design",
+  "question": "The principle of proportion in art deals with",
+  "options": [
+   "the brightness of colours",
+   "the size relationship between parts of a work",
+   "the repetition of shapes",
+   "the roughness of a surface"
+  ],
+  "answer": 1,
+  "explanation": "Proportion concerns the size relationships between the parts of a work and between each part and the whole, as in the proportions of the human figure.",
+  "group": 6
+ },
+ {
   "id": "art-207",
   "topic": "Art Terms",
   "question": "What is the term for artwork that uses letters or words as main element?",
@@ -2965,6 +2979,34 @@
   ],
   "answer": 2,
   "explanation": "The Fauves, led by Henri Matisse, used bold, unnatural colour straight from the tube.",
+  "group": 6
+ },
+ {
+  "id": "artgen-053",
+  "topic": "Historical Dimensions of Art",
+  "question": "Pop Art drew its subjects mainly from",
+  "options": [
+   "classical mythology",
+   "popular culture and advertising",
+   "religious stories",
+   "prehistoric caves"
+  ],
+  "answer": 1,
+  "explanation": "Pop Art, led by artists such as Andy Warhol, took its imagery from popular culture, advertising, comics and consumer goods.",
+  "group": 6
+ },
+ {
+  "id": "artgen-054",
+  "topic": "Historical Dimensions of Art",
+  "question": "The Nok terracotta sculptures date from about",
+  "options": [
+   "1000 BC to AD 500",
+   "AD 1500 to 1800",
+   "AD 1900 to 1950",
+   "3000 BC to 2500 BC"
+  ],
+  "answer": 0,
+  "explanation": "Nok terracotta sculpture flourished from about 1000 BC to AD 500 in what is now northern Nigeria.",
   "group": 6
  },
  {
@@ -3150,6 +3192,20 @@
   "group": 6
  },
  {
+  "id": "artgen-068",
+  "topic": "Development in Contemporary Nigerian Arts and Artists",
+  "question": "The Mbari Club in Ibadan was important because it",
+  "options": [
+   "trained bronze casters",
+   "brought together writers and artists in the 1960s",
+   "built the first museum in Nigeria",
+   "organised Durbar festivals"
+  ],
+  "answer": 1,
+  "explanation": "The Mbari Club in Ibadan (1961) was a meeting place for writers and artists such as Wole Soyinka, Chinua Achebe and Uche Okeke, central to modern Nigerian culture.",
+  "group": 6
+ },
+ {
   "id": "art-226",
   "topic": "Artistic Skills, Techniques and Processes",
   "question": "What kind of sculpture is created by assembling different found objects?",
@@ -3189,6 +3245,20 @@
   ],
   "answer": 3,
   "explanation": "An optical illusion tricks the eye, making the viewer see size, shape or depth that is not really there.",
+  "group": 6
+ },
+ {
+  "id": "artgen-075",
+  "topic": "Artistic Skills, Techniques and Processes",
+  "question": "The main purpose of a sketch in art is to",
+  "options": [
+   "produce the final work",
+   "quickly record an idea or study a subject",
+   "frame a painting",
+   "sell the work"
+  ],
+  "answer": 1,
+  "explanation": "A sketch is a quick, preliminary drawing used to record an idea, study a subject or plan a finished work.",
   "group": 6
  },
  {
@@ -3262,20 +3332,6 @@
   "group": 6
  },
  {
-  "id": "art-234",
-  "topic": "Art Appreciation",
-  "question": "A landscape painting is appreciated mainly for its",
-  "options": [
-   "size",
-   "frame",
-   "beauty and feeling",
-   "signature"
-  ],
-  "answer": 2,
-  "explanation": "A landscape is appreciated for the beauty of the scene and the feeling it arouses.",
-  "group": 6
- },
- {
   "id": "art-235",
   "topic": "Meaning and Functions of Art in Society",
   "question": "One religious function of art is",
@@ -3290,34 +3346,6 @@
   "group": 6
  },
  {
-  "id": "art-236",
-  "topic": "Meaning and Functions of Art in Society",
-  "question": "Art in education helps learners to",
-  "options": [
-   "sleep in class",
-   "avoid reading",
-   "forget lessons",
-   "understand ideas through pictures and models"
-  ],
-  "answer": 3,
-  "explanation": "Pictures, diagrams and models in teaching materials help learners grasp ideas.",
-  "group": 6
- },
- {
-  "id": "art-237",
-  "topic": "Meaning and Functions of Art in Society",
-  "question": "Which function of art is shown when a sculptor makes a statue to honour a hero?",
-  "options": [
-   "Religious",
-   "Economic",
-   "Social",
-   "Therapeutic"
-  ],
-  "answer": 2,
-  "explanation": "A statue honouring a hero serves a social function, preserving memory and inspiring the community.",
-  "group": 6
- },
- {
   "id": "art-238",
   "topic": "Art Entrepreneurship",
   "question": "Which of the following careers is closely associated with applied arts?",
@@ -3329,34 +3357,6 @@
   ],
   "answer": 2,
   "explanation": "Applied arts add artistic design to everyday, useful objects. A fashion designer is an applied artist because they create clothing that is both creative and practical.",
-  "group": 6
- },
- {
-  "id": "art-239",
-  "topic": "Art Entrepreneurship",
-  "question": "A cartoonist creates",
-  "options": [
-   "houses",
-   "humorous drawings for newspapers and books",
-   "clothes",
-   "furniture"
-  ],
-  "answer": 1,
-  "explanation": "A cartoonist draws humorous or satirical pictures for newspapers, magazines and books.",
-  "group": 6
- },
- {
-  "id": "art-240",
-  "topic": "Art Entrepreneurship",
-  "question": "An artist who sells paintings in a gallery is practising",
-  "options": [
-   "art entrepreneurship",
-   "farming",
-   "teaching",
-   "medicine"
-  ],
-  "answer": 0,
-  "explanation": "Selling artwork through a gallery turns art skill into income, which is art entrepreneurship.",
   "group": 6
  },
  {
@@ -3444,6 +3444,20 @@
   "group": 7
  },
  {
+  "id": "artgen-042",
+  "topic": "Elements and Principles of Design",
+  "question": "Texture in art refers to",
+  "options": [
+   "the colour of a surface",
+   "how a surface feels or appears to feel",
+   "the size of a work",
+   "the balance of a composition"
+  ],
+  "answer": 1,
+  "explanation": "Texture is the surface quality of a work — how it feels (actual texture) or how it appears to feel (visual texture), such as rough, smooth or grainy.",
+  "group": 7
+ },
+ {
   "id": "art-247",
   "topic": "Art Terms",
   "question": "What is the art term for a preliminary sketch or plan?",
@@ -3525,6 +3539,34 @@
   ],
   "answer": 3,
   "explanation": "Italian Futurists glorified speed, technology, industry and the energy of the modern city.",
+  "group": 7
+ },
+ {
+  "id": "artgen-055",
+  "topic": "Historical Dimensions of Art",
+  "question": "The Ife art tradition flourished mainly in the",
+  "options": [
+   "9th century",
+   "12th to 15th centuries",
+   "18th century",
+   "20th century"
+  ],
+  "answer": 1,
+  "explanation": "Ife art, famous for its naturalistic bronze and terracotta heads, flourished between the 12th and 15th centuries.",
+  "group": 7
+ },
+ {
+  "id": "artgen-056",
+  "topic": "Historical Dimensions of Art",
+  "question": "The Benin Kingdom reached the height of its artistic production in the",
+  "options": [
+   "10th century",
+   "16th to 17th centuries",
+   "19th century",
+   "20th century"
+  ],
+  "answer": 1,
+  "explanation": "Benin bronze plaque and head production peaked in the 16th and 17th centuries under the Obas, before the 1897 British expedition.",
   "group": 7
  },
  {
@@ -3612,6 +3654,20 @@
   "group": 7
  },
  {
+  "id": "artgen-062",
+  "topic": "Traditional Nigerian Art",
+  "question": "Which of the following is a traditional Nigerian musical instrument?",
+  "options": [
+   "Talking drum (gangan)",
+   "Piano",
+   "Violin",
+   "Trumpet"
+  ],
+  "answer": 0,
+  "explanation": "The talking drum (gangan) is a Yoruba hourglass drum whose pitch is varied by squeezing its cords; the piano, violin and trumpet are Western instruments.",
+  "group": 7
+ },
+ {
   "id": "art-259",
   "topic": "Nigerian Crafts",
   "question": "Which craft involves carving and hollowing wood to create utensils or sculptures?",
@@ -3651,20 +3707,6 @@
   ],
   "answer": 0,
   "explanation": "Wood carving is a noted craft among the Yoruba, for example at Osogbo, and among the Igbo.",
-  "group": 7
- },
- {
-  "id": "art-262",
-  "topic": "Nigerian Crafts",
-  "question": "Aso-oke is a hand-woven cloth of the",
-  "options": [
-   "Igbo",
-   "Hausa",
-   "Edo",
-   "Yoruba"
-  ],
-  "answer": 3,
-  "explanation": "Aso-oke is the strip-woven cloth of the Yoruba, worn for ceremonies.",
   "group": 7
  },
  {
@@ -3710,6 +3752,20 @@
   "group": 7
  },
  {
+  "id": "artgen-069",
+  "topic": "Development in Contemporary Nigerian Arts and Artists",
+  "question": "Contemporary Nigerian art is best described as art that",
+  "options": [
+   "copies only traditional forms",
+   "combines indigenous traditions with modern techniques and themes",
+   "rejects all foreign influence",
+   "is made only with local materials"
+  ],
+  "answer": 1,
+  "explanation": "Contemporary Nigerian art blends indigenous traditions, materials and motifs with modern techniques, styles and themes, as seen in the natural synthesis movement.",
+  "group": 7
+ },
+ {
   "id": "art-266",
   "topic": "Artistic Skills, Techniques and Processes",
   "question": "Which type of sculpture projects from a flat background but remains attached to it?",
@@ -3749,6 +3805,20 @@
   ],
   "answer": 0,
   "explanation": "The picture plane is the imaginary transparent surface between the viewer and the scene.",
+  "group": 7
+ },
+ {
+  "id": "artgen-076",
+  "topic": "Artistic Skills, Techniques and Processes",
+  "question": "Which of the following tools is used for carving wood?",
+  "options": [
+   "A chisel",
+   "A brush",
+   "A palette knife",
+   "A kiln"
+  ],
+  "answer": 0,
+  "explanation": "A chisel is used to cut and shape wood (and stone) in carving; a brush applies paint, a palette knife mixes paint and a kiln fires clay.",
   "group": 7
  },
  {
@@ -3822,20 +3892,6 @@
   "group": 7
  },
  {
-  "id": "art-274",
-  "topic": "Art Appreciation",
-  "question": "Which of the following is a man-made aesthetic object?",
-  "options": [
-   "A waterfall",
-   "A mountain",
-   "A river",
-   "A cathedral"
-  ],
-  "answer": 3,
-  "explanation": "A cathedral is built by people and admired as architecture, unlike waterfalls, mountains and rivers.",
-  "group": 7
- },
- {
   "id": "art-275",
   "topic": "Meaning and Functions of Art in Society",
   "question": "How does art help people in a community to come together?",
@@ -3850,34 +3906,6 @@
   "group": 7
  },
  {
-  "id": "art-276",
-  "topic": "Meaning and Functions of Art in Society",
-  "question": "Art provides recreation through",
-  "options": [
-   "music, drama and visual entertainment",
-   "farming and trading",
-   "sleeping and resting",
-   "cooking and cleaning"
-  ],
-  "answer": 0,
-  "explanation": "Music, drama, film and visual art entertain people in their leisure time.",
-  "group": 7
- },
- {
-  "id": "art-277",
-  "topic": "Meaning and Functions of Art in Society",
-  "question": "The use of art to heal or comfort the mind is its",
-  "options": [
-   "political function",
-   "economic function",
-   "religious function",
-   "therapeutic function"
-  ],
-  "answer": 3,
-  "explanation": "Art used for healing and comfort, as in art therapy, serves a therapeutic function.",
-  "group": 7
- },
- {
   "id": "art-278",
   "topic": "Art Entrepreneurship",
   "question": "Who earns a living by shaping and firing clay objects?",
@@ -3889,34 +3917,6 @@
   ],
   "answer": 3,
   "explanation": "A ceramist makes pottery and other objects from clay.",
-  "group": 7
- },
- {
-  "id": "art-279",
-  "topic": "Art Entrepreneurship",
-  "question": "An illustrator produces",
-  "options": [
-   "buildings",
-   "cars",
-   "drawings for books, magazines and advertisements",
-   "medicines"
-  ],
-  "answer": 2,
-  "explanation": "An illustrator makes drawings that explain or decorate books, magazines and advertisements.",
-  "group": 7
- },
- {
-  "id": "art-280",
-  "topic": "Art Entrepreneurship",
-  "question": "A ceramist may earn income by selling",
-  "options": [
-   "clothes",
-   "pots and ceramic ware",
-   "books",
-   "cars"
-  ],
-  "answer": 1,
-  "explanation": "A ceramist earns income by selling pots, vases and other ceramic ware.",
   "group": 7
  }
 ]
