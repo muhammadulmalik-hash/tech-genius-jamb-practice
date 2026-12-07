@@ -112,7 +112,7 @@ export const FAQ_ITEMS: { question: string; answer: string }[] = [
   {
     question: "Are the questions real JAMB past questions?",
     answer:
-      "Yes — the practice questions are real JAMB past questions, taken from actual UTME papers, with answers and explanations. Statistics and The Lekki Headmaster are the exceptions: Statistics has no JAMB paper of its own, and the Lekki Headmaster questions are written from the novel itself.",
+      "Yes — the practice questions are real JAMB past questions, taken from actual UTME papers, with answers and explanations.",
   },
   {
     question: "What is Tech Genius JAMB Practice?",
