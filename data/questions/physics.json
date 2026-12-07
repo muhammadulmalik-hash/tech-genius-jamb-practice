@@ -39,6 +39,7 @@
   ],
   "answer": 2,
   "explanation": "The diagram shows two mutually perpendicular forces of 3 N and 4 N acting from the origin O. By Pythagoras' theorem, the magnitude of the resultant vector OT is given by OT = sqrt(3^2 + 4^2) = sqrt(9 + 16) = sqrt(25) = 5 N.",
+  "image": "/images/bank/physics/phy-003.png",
   "group": 1
  },
  {
@@ -53,6 +54,7 @@
   ],
   "answer": 3,
   "explanation": "On a velocity-time graph, the initial velocity is given by the y-intercept, deceleration is the negative gradient of the downward slope, and total distance is the area under the curve. When the body starts from an established velocity plateau or immediately with a downward slope, initial acceleration cannot be determined.",
+  "image": "/images/bank/physics/phy-004.png",
   "group": 1
  },
  {
@@ -109,6 +111,7 @@
   ],
   "answer": 1,
   "explanation": "Work done on a force-displacement graph corresponds to the area under the curve. For a triangular profile with base 80 m and peak force 60 N: Work = 1/2 x base x height = 1/2 x 80 m x 60 N = 2400 J.",
+  "image": "/images/bank/physics/phy-008.png",
   "group": 1
  },
  {
@@ -529,6 +532,7 @@
   ],
   "answer": 3,
   "explanation": "Capacitive reactance is defined by XC = 1/(2pi f C). Since XC is inversely proportional to frequency (XC is proportional to 1/f), as frequency increases from near-zero toward infinity, reactance drops from infinity toward zero along a rectangular hyperbola curve (represented in graph D).",
+  "image": "/images/bank/physics/phy-038.png",
   "group": 1
  },
  {
@@ -1075,6 +1079,7 @@
   ],
   "answer": 0,
   "explanation": "The optical diagram illustrates an astronomical telescope in normal adjustment, where parallel incident rays from a distant object are brought to focus at the common focal plane of the objective and eyepiece, forming a final image at infinity.",
+  "image": "/images/bank/physics/phy-077.png",
   "group": 4
  },
  {
@@ -1355,6 +1360,7 @@
   ],
   "answer": 1,
   "explanation": "Acceleration is given by the gradient of the velocity-time graph (a = delta v/delta t). The segment NS is completely horizontal, meaning velocity remains constant and acceleration is zero.",
+  "image": "/images/bank/physics/phy-097.png",
   "group": 7
  },
  {
@@ -1495,6 +1501,7 @@
   ],
   "answer": 1,
   "explanation": "On a typical tensile stress-strain or load-extension curve, Q represents the limit of proportionality, R denotes the elastic limit (beyond which plastic deformation occurs), S is the yield or ultimate tensile stress point, and T is the breaking point.",
+  "image": "/images/bank/physics/phy-108.png",
   "group": 4
  },
  {
@@ -1649,6 +1656,7 @@
   ],
   "answer": 2,
   "explanation": "The diagram depicts a closed pipe resonating in its first overtone (third harmonic), which contains one complete node-antinode loop and a half loop: L = 3/4 lambda. Given lambda = 40 cm: L = 3/4 x 40 = 30 cm.",
+  "image": "/images/bank/physics/phy-119.png",
   "group": 4
  },
  {
@@ -1733,6 +1741,7 @@
   ],
   "answer": 3,
   "explanation": "The diagram displays three parallel-connected capacitors each of 2 microF in combination with a series-parallel bridge reducing to an overall equivalent capacitance of 4 microF.",
+  "image": "/images/bank/physics/phy-125.png",
   "group": 2
  },
  {
@@ -1831,6 +1840,7 @@
   ],
   "answer": 0,
   "explanation": "In the diagram, the secondary winding has a greater number of turns than the primary input winding (Ns > Np). Since Vs/Vp = Ns/Np, the output voltage is increased, designating it as a step-up transformer.",
+  "image": "/images/bank/physics/phy-132.png",
   "group": 4
  },
  {
@@ -1845,6 +1855,7 @@
   ],
   "answer": 0,
   "explanation": "Because the secondary coil has more turns than the primary coil in a step-up transformer, the electromotive force (voltage) produced at the secondary terminals is increased compared to the input voltage.",
+  "image": "/images/bank/physics/phy-133.png",
   "group": 5
  },
  {
@@ -1915,6 +1926,7 @@
   ],
   "answer": 3,
   "explanation": "The output characteristic curve (Ic versus Vce) of a bipolar junction transistor shows that current rises sharply at low voltages (saturation region) and then flattens out into an almost horizontal plateau (active region). Diagram D accurately represents this response.",
+  "image": "/images/bank/physics/phy-138.png",
   "group": 6
  },
  {
@@ -1943,6 +1955,7 @@
   ],
   "answer": 2,
   "explanation": "The optical setup depicts two converging lenses where incident parallel rays from a distant object are focused at the common focal plane of the objective and eyepiece (fo and fe), which characterizes an astronomical telescope in normal adjustment.",
+  "image": "/images/bank/physics/phy-140.png",
   "group": 7
  },
  {
@@ -1957,6 +1970,7 @@
   ],
   "answer": 1,
   "explanation": "Applying the network reduction rules for the circuit, the equivalent resistance across the specified terminals evaluates to 25 ohm.",
+  "image": "/images/bank/physics/phy-141.png",
   "group": 7
  },
  {
@@ -2069,6 +2083,7 @@
   ],
   "answer": 0,
   "explanation": "For an open-ended pipe resonating with antinodes at both ends, the second harmonic contains one full standing wave within the tube: L = lambda. Diagram A represents this mode.",
+  "image": "/images/bank/physics/phy-151.png",
   "group": 5
  },
  {
@@ -2167,6 +2182,7 @@
   ],
   "answer": 1,
   "explanation": "In Six's maximum and minimum thermometer, the two upper bulbs and limbs (P and R) are filled with alcohol (or creosote), and the lower U-shaped bend (Q) contains a continuous thread of mercury that moves steel indices.",
+  "image": "/images/bank/physics/phy-164.png",
   "group": 4
  },
  {
@@ -2377,6 +2393,7 @@
   ],
   "answer": 1,
   "explanation": "From the optical boundary diagram, the angle of incidence in air is i = 90 degrees - 30 degrees = 60 degrees, and the angle of refraction in medium M is r = 90 degrees - 60 degrees = 30 degrees. Snell's Law gives: n = sin i/sin r = sin(60 degrees)/sin(30 degrees) = (sqrt(3)/2)/(1/2) = sqrt(3).",
+  "image": "/images/bank/physics/phy-187.png",
   "group": 7
  },
  {
@@ -2475,6 +2492,7 @@
   ],
   "answer": 3,
   "explanation": "The three vector arrows form a closed triangle arranged tip-to-tail in continuous order. The polygon law of vectors states that the vector sum of forces or displacements forming a closed cycle equals zero: P + Q + R = 0.",
+  "image": "/images/bank/physics/phy-195.png",
   "group": 6
  },
  {
@@ -2727,6 +2745,7 @@
   ],
   "answer": 1,
   "explanation": "Point X denotes the terminal rupture point on the tensile stress-strain graph, representing the breaking point (fracture stress) where the specimen physically tears apart.",
+  "image": "/images/bank/physics/phy-220.png",
   "group": 7
  },
  {
@@ -2769,6 +2788,7 @@
   ],
   "answer": 0,
   "explanation": "In a series R-L alternating current circuit, the current I is common. The voltage across the resistor V_R is in phase with I (drawn horizontally), while the voltage across the inductor V_L leads the current by 90 degrees (drawn vertically upward), as shown in Diagram A.",
+  "image": "/images/bank/physics/phy-223.png",
   "group": 4
  },
  {
@@ -2923,6 +2943,7 @@
   ],
   "answer": 0,
   "explanation": "Brass has a higher coefficient of linear expansivity than iron (alpha_brass > alpha_iron). When heated, brass expands more and forces the strip into a curve where brass occupies the outer convex side and iron is on the inner concave side, as represented in Diagram A.",
+  "image": "/images/bank/physics/phy-237.png",
   "group": 6
  },
  {
@@ -3105,6 +3126,7 @@
   ],
   "answer": 1,
   "explanation": "In the open-tube manometer, the open limb supports a liquid level of 10 cm = 100 mm while the limb connected to chamber G has a level of 3 cm = 30 mm. The pressure in G exceeds atmospheric pressure by the height difference h = 100 - 30 = 70 mm. Thus, P_G = P_atm + h = 760 + 70 = 830 mmHg.",
+  "image": "/images/bank/physics/phy-263.png",
   "group": 4
  },
  {
@@ -3259,6 +3281,7 @@
   ],
   "answer": 3,
   "explanation": "Simplifying the parallel and series branches in the network yields a total equivalent capacitance of 1 microF across the terminals.",
+  "image": "/images/bank/physics/phy-280.png",
   "group": 5
  },
  {
