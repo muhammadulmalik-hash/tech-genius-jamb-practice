@@ -4,7 +4,8 @@ import ExamRoom from "@/components/ExamRoom";
 import LockedLink from "@/components/LockedLink";
 import MockPicker from "@/components/MockPicker";
 import { MOCK_SEO, pageMetadata } from "@/lib/seo";
-import { MOCK_QUESTION_COUNT, assembleMockAvailable, subjectBySlug, toClientExam, type SubjectSlug } from "@/lib/jamb";
+import { MOCK_QUESTION_COUNT, assembleMockAvailable, subjectBySlug, type SubjectSlug } from "@/lib/jamb";
+import { getOrCreateExamPin, pinToShell } from "@/lib/examSession";
 import { loadAllBanks } from "@/lib/questions";
 import { requireUser } from "@/lib/gating";
 import { hasActiveSubscription, getQuestionBatch, getMockGroup } from "@/lib/subscription";
@@ -123,6 +124,16 @@ export default async function MockPage({
   // to the next group — mid-test cannot corrupt a session stored
   // under the old set or group.
   const sessionKey = `mock:${subjects.join(",")}:shuffle=${shuffle ? 1 : 0}:batch=${batch}:group=${group}`;
+  // Pin the exam just assembled — its batch, its group and its
+  // shuffled order, recorded as ordered question ids (see
+  // src/lib/examSession). A later visit to this test reuses the
+  // pin instead of assembling again, so the student always gets
+  // this exact exam back. Only the shell reaches the browser:
+  // the subjects and the question ids, no stems — each stem is
+  // fetched one at a time from the pinned exam while the test
+  // runs (see GET /api/exam-questions). The answer key never
+  // leaves the server, exactly as before.
+  const shell = pinToShell(await getOrCreateExamPin(user.id, sessionKey, exam, batch));
 
   return (
     <div>
@@ -134,10 +145,12 @@ export default async function MockPage({
         </p>
       )}
       <ExamRoom
-        // Only the client-safe exam reaches the browser: the
-        // questions without their correct answers (see
-        // toClientExam). The answer key never leaves the server.
-        exam={toClientExam(exam)}
+        // Only the shell reaches the browser: the subjects and
+        // the question ids, no stems and no answers (see
+        // src/lib/examDelivery). Each stem is fetched one at a
+        // time from the pinned exam while the test runs, so the
+        // whole mock never sits in the page data at once.
+        shell={shell}
         shuffle={shuffle}
         autoSubmitOnLeave
         persist

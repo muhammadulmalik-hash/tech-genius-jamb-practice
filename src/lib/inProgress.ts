@@ -13,9 +13,20 @@
  * happens in the same tab, so it is always there on return.
  * Anything unreadable is treated as no saved session — the student
  * just starts a fresh test.
+ *
+ * Since the delivery fix, a new save holds the exam SHELL, not
+ * the questions: the subjects and the question ids, in exam
+ * order, with no stems (see src/lib/examDelivery). The stems
+ * are fetched again from the pinned exam on the server when the
+ * student resumes, so the save never hands the browser the
+ * questions it has not opened yet. A save written before the
+ * fix still holds the full client-safe exam, and still loads —
+ * see loadInProgress — so a test in progress when the fix
+ * lands resumes exactly as before, stems and all.
  */
 
 import { toClientExam, type ClientExam } from "./jamb";
+import { shellIsValid, type ExamShell } from "./examDelivery";
 
 export interface InProgressSession {
   /**
@@ -25,8 +36,21 @@ export interface InProgressSession {
    * key: a saved session a student reads back from storage must
    * not hand them the answers to the questions they have not
    * answered yet.
+   *
+   * Only on saves written before the delivery fix: new saves
+   * carry `shell` instead, and leave this out. When both are
+   * present the shell wins and the exam is dropped on load.
    */
-  exam: ClientExam;
+  exam?: ClientExam;
+  /**
+   * The exam shell for a save written after the delivery fix:
+   * the subjects and the question ids, in exam order, with no
+   * stems (see src/lib/examDelivery). The stems are fetched
+   * again from the pinned exam when the student resumes, so a
+   * saved session never holds the questions the student has
+   * not opened yet.
+   */
+  shell?: ExamShell;
   /** Chosen option index per question, null when unanswered. */
   answers: (number | null)[];
   /** Display order: order[pos] is the question shown at position pos + 1. */
@@ -74,46 +98,79 @@ export function loadInProgress(
     const data = JSON.parse(raw) as unknown;
     if (!data || typeof data !== "object") return null;
     const s = data as Partial<InProgressSession>;
-    if (!s.exam || !Array.isArray(s.exam.questions) || s.exam.questions.length === 0) return null;
-    if (!Array.isArray(s.answers) || s.answers.length !== s.exam.questions.length) return null;
-    if (!Array.isArray(s.order) || s.order.length !== s.exam.questions.length) return null;
-    if (
-      typeof s.current !== "number" ||
-      s.current < 0 ||
-      s.current >= s.exam.questions.length
-    )
+    // New saves carry the shell (ids only); old saves carry the
+    // full client-safe exam. The shell wins when both are
+    // present — a save with both cannot come from this code, and
+    // the exam half would hand the room stems it did not fetch.
+    // Either way the rest of the session is validated against
+    // the question count that shape holds.
+    if (s.shell !== undefined) {
+      if (!shellIsValid(s.shell)) return null;
+      return finishLoad(s, {
+        shell: s.shell,
+        total: s.shell.questionIds.length,
+        sectionCount: s.shell.sections.length,
+      });
+    }
+    if (!s.exam || !Array.isArray(s.exam.questions) || s.exam.questions.length === 0) {
       return null;
-    if (typeof s.startedAt !== "number") return null;
-    // Section progress is new — a save from before it exists loads
-    // with nothing finished and no active section recorded (the
-    // room resumes in the section the student was on). A bad value
-    // here never nukes the whole save, it just falls back.
-    const sectionCount = s.exam.sections.length;
-    const finishedSections = Array.isArray(s.finishedSections)
-      ? s.finishedSections.filter(
-          (i): i is number =>
-            typeof i === "number" && Number.isInteger(i) && i >= 0 && i < sectionCount,
-        )
-      : [];
-    const activeSection =
-      typeof s.activeSection === "number" &&
-      Number.isInteger(s.activeSection) &&
-      s.activeSection >= 0 &&
-      s.activeSection < sectionCount
-        ? s.activeSection
-        : s.activeSection === null
-          ? null
-          : undefined;
+    }
     // The exam is re-stripped on load: a save written before the
     // answers were kept server-side still carries the answer key,
     // and loading it as-is would hand the student the answers to
     // the questions they have not answered yet. Stripping is
     // harmless on a save that is already client-safe.
     const exam = toClientExam(s.exam);
-    return { ...(s as InProgressSession), exam, finishedSections, activeSection };
+    return finishLoad(s, {
+      exam,
+      total: exam.questions.length,
+      sectionCount: exam.sections.length,
+    });
   } catch {
     return null;
   }
+}
+
+/**
+ * Validate the rest of a saved session — answers, order,
+ * position, start time, section progress — against the
+ * question count and section count of the exam shape it
+ * carries, and return the session, or null when it does not
+ * fit. Section progress is new: a save from before it exists
+ * loads with nothing finished and no active section recorded
+ * (the room resumes in the section the student was on). A bad
+ * value here never nukes the whole save, it just falls back.
+ */
+function finishLoad(
+  s: Partial<InProgressSession>,
+  shape: { shell: ExamShell; total: number; sectionCount: number } | { exam: ClientExam; total: number; sectionCount: number },
+): InProgressSession | null {
+  const { total, sectionCount } = shape;
+  if (!Array.isArray(s.answers) || s.answers.length !== total) return null;
+  if (!Array.isArray(s.order) || s.order.length !== total) return null;
+  if (typeof s.current !== "number" || s.current < 0 || s.current >= total) return null;
+  if (typeof s.startedAt !== "number") return null;
+  const finishedSections = Array.isArray(s.finishedSections)
+    ? s.finishedSections.filter(
+        (i): i is number =>
+          typeof i === "number" && Number.isInteger(i) && i >= 0 && i < sectionCount,
+      )
+    : [];
+  const activeSection =
+    typeof s.activeSection === "number" &&
+    Number.isInteger(s.activeSection) &&
+    s.activeSection >= 0 &&
+    s.activeSection < sectionCount
+      ? s.activeSection
+      : s.activeSection === null
+        ? null
+        : undefined;
+  return {
+    ...(s as InProgressSession),
+    ...("shell" in shape ? { shell: shape.shell, exam: undefined } : { exam: shape.exam }),
+    finishedSections,
+    activeSection,
+  };
 }
 
 /** Drop the saved session — called when the test is submitted, so a later visit starts fresh. */
