@@ -305,6 +305,7 @@
     ],
     "answer": 0,
     "explanation": "The corresponding angle on TU is 80 degrees; by the exterior angle theorem, 95 = 80 + angle SUT, so angle SUT = 15 degrees.",
+    "image": "/images/bank/mathematics/mat-022.png",
     "group": 1
   },
   {
@@ -333,6 +334,7 @@
     ],
     "answer": 1,
     "explanation": "PR passes through the centre O, so it is a diameter; angle PQR = 90 degrees (angle in a semicircle), so angle QRP = 180 - 90 - x = (90 - x) degrees.",
+    "image": "/images/bank/mathematics/mat-024.png",
     "group": 3
   },
   {
@@ -515,6 +517,7 @@
     ],
     "answer": 3,
     "explanation": "The other sectors are Pass 120 degrees, Credit 80 degrees and Very good 90 degrees, totalling 290 degrees; the Excellent sector is 360 - 290 = 70 degrees, giving (70/360) x 36 = 7 students.",
+    "image": "/images/bank/mathematics/mat-037.png",
     "group": 1
   },
   {
@@ -529,6 +532,7 @@
     ],
     "answer": 2,
     "explanation": "Marks below 5: 5 + 7 + 4 + 4 = 20 students out of 40, so (20/40) x 100% = 50%.",
+    "image": "/images/bank/mathematics/mat-038.png",
     "group": 2
   },
   {
@@ -753,6 +757,7 @@
     ],
     "answer": 2,
     "explanation": "(P intersection Q) union R shades the overlap of P and Q together with the whole of circle R.",
+    "image": "/images/bank/mathematics/mat-054.png",
     "group": 3
   },
   {
@@ -935,6 +940,7 @@
     ],
     "answer": 3,
     "explanation": "The exterior angle at the base is 110 degrees, so the interior angle is 180 - 110 = 70 degrees; then x + 70 = 110, so x = 40 degrees.",
+    "image": "/images/bank/mathematics/mat-067.png",
     "group": 4
   },
   {
@@ -949,6 +955,7 @@
     ],
     "answer": 1,
     "explanation": "A line through R parallel to the two lines splits x into 70 degrees (180 - 110) and 60 degrees (180 - 120); x = 70 + 60 = 130 degrees.",
+    "image": "/images/bank/mathematics/mat-068.png",
     "group": 5
   },
   {
@@ -1145,6 +1152,7 @@
     ],
     "answer": 3,
     "explanation": "Biology 160 + English 160 + Maths 200 + Geography 80 + Chemistry 80 + Physics 40 = 720 mins.",
+    "image": "/images/bank/mathematics/mat-082.png",
     "group": 3
   },
   {
@@ -1159,6 +1167,7 @@
     ],
     "answer": 0,
     "explanation": "The sector angles sum to 360 degrees: (6x + 12) + 5x + (16x - 24) + 5x + (4x + 12) = 360, so 36x = 360 and x = 10; the Mathematics sector is 5x = 50 degrees.",
+    "image": "/images/bank/mathematics/mat-083.png",
     "group": 4
   },
   {
@@ -1411,6 +1420,7 @@
     ],
     "answer": 1,
     "explanation": "The shaded parts are the overlap of P with Q and the overlap of P with R, joined together: (P intersection Q) union (P intersection R).",
+    "image": "/images/bank/mathematics/mat-101.png",
     "group": 6
   },
   {
@@ -1605,8 +1615,9 @@
       "89 degrees",
       "37 degrees"
     ],
-    "answer": 1,
-    "explanation": "Alternate angle gives angle LNM = 54 degrees; bisector gives angle KNL = 54 degrees; in triangle KNP, angle KPN = 180 - (35 + 54) = 91 degrees.",
+    "answer": 3,
+    "explanation": "KL || NM, so the alternate angle LNM = KLN = 54 degrees. LN bisects angle KNM, so KNM = 2 x 54 = 108 degrees. In triangle KMN: KMN = 180 - (MKN + KNM) = 180 - (35 + 108) = 37 degrees.",
+    "image": "/images/bank/mathematics/mat-115.png",
     "group": 4
   },
   {
@@ -1621,6 +1632,7 @@
     ],
     "answer": 2,
     "explanation": "The angles 30 degrees and 60 degrees give a right angle at B; tan 60 degrees = x/10 = sqrt(3), so x = 10 sqrt(3) cm.",
+    "image": "/images/bank/mathematics/mat-117.png",
     "group": 5
   },
   {
@@ -2657,6 +2669,7 @@
     ],
     "answer": 0,
     "explanation": "Probability of passing = (number scoring at least 5)/(total number of students) = 3/5.",
+    "image": "/images/bank/mathematics/mat-193.png",
     "group": 5
   },
   {
@@ -3117,8 +3130,9 @@
       "72 degrees",
       "24 degrees"
     ],
-    "answer": 0,
-    "explanation": "In isosceles triangle QRS, angle SQR = angle SRQ = 72/2 = 36 degrees; in isosceles triangle PQS, x = angle QPS = 36 degrees.",
+    "answer": 3,
+    "explanation": "R lies on the extension of PQ, so angle SQR is the exterior angle at Q of triangle PQS. PQ = QS, so angle PSQ = angle QPS = x, and angle SQR = x + x = 2x. QS = RS, so angle SRQ = angle SQR = 2x, and angle QSR = 180 - 4x. On the straight line PST: x + (180 - 4x) + 72 = 180, so 3x = 72 and x = 24 degrees.",
+    "image": "/images/bank/mathematics/mat-229.png",
     "group": 6
   },
   {
@@ -3287,6 +3301,7 @@
     ],
     "answer": 3,
     "explanation": "In triangle PQT, angle PTQ = 180 - (44 + 70) = 66 degrees; by the alternate segment theorem, y = 70 degrees.",
+    "image": "/images/bank/mathematics/mat-242.png",
     "group": 7
   },
   {
@@ -3301,6 +3316,7 @@
     ],
     "answer": 3,
     "explanation": "Sum of the frequencies of all the bars in the chart = 30 students.",
+    "image": "/images/bank/mathematics/mat-243.png",
     "group": 3
   },
   {
