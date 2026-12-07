@@ -23,12 +23,15 @@ import { practiceSubjectBySlug, type ExamQuestion, type ReviewItem } from "@/lib
  * a cleared session) has no result to show and says so plainly.
  *
  * Shows the total out of 400 (mock) or 100 (practice), the
- * per-subject breakdown, and the review from the server: every
- * question with the student's answer, and the correct answer and
- * explanation for the ones they are allowed to review. A locked
- * question shows the question and the student's own answer, but
- * never which option was correct — the correct answer never
- * reached this browser at all.
+ * per-subject breakdown, and the review from the server: only
+ * the questions the student may review — the whole exam for a
+ * subscriber, the free-trial questions for anyone else — each
+ * with the student's answer, the correct answer and the
+ * explanation. Questions outside the free set are not in the
+ * review at all, so they cannot be copied out of it. (A result
+ * stored before that change can still carry locked entries —
+ * the question and the student's own answer, but never which
+ * option was correct — and those still render locked below.)
  *
  * A submit whose score never came back (the page was closed or
  * refreshed mid-submit) is re-scored here, from the pending
@@ -181,7 +184,6 @@ export default function ResultsPage() {
   // new — and it can never contain a question outside the review
   // set, so the full answer key never reaches the retry room.
   const review = stored.review ?? [];
-  const unlockedCount = review.filter((e) => !e.locked).length;
   const retryEntries = review.filter(
     (e) => !e.locked && e.correctAnswer !== undefined && e.chosen !== e.correctAnswer,
   );
@@ -289,20 +291,22 @@ export default function ResultsPage() {
           <>
             {!isSubscribed && (
               <p className="mt-2 text-sm text-slate-600">
-                {unlockedCount > 0
-                  ? `Showing ${unlockedCount} of ${review.length} questions with answers — the ones from your free retry. The rest are locked: subscribe to review them.`
-                  : "You got all of your free answers right. The questions below are locked — subscribe to review them."}
+                {review.length > 0
+                  ? `Showing ${review.length} ${review.length === 1 ? "question" : "questions"} with answers — the ones from your free trial. Subscribe to review the full exam.`
+                  : "You got all of your free answers right, so there is nothing to review from your free trial. Subscribe to review the full exam."}
               </p>
             )}
             <div className="mt-4 space-y-4">
               {review.map((entry) => {
                 const subject = practiceSubjectBySlug(entry.subject);
                 if (entry.locked) {
-                  // Locked: the question and the student's own
-                  // answer, but never which option was correct and
-                  // never the explanation — and no Correct/Wrong
-                  // mark either, since that would give the answer
-                  // away by elimination.
+                  // Locked: only in results stored before the
+                  // review stopped sending locked entries — the
+                  // question and the student's own answer, but
+                  // never which option was correct and never the
+                  // explanation — and no Correct/Wrong mark
+                  // either, since that would give the answer away
+                  // by elimination.
                   return (
                     <article key={entry.id} className="card">
                       <div className="flex flex-wrap items-baseline justify-between gap-2">

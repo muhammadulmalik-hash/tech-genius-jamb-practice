@@ -47,13 +47,14 @@ export interface PendingSubmission {
 export interface StoredResult {
   result: ExamResult;
   /**
-   * The review the server sent back with the score: every
-   * question with the student's answer, and the correct answer
-   * and explanation for the ones they are allowed to review.
-   * Locked questions carry no correct answer — the data never
-   * reached this browser. A result from before this review
-   * existed has no review: the results page shows the score
-   * without one.
+   * The review the server sent back with the score: only the
+   * questions the student may review — the whole exam for a
+   * subscriber, the free-trial questions for anyone else — each
+   * with the student's answer, the correct answer and the
+   * explanation. Questions outside the free set are not in the
+   * review at all, so they cannot be copied out of it. A result
+   * from before this review existed has no review: the results
+   * page shows the score without one.
    */
   review?: ReviewItem[];
   /** True when the attempt was also saved to the student's account. */

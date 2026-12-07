@@ -24,8 +24,10 @@
  * - The review is built here too, with the same visibility rule
  *   as the free retry (see ./mistakes): subscribers unlock every
  *   question; anyone else unlocks only the wrong ones from their
- *   first 10 free answers. A locked question returns without its
- *   correct answer or explanation — the data never reaches the
+ *   first 10 free answers. A question outside that set is not in
+ *   the review at all — no stem, no options, no image — so a
+ *   free-trial user cannot copy the whole exam out of the review
+ *   and get the answers elsewhere. The data never reaches the
  *   browser, it is not merely hidden by the UI.
  *
  * Server only: this module reads the question bank files from
@@ -57,9 +59,14 @@ export class ScoringError extends Error {}
 
 /**
  * The review for a finished attempt, in the order the student
- * saw the questions: every question with the student's answer,
- * the correct answer and the explanation — unless the question
- * is locked (see ReviewItem in ./jamb). Built from the
+ * saw the questions: every question the student may review, with
+ * the student's answer, the correct answer and the explanation.
+ * For a subscriber that is the whole exam. For anyone else it is
+ * only the free-review set (see ./mistakes) — the questions they
+ * got wrong among their first 10 free answers, or the first 10
+ * questions when nothing was answered. Every other question is
+ * left out entirely — no stem, no options, no image — so the
+ * review can never be used to copy the whole exam. Built from the
  * server-side exam, so it can only ever contain questions the
  * student is allowed to review.
  */
@@ -83,33 +90,37 @@ export function buildReview(
     reviewQuestions(exam, answers, subscribed, null).map((e) => e.question.id),
   );
   const positions = displayPositions(exam, order);
-  return positions.map((assembled, displayPos) => {
-    const q = exam.questions[assembled];
-    const open = unlocked.has(q.id);
-    const item: ReviewItem = {
-      id: q.id,
-      subject: q.subject,
-      topic: q.topic,
-      question: q.question,
-      options: q.options,
-      chosen: answers[assembled] ?? null,
-      displayNumber: displayNumberFor(exam, displayPos),
-      locked: !open,
-    };
-    // The image is part of the question stem, not the answer, so
-    // it goes on every entry — locked ones included. A diagram
-    // gives nothing away; without it the student could not even
-    // understand the question they are reviewing.
-    if (q.image !== undefined) item.image = q.image;
-    // A locked entry carries no correct answer and no
-    // explanation at all — the data never reaches the browser,
-    // it is not merely hidden by the UI.
-    if (open) {
-      item.correctAnswer = q.answer;
+  // Only the reviewable questions are returned at all: the whole
+  // exam for a subscriber, the free-review set for anyone else.
+  // The display position is kept from the full order, so the
+  // numbering still matches what the student saw in the exam room.
+  return positions
+    .map((assembled, displayPos) => ({ assembled, displayPos }))
+    .filter(
+      ({ assembled }) =>
+        subscribed || unlocked.has(exam.questions[assembled].id),
+    )
+    .map(({ assembled, displayPos }) => {
+      const q = exam.questions[assembled];
+      const item: ReviewItem = {
+        id: q.id,
+        subject: q.subject,
+        topic: q.topic,
+        question: q.question,
+        options: q.options,
+        chosen: answers[assembled] ?? null,
+        displayNumber: displayNumberFor(exam, displayPos),
+        // Every entry returned here is unlocked — locked entries
+        // no longer exist: a question outside the free-review set
+        // is omitted, not sent locked. The flag stays for results
+        // stored before this change (see src/app/results/page.tsx).
+        locked: false,
+        correctAnswer: q.answer,
+      };
+      if (q.image !== undefined) item.image = q.image;
       if (q.explanation !== undefined) item.explanation = q.explanation;
-    }
-    return item;
-  });
+      return item;
+    });
 }
 
 /**

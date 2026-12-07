@@ -259,58 +259,56 @@ describe("buildReview", () => {
     expect(review.map((e) => e.displayNumber)).toEqual([1, 2, 1, 2]);
   });
 
-  it("carries the image onto every review entry, locked or not", () => {
+  it("carries the image onto every review entry", () => {
     const exam = fakeExam();
-    // All 4 answered: eng-1 right (locked for a non-subscriber),
-    // the other three wrong (unlocked).
+    // All 4 answered: eng-1 right (outside the free-review set),
+    // the other three wrong (in it).
     const review = buildReview(exam, [0, 0, 0, 0], false);
-    const locked = review.find((e) => e.id === "eng-1");
+    // eng-1 is not in the review at all — no stem, no options,
+    // no image — so it cannot be copied out of it.
+    expect(review.find((e) => e.id === "eng-1")).toBeUndefined();
     const unlocked = review.find((e) => e.id === "eng-2");
-    // The image is part of the stem, not the answer: it is shown
-    // even on the locked entry, and it gives nothing away.
-    expect(locked?.image).toBe("https://example.com/diagram.png");
-    expect(locked?.correctAnswer).toBeUndefined();
+    // The image is part of the stem, so it is shown on the
+    // entries that are returned.
     expect(unlocked?.image).toBe("https://example.com/map.png");
+    expect(unlocked?.correctAnswer).toBe(1);
     // A question without an image carries no image key at all.
     expect(review.find((e) => e.id === "mat-1")?.image).toBeUndefined();
     expect("image" in (review.find((e) => e.id === "mat-1") ?? {})).toBe(false);
   });
 
-  it("locks every question outside the free-retry set for a non-subscriber", () => {
+  it("omits every question outside the free-review set for a non-subscriber", () => {
     const exam = fakeExam();
     // All 4 answered: eng-1 right, the other three wrong.
     const review = buildReview(exam, [0, 0, 0, 0], false);
     // eng-1 right, eng-2 wrong, mat-1 wrong, mat-2 wrong.
-    const unlocked = review.filter((e) => !e.locked);
-    expect(unlocked.map((e) => e.id)).toEqual(["eng-2", "mat-1", "mat-2"]);
-    for (const entry of review.filter((e) => e.locked)) {
-      expect(entry.correctAnswer).toBeUndefined();
-      expect(entry.explanation).toBeUndefined();
-      // The question and the student's own answer are still there.
-      expect(entry.question).toBeTruthy();
-      expect(entry.chosen).not.toBeUndefined();
+    expect(review.map((e) => e.id)).toEqual(["eng-2", "mat-1", "mat-2"]);
+    for (const entry of review) {
+      expect(entry.locked).toBe(false);
+      expect(entry.correctAnswer).toBeDefined();
     }
-    // A locked entry carries no correct answer anywhere — not
+    // Nothing about the omitted question is in the review — not
     // even serialised.
-    const lockedJson = JSON.stringify(review.filter((e) => e.locked));
-    expect(lockedJson).not.toContain("correctAnswer");
-    expect(lockedJson).not.toContain("Why");
+    const reviewJson = JSON.stringify(review);
+    expect(reviewJson).not.toContain("Q1?");
+    expect(reviewJson).not.toContain("diagram.png");
+    expect(reviewJson).not.toContain("Why 1.");
   });
 
-  it("unlocks only the first 10 answered for a non-subscriber on a long exam", async () => {
+  it("shows only the first 10 answered for a non-subscriber on a long exam", async () => {
     // All 180 answered wrong: the free review is still only the
-    // first 10 the student answered — the other 170 stay locked.
+    // first 10 the student answered — the other 170 are not in
+    // the review at all.
     const scored = await scoreSubmission(
       mockSubmission((q) => (q.answer + 1) % 4),
       false,
     );
-    expect(scored.review).toHaveLength(180);
-    const unlocked = scored.review.filter((e) => !e.locked);
-    expect(unlocked).toHaveLength(10);
-    expect(unlocked.map((e) => e.id)).toEqual(
+    expect(scored.review).toHaveLength(10);
+    expect(scored.review.every((e) => !e.locked)).toBe(true);
+    expect(scored.review.map((e) => e.id)).toEqual(
       Array.from({ length: 10 }, (_, i) => `eng-${i + 1}`),
     );
-    expect(scored.review.filter((e) => e.locked)).toHaveLength(170);
+    expect(JSON.stringify(scored.review)).not.toContain("eng-11");
   });
 
   it("numbers the review the way the student saw the questions", () => {
@@ -325,7 +323,7 @@ describe("buildReview", () => {
     ]);
   });
 
-  it("the free unlock follows the assembled order, not a reordered client order", () => {
+  it("the free review follows the assembled order, not a reordered client order", () => {
     // 12 questions, all answered: the first 10 wrong, the last 2 right.
     const questions = Array.from({ length: 12 }, (_, i) => ({
       id: `eng-${i + 1}`,
@@ -347,21 +345,22 @@ describe("buildReview", () => {
     // The client claims it saw the exam backwards. Under the old
     // code that would unlock the wrong ones from the END of the
     // exam (eng-3..eng-10) — the client choosing which answers
-    // get revealed. The unlock must come from the assembled
+    // get revealed. The review must come from the assembled
     // order, which the server scored in.
     const reversedOrder = questions.map((_, i) => questions.length - 1 - i);
     const review = buildReview(exam, answers, false, reversedOrder);
-    const unlocked = review.filter((e) => !e.locked);
-    expect(unlocked).toHaveLength(10);
-    const unlockedIds = new Set(unlocked.map((e) => e.id));
-    for (let i = 1; i <= 10; i += 1) expect(unlockedIds.has(`eng-${i}`)).toBe(true);
-    expect(unlockedIds.has("eng-11")).toBe(false);
-    expect(unlockedIds.has("eng-12")).toBe(false);
+    expect(review).toHaveLength(10);
+    const reviewIds = new Set(review.map((e) => e.id));
+    for (let i = 1; i <= 10; i += 1) expect(reviewIds.has(`eng-${i}`)).toBe(true);
+    expect(reviewIds.has("eng-11")).toBe(false);
+    expect(reviewIds.has("eng-12")).toBe(false);
     // But the review is still numbered the way the student saw
-    // it: the reversed display puts eng-12 first.
-    expect(review[0].id).toBe("eng-12");
-    expect(review[0].displayNumber).toBe(1);
-    expect(review[11].id).toBe("eng-1");
-    expect(review[11].displayNumber).toBe(12);
+    // it: the reversed display puts eng-12 first, so the first
+    // returned entry is eng-10 (display position 3) and the
+    // last is eng-1 (display position 12).
+    expect(review[0].id).toBe("eng-10");
+    expect(review[0].displayNumber).toBe(3);
+    expect(review[9].id).toBe("eng-1");
+    expect(review[9].displayNumber).toBe(12);
   });
 });

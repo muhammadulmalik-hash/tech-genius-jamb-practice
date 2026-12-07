@@ -347,16 +347,17 @@ export interface ScoreSubmission {
 
 /**
  * One question in the results review, as the server sends it
- * back after scoring. `locked` means the correct answer stays
- * behind the subscription: the question and the student's own
- * answer are shown, but never which option was correct and never
- * the explanation. A locked entry carries no `correctAnswer` and
- * no `explanation` at all — the data never reaches the browser,
- * it is not merely hidden by the UI. Which questions are locked
- * follows the same rule as the free retry (see
- * src/lib/mistakes.ts): subscribers unlock everything; anyone
- * else unlocks only the wrong ones from their first 10 free
- * answers.
+ * back after scoring. Every entry returned is unlocked, with its
+ * correct answer and explanation: for a subscriber the review
+ * holds the whole exam; for anyone else it holds only the
+ * free-review set (see src/lib/mistakes.ts) — the wrong ones
+ * from their first 10 free answers — and every other question
+ * is left out entirely, so the review can never be used to copy
+ * the whole exam. `locked` stays on the type for results stored
+ * before that change: a locked entry shows the question and the
+ * student's own answer, but never which option was correct and
+ * never the explanation, and it carries no `correctAnswer` and
+ * no `explanation` at all.
  */
 export interface ReviewItem {
   id: string;
