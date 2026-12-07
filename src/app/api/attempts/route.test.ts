@@ -237,6 +237,35 @@ describe("POST /api/attempts", () => {
     expect(mocks.create).toHaveBeenCalledTimes(1);
   });
 
+  it("a non-subscriber's review holds only the free-review set, nothing else", async () => {
+    mocks.getCurrentUser.mockResolvedValue({ id: "user-1" });
+    mocks.hasActiveSubscription.mockResolvedValue(false);
+    mocks.create.mockResolvedValue({ id: "attempt-1" });
+    // 10 answered: the 2nd and 4th wrong, the rest right. The
+    // review must hold just those two — no locked entries, and
+    // no stem or option from any other question in it at all.
+    const body = await physicsSubmission(10, (q, i) =>
+      i === 1 || i === 3 ? (q.answer + 1) % 4 : q.answer,
+    );
+    const res = await POST(postRequest(body));
+    expect(res.status).toBe(200);
+    const data = (await res.json()) as {
+      review: { id: string; locked: boolean; correctAnswer?: number; question: string }[];
+    };
+    expect(data.review).toHaveLength(2);
+    expect(data.review.every((e) => !e.locked && typeof e.correctAnswer === "number")).toBe(true);
+    expect(data.review.map((e) => e.id)).toEqual([
+      body.answers[1].id,
+      body.answers[3].id,
+    ]);
+    const bank = await loadQuestionBank("physics");
+    for (const q of bank.slice(0, 10)) {
+      if (q.id !== body.answers[1].id && q.id !== body.answers[3].id) {
+        expect(JSON.stringify(data.review)).not.toContain(q.question);
+      }
+    }
+  });
+
   it("counts a scoring against the account and the address limits", async () => {
     mocks.getCurrentUser.mockResolvedValue({ id: "user-1" });
     mocks.hasActiveSubscription.mockResolvedValue(true);

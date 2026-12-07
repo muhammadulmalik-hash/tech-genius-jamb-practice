@@ -34,9 +34,10 @@ function unavailable() {
  * the old {result, exam} body is rejected outright. The attempt
  * is only ever saved to the signed-in student's own account.
  * Body: a ScoreSubmission. Returns { ok, id, savedToAccount,
- * result, review } — the server-computed result and the review
- * (correct answers only for the questions the student may
- * review; the rest come back locked).
+ * result, review } — the server-computed result and the review:
+ * only the questions the student may review (the whole exam for
+ * a subscriber, the free-review set for anyone else — the rest
+ * of the exam is not in the review at all).
  *
  * The free-answers rule is enforced HERE, on the server, BEFORE
  * any scoring: a student without an active subscription may only
