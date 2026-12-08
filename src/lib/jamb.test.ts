@@ -26,6 +26,7 @@ import {
   questionsInGroup,
   scoreExam,
   scoreSubject,
+  shouldAutoSubmitOnLeave,
   SUBJECTS,
   subjectBySlug,
   storyPathForSubject,
@@ -1058,5 +1059,28 @@ describe("free answers gate", () => {
   it("never stops a subscriber, however many questions they answer", () => {
     expect(paywallReached(10, true)).toBe(false);
     expect(paywallReached(180, true)).toBe(false);
+  });
+});
+
+describe("leave auto-submit gate", () => {
+  it("never fires with nothing answered — leaving must not submit an unstarted test", () => {
+    expect(shouldAutoSubmitOnLeave(true, false, [])).toBe(false);
+    expect(shouldAutoSubmitOnLeave(true, false, [null, null, null])).toBe(false);
+  });
+
+  it("fires once at least one question is answered", () => {
+    expect(shouldAutoSubmitOnLeave(true, false, [0, null, null])).toBe(true);
+    expect(shouldAutoSubmitOnLeave(true, false, [null, 2, null])).toBe(true);
+    expect(shouldAutoSubmitOnLeave(true, false, [0, 1, 2])).toBe(true);
+  });
+
+  it("never fires while the subscribe prompt is showing, even with answers given", () => {
+    expect(shouldAutoSubmitOnLeave(true, true, [0, null, null])).toBe(false);
+    expect(shouldAutoSubmitOnLeave(true, true, [0, 1, 2])).toBe(false);
+  });
+
+  it("never fires when auto-submit on leave is off, even with answers given", () => {
+    expect(shouldAutoSubmitOnLeave(false, false, [0, null, null])).toBe(false);
+    expect(shouldAutoSubmitOnLeave(false, false, [0, 1, 2])).toBe(false);
   });
 });

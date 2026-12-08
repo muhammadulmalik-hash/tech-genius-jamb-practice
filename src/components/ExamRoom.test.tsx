@@ -207,3 +207,150 @@ describe("ExamRoom question delivery", () => {
     expect(container.textContent).toContain(QUESTIONS[0].question);
   });
 });
+
+describe("ExamRoom leave auto-submit", () => {
+  let container: HTMLDivElement;
+  let root: Root;
+  let fetchMock: ReturnType<typeof vi.fn>;
+
+  // Twelve physics questions, so the subscribe prompt (10 free
+  // answers) can be reached in a test.
+  const LEAVE_QUESTIONS: ClientQuestion[] = Array.from(
+    { length: 12 },
+    (_, i) => ({
+      id: `leave-${i + 1}`,
+      topic: "Topic",
+      question: `Leave question ${i + 1} — leave-${i + 1}?`,
+      options: [
+        `leave-${i + 1} option A`,
+        `leave-${i + 1} option B`,
+        `leave-${i + 1} option C`,
+        `leave-${i + 1} option D`,
+      ] as [string, string, string, string],
+      subject: "physics" as const,
+    }),
+  );
+
+  function makeLeaveShell(): ExamShell {
+    const ids = LEAVE_QUESTIONS.map((q) => q.id);
+    return {
+      mode: "practice",
+      title: "Physics Practice",
+      durationMin: null,
+      sections: [{ subject: "physics", questionIds: ids }],
+      questionIds: ids,
+    };
+  }
+
+  beforeEach(() => {
+    container = document.createElement("div");
+    document.body.appendChild(container);
+    root = createRoot(container);
+    sessionStorage.clear();
+    setExamActive(null);
+    push.mockClear();
+    fetchMock = vi.fn(async (url: string) => {
+      const u = new URL(url, "http://localhost");
+      const index = Number(u.searchParams.get("index"));
+      return {
+        ok: true,
+        json: async () => ({ question: LEAVE_QUESTIONS[index] }),
+      } as Response;
+    });
+    vi.stubGlobal("fetch", fetchMock);
+  });
+
+  afterEach(async () => {
+    await act(async () => {
+      root.unmount();
+    });
+    container.remove();
+    setExamActive(null);
+    vi.unstubAllGlobals();
+  });
+
+  async function renderLeaveRoom() {
+    await act(async () => {
+      root.render(
+        <ExamRoom
+          shell={makeLeaveShell()}
+          shuffle={false}
+          autoSubmitOnLeave
+          persist
+          subscribed={false}
+          sessionKey="practice:physics:count=12:timed=0:shuffle=0:batch=1"
+          priceNgn={3000}
+        />,
+      );
+    });
+  }
+
+  function buttonWith(text: string): HTMLButtonElement {
+    const found = [...container.querySelectorAll("button")].find((b) =>
+      b.textContent?.includes(text),
+    );
+    if (!found) throw new Error(`No button with text "${text}"`);
+    return found as HTMLButtonElement;
+  }
+
+  async function click(element: HTMLElement) {
+    await act(async () => {
+      element.click();
+    });
+    await act(async () => {});
+  }
+
+  function submittedAttempts(): unknown[][] {
+    return fetchMock.mock.calls.filter(([url]) =>
+      String(url).includes("/api/attempts"),
+    );
+  }
+
+  async function leavePage() {
+    await act(async () => {
+      window.dispatchEvent(new Event("pagehide"));
+    });
+    // Let the submit fetch resolve and the room navigate.
+    await act(async () => {});
+    await act(async () => {});
+    await act(async () => {});
+  }
+
+  it("does not auto-submit when nothing was answered", async () => {
+    await renderLeaveRoom();
+    await click(buttonWith("Start practice"));
+    await leavePage();
+    expect(submittedAttempts()).toHaveLength(0);
+    expect(push).not.toHaveBeenCalled();
+  });
+
+  it("auto-submits when at least one question was answered", async () => {
+    await renderLeaveRoom();
+    await click(buttonWith("Start practice"));
+    const radio = container.querySelector(
+      'input[type="radio"]',
+    ) as HTMLInputElement;
+    await click(radio);
+    expect(container.textContent).toContain("1 of 12 answered");
+    await leavePage();
+    expect(submittedAttempts()).toHaveLength(1);
+    expect(push).toHaveBeenCalledWith("/results");
+  });
+
+  it("does not auto-submit when the subscribe prompt is showing", async () => {
+    await renderLeaveRoom();
+    await click(buttonWith("Start practice"));
+    // Answer 10 questions: the 10th brings up the subscribe prompt.
+    for (let i = 0; i < 10; i += 1) {
+      const radio = container.querySelector(
+        'input[type="radio"]',
+      ) as HTMLInputElement;
+      await click(radio);
+      if (i < 9) await click(buttonWith("Next"));
+    }
+    expect(container.textContent).toContain("You have used your 10 free answers");
+    await leavePage();
+    expect(submittedAttempts()).toHaveLength(0);
+    expect(push).not.toHaveBeenCalled();
+  });
+});
