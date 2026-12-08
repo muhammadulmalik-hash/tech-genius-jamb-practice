@@ -37,9 +37,9 @@ describe("generatePaymentReference", () => {
 
 describe("buildSubscribeSuccessUrl", () => {
   it("carries next but never the reference — Paystack appends that itself", () => {
-    const url = buildSubscribeSuccessUrl("https://tech-genius-jamb-practice.vercel.app", "/practice");
+    const url = buildSubscribeSuccessUrl("https://techgeniusjambpractice.com", "/practice");
     expect(url).toBe(
-      "https://tech-genius-jamb-practice.vercel.app/subscribe/success?next=%2Fpractice",
+      "https://techgeniusjambpractice.com/subscribe/success?next=%2Fpractice",
     );
     expect(url).not.toContain("reference");
   });

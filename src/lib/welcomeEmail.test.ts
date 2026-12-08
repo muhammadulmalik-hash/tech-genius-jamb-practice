@@ -58,7 +58,7 @@ describe("buildWelcomeEmail", () => {
       expect(body).toContain("scored out of 400");
       expect(body).toContain("26 subjects");
       expect(body).toContain("instantly");
-      expect(body).toContain("https://tech-genius-jamb-practice.vercel.app");
+      expect(body).toContain("https://techgeniusjambpractice.com");
       expect(body).toContain("techgenius872@gmail.com");
     }
   });

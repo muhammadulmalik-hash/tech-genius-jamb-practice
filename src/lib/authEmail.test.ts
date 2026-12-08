@@ -18,7 +18,7 @@ describe("account emails", () => {
   });
 
   it("the reset email carries the link and the expiry", () => {
-    const url = "https://tech-genius-jamb-practice.vercel.app/reset-password?token=abc123";
+    const url = "https://techgeniusjambpractice.com/reset-password?token=abc123";
     const { subject, text, html } = buildPasswordResetEmail(url, 60);
     expect(subject).toContain("Reset your");
     expect(text).toContain(url);
@@ -43,7 +43,7 @@ describe("account emails", () => {
 
   it("sends the reset link through an injected transporter", async () => {
     const mailer = fakeTransporter();
-    const url = "https://tech-genius-jamb-practice.vercel.app/reset-password?token=abc123";
+    const url = "https://techgeniusjambpractice.com/reset-password?token=abc123";
     const result = await sendPasswordResetEmail("aisha@example.com", url, 60, mailer as never);
     expect(result).toEqual({ sent: true });
     const args = mailer.sendMail.mock.calls[0][0] as { to: string; text: string };

@@ -17,7 +17,7 @@ import nodemailer, { type Transporter } from "nodemailer";
 export const AUTH_EMAIL_FROM = "Tech Genius JAMB Practice <techgenius872@gmail.com>";
 
 /** Where the student signs in to practise. */
-export const SITE_URL = "https://tech-genius-jamb-practice.vercel.app";
+export const SITE_URL = "https://techgeniusjambpractice.com";
 
 export type SendMailResult = { sent: true } | { sent: false; reason: string };
 

@@ -32,7 +32,7 @@ export default function PrivacyPage() {
         <p className="mt-2 text-sm leading-relaxed text-slate-700">
           Tech Genius (&ldquo;we&rdquo;, &ldquo;our&rdquo;, or
           &ldquo;us&rdquo;) operates Tech Genius JAMB Practice at
-          https://tech-genius-jamb-practice.vercel.app — a website for
+          https://techgeniusjambpractice.com — a website for
           practising for the JAMB UTME. This Privacy Policy explains how
           we collect, use, disclose and safeguard your information when
           you create an account or use the practice platform.
