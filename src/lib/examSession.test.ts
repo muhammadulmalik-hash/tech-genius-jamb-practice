@@ -1,11 +1,16 @@
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import {
+  addViewedIndex,
+  checkViewBudget,
+  FREE_VIEW_LIMIT,
   getExamPin,
   getOrCreateExamPin,
   getPinnedQuestion,
+  parseViewedIndices,
   pinFromExam,
   pinFromRow,
   pinToShell,
+  recordQuestionView,
   EXAM_SESSION_TTL_MS,
   type ExamPin,
 } from "./examSession";
@@ -20,10 +25,17 @@ import { loadAllBanks, loadQuestionBank } from "./questions";
 const mocks = vi.hoisted(() => ({
   findUnique: vi.fn(),
   create: vi.fn(),
+  update: vi.fn(),
 }));
 
 vi.mock("@/lib/prisma", () => ({
-  prisma: { examSession: { findUnique: mocks.findUnique, create: mocks.create } },
+  prisma: {
+    examSession: {
+      findUnique: mocks.findUnique,
+      create: mocks.create,
+      update: mocks.update,
+    },
+  },
 }));
 
 function fixedRandom(): () => number {
@@ -72,8 +84,10 @@ const NOW = new Date("2026-12-07T12:00:00Z");
 beforeEach(() => {
   mocks.findUnique.mockClear();
   mocks.create.mockClear();
+  mocks.update.mockClear();
   mocks.findUnique.mockResolvedValue(null);
   mocks.create.mockResolvedValue({ id: "pin-1" });
+  mocks.update.mockResolvedValue({ id: "pin-1" });
 });
 
 describe("pinFromExam", () => {
@@ -223,8 +237,7 @@ describe("getPinnedQuestion", () => {
   });
 });
 
-describe("pinning a real mock and a real practice session", () => {
-  it("a mock keeps the same batch, group and shuffled order across fetches", async () => {
+describe("pinning a real mock and a real practice session", () => {  it("a mock keeps the same batch, group and shuffled order across fetches", async () => {
     const banks = await loadAllBanks(2);
     const exam = assembleMockAvailable(
       ["mathematics", "physics", "chemistry"],
@@ -256,5 +269,117 @@ describe("pinning a real mock and a real practice session", () => {
     expect(pinToShell(pin).questionIds).toHaveLength(40);
     expect(pinToShell(pin).questionIds.every((id) => ids.has(id))).toBe(true);
     expect(pinToShell(pin).questionIds).toEqual(exam.questions.map((q) => q.id));
+  });
+});
+
+describe("the free-user view budget — 10 distinct questions per test", () => {
+  it("the limit is 10, matching the 10 free answers", () => {
+    expect(FREE_VIEW_LIMIT).toBe(10);
+  });
+
+  it("parseViewedIndices keeps only non-negative integer indices, deduped and sorted", () => {
+    expect(parseViewedIndices([3, 1, 3, 0])).toEqual([0, 1, 3]);
+    expect(parseViewedIndices([])).toEqual([]);
+    expect(parseViewedIndices(null)).toEqual([]);
+    expect(parseViewedIndices("not a list")).toEqual([]);
+    // Junk in the stored list is dropped, never trusted.
+    expect(parseViewedIndices([2, -1, 1.5, "4", null, 0])).toEqual([0, 2]);
+  });
+
+  it("checkViewBudget allows the first 10 distinct indices, in any order", () => {
+    // The budget is counted in the indices the student actually
+    // opens — display order — so a high index is as free as a
+    // low one: stored index 0 is almost never shown first.
+    expect(checkViewBudget([], 57)).toEqual({ allowed: true, alreadyViewed: false });
+    expect(checkViewBudget([57, 3, 120], 9)).toEqual({ allowed: true, alreadyViewed: false });
+    expect(checkViewBudget([0, 1, 2, 3, 4, 5, 6, 7, 8], 179)).toEqual({
+      allowed: true,
+      alreadyViewed: false,
+    });
+  });
+
+  it("checkViewBudget refuses an 11th distinct index", () => {
+    const ten = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9];
+    expect(checkViewBudget(ten, 10)).toEqual({ allowed: false, alreadyViewed: false });
+    // A scattered 10 — the student opened questions all over
+    // the exam — is just as full.
+    expect(checkViewBudget([179, 42, 7, 100, 3, 88, 12, 55, 160, 1], 2)).toEqual({
+      allowed: false,
+      alreadyViewed: false,
+    });
+  });
+
+  it("checkViewBudget always allows re-opening a question already viewed", () => {
+    const ten = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9];
+    expect(checkViewBudget(ten, 0)).toEqual({ allowed: true, alreadyViewed: true });
+    expect(checkViewBudget(ten, 9)).toEqual({ allowed: true, alreadyViewed: true });
+    expect(checkViewBudget([57], 57)).toEqual({ allowed: true, alreadyViewed: true });
+  });
+
+  it("addViewedIndex records a new view and leaves a re-open unchanged", () => {
+    expect(addViewedIndex([3, 1], 9)).toEqual([1, 3, 9]);
+    expect(addViewedIndex([1, 3, 9], 3)).toEqual([1, 3, 9]);
+    expect(addViewedIndex([], 57)).toEqual([57]);
+  });
+});
+
+describe("recordQuestionView — the budget, persisted on the pin", () => {
+  function storedRow(viewedIndices: unknown) {
+    return { viewedIndices };
+  }
+
+  it("records the first view on the row and allows it", async () => {
+    mocks.findUnique.mockResolvedValue(storedRow([]));
+    const decision = await recordQuestionView("user-1", "k", 57);
+    expect(decision).toEqual({ allowed: true, alreadyViewed: false });
+    expect(mocks.update).toHaveBeenCalledTimes(1);
+    expect(mocks.update).toHaveBeenCalledWith({
+      where: { userId_sessionKey: { userId: "user-1", sessionKey: "k" } },
+      data: { viewedIndices: [57] },
+    });
+  });
+
+  it("records each distinct view until the budget is full, then refuses without writing", async () => {
+    // Nine viewed, one more allowed — the 10th.
+    mocks.findUnique.mockResolvedValue(storedRow([0, 1, 2, 3, 4, 5, 6, 7, 8]));
+    expect(await recordQuestionView("user-1", "k", 179)).toEqual({
+      allowed: true,
+      alreadyViewed: false,
+    });
+    expect(mocks.update).toHaveBeenCalledWith({
+      where: { userId_sessionKey: { userId: "user-1", sessionKey: "k" } },
+      data: { viewedIndices: [0, 1, 2, 3, 4, 5, 6, 7, 8, 179] },
+    });
+    mocks.update.mockClear();
+    // Ten viewed: an 11th distinct index is refused, and the
+    // row is not written — the refusal is the whole point.
+    mocks.findUnique.mockResolvedValue(storedRow([0, 1, 2, 3, 4, 5, 6, 7, 8, 179]));
+    expect(await recordQuestionView("user-1", "k", 42)).toEqual({
+      allowed: false,
+      alreadyViewed: false,
+    });
+    expect(mocks.update).not.toHaveBeenCalled();
+  });
+
+  it("a re-open is allowed and never writes", async () => {
+    mocks.findUnique.mockResolvedValue(storedRow([0, 1, 2, 3, 4, 5, 6, 7, 8, 9]));
+    expect(await recordQuestionView("user-1", "k", 9)).toEqual({
+      allowed: true,
+      alreadyViewed: true,
+    });
+    expect(mocks.update).not.toHaveBeenCalled();
+  });
+
+  it("returns null when there is no pin for the test", async () => {
+    mocks.findUnique.mockResolvedValue(null);
+    expect(await recordQuestionView("user-1", "k", 0)).toBeNull();
+    expect(mocks.update).not.toHaveBeenCalled();
+  });
+
+  it("returns null for a bad index and never writes", async () => {
+    mocks.findUnique.mockResolvedValue(storedRow([]));
+    expect(await recordQuestionView("user-1", "k", -1)).toBeNull();
+    expect(await recordQuestionView("user-1", "k", 1.5)).toBeNull();
+    expect(mocks.update).not.toHaveBeenCalled();
   });
 });

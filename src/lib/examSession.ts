@@ -41,6 +41,114 @@ import {
 /** A pinned exam lives 30 days from when the test starts. */
 export const EXAM_SESSION_TTL_MS = 30 * 24 * 60 * 60 * 1000;
 
+/**
+ * How many distinct questions a student WITHOUT an active
+ * subscription may open in one test. The budget is counted in
+ * DISPLAY-order indices — the indices the exam room actually
+ * fetches, into the pinned exam — never in stored/assembled
+ * indices: the exam shows questions in shuffled display order,
+ * so stored index 0 is almost never the first question shown,
+ * and a cap on stored indices 0–9 would block the very first
+ * question a free user opens. A subscriber has no budget at
+ * all. Re-opening a question already viewed costs nothing.
+ * The budget is separate from the 10-free-ANSWERS paywall (see
+ * FREE_ANSWERS in ./jamb): a free user may open 10 questions
+ * and answer 10 questions, and either limit stops them — the
+ * view budget stops them opening an 11th distinct stem, the
+ * answer paywall stops them answering an 11th question.
+ */
+export const FREE_VIEW_LIMIT = 10;
+
+/** What the view budget says about opening one question. */
+export interface ViewBudgetDecision {
+  /** False only when this is a new question and the budget is spent. */
+  allowed: boolean;
+  /** True when this question was already opened in this test. */
+  alreadyViewed: boolean;
+}
+
+/**
+ * Read the stored viewed indices back into shape. Pure: a
+ * stored value that is not a list of non-negative integers is
+ * treated as no views yet, and duplicates are dropped — the
+ * stored list is never trusted blindly, exactly like a stored
+ * pin. Sorted ascending, so the stored list is canonical.
+ */
+export function parseViewedIndices(value: unknown): number[] {
+  if (!Array.isArray(value)) return [];
+  const seen = new Set<number>();
+  for (const item of value) {
+    if (typeof item === "number" && Number.isInteger(item) && item >= 0) {
+      seen.add(item);
+    }
+  }
+  return [...seen].sort((a, b) => a - b);
+}
+
+/**
+ * The budget decision for opening one question, from the
+ * indices already viewed in this test. Pure — no database.
+ * A question already viewed is always allowed, however full
+ * the budget is; a new question is allowed only while fewer
+ * than FREE_VIEW_LIMIT distinct questions have been viewed.
+ */
+export function checkViewBudget(viewed: number[], index: number): ViewBudgetDecision {
+  const alreadyViewed = viewed.includes(index);
+  return {
+    allowed: alreadyViewed || viewed.length < FREE_VIEW_LIMIT,
+    alreadyViewed,
+  };
+}
+
+/** The viewed list with one more index recorded. Pure: a
+ * re-open changes nothing, a new view is added (sorted). */
+export function addViewedIndex(viewed: number[], index: number): number[] {
+  if (viewed.includes(index)) return [...viewed];
+  return [...viewed, index].sort((a, b) => a - b);
+}
+
+/**
+ * Record that this student opened one question of this test,
+ * and say whether the view budget allows it — for a student
+ * WITHOUT an active subscription (subscribers never call this:
+ * the budget does not apply to them, and nothing is recorded).
+ *
+ * The viewed indices live on the ExamSession row, so the budget
+ * survives a reload and the return from paying: a free user who
+ * opened 10 questions, paid, and comes back is a subscriber by
+ * then and is uncapped; one who opened 10 and has NOT paid
+ * still cannot open an 11th. Returns null when there is no pin
+ * for this test — the caller has already checked the pin, so
+ * that means the row vanished between the two reads.
+ *
+ * Two fetches for two different questions racing each other
+ * could each read the same list and both land, spending one
+ * view too many; the exam room fetches one question at a time,
+ * in sequence, so that race does not happen in practice, and
+ * the overspend would be one extra stem, not the whole exam.
+ */
+export async function recordQuestionView(
+  userId: string,
+  sessionKey: string,
+  index: number,
+): Promise<ViewBudgetDecision | null> {
+  if (!prisma) return null;
+  if (!Number.isInteger(index) || index < 0) return null;
+  const row = await prisma.examSession.findUnique({
+    where: { userId_sessionKey: { userId, sessionKey } },
+    select: { viewedIndices: true },
+  });
+  if (!row) return null;
+  const viewed = parseViewedIndices(row.viewedIndices);
+  const decision = checkViewBudget(viewed, index);
+  if (!decision.allowed || decision.alreadyViewed) return decision;
+  await prisma.examSession.update({
+    where: { userId_sessionKey: { userId, sessionKey } },
+    data: { viewedIndices: addViewedIndex(viewed, index) },
+  });
+  return decision;
+}
+
 /** The pinned exam, as the server holds it. */
 export interface ExamPin {
   userId: string;

@@ -5,6 +5,8 @@ import { loadQuestionBank } from "@/lib/questions";
 const mocks = vi.hoisted(() => ({
   getCurrentUser: vi.fn(),
   getPinnedQuestion: vi.fn(),
+  recordQuestionView: vi.fn(),
+  hasActiveSubscription: vi.fn(),
 }));
 
 vi.mock("@/lib/prisma", () => ({
@@ -17,6 +19,12 @@ vi.mock("@/lib/auth", () => ({
 
 vi.mock("@/lib/examSession", () => ({
   getPinnedQuestion: mocks.getPinnedQuestion,
+  recordQuestionView: mocks.recordQuestionView,
+  FREE_VIEW_LIMIT: 10,
+}));
+
+vi.mock("@/lib/subscription", () => ({
+  hasActiveSubscription: mocks.hasActiveSubscription,
 }));
 
 function getRequest(sessionKey: string, index: string, extra = ""): Request {
@@ -29,8 +37,14 @@ function getRequest(sessionKey: string, index: string, extra = ""): Request {
 beforeEach(() => {
   mocks.getCurrentUser.mockClear();
   mocks.getPinnedQuestion.mockClear();
+  mocks.recordQuestionView.mockClear();
+  mocks.hasActiveSubscription.mockClear();
   mocks.getCurrentUser.mockResolvedValue({ id: "user-1" });
   mocks.getPinnedQuestion.mockResolvedValue(null);
+  // A subscriber by default, so the existing serve tests run
+  // uncapped; the budget tests below switch this off.
+  mocks.hasActiveSubscription.mockResolvedValue(true);
+  mocks.recordQuestionView.mockResolvedValue({ allowed: true, alreadyViewed: false });
 });
 
 describe("GET /api/exam-questions", () => {
@@ -132,5 +146,90 @@ describe("GET /api/exam-questions", () => {
     const res = await GET(getRequest("", "0"));
     expect(res.status).toBe(400);
     expect(mocks.getPinnedQuestion).not.toHaveBeenCalled();
+  });
+
+  it("a subscriber is never capped: the view budget is not checked or recorded", async () => {
+    const bank = await loadQuestionBank("physics", 1);
+    mocks.getPinnedQuestion.mockResolvedValue({
+      id: bank[0].id,
+      subject: "physics",
+      batch: 1,
+      mode: "practice",
+      title: "Physics Practice",
+      durationMin: null,
+    });
+    const res = await GET(getRequest("k", "57"));
+    expect(res.status).toBe(200);
+    expect(mocks.hasActiveSubscription).toHaveBeenCalledWith("user-1");
+    expect(mocks.recordQuestionView).not.toHaveBeenCalled();
+  });
+
+  it("a non-subscriber may open a new question while the budget lasts, and the view is recorded", async () => {
+    const bank = await loadQuestionBank("physics", 1);
+    mocks.hasActiveSubscription.mockResolvedValue(false);
+    mocks.getPinnedQuestion.mockResolvedValue({
+      id: bank[0].id,
+      subject: "physics",
+      batch: 1,
+      mode: "practice",
+      title: "Physics Practice",
+      durationMin: null,
+    });
+    const res = await GET(getRequest("k", "57"));
+    expect(res.status).toBe(200);
+    expect(mocks.recordQuestionView).toHaveBeenCalledWith("user-1", "k", 57);
+    const data = (await res.json()) as { question: { id: string } };
+    expect(data.question.id).toBe(bank[0].id);
+  });
+
+  it("a non-subscriber re-opening a viewed question is served — a re-open costs nothing", async () => {
+    const bank = await loadQuestionBank("physics", 1);
+    mocks.hasActiveSubscription.mockResolvedValue(false);
+    mocks.recordQuestionView.mockResolvedValue({ allowed: true, alreadyViewed: true });
+    mocks.getPinnedQuestion.mockResolvedValue({
+      id: bank[0].id,
+      subject: "physics",
+      batch: 1,
+      mode: "practice",
+      title: "Physics Practice",
+      durationMin: null,
+    });
+    const res = await GET(getRequest("k", "57"));
+    expect(res.status).toBe(200);
+    expect(mocks.recordQuestionView).toHaveBeenCalledWith("user-1", "k", 57);
+  });
+
+  it("a non-subscriber opening an 11th distinct question gets a 402 with needsSubscription — and no stem", async () => {
+    const bank = await loadQuestionBank("physics", 1);
+    mocks.hasActiveSubscription.mockResolvedValue(false);
+    mocks.recordQuestionView.mockResolvedValue({ allowed: false, alreadyViewed: false });
+    mocks.getPinnedQuestion.mockResolvedValue({
+      id: bank[0].id,
+      subject: "physics",
+      batch: 1,
+      mode: "practice",
+      title: "Physics Practice",
+      durationMin: null,
+    });
+    const res = await GET(getRequest("k", "42"));
+    expect(res.status).toBe(402);
+    const data = (await res.json()) as {
+      error: string;
+      needsSubscription?: boolean;
+      freeViewLimit?: number;
+    };
+    expect(data.needsSubscription).toBe(true);
+    expect(data.freeViewLimit).toBe(10);
+    expect(data.error).toContain("10 free questions");
+    // The refusal carries no question at all.
+    expect(JSON.stringify(data)).not.toContain(bank[0].question);
+    expect(mocks.recordQuestionView).toHaveBeenCalledWith("user-1", "k", 42);
+  });
+
+  it("the budget is checked only after the pin — an unpinned index is a 404, not a 402", async () => {
+    mocks.hasActiveSubscription.mockResolvedValue(false);
+    const res = await GET(getRequest("k", "0"));
+    expect(res.status).toBe(404);
+    expect(mocks.recordQuestionView).not.toHaveBeenCalled();
   });
 });

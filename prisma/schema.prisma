@@ -163,6 +163,15 @@ model ExamSession {
   sections    Json
   /// The question set (batch) the exam was assembled from.
   batch       Int
+  /// Display-order indices (into the pinned exam) this student
+  /// has already opened, for the free-user view budget: a
+  /// non-subscriber may open any 10 distinct questions per test
+  /// (see FREE_VIEW_LIMIT in src/lib/examSession.ts), and
+  /// re-opening one already viewed costs nothing from the
+  /// budget. Subscribers are never recorded here — the budget
+  /// does not apply to them. Stored on the row so the budget
+  /// survives reloads and the return from paying.
+  viewedIndices Json @default("[]")
   createdAt   DateTime @default(now())
   expiresAt   DateTime
 

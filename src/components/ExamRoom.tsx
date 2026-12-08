@@ -138,7 +138,12 @@ type Stage = "ready" | "taking" | "paywall";
  *   the test pauses at the paywall and the student must subscribe
  *   to continue — or finish here, submitting with the 10 answers
  *   they gave, so the session is saved and shows in their account
- *   like any paid session. A subscriber is never stopped.
+ *   like any paid session. A subscriber is never stopped. A free
+ *   user may also OPEN only 10 distinct questions in a test: the
+ *   server refuses an 11th with a 402, and the room shows the
+ *   subscribe prompt for that question instead of a load error
+ *   (see the fetch effect below). Re-opening a question already
+ *   opened always works, and a subscriber is never refused.
  * - `sessionKey`: the identity of this test (subjects, timing,
  *   shuffle). The in-progress session — the exam shell (or the
  *   assembled exam, on saves from before the delivery fix), the
@@ -227,6 +232,14 @@ export default function ExamRoom({
   // gone from the server, or the network dropped). The student
   // can retry it — nothing else about the attempt is lost.
   const [loadError, setLoadError] = useState<string | null>(null);
+  // The assembled index of the question on screen whose stem the
+  // server refused because the free view budget is spent — 10
+  // distinct questions opened in this test, and this is an 11th.
+  // The room shows the subscribe prompt for that question
+  // instead of a load error; going back to a question already
+  // opened loads it as normal, so the number stays tied to the
+  // refused question, not to the room.
+  const [viewPaywalledFor, setViewPaywalledFor] = useState<number | null>(null);
   // Bumped by the retry button so the fetch effect runs again
   // for the same question.
   const [fetchAttempt, setFetchAttempt] = useState(0);
@@ -751,7 +764,11 @@ export default function ExamRoom({
   // questions are already in the restored exam and nothing is
   // fetched. A failed fetch leaves the answers alone — the
   // student retries from the card below, and moving to another
-  // question fetches that one instead.
+  // question fetches that one instead. A 402 with
+  // needsSubscription is NOT a failure: the free view budget is
+  // spent, so the room shows the subscribe prompt for this
+  // question instead of a load error — the question is not
+  // broken, it is behind the subscription.
   /* eslint-disable react-hooks/set-state-in-effect -- fetch result lands in state, see above */
   useEffect(() => {
     if (restoredExam) return;
@@ -762,6 +779,13 @@ export default function ExamRoom({
     setLoadError(null);
     fetch(`/api/exam-questions?sessionKey=${encodeURIComponent(sessionKey)}&index=${index}`)
       .then(async (res) => {
+        if (res.status === 402) {
+          const data = (await res.json().catch(() => ({}))) as {
+            needsSubscription?: unknown;
+          };
+          if (data.needsSubscription === true) return null;
+          throw new Error(`Question ${res.status}`);
+        }
         if (!res.ok) throw new Error(`Question ${res.status}`);
         const data = (await res.json()) as { question?: ClientQuestion };
         if (!data.question || typeof data.question !== "object") {
@@ -771,6 +795,10 @@ export default function ExamRoom({
       })
       .then((question) => {
         if (cancelled) return;
+        if (question === null) {
+          setViewPaywalledFor(index);
+          return;
+        }
         setLoaded((prev) => {
           const next = new Map(prev);
           next.set(index, question);
@@ -1158,7 +1186,36 @@ export default function ExamRoom({
               <h2 className="text-lg font-extrabold tracking-tight text-tg-blue-deep">
                 Question {withinSection + 1}.
               </h2>
-              {loadError ? (
+              {viewPaywalledFor === displayIndex ? (
+                <>
+                  <p className="eyebrow mt-3">Full usage</p>
+                  <p className="mt-3 text-sm leading-relaxed text-slate-600">
+                    You have viewed your 10 free questions for this test. Subscribe for full
+                    usage — {formatNaira(priceNgn)} per month — to see this question and the
+                    rest of the test. Your answers so far are saved, and you will pick up from
+                    where you stopped.
+                  </p>
+                  <div className="mt-4 flex flex-wrap gap-3">
+                    <Link
+                      href={`/subscribe?next=${encodeURIComponent(returnUrl)}`}
+                      className="btn btn-primary"
+                    >
+                      Subscribe for full usage — {formatNaira(priceNgn)}/month
+                    </Link>
+                    <button
+                      type="button"
+                      onClick={() => window.location.reload()}
+                      className="btn btn-secondary"
+                    >
+                      I have subscribed — continue
+                    </button>
+                  </div>
+                  <p className="mt-3 text-xs text-slate-500">
+                    Questions you have already opened are still here — use the numbered
+                    navigator to go back to one, or finish with the answers you have given.
+                  </p>
+                </>
+              ) : loadError ? (
                 <>
                   <p className="alert alert-warn mt-3">{loadError}</p>
                   <button

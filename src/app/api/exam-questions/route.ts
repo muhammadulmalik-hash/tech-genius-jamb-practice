@@ -1,7 +1,8 @@
 import { NextResponse } from "next/server";
 import { prisma } from "@/lib/prisma";
 import { getCurrentUser } from "@/lib/auth";
-import { getPinnedQuestion } from "@/lib/examSession";
+import { FREE_VIEW_LIMIT, getPinnedQuestion, recordQuestionView } from "@/lib/examSession";
+import { hasActiveSubscription } from "@/lib/subscription";
 import { loadQuestionBank } from "@/lib/questions";
 import { toClientExam } from "@/lib/jamb";
 
@@ -32,10 +33,30 @@ import { toClientExam } from "@/lib/jamb";
  * determined one (any cap generous enough for a classroom
  * allows the 180 fetches a mock needs). The protection here is
  * the pin itself: only this student's own exam, only by index,
- * only while signed in. A student who clicks through every
- * question one by one can eventually see each stem that way —
- * that is the residual exposure, and it is stated in the exam
- * room: the page data at load holds no stems at all.
+ * only while signed in.
+ *
+ * On top of the pin, a student WITHOUT an active subscription
+ * has a VIEW BUDGET: they may open any 10 distinct questions
+ * in this test — the first 10 display-order indices they open
+ * — and the 11th distinct question is refused with a 402 and
+ * `needsSubscription: true`, which the exam room shows as a
+ * subscribe prompt. Re-opening a question already viewed is
+ * always allowed and costs nothing from the budget, and a
+ * subscriber has no budget at all. The budget is counted in
+ * display-order indices, not stored indices: the exam shows
+ * questions in shuffled display order, so a cap on stored
+ * indices 0–9 would block the very first question a free user
+ * opens. Viewed indices are recorded on the ExamSession row
+ * (see recordQuestionView in src/lib/examSession), so the
+ * budget survives reloads and the return from paying — and a
+ * student who pays mid-test comes back a subscriber and is
+ * uncapped. That closes the residual exposure this comment
+ * used to state as open: a free user clicking through every
+ * question one by one now sees only the first 10 distinct
+ * stems in a test, never the whole exam. The budget is
+ * separate from the 10-free-ANSWERS paywall (see FREE_ANSWERS
+ * in src/lib/jamb): either limit stops a free user, each in
+ * its own place.
  */
 export async function GET(request: Request) {
   if (!prisma) {
@@ -74,6 +95,34 @@ export async function GET(request: Request) {
       { error: "That question is not part of this test." },
       { status: 404 },
     );
+  }
+  // The view budget, for a student without an active
+  // subscription: the first 10 distinct questions in this test
+  // are free to open; the 11th distinct one is refused with a
+  // 402 the exam room shows as a subscribe prompt. Re-opening
+  // a question already viewed is always allowed, and a
+  // subscriber is never checked or recorded — no budget at all.
+  // The recording happens before the stem is served, so a
+  // refused fetch never leaks the question it asked for.
+  if (!(await hasActiveSubscription(user.id))) {
+    const view = await recordQuestionView(user.id, sessionKey, index);
+    if (view === null) {
+      // The pin was there a moment ago and its row is gone now.
+      return NextResponse.json(
+        { error: "That question is not part of this test." },
+        { status: 404 },
+      );
+    }
+    if (!view.allowed) {
+      return NextResponse.json(
+        {
+          error: `You have viewed your ${FREE_VIEW_LIMIT} free questions for this test. Subscribe for full usage to see more.`,
+          needsSubscription: true,
+          freeViewLimit: FREE_VIEW_LIMIT,
+        },
+        { status: 402 },
+      );
+    }
   }
   const bank = await loadQuestionBank(pinned.subject, pinned.batch);
   const found = bank.find((q) => q.id === pinned.id);
