@@ -162,6 +162,19 @@ describe("getOrCreateExamPin — the pin, not a re-assembly", () => {
     expect(pinToShell(pin).questionIds).toEqual(["eng-1", "eng-2", "phy-1"]);
   });
 
+  it("records whether the start was free", async () => {
+    const exam = makeExam();
+    await getOrCreateExamPin("user-1", "k", exam, 2, NOW);
+    expect((mocks.create.mock.calls[0][0].data as Record<string, unknown>).freeStart).toBe(
+      true,
+    );
+    mocks.create.mockClear();
+    await getOrCreateExamPin("user-1", "k2", exam, 2, NOW, true);
+    expect((mocks.create.mock.calls[0][0].data as Record<string, unknown>).freeStart).toBe(
+      false,
+    );
+  });
+
   it("reuses the stored pin on a later visit, even when the assembly would draw differently", async () => {
     const first = makeExam();
     const stored = pinFromExam("user-1", "k", first, 2, NOW);

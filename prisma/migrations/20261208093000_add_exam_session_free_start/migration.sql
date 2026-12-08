@@ -1,0 +1,11 @@
+-- A test started while the student had no active subscription
+-- is a free start. The free-test limit (5 free test starts,
+-- then subscribe — see FREE_TEST_LIMIT in src/lib/freeTestLimit)
+-- counts ExamSession rows with freeStart true. The flag is set
+-- when the exam is pinned (see getOrCreateExamPin in
+-- src/lib/examSession). Rows from before this change default to
+-- free (true): every account that ever started a test before
+-- this shipped was a free account — the only account that ever
+-- paid is the owner's own test account, and it holds an active
+-- subscription, so the limit never gates it.
+ALTER TABLE "ExamSession" ADD COLUMN "freeStart" BOOLEAN NOT NULL DEFAULT true;
