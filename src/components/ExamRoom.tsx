@@ -1204,8 +1204,7 @@ export default function ExamRoom({
                   <p className="mt-3 text-sm leading-relaxed text-slate-600">
                     You have viewed your 10 free questions for this test. Subscribe for full
                     usage — {formatNaira(priceNgn)} per month — to see this question and the
-                    rest of the test. Your answers so far are saved, and you will pick up from
-                    where you stopped.
+                    rest of the test.
                   </p>
                   <div className="mt-4 flex flex-wrap gap-3">
                     <Link
@@ -1222,10 +1221,6 @@ export default function ExamRoom({
                       I have subscribed — continue
                     </button>
                   </div>
-                  <p className="mt-3 text-xs text-slate-500">
-                    Questions you have already opened are still here — use the numbered
-                    navigator to go back to one, or finish with the answers you have given.
-                  </p>
                 </>
               ) : loadError ? (
                 <>
