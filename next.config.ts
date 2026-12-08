@@ -1,4 +1,5 @@
 import type { NextConfig } from "next";
+import { withSentryConfig } from "@sentry/nextjs/config";
 
 const nextConfig: NextConfig = {
   // Hide the X-Powered-By: Next.js response header (fingerprinting).
@@ -26,7 +27,8 @@ const nextConfig: NextConfig = {
    * - Content-Security-Policy: scripts, styles and images only
    *   from this site and the third parties the site actually
    *   uses — Paystack (checkout + API), Google (sign-in),
-   *   Microsoft Clarity (analytics), the
+   *   Microsoft Clarity (analytics), Sentry (error tracking,
+   *   only once a DSN is set), the
    *   Tech Genius CBT site (header logo) and Wikimedia (JAMB
    *   logo). 'unsafe-inline' stays for scripts and styles:
    *   Next.js needs inline scripts to hydrate, and removing it
@@ -53,7 +55,7 @@ const nextConfig: NextConfig = {
       "style-src 'self' 'unsafe-inline'",
       "img-src 'self' data: https://tech-genius-cbt.vercel.app https://upload.wikimedia.org",
       "font-src 'self'",
-      "connect-src 'self' https://*.paystack.com https://accounts.google.com https://*.clarity.ms",
+      "connect-src 'self' https://*.paystack.com https://accounts.google.com https://*.clarity.ms https://*.sentry.io",
       "frame-src https://*.paystack.com",
       "frame-ancestors 'none'",
       "form-action 'self'",
@@ -82,4 +84,15 @@ const nextConfig: NextConfig = {
   },
 };
 
-export default nextConfig;
+export default withSentryConfig(nextConfig, {
+  // No Sentry org/project yet — no account exists. These come from env
+  // vars once the project is created; until then the wrapper is a
+  // pass-through and no source maps are uploaded.
+  org: process.env.SENTRY_ORG,
+  project: process.env.SENTRY_PROJECT,
+  // Uploads source maps for readable stack traces once set in Vercel.
+  authToken: process.env.SENTRY_AUTH_TOKEN,
+
+  // Only print logs for uploading source maps in CI
+  silent: !process.env.CI,
+});
