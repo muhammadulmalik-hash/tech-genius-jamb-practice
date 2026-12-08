@@ -114,7 +114,7 @@ describe("Google sign-in lib", () => {
 
   it("the redirect URI is the exact callback URL", () => {
     expect(googleCallbackUrl()).toBe(
-      "https://tech-genius-jamb-practice.vercel.app/api/auth/google/callback",
+      "https://techgeniusjambpractice.com/api/auth/google/callback",
     );
   });
 
@@ -401,7 +401,7 @@ describe("Native-app Google sign-in (PKCE + handoff)", () => {
 
   it("the app callback URL is the app-callback route, and the deep link uses the app scheme", () => {
     expect(googleAppCallbackUrl()).toBe(
-      "https://tech-genius-jamb-practice.vercel.app/api/auth/google/app-callback",
+      "https://techgeniusjambpractice.com/api/auth/google/app-callback",
     );
     expect(GOOGLE_APP_SCHEME).toBe("com.techgenius.jambpractice");
     expect(googleAppAuthDeepLink({ code: "auth-code", state: STATE })).toBe(

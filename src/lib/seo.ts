@@ -10,7 +10,7 @@
 
 import type { Metadata } from "next";
 
-export const SITE_URL = "https://tech-genius-jamb-practice.vercel.app";
+export const SITE_URL = "https://techgeniusjambpractice.com";
 export const SITE_NAME = "Tech Genius JAMB Practice";
 export const SITE_TAGLINE = "Technology. Innovation. Excellence.";
 export const CONTACT_EMAIL = "techgenius872@gmail.com";
