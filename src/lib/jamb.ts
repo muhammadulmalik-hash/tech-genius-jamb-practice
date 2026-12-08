@@ -179,6 +179,29 @@ export function paywallReached(answeredCount: number, subscribed: boolean): bool
 }
 
 /**
+ * Whether leaving the page should auto-submit the attempt.
+ * Only fires when the timed mock is set to auto-submit on leave,
+ * the subscribe prompt is not showing (leaving to subscribe is
+ * not leaving the test), and the student has answered at least
+ * one question. Leaving a test with nothing answered must not
+ * submit it: the pinned session stays and the student resumes
+ * it instead, and no review of questions they never answered
+ * is shown. The countdown timer is a separate path (it calls
+ * finish() directly on timeout) and is not gated here.
+ */
+export function shouldAutoSubmitOnLeave(
+  autoSubmitOnLeave: boolean,
+  paywallShowing: boolean,
+  answers: (number | null)[],
+): boolean {
+  return (
+    autoSubmitOnLeave &&
+    !paywallShowing &&
+    answers.some((a) => a !== null)
+  );
+}
+
+/**
  * One practice question, exactly as stored in
  * data/questions/<subject>.json:
  *

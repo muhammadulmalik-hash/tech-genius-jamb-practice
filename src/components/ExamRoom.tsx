@@ -9,6 +9,7 @@ import {
   paywallReached,
   questionDisplayOrder,
   questionNavigator,
+  shouldAutoSubmitOnLeave,
   practiceSubjectBySlug,
   type ClientExam,
   type ClientQuestion,
@@ -534,11 +535,22 @@ export default function ExamRoom({
   // or otherwise left the page. Fires at most once per attempt.
   // Never fires at the paywall: leaving to subscribe is not
   // leaving the test, and the saved session is what brings them back.
-  // The submit goes by fetch with keepalive (see finish): the
-  // small ids-and-answers body fits the keepalive limit, so the
-  // request survives the page going away.
+  // Never fires with nothing answered: leaving a test the student
+  // never started must not submit it — the pinned session stays
+  // and they resume it instead, and no review of questions they
+  // never answered is shown. The submit goes by fetch with
+  // keepalive (see finish): the small ids-and-answers body fits
+  // the keepalive limit, so the request survives the page going
+  // away.
   const fireAutoSubmit = useCallback(() => {
-    if (!autoSubmitOnLeave || paywallRef.current) return;
+    if (
+      !shouldAutoSubmitOnLeave(
+        autoSubmitOnLeave,
+        paywallRef.current,
+        answersRef.current,
+      )
+    )
+      return;
     finish(answersRef.current, true);
   }, [autoSubmitOnLeave, finish]);
 
