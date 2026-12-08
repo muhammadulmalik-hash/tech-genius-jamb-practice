@@ -9,6 +9,26 @@ import {
   type SubscriptionReceiptStore,
 } from "./subscriptionReceipt";
 
+const mailMocks = vi.hoisted(() => ({
+  sendMail: vi.fn(),
+  createTransport: vi.fn(),
+}));
+
+vi.mock("nodemailer", () => ({
+  default: { createTransport: mailMocks.createTransport },
+}));
+
+/** A fake key: it proves the transport reads the value from the
+ * environment — no real key is written anywhere in code or tests. */
+const FAKE_RESEND_KEY = "re_test_fake_key_12345";
+
+beforeEach(() => {
+  mailMocks.sendMail.mockReset();
+  mailMocks.sendMail.mockResolvedValue({});
+  mailMocks.createTransport.mockReset();
+  mailMocks.createTransport.mockImplementation(() => ({ sendMail: mailMocks.sendMail }));
+});
+
 const INPUT: SubscriptionReceiptInput = {
   studentName: "Onoruoiza Abdul",
   studentEmail: "student@example.com",
@@ -97,15 +117,19 @@ describe("subscriptionStartsAt", () => {
 });
 
 describe("sendSubscriptionReceiptEmail", () => {
+  const savedKey = process.env.RESEND_API_KEY;
   const savedUser = process.env.GMAIL_USER;
   const savedPass = process.env.GMAIL_APP_PASSWORD;
 
   beforeEach(() => {
+    delete process.env.RESEND_API_KEY;
     delete process.env.GMAIL_USER;
     delete process.env.GMAIL_APP_PASSWORD;
   });
 
   afterEach(() => {
+    if (savedKey !== undefined) process.env.RESEND_API_KEY = savedKey;
+    else delete process.env.RESEND_API_KEY;
     if (savedUser !== undefined) process.env.GMAIL_USER = savedUser;
     else delete process.env.GMAIL_USER;
     if (savedPass !== undefined) process.env.GMAIL_APP_PASSWORD = savedPass;
@@ -131,6 +155,33 @@ describe("sendSubscriptionReceiptEmail", () => {
     expect(mail.text).toContain("3 December 2026");
     expect(mail.text).toContain("2 January 2027");
     expect(mail.html).toContain("₦3,000/month");
+  });
+
+  it("sends the receipt through Resend from the brand domain", async () => {
+    process.env.RESEND_API_KEY = FAKE_RESEND_KEY;
+    const result = await sendSubscriptionReceiptEmail(INPUT);
+    expect(result).toEqual({ sent: true });
+    expect(mailMocks.createTransport).toHaveBeenCalledOnce();
+    const config = mailMocks.createTransport.mock.calls[0][0] as Record<string, unknown>;
+    expect(config.host).toBe("smtp.resend.com");
+    expect(config.auth).toEqual({ user: "resend", pass: FAKE_RESEND_KEY });
+    expect(mailMocks.sendMail).toHaveBeenCalledOnce();
+    const mail = mailMocks.sendMail.mock.calls[0][0] as Record<string, unknown>;
+    expect(mail.from).toBe(
+      "Tech Genius JAMB Practice <no-reply@techgeniusjambpractice.com>",
+    );
+    expect(mail.to).toBe("student@example.com");
+  });
+
+  it("falls back to Gmail from the Gmail address when no Resend key is set", async () => {
+    process.env.GMAIL_USER = "techgenius872@gmail.com";
+    process.env.GMAIL_APP_PASSWORD = "gmail-app-password";
+    const result = await sendSubscriptionReceiptEmail(INPUT);
+    expect(result).toEqual({ sent: true });
+    const config = mailMocks.createTransport.mock.calls[0][0] as Record<string, unknown>;
+    expect(config.host).toBe("smtp.gmail.com");
+    const mail = mailMocks.sendMail.mock.calls[0][0] as Record<string, unknown>;
+    expect(mail.from).toBe("Tech Genius JAMB Practice <techgenius872@gmail.com>");
   });
 });
 
@@ -177,6 +228,7 @@ describe("sendSubscriptionReceiptOnce", () => {
   });
 
   it("returns not-configured and releases the claim when Gmail is not set up", async () => {
+    delete process.env.RESEND_API_KEY;
     delete process.env.GMAIL_USER;
     delete process.env.GMAIL_APP_PASSWORD;
     const { db, payments } = fakeStore();
