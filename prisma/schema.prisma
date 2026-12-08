@@ -172,6 +172,17 @@ model ExamSession {
   /// does not apply to them. Stored on the row so the budget
   /// survives reloads and the return from paying.
   viewedIndices Json @default("[]")
+  /// Whether this test was started while the student had no
+  /// active subscription — a free start. The free-test limit
+  /// (5 free test starts, then subscribe — see FREE_TEST_LIMIT
+  /// in src/lib/freeTestLimit) counts rows with freeStart true.
+  /// Set when the exam is pinned (see getOrCreateExamPin).
+  /// Rows from before this change default to free (true): every
+  /// account that ever started a test before this shipped was a
+  /// free account — the only account that ever paid is the
+  /// owner's own test account, and it holds an active
+  /// subscription, so the limit never gates it.
+  freeStart     Boolean @default(true)
   createdAt   DateTime @default(now())
   expiresAt   DateTime
 

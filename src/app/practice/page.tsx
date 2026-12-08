@@ -1,11 +1,13 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import ExamRoom from "@/components/ExamRoom";
+import FreeTestLimitPrompt from "@/components/FreeTestLimitPrompt";
 import LockedLink from "@/components/LockedLink";
 import PracticeCountPicker from "@/components/PracticeCountPicker";
 import { PRACTICE_SEO, pageMetadata } from "@/lib/seo";
 import { PRACTICE_SUBJECTS, assemblePractice, practiceSubjectBySlug, storyPathForSubject, type SubjectSlug } from "@/lib/jamb";
-import { getOrCreateExamPin, pinToShell } from "@/lib/examSession";
+import { getExamPin, getOrCreateExamPin, pinToShell } from "@/lib/examSession";
+import { freeTestLimitReached } from "@/lib/freeTestLimit";
 import { loadQuestionBank } from "@/lib/questions";
 import { requireUser } from "@/lib/gating";
 import { hasActiveSubscription, getQuestionBatch } from "@/lib/subscription";
@@ -136,6 +138,24 @@ export default async function PracticePage({
   // this exact session. The batch is part of the key so switching
   // sets mid-test cannot corrupt a session stored under the old set.
   const sessionKey = `practice:${subject.slug}:count=${chosenCount}:timed=${timed ? 1 : 0}:shuffle=${shuffle ? 1 : 0}:batch=${batch}`;
+  // A session already pinned is a resume, not a new start — it
+  // is never refused. A new session for an unpaid student is
+  // refused once they have used their 5 free test starts (see
+  // FREE_TEST_LIMIT in src/lib/freeTestLimit): the subscribe
+  // prompt is shown instead of starting the session.
+  // Subscribers are never refused.
+  const existingPin = await getExamPin(userId, sessionKey);
+  if (!existingPin && (await freeTestLimitReached(userId, subscribed))) {
+    const returnUrl = `/practice?subject=${subject.slug}&count=${chosenCount}${timed ? "&timed=1" : ""}`;
+    return (
+      <div>
+        <div className="page-heading-panel">
+          <h1 className="page-title">{subject.name} practice</h1>
+        </div>
+        <FreeTestLimitPrompt returnUrl={returnUrl} priceNgn={getMonthlyPriceNgn()} />
+      </div>
+    );
+  }
   // Pin the exam just assembled — its batch and its shuffled
   // order, recorded as ordered question ids (see
   // src/lib/examSession). A later visit to this session reuses
@@ -145,7 +165,9 @@ export default async function PracticePage({
   // stem is fetched one at a time from the pinned exam while
   // the session runs (see GET /api/exam-questions). The answer
   // key never leaves the server, exactly as before.
-  const shell = pinToShell(await getOrCreateExamPin(userId, sessionKey, exam, batch));
+  const shell = pinToShell(
+    await getOrCreateExamPin(userId, sessionKey, exam, batch, undefined, subscribed),
+  );
 
   return (
     <div>

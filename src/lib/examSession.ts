@@ -290,9 +290,13 @@ export async function getExamPin(
  * same test both get the one row that lands first (the unique
  * key rejects the second write, and the stored pin is read
  * back instead) — never two different exams for one test.
- * Without a database the pin cannot be stored, so the
- * in-memory pin is returned and the question fetches will
- * report the exam as unavailable (see GET /api/exam-questions).
+ * The row records whether the start was free (see freeStart
+ * in the schema): a test started while subscribed is not a
+ * free start and never counts towards the free-test limit
+ * (see FREE_TEST_LIMIT in ./freeTestLimit). Without a database
+ * the pin cannot be stored, so the in-memory pin is returned
+ * and the question fetches will report the exam as unavailable
+ * (see GET /api/exam-questions).
  */
 export async function getOrCreateExamPin(
   userId: string,
@@ -300,6 +304,7 @@ export async function getOrCreateExamPin(
   exam: AssembledExam,
   batch: number,
   now = new Date(),
+  subscribed = false,
 ): Promise<ExamPin> {
   const existing = await getExamPin(userId, sessionKey, now);
   if (existing) return existing;
@@ -317,6 +322,7 @@ export async function getOrCreateExamPin(
         sections: pin.sections as unknown as Prisma.InputJsonValue,
         batch: pin.batch,
         expiresAt: pin.expiresAt,
+        freeStart: !subscribed,
       },
     });
   } catch (err) {
