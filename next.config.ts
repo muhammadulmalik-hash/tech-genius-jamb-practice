@@ -25,7 +25,8 @@ const nextConfig: NextConfig = {
    *
    * - Content-Security-Policy: scripts, styles and images only
    *   from this site and the third parties the site actually
-   *   uses — Paystack (checkout + API), Google (sign-in), the
+   *   uses — Paystack (checkout + API), Google (sign-in),
+   *   Microsoft Clarity (analytics), the
    *   Tech Genius CBT site (header logo) and Wikimedia (JAMB
    *   logo). 'unsafe-inline' stays for scripts and styles:
    *   Next.js needs inline scripts to hydrate, and removing it
@@ -48,11 +49,11 @@ const nextConfig: NextConfig = {
   async headers() {
     const csp = [
       "default-src 'self'",
-      "script-src 'self' 'unsafe-inline' https://*.paystack.com https://accounts.google.com",
+      "script-src 'self' 'unsafe-inline' https://*.paystack.com https://accounts.google.com https://*.clarity.ms",
       "style-src 'self' 'unsafe-inline'",
       "img-src 'self' data: https://tech-genius-cbt.vercel.app https://upload.wikimedia.org",
       "font-src 'self'",
-      "connect-src 'self' https://*.paystack.com https://accounts.google.com",
+      "connect-src 'self' https://*.paystack.com https://accounts.google.com https://*.clarity.ms",
       "frame-src https://*.paystack.com",
       "frame-ancestors 'none'",
       "form-action 'self'",
