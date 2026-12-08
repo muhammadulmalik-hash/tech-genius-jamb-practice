@@ -22,17 +22,21 @@
  * logs without the reference, and returns a result instead of
  * throwing.
  *
- * The email comes from techgenius872@gmail.com over Gmail SMTP.
- * The credentials live in GMAIL_USER and GMAIL_APP_PASSWORD (an
- * app password, not the account password) — until they are set,
- * sending is skipped and the receipt is not claimed, so nothing is
- * lost: it will be sent on the next attempt once they are set.
+ * The email comes from no-reply@techgeniusjambpractice.com
+ * over Resend when RESEND_API_KEY is set, and from
+ * techgenius872@gmail.com over Gmail SMTP otherwise (see
+ * ./mailTransport). The credentials live in RESEND_API_KEY or
+ * in GMAIL_USER and GMAIL_APP_PASSWORD (an app password, not
+ * the account password) — until either is set, sending is
+ * skipped and the receipt is not claimed, so nothing is lost:
+ * it will be sent on the next attempt once they are set.
  */
 
-import nodemailer, { type Transporter } from "nodemailer";
+import { type Transporter } from "nodemailer";
+import { createMailTransport } from "./mailTransport";
 import { formatNaira, getMonthlyPriceNgn, SUBSCRIPTION_DAYS } from "./pricing";
 
-/** The sender the student sees. */
+/** The sender the student sees on the Gmail fallback. */
 export const SUBSCRIPTION_RECEIPT_FROM =
   "Tech Genius JAMB Practice <techgenius872@gmail.com>";
 
@@ -159,36 +163,25 @@ techgenius872@gmail.com`;
   return { subject, text, html };
 }
 
-/** The Gmail SMTP transporter, or null when the credentials are not set. */
-function createGmailTransporter(): Transporter | null {
-  const user = process.env.GMAIL_USER;
-  const pass = process.env.GMAIL_APP_PASSWORD;
-  if (!user || !pass) return null;
-  return nodemailer.createTransport({
-    host: "smtp.gmail.com",
-    port: 465,
-    secure: true,
-    auth: { user, pass },
-  });
-}
-
 /**
- * Sends the receipt email. With no transporter given, one is built
- * from GMAIL_USER and GMAIL_APP_PASSWORD; when either is missing
- * the send is skipped ({sent: false, reason: "not-configured"})
- * without throwing. A transporter can be injected (tests do this).
- * A failed send throws — the caller
- * (sendSubscriptionReceiptOnce) handles it.
+ * Sends the receipt email. With no transporter given, one is
+ * built by ./mailTransport — Resend when RESEND_API_KEY is set,
+ * Gmail when it is not; when neither is set the send is skipped
+ * ({sent: false, reason: "not-configured"}) without throwing. A
+ * transporter can be injected (tests do this). A failed send
+ * throws — the caller (sendSubscriptionReceiptOnce) handles it.
  */
 export async function sendSubscriptionReceiptEmail(
   input: SubscriptionReceiptInput,
   transporter?: Transporter,
 ): Promise<SendReceiptResult> {
-  const mailer = transporter ?? createGmailTransporter();
-  if (!mailer) return { sent: false, reason: "not-configured" };
+  const mail = transporter
+    ? { transporter, from: SUBSCRIPTION_RECEIPT_FROM }
+    : createMailTransport(SUBSCRIPTION_RECEIPT_FROM);
+  if (!mail) return { sent: false, reason: "not-configured" };
   const { subject, text, html } = buildSubscriptionReceipt(input);
-  await mailer.sendMail({
-    from: SUBSCRIPTION_RECEIPT_FROM,
+  await mail.transporter.sendMail({
+    from: mail.from,
     to: input.studentEmail,
     subject,
     text,

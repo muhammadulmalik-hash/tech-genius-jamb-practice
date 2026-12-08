@@ -2,18 +2,20 @@
  * Account emails — SERVER ONLY.
  *
  * The verification code sent at sign-up and the password-reset
- * link. Same mail setup as the subscription receipts: Gmail SMTP
- * from techgenius872@gmail.com, credentials in GMAIL_USER and
- * GMAIL_APP_PASSWORD. Until they are set, sending is skipped and
- * the caller is told — nothing throws, so a missing mail setup
- * never crashes a sign-up.
+ * link. Same mail setup as the subscription receipts: Resend
+ * from no-reply@techgeniusjambpractice.com when RESEND_API_KEY
+ * is set, Gmail SMTP from techgenius872@gmail.com otherwise
+ * (see ./mailTransport). Until either is set, sending is
+ * skipped and the caller is told — nothing throws, so a missing
+ * mail setup never crashes a sign-up.
  *
  * A transporter can be injected (tests do this).
  */
 
-import nodemailer, { type Transporter } from "nodemailer";
+import { type Transporter } from "nodemailer";
+import { createMailTransport } from "./mailTransport";
 
-/** The sender the student sees. */
+/** The sender the student sees on the Gmail fallback. */
 export const AUTH_EMAIL_FROM = "Tech Genius JAMB Practice <techgenius872@gmail.com>";
 
 /** Where the student signs in to practise. */
@@ -21,17 +23,40 @@ export const SITE_URL = "https://techgeniusjambpractice.com";
 
 export type SendMailResult = { sent: true } | { sent: false; reason: string };
 
-/** The Gmail SMTP transporter, or null when the credentials are not set. */
-function createGmailTransporter(): Transporter | null {
-  const user = process.env.GMAIL_USER;
-  const pass = process.env.GMAIL_APP_PASSWORD;
-  if (!user || !pass) return null;
-  return nodemailer.createTransport({
-    host: "smtp.gmail.com",
-    port: 465,
-    secure: true,
-    auth: { user, pass },
-  });
+/** Sends the verification code email. "not-configured" when
+ * neither Resend nor Gmail is set up. A failed send throws —
+ * the caller decides what the student sees. */
+export async function sendVerificationCodeEmail(
+  email: string,
+  code: string,
+  minutesValid: number,
+  transporter?: Transporter,
+): Promise<SendMailResult> {
+  const mail = transporter
+    ? { transporter, from: AUTH_EMAIL_FROM }
+    : createMailTransport(AUTH_EMAIL_FROM);
+  if (!mail) return { sent: false, reason: "not-configured" };
+  const { subject, text, html } = buildVerificationEmail(code, minutesValid);
+  await mail.transporter.sendMail({ from: mail.from, to: email, subject, text, html });
+  return { sent: true };
+}
+
+/** Sends the password-reset email. "not-configured" when
+ * neither Resend nor Gmail is set up. A failed send throws —
+ * the caller decides what the student sees. */
+export async function sendPasswordResetEmail(
+  email: string,
+  resetUrl: string,
+  minutesValid: number,
+  transporter?: Transporter,
+): Promise<SendMailResult> {
+  const mail = transporter
+    ? { transporter, from: AUTH_EMAIL_FROM }
+    : createMailTransport(AUTH_EMAIL_FROM);
+  if (!mail) return { sent: false, reason: "not-configured" };
+  const { subject, text, html } = buildPasswordResetEmail(resetUrl, minutesValid);
+  await mail.transporter.sendMail({ from: mail.from, to: email, subject, text, html });
+  return { sent: true };
 }
 
 /**
@@ -100,36 +125,4 @@ techgenius872@gmail.com`;
 <p>— Tech Genius JAMB Practice<br><a href="mailto:techgenius872@gmail.com">techgenius872@gmail.com</a></p>`;
 
   return { subject, text, html };
-}
-
-/** Sends the verification code email. "not-configured" when the
- * Gmail credentials are not set. A failed send throws — the
- * caller decides what the student sees. */
-export async function sendVerificationCodeEmail(
-  email: string,
-  code: string,
-  minutesValid: number,
-  transporter?: Transporter,
-): Promise<SendMailResult> {
-  const mailer = transporter ?? createGmailTransporter();
-  if (!mailer) return { sent: false, reason: "not-configured" };
-  const { subject, text, html } = buildVerificationEmail(code, minutesValid);
-  await mailer.sendMail({ from: AUTH_EMAIL_FROM, to: email, subject, text, html });
-  return { sent: true };
-}
-
-/** Sends the password-reset email. "not-configured" when the
- * Gmail credentials are not set. A failed send throws — the
- * caller decides what the student sees. */
-export async function sendPasswordResetEmail(
-  email: string,
-  resetUrl: string,
-  minutesValid: number,
-  transporter?: Transporter,
-): Promise<SendMailResult> {
-  const mailer = transporter ?? createGmailTransporter();
-  if (!mailer) return { sent: false, reason: "not-configured" };
-  const { subject, text, html } = buildPasswordResetEmail(resetUrl, minutesValid);
-  await mailer.sendMail({ from: AUTH_EMAIL_FROM, to: email, subject, text, html });
-  return { sent: true };
 }
