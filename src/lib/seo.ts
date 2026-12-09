@@ -9,6 +9,7 @@
  */
 
 import type { Metadata } from "next";
+import { SUBJECTS, type Subject } from "./jamb";
 
 export const SITE_URL = "https://techgeniusjambpractice.com";
 export const SITE_NAME = "Tech Genius JAMB Practice";
@@ -59,13 +60,48 @@ export const PRACTICE_SEO: SeoPage = {
   path: "/practice",
 };
 
+/** The /subjects index: every JAMB subject on one page. */
+export const SUBJECT_INDEX_SEO: SeoPage = {
+  title: "JAMB Past Questions by Subject — Practise Online | Tech Genius",
+  description:
+    "JAMB past questions by subject — every JAMB subject, to practise online, timed and scored like the real exam.",
+  path: "/subjects",
+};
+
+/**
+ * One landing page per JAMB subject: the subject's own title,
+ * description and canonical path, built from the single SUBJECTS
+ * list in ./jamb so a subject can never exist in the mock system
+ * without a page, or a page without a subject. Lekki Headmaster
+ * is practice-only and is not in SUBJECTS, so it gets no page
+ * here — its story page already exists. The descriptions carry
+ * no prices and no subscription mentions: nothing about
+ * subscription appears on the public site.
+ */
+export function subjectSeo(subject: Subject): SeoPage {
+  return {
+    title: `JAMB ${subject.name} Past Questions — Practise Online | Tech Genius`,
+    description: `Real JAMB past questions for ${subject.name} — practise ${subject.mockCount} questions per mock, timed like the real exam and scored out of 100.`,
+    path: `/subjects/${subject.slug}`,
+  };
+}
+
+/** The SeoPage for every subject landing page, in SUBJECTS order. */
+export const SUBJECT_PAGE_SEOS: SeoPage[] = SUBJECTS.map(subjectSeo);
+
 /** Every public, indexable page on the site. Account pages, the
  * subscribe page and the results page are deliberately not here:
  * the subscribe page is reached only from the dashboard and the
  * mid-test paywall, and account and results pages only show one
  * student's own data — none of them has anything a search engine
  * should index. */
-export const PUBLIC_PAGES: SeoPage[] = [HOME_SEO, MOCK_SEO, PRACTICE_SEO];
+export const PUBLIC_PAGES: SeoPage[] = [
+  HOME_SEO,
+  MOCK_SEO,
+  PRACTICE_SEO,
+  SUBJECT_INDEX_SEO,
+  ...SUBJECT_PAGE_SEOS,
+];
 
 /**
  * Build the full Next.js metadata for a public page: title, description,
