@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 import { cookies } from "next/headers";
 import { prisma } from "@/lib/prisma";
+import { ATTRIBUTION_COOKIE, parseAttributionCookieValue } from "@/lib/attribution";
 import { createSession } from "@/lib/auth";
 import {
   GOOGLE_CALLBACK_IP_RULE,
@@ -92,7 +93,13 @@ export async function GET(request: Request) {
     await recordHit(ipKey, GOOGLE_CALLBACK_IP_RULE);
     return clearStateCookies(fail("google-unverified"));
   }
-  const account = await resolveGoogleAccount(profile);
+  // First-touch attribution: the tg_attribution cookie from the
+  // landing (the tagged marketing link) is stored on a new account
+  // and fills the blanks when Google links to an existing one.
+  const account = await resolveGoogleAccount(
+    profile,
+    parseAttributionCookieValue(store.get(ATTRIBUTION_COOKIE)?.value ?? null),
+  );
   await createSession(account.userId);
   // Best-effort welcome, only when this sign-in created a
   // brand-new account: linking Google to an existing account, or

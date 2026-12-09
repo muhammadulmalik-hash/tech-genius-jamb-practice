@@ -42,6 +42,14 @@ model User {
   /// "chemistry","physics"]. Auto-selected from the course's JAMB
   /// combination, or picked manually.
   jambSubjects String[] @default([])
+  /// First-touch marketing attribution: the utm_source / utm_medium /
+  /// utm_campaign of the link that brought the student here, stored at
+  /// sign-up from the tg_attribution cookie (see src/lib/attribution.ts).
+  /// Null when they arrived without a tagged link — direct visit,
+  /// search, or the native app. Never overwritten: the first link wins.
+  utmSource     String?
+  utmMedium     String?
+  utmCampaign   String?
   createdAt    DateTime @default(now())
   updatedAt    DateTime @updatedAt
 

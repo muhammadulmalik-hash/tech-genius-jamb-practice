@@ -51,6 +51,12 @@
  */
 
 import { createHash, randomBytes, timingSafeEqual } from "node:crypto";
+import {
+  attributionFillBlanks,
+  EMPTY_ATTRIBUTION,
+  toAttributionFields,
+  type Attribution,
+} from "./attribution";
 import { findUserByEmail, normaliseEmail } from "./auth";
 import { prisma } from "./prisma";
 import { SITE_URL } from "./authEmail";
@@ -283,8 +289,16 @@ export type GoogleAccountResult = {
  * - Otherwise a new account is created: verified at once, no
  *   password, name from Google (or the email's local part when
  *   Google sent no name), stored under the normalised email.
+ *   `attribution` (the tg_attribution cookie, read by the caller)
+ *   is stored on a new account, and fills the blanks when Google
+ *   is linked to an existing one — first touch wins, never
+ *   overwritten. The native-app exchange passes none: the app has
+ *   no browser landing to attribute.
  */
-export async function resolveGoogleAccount(profile: GoogleProfile): Promise<GoogleAccountResult> {
+export async function resolveGoogleAccount(
+  profile: GoogleProfile,
+  attribution: Attribution = EMPTY_ATTRIBUTION,
+): Promise<GoogleAccountResult> {
   if (!prisma) throw new Error("Account storage is not set up yet (DATABASE_URL is missing).");
   const byGoogleId = await prisma.user.findFirst({ where: { googleId: profile.sub } });
   if (byGoogleId) {
@@ -292,9 +306,13 @@ export async function resolveGoogleAccount(profile: GoogleProfile): Promise<Goog
   }
   const byEmail = await findUserByEmail(profile.email);
   if (byEmail) {
+    const fill = attributionFillBlanks(
+      { source: byEmail.utmSource, medium: byEmail.utmMedium, campaign: byEmail.utmCampaign },
+      attribution,
+    );
     const linked = await prisma.user.update({
       where: { id: byEmail.id },
-      data: { googleId: profile.sub, emailVerified: true },
+      data: { googleId: profile.sub, emailVerified: true, ...(fill ?? {}) },
     });
     return { userId: linked.id, isNew: false, needsOnboarding: !linked.course };
   }
@@ -307,6 +325,7 @@ export async function resolveGoogleAccount(profile: GoogleProfile): Promise<Goog
       passwordHash: null,
       googleId: profile.sub,
       emailVerified: true,
+      ...toAttributionFields(attribution),
     },
   });
   return { userId: created.id, isNew: true, needsOnboarding: true };
