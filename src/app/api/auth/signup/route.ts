@@ -1,5 +1,10 @@
 import { NextResponse } from "next/server";
 import { prisma } from "@/lib/prisma";
+import {
+  attributionFillBlanks,
+  readAttributionCookie,
+  toAttributionFields,
+} from "@/lib/attribution";
 import { findUserByEmail, hashPassword, isValidEmail, MIN_PASSWORD_LENGTH, normaliseEmail } from "@/lib/auth";
 import { isCommonPassword } from "@/lib/commonPasswords";
 import {
@@ -84,9 +89,16 @@ export async function POST(request: Request) {
         { status: 409 },
       );
     }
+    // First-touch attribution: an unverified account that was
+    // created without a tagged link picks up this landing's tags;
+    // an account that already has them keeps them.
+    const fill = attributionFillBlanks(
+      { source: existing.utmSource, medium: existing.utmMedium, campaign: existing.utmCampaign },
+      readAttributionCookie(request.headers.get("cookie")),
+    );
     await prisma.user.update({
       where: { id: existing.id },
-      data: { name, passwordHash: await hashPassword(password) },
+      data: { name, passwordHash: await hashPassword(password), ...(fill ?? {}) },
     });
     const issued = await issueVerificationCode(existing.id, email);
     if (!issued.ok) {
@@ -103,7 +115,12 @@ export async function POST(request: Request) {
     });
   }
   const user = await prisma.user.create({
-    data: { name, email, passwordHash: await hashPassword(password) },
+    data: {
+      name,
+      email,
+      passwordHash: await hashPassword(password),
+      ...toAttributionFields(readAttributionCookie(request.headers.get("cookie"))),
+    },
   });
   await recordHit(ipKey, SIGNUP_IP_RULE);
   const issued = await issueVerificationCode(user.id, email);

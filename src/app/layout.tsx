@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import type { ReactNode } from "react";
 import Script from "next/script";
+import AttributionCapture from "@/components/AttributionCapture";
 import JsonLd from "@/components/JsonLd";
 import LockedLink from "@/components/LockedLink";
 import ServiceWorkerRegister from "@/components/ServiceWorkerRegister";
@@ -51,6 +52,7 @@ export default async function RootLayout({ children }: { children: ReactNode }) 
       <body className="flex min-h-screen flex-col antialiased">
         {/* Microsoft Clarity analytics for this site. */}
         <Script src="https://www.clarity.ms/tag/zois55csav" strategy="afterInteractive" />
+        <AttributionCapture />
         <ServiceWorkerRegister />
         <JsonLd data={organizationJsonLd()} />
         <JsonLd data={webSiteJsonLd()} />
