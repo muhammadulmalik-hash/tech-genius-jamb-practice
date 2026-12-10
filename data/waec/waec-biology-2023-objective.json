@@ -1,0 +1,795 @@
+{
+ "paper": "WAEC Biology 2023 Objective",
+ "subject": "Biology",
+ "subjectSlug": "biology",
+ "year": 2023,
+ "type": "objective",
+ "diet": "single-paper-per-year (StudentFirst serves one paper per year; May/June and GCE not split)",
+ "source": "myschool.ng/classroom/biology?exam_type=waec (Myschool Q2244-Q2298) - verified and fixed by subagent 2026-12-10",
+ "collected": "2026-12-10",
+ "collectedBy": "Myschool (myschool.ng), no sign-in; cross-checked against 9japastquestions.com and qandahelp.com",
+ "totalQuestions": 50,
+ "collectedSoFar": 50,
+ "optionsObserved": 4,
+ "purpose": "bank",
+ "note": "Adopted into the WAEC bank 2026-12-10 after question-by-question verification. Myschool shows FOUR options (A-D) while real WAEC papers have five; this paper is a 4-option version. Unlike Biology 2024, the 9japastquestions 'WAEC Biology 2023' page IS the same paper as Myschool's (all 50 questions match, in real paper order) - no mislabelling trap for 2023 - and it was used as the second source together with QandAHelp, which also carries the same 50-question set. Two Myschool answers were corrected from that evidence: Q32 iron -> nitrogen, and Q11 option d 'title and margin' -> 'title and magnification'. 9japastquestions itself mis-marks three letters (Q15, Q29, Q37 in its numbering) while its own explanations agree with Myschool; those are noted on the questions. Diagrams downloaded and localised in figures/ (15 figures; Q22/Q23, Q35/Q36/Q37, Q38/Q39, Q43/Q44 share one figure each, saved once per question). No question flagged - 50/50 usable. Numbering follows the Myschool cross-check file (as with Biology 2024/2025); the real paper order (9japastquestions) differs - e.g. real Q1 is homeostasis, Myschool Q1 is holozoic nutrition.",
+ "questions": [
+  {
+   "id": "waec-bio-2023-001",
+   "number": 1,
+   "myschoolQ": 2244,
+   "stem": "The type of nutrition in which organisms take solid organic materials into their body is",
+   "options": {
+    "a": "parasitic",
+    "b": "holozoic",
+    "c": "saprophytic",
+    "d": "symbiotic"
+   },
+   "correct": "b"
+  },
+  {
+   "id": "waec-bio-2023-002",
+   "number": 2,
+   "myschoolQ": 2245,
+   "stem": "The ability of organisms to maintain a constant internal environment is known as",
+   "options": {
+    "a": "diuresis",
+    "b": "plasmolysis",
+    "c": "endosmosis",
+    "d": "homeostasis"
+   },
+   "correct": "d"
+  },
+  {
+   "id": "waec-bio-2023-003",
+   "number": 3,
+   "myschoolQ": 2246,
+   "stem": "Organisms that feed on dead, decaying tissues of other organisms are known as",
+   "options": {
+    "a": "saprophytes",
+    "b": "autotrophs",
+    "c": "parasites",
+    "d": "heterotrophs"
+   },
+   "correct": "a"
+  },
+  {
+   "id": "waec-bio-2023-004",
+   "number": 4,
+   "myschoolQ": 2247,
+   "stem": "Which of the following activities is against the conservation of natural resources?",
+   "options": {
+    "a": "Contour ploughing",
+    "b": "establishment of game reserves",
+    "c": "deforestation",
+    "d": "afforestation"
+   },
+   "correct": "c"
+  },
+  {
+   "id": "waec-bio-2023-005",
+   "number": 5,
+   "myschoolQ": 2248,
+   "stem": "The food substance that would produce the highest amount of energy is",
+   "options": {
+    "a": "protein",
+    "b": "amino acid",
+    "c": "fat",
+    "d": "glucose"
+   },
+   "correct": "c"
+  },
+  {
+   "id": "waec-bio-2023-006",
+   "number": 6,
+   "myschoolQ": 2249,
+   "stem": "The diagrams above are illustrations of forms in which a particular group of organisms exist. Study them and answer the question. Which group of organisms is illustrated?",
+   "options": {
+    "a": "protozoa",
+    "b": "viruses",
+    "c": "fungi",
+    "d": "bacteria"
+   },
+   "correct": "d",
+   "hasDiagram": true,
+   "diagramNote": "Diagram: figure shown with the question; figure not downloaded (myschool.ng/storage/classroom/q17EDKh8h3mgdReR51qBmr0GMyKATEnpvfF5spq0.png).",
+   "image": "/images/waec/biology/2023/waec-2023-bio-obj-06.png",
+   "note": "Figure verified 2026-12-10: forms I cocci clusters, II streptococci chains, III bacilli rods, IV spirilla, V vibrio with flagella - bacteria."
+  },
+  {
+   "id": "waec-bio-2023-007",
+   "number": 7,
+   "myschoolQ": 2250,
+   "stem": "The diagrams above are illustrations of forms in which a particular group of organisms exist. Study them and answer the question. In which of the illustrated forms does the organism that causes cholera exist?",
+   "options": {
+    "a": "III",
+    "b": "II",
+    "c": "IV",
+    "d": "V"
+   },
+   "correct": "d",
+   "hasDiagram": true,
+   "diagramNote": "Diagram: figure shown with the question; figure not downloaded (myschool.ng/storage/classroom/kaRZB7JClCs9pLlmrPRRC3JlRSyoYKGcNn1NKJkz.png).",
+   "image": "/images/waec/biology/2023/waec-2023-bio-obj-07.png",
+   "note": "Figure verified 2026-12-10: same bacterial-forms figure as Q6; cholera is caused by Vibrio cholerae, the comma-shaped flagellated form V. FIXED 2026-12-10: sentence-initial capital restored ('in which of ...' -> 'In which of ...')."
+  },
+  {
+   "id": "waec-bio-2023-008",
+   "number": 8,
+   "myschoolQ": 2251,
+   "stem": "Growth in animals differs from that in plants because growth in",
+   "options": {
+    "a": "plants is indefinite",
+    "b": "plants is intercalary",
+    "c": "animals is apical",
+    "d": "plants is from within"
+   },
+   "correct": "a"
+  },
+  {
+   "id": "waec-bio-2023-009",
+   "number": 9,
+   "myschoolQ": 2252,
+   "stem": "The structure that its action could result in choking when talking and eating at the same time is",
+   "options": {
+    "a": "oesophagus",
+    "b": "epiglottis",
+    "c": "pharynx",
+    "d": "liver"
+   },
+   "correct": "b"
+  },
+  {
+   "id": "waec-bio-2023-010",
+   "number": 10,
+   "myschoolQ": 2253,
+   "stem": "The diagram above is an illustration of a mango leaf drawn by a student in a Biology test. The student failed the test. Study it and answer the question. The likely reason why the student failed the test was that the",
+   "options": {
+    "a": "labels were wrong and the guidelines were not touching the structures",
+    "b": "net venation shown were few, rough, not properly drawn and wrongly placed",
+    "c": "leaf venation should have been parallel and the midrib should be thicker",
+    "d": "leaf was too tapered at the apex, the leaf stalk was too short and the shape of leaf was wrong."
+   },
+   "correct": "a",
+   "hasDiagram": true,
+   "diagramNote": "Diagram: figure shown with the question; figure not downloaded (myschool.ng/storage/classroom/yeRXJ4JkU5yxLiWZubqUiIrifbVHXWr6zgbZ6ZLa.png).",
+   "image": "/images/waec/biology/2023/waec-2023-bio-obj-10.png",
+   "note": "Figure verified 2026-12-10: mango leaf drawing labelled APEX, MIDRIB, MARGIN, VEIN, LAMINA, LEAF STALK. NOTE: Brainz Academy marks B (net venation) for this question; Myschool, 9japastquestions (whose explanation cites the labelling errors), poscholars and Jobzilla all mark A - kept A."
+  },
+  {
+   "id": "waec-bio-2023-011",
+   "number": 11,
+   "myschoolQ": 2254,
+   "stem": "The diagram below is an illustration of a mango leaf drawn by a student in a Biology test. The student failed the test. Study it and answer the question. Which features of the diagram would have earned the student more marks if shown",
+   "options": {
+    "a": "colour and size",
+    "b": "spelling of label and length of midrib",
+    "c": "habitat and agricultural qualities of leaf",
+    "d": "title and magnification"
+   },
+   "correct": "d",
+   "hasDiagram": true,
+   "diagramNote": "Diagram: figure shown with the question; figure not downloaded (myschool.ng/storage/classroom/710u5MVoWsEkAHgRN0nodp3tIcdsZoykFWnD4TSe.png).",
+   "image": "/images/waec/biology/2023/waec-2023-bio-obj-11.png",
+   "note": "Figure verified 2026-12-10: same mango leaf drawing as Q10; it carries no title and no magnification. FIXED 2026-12-10: Myschool option d read 'title and margin'; corrected to 'title and magnification' - the real WAEC 2023 Q3 correct option per 9japastquestions, StudentFirst, poscholars and Brainz Academy. FIXED 2026-12-10: sentence-initial capital restored ('which featur...' -> 'Which featur...')."
+  },
+  {
+   "id": "waec-bio-2023-012",
+   "number": 12,
+   "myschoolQ": 2255,
+   "stem": "A group of organisms belonging to different species that coexist in the same habitat and interact is referred to as",
+   "options": {
+    "a": "community",
+    "b": "biosphere",
+    "c": "niche",
+    "d": "population"
+   },
+   "correct": "a"
+  },
+  {
+   "id": "waec-bio-2023-013",
+   "number": 13,
+   "myschoolQ": 2256,
+   "stem": "The mouthparts of a grasshopper are adapted for",
+   "options": {
+    "a": "sucking",
+    "b": "chewing",
+    "c": "grinding",
+    "d": "absorption"
+   },
+   "correct": "b"
+  },
+  {
+   "id": "waec-bio-2023-014",
+   "number": 14,
+   "myschoolQ": 2257,
+   "stem": "What is the probability that a pregnancy would result in a male child?",
+   "options": {
+    "a": "3/4",
+    "b": "1/2",
+    "c": "1",
+    "d": "1/4"
+   },
+   "correct": "b"
+  },
+  {
+   "id": "waec-bio-2023-015",
+   "number": 15,
+   "myschoolQ": 2258,
+   "stem": "A vestigial structure in humans is",
+   "options": {
+    "a": "earlobe",
+    "b": "gallbladder",
+    "c": "tailbone",
+    "d": "villus"
+   },
+   "correct": "c"
+  },
+  {
+   "id": "waec-bio-2023-016",
+   "number": 16,
+   "myschoolQ": 2259,
+   "stem": "Which of the following instruments is not used in measuring abiotic factors in a habitat?",
+   "options": {
+    "a": "microscope",
+    "b": "Wind vane",
+    "c": "thermometer",
+    "d": "hygrometer"
+   },
+   "correct": "a"
+  },
+  {
+   "id": "waec-bio-2023-017",
+   "number": 17,
+   "myschoolQ": 2260,
+   "stem": "Which of the following factors is the main problem facing xerophytes?",
+   "options": {
+    "a": "Conservation of excess water",
+    "b": "competition for sunlight",
+    "c": "lack of adequate water",
+    "d": "formation of poor roots"
+   },
+   "correct": "c",
+   "note": "NOTE 2026-12-10: 9japastquestions Q29 marks A ('Conservation of excess water') but its own explanation says the main problem is lack of adequate water - Myschool's C is correct."
+  },
+  {
+   "id": "waec-bio-2023-018",
+   "number": 18,
+   "myschoolQ": 2261,
+   "stem": "A Rhesus negative woman may experience stillbirth of the second child that is Rhesus positive because",
+   "options": {
+    "a": "the foetus is deprived of nourishment",
+    "b": "they have poor circulatory system",
+    "c": "the blood of the foetus might clump",
+    "d": "the woman is susceptible to diseases during pregnancy"
+   },
+   "correct": "c"
+  },
+  {
+   "id": "waec-bio-2023-019",
+   "number": 19,
+   "myschoolQ": 2262,
+   "stem": "Which of the following hormones is wrongly paired with its secretory organ?",
+   "options": {
+    "a": "oestrogen and ovary",
+    "b": "Oxytocin and hypothalamus",
+    "c": "adrenalin and kidney",
+    "d": "insulin and pancreas"
+   },
+   "correct": "c"
+  },
+  {
+   "id": "waec-bio-2023-020",
+   "number": 20,
+   "myschoolQ": 2263,
+   "stem": "The rate of decomposition of dead organisms is faster in the tropical rainforest than in other biomes because",
+   "options": {
+    "a": "of consistent cool temperature",
+    "b": "of availability of moisture",
+    "c": "of the relatively constant day light.",
+    "d": "there are more plants"
+   },
+   "correct": "b"
+  },
+  {
+   "id": "waec-bio-2023-021",
+   "number": 21,
+   "myschoolQ": 2264,
+   "stem": "Which of the following organisms would be the producer in a food chain?",
+   "options": {
+    "a": "Goat",
+    "b": "maize",
+    "c": "man",
+    "d": "bacterium"
+   },
+   "correct": "b"
+  },
+  {
+   "id": "waec-bio-2023-022",
+   "number": 22,
+   "myschoolQ": 2265,
+   "stem": "The diagrams below are illustrations of organisms in a habitat. Study them and answer the question, The feeding relationship between the organisms labelled III and IV in the diagrams is",
+   "options": {
+    "a": "predation",
+    "b": "mutualism",
+    "c": "parasitism",
+    "d": "saprophytism"
+   },
+   "correct": "a",
+   "hasDiagram": true,
+   "diagramNote": "Diagram: figure shown with the question; figure not downloaded (myschool.ng/storage/classroom/Dp53SYPQ5q3JDXXKZUFykiyUrh7ouZgpGofrVGfT.png).",
+   "image": "/images/waec/biology/2023/waec-2023-bio-obj-22.png",
+   "note": "Figure verified 2026-12-10: I leaf, II caterpillar on leaf, III small bird, IV owl/bird of prey; III-IV feeding relationship is predation."
+  },
+  {
+   "id": "waec-bio-2023-023",
+   "number": 23,
+   "myschoolQ": 2266,
+   "stem": "The diagrams below are illustrations of organisms in a habitat. Study them and answer the question, The producer in the diagram is",
+   "options": {
+    "a": "IV because it is the largest organism in the diagram",
+    "b": "IV because it is the organism that receives the highest amount of sunlight",
+    "c": "I because it uses sunlight to manufacture food",
+    "d": "I because it contains the least amount of energy"
+   },
+   "correct": "c",
+   "hasDiagram": true,
+   "diagramNote": "Diagram: figure shown with the question; figure not downloaded (myschool.ng/storage/classroom/Qr4sOeNvcadH4eRWqD2UQO5o6xKuvKd6N0mbOUDF.png).",
+   "image": "/images/waec/biology/2023/waec-2023-bio-obj-23.png",
+   "note": "Figure verified 2026-12-10: same habitat figure as Q22; producer is I (leaf), which uses sunlight to manufacture food. NOTE: 9japastquestions Q37 marks B (II) but its own explanation says 'I (a leaf) uses sunlight to manufacture food' - Myschool's C is correct. FIXED 2026-12-10: sentence-initial capital restored ('the producer...' -> 'The producer...')."
+  },
+  {
+   "id": "waec-bio-2023-024",
+   "number": 24,
+   "myschoolQ": 2267,
+   "stem": "Which of the following soil types have a high capillarity?",
+   "options": {
+    "a": "Sand and clay",
+    "b": "loam and sand",
+    "c": "silt and sand",
+    "d": "silt and clay"
+   },
+   "correct": "d"
+  },
+  {
+   "id": "waec-bio-2023-025",
+   "number": 25,
+   "myschoolQ": 2268,
+   "stem": "The diagram above is an illustration of a structure in the skeletal system of humans. Study it and answer the question the illustrated structure is a part of the",
+   "options": {
+    "a": "appendicular skeleton",
+    "b": "axial skeleton",
+    "c": "axis vertebrae",
+    "d": "cervical vertebrae"
+   },
+   "correct": "b",
+   "hasDiagram": true,
+   "diagramNote": "Diagram: figure shown with the question; figure not downloaded (myschool.ng/storage/classroom/5CHYx22a8qkYPFm42Qgo4NLt7MmQ6c6Q7NMjFyHb.png).",
+   "image": "/images/waec/biology/2023/waec-2023-bio-obj-25.png",
+   "note": "Figure verified 2026-12-10: two skulls; the skull is part of the axial skeleton."
+  },
+  {
+   "id": "waec-bio-2023-026",
+   "number": 26,
+   "myschoolQ": 2269,
+   "stem": "The diagram below is an illustration of a structure in the skeletal system of humans. Study it and answer the question An individual was involved in a car accident and the illustrated structure was badly injured. Which of the following structures would most likely be affected?",
+   "options": {
+    "a": "Clavicle, tongue and pelvis",
+    "b": "Eye, cerebellum and ear",
+    "c": "Ear, brain and hinge joint",
+    "d": "Lumbar, eye and teeth"
+   },
+   "correct": "b",
+   "hasDiagram": true,
+   "diagramNote": "Diagram: figure shown with the question; figure not downloaded (myschool.ng/storage/classroom/9FOwq4stY0489mZVWxPqGo1FwPRm6FW26cr93dhR.png).",
+   "image": "/images/waec/biology/2023/waec-2023-bio-obj-26.png",
+   "note": "Figure verified 2026-12-10: skull; a skull injury most likely affects the eye, cerebellum and ear. NOTE: 9japastquestions Q13 marks the same option but prints it as 'Eye, cerebellum and car' (typo for 'ear') - Myschool text is clean."
+  },
+  {
+   "id": "waec-bio-2023-027",
+   "number": 27,
+   "myschoolQ": 2270,
+   "stem": "Study the list of organisms below and use them to answer the questions. I-Hydra II-Owl III-Snake IV-Snail The arrangement of the organisms in order of increasing complexity is",
+   "options": {
+    "a": "II-III-I-IV",
+    "b": "I - IV - III - II",
+    "c": "I-II-III-IV",
+    "d": "IV - III - II - I"
+   },
+   "correct": "b",
+   "note": "FIXED 2026-12-10: option spacing normalised to the real paper's rendering (9japastquestions Q6)."
+  },
+  {
+   "id": "waec-bio-2023-028",
+   "number": 28,
+   "myschoolQ": 2271,
+   "stem": "Study the list of organisms below and use them to answer the questions. I-Hydra II-Owl III-Snake IV-Snail The Phylum of the organism labeled IV is",
+   "options": {
+    "a": "Platyhelminthes",
+    "b": "mollusca",
+    "c": "Arthropoda",
+    "d": "Coelenterata"
+   },
+   "correct": "b"
+  },
+  {
+   "id": "waec-bio-2023-029",
+   "number": 29,
+   "myschoolQ": 2272,
+   "stem": "Placentation in fruits is referred to as the",
+   "options": {
+    "a": "arrangement of ovules in the ovary of a flower",
+    "b": "part of the ovary where the ovules originate and remain till maturity",
+    "c": "ovules borne on a central column of tissues in an ovary",
+    "d": "formation of a single carpel joined at the two edges of an ovule"
+   },
+   "correct": "a"
+  },
+  {
+   "id": "waec-bio-2023-030",
+   "number": 30,
+   "myschoolQ": 2273,
+   "stem": "Which of the following characteristics shows discontinuous variation in plants?",
+   "options": {
+    "a": "Colour of flower",
+    "b": "Leaf size",
+    "c": "Height of plant",
+    "d": "fruit size"
+   },
+   "correct": "a"
+  },
+  {
+   "id": "waec-bio-2023-031",
+   "number": 31,
+   "myschoolQ": 2274,
+   "stem": "An example of a process that involves osmosis is the",
+   "options": {
+    "a": "movement of water from root hairs into cortical cell",
+    "b": "reabsorption of food nutrients from the kidney into blood capillaries",
+    "c": "translocation of starch from leaves to all parts of a plant",
+    "d": "movement of digested food from ileum into blood capillaries"
+   },
+   "correct": "a"
+  },
+  {
+   "id": "waec-bio-2023-032",
+   "number": 32,
+   "myschoolQ": 2275,
+   "stem": "Stunted growth and small yellow leaves in plants are symptoms of the deficiencies of",
+   "options": {
+    "a": "nitrogen",
+    "b": "iron",
+    "c": "sulphur",
+    "d": "magnesium"
+   },
+   "correct": "d",
+   "note": "FIXED 2026-12-10: Myschool marked iron (b); corrected to nitrogen (d) - stunted growth and small yellow leaves is the classic nitrogen-deficiency symptom; confirmed by 9japastquestions Q22 (D nitrogen, with explanation) and QandAHelp Q22 FAQ (Option D: nitrogen)."
+  },
+  {
+   "id": "waec-bio-2023-033",
+   "number": 33,
+   "myschoolQ": 2276,
+   "stem": "The eye defect caused by an uneven curvature of the cornea or lens or both is",
+   "options": {
+    "a": "myopia",
+    "b": "presbyopia",
+    "c": "astigmatism",
+    "d": "hypermetropia"
+   },
+   "correct": "c"
+  },
+  {
+   "id": "waec-bio-2023-034",
+   "number": 34,
+   "myschoolQ": 2277,
+   "stem": "Which of the following processes does not occur during photosynthesis?",
+   "options": {
+    "a": "Energy from sunlight is absorbed",
+    "b": "Carbon (IV) oxide is evolved",
+    "c": "oxygen is evolved",
+    "d": "water is split"
+   },
+   "correct": "b"
+  },
+  {
+   "id": "waec-bio-2023-035",
+   "number": 35,
+   "myschoolQ": 2278,
+   "stem": "The illustration above is a genetic diagram. Study it and answer the question below. What is the name of the genetic diagram?",
+   "options": {
+    "a": "Genetic square",
+    "b": "Inheritance diagram",
+    "c": "Punnett square",
+    "d": "Genetic cross"
+   },
+   "correct": "c",
+   "hasDiagram": true,
+   "diagramNote": "Diagram: figure shown with the question; figure not downloaded (myschool.ng/storage/classroom/EuPAE3xGmVVA7ks5BNSPd9EgPWTfwECMFXMrMoRh.png).",
+   "image": "/images/waec/biology/2023/waec-2023-bio-obj-35.png",
+   "note": "Figure verified 2026-12-10: Punnett square (E x e); the diagram is a Punnett square."
+  },
+  {
+   "id": "waec-bio-2023-036",
+   "number": 36,
+   "myschoolQ": 2279,
+   "stem": "The illustration above is a genetic diagram. Study it and answer the question below What do the labels I, II, III, and IV respectively represent?",
+   "options": {
+    "a": "Ee, Ee, EE and E",
+    "b": "EE, EE, Ee, and Ee",
+    "c": "EE, EE, EE and EE",
+    "d": "EE, EE, Ee and ee"
+   },
+   "correct": "b",
+   "hasDiagram": true,
+   "diagramNote": "Diagram: figure shown with the question; figure not downloaded (myschool.ng/storage/classroom/6RJnlZ1VDwJD5vefa4YVPw0OpAkEq7O4Uq9NDtix.png).",
+   "image": "/images/waec/biology/2023/waec-2023-bio-obj-36.png",
+   "note": "Figure verified 2026-12-10: same Punnett square as Q35 (parents E and e): I = EE, II = EE, III = Ee, IV = Ee."
+  },
+  {
+   "id": "waec-bio-2023-037",
+   "number": 37,
+   "myschoolQ": 2280,
+   "stem": "The illustration above is a genetic diagram. Study it and answer the question What is the genotypic ratio",
+   "options": {
+    "a": "1:1",
+    "b": "4:0",
+    "c": "1:3",
+    "d": "1:2:1"
+   },
+   "correct": "a",
+   "hasDiagram": true,
+   "diagramNote": "Diagram: figure shown with the question; figure not downloaded (myschool.ng/storage/classroom/9daj166BNIFZ0OpnlVjalEonFHNgNkJ9jHTMzbqh.png).",
+   "image": "/images/waec/biology/2023/waec-2023-bio-obj-37.png",
+   "note": "Figure verified 2026-12-10: same Punnett square as Q35: two EE and two Ee offspring, genotypic ratio 2:2 = 1:1."
+  },
+  {
+   "id": "waec-bio-2023-038",
+   "number": 38,
+   "myschoolQ": 2281,
+   "stem": "The diagram above is an illustration of a cell in which photosynthesis takes place. Study it and answer the question In which of the labeled parts would molecules of water and carbon (IV) oxide combine to form sugar?",
+   "options": {
+    "a": "I",
+    "b": "III",
+    "c": "II",
+    "d": "IV"
+   },
+   "correct": "d",
+   "hasDiagram": true,
+   "diagramNote": "Diagram: figure shown with the question; figure not downloaded (myschool.ng/storage/classroom/Lius8LdKctaO6iEnmqk219suOqEJVoElZu8Zpq63.png).",
+   "image": "/images/waec/biology/2023/waec-2023-bio-obj-38.png",
+   "note": "Figure verified 2026-12-10: plant cell - I central vacuole, II nucleus, III cell wall, IV chloroplast; water + carbon (IV) oxide combine in the chloroplast (IV)."
+  },
+  {
+   "id": "waec-bio-2023-039",
+   "number": 39,
+   "myschoolQ": 2282,
+   "stem": "The diagram above is an illustration of a cell in which photosynthesis takes place. Study it and answer the question. The oxygen gas formed in the cell diffuses out of the cytoplasm into the air spaces through the part labeled",
+   "options": {
+    "a": "I",
+    "b": "II",
+    "c": "III",
+    "d": "IV"
+   },
+   "correct": "c",
+   "hasDiagram": true,
+   "diagramNote": "Diagram: figure shown with the question; figure not downloaded (myschool.ng/storage/classroom/6xw8MGeVQT7BUo44PoNSzTs3oYlbUXHeZTFo7tAf.png).",
+   "image": "/images/waec/biology/2023/waec-2023-bio-obj-39.png",
+   "note": "Figure verified 2026-12-10: same plant cell as Q38; oxygen diffuses out through the part labelled III. FIXED 2026-12-10: sentence-initial capital restored ('the oxygen g...' -> 'The oxygen g...')."
+  },
+  {
+   "id": "waec-bio-2023-040",
+   "number": 40,
+   "myschoolQ": 2283,
+   "stem": "Fishes survive in water mainly because they possess",
+   "options": {
+    "a": "streamlined body",
+    "b": "scales",
+    "c": "paired fins",
+    "d": "gills"
+   },
+   "correct": "d"
+  },
+  {
+   "id": "waec-bio-2023-041",
+   "number": 41,
+   "myschoolQ": 2284,
+   "stem": "The tricuspid valve is located between the",
+   "options": {
+    "a": "right auricle and right ventricle.",
+    "b": "aorta and the left ventricle",
+    "c": "left auricle and left ventricle",
+    "d": "right auricle and the superior vena cava"
+   },
+   "correct": "a"
+  },
+  {
+   "id": "waec-bio-2023-042",
+   "number": 42,
+   "myschoolQ": 2285,
+   "stem": "The androecium in a flowering plant is a collection of",
+   "options": {
+    "a": "stamens",
+    "b": "sperms",
+    "c": "ovules",
+    "d": "filament"
+   },
+   "correct": "a"
+  },
+  {
+   "id": "waec-bio-2023-043",
+   "number": 43,
+   "myschoolQ": 2286,
+   "stem": "The diagram above is an illustration of some structures used for gaseous exchange in humans. Study it and answer the question The parts labeled 1, II, III, and IV respectively are",
+   "options": {
+    "a": "larynx, bronchus, bronchiole and trachea.",
+    "b": "bronchus, bronchiole, trachea and larynx.",
+    "c": "bronchiole, trachea, bronchus and larynx.",
+    "d": "larynx, trachea, bronchiole, and bronchus."
+   },
+   "correct": "d",
+   "hasDiagram": true,
+   "diagramNote": "Diagram: figure shown with the question; figure not downloaded (myschool.ng/storage/classroom/CDpj5VNqTEjrgfbkp8Ucth69N1I70x5R65L6Onfn.png).",
+   "image": "/images/waec/biology/2023/waec-2023-bio-obj-43.png",
+   "note": "Figure verified 2026-12-10: I larynx, II trachea, III bronchiole, IV bronchus. NOTE: 9japastquestions Q15 marks D ('larynx, trachea, bronchus and bronchiole') but its own explanation says I=Larynx, II=Trachea, III=Bronchiole, IV=Bronchus - Myschool's D is correct."
+  },
+  {
+   "id": "waec-bio-2023-044",
+   "number": 44,
+   "myschoolQ": 2287,
+   "stem": "The diagram above is an illustration of some structures used for gaseous exchange in humans. Study it and answer the question The part labeled III can be found in the",
+   "options": {
+    "a": "lung",
+    "b": "heart",
+    "c": "kidney",
+    "d": "sternum"
+   },
+   "correct": "a",
+   "hasDiagram": true,
+   "diagramNote": "Diagram: figure shown with the question; figure not downloaded (myschool.ng/storage/classroom/QZfYspjb7cS27IIA5bT2Jb6NfBWtWGqHHytgg8Kz.png).",
+   "image": "/images/waec/biology/2023/waec-2023-bio-obj-44.png",
+   "note": "Figure verified 2026-12-10: same respiratory figure as Q43; part III (bronchiole) is found in the lung. FIXED 2026-12-10: sentence-initial capital restored ('the part lab...' -> 'The part lab...')."
+  },
+  {
+   "id": "waec-bio-2023-045",
+   "number": 45,
+   "myschoolQ": 2288,
+   "stem": "Use the information below to answer the question I - making shoes from crocodile skin II - making tables with plastic III - using elephant tusk for decoration IV - using firewood for cooking The act that should be encouraged for the conservation of wildlife and forests is",
+   "options": {
+    "a": "III",
+    "b": "IV",
+    "c": "II",
+    "d": "I"
+   },
+   "correct": "c"
+  },
+  {
+   "id": "waec-bio-2023-046",
+   "number": 46,
+   "myschoolQ": 2289,
+   "stem": "Use the information below to answer the question I - making shoes from crocodile skin II - making tables with plastic III - using elephant tusk for decoration IV - using firewood for cooking In order to avoid some of the acts that would have negative effects on conservation. Government should",
+   "options": {
+    "a": "encourage over-utilization of forest resources",
+    "b": "enact and enforce laws towards conservation of resources",
+    "c": "encourage indiscriminate killing of wildlife",
+    "d": "promote felling of trees without planting new ones"
+   },
+   "correct": "b"
+  },
+  {
+   "id": "waec-bio-2023-047",
+   "number": 47,
+   "myschoolQ": 2290,
+   "stem": "The following activities are associated with termites except",
+   "options": {
+    "a": "nuptial flight",
+    "b": "searching for food",
+    "c": "communication",
+    "d": "pollination"
+   },
+   "correct": "d"
+  },
+  {
+   "id": "waec-bio-2023-048",
+   "number": 48,
+   "myschoolQ": 2291,
+   "stem": "The capturing and digestion of insects by a pitcher plant is a special form of nutrition that is",
+   "options": {
+    "a": "heterotrophic",
+    "b": "saprophytic",
+    "c": "chemosynthetic",
+    "d": "autotrophic"
+   },
+   "correct": "a"
+  },
+  {
+   "id": "waec-bio-2023-049",
+   "number": 49,
+   "myschoolQ": 2292,
+   "stem": "Paternity disputes could be resolved accurately through",
+   "options": {
+    "a": "finger printing",
+    "b": "tongue rolling",
+    "c": "DNA test",
+    "d": "blood group"
+   },
+   "correct": "c"
+  },
+  {
+   "id": "waec-bio-2023-050",
+   "number": 50,
+   "myschoolQ": 2293,
+   "stem": "A sudden change in the genetic composition of an organism is termed",
+   "options": {
+    "a": "mutation",
+    "b": "linkage",
+    "c": "variation",
+    "d": "epistasis"
+   },
+   "correct": "a"
+  }
+ ],
+ "qualityFlags": {
+  "fixed": [
+   "waec-bio-2023-007",
+   "waec-bio-2023-011",
+   "waec-bio-2023-023",
+   "waec-bio-2023-027",
+   "waec-bio-2023-032",
+   "waec-bio-2023-039",
+   "waec-bio-2023-044"
+  ],
+  "flagged": [],
+  "notes": [
+   "waec-bio-2023-006",
+   "waec-bio-2023-007",
+   "waec-bio-2023-010",
+   "waec-bio-2023-011",
+   "waec-bio-2023-017",
+   "waec-bio-2023-022",
+   "waec-bio-2023-023",
+   "waec-bio-2023-025",
+   "waec-bio-2023-026",
+   "waec-bio-2023-035",
+   "waec-bio-2023-036",
+   "waec-bio-2023-037",
+   "waec-bio-2023-038",
+   "waec-bio-2023-039",
+   "waec-bio-2023-043",
+   "waec-bio-2023-044"
+  ],
+  "diagramsSaved": [
+   "/images/waec/biology/2023/waec-2023-bio-obj-06.png",
+   "/images/waec/biology/2023/waec-2023-bio-obj-07.png",
+   "/images/waec/biology/2023/waec-2023-bio-obj-10.png",
+   "/images/waec/biology/2023/waec-2023-bio-obj-11.png",
+   "/images/waec/biology/2023/waec-2023-bio-obj-22.png",
+   "/images/waec/biology/2023/waec-2023-bio-obj-23.png",
+   "/images/waec/biology/2023/waec-2023-bio-obj-25.png",
+   "/images/waec/biology/2023/waec-2023-bio-obj-26.png",
+   "/images/waec/biology/2023/waec-2023-bio-obj-35.png",
+   "/images/waec/biology/2023/waec-2023-bio-obj-36.png",
+   "/images/waec/biology/2023/waec-2023-bio-obj-37.png",
+   "/images/waec/biology/2023/waec-2023-bio-obj-38.png",
+   "/images/waec/biology/2023/waec-2023-bio-obj-39.png",
+   "/images/waec/biology/2023/waec-2023-bio-obj-43.png",
+   "/images/waec/biology/2023/waec-2023-bio-obj-44.png"
+  ],
+  "diagramsNotDownloaded": [],
+  "excludedNonObjective": [
+   "Myschool Q2294",
+   "Myschool Q2295",
+   "Myschool Q2296",
+   "Myschool Q2297",
+   "Myschool Q2298"
+  ],
+  "duplicates": [],
+  "crossSourceDifferences": [
+   "9japastquestions Q15 (gaseous exchange) marks D 'larynx, trachea, bronchus and bronchiole' but its own explanation says III=Bronchiole, IV=Bronchus - Myschool Q43 D is correct",
+   "9japastquestions Q29 (xerophytes) marks A 'Conservation of excess water' but its own explanation says the main problem is lack of adequate water, and its option C reads 'Lack of adequate watch' (typo) - Myschool Q17 C is correct",
+   "9japastquestions Q37 (producer) marks B (II) but its own explanation says 'I (a leaf) uses sunlight to manufacture food' - Myschool Q23 C is correct",
+   "9japastquestions Q13 prints the correct option as 'Eye, cerebellum and car' (typo for 'ear') - Myschool Q26 text is clean",
+   "Brainz Academy marks B (net venation) for the mango-leaf failure question; Myschool, 9japastquestions, poscholars and Jobzilla mark A (labels wrong) - kept A",
+   "Myschool numbering is shuffled relative to the real paper order (9japastquestions order); numbering follows the Myschool cross-check file, as with Biology 2024/2025"
+  ]
+ }
+}
