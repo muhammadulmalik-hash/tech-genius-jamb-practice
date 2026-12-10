@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { requireUser } from "@/lib/gating";
-import { WOUNDS_STORY, woundsStoryWordCount } from "@/lib/woundsStory";
+import { WOUNDS_STORY } from "@/lib/woundsStory";
 
 /**
  * The full story of Wounds to Wings, the JAMB Use of English
@@ -32,7 +32,6 @@ export const metadata: Metadata = {
 
 export default async function WoundsToWingsStoryPage() {
   await requireUser("/practice/wounds-to-wings/story");
-  const wordCount = woundsStoryWordCount();
   return (
     <div>
       <div className="page-heading-panel">
@@ -40,13 +39,6 @@ export default async function WoundsToWingsStoryPage() {
         <h1 className="page-title mt-1">{WOUNDS_STORY.title}</h1>
         <p className="mt-1 text-sm text-slate-600">by {WOUNDS_STORY.author}</p>
       </div>
-
-      <p className="mt-4 max-w-2xl text-sm leading-relaxed text-slate-600">
-        The prescribed reading text for the JAMB Use of English paper in the
-        2027 UTME. The full story below — all 11 chapters, retold in our own
-        words — is about {wordCount.toLocaleString()} words. Read it, then
-        test yourself on it.
-      </p>
 
       <div className="mt-4 flex flex-wrap gap-2">
         <Link
@@ -60,16 +52,6 @@ export default async function WoundsToWingsStoryPage() {
         </Link>
       </div>
 
-      <div className="card mt-6">
-        <p className="text-sm leading-relaxed text-slate-700">
-          This is an original retelling of the novel, written for study — it
-          does not reproduce the book&apos;s text. The novel itself is the
-          final authority: read your own copy of{" "}
-          <em>Wounds to Wings: A Journey of Reclamation and Rise</em> for the
-          full story, and check any detail here against it.
-        </p>
-      </div>
-
       {WOUNDS_STORY.intro.map((paragraph, i) => (
         <p
           key={i}
@@ -79,8 +61,38 @@ export default async function WoundsToWingsStoryPage() {
         </p>
       ))}
 
+      <div className="card mt-6">
+        <h2 className="section-title">Chapters</h2>
+        <ol className="mt-3 space-y-1.5 text-sm">
+          {WOUNDS_STORY.chapters.map((chapter) => (
+            <li key={chapter.number}>
+              <a
+                href={`#chapter-${chapter.number}`}
+                className="font-semibold text-tg-blue underline"
+              >
+                Chapter {chapter.number}: {chapter.title}
+              </a>
+            </li>
+          ))}
+          <li>
+            <a href="#characters" className="font-semibold text-tg-blue underline">
+              The people
+            </a>
+          </li>
+          <li>
+            <a href="#themes" className="font-semibold text-tg-blue underline">
+              The themes
+            </a>
+          </li>
+        </ol>
+      </div>
+
       {WOUNDS_STORY.chapters.map((chapter) => (
-        <div key={chapter.number} className="card mt-6">
+        <section
+          key={chapter.number}
+          id={`chapter-${chapter.number}`}
+          className="card mt-6 scroll-mt-6"
+        >
           <h2 className="section-title">
             Chapter {chapter.number}: {chapter.title}
           </h2>
@@ -89,10 +101,10 @@ export default async function WoundsToWingsStoryPage() {
               {paragraph}
             </p>
           ))}
-        </div>
+        </section>
       ))}
 
-      <div className="card mt-6">
+      <section id="characters" className="card mt-6 scroll-mt-6">
         <h2 className="section-title">The people</h2>
         {WOUNDS_STORY.characters.map((person) => (
           <div key={person.name} className="mt-4">
@@ -104,9 +116,9 @@ export default async function WoundsToWingsStoryPage() {
             </p>
           </div>
         ))}
-      </div>
+      </section>
 
-      <div className="card mt-6">
+      <section id="themes" className="card mt-6 scroll-mt-6">
         <h2 className="section-title">The themes</h2>
         {WOUNDS_STORY.themes.map((theme) => (
           <div key={theme.title} className="mt-4">
@@ -118,7 +130,7 @@ export default async function WoundsToWingsStoryPage() {
             </p>
           </div>
         ))}
-      </div>
+      </section>
 
       <div className="mt-6 flex flex-wrap gap-2">
         <Link
