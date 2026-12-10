@@ -94,7 +94,7 @@ export default async function PracticePage({
   if (chosenCount === null) {
     // The novel's questions follow its story: offer the story
     // first here too, for a student who arrived by the direct
-    // /practice?subject=lekki-headmaster link.
+    // /practice?subject=wounds-to-wings link.
     const storyPath = storyPathForSubject(subject.slug);
     return (
       <div>

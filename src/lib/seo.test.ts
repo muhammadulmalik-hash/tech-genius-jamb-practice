@@ -36,6 +36,6 @@ describe("home page SEO — past questions", () => {
     expect(item).toBeDefined();
     expect(item?.answer).toContain("real JAMB past questions");
     expect(item?.answer).not.toContain("Statistics");
-    expect(item?.answer).not.toContain("Lekki Headmaster");
+    expect(item?.answer).not.toContain("Wounds to Wings");
   });
 });
