@@ -1,0 +1,746 @@
+{
+ "paper": "WAEC Mathematics 2019 Objective",
+ "subject": "Mathematics",
+ "subjectSlug": "mathematics",
+ "year": 2019,
+ "type": "objective",
+ "diet": "single-paper-per-year (StudentFirst serves one paper per year; May/June and GCE not split)",
+ "source": "myschool.ng/classroom/mathematics?exam_type=waec (Myschool Q1942-Q1991) - verified question by question and adopted into the bank 2026-12-10",
+ "collected": "2026-12-10",
+ "collectedBy": "Myschool bulk fetch (no account)",
+ "totalQuestions": 50,
+ "collectedSoFar": 50,
+ "optionsObserved": 4,
+ "purpose": "bank",
+ "note": "Adopted into the WAEC bank 2026-12-10 after verification against subject knowledge. Myschool shows FOUR options (A-D) while real WAEC papers have five; this paper is a 4-option version. Myschool shows the correct option letter only - no worked solutions, so questions carry no solution field except where written during fixing. No topic is shown on Myschool, so questions carry no topic field. All 50 questions verified; 7 fixed (Q6, Q8, Q13, Q21, Q23, Q39, Q40 - stem/option typos only, no answer changed); none flagged. 8 diagrams downloaded and localised in figures/; every diagram-dependent answer was confirmed from its figure. Q31 option (b) is truncated in the source ('(4(x - y)') - left as-is; it is a distractor and does not affect the answer.",
+ "questions": [
+  {
+   "id": "waec-mat-2019-001",
+   "number": 1,
+   "myschoolQ": 1942,
+   "stem": "Express, correct to three significant figures, 0.003597.",
+   "options": {
+    "a": "0.359",
+    "b": "0.004",
+    "c": "0.00360",
+    "d": "0.00359"
+   },
+   "correct": "c"
+  },
+  {
+   "id": "waec-mat-2019-002",
+   "number": 2,
+   "myschoolQ": 1943,
+   "stem": "Evaluate: (0.064)⁻¹/³",
+   "options": {
+    "a": "5/2",
+    "b": "2/5",
+    "c": "- 2/5",
+    "d": "- 5/2"
+   },
+   "correct": "a"
+  },
+  {
+   "id": "waec-mat-2019-003",
+   "number": 3,
+   "myschoolQ": 1944,
+   "stem": "Solve: (y + 1)/2 - (2y - 1)/3 = 4",
+   "options": {
+    "a": "y = 19",
+    "b": "y = -19",
+    "c": "y = -29",
+    "d": "y = 29"
+   },
+   "correct": "b"
+  },
+  {
+   "id": "waec-mat-2019-004",
+   "number": 4,
+   "myschoolQ": 1945,
+   "stem": "Simplify, correct to three significant figures, (27.63)² - (12.37)²",
+   "options": {
+    "a": "614",
+    "b": "612",
+    "c": "611",
+    "d": "610"
+   },
+   "correct": "d"
+  },
+  {
+   "id": "waec-mat-2019-005",
+   "number": 5,
+   "myschoolQ": 1946,
+   "stem": "If 7 + y = 4 (mod 8), find the least value of y, 10 ≤ y ≤ 30",
+   "options": {
+    "a": "11",
+    "b": "13",
+    "c": "19",
+    "d": "21"
+   },
+   "correct": "b"
+  },
+  {
+   "id": "waec-mat-2019-006",
+   "number": 6,
+   "myschoolQ": 1947,
+   "stem": "If T = {prime numbers} and M = {odd numbers} are subsets of μ = {x : 0 < x ≤ 10} and x is an integer, find (T ′ n M ′ ).",
+   "options": {
+    "a": "{4, 6, 8, 10}",
+    "b": "{1. 4, 6, 8, 10}",
+    "c": "{1, 2, 4, 6, 8, 10}",
+    "d": "{1, 2, 3, 5, 7, 8, 9}"
+   },
+   "correct": "a",
+   "note": "FIXED 2026-12-10: stem garble 'mu = {x : 0 <= 10}' -> 'mu = {x : 0 < x <= 10}' (the standard WAEC reading; with 0 in mu the answer {0,4,6,8,10} is not among the options, while (a) {4,6,8,10} is correct for 0 < x <= 10). Answer (a) verified: T' = {1,4,6,8,9,10}, M' = {2,4,6,8,10}, intersection {4,6,8,10}."
+  },
+  {
+   "id": "waec-mat-2019-007",
+   "number": 7,
+   "myschoolQ": 1948,
+   "stem": "Evaluate; (log₃ 9 - log₂ 8)/(log₃ 9)",
+   "options": {
+    "a": "- 1/3",
+    "b": "1/2",
+    "c": "1/3",
+    "d": "- 1/2"
+   },
+   "correct": "d"
+  },
+  {
+   "id": "waec-mat-2019-008",
+   "number": 8,
+   "myschoolQ": 1949,
+   "stem": "If 23_y = 1111_2, find the value of y",
+   "options": {
+    "a": "4",
+    "b": "5",
+    "c": "6",
+    "d": "7"
+   },
+   "correct": "c",
+   "note": "FIXED 2026-12-10: stem notation tidied ('23 y = 1111 tw_o' -> '23_y = 1111_2'); meaning unchanged. Answer (c) verified: 1111_2 = 15, 2y + 3 = 15, y = 6."
+  },
+  {
+   "id": "waec-mat-2019-009",
+   "number": 9,
+   "myschoolQ": 1950,
+   "stem": "If 6, P, and 14 are consecutive terms in an Arithmetic Progression (AP), find the value of P.",
+   "options": {
+    "a": "9",
+    "b": "10",
+    "c": "6",
+    "d": "8"
+   },
+   "correct": "b"
+  },
+  {
+   "id": "waec-mat-2019-010",
+   "number": 10,
+   "myschoolQ": 1951,
+   "stem": "Evaluate: 2 √28 - 3√50 + √72",
+   "options": {
+    "a": "4 √7 - 21 √2",
+    "b": "4 √7 - 11 √2",
+    "c": "4 √7 - 9 √2",
+    "d": "4 √7 + √2"
+   },
+   "correct": "c"
+  },
+  {
+   "id": "waec-mat-2019-011",
+   "number": 11,
+   "myschoolQ": 1952,
+   "stem": "If m : n = 2:1, evaluate (3m² - 2n²)/(m² + mn)",
+   "options": {
+    "a": "4/3",
+    "b": "5/3",
+    "c": "3/4",
+    "d": "3/5"
+   },
+   "correct": "b"
+  },
+  {
+   "id": "waec-mat-2019-012",
+   "number": 12,
+   "myschoolQ": 1953,
+   "stem": "H varies directly as p and inversely as the square of y. If H = 1, p = 8 and y = 2, find H in terms of p and y.",
+   "options": {
+    "a": "H = p/4y²",
+    "b": "H = 2p/y²",
+    "c": "H = p/2y²",
+    "d": "H = p/y²"
+   },
+   "correct": "c"
+  },
+  {
+   "id": "waec-mat-2019-013",
+   "number": 13,
+   "myschoolQ": 1954,
+   "stem": "Solve 4x² - 16x + 15 = 0.",
+   "options": {
+    "a": "x = 1 1/2 or x = -2 1/2",
+    "b": "x = 1 1/2 or x = 2 1/2",
+    "c": "x = 1 1/2 or x = -1 1/2",
+    "d": "x = -1 1/2 or x = -2 1/2"
+   },
+   "correct": "b",
+   "note": "FIXED 2026-12-10: option (d) typo 'x -2 1/2' -> 'x = -2 1/2' (missing '='; distractor only). Answer (b) verified: (2x-3)(2x-5) = 0, x = 3/2 or 5/2."
+  },
+  {
+   "id": "waec-mat-2019-014",
+   "number": 14,
+   "myschoolQ": 1955,
+   "stem": "Simplify: log₁₀ 6 - 3 log ₁₀ 3 + 2/3 log₁₀ 27",
+   "options": {
+    "a": "3 log₁₀²",
+    "b": "log₁₀²",
+    "c": "log₁₀³",
+    "d": "2 log₁₀³"
+   },
+   "correct": "b"
+  },
+  {
+   "id": "waec-mat-2019-015",
+   "number": 15,
+   "myschoolQ": 1956,
+   "stem": "Bala sold an article for #6,900.00 and made a profit of 15%. Calculate his percentage profit if he had sold it for N6,600.00.",
+   "options": {
+    "a": "5%",
+    "b": "10%",
+    "c": "12%",
+    "d": "13%"
+   },
+   "correct": "b"
+  },
+  {
+   "id": "waec-mat-2019-016",
+   "number": 16,
+   "myschoolQ": 1957,
+   "stem": "If 3p = 4q and 9p = 8q - 12, find the value of pq.",
+   "options": {
+    "a": "12",
+    "b": "7",
+    "c": "-7",
+    "d": "-12"
+   },
+   "correct": "a"
+  },
+  {
+   "id": "waec-mat-2019-017",
+   "number": 17,
+   "myschoolQ": 1958,
+   "stem": "If (0.25) ʸ = 32, find the value of y.",
+   "options": {
+    "a": "y = - 5/2",
+    "b": "y = - 3/2",
+    "c": "y = 3/2",
+    "d": "y = 5/2"
+   },
+   "correct": "a"
+  },
+  {
+   "id": "waec-mat-2019-018",
+   "number": 18,
+   "myschoolQ": 1959,
+   "stem": "There are 8 boys and 4 girls in a lift. What is the probability that the first person who steps out of the lift will be a boy?",
+   "options": {
+    "a": "1/6",
+    "b": "1/4",
+    "c": "2/3",
+    "d": "1/2"
+   },
+   "correct": "c"
+  },
+  {
+   "id": "waec-mat-2019-019",
+   "number": 19,
+   "myschoolQ": 1960,
+   "stem": "Simplify: (x² - 5x - 14)/(x² - 9x + 14)",
+   "options": {
+    "a": "(x - 7)/(x + 7)",
+    "b": "(x + 7)/(x - 7)",
+    "c": "(x - 2)/(x + 4)",
+    "d": "(x + 2)/(x - 2)"
+   },
+   "correct": "d"
+  },
+  {
+   "id": "waec-mat-2019-020",
+   "number": 20,
+   "myschoolQ": 1961,
+   "stem": "Which of these values would make (3p - 1)/(p² - p) undefined?",
+   "options": {
+    "a": "1",
+    "b": "1/3",
+    "c": "- 1/3",
+    "d": "-1"
+   },
+   "correct": "a"
+  },
+  {
+   "id": "waec-mat-2019-021",
+   "number": 21,
+   "myschoolQ": 1962,
+   "stem": "The total surface area of a solid cylinder 165cm² . If the base diameter is 7cm, calculate its height. [Take π = 22/7 ]",
+   "options": {
+    "a": "7.5 cm",
+    "b": "4.5 cm",
+    "c": "4.0 cm",
+    "d": "2.0 cm"
+   },
+   "correct": "c",
+   "note": "FIXED 2026-12-10: stem typo 'Of the base diameter' -> 'If the base diameter'. Answer (c) verified: 2*pi*r(r+h) = 165 with r = 3.5 gives h = 4.0 cm."
+  },
+  {
+   "id": "waec-mat-2019-022",
+   "number": 22,
+   "myschoolQ": 1963,
+   "stem": "If 2 ᵃ = √64 and b/a = 3, evaluate a² + b²",
+   "options": {
+    "a": "250",
+    "b": "160",
+    "c": "90",
+    "d": "48"
+   },
+   "correct": "c"
+  },
+  {
+   "id": "waec-mat-2019-023",
+   "number": 23,
+   "myschoolQ": 1964,
+   "stem": "In XYZ, |YZ| = 32cm, < YXZ 52° and XZY = 90° . Find, correct to the nearest centimetre, |XZ|",
+   "options": {
+    "a": "31 cm",
+    "b": "25 cm",
+    "c": "20 cm",
+    "d": "13 cm"
+   },
+   "correct": "b",
+   "image": "/images/waec/mathematics/2019/waec-2019-mat-obj-23.jpeg",
+   "note": "FIXED 2026-12-10: stem angle 53 deg -> 52 deg to match the figure (the figure shows 52 deg at X); with 52 deg, |XZ| = 32/tan52 deg = 25.0 cm exactly, confirming (b) 25 cm. Diagram downloaded and read: right angle at Z, |YZ| = 32 cm."
+  },
+  {
+   "id": "waec-mat-2019-024",
+   "number": 24,
+   "myschoolQ": 1965,
+   "stem": "If log ₓ 2 = 0.3, evaluate log ₓ 8.",
+   "options": {
+    "a": "2.4",
+    "b": "1.2",
+    "c": "0.9",
+    "d": "0.6"
+   },
+   "correct": "c"
+  },
+  {
+   "id": "waec-mat-2019-025",
+   "number": 25,
+   "myschoolQ": 1966,
+   "stem": "An arc subtends an angle of 72° at the centre of a circle. Find the length of the arc if the radius of the circle is 3.5 cm. [Take π = 22/7 ]",
+   "options": {
+    "a": "6.6 cm",
+    "b": "8.8 cm",
+    "c": "4.4 cm",
+    "d": "2.2 cm"
+   },
+   "correct": "c"
+  },
+  {
+   "id": "waec-mat-2019-026",
+   "number": 26,
+   "myschoolQ": 1967,
+   "stem": "Make b the subject of the relation lb = 1/2 (a + b)h",
+   "options": {
+    "a": "ah/(2l - h)",
+    "b": "(2l - h)/al",
+    "c": "al/(2l - h)",
+    "d": "al/(2 - h)"
+   },
+   "correct": "a"
+  },
+  {
+   "id": "waec-mat-2019-027",
+   "number": 27,
+   "myschoolQ": 1968,
+   "stem": "Eric sold his house through an agent who charged 8% commission on the selling price. If Eric received $117,760.00 after the sale, what was the selling price of the house?",
+   "options": {
+    "a": "$130,000.00",
+    "b": "$128,000.00",
+    "c": "$125,000.00",
+    "d": "$120,000.00"
+   },
+   "correct": "b"
+  },
+  {
+   "id": "waec-mat-2019-028",
+   "number": 28,
+   "myschoolQ": 1969,
+   "stem": "Find the angle at which an arc of length 22 cm subtends at the centre of a circle of radius 15cm. [Take π = 22/7 ]",
+   "options": {
+    "a": "70°",
+    "b": "84°",
+    "c": "96°",
+    "d": "156°"
+   },
+   "correct": "b"
+  },
+  {
+   "id": "waec-mat-2019-029",
+   "number": 29,
+   "myschoolQ": 1970,
+   "stem": "A rectangular board has a length of 15cm and width x cm. If its sides are doubled, find its new area.",
+   "options": {
+    "a": "60x cm²",
+    "b": "45x cm²",
+    "c": "30x cm²",
+    "d": "15x cm²"
+   },
+   "correct": "a"
+  },
+  {
+   "id": "waec-mat-2019-030",
+   "number": 30,
+   "myschoolQ": 1971,
+   "stem": "In the diagram, POS and ROT are straight lines. OPQR is a parallelogram, |OS| = |OT| and ∠OST = 50°. Calculate the value of ∠OPQ.",
+   "options": {
+    "a": "100°",
+    "b": "120°",
+    "c": "140°",
+    "d": "160°"
+   },
+   "correct": "a",
+   "image": "/images/waec/mathematics/2019/waec-2019-mat-obj-30.jpeg",
+   "note": "Diagram downloaded and read: |OS| = |OT| (tick marks), angle OST = 50 deg, so angle SOT = 80 deg; vertically opposite angle POR = 80 deg; in parallelogram OPQR, angle OPQ = 180 - 80 = 100 deg, confirming (a)."
+  },
+  {
+   "id": "waec-mat-2019-031",
+   "number": 31,
+   "myschoolQ": 1972,
+   "stem": "Factorize completely; (2x + 2y)(x - y) + (2x - 2y)(x + y)",
+   "options": {
+    "a": "4(x - y)(x + y)",
+    "b": "(4(x - y)",
+    "c": "2(x - y)(x + y)",
+    "d": "2(x - y)"
+   },
+   "correct": "a"
+  },
+  {
+   "id": "waec-mat-2019-032",
+   "number": 32,
+   "myschoolQ": 1973,
+   "stem": "The interior angles of a polygon are 3x ° , 2x ° , 4x ° , 3x ° and 6x ° . Find the size of the smallest angle of the polygon.",
+   "options": {
+    "a": "80°",
+    "b": "60°",
+    "c": "40°",
+    "d": "30°"
+   },
+   "correct": "b"
+  },
+  {
+   "id": "waec-mat-2019-033",
+   "number": 33,
+   "myschoolQ": 1974,
+   "stem": "A box contains 2 white and 3 blue identical balls. If two balls are picked at random from the box, one after the other with replacement, what is the probability that they are of different colours?",
+   "options": {
+    "a": "2/3",
+    "b": "3/5",
+    "c": "7/20",
+    "d": "12/25"
+   },
+   "correct": "d"
+  },
+  {
+   "id": "waec-mat-2019-034",
+   "number": 34,
+   "myschoolQ": 1975,
+   "stem": "Find the equation of a straight line passing through the point (1, -5) and having gradient of 3/4",
+   "options": {
+    "a": "3x + 4y - 23 = 0",
+    "b": "3x + 4y +23 = 0",
+    "c": "3x - 4y +23 = 0",
+    "d": "3x - 4y - 23 = 0"
+   },
+   "correct": "d"
+  },
+  {
+   "id": "waec-mat-2019-035",
+   "number": 35,
+   "myschoolQ": 1976,
+   "stem": "The foot of a ladder is 6m from the base of an electric pole. The top of the ladder rest against the pole at a point 8m above the ground. How long is the ladder?",
+   "options": {
+    "a": "14m",
+    "b": "12m",
+    "c": "10m",
+    "d": "7m"
+   },
+   "correct": "c"
+  },
+  {
+   "id": "waec-mat-2019-036",
+   "number": 36,
+   "myschoolQ": 1977,
+   "stem": "If tan x = 3/4 , 0 < x < 90° , evaluate (cos x)/(2 sin x)",
+   "options": {
+    "a": "8/3",
+    "b": "3/2",
+    "c": "4/3",
+    "d": "2/3"
+   },
+   "correct": "d"
+  },
+  {
+   "id": "waec-mat-2019-037",
+   "number": 37,
+   "myschoolQ": 1978,
+   "stem": "From the top of a vertical cliff 20m high, a boat at sea can be sighted 75m away and on the same horizontal position as the cliff. Calculate, correct to the nearest degree, the angle of depression of the boat from the top of the cliff.",
+   "options": {
+    "a": "56°",
+    "b": "75°",
+    "c": "16°",
+    "d": "15°"
+   },
+   "correct": "d"
+  },
+  {
+   "id": "waec-mat-2019-038",
+   "number": 38,
+   "myschoolQ": 1979,
+   "stem": "In the diagram, O is the centre of the circle of radius 18cm. If < zxy = 70° , calculate the length of arc ZY. [Take π = 22/7 ]",
+   "options": {
+    "a": "11cm",
+    "b": "22 cm",
+    "c": "44 cm",
+    "d": "80 cm"
+   },
+   "correct": "c",
+   "image": "/images/waec/mathematics/2019/waec-2019-mat-obj-38.jpeg",
+   "note": "Diagram downloaded and read: O is the centre, radius 18 cm, angle ZXY = 70 deg at the circumference subtends arc ZY, so the angle at the centre is 140 deg; arc ZY = 140/360 x 2 x 22/7 x 18 = 44 cm, confirming (c)."
+  },
+  {
+   "id": "waec-mat-2019-039",
+   "number": 39,
+   "myschoolQ": 1980,
+   "stem": "In the diagram, RT is a tangent to the circle at R, < PQR = 70° , < QRT = 52° , < QSR = y and < PRQ = x. Find the value of y.",
+   "options": {
+    "a": "70°",
+    "b": "60°",
+    "c": "52°",
+    "d": "18°"
+   },
+   "correct": "c",
+   "image": "/images/waec/mathematics/2019/waec-2019-mat-obj-39.jpeg",
+   "note": "FIXED 2026-12-10: stem garble '< QSR and < PRQ = x' -> '< QSR = y and < PRQ = x' (Q39 asks for y, Q40 for x). Diagram downloaded and read: by the alternate segment theorem, angle QSR = angle QRT = 52 deg, confirming (c)."
+  },
+  {
+   "id": "waec-mat-2019-040",
+   "number": 40,
+   "myschoolQ": 1981,
+   "stem": "In the diagram, RT is a tangent to the circle at R, < PQR = 70° , < QRT = 52° , < QSR = y and < PRQ = x. Calculate the value of x.",
+   "options": {
+    "a": "70°",
+    "b": "58°",
+    "c": "55°",
+    "d": "48°"
+   },
+   "correct": "b",
+   "image": "/images/waec/mathematics/2019/waec-2019-mat-obj-40.png",
+   "note": "FIXED 2026-12-10: stem garble '< QSR and < PRQ = x' -> '< QSR = y and < PRQ = x' (Q39 asks for y, Q40 for x). Diagram downloaded and read: angle RPQ = 52 deg (alternate segment theorem, chord RQ), so in triangle PQR, x = 180 - 70 - 52 = 58 deg, confirming (b)."
+  },
+  {
+   "id": "waec-mat-2019-041",
+   "number": 41,
+   "myschoolQ": 1982,
+   "stem": "Calculate the variance of 2, 4, 7, 8 and 9",
+   "options": {
+    "a": "7.2",
+    "b": "6.8",
+    "c": "3.5",
+    "d": "2.6"
+   },
+   "correct": "b"
+  },
+  {
+   "id": "waec-mat-2019-042",
+   "number": 42,
+   "myschoolQ": 1983,
+   "stem": "The fourth term of an Arithmetic Progression (A.P) is 37 and the first term is -20. Find the common difference.",
+   "options": {
+    "a": "3",
+    "b": "57",
+    "c": "19",
+    "d": "17"
+   },
+   "correct": "c"
+  },
+  {
+   "id": "waec-mat-2019-043",
+   "number": 43,
+   "myschoolQ": 1984,
+   "stem": "In the diagram, PQ is parallel to RS, < QFG = 105° and < FEG = 50° . Find the value of m.",
+   "options": {
+    "a": "130°",
+    "b": "105°",
+    "c": "75°",
+    "d": "55°"
+   },
+   "correct": "d",
+   "image": "/images/waec/mathematics/2019/waec-2019-mat-obj-43.jpeg",
+   "note": "Diagram downloaded and read: PQ parallel RS; angle EFG = 180 - 105 = 75 deg, so in triangle EFG, m = 180 - 50 - 75 = 55 deg, confirming (d)."
+  },
+  {
+   "id": "waec-mat-2019-044",
+   "number": 44,
+   "myschoolQ": 1985,
+   "stem": "In the diagram, PQ is parallel to RS, < QFG = 105° and < FEG = 50° . Find the value of n",
+   "options": {
+    "a": "40°",
+    "b": "55°",
+    "c": "75°",
+    "d": "130°"
+   },
+   "correct": "c",
+   "image": "/images/waec/mathematics/2019/waec-2019-mat-obj-44.jpeg",
+   "note": "Diagram downloaded and read: the FG line continues below G and n is the angle below RS between RG and the FG extension; n is the corresponding angle to angle EFG = 75 deg, confirming (c)."
+  },
+  {
+   "id": "waec-mat-2019-045",
+   "number": 45,
+   "myschoolQ": 1986,
+   "stem": "A box contains 5 red, 6 green and 7 yellow pencils of the same size. What is the probability of picking a green pencil at random?",
+   "options": {
+    "a": "1/6",
+    "b": "1/4",
+    "c": "1/3",
+    "d": "1/2"
+   },
+   "correct": "c"
+  },
+  {
+   "id": "waec-mat-2019-046",
+   "number": 46,
+   "myschoolQ": 1987,
+   "stem": "The pie chart represents fruits on display in a grocery shop. If there are 60 oranges on display, how many apples are there?",
+   "options": {
+    "a": "90",
+    "b": "80",
+    "c": "70",
+    "d": "40"
+   },
+   "correct": "a",
+   "image": "/images/waec/mathematics/2019/waec-2019-mat-obj-46.jpeg",
+   "note": "Diagram downloaded and read: labelled sectors Banana 60 deg, Pawpaw 100 deg, Apple 120 deg, so Orange = 360 - 280 = 80 deg (drawing not to scale); 60 oranges -> 270 fruits total -> 270 x 120/360 = 90 apples, confirming (a)."
+  },
+  {
+   "id": "waec-mat-2019-047",
+   "number": 47,
+   "myschoolQ": 1988,
+   "stem": "The following are scores obtained by some students in a test, Find the mode of the distribution 8 | 18 | 10 | 14 | 18 | 11 | 13; 14 | 13 | 17 | 15 | 8 | 16 | 13",
+   "options": {
+    "a": "18",
+    "b": "14",
+    "c": "13",
+    "d": "8"
+   },
+   "correct": "c"
+  },
+  {
+   "id": "waec-mat-2019-048",
+   "number": 48,
+   "myschoolQ": 1989,
+   "stem": "The following are scores obtained by some students in a test. Find the median score 8 | 18 | 10 | 14 | 18 | 11 | 13; 14 | 13 | 17 | 15 | 8 | 16 | 13",
+   "options": {
+    "a": "14.5",
+    "b": "14.0",
+    "c": "13.5",
+    "d": "13.0"
+   },
+   "correct": "c"
+  },
+  {
+   "id": "waec-mat-2019-049",
+   "number": 49,
+   "myschoolQ": 1990,
+   "stem": "8, 18, 10,14, 18, 11, 13, 14, 13, 17, 15, 8, 16, and 13 The following are scores obtained by some students in a test. How many students scored above the mean score?",
+   "options": {
+    "a": "10",
+    "b": "9",
+    "c": "8",
+    "d": "7"
+   },
+   "correct": "d"
+  },
+  {
+   "id": "waec-mat-2019-050",
+   "number": 50,
+   "myschoolQ": 1991,
+   "stem": "Evaluate: (0.42 ÷ 2.5)/(0.5 × 2.05) , leaving the answer in the standard form.",
+   "options": {
+    "a": "1.639 x 10²",
+    "b": "1.639 x 10¹",
+    "c": "1.639 x 10⁻¹",
+    "d": "1.639 x 10⁻²"
+   },
+   "correct": "c"
+  }
+ ],
+ "qualityFlags": {
+  "fixed": [
+   "waec-mat-2019-006",
+   "waec-mat-2019-008",
+   "waec-mat-2019-013",
+   "waec-mat-2019-021",
+   "waec-mat-2019-023",
+   "waec-mat-2019-039",
+   "waec-mat-2019-040"
+  ],
+  "flagged": [],
+  "notes": [
+   "Q31 option (b) truncated in the source ('(4(x - y)') - left as-is, distractor only.",
+   "Q23: stem angle corrected 53 -> 52 deg to match the figure (32/tan52 = 25.0 cm exactly).",
+   "Q46: pie-chart Orange sector is 80 deg by the labelled angles (60+100+120 = 280); the drawing is not to scale."
+  ],
+  "diagramsSaved": [
+   "/images/waec/mathematics/2019/waec-2019-mat-obj-23.jpeg",
+   "/images/waec/mathematics/2019/waec-2019-mat-obj-30.jpeg",
+   "/images/waec/mathematics/2019/waec-2019-mat-obj-38.jpeg",
+   "/images/waec/mathematics/2019/waec-2019-mat-obj-39.jpeg",
+   "/images/waec/mathematics/2019/waec-2019-mat-obj-40.png",
+   "/images/waec/mathematics/2019/waec-2019-mat-obj-43.jpeg",
+   "/images/waec/mathematics/2019/waec-2019-mat-obj-44.jpeg",
+   "/images/waec/mathematics/2019/waec-2019-mat-obj-46.jpeg"
+  ],
+  "diagramsNotDownloaded": [],
+  "excludedNonObjective": [
+   "Myschool Q1927",
+   "Myschool Q1928",
+   "Myschool Q1929",
+   "Myschool Q1930",
+   "Myschool Q1931",
+   "Myschool Q1932",
+   "Myschool Q1933",
+   "Myschool Q1934",
+   "Myschool Q1935",
+   "Myschool Q1936",
+   "Myschool Q1937",
+   "Myschool Q1938",
+   "Myschool Q1939",
+   "Myschool Q1940",
+   "Myschool Q1941",
+   "Myschool Q1992",
+   "Myschool Q1993",
+   "Myschool Q1994",
+   "Myschool Q1995",
+   "Myschool Q1996",
+   "Myschool Q1997",
+   "Myschool Q1998",
+   "Myschool Q1999",
+   "Myschool Q2000",
+   "Myschool Q2001",
+   "Myschool Q2002",
+   "Myschool Q2003"
+  ],
+  "duplicates": []
+ }
+}

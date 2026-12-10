@@ -1,0 +1,760 @@
+{
+ "paper": "WAEC Mathematics 2016 Objective",
+ "subject": "Mathematics",
+ "subjectSlug": "mathematics",
+ "year": 2016,
+ "type": "objective",
+ "diet": "single-paper-per-year (StudentFirst serves one paper per year; May/June and GCE not split)",
+ "source": "myschool.ng/classroom/mathematics?exam_type=waec (Myschool Q1358–Q1406) — verified and fixed 2026-12-10",
+ "collected": "2026-12-10",
+ "collectedBy": "Myschool bulk fetch (no account)",
+ "totalQuestions": 49,
+ "collectedSoFar": 49,
+ "optionsObserved": 4,
+ "purpose": "bank",
+ "note": "Adopted into the WAEC bank 2026-12-10 after verification and fixes. SHORTFALL: this paper has 49 questions, not 50 — Myschool holds only 49 objective questions labelled waec 2016 (of 50 in the real paper); the missing question does not appear anywhere in Myschool's WAEC Mathematics listing (all 475 pages checked). Myschool shows FOUR options (A–D) while real WAEC papers have five; this paper is a 4-option version. Myschool shows the correct option letter only — no worked solutions, so questions carry no solution field; answers were verified by working each question and by reading the downloaded diagrams. No topic is shown on Myschool, so questions carry no topic field. Diagrams downloaded and localised in figures/. One question remains flagged (Q24, central angle printed as '(10cm)°' — value unrecoverable) and is excluded from the served set until the real paper settles it.",
+ "questions": [
+  {
+   "id": "waec-mat-2016-001",
+   "number": 1,
+   "myschoolQ": 1358,
+   "stem": "If 23ₓ + 101ₓ = 130ₓ, find the value of x",
+   "options": {
+    "a": "7",
+    "b": "6",
+    "c": "5",
+    "d": "4"
+   },
+   "correct": "d"
+  },
+  {
+   "id": "waec-mat-2016-002",
+   "number": 2,
+   "myschoolQ": 1359,
+   "stem": "Simplify: ( 3/4 - 2/3 ) x 1 1/5",
+   "options": {
+    "a": "1/60",
+    "b": "5/72",
+    "c": "1/10",
+    "d": "1 7/10"
+   },
+   "correct": "c"
+  },
+  {
+   "id": "waec-mat-2016-003",
+   "number": 3,
+   "myschoolQ": 1360,
+   "stem": "Simplify:( 10√3/√5 - √15 )²",
+   "options": {
+    "a": "75.00",
+    "b": "15.00",
+    "c": "8.66",
+    "d": "3.87"
+   },
+   "correct": "b"
+  },
+  {
+   "id": "waec-mat-2016-004",
+   "number": 4,
+   "myschoolQ": 1361,
+   "stem": "The distance, d, through which a stone falls from rest varies directly as the square of the time, t, taken. If the stone falls 45cm in 3 seconds, how far will it fall in 6 seconds?",
+   "options": {
+    "a": "90cm",
+    "b": "135cm",
+    "c": "180cm",
+    "d": "225cm"
+   },
+   "correct": "c"
+  },
+  {
+   "id": "waec-mat-2016-005",
+   "number": 5,
+   "myschoolQ": 1362,
+   "stem": "Which of the following is a valid conclusion from the premise. \"Nigeria footballers are good footballers\"?",
+   "options": {
+    "a": "Joseph plays football in Nigeria therefore he is a good footballer",
+    "b": "Joseph is a good footballer therefore he is a Nigerian footballer",
+    "c": "Joseph is a Nigerian footballer therefore he is a good footballer",
+    "d": "Joseph plays good football therefore he is a Nigerian footballer"
+   },
+   "correct": "c",
+   "note": "FIXED 2026-12-10: 'of following' -> 'of the following'. Answer (c) verified: all Nigerian footballers are good footballers, so Joseph being a Nigerian footballer implies he is a good footballer."
+  },
+  {
+   "id": "waec-mat-2016-006",
+   "number": 6,
+   "myschoolQ": 1363,
+   "stem": "On a map, 1cm represent 5km. Find the area on the map that represents 100km².",
+   "options": {
+    "a": "2cm²",
+    "b": "4cm²",
+    "c": "8cm²",
+    "d": "8cm²"
+   },
+   "correct": "b",
+   "note": "Answer (b) verified: 1 cm = 5 km so 1 cm2 = 25 km2; 100 km2 = 4 cm2. NOTE: options (c) and (d) are identical ('8cm2') — both are wrong distractors, so the marked answer is still uniquely correct."
+  },
+  {
+   "id": "waec-mat-2016-007",
+   "number": 7,
+   "myschoolQ": 1364,
+   "stem": "Simplify; (3ⁿ ⁻ ¹ × 27ⁿ ⁺ ¹)/81ⁿ",
+   "options": {
+    "a": "3²ⁿ",
+    "b": "9",
+    "c": "3ⁿ",
+    "d": "3ⁿ ⁺ ¹"
+   },
+   "correct": "b"
+  },
+  {
+   "id": "waec-mat-2016-008",
+   "number": 8,
+   "myschoolQ": 1365,
+   "stem": "What sum of money will amount to D10,400 in 5 years at 6% simple interest?",
+   "options": {
+    "a": "D8,000.00",
+    "b": "D10,000.00",
+    "c": "D12,000.00",
+    "d": "D16,000.00"
+   },
+   "correct": "a"
+  },
+  {
+   "id": "waec-mat-2016-009",
+   "number": 9,
+   "myschoolQ": 1366,
+   "stem": "The roots of a quadratic equation are 4/3 and - 3/7 . Find the equation",
+   "options": {
+    "a": "21x² - 19x - 12 = 0",
+    "b": "21x² + 37x - 12 = 0",
+    "c": "21x² - x + 12 = 0",
+    "d": "21x² + 7x - 4 = 0"
+   },
+   "correct": "a"
+  },
+  {
+   "id": "waec-mat-2016-010",
+   "number": 10,
+   "myschoolQ": 1367,
+   "stem": "Find the values of y for which the expression (y² - 9y + 18)/(y² + 4y - 21) is undefined",
+   "options": {
+    "a": "6, -7",
+    "b": "3, -6",
+    "c": "3, -7",
+    "d": "-3, -7"
+   },
+   "correct": "c"
+  },
+  {
+   "id": "waec-mat-2016-011",
+   "number": 11,
+   "myschoolQ": 1368,
+   "stem": "Given that 2x + y = 7 and 3x - 2y = 3, by how much is 7x greater than 10?",
+   "options": {
+    "a": "1",
+    "b": "3",
+    "c": "7",
+    "d": "17"
+   },
+   "correct": "c"
+  },
+  {
+   "id": "waec-mat-2016-012",
+   "number": 12,
+   "myschoolQ": 1369,
+   "stem": "Simplify; 2/(1 - x) - 1/x",
+   "options": {
+    "a": "(x + 1)/(x(1 - x))",
+    "b": "(3x - 1)/( x(1 - x))",
+    "c": "(3x + 1)/( x(1 - x))",
+    "d": "(x - 1)/( x(1 - x))"
+   },
+   "correct": "b"
+  },
+  {
+   "id": "waec-mat-2016-013",
+   "number": 13,
+   "myschoolQ": 1370,
+   "stem": "Make s the subject of the relation: P = S + sm²/nr",
+   "options": {
+    "a": "s = mrp/(nr + m²)",
+    "b": "s = (nr + m²)/mrp",
+    "c": "s = nrp/(mr + m²)",
+    "d": "s = nrp/(nr + m²)"
+   },
+   "correct": "d"
+  },
+  {
+   "id": "waec-mat-2016-014",
+   "number": 14,
+   "myschoolQ": 1371,
+   "stem": "Factorize; (2x + 3y)² - (x - 4y)²",
+   "options": {
+    "a": "(3x - y)(x + 7y)",
+    "b": "(3x + y)(2x - 7y)",
+    "c": "(3x + y)(x - 7y)",
+    "d": "(3x - y)(2x + 7y)"
+   },
+   "correct": "a"
+  },
+  {
+   "id": "waec-mat-2016-015",
+   "number": 15,
+   "myschoolQ": 1372,
+   "stem": "The curve surface area of a cylinder, 5cm high is 110cm². Find the radius of its base. [Take π = 22/7 ]",
+   "options": {
+    "a": "2.6cm",
+    "b": "3.5cm",
+    "c": "3.6cm",
+    "d": "7.0cm"
+   },
+   "correct": "b"
+  },
+  {
+   "id": "waec-mat-2016-016",
+   "number": 16,
+   "myschoolQ": 1373,
+   "stem": "The volume of a pyramid with height 15cm is 90cm³. If its base is a rectangle with dimension xcm by 6cm, find the value of x",
+   "options": {
+    "a": "3",
+    "b": "5",
+    "c": "6",
+    "d": "8"
+   },
+   "correct": "a"
+  },
+  {
+   "id": "waec-mat-2016-017",
+   "number": 17,
+   "myschoolQ": 1374,
+   "stem": "A straight line passes through the points P(1,2) and Q(5,8). Calculate the gradient of the line PQ",
+   "options": {
+    "a": "3/5",
+    "b": "2/3",
+    "c": "3/2",
+    "d": "5/3"
+   },
+   "correct": "c"
+  },
+  {
+   "id": "waec-mat-2016-018",
+   "number": 18,
+   "myschoolQ": 1375,
+   "stem": "A straight line passes through the point P(1,2) and Q (5,8). Calculate the length PQ",
+   "options": {
+    "a": "4√11",
+    "b": "4√10",
+    "c": "2√17",
+    "d": "2√13"
+   },
+   "correct": "d"
+  },
+  {
+   "id": "waec-mat-2016-019",
+   "number": 19,
+   "myschoolQ": 1376,
+   "stem": "If cos θ = x and sin 60ᵒ = x + 0.5, 0ᵒ < θ < 90ᵒ, find, correct to the nearest degree, the value of θ",
+   "options": {
+    "a": "32ᵒ",
+    "b": "40ᵒ",
+    "c": "60ᵒ",
+    "d": "69ᵒ"
+   },
+   "correct": "d",
+   "note": "FIXED 2026-12-10: garbled 'x + 0.5 0ᵒ < θ < 90ᵒ' restored to 'x + 0.5, 0° < θ < 90°'. Answer (d) verified: sin 60° ≈ 0.866, so x ≈ 0.366 and θ = arccos(0.366) ≈ 68.5° ≈ 69°."
+  },
+  {
+   "id": "waec-mat-2016-020",
+   "number": 20,
+   "myschoolQ": 1377,
+   "stem": "Age(years) | 13 | 14 | 15 | 16 | 17; Frequency | 10 | 24 | 8 | 5 | 3 The table shows the ages of students in a club. How many students are in the club?",
+   "options": {
+    "a": "50",
+    "b": "55",
+    "c": "60",
+    "d": "65"
+   },
+   "correct": "a"
+  },
+  {
+   "id": "waec-mat-2016-021",
+   "number": 21,
+   "myschoolQ": 1378,
+   "stem": "Age(years) | 13 | 14 | 15 | 16 | 17; Frequency | 10 | 24 | 8 | 5 | 3 Find the median age",
+   "options": {
+    "a": "13",
+    "b": "14",
+    "c": "15",
+    "d": "16"
+   },
+   "correct": "b"
+  },
+  {
+   "id": "waec-mat-2016-022",
+   "number": 22,
+   "myschoolQ": 1379,
+   "stem": "In the diagram, YW̄ is a tangent to the circle at X, |UV| = |VX| and < VXW = 50°. Find the value of < UXY.",
+   "options": {
+    "a": "70ᵒ",
+    "b": "80ᵒ",
+    "c": "105ᵒ",
+    "d": "110ᵒ"
+   },
+   "correct": "b",
+   "hasDiagram": true,
+   "diagramNote": "Diagram: circle with tangent YW at X, chords UV and VX equal (tick-marked), ∠VXW = 50°; figure saved locally.",
+   "image": "/images/waec/mathematics/2016/waec-2016-mat-obj-22.png",
+   "note": "Answer (b) verified from the diagram: alternate segment theorem gives ∠VUX = 50°; |UV| = |VX| so ∠VXU = 50°; angles on the straight tangent line give ∠UXY = 180 − 50 − 50 = 80°."
+  },
+  {
+   "id": "waec-mat-2016-023",
+   "number": 23,
+   "myschoolQ": 1380,
+   "stem": "In the diagram, PF̄ , QT̄ , RḠ intersect at S and PQ||RG. If < SPQ = 113° and < RST = 22°, find < PSQ",
+   "options": {
+    "a": "22ᵒ",
+    "b": "45ᵒ",
+    "c": "67ᵒ",
+    "d": "89ᵒ"
+   },
+   "correct": "b",
+   "hasDiagram": true,
+   "diagramNote": "Diagram: lines PF, QT, RG through S; PQ || RG (matching arrow marks); ∠SPQ = 113°, ∠RST = 22°; figure saved locally.",
+   "note": "FIXED 2026-12-10: stem said 'PG||RG' (impossible — both lines would pass through G); the figure shows matching arrow marks on PQ and RG, so the parallel pair is PQ||RG. 'RSt' -> 'RST'. Answer (b) verified: alternate angles give ∠PQS = ∠GSQ = 22° (vertically opposite ∠RST), so ∠PSQ = 180 − 113 − 22 = 45°.",
+   "image": "/images/waec/mathematics/2016/waec-2016-mat-obj-23.jpg"
+  },
+  {
+   "id": "waec-mat-2016-024",
+   "number": 24,
+   "myschoolQ": 1381,
+   "stem": "In the diagram, O is the centre of the circle, < XOZ = (10cm)ᵒ and < XWZ = mᵒ. Calculate the value of m.",
+   "options": {
+    "a": "30",
+    "b": "36",
+    "c": "40",
+    "d": "72"
+   },
+   "correct": "a",
+   "hasDiagram": true,
+   "diagramNote": "Diagram: circle centre O, cyclic quadrilateral XYZW, ∠XOZ labelled '(10cm)°' in the figure, ∠XWZ = m°; figure saved locally.",
+   "image": "/images/waec/mathematics/2016/waec-2016-mat-obj-24.jpg",
+   "flag": "STEM_DATA_GARBLED: the central angle ∠XOZ is printed as '(10cm)°' in both the stem and the figure — the value is unrecoverable, so the marked answer (a) 30 cannot be confirmed. The figure is saved so the real paper can settle it later."
+  },
+  {
+   "id": "waec-mat-2016-025",
+   "number": 25,
+   "myschoolQ": 1382,
+   "stem": "Kweku walked 8m up to slope and was 3m above the ground. If he walks 12m further up the slope, how far above the ground will he be?",
+   "options": {
+    "a": "4.5m",
+    "b": "6.0m",
+    "c": "7.5m",
+    "d": "9.0m"
+   },
+   "correct": "c"
+  },
+  {
+   "id": "waec-mat-2016-026",
+   "number": 26,
+   "myschoolQ": 1383,
+   "stem": "In the diagram, TS is a tangent to the circle at S. |PR| = |RS| and < PQR = 117°. Calculate < PST.",
+   "options": {
+    "a": "54ᵒ",
+    "b": "44ᵒ",
+    "c": "34ᵒ",
+    "d": "27ᵒ"
+   },
+   "correct": "a",
+   "hasDiagram": true,
+   "diagramNote": "Diagram: circle with tangent TS at S, ∠PQR = 117°, |PR| = |RS| (equal tick marks); figure saved locally.",
+   "image": "/images/waec/mathematics/2016/waec-2016-mat-obj-26.jpg",
+   "note": "FIXED 2026-12-10: stem was truncated ('|PR| and < PQR = 177o'); the figure shows equal tick marks on PR and RS and labels the angle at Q 117°, so the stem is restored to '|PR| = |RS| and ∠PQR = 117°'. Answer (a) verified: cyclic quadrilateral gives ∠PSR = 180 − 117 = 63°; PR = RS makes ∠PRS = 180 − 2×63 = 54°; tangent-chord theorem gives ∠PST = ∠PRS = 54°."
+  },
+  {
+   "id": "waec-mat-2016-027",
+   "number": 27,
+   "myschoolQ": 1384,
+   "stem": "In the diagram, PR||SV||WY, TX||QY, < PQT = 48° and < TXW = 60°. Find < TQU.",
+   "options": {
+    "a": "120ᵒ",
+    "b": "108ᵒ",
+    "c": "72ᵒ",
+    "d": "60ᵒ"
+   },
+   "correct": "c",
+   "hasDiagram": true,
+   "diagramNote": "Diagram: three parallel lines PR, SV, WY (double arrows); TX || QY; ∠PQT = 48°, ∠TXW = 60°; figure saved locally.",
+   "image": "/images/waec/mathematics/2016/waec-2016-mat-obj-27.png",
+   "note": "FIXED 2026-12-10: stray '|' characters removed from 'WY|,' and 'QY|,'. Answer (c) verified: TX || QY with ∠TXW = 60° gives the direction of QY as 60° below the horizontal; QT is 48° below the leftward horizontal, so ∠TQU = 180 − 48 − 60 = 72°."
+  },
+  {
+   "id": "waec-mat-2016-028",
+   "number": 28,
+   "myschoolQ": 1385,
+   "stem": "In the diagram, TX is perpendicular to UW, |UX| = 1cm and |TX| = |WX| = √3 cm. Find ∠UTW",
+   "options": {
+    "a": "135ᵒ",
+    "b": "105ᵒ",
+    "c": "75ᵒ",
+    "d": "60ᵒ"
+   },
+   "correct": "c",
+   "hasDiagram": true,
+   "diagramNote": "Diagram: triangle TUW with TX perpendicular to UW at X, |UX| = 1 cm, |TX| = |XW| = √3 cm; figure saved locally.",
+   "image": "/images/waec/mathematics/2016/waec-2016-mat-obj-28.jpg",
+   "note": "FIXED 2026-12-10: 'Find UTW' -> 'Find ∠UTW'. Answer (c) verified: tan ∠UTX = 1/√3 so ∠UTX = 30°; tan ∠WTX = √3/√3 = 1 so ∠WTX = 45°; ∠UTW = 30 + 45 = 75°."
+  },
+  {
+   "id": "waec-mat-2016-029",
+   "number": 29,
+   "myschoolQ": 1386,
+   "stem": "The figure is a pie chart which represents the expenditure of a family in a year. If the total income of the family was Le 10,800,000.00, how much was spent on food?",
+   "options": {
+    "a": "Le 2,250,000.00",
+    "b": "Le 22,700,000.00",
+    "c": "Le 3,600,000.00",
+    "d": "Le 4,500,000.00"
+   },
+   "correct": "c",
+   "hasDiagram": true,
+   "diagramNote": "Diagram: pie chart: HEALTH 70°, CLOTHING 80°, EDUCATION 90°, FOOD the rest; figure saved locally.",
+   "image": "/images/waec/mathematics/2016/waec-2016-mat-obj-29.jpg",
+   "note": "Answer (c) verified from the diagram: FOOD sector = 360 − 70 − 80 − 90 = 120°, so food = 120/360 × Le 10,800,000 = Le 3,600,000."
+  },
+  {
+   "id": "waec-mat-2016-030",
+   "number": 30,
+   "myschoolQ": 1387,
+   "stem": "A fair die is thrown two times. What is the probability that the sum of the scores is at least 10?",
+   "options": {
+    "a": "5/36",
+    "b": "1/6",
+    "c": "5/18",
+    "d": "2/3"
+   },
+   "correct": "b"
+  },
+  {
+   "id": "waec-mat-2016-031",
+   "number": 31,
+   "myschoolQ": 1388,
+   "stem": "The marks of eight students in a test are: 3, 10, 4, 5, 14, 13, 16 and 7. Find the range",
+   "options": {
+    "a": "16",
+    "b": "14",
+    "c": "13",
+    "d": "11"
+   },
+   "correct": "c"
+  },
+  {
+   "id": "waec-mat-2016-032",
+   "number": 32,
+   "myschoolQ": 1389,
+   "stem": "If log₂(3x - 1) = 5, find x.",
+   "options": {
+    "a": "2.00",
+    "b": "3.67",
+    "c": "8.67",
+    "d": "11"
+   },
+   "correct": "d"
+  },
+  {
+   "id": "waec-mat-2016-033",
+   "number": 33,
+   "myschoolQ": 1390,
+   "stem": "A sphere of radius rcm has the same volume as cylinder of radius 3cm and height 4cm. Find the value of r",
+   "options": {
+    "a": "2/3",
+    "b": "2",
+    "c": "3",
+    "d": "6"
+   },
+   "correct": "c"
+  },
+  {
+   "id": "waec-mat-2016-034",
+   "number": 34,
+   "myschoolQ": 1391,
+   "stem": "Express 1975 correct to 2 significant figures",
+   "options": {
+    "a": "20",
+    "b": "1,900",
+    "c": "1,980",
+    "d": "2,000"
+   },
+   "correct": "d"
+  },
+  {
+   "id": "waec-mat-2016-035",
+   "number": 35,
+   "myschoolQ": 1392,
+   "stem": "The diagram, MOPQ is a trapezium with QP||MO, MQ||NP, NQ||OP, |QP| = 9cm and the height of Δ QNP = 6cm, calculate the area of the trapezium.",
+   "options": {
+    "a": "96cm²",
+    "b": "90cm²",
+    "c": "81cm²",
+    "d": "27cm²"
+   },
+   "correct": "c",
+   "hasDiagram": true,
+   "diagramNote": "Diagram: trapezium MOPQ with QP || MO, MQ || NP, NQ || OP, |QP| = 9 cm; figure saved locally.",
+   "image": "/images/waec/mathematics/2016/waec-2016-mat-obj-35.jpg",
+   "note": "Answer (c) verified from the diagram: MQ || NP and MN || QP make MQPN a parallelogram so MN = 9 cm; NQ || OP and NO || QP make NQPO a parallelogram so NO = 9 cm; MO = 18 cm; area = (1/2)(9 + 18) × 6 = 81 cm²."
+  },
+  {
+   "id": "waec-mat-2016-036",
+   "number": 36,
+   "myschoolQ": 1393,
+   "stem": "The perimeter of a sector of a circle of radius 21cm is 64cm. Find the angle of the sector [Take π = 22/7 ]",
+   "options": {
+    "a": "70ᵒ",
+    "b": "60ᵒ",
+    "c": "55ᵒ",
+    "d": "42ᵒ"
+   },
+   "correct": "b"
+  },
+  {
+   "id": "waec-mat-2016-037",
+   "number": 37,
+   "myschoolQ": 1394,
+   "stem": "Examine M' ∩ N from the venn diagram",
+   "options": {
+    "a": "{f, g}",
+    "b": "{e}",
+    "c": "{e, f, g}",
+    "d": "{e, f, g}"
+   },
+   "correct": "a",
+   "hasDiagram": true,
+   "diagramNote": "Diagram: Venn diagram: M = {a, b, c}, N = {c, f, g}, e outside both circles; figure saved locally.",
+   "image": "/images/waec/mathematics/2016/waec-2016-mat-obj-37.jpg",
+   "note": "Answer (a) verified from the diagram: M' = {e, f, g} and M' ∩ N = {f, g}. NOTE: options (c) and (d) are identical ('{e, f, g}') — both are wrong, so the marked answer is still uniquely correct."
+  },
+  {
+   "id": "waec-mat-2016-038",
+   "number": 38,
+   "myschoolQ": 1395,
+   "stem": "If 20(mod 9) is equivalent to y(mod 6), find y.",
+   "options": {
+    "a": "1",
+    "b": "2",
+    "c": "3",
+    "d": "4"
+   },
+   "correct": "b"
+  },
+  {
+   "id": "waec-mat-2016-039",
+   "number": 39,
+   "myschoolQ": 1396,
+   "stem": "Simplify ((p - r)² - r²)/(2p² - 4pr)",
+   "options": {
+    "a": "1/2",
+    "b": "p - 2r",
+    "c": "1/(p - 2r)",
+    "d": "2p/(p - 2r)"
+   },
+   "correct": "a"
+  },
+  {
+   "id": "waec-mat-2016-040",
+   "number": 40,
+   "myschoolQ": 1397,
+   "stem": "In the diagram, O is the centre of the circle, < QPS = 100°, < PSQ = 60° and < QSR = 80°. Calculate < SQR",
+   "options": {
+    "a": "20ᵒ",
+    "b": "40ᵒ",
+    "c": "60ᵒ",
+    "d": "80ᵒ"
+   },
+   "correct": "a",
+   "hasDiagram": true,
+   "diagramNote": "Diagram: circle centre O, ∠QPS = 100°, ∠PSQ = 60°, ∠QSR = 80°, QS a diameter; figure saved locally.",
+   "image": "/images/waec/mathematics/2016/waec-2016-mat-obj-40.jpg",
+   "note": "FIXED 2026-12-10: stem was truncated ('and < QSR.'); the figure labels the angle at S between QS and RS as 80°, so the stem is restored to 'and ∠QSR = 80°'. Answer (a) verified: cyclic quadrilateral gives ∠QRS = 180 − 100 = 80°; in ∆QSR, ∠SQR = 180 − 80 − 80 = 20°."
+  },
+  {
+   "id": "waec-mat-2016-041",
+   "number": 41,
+   "myschoolQ": 1398,
+   "stem": "A bag contains 5 red and 4 blue identical balls. Id two balls are selected at random from the bag, one after the other, with replacement, find the probability that the first is red and the second is blue",
+   "options": {
+    "a": "2/9",
+    "b": "5/18",
+    "c": "20/81",
+    "d": "5/9"
+   },
+   "correct": "c"
+  },
+  {
+   "id": "waec-mat-2016-042",
+   "number": 42,
+   "myschoolQ": 1399,
+   "stem": "The relation y = x² + 2x + k passes through the point (2,0). Find the value of k",
+   "options": {
+    "a": "- 8",
+    "b": "- 4",
+    "c": "4",
+    "d": "8"
+   },
+   "correct": "a"
+  },
+  {
+   "id": "waec-mat-2016-043",
+   "number": 43,
+   "myschoolQ": 1400,
+   "stem": "Find the next three terms of the sequence; 0, 1, 1, 2, 3, 5, 8...",
+   "options": {
+    "a": "13, 19, 23",
+    "b": "9, 11, 13",
+    "c": "11, 15, 19",
+    "d": "13, 21, 34"
+   },
+   "correct": "d"
+  },
+  {
+   "id": "waec-mat-2016-044",
+   "number": 44,
+   "myschoolQ": 1401,
+   "stem": "Find the lower quartile of the distribution illustrated by the cumulative frequency curve",
+   "options": {
+    "a": "17.5",
+    "b": "19.0",
+    "c": "27.5",
+    "d": "28.0"
+   },
+   "correct": "b",
+   "hasDiagram": true,
+   "diagramNote": "Diagram: cumulative frequency curve, upper class boundaries 5.5 to 50.5, total frequency 600; figure saved locally.",
+   "image": "/images/waec/mathematics/2016/waec-2016-mat-obj-44.jpg",
+   "note": "Answer (b) verified from the diagram: total frequency N = 600, so the lower quartile is the 150th term; reading across from cumulative frequency 150 to the curve and down gives 19.0."
+  },
+  {
+   "id": "waec-mat-2016-045",
+   "number": 45,
+   "myschoolQ": 1402,
+   "stem": "The ratio of the exterior angle to the interior angle of a regular polygon is 1:11. How many sides has the polygon?",
+   "options": {
+    "a": "30",
+    "b": "24",
+    "c": "18",
+    "d": "12"
+   },
+   "correct": "b"
+  },
+  {
+   "id": "waec-mat-2016-046",
+   "number": 46,
+   "myschoolQ": 1403,
+   "stem": "Halima is n years old. Her brother's age is 5 years more than half of her age. How old is her brother?",
+   "options": {
+    "a": "n/2 + 5/2",
+    "b": "n/2 - 5",
+    "c": "5 - n/2",
+    "d": "n/2 + 5"
+   },
+   "correct": "d"
+  },
+  {
+   "id": "waec-mat-2016-047",
+   "number": 47,
+   "myschoolQ": 1404,
+   "stem": "In the diagram MN is a chord of a circle KMN centre O and radius 10cm. If < MON = 140ᵒ, find, correct to the nearest cm, the length of the chord MN.",
+   "options": {
+    "a": "19cm",
+    "b": "18cm",
+    "c": "17cm",
+    "d": "12cm"
+   },
+   "correct": "a",
+   "hasDiagram": true,
+   "diagramNote": "Diagram: circle centre O, radius 10 cm, ∠MON = 140°, chord MN; figure saved locally.",
+   "image": "/images/waec/mathematics/2016/waec-2016-mat-obj-47.jpg",
+   "note": "Answer (a) verified from the diagram: |MN| = 2 × 10 × sin 70° ≈ 18.8 cm ≈ 19 cm."
+  },
+  {
+   "id": "waec-mat-2016-048",
+   "number": 48,
+   "myschoolQ": 1405,
+   "stem": "An object is 6m away from the base of a mast. If the angle of depression of the object from the top of the mast is 50ᵒ, find, correct to 2 decimal places, the height of the mast.",
+   "options": {
+    "a": "8.60m",
+    "b": "7.83m",
+    "c": "7.51m",
+    "d": "7.15m"
+   },
+   "correct": "d"
+  },
+  {
+   "id": "waec-mat-2016-049",
+   "number": 49,
+   "myschoolQ": 1406,
+   "stem": "From the diagram, which of the following is true?",
+   "options": {
+    "a": "m + n + p = 180ᵒ",
+    "b": "m + n = 180ᵒ",
+    "c": "m = p + n",
+    "d": "n = m + p"
+   },
+   "correct": "d",
+   "hasDiagram": true,
+   "diagramNote": "Diagram: three lines forming a triangle: m interior at the left vertex, n exterior at the bottom vertex, p vertically opposite the interior angle at the top vertex; figure saved locally.",
+   "image": "/images/waec/mathematics/2016/waec-2016-mat-obj-49.jpg",
+   "note": "Answer (d) verified from the diagram: n is the exterior angle at the bottom vertex, so by the exterior angle theorem n = m + p."
+  }
+ ],
+ "qualityFlags": {
+  "fixed": [
+   "waec-mat-2016-005",
+   "waec-mat-2016-019",
+   "waec-mat-2016-023",
+   "waec-mat-2016-026",
+   "waec-mat-2016-027",
+   "waec-mat-2016-028",
+   "waec-mat-2016-040"
+  ],
+  "flagged": [
+   "waec-mat-2016-024"
+  ],
+  "notes": [
+   "waec-mat-2016-006",
+   "waec-mat-2016-037"
+  ],
+  "diagramsSaved": [
+   "/images/waec/mathematics/2016/waec-2016-mat-obj-22.png",
+   "/images/waec/mathematics/2016/waec-2016-mat-obj-23.jpg",
+   "/images/waec/mathematics/2016/waec-2016-mat-obj-24.jpg",
+   "/images/waec/mathematics/2016/waec-2016-mat-obj-26.jpg",
+   "/images/waec/mathematics/2016/waec-2016-mat-obj-27.png",
+   "/images/waec/mathematics/2016/waec-2016-mat-obj-28.jpg",
+   "/images/waec/mathematics/2016/waec-2016-mat-obj-29.jpg",
+   "/images/waec/mathematics/2016/waec-2016-mat-obj-35.jpg",
+   "/images/waec/mathematics/2016/waec-2016-mat-obj-37.jpg",
+   "/images/waec/mathematics/2016/waec-2016-mat-obj-40.jpg",
+   "/images/waec/mathematics/2016/waec-2016-mat-obj-44.jpg",
+   "/images/waec/mathematics/2016/waec-2016-mat-obj-47.jpg",
+   "/images/waec/mathematics/2016/waec-2016-mat-obj-49.jpg"
+  ],
+  "diagramsNotDownloaded": [],
+  "excludedNonObjective": [
+   "Myschool Q1532",
+   "Myschool Q1533",
+   "Myschool Q1534",
+   "Myschool Q1535",
+   "Myschool Q1536",
+   "Myschool Q1537",
+   "Myschool Q1538",
+   "Myschool Q1539",
+   "Myschool Q1540",
+   "Myschool Q1541",
+   "Myschool Q1542",
+   "Myschool Q1543",
+   "Myschool Q1544"
+  ],
+  "duplicates": []
+ }
+}

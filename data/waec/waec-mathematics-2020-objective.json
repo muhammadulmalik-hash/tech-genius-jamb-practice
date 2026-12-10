@@ -1,0 +1,749 @@
+{
+ "paper": "WAEC Mathematics 2020 Objective",
+ "subject": "Mathematics",
+ "subjectSlug": "mathematics",
+ "year": 2020,
+ "type": "objective",
+ "diet": "single-paper-per-year (StudentFirst serves one paper per year; May/June and GCE not split)",
+ "source": "myschool.ng/classroom/mathematics?exam_type=waec (Myschool Q2004–Q2052) — verified question by question 2026-12-10; cross-checked against dantopsacademy.com.ng/questions/waec/mathematics/2020 (Q18, Q23, Q31, Q46)",
+ "collected": "2026-12-10",
+ "collectedBy": "Myschool bulk fetch (no account)",
+ "totalQuestions": 49,
+ "collectedSoFar": 49,
+ "optionsObserved": 4,
+ "purpose": "bank",
+ "note": "Adopted into the WAEC bank 2026-12-10 after question-by-question verification. SHORT PAPER: only 49 of the real paper's 50 objective questions — Myschool holds only 49 questions labelled WAEC 2020 Mathematics (Q2004–Q2052); the missing 50th question does not appear anywhere in Myschool's WAEC Mathematics listing (all 475 pages checked), so totalQuestions is 49, not 50. Myschool shows FOUR options (A–D) while real WAEC papers have five; this paper is a 4-option version. Myschool shows the correct option letter only — no worked solutions, so questions carry no solution field except where written during fixing. No topic is shown on Myschool, so questions carry no topic field. Fixes: Q5 stem subscripts tidied, Q30/Q36 typos, Q46 correct (b)->(c) (curve equation gives 9.0). Three questions remain flagged and are excluded from the served set: Q18 and Q23 (diagram figures were base64-only on Myschool, no downloadable figure) and Q31 (marked answer 80 cm² conflicts with the stem's own geometry, which gives 48 cm²; both sources mark 80, unsettled).",
+ "questions": [
+  {
+   "id": "waec-mat-2020-001",
+   "number": 1,
+   "myschoolQ": 2004,
+   "stem": "Evaluate and correct to two decimal places, 75.0785 - 34.624 + 9.83",
+   "options": {
+    "a": "30.60",
+    "b": "50.29",
+    "c": "50.28",
+    "d": "30.63"
+   },
+   "correct": "c"
+  },
+  {
+   "id": "waec-mat-2020-002",
+   "number": 2,
+   "myschoolQ": 2005,
+   "stem": "If X = {x : x < 7} and Y = {y:y is a factor of 24} are subsets of μ = {1, 2, 3...10} find X ∩ Y.",
+   "options": {
+    "a": "{2, 3, 4, 6}",
+    "b": "{1, 2, 3, 4, 6}",
+    "c": "{2, 3, 4, 6, 8}",
+    "d": "{1, 2, 3, 4, 6, 8}"
+   },
+   "correct": "b"
+  },
+  {
+   "id": "waec-mat-2020-003",
+   "number": 3,
+   "myschoolQ": 2006,
+   "stem": "Simplify; [( 16/9 ) ⁽⁻³⁾/² x 16 ⁽⁻³⁾/⁴ ] ¹/³",
+   "options": {
+    "a": "3/4",
+    "b": "9/16",
+    "c": "3/8",
+    "d": "1/4"
+   },
+   "correct": "c"
+  },
+  {
+   "id": "waec-mat-2020-004",
+   "number": 4,
+   "myschoolQ": 2007,
+   "stem": "Express 1 + 2 log10³ in the form log10⁹",
+   "options": {
+    "a": "log10⁹⁰",
+    "b": "log10¹⁹",
+    "c": "log10⁹",
+    "d": "log10⁶"
+   },
+   "correct": "a"
+  },
+  {
+   "id": "waec-mat-2020-005",
+   "number": 5,
+   "myschoolQ": 2008,
+   "stem": "If 101₂ + 12_y = 23₅, find the value of y",
+   "options": {
+    "a": "8",
+    "b": "7",
+    "c": "6",
+    "d": "5"
+   },
+   "correct": "c",
+   "note": "FIXED 2026-12-10: stem rendering '101 twₒ + 12 y = 23 fivₑ' tidied to 101₂ + 12_y = 23₅ (base two / base five, as on DanTops); meaning unchanged. Answer (c) verified: 5 + (y + 2) = 13, so y = 6."
+  },
+  {
+   "id": "waec-mat-2020-006",
+   "number": 6,
+   "myschoolQ": 2009,
+   "stem": "An amount of N550,000.00 was realized when a principal, x was saved at 2% simple interest for 5 years. Find the value of x",
+   "options": {
+    "a": "N470,000.00",
+    "b": "N480,000.00",
+    "c": "N490,000.00",
+    "d": "N500,000.00"
+   },
+   "correct": "d"
+  },
+  {
+   "id": "waec-mat-2020-007",
+   "number": 7,
+   "myschoolQ": 2010,
+   "stem": "Given that (√3 + √5)/√5 = x + y √15 , find the value of (x + y)",
+   "options": {
+    "a": "1 3/5",
+    "b": "1 2/5",
+    "c": "1 1/5",
+    "d": "1/5"
+   },
+   "correct": "c"
+  },
+  {
+   "id": "waec-mat-2020-008",
+   "number": 8,
+   "myschoolQ": 2011,
+   "stem": "If x = 3 and y = -1, evaluate 2(x² - y³ )",
+   "options": {
+    "a": "24",
+    "b": "22",
+    "c": "20",
+    "d": "16"
+   },
+   "correct": "c"
+  },
+  {
+   "id": "waec-mat-2020-009",
+   "number": 9,
+   "myschoolQ": 2012,
+   "stem": "Solve 3x - 2y = 10 and x + 3y = 7 simultaneously",
+   "options": {
+    "a": "x = -4 and y = 1",
+    "b": "x = -1 and y = -4",
+    "c": "x = 1 and y = 4",
+    "d": "x = 4 and y = 1"
+   },
+   "correct": "d"
+  },
+  {
+   "id": "waec-mat-2020-010",
+   "number": 10,
+   "myschoolQ": 2013,
+   "stem": "The implication x → y is equivalent to?",
+   "options": {
+    "a": "~ y → ~ x",
+    "b": "y → ~ x",
+    "c": "~ x → ~ y",
+    "d": "y → x"
+   },
+   "correct": "a"
+  },
+  {
+   "id": "waec-mat-2020-011",
+   "number": 11,
+   "myschoolQ": 2014,
+   "stem": "The first term of a geometric progression (G.P) is 3 and the 5th term is 48. Find the common ratio.",
+   "options": {
+    "a": "2",
+    "b": "4",
+    "c": "8",
+    "d": "16"
+   },
+   "correct": "a"
+  },
+  {
+   "id": "waec-mat-2020-012",
+   "number": 12,
+   "myschoolQ": 2015,
+   "stem": "Solve 1/3 (5 - 3x) < 2/5 (3 - 7x)",
+   "options": {
+    "a": "x > 7/22",
+    "b": "x < 7/22",
+    "c": "x > (-7)/27",
+    "d": "x < (-7)/27"
+   },
+   "correct": "d"
+  },
+  {
+   "id": "waec-mat-2020-013",
+   "number": 13,
+   "myschoolQ": 2016,
+   "stem": "Make m the subject of the relation k = √((m - y)/(m + 1))",
+   "options": {
+    "a": "m = (y + k²)/(k² + 1)",
+    "b": "m = (y + k²)/(1 - k²)",
+    "c": "m = (y - k²)/(k² + 1)",
+    "d": "m = (y - k²)/(1 - k²)"
+   },
+   "correct": "b"
+  },
+  {
+   "id": "waec-mat-2020-014",
+   "number": 14,
+   "myschoolQ": 2017,
+   "stem": "Find the quadratic equation whose roots are 1/2 and - 1/3",
+   "options": {
+    "a": "3x² + x + 1 = 0",
+    "b": "6x² + x - 1 = 0",
+    "c": "3x² + x - 1 = 0",
+    "d": "6x² - x - 1 = 0"
+   },
+   "correct": "d"
+  },
+  {
+   "id": "waec-mat-2020-015",
+   "number": 15,
+   "myschoolQ": 2018,
+   "stem": "Given that x is directly proportional to y and inversely proportional to Z, x = 15 when y = 10 and Z = 4, find the equation connecting x, y and z",
+   "options": {
+    "a": "x = 6y/z",
+    "b": "x = 12y/z",
+    "c": "x = 3y/z",
+    "d": "x = 3y/2z"
+   },
+   "correct": "a"
+  },
+  {
+   "id": "waec-mat-2020-016",
+   "number": 16,
+   "myschoolQ": 2019,
+   "stem": "Two buses start from the same station at 9.00am and travel in opposite directions along the same straight road. The first bus travel at a speed of 72 km/h and the second at 48 km/h. At what time will they be 240km apart?",
+   "options": {
+    "a": "1:00 pm",
+    "b": "12:00 noon",
+    "c": "11:00 am",
+    "d": "10:00 am"
+   },
+   "correct": "c"
+  },
+  {
+   "id": "waec-mat-2020-017",
+   "number": 17,
+   "myschoolQ": 2020,
+   "stem": "A solid cuboid has a length of 7 cm, a width of 5 cm, and a height of 4 cm. Calculate its total surface area.",
+   "options": {
+    "a": "280 cm²",
+    "b": "166 cm²",
+    "c": "140 cm²",
+    "d": "83 cm²"
+   },
+   "correct": "b"
+  },
+  {
+   "id": "waec-mat-2020-018",
+   "number": 18,
+   "myschoolQ": 2021,
+   "stem": "In the diagram, PQ // SR. Find the value of x",
+   "options": {
+    "a": "34",
+    "b": "46",
+    "c": "57",
+    "d": "68"
+   },
+   "correct": "b",
+   "hasDiagram": true,
+   "diagramNote": "Diagram: figure embedded in the question on Myschool (base64 data URI, no Myschool storage URL); figure not downloaded.",
+   "flag": "DIAGRAM_NOT_DOWNLOADED: figure was embedded in the Myschool question as a base64 data URI (no storage URL), so no figure could be saved and the stem carries no angle data, so the answer cannot be verified from the file. DanTops independently marks (b) 46, but the question cannot be served without its diagram."
+  },
+  {
+   "id": "waec-mat-2020-019",
+   "number": 19,
+   "myschoolQ": 2022,
+   "stem": "Find the equation of the line parallel to 2y = 3(x - 2) and passes through the point (2, 3)",
+   "options": {
+    "a": "y = 2/3 x - 3",
+    "b": "y = 2/3 x - 2",
+    "c": "y = 3/2 x",
+    "d": "y = (-2)/3 x"
+   },
+   "correct": "c"
+  },
+  {
+   "id": "waec-mat-2020-020",
+   "number": 20,
+   "myschoolQ": 2023,
+   "stem": "The expression (5x + 3)/(6x (x + 1)) will be undefined when x equals",
+   "options": {
+    "a": "{0, 1}",
+    "b": "{0, -1}",
+    "c": "{-3, -11}",
+    "d": "{-3, 0}"
+   },
+   "correct": "b"
+  },
+  {
+   "id": "waec-mat-2020-021",
+   "number": 21,
+   "myschoolQ": 2024,
+   "stem": "A man is five times as old as his son. In four years' time, the product of their ages would be 340. If the son's age is y, express the product of their ages in terms of y.",
+   "options": {
+    "a": "5y² - 16y - 380 = 0",
+    "b": "5y² - 24y - 380 = 0",
+    "c": "5y² - 16y - 330 = 0",
+    "d": "5y² + 24y - 324 = 0"
+   },
+   "correct": "d"
+  },
+  {
+   "id": "waec-mat-2020-022",
+   "number": 22,
+   "myschoolQ": 2025,
+   "stem": "Simplify; a/b - b/a - c/b",
+   "options": {
+    "a": "(a - b + c)/ab",
+    "b": "(ab - bc - ac)/ab",
+    "c": "(a² - b² + ac)/ab",
+    "d": "(a² - b² - ac)/ab"
+   },
+   "correct": "d"
+  },
+  {
+   "id": "waec-mat-2020-023",
+   "number": 23,
+   "myschoolQ": 2026,
+   "stem": "In the diagram, XYZ is an equilateral triangle of side 6cm and Y is the midpoint of XY̅ . Find tan (< XZT)",
+   "options": {
+    "a": "1/√3",
+    "b": "√3/2",
+    "c": "√3",
+    "d": "1/2"
+   },
+   "correct": "a",
+   "hasDiagram": true,
+   "diagramNote": "Diagram: figure embedded in the question on Myschool (base64 data URI, no Myschool storage URL); figure not downloaded.",
+   "flag": "DIAGRAM_NOT_DOWNLOADED: figure was embedded in the Myschool question as a base64 data URI (no storage URL), so no figure could be saved; the stem is also garbled ('Y is the midpoint of XY' — Y is a vertex). DanTops' worked solution confirms (a) 1/√3 with T as the midpoint of XY (altitude from Z bisects ∠XZY into 30°), but the question cannot be served without its diagram."
+  },
+  {
+   "id": "waec-mat-2020-024",
+   "number": 24,
+   "myschoolQ": 2027,
+   "stem": "A fence 2.4 m tall, is 10m away from a tree of height 16m. Calculate the angle of elevation of the top of the tree from the top of the fence.",
+   "options": {
+    "a": "76.11°",
+    "b": "53.67°",
+    "c": "52.40°",
+    "d": "51.32°"
+   },
+   "correct": "b"
+  },
+  {
+   "id": "waec-mat-2020-025",
+   "number": 25,
+   "myschoolQ": 2028,
+   "stem": "Fati buys milk at ₦x per tin sells each at a profit of ₦y. If she sells 10 tins of milk, how much does she receives from the sales?",
+   "options": {
+    "a": "₦(xy + 10)",
+    "b": "₦(x + 10y)",
+    "c": "₦(10x + y)",
+    "d": "₦10(x + y)"
+   },
+   "correct": "d"
+  },
+  {
+   "id": "waec-mat-2020-026",
+   "number": 26,
+   "myschoolQ": 2029,
+   "stem": "If tan y is positive and sin y is negative, in which quadrant would y lie?",
+   "options": {
+    "a": "First and third only",
+    "b": "First and second only",
+    "c": "Third only",
+    "d": "Second only"
+   },
+   "correct": "c"
+  },
+  {
+   "id": "waec-mat-2020-027",
+   "number": 27,
+   "myschoolQ": 2030,
+   "stem": "The dimension of a rectangular base of a right pyramid is 9 cm by 5cm. If the volume of the pyramid is 105 cm³ , how high is the pyramid?",
+   "options": {
+    "a": "10cm",
+    "b": "6cm",
+    "c": "8cm",
+    "d": "7cm"
+   },
+   "correct": "d"
+  },
+  {
+   "id": "waec-mat-2020-028",
+   "number": 28,
+   "myschoolQ": 2031,
+   "stem": "Each interior angle of a regular polygon is 168° . Find the number of sides of the polygon",
+   "options": {
+    "a": "30",
+    "b": "36",
+    "c": "24",
+    "d": "18"
+   },
+   "correct": "a"
+  },
+  {
+   "id": "waec-mat-2020-029",
+   "number": 29,
+   "myschoolQ": 2032,
+   "stem": "In the diagram, MN̅ // PQ̅ , < MNP = 2x, and < NPQ = (3x - 50)°. Find the value of < NPQ",
+   "options": {
+    "a": "200°",
+    "b": "100°",
+    "c": "120°",
+    "d": "90°"
+   },
+   "correct": "b",
+   "hasDiagram": true,
+   "diagramNote": "Diagram: parallel lines MN and PQ with transversal NP; figure saved locally.",
+   "image": "/images/waec/mathematics/2020/waec-2020-mat-obj-29.png",
+   "note": "Answer (b) verified from the figure: MN // PQ with transversal NP, so ∠MNP and ∠NPQ are alternate angles; 2x = 3x - 50 gives x = 50 and ∠NPQ = 100°."
+  },
+  {
+   "id": "waec-mat-2020-030",
+   "number": 30,
+   "myschoolQ": 2033,
+   "stem": "The length of an arc of a circle of radius 3.5 cm is 1 19/36 cm. Calculate, correct to the nearest degree , the angle subtended by the centre of the circle. [Take π = 22/7 ]",
+   "options": {
+    "a": "55°",
+    "b": "36°",
+    "c": "25°",
+    "d": "22°"
+   },
+   "correct": "c",
+   "note": "FIXED 2026-12-10: 'substended' -> 'subtended' (typo). Answer (c) verified: arc length 55/36 cm, radius 3.5 cm, so angle = (55/36)/3.5 rad = 25° with π = 22/7."
+  },
+  {
+   "id": "waec-mat-2020-031",
+   "number": 31,
+   "myschoolQ": 2034,
+   "stem": "In the diagram, PU̅ / SR̅ , PS̅ / TR̅ , QS̅ / UR̅ , UR̅ = 15cm, SR̅ = 8 cm, PS̅ = 10 cm and area of △SUR = 24 cm² . Calculate the area of PTRS.",
+   "options": {
+    "a": "40 cm²",
+    "b": "48 cm²",
+    "c": "80 cm²",
+    "d": "120 cm²"
+   },
+   "correct": "c",
+   "hasDiagram": true,
+   "diagramNote": "Diagram: parallels PU/SR, PS/TR, QS/UR with PS = 10 cm, SR = 8 cm, UR = 15 cm; figure saved locally.",
+   "flag": "ANSWER_CONFLICT: the marked answer (c) 80 cm² is geometrically inconsistent with the stem's own data — area of △SUR = 24 cm² with base SR = 8 cm gives the distance between the parallels PU and SR as 6 cm, and PTRS is a parallelogram with PT = SR = 8 cm, so its area is ½(8+8)×6 = 48 cm² (option b). Both Myschool and DanTops mark (c) 80 cm², so the official key may indeed be 80; cannot be settled without the real paper. Excluded until settled.",
+   "image": "/images/waec/mathematics/2020/waec-2020-mat-obj-31.jpeg"
+  },
+  {
+   "id": "waec-mat-2020-032",
+   "number": 32,
+   "myschoolQ": 2035,
+   "stem": "In the diagram, PQR is a circle with center O. If ∠OPQ = 48°, find the value of M.",
+   "options": {
+    "a": "96°",
+    "b": "90°",
+    "c": "68°",
+    "d": "42°"
+   },
+   "correct": "a",
+   "hasDiagram": true,
+   "diagramNote": "Diagram: circle with centre O, diameter RP and radius OQ; figure saved locally.",
+   "image": "/images/waec/mathematics/2020/waec-2020-mat-obj-32.jpeg",
+   "note": "Answer (a) verified from the figure: OP = OQ (radii), so ∠OQP = ∠OPQ = 48°, ∠POQ = 84°, and m = 180° - 84° = 96° (R-O-P is a straight diameter)."
+  },
+  {
+   "id": "waec-mat-2020-033",
+   "number": 33,
+   "myschoolQ": 2036,
+   "stem": "The pie chart shows the population of men, women, and children in a city. If the population of the city is 1,800,000, how many men are in the city?",
+   "options": {
+    "a": "845,000",
+    "b": "600,000",
+    "c": "355,000",
+    "d": "250,000"
+   },
+   "correct": "c",
+   "hasDiagram": true,
+   "diagramNote": "Diagram: pie chart of men, women and children; figure saved locally.",
+   "image": "/images/waec/mathematics/2020/waec-2020-mat-obj-33.jpeg",
+   "note": "Answer (c) verified from the figure: pie-chart angles are Women 120°, Children 169°, so Men = 360° - 120° - 169° = 71°; 71/360 × 1,800,000 = 355,000."
+  },
+  {
+   "id": "waec-mat-2020-034",
+   "number": 34,
+   "myschoolQ": 2037,
+   "stem": "The mean of the numbers 15, 21, 17, 26, 18, and 29 is 21. Calculate the standard deviation",
+   "options": {
+    "a": "9",
+    "b": "6",
+    "c": "5",
+    "d": "0"
+   },
+   "correct": "c"
+  },
+  {
+   "id": "waec-mat-2020-035",
+   "number": 35,
+   "myschoolQ": 2038,
+   "stem": "Find the sum of the interior angle of a pentagon.",
+   "options": {
+    "a": "340°",
+    "b": "350°",
+    "c": "540°",
+    "d": "550°"
+   },
+   "correct": "c"
+  },
+  {
+   "id": "waec-mat-2020-036",
+   "number": 36,
+   "myschoolQ": 2039,
+   "stem": "The diameter of a sphere is 12 cm. Calculate, correct to the nearest cm³ , the volume of the sphere, [Take π = 22/7 ]",
+   "options": {
+    "a": "903 cm³",
+    "b": "904 cm³",
+    "c": "905 cm³",
+    "d": "906 cm³"
+   },
+   "correct": "c",
+   "note": "FIXED 2026-12-10: 'correct of the nearest' -> 'correct to the nearest' (typo). Answer (c) verified: r = 6 cm, V = 4/3 × 22/7 × 216 ≈ 905 cm³."
+  },
+  {
+   "id": "waec-mat-2020-037",
+   "number": 37,
+   "myschoolQ": 2040,
+   "stem": "A box contains 12 identical balls of which 5 are red, 4 blue, and the rest are green. If a ball is selected at random from the box, what is the probability that it is green?",
+   "options": {
+    "a": "3/4",
+    "b": "1/2",
+    "c": "1/3",
+    "d": "1/4"
+   },
+   "correct": "d"
+  },
+  {
+   "id": "waec-mat-2020-038",
+   "number": 38,
+   "myschoolQ": 2041,
+   "stem": "A box contains 12 identical balls of which 5 are red, 4 blue, and the rest are green. If two balls are selected at random one after the other with replacement, what is the probability that both are red?",
+   "options": {
+    "a": "25/144",
+    "b": "5/33",
+    "c": "5/6",
+    "d": "103/132"
+   },
+   "correct": "a"
+  },
+  {
+   "id": "waec-mat-2020-039",
+   "number": 39,
+   "myschoolQ": 2042,
+   "stem": "In the diagram, PQ is a straight line. If m = 1/2 (x + y + z), find value of m.",
+   "options": {
+    "a": "45°",
+    "b": "60°",
+    "c": "90°",
+    "d": "100°"
+   },
+   "correct": "b",
+   "hasDiagram": true,
+   "diagramNote": "Diagram: angles x, y, m, z on straight line PQ; figure saved locally.",
+   "image": "/images/waec/mathematics/2020/waec-2020-mat-obj-39.jpeg",
+   "note": "Answer (b) verified from the figure: the angles on straight line PQ are x, y, m, z, so x + y + z + m = 180°; with m = ½(x + y + z), 3m = 180°, m = 60°."
+  },
+  {
+   "id": "waec-mat-2020-040",
+   "number": 40,
+   "myschoolQ": 2043,
+   "stem": "x | 6.20 | 6.85 | 7.50; y | 3.90 | 5.20 | 6.50 The points on a linear graph are as shown in the table. Find the gradient (slope) of the line.",
+   "options": {
+    "a": "2 1/2",
+    "b": "2",
+    "c": "1",
+    "d": "1/2"
+   },
+   "correct": "b"
+  },
+  {
+   "id": "waec-mat-2020-041",
+   "number": 41,
+   "myschoolQ": 2044,
+   "stem": "In the diagram, O is the center of the circle. PQ̅ and RS̅ are tangents to the circle. Find the value of (M + N).",
+   "options": {
+    "a": "120°",
+    "b": "90°",
+    "c": "75°",
+    "d": "60°"
+   },
+   "correct": "b",
+   "hasDiagram": true,
+   "diagramNote": "Diagram: circle with centre O, tangents PQ and RS, inscribed triangle; figure saved locally.",
+   "image": "/images/waec/mathematics/2020/waec-2020-mat-obj-41.jpeg",
+   "note": "Answer (b) verified from the figure: the triangle's angle at the circumference subtending the diameter is 90°, so m + n = 180° - 90° = 90°."
+  },
+  {
+   "id": "waec-mat-2020-042",
+   "number": 42,
+   "myschoolQ": 2045,
+   "stem": "Which of the following is not a sufficient condition for two triangles to be congruent?",
+   "options": {
+    "a": "AAS",
+    "b": "SSS",
+    "c": "SAS",
+    "d": "SSA"
+   },
+   "correct": "d"
+  },
+  {
+   "id": "waec-mat-2020-043",
+   "number": 43,
+   "myschoolQ": 2046,
+   "stem": "A woman received a discount of 20% on a piece of cloth she purchased from a shop. If she paid $525.00, what was the original price?",
+   "options": {
+    "a": "$675.25",
+    "b": "$660.25",
+    "c": "$656.25",
+    "d": "$616.25"
+   },
+   "correct": "c"
+  },
+  {
+   "id": "waec-mat-2020-044",
+   "number": 44,
+   "myschoolQ": 2047,
+   "stem": "The interquartile range of distribution is 7. If the 25th percentile is 16, find the upper quartile.",
+   "options": {
+    "a": "35",
+    "b": "30",
+    "c": "23",
+    "d": "9"
+   },
+   "correct": "c"
+  },
+  {
+   "id": "waec-mat-2020-045",
+   "number": 45,
+   "myschoolQ": 2048,
+   "stem": "The graph of the equations y = 2x + 5 and y = 2x² + x - 1 are shown. Use the information above to answer this question. Find the point of intersection of the two graphs.",
+   "options": {
+    "a": "(2.0, 9.0) and (-1.5, 2.0)",
+    "b": "(2.0, 8.5) and (-1.5, 2.0)",
+    "c": "(2.0, 8.0) and (-1.5, 2.5)",
+    "d": "(2.0, 7.5) and (-1.5, 2.5)"
+   },
+   "correct": "a",
+   "hasDiagram": true,
+   "diagramNote": "Diagram: graphs of y = 2x + 5 and y = 2x² + x - 1; figure saved locally.",
+   "image": "/images/waec/mathematics/2020/waec-2020-mat-obj-45.jpeg",
+   "note": "Answer (a) verified algebraically: 2x + 5 = 2x² + x - 1 gives x = 2 or x = -1.5, i.e. (2, 9) and (-1.5, 2); the figure shows the same intersections."
+  },
+  {
+   "id": "waec-mat-2020-046",
+   "number": 46,
+   "myschoolQ": 2049,
+   "stem": "The graph of the equations y = 2x + 5 and y = 2x² + x - 1 are shown. Use the information above to answer this question. If x = -2.5, what is the value of u on the curve?",
+   "options": {
+    "a": "y = 8.0",
+    "b": "y = 8.5",
+    "c": "y = 9.0",
+    "d": "y = 9.5"
+   },
+   "correct": "c",
+   "hasDiagram": true,
+   "diagramNote": "Diagram: graphs of y = 2x + 5 and y = 2x² + x - 1; figure saved locally.",
+   "note": "FIXED 2026-12-10: Myschool marked (b) y = 8.5, but on the curve y = 2x² + x - 1, at x = -2.5, y = 2(6.25) - 2.5 - 1 = 9.0 (option c); confirmed by DanTops' worked solution. Correct changed to (c). (Stem's 'value of u' is a mis-transcription of 'value of y'.)",
+   "image": "/images/waec/mathematics/2020/waec-2020-mat-obj-46.png"
+  },
+  {
+   "id": "waec-mat-2020-047",
+   "number": 47,
+   "myschoolQ": 2050,
+   "stem": "If (x + 2) is a factor of x² +px - 10, find the value of P.",
+   "options": {
+    "a": "3",
+    "b": "-3",
+    "c": "7",
+    "d": "-7"
+   },
+   "correct": "b"
+  },
+  {
+   "id": "waec-mat-2020-048",
+   "number": 48,
+   "myschoolQ": 2051,
+   "stem": "In the diagram, O is the centre of the circle. If < NLM = 74° , < LMN = 39° and < LOM = x, find the value of x.",
+   "options": {
+    "a": "134°",
+    "b": "126°",
+    "c": "113°",
+    "d": "106°"
+   },
+   "correct": "a",
+   "hasDiagram": true,
+   "diagramNote": "Diagram: triangle LMN inscribed in a circle with centre O; figure saved locally.",
+   "image": "/images/waec/mathematics/2020/waec-2020-mat-obj-48.jpeg",
+   "note": "Answer (a) verified from the figure: ∠LNM = 180° - 74° - 39° = 67°, and the central angle x subtends the same arc LM, so x = 2 × 67° = 134°."
+  },
+  {
+   "id": "waec-mat-2020-049",
+   "number": 49,
+   "myschoolQ": 2052,
+   "stem": "Find the least value of x which satisfies the equation 4x = 7(mod 9)",
+   "options": {
+    "a": "7",
+    "b": "6",
+    "c": "5",
+    "d": "4"
+   },
+   "correct": "d"
+  }
+ ],
+ "qualityFlags": {
+  "fixed": [
+   "waec-mat-2020-005",
+   "waec-mat-2020-030",
+   "waec-mat-2020-036",
+   "waec-mat-2020-046"
+  ],
+  "flagged": [
+   "waec-mat-2020-018",
+   "waec-mat-2020-023",
+   "waec-mat-2020-031"
+  ],
+  "notes": [
+   "Q4 stem renders as 'in the form log10⁹' (superscript artifact); the question is answerable from the options (log₁₀ 90) and was left as-is.",
+   "Q21 stem asks to 'express the product of their ages in terms of y' while the options are the equation = 0; that is the paper's own wording (same on DanTops) and was left as-is.",
+   "Q25 'how much does she receives' is the paper's own wording; left as-is.",
+   "Q37 and Q38 share the same box-of-balls setup but ask different questions (one ball vs two balls with replacement); not duplicates."
+  ],
+  "diagramsSaved": [
+   "/images/waec/mathematics/2020/waec-2020-mat-obj-29.png",
+   "/images/waec/mathematics/2020/waec-2020-mat-obj-31.jpeg",
+   "/images/waec/mathematics/2020/waec-2020-mat-obj-32.jpeg",
+   "/images/waec/mathematics/2020/waec-2020-mat-obj-33.jpeg",
+   "/images/waec/mathematics/2020/waec-2020-mat-obj-39.jpeg",
+   "/images/waec/mathematics/2020/waec-2020-mat-obj-41.jpeg",
+   "/images/waec/mathematics/2020/waec-2020-mat-obj-45.jpeg",
+   "/images/waec/mathematics/2020/waec-2020-mat-obj-46.png",
+   "/images/waec/mathematics/2020/waec-2020-mat-obj-48.jpeg"
+  ],
+  "diagramsNotDownloaded": [
+   "waec-mat-2020-018",
+   "waec-mat-2020-023"
+  ],
+  "excludedNonObjective": [
+   "Myschool Q2053",
+   "Myschool Q2054",
+   "Myschool Q2055",
+   "Myschool Q2056",
+   "Myschool Q2057",
+   "Myschool Q2058",
+   "Myschool Q2059",
+   "Myschool Q2060",
+   "Myschool Q2061",
+   "Myschool Q2062",
+   "Myschool Q2063",
+   "Myschool Q2064"
+  ],
+  "duplicates": []
+ }
+}

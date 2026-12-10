@@ -1,0 +1,583 @@
+{
+ "paper": "WAEC Further Mathematics 2025 Objective",
+ "subject": "Further Mathematics",
+ "subjectSlug": "further-mathematics",
+ "year": 2025,
+ "type": "objective",
+ "diet": "single-paper-per-year (one paper per year; May/June and GCE not split)",
+ "source": "https://www.9japastquestions.com/questions/waec/further-mathematics/2025-objective",
+ "collected": "2026-12-10",
+ "collectedBy": "9japastquestions.com (no account, free)",
+ "totalQuestions": 40,
+ "collectedSoFar": 40,
+ "optionsObserved": 4,
+ "purpose": "bank",
+ "note": "Adopted into the WAEC bank 2026-12-10 after question-by-question verification against the 9japastquestions cross-check copy. 9japastquestions shows FOUR options (A-D) while real WAEC papers have five; this paper is a 4-option version. Further Mathematics Paper 1 is 40 questions, so 40/40 is complete. FIXED: Q30 correct A->B (P(only one hits) = (1/6)(3/5)+(5/6)(2/5) = 13/30). FLAGGED and excluded from the served set: Q7 (options B and C identical, both correct), Q19 (marked A wrong; dot product gives x = 119/50, not among the options), Q23 (options illegible in the scanned original; answer value is 1 but the carrying option cannot be read), Q32 (options A and D identical). Diagrams: Q31 figure downloaded and served (figures/waec-2025-fma-obj-31.png) — the diagram shows the two 8N forces and resultant sqrt(128) = 11.31 N, confirming D. Q20 and Q34 figures were downloaded but NOT served: the source attachments are scanned solutions-page fragments, not the questions' diagrams (Q20: rotated page of Q23-Q30 workings, which also shows the source's wrong 17/30 working for Q30; Q34: Q37 matrix-inverse working). Both answers were verified analytically and the questions are usable without a figure.",
+ "questions": [
+  {
+   "id": "waec-fma-2025-001",
+   "number": 1,
+   "stem": "If (√5-3)/(2√5+3) = x+y√5, find the value of (x+y).",
+   "options": {
+    "A": "-9/11",
+    "B": "10/11",
+    "C": "19/11",
+    "D": "28/11"
+   },
+   "correct": "B",
+   "solution": "Rationalise by multiplying top and bottom by the conjugate (2√5-3). This gives x=19/11 and y=-9/11, so x+y=10/11."
+  },
+  {
+   "id": "waec-fma-2025-002",
+   "number": 2,
+   "stem": "If [9^(2x-1) x 3^(2x)] / 27^(x-1) = 1, find the value of x.",
+   "options": {
+    "A": "-2/3",
+    "B": "-1/3",
+    "C": "2/9",
+    "D": "5/9"
+   },
+   "correct": "B",
+   "solution": "Write all terms in base 3: 3^(4x-2+2x) = 3^(3x-3). Equate indices: 4x-2+2x = 3x-3, so 3x = -1, x = -1/3."
+  },
+  {
+   "id": "waec-fma-2025-003",
+   "number": 3,
+   "stem": "If log_x 16 = 2, find the value of x.",
+   "options": {
+    "A": "4",
+    "B": "8",
+    "C": "12",
+    "D": "16"
+   },
+   "correct": "A",
+   "solution": "log_x16 = 2 means x^2 = 16, so x = ±4. Taking the positive value, x = 4."
+  },
+  {
+   "id": "waec-fma-2025-004",
+   "number": 4,
+   "stem": "Consider: p: the land is fertile; q: the farmer harvests big cassava tubers; r: the sun is harsh. Which of these represents 'if the land is fertile and the sun is not harsh then the farmer harvests big cassava tubers'?",
+   "options": {
+    "A": "(p∨~r)⇒q",
+    "B": "(p∧r)⇒q",
+    "C": "(p∨r)⇒q",
+    "D": "(p∧~r)⇒q"
+   },
+   "correct": "D",
+   "solution": "'Land fertile AND sun not harsh' translates to (p∧~r); 'then harvests tubers' is ⇒q. So the statement is (p∧~r)⇒q."
+  },
+  {
+   "id": "waec-fma-2025-005",
+   "number": 5,
+   "stem": "Find the truth set of x for which (2x+3)/(4x³-x) is undefined.",
+   "options": {
+    "A": "{0,2,4}",
+    "B": "{0,1,2}",
+    "C": "{-1/2,0,1/2}",
+    "D": "{-1/2,0,2}"
+   },
+   "correct": "C",
+   "solution": "The expression is undefined where the denominator is 0: 4x³-x=0 → x(4x²-1)=0 → x=0 or x=±1/2. Truth set: {-1/2,0,1/2}."
+  },
+  {
+   "id": "waec-fma-2025-006",
+   "number": 6,
+   "stem": "Find the equation of the line passing through points (1,4) and (-2,6).",
+   "options": {
+    "A": "2x-3y=14",
+    "B": "2x+5y=14",
+    "C": "x+3y=14",
+    "D": "2x+3y=14"
+   },
+   "correct": "D",
+   "solution": "Slope m = (6-4)/(-2-1) = -2/3. Using point-slope form with (1,4): 3(y-4) = -2(x-1), which simplifies to 2x+3y=14."
+  },
+  {
+   "id": "waec-fma-2025-007",
+   "number": 7,
+   "stem": "Given that g:x→2x+8, f:x→x+2 and p:x→7-x, find [g∘(p∘f)](x).",
+   "options": {
+    "A": "18+2x",
+    "B": "18-2x",
+    "C": "18-2x",
+    "D": "18-x"
+   },
+   "correct": "C",
+   "solution": "(p∘f)(x) = p(x+2) = 7-(x+2) = 5-x. Then g(5-x) = 2(5-x)+8 = 10-2x+8 = 18-2x.",
+   "flag": "OPTIONS_DUPLICATE",
+   "note": "FLAGGED 2026-12-10: options B and C are identical as shown on the source ('18-2x'). The working gives 18-2x, so two options are correct as worded."
+  },
+  {
+   "id": "waec-fma-2025-008",
+   "number": 8,
+   "stem": "Find the remainder when f(x) = 2x³-4x²+x-7 is divided by (x+1).",
+   "options": {
+    "A": "-14",
+    "B": "-8",
+    "C": "8",
+    "D": "14"
+   },
+   "correct": "A",
+   "solution": "By the Remainder Theorem, the remainder equals f(-1) = 2(-1)³-4(-1)²+(-1)-7 = -2-4-1-7 = -14."
+  },
+  {
+   "id": "waec-fma-2025-009",
+   "number": 9,
+   "stem": "The third and seventh terms of an exponential sequence (G.P.) are 9 and 1/9 respectively. Find the first term.",
+   "options": {
+    "A": "81",
+    "B": "27",
+    "C": "9",
+    "D": "1/3"
+   },
+   "correct": "A",
+   "solution": "U3=ar²=9 and U7=ar⁶=1/9. Dividing, r⁴=1/81, so r=1/3. Then a = 9/r² = 9×9 = 81."
+  },
+  {
+   "id": "waec-fma-2025-010",
+   "number": 10,
+   "stem": "If P = {x : 0 < x ≤ 6} and Q = {x : 1 ≤ x ≤ 7}, where x is an integer, find P∩Q.",
+   "options": {
+    "A": "P",
+    "B": "{ }",
+    "C": "{1,2,3,4,5,6}",
+    "D": "Q"
+   },
+   "correct": "C",
+   "solution": "P = {1,2,3,4,5,6} and Q = {1,2,3,4,5,6,7}. The intersection is the set of elements common to both: {1,2,3,4,5,6}."
+  },
+  {
+   "id": "waec-fma-2025-011",
+   "number": 11,
+   "stem": "Given that 11, p, q, r, s, t, 29 are consecutive terms of a linear sequence (A.P.), find the value of (p+q+r+s+t).",
+   "options": {
+    "A": "180",
+    "B": "140",
+    "C": "120",
+    "D": "100"
+   },
+   "correct": "D",
+   "solution": "There are 7 terms with a=11 and last term 29. Sum S7 = 7/2(11+29)=140. Since 11+p+q+r+s+t+29=140, p+q+r+s+t = 140-40 = 100."
+  },
+  {
+   "id": "waec-fma-2025-012",
+   "number": 12,
+   "stem": "If y = (2-x)/(3+5x), find dy/dx.",
+   "options": {
+    "A": "-13/(5x-3)",
+    "B": "-13/(5x+3)²",
+    "C": "13/(5x-3)²",
+    "D": "13/(5x+3)"
+   },
+   "correct": "B",
+   "solution": "Using the quotient rule with u=2-x, v=3+5x: dy/dx = [v(-1)-u(5)]/v² = (-3-5x-10+5x)/(3+5x)² = -13/(5x+3)²."
+  },
+  {
+   "id": "waec-fma-2025-013",
+   "number": 13,
+   "stem": "The operation * is defined on the set of real numbers, R, by x*y = (√x-√y)/(2√x+3√y), where x,y>0. Evaluate 7*4.",
+   "options": {
+    "A": "13/4 + 5/4√7",
+    "B": "-13/4 + 5/4√7",
+    "C": "13/4 - 5/4√7",
+    "D": "-13/4 - 5/4√7"
+   },
+   "correct": "B",
+   "solution": "7*4 = (√7-2)/(2√7+6). Rationalising by multiplying by the conjugate (2√7-6) gives (-13+5√7)/4, i.e. -13/4 + 5/4√7."
+  },
+  {
+   "id": "waec-fma-2025-014",
+   "number": 14,
+   "stem": "If m and n are the roots of x²+kx+4=0 and m²+n²=8, find the positive value of k.",
+   "options": {
+    "A": "1",
+    "B": "2",
+    "C": "3",
+    "D": "4"
+   },
+   "correct": "D",
+   "solution": "mn=4 and m+n=-k. Since (m+n)²=m²+n²+2mn, k²=8+2(4)=16, so k=±4. The positive value is 4."
+  },
+  {
+   "id": "waec-fma-2025-015",
+   "number": 15,
+   "stem": "Given that d²y/dx² = x-1, y'(1)=5 and y(0)=6, find y(x).",
+   "options": {
+    "A": "x³/2 - x + 11/2",
+    "B": "x³/2 - x²/2 + 11x/2 + 5",
+    "C": "x³/6 - x²/2 + 11x/2 + 6",
+    "D": "x³/6 - x²/2 + 11x + 6"
+   },
+   "correct": "C",
+   "solution": "Integrate once: dy/dx = x²/2 - x + c1. Using y'(1)=5 gives c1=11/2. Integrate again: y = x³/6 - x²/2 + 11x/2 + c2. Using y(0)=6 gives c2=6, so y(x) = x³/6 - x²/2 + 11x/2 + 6."
+  },
+  {
+   "id": "waec-fma-2025-016",
+   "number": 16,
+   "stem": "Find the coefficient of the 6th term in ascending powers of x in the binomial expansion of (1 - 3x/4)^9.",
+   "options": {
+    "A": "-15309/512",
+    "B": "-15309/256",
+    "C": "-5103/512",
+    "D": "-5103/256"
+   },
+   "correct": "A",
+   "solution": "The 6th term (r=5) is C(9,5)(1)^4(-3x/4)^5 = 126 × (-243/1024) x^5 = -30618/1024 x^5 = -15309/512 x^5."
+  },
+  {
+   "id": "waec-fma-2025-017",
+   "number": 17,
+   "stem": "Find the value of x for which the determinant |2x -3; x -5| = 14.",
+   "options": {
+    "A": "2",
+    "B": "14/13",
+    "C": "-14/13",
+    "D": "-2"
+   },
+   "correct": "D",
+   "solution": "Expanding the 2x2 determinant: 2x(-5) - (-3)(x) = -10x+3x = -7x. Setting -7x=14 gives x=-2."
+  },
+  {
+   "id": "waec-fma-2025-018",
+   "number": 18,
+   "stem": "Calculate the standard deviation of 2, 7, 10, 11, 16, and 20.",
+   "options": {
+    "A": "5.83",
+    "B": "4.76",
+    "C": "3.87",
+    "D": "2.75"
+   },
+   "correct": "A",
+   "solution": "Mean = 11. Sum of squared deviations = 81+16+1+0+25+81 = 204. Variance = 204/6 = 34. Standard deviation = √34 ≈ 5.83."
+  },
+  {
+   "id": "waec-fma-2025-019",
+   "number": 19,
+   "stem": "The dot product of p and q is 1 where p = 3/5 i + xj, q = -3/5 i + 4/7 j. Find the value of x.",
+   "options": {
+    "A": "7/2",
+    "B": "2/7",
+    "C": "7/4",
+    "D": "4/7"
+   },
+   "correct": "A",
+   "solution": "p·q = (3/5)(-3/5) + x(4/7) = -9/25 + 4x/7 = 1. Solving for x gives x = 7/2.",
+   "flag": "SITE_ANSWER_DISPUTED",
+   "note": "FLAGGED 2026-12-10: the site's working does not give 7/2. p·q = -9/25 + 4x/7 = 1 gives 4x/7 = 34/25, so x = 119/50 = 2.38, which is not among the options. The marked answer A is wrong and no option is correct as worded."
+  },
+  {
+   "id": "waec-fma-2025-020",
+   "number": 20,
+   "stem": "If u = 3i + 4j and v = 2i - 3j, find the direction of (u+v).",
+   "options": {
+    "A": "079°",
+    "B": "075°",
+    "C": "069°",
+    "D": "065°"
+   },
+   "correct": "A",
+   "solution": "u+v = 5i + j. Direction θ = tan⁻¹(1/5) ≈ 11.3°; expressed as a bearing this is approximately 079°.",
+   "hasDiagram": true,
+   "note": "No figure served: the source attachment for this question is a rotated scanned solutions page (workings for Q23-Q30), not a vector diagram for u+v. Answer verified analytically: u+v = 5i+j, direction tan^-1(1/5) = 11.3 deg from the x-axis, i.e. bearing 079 deg (A)."
+  },
+  {
+   "id": "waec-fma-2025-021",
+   "number": 21,
+   "stem": "The polynomial g(x) = 2x³+3x²+qx-1 has the same remainder when divided by (x+2) and (x-1). Find the value of q.",
+   "options": {
+    "A": "-11",
+    "B": "-9",
+    "C": "-3",
+    "D": "-1"
+   },
+   "correct": "C",
+   "solution": "g(-2)=g(1): (-16+12-2q-1) = (2+3+q-1) leads to -2q-5 = q+4, so -3q=9, q=-3."
+  },
+  {
+   "id": "waec-fma-2025-022",
+   "number": 22,
+   "stem": "The gradient of point Q on the curve y = 7x²+2x+1 is 30. Find the coordinate of Q.",
+   "options": {
+    "A": "(2,33)",
+    "B": "(4,30)",
+    "C": "(6,11)",
+    "D": "(9,17)"
+   },
+   "correct": "A",
+   "solution": "dy/dx = 14x+2 = 30 gives x=2. Then y = 7(4)+2(2)+1 = 33, so Q = (2,33)."
+  },
+  {
+   "id": "waec-fma-2025-023",
+   "number": 23,
+   "stem": "If the roots of 3x²-x-1=0 are α and β, find the value of (α²+β²+2/9).",
+   "options": {
+    "A": "Options not legible in the scanned original",
+    "B": "—",
+    "C": "—",
+    "D": "—"
+   },
+   "correct": "D",
+   "solution": "α+β=1/3, αβ=-1/3. α²+β² = (α+β)²-2αβ = 1/9+2/3 = 7/9. Adding 2/9 gives 7/9+2/9 = 1. (Answer value: 1)",
+   "flag": "OPTIONS_ILLEGIBLE",
+   "note": "FLAGGED 2026-12-10: options B, C and D are shown as '—' on the source ('Options not legible in the scanned original'). The working derives the answer value 1, but the option that carries it cannot be read."
+  },
+  {
+   "id": "waec-fma-2025-024",
+   "number": 24,
+   "stem": "The ages (in years) of 10 children in a school are 4, 4.5, 7.8, 9.5, 6, 9, 12.5, 11, 5 and 5.5. Calculate, correct to two decimal places, the mean deviation.",
+   "options": {
+    "A": "2.46",
+    "B": "2.48",
+    "C": "2.52",
+    "D": "2.58"
+   },
+   "correct": "B",
+   "solution": "Mean = 7.48. Mean deviation = (sum of |x-mean|)/10 = 24.8/10 = 2.48."
+  },
+  {
+   "id": "waec-fma-2025-025",
+   "number": 25,
+   "stem": "The distance S in metres covered by a particle in t seconds is S = 7/2 t² + 5t + 18. Find the acceleration of the particle.",
+   "options": {
+    "A": "14 ms⁻²",
+    "B": "13 ms⁻²",
+    "C": "10 ms⁻²",
+    "D": "7 ms⁻²"
+   },
+   "correct": "D",
+   "solution": "v = ds/dt = 7t+5. Acceleration a = dv/dt = 7 ms⁻² (constant)."
+  },
+  {
+   "id": "waec-fma-2025-026",
+   "number": 26,
+   "stem": "Given that g(x) = 2x+5, find the image of -3 under g⁻¹(x).",
+   "options": {
+    "A": "-4",
+    "B": "-1",
+    "C": "1",
+    "D": "4"
+   },
+   "correct": "A",
+   "solution": "g⁻¹(x) = (x-5)/2. g⁻¹(-3) = (-3-5)/2 = -4."
+  },
+  {
+   "id": "waec-fma-2025-027",
+   "number": 27,
+   "stem": "Find the coefficient of x³ in the binomial expansion of (m-5x)⁷.",
+   "options": {
+    "A": "-4375 m⁴",
+    "B": "-4375 m³",
+    "C": "-1275 m⁴",
+    "D": "-1275 m³"
+   },
+   "correct": "A",
+   "solution": "The term with x³ is C(7,3) m⁴(-5x)³ = 35 × m⁴ × (-125x³) = -4375 m⁴x³, so the coefficient is -4375 m⁴."
+  },
+  {
+   "id": "waec-fma-2025-028",
+   "number": 28,
+   "stem": "A particle of mass 4 kg moves from point P with velocity (3i+10j) ms⁻¹ and reached point Q with velocity (2i+3j) ms⁻¹. Find the change in momentum of the particle from P to Q.",
+   "options": {
+    "A": "-4i+28j",
+    "B": "-4i-28j",
+    "C": "4i-28j",
+    "D": "4i+28j"
+   },
+   "correct": "B",
+   "solution": "Change in momentum = m(v2-v1) = 4[(2i+3j)-(3i+10j)] = 4(-i-7j) = -4i-28j."
+  },
+  {
+   "id": "waec-fma-2025-029",
+   "number": 29,
+   "stem": "If the lines 3x+2y=4 and 2x-ky=1 are perpendicular, find the value of constant k.",
+   "options": {
+    "A": "3",
+    "B": "2/3",
+    "C": "-2/3",
+    "D": "-2"
+   },
+   "correct": "A",
+   "solution": "Slopes are -3/2 and 2/k. For perpendicular lines, product of slopes = -1: (-3/2)(2/k) = -1 gives k=3."
+  },
+  {
+   "id": "waec-fma-2025-030",
+   "number": 30,
+   "stem": "In a dart firing contest, the probabilities that Ade and John hit the target are 1/6 and 2/5 respectively. What is the probability that only one of them will hit the target?",
+   "options": {
+    "A": "17/30",
+    "B": "13/30",
+    "C": "11/30",
+    "D": "7/30"
+   },
+   "correct": "B",
+   "solution": "P(only one hits) = P(Ade hits)P(John misses) + P(Ade misses)P(John hits) = (1/6)(3/5) + (5/6)(2/5) = 3/30 + 10/30 = 13/30.",
+   "note": "FIXED 2026-12-10: the site's marked answer A (17/30) is wrong. P(only one hits) = (1/6)(3/5) + (5/6)(2/5) = 3/30 + 10/30 = 13/30, which is option B. The scanned original's own working (visible in the Q20 attachment) makes the same arithmetic slip: (1/6)(3/5) = 3/30 not 2/30, and (2/5)(5/6) = 10/30 not 15/30."
+  },
+  {
+   "id": "waec-fma-2025-031",
+   "number": 31,
+   "stem": "Two forces F1 (8N, 060°) and F2 (8N, 330°) act on a particle. Calculate the magnitude of the force that will keep the particle in equilibrium.",
+   "options": {
+    "A": "6.00 N",
+    "B": "7.07 N",
+    "C": "10.00 N",
+    "D": "11.31 N"
+   },
+   "correct": "D",
+   "solution": "F1 and F2 act at 90° to each other (060° and 330°), so their resultant magnitude = √(8²+8²) = √128 ≈ 11.31N. The equilibrant has this same magnitude.",
+   "hasDiagram": true,
+   "image": "/images/waec/further-mathematics/2025/waec-2025-fma-obj-31.png",
+   "note": "Diagram downloaded and verified 2026-12-10: it shows the two 8N forces at 060 deg and 330 deg with the vector triangle and resultant R = sqrt(8^2+8^2) = sqrt(128) = 11.31 N, confirming D."
+  },
+  {
+   "id": "waec-fma-2025-032",
+   "number": 32,
+   "stem": "Given that tan p = 3/4 and tan q = 8/15, evaluate tan(p+q).",
+   "options": {
+    "A": "60/77",
+    "B": "36/77",
+    "C": "77/36",
+    "D": "60/77"
+   },
+   "correct": "C",
+   "solution": "tan(p+q) = (tan p+tan q)/(1-tan p·tan q) = (3/4+8/15)/(1-(3/4)(8/15)) = (77/60)/(3/5) = 77/36.",
+   "flag": "OPTIONS_DUPLICATE",
+   "note": "FLAGGED 2026-12-10: options A and D are identical as shown on the source ('60/77'). The working gives 77/36, so the duplicate does not create a second correct option."
+  },
+  {
+   "id": "waec-fma-2025-033",
+   "number": 33,
+   "stem": "Find the volume of the solid of revolution generated when the region bounded by y=3x², x=0, x=2 and the x-axis is rotated about the x-axis through 360°. [Take π = 22/7]",
+   "options": {
+    "A": "178 unit³",
+    "B": "180 unit³",
+    "C": "181 unit³",
+    "D": "190 unit³"
+   },
+   "correct": "C",
+   "solution": "V = ∫πy²dx from 0 to 2 = π∫9x⁴dx = 9π[x⁵/5] from 0 to 2 = 9π(32/5) = (288/5)×22/7 ≈ 181 unit³."
+  },
+  {
+   "id": "waec-fma-2025-034",
+   "number": 34,
+   "stem": "A body initially at rest is acted upon by forces F1=(6N,030°), F2=(8N,180°) and F3=(10N,090°). Find, correct to one decimal place, the magnitude of the resultant force.",
+   "options": {
+    "A": "15.2 N",
+    "B": "13.8 N",
+    "C": "13.3 N",
+    "D": "12.5 N"
+   },
+   "correct": "C",
+   "solution": "Resolving horizontally and vertically: ΣFx = 6sin30+10 = 13N; ΣFy = 6cos30-8 ≈ -2.804N. Resultant = √(13²+2.804²) ≈ 13.3N.",
+   "hasDiagram": true,
+   "note": "No figure served: the source attachment for this question shows the Q37 matrix-inverse working, not the Q34 force diagram. Answer verified analytically by resolving components: Fx = 6 sin30 + 10 = 13 N, Fy = 6 cos30 - 8 = -2.804 N, resultant = sqrt(13^2 + 2.804^2) = 13.3 N (C)."
+  },
+  {
+   "id": "waec-fma-2025-035",
+   "number": 35,
+   "stem": "Find the locus of points 8 cm from T(0,3).",
+   "options": {
+    "A": "x²+y²-6y=55",
+    "B": "x²+y²-6y=73",
+    "C": "x²+y²-6y=64",
+    "D": "x²+y²=64"
+   },
+   "correct": "A",
+   "solution": "Locus: (x-0)²+(y-3)²=8², i.e. x²+y²-6y+9=64, which simplifies to x²+y²-6y=55."
+  },
+  {
+   "id": "waec-fma-2025-036",
+   "number": 36,
+   "stem": "How many three and four digit odd numbers can be formed with the numbers 0,1,2,4 and 5 if repetitions are not allowed?",
+   "options": {
+    "A": "54",
+    "B": "64",
+    "C": "72",
+    "D": "120"
+   },
+   "correct": "A",
+   "solution": "3-digit odd numbers: units must be 1 or 5 (2 ways), hundreds can't be 0 (3 ways), tens (3 ways) = 18. 4-digit odd numbers: units 2 ways, thousands can't be 0 (3 ways), remaining 2 places (3×2) = 36. Total = 18+36 = 54."
+  },
+  {
+   "id": "waec-fma-2025-037",
+   "number": 37,
+   "stem": "If M = [[-5,7],[-3,0]], find M⁻¹.",
+   "options": {
+    "A": "[[0,-1/3],[1/7,5/21]]",
+    "B": "[[0,-1/3],[1/7,-5/21]]",
+    "C": "[[0,-1/7],[1/3,-5/21]]",
+    "D": "[[0,-1/3],[-1/7,5/21]]"
+   },
+   "correct": "B",
+   "solution": "Det(M) = (-5)(0)-7(-3) = 21. M⁻¹ = (1/21)×adjugate = (1/21)[[0,-7],[3,-5]] = [[0,-1/3],[1/7,-5/21]]."
+  },
+  {
+   "id": "waec-fma-2025-038",
+   "number": 38,
+   "stem": "If a fair die is thrown twice, find the probability that the sum is not a prime number.",
+   "options": {
+    "A": "5/12",
+    "B": "1/4",
+    "C": "3/4",
+    "D": "7/12"
+   },
+   "correct": "D",
+   "solution": "Prime sums possible are 2,3,5,7,11 with counts 1+2+4+6+2=15 out of 36. P(prime)=15/36=5/12, so P(not prime)=7/12."
+  },
+  {
+   "id": "waec-fma-2025-039",
+   "number": 39,
+   "stem": "Given that cos y = -1/2 and tan y > 0, find the value of y.",
+   "options": {
+    "A": "60°",
+    "B": "120°",
+    "C": "210°",
+    "D": "240°"
+   },
+   "correct": "D",
+   "solution": "cos y negative and tan y positive both occur only in the third quadrant. The reference angle is 60°, so y = 180°+60° = 240°."
+  },
+  {
+   "id": "waec-fma-2025-040",
+   "number": 40,
+   "stem": "A medical group consists of 7 general practitioners and 5 surgeons. In how many ways can an outreach team of 5 medical personnel be selected if the team must have at least three general practitioners?",
+   "options": {
+    "A": "175",
+    "B": "350",
+    "C": "525",
+    "D": "546"
+   },
+   "correct": "D",
+   "solution": "At least 3 GPs means 3, 4, or 5 GPs in the team of 5: C(7,3)C(5,2)+C(7,4)C(5,1)+C(7,5)C(5,0) = 350+175+21 = 546 ways."
+  }
+ ],
+ "qualityFlags": {
+  "fixed": [
+   "waec-fma-2025-030"
+  ],
+  "flagged": [
+   "waec-fma-2025-007",
+   "waec-fma-2025-019",
+   "waec-fma-2025-023",
+   "waec-fma-2025-032"
+  ],
+  "notes": [
+   "Q30 fixed A->B (13/30); the scanned original's working makes the same slip (2/30 + 15/30).",
+   "Q19 cannot be fixed: x = 119/50 is not among the options, so no letter is correct.",
+   "Q23 answer value is 1 (alpha^2+beta^2+2/9 = 7/9+2/9) but the carrying option cannot be read.",
+   "Q32 duplicate A/D (60/77) are both wrong, so C (77/36) is unambiguous — flagged anyway as a defective option set, per the Physics 2024 precedent.",
+   "Q31 diagram saved and served; it confirms D.",
+   "Q20/Q34 source attachments are solutions-page fragments, not the questions' diagrams — downloaded but not served; both answers verified analytically."
+  ],
+  "diagramsSaved": [
+   "/images/waec/further-mathematics/2025/waec-2025-fma-obj-31.png"
+  ],
+  "diagramsNotDownloaded": [],
+  "diagramsNotServed": [
+   "waec-fma-2025-020",
+   "waec-fma-2025-034"
+  ],
+  "excludedNonObjective": [],
+  "duplicates": []
+ }
+}

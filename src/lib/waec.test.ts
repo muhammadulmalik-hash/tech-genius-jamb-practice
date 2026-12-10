@@ -1,8 +1,9 @@
-import { mkdtemp, rm, writeFile } from "node:fs/promises";
+import { mkdtemp, readdir, rm, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import path from "node:path";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import {
+  WAEC_BANK_DIR,
   listWaecPapers,
   loadWaecPaper,
   scoreWaecPaper,
@@ -84,8 +85,8 @@ describe("loadWaecPaper with the real collected paper", () => {
   });
 
   it("returns null for a paper that does not exist yet", async () => {
-    expect(await loadWaecPaper("chemistry", 2024)).toBeNull();
-    expect(await loadWaecPaper("mathematics", 2016)).toBeNull();
+    expect(await loadWaecPaper("chemistry", 2015)).toBeNull();
+    expect(await loadWaecPaper("mathematics", 2015)).toBeNull();
   });
 
   it("returns null for a slug or year that cannot name a file", async () => {
@@ -140,15 +141,29 @@ describe("listWaecPapers", () => {
   it("lists the papers on disk, newest first per subject", async () => {
     const listed = await listWaecPapers();
     expect(listed.length).toBeGreaterThanOrEqual(1);
-    expect(listed[0]).toMatchObject({ subjectSlug: "mathematics", year: 2024, totalQuestions: 50 });
+    const keys = listed.map((p) => `${p.subjectSlug}-${p.year}`);
+    expect(keys).toContain("mathematics-2024");
+    expect(keys).toContain("physics-2024");
+    // Newest first within each subject, subjects in alphabetical order.
+    for (let i = 1; i < listed.length; i++) {
+      const prev = listed[i - 1];
+      const cur = listed[i];
+      if (prev.subjectSlug === cur.subjectSlug) {
+        expect(prev.year).toBeGreaterThanOrEqual(cur.year);
+      } else {
+        expect(prev.subjectSlug.localeCompare(cur.subjectSlug)).toBeLessThan(0);
+      }
+    }
   });
 
-  it("lists both adopted papers once the Physics paper lands", async () => {
+  it("lists every paper file on disk, and nothing else", async () => {
     const listed = await listWaecPapers();
-    expect(listed.map((p) => `${p.subjectSlug}-${p.year}`).sort()).toEqual([
-      "mathematics-2024",
-      "physics-2024",
-    ]);
+    const files = (await readdir(WAEC_BANK_DIR)).filter(
+      (f) => f.startsWith("waec-") && f.endsWith(".json"),
+    );
+    expect(listed.map((p) => `${p.subjectSlug}-${p.year}`).sort()).toEqual(
+      files.map((f) => f.replace(/^waec-/, "").replace(/-objective\.json$/, "")).sort(),
+    );
   });
 });
 
