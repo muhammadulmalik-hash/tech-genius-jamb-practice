@@ -1,0 +1,1025 @@
+{
+ "collected": "2026-12-10",
+ "collectedBy": "dantopsacademy.com.ng (no account, free) + Myschool cross-check (no sign-in)",
+ "collectedSoFar": 60,
+ "diet": "single-paper-per-year (one paper per year; May/June and GCE not split)",
+ "note": "Adopted 2026-12-10 from DanTops Academy (dantopsacademy.com.ng/questions/waec/yoruba/2024), cross-checked question by question against a fresh Myschool copy fetched the same day from the public Myschool API (myschool.ng/api/web/v1/classroom/yoruba — 60 WAEC-2024 questions, pages 1–12; saved as papers/myschool-crosscheck/waec-yor-2024-objective.json). DanTops and Myschool agree exactly (stems, options, answers, diacritics) on all 60 questions; the only disagreement is Q40, where Myschool marks no correct option and DanTops marks A. examoga.com/waec/yoruba, qandahelp.com/waec/yoruba and 9japastquestions.com/questions/waec/yoruba-language all 404 — no Yoruba on those sources (same as 2025). DanTops shows FOUR options (A-D) while real WAEC papers have five; this paper is a 4-option version. Structure matches the published WAEC Yoruba Paper 1 distribution (comprehension 10, language, literature, culture — 60 total). 15 questions flagged and excluded from the served set: Q1–Q10 (both comprehension passages have mis-rendered diacritics in BOTH sources — ş/ę/ě/ç/č/į/Qj/kí6 glyphs in place of ṣ/ẹ/ọ with tones; passages included verbatim from Myschool for later restoration; question lines and answers verified correct against the passage content), Q15 (stem truncated, key unverifiable), Q17 (solution counts syllables, not the morphemes the stem asks for), Q21 (stem garbled, key unverifiable), Q40 (Myschool marks no correct option; àdá vs ìdà unsettled), Q60 (stem hides the decisive word behind '..'; the epithet is also Ògún's oríkì line). No diagrams in this paper. Fixes: diacritic restoration throughout (every repair is proven by the DanTops solution's own quotation of the word or by standard Yoruba spelling — see the per-question 'note' fields), Q4/Q10/Q21 duplicated option-letter prefixes stripped, Q17 closing quote added, Q27 stem typo 'evening mean' → 'evening meal', Q32 option C text restored from the solution ('Ìjó ní ń jó, ayọ̀ ní ń yọ̀'), Q41 option C stray trailing period removed, Q54/Q55 closing quotes added, Q6 stem opening repaired ('a ni' → 'Ta ni'). Usable: 45 of 60.",
+ "optionsObserved": 4,
+ "paper": "WAEC Yoruba 2024 Objective",
+ "purpose": "bank",
+ "qualityFlags": {
+  "diagramsNotDownloaded": [],
+  "diagramsSaved": [],
+  "duplicates": [],
+  "excludedNonObjective": "Theory questions not collected — objective paper only; DanTops lists 68 questions for this paper and Q61–Q68 are the theory/essay section (e.g. Q61 'Dáhùn ìbéèrè méta péré nínú ipín yi...').",
+  "fixed": [
+   "waec-yor-2024-001",
+   "waec-yor-2024-002",
+   "waec-yor-2024-003",
+   "waec-yor-2024-004",
+   "waec-yor-2024-005",
+   "waec-yor-2024-006",
+   "waec-yor-2024-007",
+   "waec-yor-2024-008",
+   "waec-yor-2024-009",
+   "waec-yor-2024-010",
+   "waec-yor-2024-011",
+   "waec-yor-2024-012",
+   "waec-yor-2024-013",
+   "waec-yor-2024-014",
+   "waec-yor-2024-016",
+   "waec-yor-2024-017",
+   "waec-yor-2024-018",
+   "waec-yor-2024-019",
+   "waec-yor-2024-020",
+   "waec-yor-2024-021",
+   "waec-yor-2024-022",
+   "waec-yor-2024-023",
+   "waec-yor-2024-024",
+   "waec-yor-2024-025",
+   "waec-yor-2024-026",
+   "waec-yor-2024-027",
+   "waec-yor-2024-028",
+   "waec-yor-2024-029",
+   "waec-yor-2024-030",
+   "waec-yor-2024-032",
+   "waec-yor-2024-033",
+   "waec-yor-2024-034",
+   "waec-yor-2024-035",
+   "waec-yor-2024-036",
+   "waec-yor-2024-037",
+   "waec-yor-2024-038",
+   "waec-yor-2024-039",
+   "waec-yor-2024-040",
+   "waec-yor-2024-041",
+   "waec-yor-2024-042",
+   "waec-yor-2024-043",
+   "waec-yor-2024-044",
+   "waec-yor-2024-045",
+   "waec-yor-2024-046",
+   "waec-yor-2024-047",
+   "waec-yor-2024-048",
+   "waec-yor-2024-049",
+   "waec-yor-2024-050",
+   "waec-yor-2024-051",
+   "waec-yor-2024-052",
+   "waec-yor-2024-053",
+   "waec-yor-2024-054",
+   "waec-yor-2024-055",
+   "waec-yor-2024-056",
+   "waec-yor-2024-057",
+   "waec-yor-2024-058",
+   "waec-yor-2024-059",
+   "waec-yor-2024-060"
+  ],
+  "flagged": [
+   "waec-yor-2024-001",
+   "waec-yor-2024-002",
+   "waec-yor-2024-003",
+   "waec-yor-2024-004",
+   "waec-yor-2024-005",
+   "waec-yor-2024-006",
+   "waec-yor-2024-007",
+   "waec-yor-2024-008",
+   "waec-yor-2024-009",
+   "waec-yor-2024-010",
+   "waec-yor-2024-015",
+   "waec-yor-2024-017",
+   "waec-yor-2024-021",
+   "waec-yor-2024-040",
+   "waec-yor-2024-060"
+  ],
+  "notes": [
+   "Q8 option A ('dojú bolè wà sáyé') carries a stray fragment 'wà sáyé' in both sources; correct answer (B) unaffected.",
+   "Q23/Q24 stems are elliptical as printed (they end at 'jẹ́ ọ̀rọ̀ orúkọ' / 'jẹ́ ọ̀rọ̀-ìṣe' with no interrogative); the options supply the kinds, so the items are answerable, but the real paper probably reads '...jẹ́ ọ̀rọ̀ orúkọ wo?' / '...jẹ́ ọ̀rọ̀-ìṣe wo?'.",
+   "Q41 stem word 'okorin' could not be resolved from either source (possibly 'orin', song); left as printed.",
+   "Q50 stem ends 'wá túf?' — 'túf' looks truncated in both sources; left as printed.",
+   "Q20 option C ('ètò-èkó'), Q33 option A ('ègò'), Q54 options B/D, Q57 options A/C left as printed — spellings could not be confirmed.",
+   "DanTops and Myschool agree exactly (stems, options, answers, diacritics) on all 60 questions; the only disagreement is Q40, where Myschool marks no correct option and DanTops marks A.",
+   "DanTops lists 68 questions for this paper; Q61–Q68 are the theory/essay section and were not collected (objective only).",
+   "Q6 stem tail 'sor? sáyé' is garbled in both sources and was left as printed (only the opening 'Ta ni' was repaired); Q6 is flagged with the other comprehension items."
+  ],
+  "solutionsRewritten": []
+ },
+ "questions": [
+  {
+   "correct": "B",
+   "flag": "Comprehension passage diacritics are mis-rendered in BOTH sources (ṣ/ẹ/ọ with tones appear as ş/ę/ě/ç/č/į/Qj/kí6 and similar OCR glyphs); the passage is included verbatim from Myschool so the question can be restored later, but the passage text as printed is corrupted — restore it from a clean source before serving. The question line and the marked answer were verified correct against the passage content and both sources' solutions.",
+   "id": "waec-yor-2024-001",
+   "myschoolQ": 1,
+   "note": "FIXED 2026-12-10: stem diacritics restored (awakọ̀, sọ, lè, lọ, mọ́)",
+   "number": 1,
+   "options": {
+    "A": "Méwàá",
+    "B": "Méje",
+    "C": "Márùn-ún",
+    "D": "Mérin"
+   },
+   "solution": "From the first comprehension passage (about Ṣẹ́un's troubled trip to Ìdànrè), the driver stated around seven o'clock (\"bí aago méje\") that it was already too late/dark for him to continue the journey.",
+   "stem": "Aago márùn-ún idájí ni Şeun ti jí jáde nilé lo wO Okò tíóńlo sí idànrè. Ibùdókò Qjóta ni ó lo kí6 tètè rí okò wò. aago méwàá ni okò tó kún. Ki wón tó dễ Sàgámù ni ọkò ti bèrè sí yọnu. Agbára káká ni Nón fì dé ilé-işé atókòşe kan lébàá Ôgbolú. Kí wón tó ri okò şe tán, aago mérin iròlé ti lù. Géré tí wón dể sebú-Òde ni okò bá tún dẹnu kolè. Ojú ojó ti ń po firi, aago méje ti férèé lù kí wón tỏó dé Orè níbi tí awakò ti so pé òun ò lè lo mó. Seun wá gbà pé òun ti şi rin ní ojó náà. ojó tí kò níí gbàgbé láéláé ni ojó náà jé fún un. Ó ronú eni i òun kókó jí rí ní ojó yi, kò rántí; ó féé mọ bí yóò şe yera fún onítòhún.Ó tó wákàtí kan tíó ti ń wá okò niíràn tí kò rí. Lóji ni òjò bèrè síf rò. Òjò òhún kò tilệ I Abé orùlé ni ó sá sí títí di aago mésàn-án àb ki wón tóó rí okò tí ó kó méta nínú won lo. Déédéé aago méjilá àbò òru ni ó tó wo İdànrè ní ojó tí à ń wi yi.\nBí aago mélòó ni awakọ̀ tóó sọ pé òun kò lè lọ mọ́?"
+  },
+  {
+   "correct": "A",
+   "flag": "Comprehension passage diacritics are mis-rendered in BOTH sources (ṣ/ẹ/ọ with tones appear as ş/ę/ě/ç/č/į/Qj/kí6 and similar OCR glyphs); the passage is included verbatim from Myschool so the question can be restored later, but the passage text as printed is corrupted — restore it from a clean source before serving. The question line and the marked answer were verified correct against the passage content and both sources' solutions.",
+   "id": "waec-yor-2024-002",
+   "myschoolQ": 2,
+   "note": "FIXED 2026-12-10: stem restored from the solution's own quotation ('ojú ọjọ́ ń pọ́ fírí'); options A/B diacritics restored",
+   "number": 2,
+   "options": {
+    "A": "ilẹ̀ ti ń ṣú",
+    "B": "ojúmọ́ ti ń mọ́",
+    "C": "ààjin ti ń jin",
+    "D": "òòrùn ti ń kan àtàrí"
+   },
+   "solution": "The Yoruba idiomatic expression \"ojú ọjọ́ ń pọ́ fírí\" describes twilight/dusk when daylight begins to fade—meaning night is falling (\"ilẹ̀ ti ń ṣú\").",
+   "stem": "Aago márùn-ún idájí ni Şeun ti jí jáde nilé lo wO Okò tíóńlo sí idànrè. Ibùdókò Qjóta ni ó lo kí6 tètè rí okò wò. aago méwàá ni okò tó kún. Ki wón tó dễ Sàgámù ni ọkò ti bèrè sí yọnu. Agbára káká ni Nón fì dé ilé-işé atókòşe kan lébàá Ôgbolú. Kí wón tó ri okò şe tán, aago mérin iròlé ti lù. Géré tí wón dể sebú-Òde ni okò bá tún dẹnu kolè. Ojú ojó ti ń po firi, aago méje ti férèé lù kí wón tỏó dé Orè níbi tí awakò ti so pé òun ò lè lo mó. Seun wá gbà pé òun ti şi rin ní ojó náà. ojó tí kò níí gbàgbé láéláé ni ojó náà jé fún un. Ó ronú eni i òun kókó jí rí ní ojó yi, kò rántí; ó féé mọ bí yóò şe yera fún onítòhún.Ó tó wákàtí kan tíó ti ń wá okò niíràn tí kò rí. Lóji ni òjò bèrè síf rò. Òjò òhún kò tilệ I Abé orùlé ni ó sá sí títí di aago mésàn-án àb ki wón tóó rí okò tí ó kó méta nínú won lo. Déédéé aago méjilá àbò òru ni ó tó wo İdànrè ní ojó tí à ń wi yi.\nOjú ọjọ́ tí ń pọ́ fírí túmọ̀ sí pé"
+  },
+  {
+   "correct": "C",
+   "flag": "Comprehension passage diacritics are mis-rendered in BOTH sources (ṣ/ẹ/ọ with tones appear as ş/ę/ě/ç/č/į/Qj/kí6 and similar OCR glyphs); the passage is included verbatim from Myschool so the question can be restored later, but the passage text as printed is corrupted — restore it from a clean source before serving. The question line and the marked answer were verified correct against the passage content and both sources' solutions.",
+   "id": "waec-yor-2024-003",
+   "myschoolQ": 3,
+   "note": "FIXED 2026-12-10: stem diacritics restored; options B/C/D diacritics restored (C from the solution's quotation)",
+   "number": 3,
+   "options": {
+    "A": "òjò rò",
+    "B": "awakọ̀ kò mọ okò wà dáadáa",
+    "C": "ó gbà pé òun ni ó kó òṣì bá òun",
+    "D": "ilẹ̀ ṣú"
+   },
+   "solution": "In the passage, Ṣẹ́un wanted to avoid the person he had seen first thing that morning because he held the traditional belief that meeting that person brought bad luck/ill omen upon his day (\"ó gbà pé òun ni ó kó òṣì bá òun\").",
+   "stem": "Aago márùn-ún idájí ni Şeun ti jí jáde nilé lo wO Okò tíóńlo sí idànrè. Ibùdókò Qjóta ni ó lo kí6 tètè rí okò wò. aago méwàá ni okò tó kún. Ki wón tó dễ Sàgámù ni ọkò ti bèrè sí yọnu. Agbára káká ni Nón fì dé ilé-işé atókòşe kan lébàá Ôgbolú. Kí wón tó ri okò şe tán, aago mérin iròlé ti lù. Géré tí wón dể sebú-Òde ni okò bá tún dẹnu kolè. Ojú ojó ti ń po firi, aago méje ti férèé lù kí wón tỏó dé Orè níbi tí awakò ti so pé òun ò lè lo mó. Seun wá gbà pé òun ti şi rin ní ojó náà. ojó tí kò níí gbàgbé láéláé ni ojó náà jé fún un. Ó ronú eni i òun kókó jí rí ní ojó yi, kò rántí; ó féé mọ bí yóò şe yera fún onítòhún.Ó tó wákàtí kan tíó ti ń wá okò niíràn tí kò rí. Lóji ni òjò bèrè síf rò. Òjò òhún kò tilệ I Abé orùlé ni ó sá sí títí di aago mésàn-án àb ki wón tóó rí okò tí ó kó méta nínú won lo. Déédéé aago méjilá àbò òru ni ó tó wo İdànrè ní ojó tí à ń wi yi.\nṢeun fẹ́ẹ́ yẹra fún ẹni tí ó jí rí nítorí"
+  },
+  {
+   "correct": "D",
+   "flag": "Comprehension passage diacritics are mis-rendered in BOTH sources (ṣ/ẹ/ọ with tones appear as ş/ę/ě/ç/č/į/Qj/kí6 and similar OCR glyphs); the passage is included verbatim from Myschool so the question can be restored later, but the passage text as printed is corrupted — restore it from a clean source before serving. The question line and the marked answer were verified correct against the passage content and both sources' solutions.",
+   "id": "waec-yor-2024-004",
+   "myschoolQ": 4,
+   "note": "FIXED 2026-12-10: stem diacritics restored; options A/B diacritics restored; option D duplicated 'D.' prefix stripped and diacritics restored from the solution's quotation",
+   "number": 4,
+   "options": {
+    "A": "okò ti bàjẹ́ kí wọ́n tóó dé Ṣàgámù",
+    "B": "ojú ọjọ́ pọ́ fírí kí ó tóó dé Ìdànrè",
+    "C": "ó wá okò fún odidi wákàtí kan",
+    "D": "ó kọ ọ̀pọ̀lọpọ̀ ìṣòro ní ojú ọ̀nà rẹ̀ sí Ìdànrè"
+   },
+   "solution": "Ṣẹ́un concluded that he had set out on an ill-fated journey (\"òun ti ṣì rìn\") because he encountered one misfortune and setback after another all along the way to Ìdànrè (\"ó kọ ọ̀pọ̀lọpọ̀ ìṣòro ní ojú ọ̀nà rẹ̀ sí Ìdànrè\").",
+   "stem": "Aago márùn-ún idájí ni Şeun ti jí jáde nilé lo wO Okò tíóńlo sí idànrè. Ibùdókò Qjóta ni ó lo kí6 tètè rí okò wò. aago méwàá ni okò tó kún. Ki wón tó dễ Sàgámù ni ọkò ti bèrè sí yọnu. Agbára káká ni Nón fì dé ilé-işé atókòşe kan lébàá Ôgbolú. Kí wón tó ri okò şe tán, aago mérin iròlé ti lù. Géré tí wón dể sebú-Òde ni okò bá tún dẹnu kolè. Ojú ojó ti ń po firi, aago méje ti férèé lù kí wón tỏó dé Orè níbi tí awakò ti so pé òun ò lè lo mó. Seun wá gbà pé òun ti şi rin ní ojó náà. ojó tí kò níí gbàgbé láéláé ni ojó náà jé fún un. Ó ronú eni i òun kókó jí rí ní ojó yi, kò rántí; ó féé mọ bí yóò şe yera fún onítòhún.Ó tó wákàtí kan tíó ti ń wá okò niíràn tí kò rí. Lóji ni òjò bèrè síf rò. Òjò òhún kò tilệ I Abé orùlé ni ó sá sí títí di aago mésàn-án àb ki wón tóó rí okò tí ó kó méta nínú won lo. Déédéé aago méjilá àbò òru ni ó tó wo İdànrè ní ojó tí à ń wi yi.\nṢeun gbà pé òun ti ṣì rin nítorí pé"
+  },
+  {
+   "correct": "C",
+   "flag": "Comprehension passage diacritics are mis-rendered in BOTH sources (ṣ/ẹ/ọ with tones appear as ş/ę/ě/ç/č/į/Qj/kí6 and similar OCR glyphs); the passage is included verbatim from Myschool so the question can be restored later, but the passage text as printed is corrupted — restore it from a clean source before serving. The question line and the marked answer were verified correct against the passage content and both sources' solutions.",
+   "id": "waec-yor-2024-005",
+   "myschoolQ": 5,
+   "note": "FIXED 2026-12-10: stem diacritics restored; all four options diacritics restored (C from the solution's quotation)",
+   "number": 5,
+   "options": {
+    "A": "Okò bàjẹ́ sí ọ̀nà Ṣàgámù",
+    "B": "Òjò tí ó rò ní Orè",
+    "C": "Ọjọ́ kan tí n kò lè gbàgbé",
+    "D": "Ìrìn-àjò sí Ògbolú"
+   },
+   "solution": "Because the entire passage recounts a chain of distressing and unforgettable incidents Ṣẹ́un experienced throughout that day's trip, \"Ọjọ́ kan tí n kò lè gbàgbé\" (\"A day I can never forget\") is the title that best encompasses the whole passage.",
+   "stem": "Aago márùn-ún idájí ni Şeun ti jí jáde nilé lo wO Okò tíóńlo sí idànrè. Ibùdókò Qjóta ni ó lo kí6 tètè rí okò wò. aago méwàá ni okò tó kún. Ki wón tó dễ Sàgámù ni ọkò ti bèrè sí yọnu. Agbára káká ni Nón fì dé ilé-işé atókòşe kan lébàá Ôgbolú. Kí wón tó ri okò şe tán, aago mérin iròlé ti lù. Géré tí wón dể sebú-Òde ni okò bá tún dẹnu kolè. Ojú ojó ti ń po firi, aago méje ti férèé lù kí wón tỏó dé Orè níbi tí awakò ti so pé òun ò lè lo mó. Seun wá gbà pé òun ti şi rin ní ojó náà. ojó tí kò níí gbàgbé láéláé ni ojó náà jé fún un. Ó ronú eni i òun kókó jí rí ní ojó yi, kò rántí; ó féé mọ bí yóò şe yera fún onítòhún.Ó tó wákàtí kan tíó ti ń wá okò niíràn tí kò rí. Lóji ni òjò bèrè síf rò. Òjò òhún kò tilệ I Abé orùlé ni ó sá sí títí di aago mésàn-án àb ki wón tóó rí okò tí ó kó méta nínú won lo. Déédéé aago méjilá àbò òru ni ó tó wo İdànrè ní ojó tí à ń wi yi.\nÀkọ́lé tí ó bá àyọ̀kà yìí mu jù lọ ni"
+  },
+  {
+   "correct": "C",
+   "flag": "Stem tail 'sor? sáyé' is garbled in both sources; only the opening 'Ta ni' was repaired (the question asks who arrived; the passage shows Ọláìdé arrived). Comprehension passage diacritics are mis-rendered in BOTH sources (ṣ/ẹ/ọ with tones appear as ş/ę/ě/ç/č/į/Qj/kí6 and similar OCR glyphs); the passage is included verbatim from Myschool so the question can be restored later, but the passage text as printed is corrupted — restore it from a clean source before serving. The question line and the marked answer were verified correct against the passage content and both sources' solutions.",
+   "id": "waec-yor-2024-006",
+   "myschoolQ": 6,
+   "note": "FIXED 2026-12-10: stem opening repaired 'a ni' → 'Ta ni' (the question asks who arrived; the passage shows Ọláìdé arrived); options B/C/D diacritics restored; garbled tail 'sor? sáyé' left as printed — see flag",
+   "number": 6,
+   "options": {
+    "A": "Abósèdé",
+    "B": "Àjàyí",
+    "C": "Ọláìdé",
+    "D": "Àìná"
+   },
+   "solution": "In the second comprehension passage (about a twin naming ceremony), Ọláìdé was the person who arrived to join Táyé and Adéọlá while they were conversing.",
+   "stem": "Táyé: E mà kú ojó méta kan. \r\nAdéolá: Àwa mà niyen o \r\nTáyé: E şáà kú owó lómi iyá Kúnbi, ègbón rẹ (Oláidé, ore won, dé bá wọn lórí idúró) \r\nOláídé: a bárikà omọ tuntun o, Olórun á wò ó. \r\nAdéolá: Adùn á kárí o. \r\nTáyé: Báwo wá ni ètò isomolórúko? \r\nAdéolá: Bí àwon bàbá wa ti í şe é náà ni. \r\n À bó o ti gbàgbé? Omokùnrin, ojó mésàn-án, Omobinrin, ojó méje, ti ti ibeji jé ojó méjo. \r\nOláidé: Ę şáà féé se é bí wón ti íşe é, kí ó baà rí bí ó ti máa ń rí. \r\nAdéolá: Okùnrin kan, obìnrin kan kúkú ni àwon omọ náà. Mo tilè gbó pé èyí okùnrin dojú bolė, èyí obinrin gbé ibi kórùn. \r\nTáyé: Ha! Ajàyí àti Ainá niyen. \r\nAdéolá: Abósèdé tíó jé àbikéyìn iyá wa ti lọ ra àwọn ohun-èlò isomolórúko bíi irèké, oyin, àádùn, obi, orógbó àti ataare ní ojà oba. \r\nOláidé: Á jé pé kí obi bikú dànù, kí orógbó gbó wọn sáyé. \r\nAdéolá: Âşę o, a ó tún máa ríra lójó méfà òní.\nTa ni ó dé bá Táyé àti Adéolá níbi tí wọ́n ti ń sor? sáyé."
+  },
+  {
+   "correct": "B",
+   "flag": "Comprehension passage diacritics are mis-rendered in BOTH sources (ṣ/ẹ/ọ with tones appear as ş/ę/ě/ç/č/į/Qj/kí6 and similar OCR glyphs); the passage is included verbatim from Myschool so the question can be restored later, but the passage text as printed is corrupted — restore it from a clean source before serving. The question line and the marked answer were verified correct against the passage content and both sources' solutions.",
+   "id": "waec-yor-2024-007",
+   "myschoolQ": 7,
+   "note": "FIXED 2026-12-10: stem diacritics restored (ọmọbìnrin, lórúkọ); options are the ordinals kẹfà/keje/kẹjọ/kẹsàn-án",
+   "number": 7,
+   "options": {
+    "A": "kẹfà",
+    "B": "keje",
+    "C": "kẹjọ",
+    "D": "kẹsàn-án"
+   },
+   "solution": "In traditional Yoruba naming custom (ìṣọmọlórúkọ), a baby girl (ọmọbìnrin) is traditionally named on the seventh day (ọjọ́ keje) after birth (whereas a boy was traditionally named on the ninth day, or eighth day in later harmonized custom).",
+   "stem": "Táyé: E mà kú ojó méta kan. \r\nAdéolá: Àwa mà niyen o \r\nTáyé: E şáà kú owó lómi iyá Kúnbi, ègbón rẹ (Oláidé, ore won, dé bá wọn lórí idúró) \r\nOláídé: a bárikà omọ tuntun o, Olórun á wò ó. \r\nAdéolá: Adùn á kárí o. \r\nTáyé: Báwo wá ni ètò isomolórúko? \r\nAdéolá: Bí àwon bàbá wa ti í şe é náà ni. \r\n À bó o ti gbàgbé? Omokùnrin, ojó mésàn-án, Omobinrin, ojó méje, ti ti ibeji jé ojó méjo. \r\nOláidé: Ę şáà féé se é bí wón ti íşe é, kí ó baà rí bí ó ti máa ń rí. \r\nAdéolá: Okùnrin kan, obìnrin kan kúkú ni àwon omọ náà. Mo tilè gbó pé èyí okùnrin dojú bolė, èyí obinrin gbé ibi kórùn. \r\nTáyé: Ha! Ajàyí àti Ainá niyen. \r\nAdéolá: Abósèdé tíó jé àbikéyìn iyá wa ti lọ ra àwọn ohun-èlò isomolórúko bíi irèké, oyin, àádùn, obi, orógbó àti ataare ní ojà oba. \r\nOláidé: Á jé pé kí obi bikú dànù, kí orógbó gbó wọn sáyé. \r\nAdéolá: Âşę o, a ó tún máa ríra lójó méfà òní.\nA máa ń sọ ọmọbìnrin lórúkọ ní ojó"
+  },
+  {
+   "correct": "B",
+   "flag": "Option A ('dojú bolè wà sáyé') carries a stray fragment 'wà sáyé' in both sources; the correct answer (B) is unaffected. Comprehension passage diacritics are mis-rendered in BOTH sources (ṣ/ẹ/ọ with tones appear as ş/ę/ě/ç/č/į/Qj/kí6 and similar OCR glyphs); the passage is included verbatim from Myschool so the question can be restored later, but the passage text as printed is corrupted — restore it from a clean source before serving. The question line and the marked answer were verified correct against the passage content and both sources' solutions.",
+   "id": "waec-yor-2024-008",
+   "myschoolQ": 8,
+   "note": "FIXED 2026-12-10: stem diacritics restored; options B/C/D diacritics restored (B from the solution's quotation); option A stray fragment left — see flag",
+   "number": 8,
+   "options": {
+    "A": "dojú bolè wà sáyé",
+    "B": "gbé ibi kọ́rùn",
+    "C": "jẹ́ obìnrin",
+    "D": "jẹ́ ọkùnrin"
+   },
+   "solution": "In Yoruba \"orúkọ àmútọ̀runwá\" (names determined by birth circumstances), a baby born with the umbilical cord wrapped around its neck (\"gbé ibi kọ́rùn\") is named Àìná (for a girl, or Òjó for a boy).",
+   "stem": "Táyé: E mà kú ojó méta kan. \r\nAdéolá: Àwa mà niyen o \r\nTáyé: E şáà kú owó lómi iyá Kúnbi, ègbón rẹ (Oláidé, ore won, dé bá wọn lórí idúró) \r\nOláídé: a bárikà omọ tuntun o, Olórun á wò ó. \r\nAdéolá: Adùn á kárí o. \r\nTáyé: Báwo wá ni ètò isomolórúko? \r\nAdéolá: Bí àwon bàbá wa ti í şe é náà ni. \r\n À bó o ti gbàgbé? Omokùnrin, ojó mésàn-án, Omobinrin, ojó méje, ti ti ibeji jé ojó méjo. \r\nOláidé: Ę şáà féé se é bí wón ti íşe é, kí ó baà rí bí ó ti máa ń rí. \r\nAdéolá: Okùnrin kan, obìnrin kan kúkú ni àwon omọ náà. Mo tilè gbó pé èyí okùnrin dojú bolė, èyí obinrin gbé ibi kórùn. \r\nTáyé: Ha! Ajàyí àti Ainá niyen. \r\nAdéolá: Abósèdé tíó jé àbikéyìn iyá wa ti lọ ra àwọn ohun-èlò isomolórúko bíi irèké, oyin, àádùn, obi, orógbó àti ataare ní ojà oba. \r\nOláidé: Á jé pé kí obi bikú dànù, kí orógbó gbó wọn sáyé. \r\nAdéolá: Âşę o, a ó tún máa ríra lójó méfà òní.\nỌ̀kan nínú àwọn ìbejì náà jẹ́ Àìná nítorí pé ó"
+  },
+  {
+   "correct": "D",
+   "flag": "Comprehension passage diacritics are mis-rendered in BOTH sources (ṣ/ẹ/ọ with tones appear as ş/ę/ě/ç/č/į/Qj/kí6 and similar OCR glyphs); the passage is included verbatim from Myschool so the question can be restored later, but the passage text as printed is corrupted — restore it from a clean source before serving. The question line and the marked answer were verified correct against the passage content and both sources' solutions.",
+   "id": "waec-yor-2024-009",
+   "myschoolQ": 9,
+   "note": "FIXED 2026-12-10: stem diacritics restored (ìṣọmọlórúkọ, dànù); options C/D diacritics restored",
+   "number": 9,
+   "options": {
+    "A": "orógbó",
+    "B": "ataare",
+    "C": "ìrèké",
+    "D": "obì"
+   },
+   "solution": "During the Yoruba ìṣọmọlórúkọ ceremony, kola nut (\"obì\") is traditionally used in prayer to push away/ward off death (\"láti bi ikú dànù\"—a poetic wordplay linking \"obì\" and the verb \"bi\", push away), whereas \"orógbó\" symbolizes longevity, \"ataare\" symbolizes fruitfulness, and \"ìrèké\" symbolizes sweetness.",
+   "stem": "Táyé: E mà kú ojó méta kan. \r\nAdéolá: Àwa mà niyen o \r\nTáyé: E şáà kú owó lómi iyá Kúnbi, ègbón rẹ (Oláidé, ore won, dé bá wọn lórí idúró) \r\nOláídé: a bárikà omọ tuntun o, Olórun á wò ó. \r\nAdéolá: Adùn á kárí o. \r\nTáyé: Báwo wá ni ètò isomolórúko? \r\nAdéolá: Bí àwon bàbá wa ti í şe é náà ni. \r\n À bó o ti gbàgbé? Omokùnrin, ojó mésàn-án, Omobinrin, ojó méje, ti ti ibeji jé ojó méjo. \r\nOláidé: Ę şáà féé se é bí wón ti íşe é, kí ó baà rí bí ó ti máa ń rí. \r\nAdéolá: Okùnrin kan, obìnrin kan kúkú ni àwon omọ náà. Mo tilè gbó pé èyí okùnrin dojú bolė, èyí obinrin gbé ibi kórùn. \r\nTáyé: Ha! Ajàyí àti Ainá niyen. \r\nAdéolá: Abósèdé tíó jé àbikéyìn iyá wa ti lọ ra àwọn ohun-èlò isomolórúko bíi irèké, oyin, àádùn, obi, orógbó àti ataare ní ojà oba. \r\nOláidé: Á jé pé kí obi bikú dànù, kí orógbó gbó wọn sáyé. \r\nAdéolá: Âşę o, a ó tún máa ríra lójó méfà òní.\nỌ̀kan lára ohun-èlò ìṣọmọlórúkọ tí yóò bi ikú dànù ni"
+  },
+  {
+   "correct": "A",
+   "flag": "Comprehension passage diacritics are mis-rendered in BOTH sources (ṣ/ẹ/ọ with tones appear as ş/ę/ě/ç/č/į/Qj/kí6 and similar OCR glyphs); the passage is included verbatim from Myschool so the question can be restored later, but the passage text as printed is corrupted — restore it from a clean source before serving. The question line and the marked answer were verified correct against the passage content and both sources' solutions.",
+   "id": "waec-yor-2024-010",
+   "myschoolQ": 10,
+   "note": "FIXED 2026-12-10: stem diacritics restored; option A duplicated 'A.' prefix stripped; all options diacritics restored (A from the solution's quotation)",
+   "number": 10,
+   "options": {
+    "A": "Ẹ̀gbọ́n rẹ̀",
+    "B": "Ọ̀rẹ́ rẹ̀",
+    "C": "Ìyá rẹ̀",
+    "D": "Àbúrò rẹ̀"
+   },
+   "solution": "According to the passage, the mother who gave birth to the twins is Adéọlá's elder sibling (\"ẹ̀gbọ́n rẹ̀\"), explaining Adéọlá's close family involvement in the celebration.",
+   "stem": "Táyé: E mà kú ojó méta kan. \r\nAdéolá: Àwa mà niyen o \r\nTáyé: E şáà kú owó lómi iyá Kúnbi, ègbón rẹ (Oláidé, ore won, dé bá wọn lórí idúró) \r\nOláídé: a bárikà omọ tuntun o, Olórun á wò ó. \r\nAdéolá: Adùn á kárí o. \r\nTáyé: Báwo wá ni ètò isomolórúko? \r\nAdéolá: Bí àwon bàbá wa ti í şe é náà ni. \r\n À bó o ti gbàgbé? Omokùnrin, ojó mésàn-án, Omobinrin, ojó méje, ti ti ibeji jé ojó méjo. \r\nOláidé: Ę şáà féé se é bí wón ti íşe é, kí ó baà rí bí ó ti máa ń rí. \r\nAdéolá: Okùnrin kan, obìnrin kan kúkú ni àwon omọ náà. Mo tilè gbó pé èyí okùnrin dojú bolė, èyí obinrin gbé ibi kórùn. \r\nTáyé: Ha! Ajàyí àti Ainá niyen. \r\nAdéolá: Abósèdé tíó jé àbikéyìn iyá wa ti lọ ra àwọn ohun-èlò isomolórúko bíi irèké, oyin, àádùn, obi, orógbó àti ataare ní ojà oba. \r\nOláidé: Á jé pé kí obi bikú dànù, kí orógbó gbó wọn sáyé. \r\nAdéolá: Âşę o, a ó tún máa ríra lójó méfà òní.\nBáwo ni ẹni tí ó bímọ ṣe jẹ́ sí Adéolá?"
+  },
+  {
+   "correct": "D",
+   "id": "waec-yor-2024-011",
+   "myschoolQ": 11,
+   "note": "FIXED 2026-12-10: stem diacritics restored; all options diacritics restored (letter-writing terms)",
+   "number": 11,
+   "options": {
+    "A": "ìkádíì",
+    "B": "déètì",
+    "C": "àdírẹ́sì akọlẹ́tà",
+    "D": "àkọ́lé létà"
+   },
+   "solution": "While both formal and informal letters share features such as the writer's address (àdírẹ́sì akọlẹ́tà), date (déètì), and closing (ìkádíì), a formal letter (létà àìgbàgbẹ̀fẹ́) is specifically distinguished by carrying a subject heading/title (àkolé létà).",
+   "stem": "Ọ̀kan lára ìgbésẹ̀ tí ó ya kíkọ létà àìgbàgbẹ̀fẹ́ sọ́tọ̀ ni."
+  },
+  {
+   "correct": "C",
+   "id": "waec-yor-2024-012",
+   "myschoolQ": 12,
+   "note": "FIXED 2026-12-10: stem diacritics restored from the solution's quotation; essay-type options diacritics restored",
+   "number": 12,
+   "options": {
+    "A": "ajẹmọ́-ìsípayá",
+    "B": "aṣàpẹ̀júwe",
+    "C": "asọ̀tàn",
+    "D": "aṣàríyànjìyàn"
+   },
+   "solution": "The topic \"Ìjàǹbá ọkọ̀ kan tí ó ṣojú mi\" (\"A motor accident I witnessed\") calls for a chronological account of an event observed by the writer, which defines a narrative essay (àròkọ asọ̀tàn).",
+   "stem": "\"Ìjàǹbá ọkọ̀ kan tí ó ṣojú mi\", lè jẹ́ orí-ọ̀rọ̀ fún àrọ̀kọ"
+  },
+  {
+   "correct": "B",
+   "id": "waec-yor-2024-013",
+   "myschoolQ": 13,
+   "note": "FIXED 2026-12-10: stem diacritics restored; essay-type options diacritics restored",
+   "number": 13,
+   "options": {
+    "A": "aṣàpẹ̀júwe",
+    "B": "ajẹmọ́-ìsípayá",
+    "C": "aṣàríyànjìyàn",
+    "D": "asọ̀tàn"
+   },
+   "solution": "\"Ilé ayé\" (\"The world / human existence\") requires an expository analysis explaining the nature, lessons, and realities of life, making it suitable for an expository essay (àròkọ ajẹmọ́-ìsípayá).",
+   "stem": "\"Ilé ayé\", lè jẹ́ orí-ọ̀rọ̀ fún àrọ̀kọ"
+  },
+  {
+   "correct": "B",
+   "id": "waec-yor-2024-014",
+   "myschoolQ": 14,
+   "note": "FIXED 2026-12-10: stem diacritics restored from the solution's quotation; essay-type options diacritics restored",
+   "number": 14,
+   "options": {
+    "A": "aṣàpẹ̀júwe",
+    "B": "aṣàríyànjìyàn",
+    "C": "asọ̀tàn",
+    "D": "ajẹmọ́-ìsípayá"
+   },
+   "solution": "\"Owó lẹ̀gbọ́n, ọmọ làbúrò\" (\"Wealth is senior, children are junior\") poses a debatable value claim comparing money and children, requiring arguments for or against a side—an argumentative essay (àròkọ aṣàríyànjiyàn).",
+   "stem": "\"Owó lẹ̀gbọ́n, ọmọ làbúrò\", lè jẹ́ orí-ọ̀rọ̀ fún àrọ̀kọ"
+  },
+  {
+   "correct": "D",
+   "flag": "Stem garbled ('Èwo ni kò tònà? ni' — truncated, trailing 'ni') and the marked key (D Olè) cannot be confirmed: the solution's own reasoning is inconclusive (both 'Obè' and 'Olè' lack their underdots as printed), so which word is the odd one out cannot be settled from the sources. Excluded pending a clean source.",
+   "id": "waec-yor-2024-015",
+   "myschoolQ": 15,
+   "number": 15,
+   "options": {
+    "A": "Obè",
+    "B": "İgò",
+    "C": "Akún",
+    "D": "Olè"
+   },
+   "solution": "In this Yoruba orthography/lexical item (\"Èwo ni kò tọ̀nà?\"), Option D (\"Olè\") is keyed as the incorrect/odd form relative to the standard forms in A–C, highlighting the need for accurate spelling, tone marking, and underdot distinctions (such as distinguishing \"olè\" [thief] from \"ọ̀lẹ\" [lazy person] and proper tone placement).",
+   "stem": "Èwo ni kò tònà? ni"
+  },
+  {
+   "correct": "C",
+   "id": "waec-yor-2024-016",
+   "myschoolQ": 16,
+   "note": "FIXED 2026-12-10: stem diacritics restored (fáwẹ̀lì) from the solution's quotation",
+   "number": 16,
+   "options": {
+    "A": "i",
+    "B": "an",
+    "C": "in",
+    "D": "u"
+   },
+   "solution": "Among Yoruba vowels, \"fáwẹ̀lì àránmúpè\" means nasal vowel (in, ẹn, an, ọn, un), \"àhánupè\" means high vowel (i, u, in, un), and \"iwájú\" means front vowel (i, in). Only /ĩ/, written \"in\" (Option C), combines all three features: nasal, high, and front.",
+   "stem": "Fáwẹ̀lì àránmúpè, àhánupè iwájú ni"
+  },
+  {
+   "correct": "D",
+   "flag": "DISPUTED/UNVERIFIABLE: the solution counts five SYLLABLES ('ò-pé-lé-ń-gé') but the stem asks for MÓFÍMÙ (morphemes); the morpheme count of 'ọ̀pẹ́lẹ́ńgẹ́' cannot be confirmed from either source. Excluded pending a second source.",
+   "id": "waec-yor-2024-017",
+   "myschoolQ": 17,
+   "note": "FIXED 2026-12-10: closing quote added and word restored to 'ọ̀pẹ́lẹ́ńgẹ́' from the solution; key still flagged — see flag",
+   "number": 17,
+   "options": {
+    "A": "Méji",
+    "B": "Méta",
+    "C": "Mérin",
+    "D": "Márùn-ún"
+   },
+   "solution": "Option D (\"Márùn-ún\", five) is the keyed analysis of \"ọ̀pẹ́lẹ́ńgẹ́\" (\"òpéléńgé\"), counting its five constituent rhythmic/structural segments (\"ò-pé-lé-ń-gé\", including the syllabic nasal \"ń\").",
+   "stem": "Mófímù mélòó ló wà nínú 'ọ̀pẹ́lẹ́ńgẹ́'?"
+  },
+  {
+   "correct": "A",
+   "id": "waec-yor-2024-018",
+   "myschoolQ": 18,
+   "note": "FIXED 2026-12-10: stem diacritics restored (ọ̀nà, ìṣẹ̀núpe, àṣẹ́ẹ̀ṣẹ́tán) from the solution's quotation",
+   "number": 18,
+   "options": {
+    "A": "[w]",
+    "B": "[d]",
+    "C": "[r]",
+    "D": "[I]"
+   },
+   "solution": "In Yoruba consonant classification by manner of articulation, \"àṣẹ́ẹ̀ṣẹ́tán\" (approximant/glide) refers to sounds produced without complete closure or audible friction. [w] is a voiced labial-velar approximant, whereas [d] is a stop, [r] is a tap/trill, and [l] is a lateral.",
+   "stem": "Ewo ni ọ̀nà ìṣẹ̀núpe rẹ̀ jẹ́ àṣẹ́ẹ̀ṣẹ́tán?"
+  },
+  {
+   "correct": "C",
+   "id": "waec-yor-2024-019",
+   "myschoolQ": 19,
+   "note": "FIXED 2026-12-10: stem diacritics restored (àjà-ẹnu, ahọ́n) from the solution's quotation",
+   "number": 19,
+   "options": {
+    "A": "[f]",
+    "B": "[s]",
+    "C": "[j]",
+    "D": "[g]"
+   },
+   "solution": "Consonants produced by raising the middle/body of the tongue (ààrin ahọ́n) toward the hard palate (àjà-ẹnu) are palatal consonants (àfàjàpè). [j] (spelled \"y\" in Yoruba orthography) is the voiced palatal approximant, whereas [f] is labiodental, [s] is alveolar, and [g] is velar.",
+   "stem": "Kọ́nsónáǹtì tí à ń fi àjà-ẹnu àti ààrin ahọ́n pè ni"
+  },
+  {
+   "correct": "B",
+   "id": "waec-yor-2024-020",
+   "myschoolQ": 20,
+   "note": "FIXED 2026-12-10: stem diacritics restored; options A/B/D diacritics restored",
+   "number": 20,
+   "options": {
+    "A": "ọ̀làjú",
+    "B": "ọ̀rọ̀-ajé",
+    "C": "ètò-èkó",
+    "D": "ẹ̀sìn"
+   },
+   "solution": "The Yoruba loanword \"bóńdùrù\" (from English \"bundle\", denoting a bundle of banknotes or trade goods) entered the language through commerce and economic exchange (ọ̀rọ̀-ajé).",
+   "stem": "\"Bóńdùrù\" jẹ́ ọ̀rọ̀ àyálò tí a yá nípasẹ̀"
+  },
+  {
+   "correct": "D",
+   "flag": "Stem garbled ('aṣáájú orà-ìṣe') and the marked key (D) cannot be confirmed: the solution's reasoning is vague, and the aspect marker 'ń' in option C is at least as plausible a 'verb prefix' as the complement in D. Excluded pending a second source.",
+   "id": "waec-yor-2024-021",
+   "myschoolQ": 21,
+   "note": "FIXED 2026-12-10: option C duplicated 'C.' prefix stripped; option D diacritics restored; key still flagged — see flag",
+   "number": 21,
+   "options": {
+    "A": "Ó pàdéè mi",
+    "B": "Ở rò mi ro ire",
+    "C": "Ó ń féé lọ",
+    "D": "Ó ṣe mi lóore"
+   },
+   "solution": "Option D (\"Ó ṣe mi lóore\", expanded as \"Ó ṣe mi ní oore\") is the keyed answer identifying the verbal construction preceding the complement (\"lóore\") in this item's marking scheme.",
+   "stem": "Èyí tí ó ní aşáájú orà-işe nínú ni"
+  },
+  {
+   "correct": "A",
+   "id": "waec-yor-2024-022",
+   "myschoolQ": 22,
+   "note": "FIXED 2026-12-10: stem diacritics restored from the solution's quotation; all options diacritics restored from the solution's quotations",
+   "number": 22,
+   "options": {
+    "A": "ìpara",
+    "B": "ẹlẹ́gàn",
+    "C": "àìlówó",
+    "D": "ọ̀sọ̀ọ̀ṣẹ̀"
+   },
+   "solution": "An instrumental noun (ìsọdorúkọ èlò) is formed with the prefix \"ì-\" plus a verb phrase to name the tool or substance used to perform an action. \"Ìpara\" (body cream/lotion) derives from \"ì- + pa + ara\" (\"that which is rubbed on the body\"), unlike \"ẹlẹ́gàn\" (agentive), \"àìlówó\" (negative abstract), and \"ọ̀sọ̀ọ̀ṣẹ̀\" (temporal).",
+   "stem": "Ìsọdorúkọ èlò ni"
+  },
+  {
+   "correct": "B",
+   "id": "waec-yor-2024-023",
+   "myschoolQ": 23,
+   "note": "FIXED 2026-12-10: stem diacritics restored from the solution's quotation of the sentence; options A/B/D diacritics restored",
+   "number": 23,
+   "options": {
+    "A": "ìbìkan",
+    "B": "aṣọye",
+    "C": "àfihàn",
+    "D": "ìgbà"
+   },
+   "solution": "In \"Ọ̀pọ̀ ènìyàn ló wà níbẹ̀\" (\"Many people were there\"), \"ọ̀pọ̀\" (\"many/a multitude\") is a quantifier noun (ọ̀rọ̀-orúkọ asọye) indicating number/quantity, rather than a noun of place (ibìkan), demonstration (àfihàn), or time (ìgbà).",
+   "stem": "Nínú \"Ọ̀pọ̀ ènìyàn ló wà níbẹ̀\", ọ̀pọ̀ jẹ́ ọ̀rọ̀ orúkọ"
+  },
+  {
+   "correct": "A",
+   "id": "waec-yor-2024-024",
+   "myschoolQ": 24,
+   "note": "FIXED 2026-12-10: stem diacritics restored; verb-type options diacritics restored",
+   "number": 24,
+   "options": {
+    "A": "aláìlẹ́ni",
+    "B": "alápẹ̀padà",
+    "C": "àkànmórúkọ",
+    "D": "agbẹ̀rún"
+   },
+   "solution": "In \"Ó pàdé mi\" (\"He/she met me\"), the verb \"pàdé\" is a simple/non-splitting transitive verb (ọ̀rọ̀-ìṣe aláiléní) that takes its direct object (\"mi\") immediately without splitting or inserting the particle \"ní\".",
+   "stem": "Nínú \"ó pàdé mi\", pàdé jẹ́ ọ̀rọ̀-ìṣe"
+  },
+  {
+   "correct": "B",
+   "id": "waec-yor-2024-025",
+   "myschoolQ": 25,
+   "note": "FIXED 2026-12-10: stem diacritics restored from the solution's quotation; options A/B/D diacritics restored",
+   "number": 25,
+   "options": {
+    "A": "ilé ńlá méjì",
+    "B": "ìyàwó kan ṣoṣo",
+    "C": "omi tútù nini",
+    "D": "ẹni méjì péré"
+   },
+   "solution": "An \"àpólà orúkọ\" (noun phrase) with an \"àpọ́nlé èyán\" contains a qualifier intensifier (such as \"nini\" in \"omi tútù nini\", \"péré\" in \"ẹni méjì péré\", or layered modifiers in \"ilé ńlá méjì\"). By contrast, \"ìyàwó kan ṣoṣo\" (Option B) uses \"kan ṣoṣo\" as a simple numeral/determiner unit (\"just one wife\") without an adverbial intensifier.",
+   "stem": "Àpólà orúkọ tí kò ní àpọ́nlé èyán nínú ni"
+  },
+  {
+   "correct": "B",
+   "id": "waec-yor-2024-026",
+   "myschoolQ": 26,
+   "note": "FIXED 2026-12-10: stem diacritics restored from the solution's quotation; all options diacritics restored (B from the solution's quotation)",
+   "number": 26,
+   "options": {
+    "A": "A kí i ṣùgbọ́n kò dáhùn",
+    "B": "Ó rí Olú ní àná",
+    "C": "Mo fẹ́ kí o wá sílé",
+    "D": "Wá lọ ra ata ní ọjà"
+   },
+   "solution": "A simple sentence (gbólóhùn àbọ̀dé) has only one finite verb and expresses a single clause. \"Ó rí Olú ní àná\" (\"He/she saw Olú yesterday\") contains a single verb (\"rí\"), whereas A is compound (with \"ṣùgbọ́n\"), C is complex (with \"kí\"), and D contains multiple verbs (\"wá lọ ra\").",
+   "stem": "Àpẹẹrẹ gbólóhùn àbọ̀dé ni"
+  },
+  {
+   "correct": "A",
+   "id": "waec-yor-2024-027",
+   "myschoolQ": 27,
+   "note": "FIXED 2026-12-10: stem typo 'evening mean' → 'evening meal' (proven by the solution and all four options, which read 'oúnjẹ alẹ́'); all options diacritics restored (A from the solution's verbatim quotation)",
+   "number": 27,
+   "options": {
+    "A": "A ṣẹ̀ṣẹ̀ jẹ oúnjẹ alẹ́ tán ni ó wọlé.",
+    "B": "A ń jẹ oúnjẹ alẹ́ lọ́wọ́ ni ó wọlé.",
+    "C": "A fẹ́ẹ́ parí oúnjẹ alẹ́ ni ó wọlé.",
+    "D": "Oúnjẹ alẹ́ wa ti fẹ́ẹ́ tán kí ó tóó wọlé."
+   },
+   "solution": "\"A ṣẹ̀ṣẹ̀ jẹ oúnjẹ alẹ́ tán ni ó wọlé\" (Option A) accurately translates \"We had just finished our evening meal when he entered\" (\"ṣẹ̀ṣẹ̀ ... tán\" = had just finished; \"ni ó wọlé\" = when he entered). Options B (\"were eating\"), C (\"were about to finish\"), and D (\"was almost finished\") alter the aspect.",
+   "stem": "We had just finished our evening meal when he entered."
+  },
+  {
+   "correct": "B",
+   "id": "waec-yor-2024-028",
+   "myschoolQ": 28,
+   "note": "FIXED 2026-12-10: options diacritics restored (B/C from the solution's quotations); option A 'ti è' left as printed",
+   "number": 28,
+   "options": {
+    "A": "Mi ò ti è gbèrò láti lọ sí ilé rẹ̀",
+    "B": "Mi ò gbèrò láti wá sí ilé rẹ.",
+    "C": "Mi ò nií gbèrò láti wá sí ilé rẹ",
+    "D": "Mi ò gbèrò láti lọ sí ilé rẹ."
+   },
+   "solution": "\"Mi ò gbèrò láti wá sí ilé rẹ\" (Option B) faithfully renders \"I have no intention of coming to your house\" (\"mi ò gbèrò\" = I do not intend; \"láti wá\" = to come). Options A and D wrongly use \"lọ\" (go), while C shifts to future (\"níí gbèrò\").",
+   "stem": "I have no intention of coming to your house."
+  },
+  {
+   "correct": "A",
+   "id": "waec-yor-2024-029",
+   "myschoolQ": 29,
+   "note": "FIXED 2026-12-10: all options diacritics restored (A from the solution's quotation)",
+   "number": 29,
+   "options": {
+    "A": "Wọ́n kí i gán-ún",
+    "B": "Wọ́n yóò kí i gán-ún",
+    "C": "Wọ́n lè kí i gán-ún",
+    "D": "Wọ́n fẹ́ẹ́ kí i gán-ún"
+   },
+   "solution": "In Yoruba, the ideophone \"gán-ún\" conveys coldness or lack of warmth/enthusiasm, and an unmarked action verb expresses past tense. Thus, \"Wọ́n kí i gán-ún\" (Option A) translates \"They greeted him with little enthusiasm\", whereas B (\"yóò\" = will), C (\"lè\" = can), and D (\"fẹ́ẹ́\" = want to) change the tense/modality.",
+   "stem": "They greeted him with little enthusiasm."
+  },
+  {
+   "correct": "D",
+   "id": "waec-yor-2024-030",
+   "myschoolQ": 30,
+   "note": "FIXED 2026-12-10: all options diacritics restored (D from the solution's quotation)",
+   "number": 30,
+   "options": {
+    "A": "Má jẹ́ kí inú àwọn akẹ́kọ̀ọ́ mi bàjẹ́.",
+    "B": "Má yí irísí àwọn akẹ́kọ̀ọ́ padà.",
+    "C": "Má jẹ́ kí àwọn akẹ́kọ̀ọ́ jìnà sí mi.",
+    "D": "Má da àwọn akẹ́kọ̀ọ́ mi láàmú."
+   },
+   "solution": "\"Má da àwọn akẹ́kọ̀ọ́ mi láàmú\" (Option D) directly translates \"Do not disturb my students\" (\"má da ... láàmú\" = do not disturb/trouble; \"àwọn akẹ́kọ̀ọ́ mi\" = my students). Options A, B, and C change the meaning to upsetting, altering appearance, or keeping far away.",
+   "stem": "Do not disturb my students"
+  },
+  {
+   "correct": "A",
+   "id": "waec-yor-2024-031",
+   "myschoolQ": 31,
+   "number": 31,
+   "options": {
+    "A": "àwítúnwí",
+    "B": "àfiwé eléloó",
+    "C": "àdàpè",
+    "D": "àfiwé tààrà"
+   },
+   "solution": "The excerpt illustrates \"àwítúnwí\" (poetic repetition/parallelism), as seen in the repeated refrain \"má jẹ́ẹ́ ń ráhùn\" and the parallel clauses \"Afẹ́fẹ́ tí ń fẹ́ relé Olókun...\" and \"Èrúùfù tí ń relé olọ́ṣà...\".",
+   "stem": "\"Aféfé tí ń fé relé Olókun, má jéé ń ráhùn lónií, Èrúufù tí ń relé olóşà, Máa jéé ń ráhùn ...\".\nÀyolò òkè yif jé àpęęrę"
+  },
+  {
+   "correct": "C",
+   "id": "waec-yor-2024-032",
+   "myschoolQ": 32,
+   "note": "FIXED 2026-12-10: stem diacritics restored from the solution's quotation; option C text restored from the solution's quotation ('Ìjó ní ń jó, ayọ̀ ní ń yọ̀' — the printed 'jó ní jó, ayò níf yo' is a misprint)",
+   "number": 32,
+   "options": {
+    "A": "Kurumí Onàlú, iró Àgbowá, oko iroko",
+    "B": "Ìrù òkéré kò jómi obà ó tòrò",
+    "C": "Ìjó ní ń jó, ayọ̀ ní ń yọ̀",
+    "D": "Emi ò bá oníkàámógún nilé"
+   },
+   "solution": "\"Ìbádọ́gba gbólóhùn\" (syntactic parallelism) balances two clauses with identical grammatical structure and rhythm. \"Ìjó ní ń jó, ayọ̀ ní ń yọ\" (printed \"jó ní jó, ayò níf yo\", Option C) mirrors the exact [Noun + ní + ń + Verb] pattern across both halves.",
+   "stem": "Ìbádọ́gba gbólóhùn jẹ́yọ nínú"
+  },
+  {
+   "correct": "B",
+   "id": "waec-yor-2024-033",
+   "myschoolQ": 33,
+   "note": "FIXED 2026-12-10: stem diacritics restored from the solution's quotation; options C/D diacritics restored",
+   "number": 33,
+   "options": {
+    "A": "ègò",
+    "B": "Òwe",
+    "C": "ọ̀fọ̀",
+    "D": "ẹ̀fẹ̀"
+   },
+   "solution": "\"Àwòlúmátẹ́ẹ́, ìwọ̀n ara rẹ̀ ló mọ̀\" (\"One who enters a town and avoids disgrace knows his own limits\") is a traditional Yoruba proverb (òwe) advising self-restraint, discretion, and modesty.",
+   "stem": "\"Àwòlúmátẹ́ẹ́, ìwọ̀n ara rẹ̀ ló mọ̀\", jẹ́ àpẹẹrẹ"
+  },
+  {
+   "correct": "C",
+   "id": "waec-yor-2024-034",
+   "myschoolQ": 34,
+   "note": "FIXED 2026-12-10: stem 'túmo' → 'túmọ̀'; options B/D diacritics restored",
+   "number": 34,
+   "options": {
+    "A": "gé oko",
+    "B": "ṣe àìṣe",
+    "C": "sá lọ",
+    "D": "tú àṣírí"
+   },
+   "solution": "The Yoruba idiom \"na pápá bora\" (literally \"stretch the open field over oneself as a blanket\") means to flee or run away swiftly (\"sá lọ\").",
+   "stem": "\"Na pápá bora\" túmọ̀ sí"
+  },
+  {
+   "correct": "B",
+   "id": "waec-yor-2024-035",
+   "myschoolQ": 35,
+   "note": "FIXED 2026-12-10: stem diacritics restored; options B/C/D diacritics restored (B from the solution's quotation)",
+   "number": 35,
+   "options": {
+    "A": "Ológbò",
+    "B": "Ìgalà",
+    "C": "Ẹtu",
+    "D": "Ẹgbin"
+   },
+   "solution": "In the Yoruba folktale about the animals digging a well during a severe drought, it was Ìgalà (the bushbuck/antelope) who first suspected (\"kọ́kọ́ fura\") that Tortoise (Ìjàpá) was absent from the work site.",
+   "stem": "________ ni ó kọ́kọ́ fura pé Ìjàpá kò sí ní ibi tí wọ́n ti gbé kànga."
+  },
+  {
+   "correct": "D",
+   "id": "waec-yor-2024-036",
+   "myschoolQ": 36,
+   "note": "FIXED 2026-12-10: stem diacritics restored from the solution's quotation ('kọ́kọ́ ṣọ́ kànga'); options B/C diacritics restored",
+   "number": 36,
+   "options": {
+    "A": "Erin",
+    "B": "Ẹfọ̀n",
+    "C": "Ìgalà",
+    "D": "Ológbò"
+   },
+   "solution": "In the same folktale, when the animals took turns guarding the well against the thief stealing their water, Ológbò (the cat) was the first animal to keep watch over the well (\"kọ́kọ́ ṣọ́ kànga\").",
+   "stem": "Ẹranko tí ó kọ́kọ́ ṣọ́ kànga ni"
+  },
+  {
+   "correct": "C",
+   "id": "waec-yor-2024-037",
+   "myschoolQ": 37,
+   "note": "FIXED 2026-12-10: stem diacritics restored from the solution's quotation of the tale title; options A/B/C diacritics restored (C from the solution)",
+   "number": 37,
+   "options": {
+    "A": "Yánníbò",
+    "B": "Olọ́run",
+    "C": "ọlọ́dẹ",
+    "D": "Tirókò"
+   },
+   "solution": "In the tale \"Ìjàpá kó gbogbo ọgbọ́n ayé sínú kèrèǹgbè\", while Tortoise struggled to climb a tree with the gourd of wisdom tied in front of his chest, it was a hunter (\"ọlọ́dẹ\", Option C) who taught him to sling the gourd on his back instead—proving wisdom cannot be monopolized.",
+   "stem": "Nínú ìtàn \"Ìjàpá kó gbogbo ọgbọ́n ayé sínú kèrèǹgbè\", ta ni ó kọ́ Ìjàpá ní ọgbọ́n tí ó fi gbé akèrèǹgbè rẹ̀ gun igi?"
+  },
+  {
+   "correct": "B",
+   "id": "waec-yor-2024-038",
+   "myschoolQ": 38,
+   "note": "FIXED 2026-12-10: stem diacritics restored from the solution's quotation ('mọjú òkìtì'); options B/C/D diacritics restored",
+   "number": 38,
+   "options": {
+    "A": "Iná",
+    "B": "Àgbẹ̀",
+    "C": "Òjó",
+    "D": "olè"
+   },
+   "solution": "In the prescribed Yoruba poetry text, the poet describes the farmer (\"Àgbẹ̀\", Option B) as the one who knows the face of the farm ridges/mounds (\"mọjú òkìtì\") through daily cultivation.",
+   "stem": "Ta ni akéwì sọ pé ó mọjú òkìtì?"
+  },
+  {
+   "correct": "C",
+   "id": "waec-yor-2024-039",
+   "myschoolQ": 39,
+   "note": "FIXED 2026-12-10: stem diacritics restored from the solution's quotation of the riddle; option B diacritics restored",
+   "number": 39,
+   "options": {
+    "A": "Lábùdànù",
+    "B": "Ògògò",
+    "C": "Eégún",
+    "D": "Olóta"
+   },
+   "solution": "\"Òkú tí a gbé wọjà tí kò tà tá a káṣọ lé lórí\" (\"A corpse taken to market that went unsold, upon which cloths are draped\") is a classic Yoruba poetic riddle/metaphor for Egúngún (\"Eégún\", Option C), the ancestral masquerade clothed in layered fabrics.",
+   "stem": "Òkú tí a gbé wọjà tí kò tà tá a káṣọ lé lórí là ń pè ní"
+  },
+  {
+   "correct": "A",
+   "flag": "UNVERIFIABLE KEY: Myschool marks NO correct option for this question while DanTops marks A (àdá); the oríkì line cannot be checked against subject knowledge (àdá and ìdà are both plausible chiefly emblems). Excluded pending a second source.",
+   "id": "waec-yor-2024-040",
+   "myschoolQ": 40,
+   "note": "FIXED 2026-12-10: stem diacritics restored from the solution's quotation ('Oríkì Ìran Ọ̀kọ̀mí'); options C/D diacritics restored; key still flagged — see flag",
+   "number": 40,
+   "options": {
+    "A": "àdá",
+    "B": "òkò",
+    "C": "ìbọn",
+    "D": "ìdà"
+   },
+   "solution": "In \"Oríkì Ìran Ọ̀kọ̀mí\", one of the traditional emblems that chiefs (\"ìjòyẹ̀\") use for ceremonial display/adornment (\"fi ń ṣe ọ̀ṣọ́\") is the cutlass (\"àdá\", Option A).",
+   "stem": "Nínú oríkì Ìran Ọ̀kọ̀mí, lára ohun tí ìjòyẹ̀ fi ń ṣe ọ̀ṣọ́ ni"
+  },
+  {
+   "correct": "A",
+   "id": "waec-yor-2024-041",
+   "myschoolQ": 41,
+   "note": "FIXED 2026-12-10: stem 'Eni' → 'Ẹni', 'Omo' → 'Ọmọ' (solution's quotation); 'okorin' left as printed — see notes; options diacritics restored; option C stray trailing period removed",
+   "number": 41,
+   "options": {
+    "A": "Àjìjọlá",
+    "B": "Ọ̀ṣọ́lùadé",
+    "C": "Akíntòńdé",
+    "D": "Lábérinjọ"
+   },
+   "solution": "In the prescribed *Ìrèmọ́jé* praise poetry text, the chanter praises Àjìjọlá (Option A) with the heroic epithet \"Ọmọ kàlá ogun nínú ogun\".",
+   "stem": "Ẹni tí okorin kì ní Ọmọ kàlá ogun nínú ogun\" ni"
+  },
+  {
+   "correct": "B",
+   "id": "waec-yor-2024-042",
+   "myschoolQ": 42,
+   "note": "FIXED 2026-12-10: stem diacritics restored from the solution's quotation ('Orin sẹ̀nwẹ̀lẹ̀'); place-name options diacritics restored",
+   "number": 42,
+   "options": {
+    "A": "Ìbàdàn",
+    "B": "Ìlọrin",
+    "C": "Ìjẹ̀ṣà",
+    "D": "Ìjẹ̀bú"
+   },
+   "solution": "\"Orin sẹ̀nwẹ̀lẹ̀\" is a traditional Yoruba oral song genre native to the Ìlọrin area (Option B).",
+   "stem": "Agbègbè wo ni wọ́n ti ń kọ orin sẹ̀nwẹ̀lẹ̀?"
+  },
+  {
+   "correct": "B",
+   "id": "waec-yor-2024-043",
+   "myschoolQ": 43,
+   "note": "FIXED 2026-12-10: stem diacritics restored; options diacritics restored (B from the solution's quotation)",
+   "number": 43,
+   "options": {
+    "A": "ọmọ-o-bóogùn boògùn",
+    "B": "ọmọ-èpè-ò-jà",
+    "C": "ọmọ-ilẹ̀ ń yò porangandan",
+    "D": "ọmọ Epínrín tí ń ta dídùn"
+   },
+   "solution": "In \"Oríkì Orílẹ̀ Òwu\" (the lineage praise poetry of Òwu), \"ọmọ-èpè-ò-jà\" (\"child of the curse that never takes effect\", Option B) is a well-known praise line celebrating the Òwu people.",
+   "stem": "Èyí tí ó jẹ yọ nínú oríkì orílẹ̀ Òwu ni"
+  },
+  {
+   "correct": "A",
+   "id": "waec-yor-2024-044",
+   "myschoolQ": 44,
+   "note": "FIXED 2026-12-10: stem diacritics restored; options diacritics restored (A from the solution's quotation)",
+   "number": 44,
+   "options": {
+    "A": "Ẹkòló gòdògbà",
+    "B": "Ọpá àṣẹ",
+    "C": "Odò Ẹsìnmírìn",
+    "D": "Ẹṣin funfun"
+   },
+   "solution": "In the prescribed *Mọ́remí* drama/prose text, it was a giant earthworm (\"ekòló gòdògbà\", Option A) that served as Mọ́remí's guide (\"atọ́nà\") until she reached the town of Ìlá Ọ̀ràngún.",
+   "stem": "Kí ni ó ṣe atọ́nà Mọ́remí títí tí ó fi dé ilú Ìlá Òràngún?"
+  },
+  {
+   "correct": "A",
+   "id": "waec-yor-2024-045",
+   "myschoolQ": 45,
+   "note": "FIXED 2026-12-10: stem diacritics restored; options B/C/D diacritics restored",
+   "number": 45,
+   "options": {
+    "A": "Onífádé",
+    "B": "Elújọba",
+    "C": "Ọkànbí",
+    "D": "Ọlálọmí"
+   },
+   "solution": "In the prescribed *Mọ́remí* text, Mọ́remí and Onífádé (Option A) were the ones who founded/settled Ilé Ìlá (\"tẹ ilé Ìlá dó\").",
+   "stem": "Mọ́remí àti ta ni ó tẹ ilé Ìlá dó?"
+  },
+  {
+   "correct": "B",
+   "id": "waec-yor-2024-046",
+   "myschoolQ": 46,
+   "note": "FIXED 2026-12-10: stem diacritics restored; options B/D diacritics restored (B from the solution's quotation)",
+   "number": 46,
+   "options": {
+    "A": "Oko",
+    "B": "Ẹnúwà",
+    "C": "Làgèrè",
+    "D": "Òkèrèwè"
+   },
+   "solution": "In the *Mọ́remí* text, Olúrónbí suspected that the Ùgbó raiders had killed Délàjà at Ẹnúwà (Option B).",
+   "stem": "Níbo ni Olúrónbí rò pé àwọn Ùgbó ti pa Délàjà?"
+  },
+  {
+   "correct": "A",
+   "id": "waec-yor-2024-047",
+   "myschoolQ": 47,
+   "note": "FIXED 2026-12-10: stem diacritics restored; options A/B diacritics restored (A from the solution's quotation)",
+   "number": 47,
+   "options": {
+    "A": "Ọdẹ́sanmí",
+    "B": "Ọmìdàn",
+    "C": "Bàbá",
+    "D": "Awááyékú"
+   },
+   "solution": "In the prescribed Yoruba literature text, Ọdẹ́sanmí (Option A) is the character described as being intoxicated/overwhelmed by power as though by strong drink (\"agbára ń pa bí ọtí\").",
+   "stem": "Ta ni agbára ń pa bí ọtí?"
+  },
+  {
+   "correct": "D",
+   "id": "waec-yor-2024-048",
+   "myschoolQ": 48,
+   "note": "FIXED 2026-12-10: stem 'lèrí' → 'lè rí'; option D diacritics restored from the solution",
+   "number": 48,
+   "options": {
+    "A": "Kòlòkòlò",
+    "B": "Igún",
+    "C": "Aòni",
+    "D": "Àgbò"
+   },
+   "solution": "In the prescribed poetry/literature text, animal hide/skin (\"awo\") is obtained from a ram (\"Àgbò\", Option D).",
+   "stem": "Lára kí ni a ti lè rí awo?"
+  },
+  {
+   "correct": "B",
+   "id": "waec-yor-2024-049",
+   "myschoolQ": 49,
+   "note": "FIXED 2026-12-10: stem diacritics restored from the solution's quotation ('Má Yọ̀ Mí'); options B/C/D diacritics restored",
+   "number": 49,
+   "options": {
+    "A": "Ogómò",
+    "B": "Ìlá",
+    "C": "Ìṣin",
+    "D": "Ewé"
+   },
+   "solution": "In the poem \"Má Yọ̀ Mí\" (\"Do Not Mock Me\"), the poet states that it is okra (\"ilá\", Option B) whose seeds can be gathered/packed away (\"ó lè kó\"), using the farming metaphor to advise against ridiculing someone's temporary misfortune.",
+   "stem": "Nínú ewì \"Má Yọ̀ Mí\", irúgbin wo ni akéwì sọ pé ó lè kó?"
+  },
+  {
+   "correct": "B",
+   "id": "waec-yor-2024-050",
+   "myschoolQ": 50,
+   "note": "FIXED 2026-12-10: stem 'won' → 'wọ́n', 'şe' → 'ṣe'; 'wá túf' left as printed — see notes; options A/C diacritics restored",
+   "number": 50,
+   "options": {
+    "A": "Ẹran",
+    "B": "Omi",
+    "C": "Ẹ̀bà",
+    "D": "Búrédi"
+   },
+   "solution": "In the prescribed literature text, when the elderly man (\"bàbá àgbà\") arrived as a visitor, he was hospitably received and offered water (\"omi\", Option B) first, in accordance with Yoruba hospitality.",
+   "stem": "Kí ni wọ́n fi ṣe àlejò bàbá àgbà nígbà tí ó wá túf?"
+  },
+  {
+   "correct": "D",
+   "id": "waec-yor-2024-051",
+   "myschoolQ": 51,
+   "note": "FIXED 2026-12-10: stem restored ('Àwọn wo ni', 'ẹgbẹ̀lẹ́gbẹ̀ náírà') from the solution's quotation; options B/C/D diacritics restored",
+   "number": 51,
+   "options": {
+    "A": "Tálákà",
+    "B": "Oníṣòwò",
+    "C": "Olówó",
+    "D": "Alákọ̀wé"
+   },
+   "solution": "In the prescribed literature text critiquing modern elite lifestyles, educated elites (\"Alákọ̀wé\", Option D) are depicted as those who spend millions of naira (\"ẹgbẹ̀lẹ́gbẹ̀ náírà\") buying paintings/artworks (\"àwòrán\").",
+   "stem": "Àwọn wo ni ó máa ń ra àwòrán ní ẹgbẹ̀lẹ́gbẹ̀ náírà?"
+  },
+  {
+   "correct": "A",
+   "id": "waec-yor-2024-052",
+   "myschoolQ": 52,
+   "note": "FIXED 2026-12-10: stem diacritics restored from the solution's quotation ('jẹ́rìí'); options A/D diacritics restored",
+   "number": 52,
+   "options": {
+    "A": "Àbẹ̀ní",
+    "B": "Bòsípò",
+    "C": "Ádió",
+    "D": "Báyọ̀"
+   },
+   "solution": "In the prescribed Yoruba literature text, Àbẹ̀ní (Option A) served as the witness (\"jẹ́rìí\") to the money that Adú handed over to Dẹ̀jọ̀.",
+   "stem": "Ta ni ó jẹ́rìí sí owó tí Adú gbé fún Dẹ̀jọ̀?"
+  },
+  {
+   "correct": "B",
+   "id": "waec-yor-2024-053",
+   "myschoolQ": 53,
+   "note": "FIXED 2026-12-10: stem diacritics restored; options B/C diacritics restored (B from the solution's quotation)",
+   "number": 53,
+   "options": {
+    "A": "béérè",
+    "B": "Àrẹ̀mọ",
+    "C": "ìwàlẹ̀",
+    "D": "dáódù"
+   },
+   "solution": "In Yoruba palace custom (\"ààfin\"), the firstborn male child of a reigning king is titled \"Àrẹ̀mọ\" (Option B), whereas \"dáódù\" applies to a firstborn son in an ordinary household and \"béérè\" refers to a king's firstborn daughter.",
+   "stem": "Àkọ́bí ọmọ lọ́kùnrin ní ààfin ni"
+  },
+  {
+   "correct": "C",
+   "id": "waec-yor-2024-054",
+   "myschoolQ": 54,
+   "note": "FIXED 2026-12-10: stem closing quote added; 'Àborúboyè' → 'Àbọrúbọyè' from the solution's quotation; option A diacritics restored",
+   "number": 54,
+   "options": {
+    "A": "Ọdẹ",
+    "B": "Olósàn-ányìn",
+    "C": "Babaláwo",
+    "D": "Akỳpę"
+   },
+   "solution": "\"Àbọrúbọyè\" (from \"Àbọrú, àbọyè, àbọṣíṣẹ\") is the traditional respectful greeting given to an Ifá priest (\"Babaláwo\", Option C), wishing that his divinations and sacrifices be accepted.",
+   "stem": "_________ ni à ń kí ní 'Àbọrúbọyè'"
+  },
+  {
+   "correct": "A",
+   "id": "waec-yor-2024-055",
+   "myschoolQ": 55,
+   "note": "FIXED 2026-12-10: stem diacritics restored from the solution's quotation; closing quote added; options A/B/C diacritics restored",
+   "number": 55,
+   "options": {
+    "A": "Ìgè",
+    "B": "Àìná",
+    "C": "Àjàyí",
+    "D": "Dàda"
+   },
+   "solution": "\"Ìgè\" (Option A, an *orúkọ àmútọ̀runwá* given to a child born feet-first) is traditionally praised with the chant \"Bí ìyá lè kú, kó kú...\", recalling the peril of breech childbirth.",
+   "stem": "Ọmọ wo ni à ń kí báyií: \"Bí ìyá lè kú, kó kú..?\""
+  },
+  {
+   "correct": "C",
+   "id": "waec-yor-2024-056",
+   "myschoolQ": 56,
+   "note": "FIXED 2026-12-10: stem diacritics restored from the solution's quotation ('ààlẹ̀'); options diacritics restored (C from the solution's quotation 'dẹ̀kun olè jíjà')",
+   "number": 56,
+   "options": {
+    "A": "mọ iye ènìyàn tó kọjá níbẹ̀.",
+    "B": "mú ohun ìní náà pé lọ́wọ́ ẹni.",
+    "C": "dẹ̀kun olè jíjà.",
+    "D": "fi òpin sí aáwo."
+   },
+   "solution": "In Yoruba traditional custom, an \"ààlẹ̀\" (a symbolic warning sign made of palm fronds, rags, snail shells, or brooms placed on farms or property) is used to deter theft (\"dẹ́kun olè jíjà\", Option C).",
+   "stem": "A máa ń pa ààlẹ̀ lé ohun ìní ẹni láti"
+  },
+  {
+   "correct": "B",
+   "id": "waec-yor-2024-057",
+   "myschoolQ": 57,
+   "note": "FIXED 2026-12-10: stem diacritics restored from the solution's quotation ('ohun ìní òkú')",
+   "number": 57,
+   "options": {
+    "A": "oro",
+    "B": "ogún",
+    "C": "olá",
+    "D": "ikógun"
+   },
+   "solution": "In Yoruba custom, the property and possessions left behind by a deceased person (\"ohun ìní òkú\") are called \"ogún\" (inheritance/estate, Option B), whereas \"ikógun\" means spoils of war.",
+   "stem": "Ohun ìní òkú ni à ń pè ní"
+  },
+  {
+   "correct": "D",
+   "id": "waec-yor-2024-058",
+   "myschoolQ": 58,
+   "note": "FIXED 2026-12-10: stem 'Äjótàpá' → 'Àjótàpá' from the solution; options B/C diacritics restored",
+   "number": 58,
+   "options": {
+    "A": "gángan",
+    "B": "kẹ́ríkẹrí",
+    "C": "bẹ̀nbẹ́",
+    "D": "bàtá"
+   },
+   "solution": "\"Àjótàpá\" / \"Ìjótàpá\" (the vigorous stamping/kicking dance) is specifically performed to the sharp rhythms of the \"bàtá\" drum (Option D).",
+   "stem": "Àjótàpá ni a máa ń jó"
+  },
+  {
+   "correct": "A",
+   "id": "waec-yor-2024-059",
+   "myschoolQ": 59,
+   "note": "FIXED 2026-12-10: stem diacritics restored; all options diacritics restored (A from the solution's quotation)",
+   "number": 59,
+   "options": {
+    "A": "Igi ewé ìran",
+    "B": "Igi ọparun",
+    "C": "Igi ọpẹ",
+    "D": "Igi ewé àkòkò"
+   },
+   "solution": "In traditional Yoruba mat and basket weaving (\"híhun\"), the stem/stalk of the \"ìran\" plant (\"igi ewé ìran\", Option A) is split into strips and used as a primary weaving material.",
+   "stem": "______ jẹ́ ọ̀kan lára àwọn ohun èlò fún híhun"
+  },
+  {
+   "correct": "A",
+   "flag": "DISPUTED/UNANSWERABLE AS PRINTED: the stem hides the decisive word ('.. lákáayé, Ọ̀ṣìnmọ́lẹ̀' — the name before 'lákáayé' is replaced by '..'), and the epithet 'lákáayé, Ọ̀ṣìnmọ́lẹ̀' is famously Ògún's oríkì line ('Ògún lákáayé, Ọ̀ṣìnmọ́lẹ̀') as well as the keyed Èṣù. Excluded pending a clean source.",
+   "id": "waec-yor-2024-060",
+   "myschoolQ": 60,
+   "note": "FIXED 2026-12-10: stem diacritics restored; options A/B/D diacritics restored; key still flagged — see flag",
+   "number": 60,
+   "options": {
+    "A": "Èṣù",
+    "B": "Ògún",
+    "C": "Obàtálá",
+    "D": "Ọ̀rúnmìlà"
+   },
+   "solution": "Option A (\"Èṣù\") is the keyed answer in this paper's marking scheme, associating the praise epithet \"...lákáayé, Ọṣìnmọlẹ̀\" with Èṣù here (note that in broader Yoruba oral tradition, \"Ògún lákáayé, Ọṣìnmọlẹ̀\" is also widely known in the *oríkì* of Ògún).",
+   "stem": "\".. lákáayé, Ọ̀ṣìnmọ́lẹ̀\", jẹ́ àrà oríkì"
+  }
+ ],
+ "source": "dantopsacademy.com.ng/questions/waec/yoruba/2024 — collected free with no account, verified and fixed 2026-12-10; cross-checked against Myschool (myschool.ng/api/web/v1/classroom/yoruba, WAEC 2024)",
+ "subject": "Yoruba",
+ "subjectSlug": "yoruba",
+ "totalQuestions": 60,
+ "type": "objective",
+ "year": 2024
+}
