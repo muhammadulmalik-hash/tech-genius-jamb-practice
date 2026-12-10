@@ -1,7 +1,7 @@
 import { NextResponse } from "next/server";
 import { prisma } from "@/lib/prisma";
 import { getCurrentUser } from "@/lib/auth";
-import { FREE_VIEW_LIMIT, getPinnedQuestion, recordQuestionView } from "@/lib/examSession";
+import { FREE_VIEW_LIMIT, checkQuestionView, getPinnedQuestion, recordQuestionView } from "@/lib/examSession";
 import { hasActiveSubscription } from "@/lib/subscription";
 import { loadQuestionBank } from "@/lib/questions";
 import { toClientExam } from "@/lib/jamb";
@@ -57,7 +57,34 @@ import { toClientExam } from "@/lib/jamb";
  * separate from the 10-free-ANSWERS paywall (see FREE_ANSWERS
  * in src/lib/jamb): either limit stops a free user, each in
  * its own place.
+ *
+ * Prefetching — GET /api/exam-questions?sessionKey=<key>&index=<n>&prefetch=1:
+ * while the student reads one question, the exam room fetches
+ * the NEXT question's stem in the background (see the prefetch
+ * effect in components/ExamRoom), so moving on never waits on
+ * the network. A prefetch is the same stem through the same
+ * pin — one question only, never the whole exam — and it is
+ * refused exactly like a display fetch when the pin is missing
+ * or the index is outside it. The difference is the budget: a
+ * prefetch only CHECKS it (see checkQuestionView), it never
+ * records a view, so a prefetched question the student never
+ * opens costs nothing — the view is recorded by the display
+ * fetch when the student opens it. A prefetch that finds the
+ * budget spent is refused with the same 402 and no stem, so a
+ * free user can never see an 11th stem by way of a prefetch.
  */
+/** The 402 a free user gets for an 11th distinct question — display fetch or prefetch alike: the subscribe prompt, and no stem. */
+function viewBudgetRefused() {
+  return NextResponse.json(
+    {
+      error: `You have viewed your ${FREE_VIEW_LIMIT} free questions for this test. Subscribe for full usage to see more.`,
+      needsSubscription: true,
+      freeViewLimit: FREE_VIEW_LIMIT,
+    },
+    { status: 402 },
+  );
+}
+
 export async function GET(request: Request) {
   if (!prisma) {
     return NextResponse.json(
@@ -70,6 +97,11 @@ export async function GET(request: Request) {
   const url = new URL(request.url);
   const sessionKey = url.searchParams.get("sessionKey") ?? "";
   const rawIndex = url.searchParams.get("index") ?? "";
+  // A prefetch asks for the next question's stem before the
+  // student opens it (see the header comment). Any value other
+  // than exactly "1" is a display fetch — the budget is
+  // recorded only when the question is actually opened.
+  const isPrefetch = url.searchParams.get("prefetch") === "1";
   // Number("") is 0, so an empty index must be rejected
   // explicitly — it is not index 0.
   const index = rawIndex === "" ? NaN : Number(rawIndex);
@@ -103,25 +135,30 @@ export async function GET(request: Request) {
   // a question already viewed is always allowed, and a
   // subscriber is never checked or recorded — no budget at all.
   // The recording happens before the stem is served, so a
-  // refused fetch never leaks the question it asked for.
+  // refused fetch never leaks the question it asked for. A
+  // prefetch only checks the budget and records nothing: the
+  // view is recorded when the student opens the question.
   if (!(await hasActiveSubscription(user.id))) {
-    const view = await recordQuestionView(user.id, sessionKey, index);
-    if (view === null) {
-      // The pin was there a moment ago and its row is gone now.
-      return NextResponse.json(
-        { error: "That question is not part of this test." },
-        { status: 404 },
-      );
-    }
-    if (!view.allowed) {
-      return NextResponse.json(
-        {
-          error: `You have viewed your ${FREE_VIEW_LIMIT} free questions for this test. Subscribe for full usage to see more.`,
-          needsSubscription: true,
-          freeViewLimit: FREE_VIEW_LIMIT,
-        },
-        { status: 402 },
-      );
+    if (isPrefetch) {
+      const decision = await checkQuestionView(user.id, sessionKey, index);
+      if (decision === null) {
+        // The pin was there a moment ago and its row is gone now.
+        return NextResponse.json(
+          { error: "That question is not part of this test." },
+          { status: 404 },
+        );
+      }
+      if (!decision.allowed) return viewBudgetRefused();
+    } else {
+      const view = await recordQuestionView(user.id, sessionKey, index);
+      if (view === null) {
+        // The pin was there a moment ago and its row is gone now.
+        return NextResponse.json(
+          { error: "That question is not part of this test." },
+          { status: 404 },
+        );
+      }
+      if (!view.allowed) return viewBudgetRefused();
     }
   }
   const bank = await loadQuestionBank(pinned.subject, pinned.batch);

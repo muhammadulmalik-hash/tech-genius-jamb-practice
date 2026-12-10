@@ -6,6 +6,7 @@ const mocks = vi.hoisted(() => ({
   getCurrentUser: vi.fn(),
   getPinnedQuestion: vi.fn(),
   recordQuestionView: vi.fn(),
+  checkQuestionView: vi.fn(),
   hasActiveSubscription: vi.fn(),
 }));
 
@@ -20,6 +21,7 @@ vi.mock("@/lib/auth", () => ({
 vi.mock("@/lib/examSession", () => ({
   getPinnedQuestion: mocks.getPinnedQuestion,
   recordQuestionView: mocks.recordQuestionView,
+  checkQuestionView: mocks.checkQuestionView,
   FREE_VIEW_LIMIT: 10,
 }));
 
@@ -38,6 +40,7 @@ beforeEach(() => {
   mocks.getCurrentUser.mockClear();
   mocks.getPinnedQuestion.mockClear();
   mocks.recordQuestionView.mockClear();
+  mocks.checkQuestionView.mockClear();
   mocks.hasActiveSubscription.mockClear();
   mocks.getCurrentUser.mockResolvedValue({ id: "user-1" });
   mocks.getPinnedQuestion.mockResolvedValue(null);
@@ -45,6 +48,7 @@ beforeEach(() => {
   // uncapped; the budget tests below switch this off.
   mocks.hasActiveSubscription.mockResolvedValue(true);
   mocks.recordQuestionView.mockResolvedValue({ allowed: true, alreadyViewed: false });
+  mocks.checkQuestionView.mockResolvedValue({ allowed: true, alreadyViewed: false });
 });
 
 describe("GET /api/exam-questions", () => {
@@ -230,6 +234,95 @@ describe("GET /api/exam-questions", () => {
     mocks.hasActiveSubscription.mockResolvedValue(false);
     const res = await GET(getRequest("k", "0"));
     expect(res.status).toBe(404);
+    expect(mocks.recordQuestionView).not.toHaveBeenCalled();
+  });
+
+  it("a prefetch serves the stem without recording the view", async () => {
+    const bank = await loadQuestionBank("physics", 1);
+    mocks.hasActiveSubscription.mockResolvedValue(false);
+    mocks.getPinnedQuestion.mockResolvedValue({
+      id: bank[0].id,
+      subject: "physics",
+      batch: 1,
+      mode: "practice",
+      title: "Physics Practice",
+      durationMin: null,
+    });
+    const res = await GET(getRequest("k", "57", "&prefetch=1"));
+    expect(res.status).toBe(200);
+    const data = (await res.json()) as { question: { id: string } };
+    expect(data.question.id).toBe(bank[0].id);
+    // The budget was only checked, never recorded: the view is
+    // recorded by the display fetch when the student opens it.
+    expect(mocks.checkQuestionView).toHaveBeenCalledWith("user-1", "k", 57);
+    expect(mocks.recordQuestionView).not.toHaveBeenCalled();
+  });
+
+  it("a prefetch of an 11th distinct question is refused with 402 and no stem — and nothing is recorded", async () => {
+    const bank = await loadQuestionBank("physics", 1);
+    mocks.hasActiveSubscription.mockResolvedValue(false);
+    mocks.checkQuestionView.mockResolvedValue({ allowed: false, alreadyViewed: false });
+    mocks.getPinnedQuestion.mockResolvedValue({
+      id: bank[0].id,
+      subject: "physics",
+      batch: 1,
+      mode: "practice",
+      title: "Physics Practice",
+      durationMin: null,
+    });
+    const res = await GET(getRequest("k", "42", "&prefetch=1"));
+    expect(res.status).toBe(402);
+    const data = (await res.json()) as {
+      error: string;
+      needsSubscription?: boolean;
+      freeViewLimit?: number;
+    };
+    expect(data.needsSubscription).toBe(true);
+    expect(data.freeViewLimit).toBe(10);
+    expect(JSON.stringify(data)).not.toContain(bank[0].question);
+    expect(mocks.checkQuestionView).toHaveBeenCalledWith("user-1", "k", 42);
+    expect(mocks.recordQuestionView).not.toHaveBeenCalled();
+  });
+
+  it("a prefetch of a question already viewed is served", async () => {
+    const bank = await loadQuestionBank("physics", 1);
+    mocks.hasActiveSubscription.mockResolvedValue(false);
+    mocks.checkQuestionView.mockResolvedValue({ allowed: true, alreadyViewed: true });
+    mocks.getPinnedQuestion.mockResolvedValue({
+      id: bank[0].id,
+      subject: "physics",
+      batch: 1,
+      mode: "practice",
+      title: "Physics Practice",
+      durationMin: null,
+    });
+    const res = await GET(getRequest("k", "57", "&prefetch=1"));
+    expect(res.status).toBe(200);
+    expect(mocks.checkQuestionView).toHaveBeenCalledWith("user-1", "k", 57);
+    expect(mocks.recordQuestionView).not.toHaveBeenCalled();
+  });
+
+  it("a prefetch for a subscriber is served without any budget check", async () => {
+    const bank = await loadQuestionBank("physics", 1);
+    mocks.getPinnedQuestion.mockResolvedValue({
+      id: bank[0].id,
+      subject: "physics",
+      batch: 1,
+      mode: "practice",
+      title: "Physics Practice",
+      durationMin: null,
+    });
+    const res = await GET(getRequest("k", "57", "&prefetch=1"));
+    expect(res.status).toBe(200);
+    expect(mocks.checkQuestionView).not.toHaveBeenCalled();
+    expect(mocks.recordQuestionView).not.toHaveBeenCalled();
+  });
+
+  it("a prefetch checks the budget only after the pin — an unpinned index is a 404, not a 402", async () => {
+    mocks.hasActiveSubscription.mockResolvedValue(false);
+    const res = await GET(getRequest("k", "0", "&prefetch=1"));
+    expect(res.status).toBe(404);
+    expect(mocks.checkQuestionView).not.toHaveBeenCalled();
     expect(mocks.recordQuestionView).not.toHaveBeenCalled();
   });
 });

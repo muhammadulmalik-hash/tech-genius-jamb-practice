@@ -1,6 +1,7 @@
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import {
   addViewedIndex,
+  checkQuestionView,
   checkViewBudget,
   FREE_VIEW_LIMIT,
   getExamPin,
@@ -414,6 +415,54 @@ describe("recordQuestionView — the budget, persisted on the pin", () => {
     mocks.findUnique.mockResolvedValue(storedRow([]));
     expect(await recordQuestionView("user-1", "k", -1)).toBeNull();
     expect(await recordQuestionView("user-1", "k", 1.5)).toBeNull();
+    expect(mocks.update).not.toHaveBeenCalled();
+  });
+});
+
+describe("checkQuestionView — the prefetch check: read-only, never a view", () => {
+  function storedRow(viewedIndices: unknown) {
+    return { viewedIndices };
+  }
+
+  it("allows a new question while the budget lasts and writes nothing", async () => {
+    mocks.findUnique.mockResolvedValue(storedRow([0, 1, 2]));
+    const decision = await checkQuestionView("user-1", "k", 57);
+    expect(decision).toEqual({ allowed: true, alreadyViewed: false });
+    expect(mocks.findUnique).toHaveBeenCalledWith({
+      where: { userId_sessionKey: { userId: "user-1", sessionKey: "k" } },
+      select: { viewedIndices: true },
+    });
+    expect(mocks.update).not.toHaveBeenCalled();
+  });
+
+  it("refuses an 11th distinct question and writes nothing", async () => {
+    mocks.findUnique.mockResolvedValue(storedRow([0, 1, 2, 3, 4, 5, 6, 7, 8, 9]));
+    expect(await checkQuestionView("user-1", "k", 42)).toEqual({
+      allowed: false,
+      alreadyViewed: false,
+    });
+    expect(mocks.update).not.toHaveBeenCalled();
+  });
+
+  it("always allows a re-open and writes nothing", async () => {
+    mocks.findUnique.mockResolvedValue(storedRow([0, 1, 2, 3, 4, 5, 6, 7, 8, 9]));
+    expect(await checkQuestionView("user-1", "k", 9)).toEqual({
+      allowed: true,
+      alreadyViewed: true,
+    });
+    expect(mocks.update).not.toHaveBeenCalled();
+  });
+
+  it("returns null when there is no pin for the test", async () => {
+    mocks.findUnique.mockResolvedValue(null);
+    expect(await checkQuestionView("user-1", "k", 0)).toBeNull();
+    expect(mocks.update).not.toHaveBeenCalled();
+  });
+
+  it("returns null for a bad index and never writes", async () => {
+    mocks.findUnique.mockResolvedValue(storedRow([]));
+    expect(await checkQuestionView("user-1", "k", -1)).toBeNull();
+    expect(await checkQuestionView("user-1", "k", 1.5)).toBeNull();
     expect(mocks.update).not.toHaveBeenCalled();
   });
 });

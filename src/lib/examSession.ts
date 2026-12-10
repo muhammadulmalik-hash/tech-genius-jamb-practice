@@ -109,6 +109,43 @@ export function addViewedIndex(viewed: number[], index: number): number[] {
 }
 
 /**
+ * The budget decision for opening one question, WITHOUT
+ * recording anything — for a prefetch (see
+ * GET /api/exam-questions with prefetch=1). A prefetch asks
+ * for the stem of the next question before the student opens
+ * it, so the next question is already there when they move
+ * on; the budget counts questions actually opened, so the
+ * prefetch only checks whether the view WOULD be allowed. The
+ * view is recorded by the display fetch when the student
+ * opens the question. Returns null when there is no pin for
+ * this test. Read-only: the row is never written, so a
+ * prefetch can never spend a view on a question the student
+ * never opens — and a prefetch that finds the budget spent
+ * is refused without serving the stem.
+ */
+export async function checkQuestionView(
+  userId: string,
+  sessionKey: string,
+  index: number,
+): Promise<ViewBudgetDecision | null> {
+  if (!prisma) return null;
+  if (!Number.isInteger(index) || index < 0) return null;
+  const db = prisma;
+  // One retry when the connection died (see ./dbRetry), exactly
+  // like the pin read above: a prefetch is the read a flaky
+  // free-tier connection most often kills, and a failed
+  // prefetch only falls back to fetching on display.
+  return withDbRetry(async () => {
+    const row = await db.examSession.findUnique({
+      where: { userId_sessionKey: { userId, sessionKey } },
+      select: { viewedIndices: true },
+    });
+    if (!row) return null;
+    return checkViewBudget(parseViewedIndices(row.viewedIndices), index);
+  });
+}
+
+/**
  * Record that this student opened one question of this test,
  * and say whether the view budget allows it — for a student
  * WITHOUT an active subscription (subscribers never call this:
