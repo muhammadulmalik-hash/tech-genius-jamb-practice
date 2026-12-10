@@ -1,0 +1,707 @@
+{
+ "paper": "WAEC Physics 2016 Objective",
+ "subject": "Physics",
+ "subjectSlug": "physics",
+ "year": 2016,
+ "type": "objective",
+ "diet": "single-paper-per-year (StudentFirst serves one paper per year; May/June and GCE not split)",
+ "source": "myschool.ng/classroom/physics?exam_type=waec (2016 block, Myschool Q1408–Q1454) — verified and fixed 2026-12-10",
+ "collected": "2026-12-10",
+ "collectedBy": "Myschool bulk fetch (no account)",
+ "totalQuestions": 46,
+ "collectedSoFar": 46,
+ "optionsObserved": 4,
+ "purpose": "bank",
+ "note": "SHORT PAPER — 46 of 50 questions: Myschool carries only 47 objective questions labelled WAEC 2016 for Physics (Myschool Q1408–Q1454); one was an exact duplicate (Myschool Q1444, removed), leaving 46 in this file; the real paper has 50, so this file is 4 questions short (3 not on Myschool + 1 duplicate). Adopted into the WAEC bank 2026-12-10 after verification and fixes. Myschool shows FOUR options (A–D) while real WAEC papers have five; this paper is a 4-option version. Myschool shows the correct option letter only — no worked solutions, so questions carry no solution field. No topic is shown on Myschool, so questions carry no topic field. Fixes: Q12/Q13 notes reassigned to the questions they belong to, Q18 garbled stem wording fixed, Q46 option (c) typo fixed. One question remains flagged (Q8, garbled stem with the question itself not stated) and is excluded from the served set. Q25's Myschool-attached figure (a mirror with 'JEL') does not relate to the question and was not attached; its answer was verified by subject knowledge. Diagrams downloaded and localised in figures/ for Q3, Q7, Q11, Q17, Q29 and Q38.",
+ "questions": [
+  {
+   "id": "waec-phy-2016-001",
+   "number": 1,
+   "myschoolQ": 1408,
+   "stem": "The dimensions of momentum are",
+   "options": {
+    "a": "MLT",
+    "b": "ML⁻¹T⁻¹",
+    "c": "MLT⁻¹",
+    "d": "ML⁻¹T"
+   },
+   "correct": "c"
+  },
+  {
+   "id": "waec-phy-2016-002",
+   "number": 2,
+   "myschoolQ": 1409,
+   "stem": "A student measures the volume of a liquid using a measuring cylinder. What else needs to be measured by the student in order to determine the density of the liquid?",
+   "options": {
+    "a": "depth of the liquid in the cylinder",
+    "b": "mass of the cylinder",
+    "c": "mass of the liquid",
+    "d": "tempersture of the liquid"
+   },
+   "correct": "c",
+   "note": "Option d spells 'tempersture' (sic); recorded verbatim."
+  },
+  {
+   "id": "waec-phy-2016-003",
+   "number": 3,
+   "myschoolQ": 1410,
+   "stem": "The diagram given, represents the graph of stress against strain for an elastic wire. The point Q on the graph is the",
+   "options": {
+    "a": "elastic linit",
+    "b": "breaking point",
+    "c": "yield point",
+    "d": "proportional limit"
+   },
+   "correct": "b",
+   "hasDiagram": true,
+   "diagramNote": "Diagram: stress–strain graph; point Q is at the end of the curve (fracture). Figure saved locally.",
+   "note": "Answer (b) verified from the diagram: Q is the last point on the curve, the breaking point. Option a spells 'elastic linit' (sic); recorded verbatim.",
+   "image": "/images/waec/physics/2016/waec-2016-phy-obj-03.jpg"
+  },
+  {
+   "id": "waec-phy-2016-004",
+   "number": 4,
+   "myschoolQ": 1411,
+   "stem": "A ball is dropped from the top of a tower. Due to air resistance,it reaches terminal velocity. Which of the following statement(s) about its motion is/are correct? i. The acceleration of the ball is zero. ii. The net force on the ball is zero. iii. The velocity of the ball increases.",
+   "options": {
+    "a": "i only",
+    "b": "i and ii only",
+    "c": "ii and iii only",
+    "d": "i, ii and iii"
+   },
+   "correct": "b"
+  },
+  {
+   "id": "waec-phy-2016-005",
+   "number": 5,
+   "myschoolQ": 1412,
+   "stem": "Which of the following substances lowers the surface tension of water?",
+   "options": {
+    "a": "metal",
+    "b": "sand",
+    "c": "detergent",
+    "d": "paper"
+   },
+   "correct": "c"
+  },
+  {
+   "id": "waec-phy-2016-006",
+   "number": 6,
+   "myschoolQ": 1413,
+   "stem": "An object of volume 400cm³ and 2.5gcm⁻³ is suspended from a spring balance with half its volume immersed in water. Determine the reading on the spring balance. (Density of water = 1gcm⁻³)",
+   "options": {
+    "a": "1200g",
+    "b": "1000g",
+    "c": "800g",
+    "d": "400g"
+   },
+   "correct": "c"
+  },
+  {
+   "id": "waec-phy-2016-007",
+   "number": 7,
+   "myschoolQ": 1414,
+   "stem": "The diagram given illustrates a force-distance graph for the motion of a wooden block. Determine the work done on the block when moved through a distance of 5m.",
+   "options": {
+    "a": "4J",
+    "b": "15J",
+    "c": "5J",
+    "d": "100J"
+   },
+   "correct": "d",
+   "hasDiagram": true,
+   "diagramNote": "Diagram: force–distance graph; force is about 20 N, constant from 0 to 5 m. Figure saved locally.",
+   "image": "/images/waec/physics/2016/waec-2016-phy-obj-07.png",
+   "note": "Answer (d) verified from the diagram: work = area under the graph = 20 N x 5 m = 100 J."
+  },
+  {
+   "id": "waec-phy-2016-008",
+   "number": 8,
+   "myschoolQ": 1415,
+   "stem": "The two person of a body undergoing a uniformly accelerated motion are (10s, 10ms⁻¹) and (30s, 50ms⁻¹). On the velocity-time graph pf the body.",
+   "options": {
+    "a": "0.5ms⁻²",
+    "b": "2.0ms⁻²",
+    "c": "10.0ms⁻²",
+    "d": "40.0ms⁻²"
+   },
+   "correct": "b",
+   "note": "Stem refers to a diagram/figure/graph but no image is attached on Myschool; the question cannot be fully verified without it. Stem as shown is garbled ('The two person of a body...', 'pf the body') and the question itself is not stated; recorded verbatim — the marked answer 2.0 ms⁻² is the acceleration from the two points.",
+   "flag": "STEM_GARBLED: stem is garbled ('The two person of a body...', 'pf the body') and the question itself is not stated; the marked answer 2.0 ms⁻² is the acceleration from the two points, but the question as worded cannot be served."
+  },
+  {
+   "id": "waec-phy-2016-009",
+   "number": 9,
+   "myschoolQ": 1416,
+   "stem": "At a birthday party, the celebrant pops a corked fruit wine. If the cork shoots out of the bottle at an angle of 40ᵒ to the horizontal and travels a horizontal distance of 4.50m in 1.25s. Calculate the initial speed of the cork.",
+   "options": {
+    "a": "4.2ms⁻¹",
+    "b": "4.7ms⁻¹",
+    "c": "5.6ms⁻¹",
+    "d": "7.1ms⁻¹"
+   },
+   "correct": "b"
+  },
+  {
+   "id": "waec-phy-2016-010",
+   "number": 10,
+   "myschoolQ": 1417,
+   "stem": "A uniform metre rule is balanced on a fulcrum placed at the 35cm mark by suspending a mass of 120g at the 10cm mark. Calculate the mass of the metre rule.",
+   "options": {
+    "a": "60g",
+    "b": "80g",
+    "c": "120g",
+    "d": "200g"
+   },
+   "correct": "d"
+  },
+  {
+   "id": "waec-phy-2016-011",
+   "number": 11,
+   "myschoolQ": 1418,
+   "stem": "A plank is placed along the path on which a wheel barrow containing sand is pushed at a construction site to prevent it from sticking as illustrated in the diagram given. The large area of the plank prevents the wheel barrow from getting stuck by",
+   "options": {
+    "a": "increasing the reaction on the ground",
+    "b": "increasing the pressure on the ground",
+    "c": "decreasing the pressure on the ground",
+    "d": "decreasing the weight on the ground"
+   },
+   "correct": "c",
+   "hasDiagram": true,
+   "diagramNote": "Diagram: wheelbarrow on a plank over soft ground. Figure saved locally.",
+   "image": "/images/waec/physics/2016/waec-2016-phy-obj-11.jpg",
+   "note": "Answer (c) verified from the diagram: the plank spreads the load over a large area, decreasing the pressure on the ground."
+  },
+  {
+   "id": "waec-phy-2016-012",
+   "number": 12,
+   "myschoolQ": 1419,
+   "stem": "When a body is thrown vertically upwards, its velocity at the maximum height is",
+   "options": {
+    "a": "maximium",
+    "b": "zero",
+    "c": "double its initial value",
+    "d": "half its initial value"
+   },
+   "correct": "b",
+   "note": "Option a spells 'maximium' (sic); recorded verbatim."
+  },
+  {
+   "id": "waec-phy-2016-013",
+   "number": 13,
+   "myschoolQ": 1420,
+   "stem": "Resonance occurs when one vibrating object causes a second object to vibrate at its own natural",
+   "options": {
+    "a": "amplitude",
+    "b": "speed",
+    "c": "frequency",
+    "d": "intensity"
+   },
+   "correct": "c",
+   "note": "FIXED 2026-12-10: the cross-check copy attached the 'maximium' note to this question; it belongs to Q12. This stem as shown ends 'at its own natural' (truncated); the options complete it. Recorded verbatim."
+  },
+  {
+   "id": "waec-phy-2016-014",
+   "number": 14,
+   "myschoolQ": 1421,
+   "stem": "The mouth piece of a telephone handset converts",
+   "options": {
+    "a": "electrical energy to sound energy",
+    "b": "sound energy to electrical energy",
+    "c": "sound energy to radiowave",
+    "d": "radiowave to sound energy"
+   },
+   "correct": "b"
+  },
+  {
+   "id": "waec-phy-2016-015",
+   "number": 15,
+   "myschoolQ": 1422,
+   "stem": "In the clinical thermometer, the function of the kink is to i. Prevent the back flow of mercury after use. ii. Ensure the back flow of mercury after use. iii. Maintain the thermometric property of mercury. iv. Allow the temperature attained to be read.",
+   "options": {
+    "a": "i only",
+    "b": "i and ii only",
+    "c": "i and iv only",
+    "d": "iii and iv only"
+   },
+   "correct": "c"
+  },
+  {
+   "id": "waec-phy-2016-016",
+   "number": 16,
+   "myschoolQ": 1423,
+   "stem": "Which of the following statements correctly defines the boiling point of a liquid? The temperature at which the",
+   "options": {
+    "a": "saturated vapour pressure equals the atmospheric pressure",
+    "b": "molecules leaves the liquid at a rate equal to the rate at which they return",
+    "c": "molecules leave the liquid at a rate higher than that at which they return",
+    "d": "molecules leave the liquid at a rate lower than the rate at which they return"
+   },
+   "correct": "a"
+  },
+  {
+   "id": "waec-phy-2016-017",
+   "number": 17,
+   "myschoolQ": 1424,
+   "stem": "The diagram given is used to determine the",
+   "options": {
+    "a": "boiling point of water",
+    "b": "atmospheric pressure",
+    "c": "upper fixed point of a thermometer",
+    "d": "amount of water in the atmosphere"
+   },
+   "correct": "c",
+   "hasDiagram": true,
+   "diagramNote": "Diagram: steam-point apparatus — thermometer in a flask of boiling water with a steam outlet. Figure saved locally.",
+   "image": "/images/waec/physics/2016/waec-2016-phy-obj-17.png",
+   "note": "Answer (c) verified from the diagram: the apparatus determines the upper fixed point (steam point) of a thermometer."
+  },
+  {
+   "id": "waec-phy-2016-018",
+   "number": 18,
+   "myschoolQ": 1425,
+   "stem": "An aluminium rod of length 1.8m at 10°C is heated to produce a difference in length of 0.007m. Calculate the temperature to which it is heated. (Linear expansivity of aluminium = 2.3 x 10⁻⁵K⁻¹",
+   "options": {
+    "a": "155ᵒC",
+    "b": "160ᵒC",
+    "c": "169ᵒC",
+    "d": "179ᵒC"
+   },
+   "correct": "d",
+   "note": "FIXED 2026-12-10: garbled 'heated to proceed produce' -> 'heated to produce'; meaning unchanged. Answer (d) verified: ΔT = 0.007 / (2.3 x 10⁻⁵ x 1.8) = 169 K, so T = 10 + 169 = 179 °C."
+  },
+  {
+   "id": "waec-phy-2016-019",
+   "number": 19,
+   "myschoolQ": 1426,
+   "stem": "A mercury-in-glass thermometer read 4cm at ice point and 29cm at steam point. Calculate the temperature when the mercury level is at 9cm",
+   "options": {
+    "a": "13ᵒC",
+    "b": "20ᵒC",
+    "c": "33ᵒC",
+    "d": "38ᵒC"
+   },
+   "correct": "b"
+  },
+  {
+   "id": "waec-phy-2016-020",
+   "number": 20,
+   "myschoolQ": 1427,
+   "stem": "The continuous stirring in the method of mixtures to determine the specific thermal capacity of a substance ensures",
+   "options": {
+    "a": "continuous dissipation of heat to the room",
+    "b": "uniform distribution of thermal energy to all parts of the mixture",
+    "c": "that the thermal energy is confined to the mixture",
+    "d": "that there is rapid heat exchange"
+   },
+   "correct": "b"
+  },
+  {
+   "id": "waec-phy-2016-021",
+   "number": 21,
+   "myschoolQ": 1428,
+   "stem": "Which of the following statements is correct about the effect of dissolved salt on the freezing point of water?",
+   "options": {
+    "a": "the freezing point is lowered",
+    "b": "the freezing point is increased",
+    "c": "there is no change in the freezing point",
+    "d": "the change in the freezing point depends on the temperature of the surrounding"
+   },
+   "correct": "a"
+  },
+  {
+   "id": "waec-phy-2016-022",
+   "number": 22,
+   "myschoolQ": 1429,
+   "stem": "A pressurized perfume bottle is left on the window pane of a room. What happens to he gas molecules of the perfume on a sunny day? They",
+   "options": {
+    "a": "expand",
+    "b": "collide less often",
+    "c": "move more rapidly",
+    "d": "contract"
+   },
+   "correct": "c"
+  },
+  {
+   "id": "waec-phy-2016-023",
+   "number": 23,
+   "myschoolQ": 1430,
+   "stem": "Given that v, f and λ are the velocity, frequency and wavelength of a wave respectively. Which of the following equations is correct?",
+   "options": {
+    "a": "v = f²λ",
+    "b": "f = v/λ",
+    "c": "f = v/λ²",
+    "d": "λ = f/v²"
+   },
+   "correct": "b"
+  },
+  {
+   "id": "waec-phy-2016-024",
+   "number": 24,
+   "myschoolQ": 1431,
+   "stem": "The distance between two successive trough of a wave is 0.4m. If the frequency of the source is 825Hz, Calculate the speed of the wave",
+   "options": {
+    "a": "165.0 ms⁻¹",
+    "b": "330.0ms⁻¹",
+    "c": "41.5ms⁻¹",
+    "d": "85.0ms⁻¹"
+   },
+   "correct": "b"
+  },
+  {
+   "id": "waec-phy-2016-025",
+   "number": 25,
+   "myschoolQ": 1432,
+   "stem": "X-rays and infrared rays are both electromagnetic. Which common property do the waves have? Both waves",
+   "options": {
+    "a": "are longitudinal",
+    "b": "have same frequency",
+    "c": "have the same wavelength",
+    "d": "travel at the same speed in a vacuum"
+   },
+   "correct": "d",
+   "note": "The figure attached on Myschool for this question (a mirror with 'JEL') does not relate to this question and was not attached; the answer (d) was verified by subject knowledge (all electromagnetic waves travel at the same speed in a vacuum)."
+  },
+  {
+   "id": "waec-phy-2016-026",
+   "number": 26,
+   "myschoolQ": 1433,
+   "stem": "The image formed by a concave mirror is real, inverted and magnified, when object is placed",
+   "options": {
+    "a": "at the focus",
+    "b": "at the centre of curvature",
+    "c": "beyond the centre of curvature",
+    "d": "between the centre of curvature and the focus"
+   },
+   "correct": "d"
+  },
+  {
+   "id": "waec-phy-2016-027",
+   "number": 27,
+   "myschoolQ": 1434,
+   "stem": "Total internal reflection. i. is a phenomenon of refraction of light. ii. occurs when light rays travel into a denser medium. iii. occurs when the critical angle is just exceeded. iv. is a phenomenon of reflection of light. Which of the statements above are correct?",
+   "options": {
+    "a": "i and ii only",
+    "b": "i and iii only",
+    "c": "i, ii and iii only",
+    "d": "i, iii and iv only"
+   },
+   "correct": "b"
+  },
+  {
+   "id": "waec-phy-2016-028",
+   "number": 28,
+   "myschoolQ": 1435,
+   "stem": "Complementary colours are those which",
+   "options": {
+    "a": "have the same refractive index",
+    "b": "have the same wavelength",
+    "c": "add-up to produce black light",
+    "d": "add-up to produce white light"
+   },
+   "correct": "d"
+  },
+  {
+   "id": "waec-phy-2016-029",
+   "number": 29,
+   "myschoolQ": 1436,
+   "stem": "The diagram given illustrates the waveform of a note produced by vibrations in an air column of length L. If the speed of sound in air is V, derive an expression for the frequency of the notes",
+   "options": {
+    "a": "V/L",
+    "b": "5VL/(2)",
+    "c": "5L/(4V)",
+    "d": "5V/(4L)"
+   },
+   "correct": "d",
+   "hasDiagram": true,
+   "diagramNote": "Diagram: stationary waveform in an air column of length L; L contains 5 quarter-wavelengths. Figure saved locally.",
+   "image": "/images/waec/physics/2016/waec-2016-phy-obj-29.jpg",
+   "note": "Answer (d) verified from the diagram: L = 5λ/4, so λ = 4L/5 and f = V/λ = 5V/(4L)."
+  },
+  {
+   "id": "waec-phy-2016-030",
+   "number": 30,
+   "myschoolQ": 1437,
+   "stem": "The pair of musical instruments that works on the vibration of air in pipes is",
+   "options": {
+    "a": "piano and the organ",
+    "b": "guitar and the flute",
+    "c": "trumpet and the violin",
+    "d": "flute and the trumpet"
+   },
+   "correct": "d"
+  },
+  {
+   "id": "waec-phy-2016-031",
+   "number": 31,
+   "myschoolQ": 1438,
+   "stem": "An astronomical telescope has objectives and eye-piece lenses of focal length 3.5m and 5cm respectively. Determine the magnifying power of the telescope when in normal adjustment",
+   "options": {
+    "a": "70.0",
+    "b": "17.5",
+    "c": "7.0",
+    "d": "0.7"
+   },
+   "correct": "a"
+  },
+  {
+   "id": "waec-phy-2016-032",
+   "number": 32,
+   "myschoolQ": 1439,
+   "stem": "An aluminium cable of diameter 4 x 10⁻³m and resistivity 3.0 x 10⁻⁸ωm has a resistance of 21Ω. Calculate the length of the cable. (π = 3.14)",
+   "options": {
+    "a": "8.0 x 10²m",
+    "b": "8.8 x 10³m",
+    "c": "8.0 x 10⁴m",
+    "d": "8.8 x 10⁴m"
+   },
+   "correct": "b"
+  },
+  {
+   "id": "waec-phy-2016-033",
+   "number": 33,
+   "myschoolQ": 1440,
+   "stem": "The electricity meters in houses measure energy unit consumed in",
+   "options": {
+    "a": "kilowatt-hour",
+    "b": "volt",
+    "c": "ampere",
+    "d": "coulomb"
+   },
+   "correct": "a"
+  },
+  {
+   "id": "waec-phy-2016-034",
+   "number": 34,
+   "myschoolQ": 1441,
+   "stem": "A man and his friend have masses 70kg and 60kg respectively. If they are seated 1.0m apart, calculate the gravitational force of attraction between them. (G = 6.67 x 10⁻¹¹ Nm² kg⁻²)",
+   "options": {
+    "a": "1.59 x 10⁻¹⁴ N",
+    "b": "2.80 x 10⁻⁷ N",
+    "c": "1.30 x 10⁻² N",
+    "d": "6.30 x 10¹³ N"
+   },
+   "correct": "b"
+  },
+  {
+   "id": "waec-phy-2016-035",
+   "number": 35,
+   "myschoolQ": 1442,
+   "stem": "The p.d across a parallel-plate capacitor is 10³V. If the distance between the two plates is 10cm. Calculate the magnitude of the electric field strength between the plates.",
+   "options": {
+    "a": "1.0 x 10⁴Vm⁻¹",
+    "b": "1.0 x 10⁵Vm⁻¹",
+    "c": "1.5 x 10⁵Vm⁻¹",
+    "d": "2.0 x 10⁵Vm⁻¹"
+   },
+   "correct": "a"
+  },
+  {
+   "id": "waec-phy-2016-036",
+   "number": 36,
+   "myschoolQ": 1443,
+   "stem": "Two different materials, rubbed against each other acquired opposite charges when separated. This is an example of charging by",
+   "options": {
+    "a": "induction",
+    "b": "friction",
+    "c": "conduction",
+    "d": "convection"
+   },
+   "correct": "b"
+  },
+  {
+   "id": "waec-phy-2016-037",
+   "number": 37,
+   "myschoolQ": 1445,
+   "stem": "Which of the following factors does not affect the e.m.f of a primary cell? Its",
+   "options": {
+    "a": "size",
+    "b": "internal resistance",
+    "c": "operating temperature",
+    "d": "duration of usage"
+   },
+   "correct": "a"
+  },
+  {
+   "id": "waec-phy-2016-038",
+   "number": 38,
+   "myschoolQ": 1446,
+   "stem": "Two magnets are used to magnetize a soft iron bar PQ as illustrated in the diagram given. The correct polarity at P and Q respectively",
+   "options": {
+    "a": "S and N",
+    "b": "N and N",
+    "c": "S and S",
+    "d": "N and S"
+   },
+   "correct": "b",
+   "hasDiagram": true,
+   "diagramNote": "Diagram: two bar magnets stroking a soft-iron bar PQ outwards from the middle, S poles to the bar. Figure saved locally.",
+   "image": "/images/waec/physics/2016/waec-2016-phy-obj-38.jpg",
+   "note": "Answer (b) verified from the diagram: both magnets stroke outwards with their S poles on the bar, so each end becomes N (consequent pole at the middle)."
+  },
+  {
+   "id": "waec-phy-2016-039",
+   "number": 39,
+   "myschoolQ": 1447,
+   "stem": "In storing magnets, keepers are used to",
+   "options": {
+    "a": "reduced self-demagnetization",
+    "b": "cancel the effect of the earth's magnetic field",
+    "c": "protect the magnet from stray electric field",
+    "d": "increase the strangth of the magnets"
+   },
+   "correct": "a",
+   "note": "Option d spells 'strangth' (sic); recorded verbatim."
+  },
+  {
+   "id": "waec-phy-2016-040",
+   "number": 40,
+   "myschoolQ": 1448,
+   "stem": "A 10μC charge moves with a velocity of 1.0 x 10⁵ ms⁻¹ at right angle to a uniform magnetic field of flux density 5.0 x 10⁻⁴T. Calculate the force on the charge",
+   "options": {
+    "a": "5.0 x 10⁻⁵N",
+    "b": "5.0 x 10⁻⁴N",
+    "c": "5.0 x 10⁵N",
+    "d": "5.0 x 10⁶N"
+   },
+   "correct": "b"
+  },
+  {
+   "id": "waec-phy-2016-041",
+   "number": 41,
+   "myschoolQ": 1449,
+   "stem": "Which of the following statements is not correct about steel and soft iron?",
+   "options": {
+    "a": "steel is more magnetized than soft iron",
+    "b": "permanent magnets are usually made of steel",
+    "c": "soft iron is more readily magnetized than steel",
+    "d": "soft iron more readily loses its magnetism than steel"
+   },
+   "correct": "a"
+  },
+  {
+   "id": "waec-phy-2016-042",
+   "number": 42,
+   "myschoolQ": 1450,
+   "stem": "What determines the polarity at the ends of an electromagnet? The",
+   "options": {
+    "a": "magnitude of the current passing through the wire",
+    "b": "material of the core of the magnet",
+    "c": "material of the coil",
+    "d": "direction of current in the wire"
+   },
+   "correct": "d"
+  },
+  {
+   "id": "waec-phy-2016-043",
+   "number": 43,
+   "myschoolQ": 1451,
+   "stem": "How many beta particle(s) are emitted in the radioactive decay of ¹⁹⁸₇₉Au ← ¹⁹⁸₈₀Hg?",
+   "options": {
+    "a": "1",
+    "b": "2",
+    "c": "3",
+    "d": "5"
+   },
+   "correct": "a",
+   "note": "Stem arrow as shown ('¹⁹⁸₇₉Au ← ¹⁹⁸₈₀Hg') appears reversed; recorded verbatim."
+  },
+  {
+   "id": "waec-phy-2016-044",
+   "number": 44,
+   "myschoolQ": 1452,
+   "stem": "The phenomenon by which two light atomic nuclear combine to form a heavy nuclide with the release of energy is known as",
+   "options": {
+    "a": "radioactivity",
+    "b": "nuclear fusion",
+    "c": "nuclear fission",
+    "d": "chain reaction"
+   },
+   "correct": "b"
+  },
+  {
+   "id": "waec-phy-2016-045",
+   "number": 45,
+   "myschoolQ": 1453,
+   "stem": "In a p-type semiconductor, the?",
+   "options": {
+    "a": "number of holes are equal to the number of electrons",
+    "b": "electrical resistivity increases",
+    "c": "electrons are the majority charge carriers",
+    "d": "holes are the majority charge carriers"
+   },
+   "correct": "d"
+  },
+  {
+   "id": "waec-phy-2016-046",
+   "number": 46,
+   "myschoolQ": 1454,
+   "stem": "Let Δx be the uncertainty in the measurements of position and Δp the uncertainty in measurement of momentum. The uncertainty principle relation is given as",
+   "options": {
+    "a": "Δx . Δp = h",
+    "b": "Δx . Δp ≤ = h",
+    "c": "Δx . Δp ≥ h",
+    "d": "Δx . Δp > h"
+   },
+   "correct": "c",
+   "note": "FIXED 2026-12-10: option c 'Δx . Δp ≥ = h' -> 'Δx . Δp ≥ h' (stray '='); the ≥ form is the intended answer. Recorded verbatim otherwise."
+  }
+ ],
+ "qualityFlags": {
+  "fixed": [
+   "waec-phy-2016-012",
+   "waec-phy-2016-013",
+   "waec-phy-2016-018",
+   "waec-phy-2016-046"
+  ],
+  "flagged": [
+   "waec-phy-2016-008"
+  ],
+  "notes": [
+   "waec-phy-2016-002",
+   "waec-phy-2016-003",
+   "waec-phy-2016-007",
+   "waec-phy-2016-008",
+   "waec-phy-2016-011",
+   "waec-phy-2016-012",
+   "waec-phy-2016-013",
+   "waec-phy-2016-017",
+   "waec-phy-2016-018",
+   "waec-phy-2016-025",
+   "waec-phy-2016-029",
+   "waec-phy-2016-038",
+   "waec-phy-2016-039",
+   "waec-phy-2016-043",
+   "waec-phy-2016-046"
+  ],
+  "diagramsSaved": [
+   "/images/waec/physics/2016/waec-2016-phy-obj-03.jpg",
+   "/images/waec/physics/2016/waec-2016-phy-obj-07.png",
+   "/images/waec/physics/2016/waec-2016-phy-obj-11.jpg",
+   "/images/waec/physics/2016/waec-2016-phy-obj-17.png",
+   "/images/waec/physics/2016/waec-2016-phy-obj-29.jpg",
+   "/images/waec/physics/2016/waec-2016-phy-obj-38.jpg"
+  ],
+  "diagramsNotDownloaded": [],
+  "excludedNonObjective": [
+   "Myschool Q1580",
+   "Myschool Q1581",
+   "Myschool Q1582",
+   "Myschool Q1583",
+   "Myschool Q1584",
+   "Myschool Q1585",
+   "Myschool Q1586",
+   "Myschool Q1587",
+   "Myschool Q1588",
+   "Myschool Q1589",
+   "Myschool Q1590",
+   "Myschool Q1591",
+   "Myschool Q2005",
+   "Myschool Q2006",
+   "Myschool Q2007"
+  ],
+  "duplicates": [
+   "Myschool Q1444"
+  ]
+ }
+}

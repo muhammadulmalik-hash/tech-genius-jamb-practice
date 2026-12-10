@@ -1,0 +1,754 @@
+{
+ "paper": "WAEC Physics 2021 Objective",
+ "subject": "Physics",
+ "subjectSlug": "physics",
+ "year": 2021,
+ "type": "objective",
+ "diet": "single-paper-per-year (StudentFirst serves one paper per year; May/June and GCE not split)",
+ "source": "myschool.ng/classroom/physics?exam_type=waec (2021 block, Myschool Q2061–Q2110) — verified and fixed 2026-12-10; Q11/Q18/Q27/Q30/Q40/Q43/Q44/Q47 cross-checked against the 9japastquestions reproduction of the WAEC 2021 paper (9japastquestions.com/questions/waec/physics/2021-objective)",
+ "collected": "2026-12-10",
+ "collectedBy": "Myschool bulk fetch (no account)",
+ "totalQuestions": 50,
+ "collectedSoFar": 50,
+ "optionsObserved": 4,
+ "purpose": "bank",
+ "note": "Adopted into the WAEC bank 2026-12-10 after verification and fixes. Myschool shows FOUR options (A–D) while real WAEC papers have five; this paper is a 4-option version. Myschool shows the correct option letter only — no worked solutions, so questions carry no solution field; notes record the verification working. No topic is shown on Myschool, so questions carry no topic field. Diagrams downloaded and localised in figures/ (Q10, Q17, Q22, Q25, Q26, Q31); all six diagram answers verified from the figures. Fixes: Q10 stem completed from figure; Q11 option (d) restored, Q14 option (b) tidied, Q30 stem restored, Q41 bracket closed, Q44 option (b) completed (all from the 9japastquestions reproduction); Q43's missing 4th option restored from 9japastquestions (corroborated by gauthmath). Q24 option (c) and Q40 stem kept verbatim — the real wording is not proven. One question remains flagged and is excluded from the served set: Q18 (Myschool marks (a), 9japastquestions marks (d); the real key should settle it).",
+ "questions": [
+  {
+   "id": "waec-phy-2021-001",
+   "number": 1,
+   "myschoolQ": 2061,
+   "stem": "Which of the following quantities is not an example of force?",
+   "options": {
+    "a": "Mass",
+    "b": "Tension",
+    "c": "Weight",
+    "d": "Friction"
+   },
+   "correct": "a"
+  },
+  {
+   "id": "waec-phy-2021-002",
+   "number": 2,
+   "myschoolQ": 2062,
+   "stem": "The reason for laminating the soft iron core of a transformer is to?",
+   "options": {
+    "a": "reduce eddy current.",
+    "b": "reduce magnetic flux.",
+    "c": "increase the magnetic flux.",
+    "d": "reduce its efficiency."
+   },
+   "correct": "a"
+  },
+  {
+   "id": "waec-phy-2021-003",
+   "number": 3,
+   "myschoolQ": 2063,
+   "stem": "Formation of hydrogen bubbles at the copper plate of a primary cell is called?",
+   "options": {
+    "a": "polarization.",
+    "b": "back e.m.f.",
+    "c": "electrolysis.",
+    "d": "local action."
+   },
+   "correct": "a"
+  },
+  {
+   "id": "waec-phy-2021-004",
+   "number": 4,
+   "myschoolQ": 2064,
+   "stem": "Which of the following factors does not affect the rate of evaporation of a liquid?",
+   "options": {
+    "a": "temperature",
+    "b": "volume",
+    "c": "wind",
+    "d": "surface area"
+   },
+   "correct": "b"
+  },
+  {
+   "id": "waec-phy-2021-005",
+   "number": 5,
+   "myschoolQ": 2065,
+   "stem": "Opening in the eye through which light passes to the retina is called the?",
+   "options": {
+    "a": "pupil",
+    "b": "cornea.",
+    "c": "iris",
+    "d": "optic nerve."
+   },
+   "correct": "a"
+  },
+  {
+   "id": "waec-phy-2021-006",
+   "number": 6,
+   "myschoolQ": 2066,
+   "stem": "A heat sensitive resistor made of a semiconductor is called?",
+   "options": {
+    "a": "thermometer.",
+    "b": "thermostat.",
+    "c": "thermistor",
+    "d": "thermopile."
+   },
+   "correct": "c"
+  },
+  {
+   "id": "waec-phy-2021-007",
+   "number": 7,
+   "myschoolQ": 2067,
+   "stem": "Electric motor primarily converts?",
+   "options": {
+    "a": "electrical energy to chemical energy.",
+    "b": "kinetic energy to potential energy",
+    "c": "electrical energy to mechanical energy",
+    "d": "electrical energy to heat energy."
+   },
+   "correct": "c"
+  },
+  {
+   "id": "waec-phy-2021-008",
+   "number": 8,
+   "myschoolQ": 2068,
+   "stem": "Which of the following statements about the molecules of solids and liquids is correct? They both",
+   "options": {
+    "a": "have weak attraction.",
+    "b": "have wide separations.",
+    "c": "exhibit random motion.",
+    "d": "exhibit vibratory motion."
+   },
+   "correct": "d"
+  },
+  {
+   "id": "waec-phy-2021-009",
+   "number": 9,
+   "myschoolQ": 2069,
+   "stem": "The distance between a node and its adjacent antinode of a transverse wave is equal to?",
+   "options": {
+    "a": "half of the wavelength.",
+    "b": "the wavelength.",
+    "c": "thrice the wavelength.",
+    "d": "quarter of the wavelength."
+   },
+   "correct": "d"
+  },
+  {
+   "id": "waec-phy-2021-010",
+   "number": 10,
+   "myschoolQ": 2070,
+   "stem": "Which of the sketched graphs above illustrates the correct variation of the gravitational force, Fg between two objects and the distance, d, between their centres?",
+   "options": {
+    "a": "A",
+    "b": "B",
+    "c": "C",
+    "d": "D"
+   },
+   "correct": "b",
+   "hasDiagram": true,
+   "diagramNote": "Diagram: four sketched Fg–d graphs (A–D); figure saved locally.",
+   "image": "/images/waec/physics/2021/waec-2021-phy-obj-10.jpeg",
+   "note": "FIXED 2026-12-10: truncated stem completed from the figure ('between the centre' -> 'between their centres?'). Answer (b) verified from the figure: Fg ∝ 1/d², the decreasing curve steep at small d — graph B."
+  },
+  {
+   "id": "waec-phy-2021-011",
+   "number": 11,
+   "myschoolQ": 2071,
+   "stem": "Which of the following actions will increase capacitance of a parallel plate capacitor? I. Decreasing the distance between the plates II. Increasing the distance between the plates. III. Increasing the area of the plates overlap. IV. Avoiding the use of dielectric between the plate",
+   "options": {
+    "a": "I and III only",
+    "b": "II and III only",
+    "c": "I and IV",
+    "d": "II and IV only"
+   },
+   "correct": "a",
+   "note": "FIXED 2026-12-10: option (d) restored from the 9japastquestions reproduction of the WAEC 2021 paper (Myschool '. III and IV only' -> 'II and IV only'; Myschool's (c) 'I and IV' also matches 9JP's (c) 'I and IV only'). Answer (a) verified: C = εA/d, so decreasing plate separation (I) and increasing overlap area (III) increase capacitance."
+  },
+  {
+   "id": "waec-phy-2021-012",
+   "number": 12,
+   "myschoolQ": 2072,
+   "stem": "A metallic sphere is heated from 27°C to 200°C Without change of state. Which of the following changes would have resulted from the heating?",
+   "options": {
+    "a": "No changes occur in its volume and density",
+    "b": "Its volume increases and its density increases",
+    "c": "Its volume increases and its density decrease",
+    "d": "Its volume increases without a change in density"
+   },
+   "correct": "c"
+  },
+  {
+   "id": "waec-phy-2021-013",
+   "number": 13,
+   "myschoolQ": 2073,
+   "stem": "The acceleration of a moving object can be determined from the?",
+   "options": {
+    "a": "slope of its distance-time graph.",
+    "b": "area under its distance-time graph.",
+    "c": "slope of its velocity-time graph.",
+    "d": "area under its velocity-time graph"
+   },
+   "correct": "c"
+  },
+  {
+   "id": "waec-phy-2021-014",
+   "number": 14,
+   "myschoolQ": 2074,
+   "stem": "A student wishes to measure the potential difference across a resistor,R. She has a galvanometer,G and some connecting wires. What else does she need?",
+   "options": {
+    "a": "high value resistor connected in parallel with G",
+    "b": "low value resistor connected in parallel with G",
+    "c": "resistor connected in series with G",
+    "d": "high value resistor connected in series with G."
+   },
+   "correct": "d",
+   "note": "FIXED 2026-12-10: garbled option (b) tidied ('. low value resistor connected in parallel with G low value' -> 'low value resistor connected in parallel with G'). Answer (d) verified: a voltmeter needs a high-value resistor in series with the galvanometer."
+  },
+  {
+   "id": "waec-phy-2021-015",
+   "number": 15,
+   "myschoolQ": 2075,
+   "stem": "The handle of a screw jack is 35 cm long and the pitch of the screw is 0.5 cm. What force must be applied at the end of the handle to lift a load of 2000N, if the efficiency of the jack is 30% [π = 22/(7)]?",
+   "options": {
+    "a": "152.0N",
+    "b": "132.0N",
+    "c": "15.2N",
+    "d": "440.0N"
+   },
+   "correct": "c"
+  },
+  {
+   "id": "waec-phy-2021-016",
+   "number": 16,
+   "myschoolQ": 2076,
+   "stem": "The inductive reactance in a circuit of frequency 100Hz is 1ohms. Calculate the inductance of the inductor[π = 3.14]",
+   "options": {
+    "a": "2.00 x 10₋₃H",
+    "b": "1.59 x 10₋₃H",
+    "c": "1.09 x 10₋₃H",
+    "d": "6.28x 10₋₃H"
+   },
+   "correct": "b",
+   "note": "Stem spells '1ohms' (sic); recorded verbatim."
+  },
+  {
+   "id": "waec-phy-2021-017",
+   "number": 17,
+   "myschoolQ": 2077,
+   "stem": "The diagram above illustrates the velocity-time graph of a body. Calculate the distance covered by the body during the motion",
+   "options": {
+    "a": "15m",
+    "b": "84m",
+    "c": "72m",
+    "d": "48m"
+   },
+   "correct": "c",
+   "hasDiagram": true,
+   "diagramNote": "Diagram: velocity-time graph (4 m/s for 0–4 s, rising linearly 4→10 m/s over 4–12 s); figure saved locally.",
+   "image": "/images/waec/physics/2021/waec-2021-phy-obj-17.png",
+   "note": "Answer (c) verified from the figure: distance = area under v–t graph = 4×4 + (4+10)/2×8 = 16 + 56 = 72 m."
+  },
+  {
+   "id": "waec-phy-2021-018",
+   "number": 18,
+   "myschoolQ": 2078,
+   "stem": "An atom that emits an a-particle?",
+   "options": {
+    "a": "may become a different element.",
+    "b": "becomes a different isotope of the element.",
+    "c": "daughter with increased mass.",
+    "d": "becomes a daughter of a different element always."
+   },
+   "correct": "a",
+   "flag": "ANSWER_DISPUTE: Myschool marks (a) 'may become a different element', but 9japastquestions marks (d) 'becomes a daughter of a different element' (alpha decay always reduces Z by 2, so the daughter is always a different element; (a)'s 'may' is the weaker reading). Marked answer (a) kept; the real paper's key should be checked to settle it."
+  },
+  {
+   "id": "waec-phy-2021-019",
+   "number": 19,
+   "myschoolQ": 2079,
+   "stem": "Which of the following units is equivalent to the unit of electric current?",
+   "options": {
+    "a": "C s-1",
+    "b": "W",
+    "c": "J s-1",
+    "d": "C"
+   },
+   "correct": "a",
+   "note": "Option a reads 'C s-1' (sic); recorded verbatim."
+  },
+  {
+   "id": "waec-phy-2021-020",
+   "number": 20,
+   "myschoolQ": 2080,
+   "stem": "A ball is swung in a horizontal circle of centre O with a constant speed. What is the direction of its acceleration?",
+   "options": {
+    "a": "Away from O",
+    "b": "Along the Circumference of the circle",
+    "c": "Toward centre O",
+    "d": "Along a tangent to the circle"
+   },
+   "correct": "c"
+  },
+  {
+   "id": "waec-phy-2021-021",
+   "number": 21,
+   "myschoolQ": 2081,
+   "stem": "Which of the following statements is an effect of compressing gas molecules at constant temperature?",
+   "options": {
+    "a": "The pressure on the molecules decreases.",
+    "b": "The molecules gain more kinetic energy.",
+    "c": "The molecules make more impact per second on the walls of the container.",
+    "d": "The molecules increase in size."
+   },
+   "correct": "c"
+  },
+  {
+   "id": "waec-phy-2021-022",
+   "number": 22,
+   "myschoolQ": 2082,
+   "stem": "The diagram above is an illustration of an a.c. circuit.Calculate the reactance of the capacitor.",
+   "options": {
+    "a": "2016Ω",
+    "b": "2000Ω",
+    "c": "200Ω",
+    "d": "4000Ω"
+   },
+   "correct": "c",
+   "hasDiagram": true,
+   "diagramNote": "Diagram: a.c. circuit with 5 μF capacitor, 500 Ω resistor, 100 V source at 500/π Hz; figure saved locally.",
+   "image": "/images/waec/physics/2021/waec-2021-phy-obj-22.jpeg",
+   "note": "Answer (c) verified from the figure: Xc = 1/(2πfC) = 1/(2π × (500/π) × 5×10⁻⁶) = 1/(5×10⁻³) = 200 Ω."
+  },
+  {
+   "id": "waec-phy-2021-023",
+   "number": 23,
+   "myschoolQ": 2083,
+   "stem": "A current of 2A passes through a wire of resistance 4Ω for 3 minutes. Calculate the energy lost.",
+   "options": {
+    "a": "960J",
+    "b": "1440J",
+    "c": "2880J",
+    "d": "48J"
+   },
+   "correct": "c"
+  },
+  {
+   "id": "waec-phy-2021-024",
+   "number": 24,
+   "myschoolQ": 2084,
+   "stem": "Which of the following statements about the universal gravitational constant, G, is true?",
+   "options": {
+    "a": "It is fundamental quantity.",
+    "b": "It has dimension M-¹L³T-².",
+    "c": "Its S.I. unit is N m²kg",
+    "d": "It is a vector quantity"
+   },
+   "correct": "b",
+   "note": "Option (c) reads 'N m²kg' (exponent lost in Myschool's rendering; 9japastquestions shows 'N m² kg⁻¹'); recorded verbatim — the real exponent is not proven. Answer (b) verified: [G] = M⁻¹L³T⁻²."
+  },
+  {
+   "id": "waec-phy-2021-025",
+   "number": 25,
+   "myschoolQ": 2085,
+   "stem": "The sketched graph above represents a progressive wave moving from the left to the right. The period of the wave is 0.125s. Determine the values of the amplitude and wavelength, respectively, of the wave.",
+   "options": {
+    "a": "8 cm; 27 cm",
+    "b": "8 cm; 9 cm",
+    "c": "4 cm; 9 cm",
+    "d": "16 cm; 27 cm"
+   },
+   "correct": "b",
+   "hasDiagram": true,
+   "diagramNote": "Diagram: progressive wave graph, 16 cm peak-to-peak over 27 cm = 3 wavelengths; figure saved locally.",
+   "image": "/images/waec/physics/2021/waec-2021-phy-obj-25.png",
+   "note": "Answer (b) verified from the figure: peak-to-peak 16 cm gives amplitude 8 cm; 27 cm spans 3 wavelengths so λ = 9 cm."
+  },
+  {
+   "id": "waec-phy-2021-026",
+   "number": 26,
+   "myschoolQ": 2086,
+   "stem": "Determine the speed of the wave.",
+   "options": {
+    "a": "64 cm/s",
+    "b": "32 cm/s",
+    "c": "24 cm/s",
+    "d": "72 cm/s"
+   },
+   "correct": "d",
+   "hasDiagram": true,
+   "diagramNote": "Diagram: same progressive wave graph as Q25 (16 cm peak-to-peak, 27 cm = 3 wavelengths); figure saved locally.",
+   "image": "/images/waec/physics/2021/waec-2021-phy-obj-26.png",
+   "note": "Answer (d) verified from the figure: v = λ/T = 9/0.125 = 72 cm/s."
+  },
+  {
+   "id": "waec-phy-2021-027",
+   "number": 27,
+   "myschoolQ": 2087,
+   "stem": "Which of the following curved surfaces will produce a real image? I. Concave mirror II. Convex mirror III. Diverging lens IV. Converging lens",
+   "options": {
+    "a": "I and III only",
+    "b": "I, II and IV only",
+    "c": "II, III and V only",
+    "d": "I and IV only"
+   },
+   "correct": "d",
+   "note": "Option (c) mentions 'V', which does not exist among the listed items (sic); recorded verbatim. Cross-check: 9japastquestions agrees the answer is (d) 'I and IV only' (its own option-D text 'I, III and IV only' contradicts its explanation and is a transcription error there)."
+  },
+  {
+   "id": "waec-phy-2021-028",
+   "number": 28,
+   "myschoolQ": 2088,
+   "stem": "The components of vectors Q and R are (-3.0, 5.5) and (9.2, 4.4) respectively. Determine the components of Q + R.",
+   "options": {
+    "a": "(3.7, 7.4)",
+    "b": "(6.2, 9.9)",
+    "c": "(2.5, -4 .8).",
+    "d": "(14.7, 1.4)"
+   },
+   "correct": "b"
+  },
+  {
+   "id": "waec-phy-2021-029",
+   "number": 29,
+   "myschoolQ": 2089,
+   "stem": "Which of the arrangements of radiations below shows decreasing order of wavelengths?",
+   "options": {
+    "a": "X-rays> radio waves > infrared radiations",
+    "b": "Radio waves> infrared radiations > X-rays",
+    "c": "Infrared radiations > radio waves > X-rays",
+    "d": "X-rays> infrared radiations > radio waves"
+   },
+   "correct": "b"
+  },
+  {
+   "id": "waec-phy-2021-030",
+   "number": 30,
+   "myschoolQ": 2090,
+   "stem": "An electric pressing iron is connected to the mains using an insulated wire. After some minutes, the wire becomes very hot. The heat generated in the wire can be minimized by replacing the wire with one of?",
+   "options": {
+    "a": "thinner insulation.",
+    "b": "greater diameter.",
+    "c": "smaller diameter.",
+    "d": "thicker insulation."
+   },
+   "correct": "b",
+   "note": "FIXED 2026-12-10: garbled stem restored from the 9japastquestions reproduction ('using an insulated wire. wire becomes very hot.' -> 'using an insulated wire. After some minutes, the wire becomes very hot.'). Answer (b) verified: a greater-diameter wire has lower resistance, so less Joule heating."
+  },
+  {
+   "id": "waec-phy-2021-031",
+   "number": 31,
+   "myschoolQ": 2091,
+   "stem": "In the diagram above, a bulb is lit by drawing 2.0A from 440V a.c. source. Calculate the cost of keeping the bulb on for two days at $0.40 per kilowatt-hour.",
+   "options": {
+    "a": "$16.90",
+    "b": "$84.48",
+    "c": "$1690.00",
+    "d": "$8.48"
+   },
+   "correct": "a",
+   "hasDiagram": true,
+   "diagramNote": "Diagram: 440 V a.c. source lighting a bulb; figure saved locally.",
+   "image": "/images/waec/physics/2021/waec-2021-phy-obj-31.png",
+   "note": "Answer (a) verified: P = VI = 440 × 2.0 = 880 W = 0.88 kW; energy over 2 days = 0.88 × 48 = 42.24 kWh; cost = 42.24 × $0.40 = $16.90."
+  },
+  {
+   "id": "waec-phy-2021-032",
+   "number": 32,
+   "myschoolQ": 2092,
+   "stem": "A wire of cross-sectional area 2π x 10⁻8 m² and resistivity 1.1 x 10⁻8 Ω m, has a resistance of 21Ω. Calculate the length of the wire. [π=22/7]",
+   "options": {
+    "a": "180 m",
+    "b": "140 m",
+    "c": "120 m",
+    "d": "240 m"
+   },
+   "correct": "c"
+  },
+  {
+   "id": "waec-phy-2021-033",
+   "number": 33,
+   "myschoolQ": 2093,
+   "stem": "Which of the following statements best describes the particles in a solid at room temperature? They are",
+   "options": {
+    "a": "far apart and moving randomly.",
+    "b": "close together and vibrating.",
+    "c": "close together and stationary.",
+    "d": "close together and moving randomly."
+   },
+   "correct": "b"
+  },
+  {
+   "id": "waec-phy-2021-034",
+   "number": 34,
+   "myschoolQ": 2094,
+   "stem": "A man weighing 200 N runs up a staircase in 5s. If the height of the staircase is 9 m, calculate the power of the man.",
+   "options": {
+    "a": "1000 W",
+    "b": "360 W",
+    "c": "40 W",
+    "d": "1800 W"
+   },
+   "correct": "b"
+  },
+  {
+   "id": "waec-phy-2021-035",
+   "number": 35,
+   "myschoolQ": 2095,
+   "stem": "A rotating disc contains a set of holes in a circle. An air jet is directed onto the holes and a note of frequency 480 Hz is produced. If the number of holes is 20, calculate the speed of rotation of the disc.",
+   "options": {
+    "a": "10 rev/s",
+    "b": "20 rev/s",
+    "c": "24 rev/s",
+    "d": "8 rev/s."
+   },
+   "correct": "c"
+  },
+  {
+   "id": "waec-phy-2021-036",
+   "number": 36,
+   "myschoolQ": 2096,
+   "stem": "A force of 10 N, acting continuously, increases the kinetic energy of an object from 20.J to 60 J. Find the distance moved by the object.",
+   "options": {
+    "a": "200m",
+    "b": "40m",
+    "c": "4m",
+    "d": "400m"
+   },
+   "correct": "c"
+  },
+  {
+   "id": "waec-phy-2021-037",
+   "number": 37,
+   "myschoolQ": 2097,
+   "stem": "An electric circuit consists of a resistor. a battery and a key. If the voltage of the battery is increased, there Would be an increase in the?",
+   "options": {
+    "a": "current and resistance only.",
+    "b": "current resistance and temperature.",
+    "c": "current and temperature only.",
+    "d": "resistance and temperature only"
+   },
+   "correct": "c"
+  },
+  {
+   "id": "waec-phy-2021-038",
+   "number": 38,
+   "myschoolQ": 2098,
+   "stem": "A radioactive material has a half-life of 1.0 hour If 200.0 g of it was present at 6 a.m. on a certain day, how many grams will have decayed by 9 a.m. on the same day?",
+   "options": {
+    "a": "175.0 g",
+    "b": "150.0 g",
+    "c": "100.0 g",
+    "d": "187.5 g"
+   },
+   "correct": "a"
+  },
+  {
+   "id": "waec-phy-2021-039",
+   "number": 39,
+   "myschoolQ": 2099,
+   "stem": "The following statements about a loudspeaker are correct except?",
+   "options": {
+    "a": "its contains a permanent magnet.",
+    "b": "sound signal converted to varying current signal enters the speech coil.",
+    "c": "the current in the speech coil creates a magnetic force on the coil.",
+    "d": "the magnetic force on the speech coil is uni-directional."
+   },
+   "correct": "d"
+  },
+  {
+   "id": "waec-phy-2021-040",
+   "number": 40,
+   "myschoolQ": 2100,
+   "stem": "An ice cube has mass of 20 g at 5°C. Calculate the energy required to raise its temperature to 0°C. [Specific heat capacity of ice = 2.1 J/g°c]",
+   "options": {
+    "a": "105 J",
+    "b": "100 J",
+    "c": "42 J",
+    "d": "210 J"
+   },
+   "correct": "d",
+   "note": "Stem reads '20 g at 5°C... raise its temperature to 0°C' (warming from 5°C to 0°C would be cooling; presumably −5°C, but 9japastquestions reproduces the same '5 °C' wording and computes 210 J from a 5 K change, so the stem is kept verbatim). The marked answer 210 J = 20 × 2.1 × 5 stands."
+  },
+  {
+   "id": "waec-phy-2021-041",
+   "number": 41,
+   "myschoolQ": 2101,
+   "stem": "A stone is thrown horizontally with initial velocity 15m/s from a tower 20 m high. How long does it take to reach the ground? [g = 10 m/s²]",
+   "options": {
+    "a": "2s",
+    "b": "4s",
+    "c": "5s",
+    "d": "1s"
+   },
+   "correct": "a",
+   "note": "FIXED 2026-12-10: unclosed bracket closed ('[g= 10m/s²' -> '[g = 10 m/s²]'). Answer (a) verified: t = √(2h/g) = √(40/10) = 2 s."
+  },
+  {
+   "id": "waec-phy-2021-042",
+   "number": 42,
+   "myschoolQ": 2102,
+   "stem": "Which of the following statements is not a characteristic of a plane progressive wave?",
+   "options": {
+    "a": "Energy travels out through the medium",
+    "b": "Neighboring points along the profile possess different amplitudes",
+    "c": "Neighboring points along the profile possess the same amplitude",
+    "d": "Neighboring particles vibrate with different phase"
+   },
+   "correct": "b"
+  },
+  {
+   "id": "waec-phy-2021-043",
+   "number": 43,
+   "myschoolQ": 2103,
+   "stem": "The electrons in a cathode-ray tube are produced by?",
+   "options": {
+    "a": "heating a metal filament.",
+    "b": "ionization of the air.",
+    "c": "applying a magnetic field to the y-plates.",
+    "d": "applying an electric field to the x-plates."
+   },
+   "correct": "a",
+   "note": "FIXED 2026-12-10: Myschool showed only 3 options; the missing option (c) 'applying a magnetic field to the y-plates' and the real (d) 'applying an electric field to the x-plates' were restored from the 9japastquestions reproduction of the WAEC 2021 paper (https://www.9japastquestions.com/questions/waec/physics/2021-objective), corroborated by gauthmath, which shows the same four options. Answer (a) verified: electrons are produced by thermionic emission (heating a metal filament)."
+  },
+  {
+   "id": "waec-phy-2021-044",
+   "number": 44,
+   "myschoolQ": 2104,
+   "stem": "Which of the following statements about distance and displacement is not correct?",
+   "options": {
+    "a": "Displacement is a vector quantity.",
+    "b": "Distance has dimension L",
+    "c": "Displacement is measured in meters.",
+    "d": "Distance is a vector quantity."
+   },
+   "correct": "d",
+   "note": "FIXED 2026-12-10: truncated option (b) completed from the 9japastquestions reproduction ('Distance has dimension' -> 'Distance has dimension L'). Answer (d) verified: distance is a scalar, not a vector."
+  },
+  {
+   "id": "waec-phy-2021-045",
+   "number": 45,
+   "myschoolQ": 2105,
+   "stem": "A note produced by an instrument is distinguished from a similar note produced by another instrument by the?",
+   "options": {
+    "a": "intensity,",
+    "b": "pitch.",
+    "c": "overtones.",
+    "d": "loudness"
+   },
+   "correct": "c"
+  },
+  {
+   "id": "waec-phy-2021-046",
+   "number": 46,
+   "myschoolQ": 2106,
+   "stem": "According to Pascal's principle, the pressure in a fluid is always?",
+   "options": {
+    "a": "dependent on density of the fluid.",
+    "b": "distributed partially in all directions.",
+    "c": "transmitted equally in all directions.",
+    "d": "increasing with height."
+   },
+   "correct": "c"
+  },
+  {
+   "id": "waec-phy-2021-047",
+   "number": 47,
+   "myschoolQ": 2107,
+   "stem": "Which of the following set of quantities have members which are all vectors?",
+   "options": {
+    "a": "Pressure, energy and force",
+    "b": "Force, displacement and momentum",
+    "c": "Distance, acceleration and work",
+    "d": "Density, volume and weight"
+   },
+   "correct": "b",
+   "note": "Cross-check note: 9japastquestions shows a different (c) distractor ('Distance, acceleration and momentum' vs Myschool's 'Distance, acceleration and work'); Myschool's wording is kept verbatim. Answer (b) is unaffected — force, displacement and momentum are all vectors."
+  },
+  {
+   "id": "waec-phy-2021-048",
+   "number": 48,
+   "myschoolQ": 2108,
+   "stem": "If the relative humidity of the atmosphere increases, the rate of evaporation of sweat from the human body?",
+   "options": {
+    "a": "decreases",
+    "b": "remains the same",
+    "c": "increases then decreases",
+    "d": "increases"
+   },
+   "correct": "a"
+  },
+  {
+   "id": "waec-phy-2021-049",
+   "number": 49,
+   "myschoolQ": 2109,
+   "stem": "Which of the following factors is not among that determines the resistance of a wire?",
+   "options": {
+    "a": "mass",
+    "b": "cross-sectional area",
+    "c": "length",
+    "d": "material"
+   },
+   "correct": "a"
+  },
+  {
+   "id": "waec-phy-2021-050",
+   "number": 50,
+   "myschoolQ": 2110,
+   "stem": "Which of the following scientist suggested that moving particles exhibit wave properties?",
+   "options": {
+    "a": "Isaac Newton",
+    "b": "Ernest Rutherford",
+    "c": "Louis de Broglie",
+    "d": "J.J. Thompson"
+   },
+   "correct": "c"
+  }
+ ],
+ "qualityFlags": {
+  "fixed": [
+   "waec-phy-2021-010",
+   "waec-phy-2021-011",
+   "waec-phy-2021-014",
+   "waec-phy-2021-030",
+   "waec-phy-2021-041",
+   "waec-phy-2021-043",
+   "waec-phy-2021-044"
+  ],
+  "flagged": [
+   "waec-phy-2021-018"
+  ],
+  "notes": [
+   "waec-phy-2021-024",
+   "waec-phy-2021-027",
+   "waec-phy-2021-040",
+   "waec-phy-2021-047"
+  ],
+  "optionSetsDiffer": [
+   "waec-phy-2021-043"
+  ],
+  "diagramsSaved": [
+   "/images/waec/physics/2021/waec-2021-phy-obj-10.jpeg",
+   "/images/waec/physics/2021/waec-2021-phy-obj-17.png",
+   "/images/waec/physics/2021/waec-2021-phy-obj-22.jpeg",
+   "/images/waec/physics/2021/waec-2021-phy-obj-25.png",
+   "/images/waec/physics/2021/waec-2021-phy-obj-26.png",
+   "/images/waec/physics/2021/waec-2021-phy-obj-31.png"
+  ],
+  "diagramsNotDownloaded": [],
+  "excludedNonObjective": [
+   "Myschool Q2111",
+   "Myschool Q2112",
+   "Myschool Q2113",
+   "Myschool Q2114",
+   "Myschool Q2115",
+   "Myschool Q2116",
+   "Myschool Q2117",
+   "Myschool Q2118",
+   "Myschool Q2119",
+   "Myschool Q2120",
+   "Myschool Q2121",
+   "Myschool Q2122",
+   "Myschool Q2123",
+   "Myschool Q2124"
+  ],
+  "duplicates": []
+ }
+}

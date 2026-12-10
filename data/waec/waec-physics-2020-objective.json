@@ -1,0 +1,750 @@
+{
+ "paper": "WAEC Physics 2020 Objective",
+ "subject": "Physics",
+ "subjectSlug": "physics",
+ "year": 2020,
+ "type": "objective",
+ "diet": "single-paper-per-year (StudentFirst serves one paper per year; May/June and GCE not split)",
+ "source": "myschool.ng/classroom/physics?exam_type=waec (2020 block, Myschool Q1931–Q1980) — verified and fixed 2026-12-10",
+ "collected": "2026-12-10",
+ "collectedBy": "Myschool bulk fetch (no account); verified and adopted 2026-12-10",
+ "totalQuestions": 50,
+ "collectedSoFar": 50,
+ "optionsObserved": 4,
+ "purpose": "bank",
+ "note": "Adopted into the WAEC bank 2026-12-10 after question-by-question verification and fixes. Myschool shows FOUR options (A–D) while real WAEC papers have five; this paper is a 4-option version. Myschool shows the correct option letter only — no worked solutions, so questions carry no solution field. No topic is shown on Myschool, so questions carry no topic field. Diagrams downloaded and localised in figures/. Fixes: Q2 typo; Q14 duplicate option restored from the real paper text; Q21/Q29/Q31/Q41/Q42/Q44/Q48 typos; Q25/Q26 theta rendering; Q33 correct answer corrected b->c (photoelectric effect). One question remains flagged (Q15, graph options missing) and is excluded from the served set until the real paper settles it.",
+ "questions": [
+  {
+   "id": "waec-phy-2020-001",
+   "number": 1,
+   "myschoolQ": 1931,
+   "stem": "In collision between two objects, kinetic energy is conserved only if",
+   "options": {
+    "a": "one of the objects was initially at rest",
+    "b": "potential energy is converted to work",
+    "c": "the collision is inelastic",
+    "d": "the collision is elastic"
+   },
+   "correct": "d"
+  },
+  {
+   "id": "waec-phy-2020-002",
+   "number": 2,
+   "myschoolQ": 1932,
+   "stem": "The quantity of motion of a body is its",
+   "options": {
+    "a": "acceleration",
+    "b": "displacement",
+    "c": "momentum",
+    "d": "velocity"
+   },
+   "correct": "c",
+   "note": "FIXED 2026-12-10: option c 'mometum' -> 'momentum' (obvious typo; meaning unambiguous). Answer (c) verified: quantity of motion is momentum."
+  },
+  {
+   "id": "waec-phy-2020-003",
+   "number": 3,
+   "myschoolQ": 1933,
+   "stem": "The volume of a fixed mass of a gas varies inversely as the pressure on it provided the temperature is constant. This statement is",
+   "options": {
+    "a": "Pressure law",
+    "b": "Charles law",
+    "c": "Boyle's law",
+    "d": "General gas law"
+   },
+   "correct": "c"
+  },
+  {
+   "id": "waec-phy-2020-004",
+   "number": 4,
+   "myschoolQ": 1934,
+   "stem": "An image formed on a screen is always?",
+   "options": {
+    "a": "inverted",
+    "b": "magnified",
+    "c": "upright",
+    "d": "virtual"
+   },
+   "correct": "a"
+  },
+  {
+   "id": "waec-phy-2020-005",
+   "number": 5,
+   "myschoolQ": 1935,
+   "stem": "How would the capacitance of a parallel plate capacitor be affected if the distance of separation of its plates is decreased? It will",
+   "options": {
+    "a": "increase in value",
+    "b": "decrease slightly",
+    "c": "remain unchanged",
+    "d": "drop to zero"
+   },
+   "correct": "a"
+  },
+  {
+   "id": "waec-phy-2020-006",
+   "number": 6,
+   "myschoolQ": 1936,
+   "stem": "Which of the following machines does not apply the lever principle?",
+   "options": {
+    "a": "Claw hammer",
+    "b": "Wheelbarrow",
+    "c": "Single pulley",
+    "d": "sugar tong"
+   },
+   "correct": "c"
+  },
+  {
+   "id": "waec-phy-2020-007",
+   "number": 7,
+   "myschoolQ": 1937,
+   "stem": "The average distance moved by a molecule between collisions is called",
+   "options": {
+    "a": "molecular distance",
+    "b": "intermolecular distance",
+    "c": "mean distance",
+    "d": "mean free path"
+   },
+   "correct": "d"
+  },
+  {
+   "id": "waec-phy-2020-008",
+   "number": 8,
+   "myschoolQ": 1938,
+   "stem": "Which of the following waves requires a material medium for its propagation?",
+   "options": {
+    "a": "Radio waves",
+    "b": "Light waves",
+    "c": "Sound waves",
+    "d": "X-rays"
+   },
+   "correct": "c"
+  },
+  {
+   "id": "waec-phy-2020-009",
+   "number": 9,
+   "myschoolQ": 1939,
+   "stem": "The depolarising agent in a Leclanche cell is?",
+   "options": {
+    "a": "carbon rod",
+    "b": "ammonium chloride",
+    "c": "manganese (IV) oxide",
+    "d": "zinc plate"
+   },
+   "correct": "c"
+  },
+  {
+   "id": "waec-phy-2020-010",
+   "number": 10,
+   "myschoolQ": 1940,
+   "stem": "The material used to slow down the neutrons in a nuclear reactor is",
+   "options": {
+    "a": "boron",
+    "b": "copper",
+    "c": "graphite",
+    "d": "uranium"
+   },
+   "correct": "c"
+  },
+  {
+   "id": "waec-phy-2020-011",
+   "number": 11,
+   "myschoolQ": 1941,
+   "stem": "Which of the following statements explain why hot soapy water is more effective in cleaning oil-stained dishes?",
+   "options": {
+    "a": "The oil on the dishes repels the soap",
+    "b": "soap and heat decrease the surface tension of oil",
+    "c": "soap increases the surface tension of oil and water",
+    "d": "Hot water increases the surface tension of oil"
+   },
+   "correct": "b"
+  },
+  {
+   "id": "waec-phy-2020-012",
+   "number": 12,
+   "myschoolQ": 1942,
+   "stem": "The diagram above illustrates a beam of parallel rays from a distant object O, incident on one side of the total reflecting prism. Which diagram does not represent the correct path of the beam when it emerges from the prism?",
+   "options": {
+    "a": "W",
+    "b": "X",
+    "c": "Y",
+    "d": "Z"
+   },
+   "correct": "a",
+   "hasDiagram": true,
+   "diagramNote": "Diagram: four total-reflecting prism ray paths labelled W, X, Y, Z; figure saved locally.",
+   "image": "/images/waec/physics/2020/waec-2020-phy-obj-12.png",
+   "note": "Figure downloaded and read (total-reflecting prisms W, X, Y, Z). Answer (a) W verified: W is the diagram whose emergent path is wrong; X shows the correct double-reflection 180° turn, Y the correct single-reflection path through the equilateral prism, Z the correct refracted path. Corroborated by an independent worked solution (Gauthmath, WAEC 2020 Q12) giving W."
+  },
+  {
+   "id": "waec-phy-2020-013",
+   "number": 13,
+   "myschoolQ": 1943,
+   "stem": "An electrical device has 50 turns in its primary coil and 20 turns in the secondary coil. The device can be a?",
+   "options": {
+    "a": "step-up transformer",
+    "b": "step-down transformer",
+    "c": "d.c generator",
+    "d": "a.c generator"
+   },
+   "correct": "b"
+  },
+  {
+   "id": "waec-phy-2020-014",
+   "number": 14,
+   "myschoolQ": 1944,
+   "stem": "The earpiece of a telephone handset converts energy from",
+   "options": {
+    "a": "electrical to sound",
+    "b": "sound to electrical",
+    "c": "radio wave to sound",
+    "d": "sound to radio wave"
+   },
+   "correct": "a",
+   "note": "FIXED 2026-12-10: option c on Myschool duplicated option b ('sound to electrical'); restored to the real paper's option 'radio wave to sound' (confirmed against the 2020 WAEC paper text on WikiQuestions, where Q14 options are electrical to sound / sound to electrical / radio wave to sound / sound to radio wave). Answer (a) verified: earpiece converts electrical energy to sound."
+  },
+  {
+   "id": "waec-phy-2020-015",
+   "number": 15,
+   "myschoolQ": 1945,
+   "stem": "Two identical cups containing the same volume of water at 45°C and 5°C, are left in a room at 25°C. Which of the following graphs correctly illustrates the variation of temperature with time?",
+   "options": {
+    "a": "A",
+    "b": "B",
+    "c": "C",
+    "d": "D"
+   },
+   "correct": "c",
+   "note": "Stem refers to a diagram/figure/graph but no image is attached on Myschool; the question cannot be fully verified without it.",
+   "flag": "GRAPH_OPTIONS_MISSING: stem refers to four temperature-time graphs (options A-D) but no figure is attached on Myschool and no keyed copy was found; the marked answer (c) cannot be verified without seeing the graphs, so the question is excluded from the served set."
+  },
+  {
+   "id": "waec-phy-2020-016",
+   "number": 16,
+   "myschoolQ": 1946,
+   "stem": "A ray of light traveling from glass into ethyl alcohol is incident at the boundary at an angle of incidence 30°. Calculate the angle of refraction. [Refractive index of glass =1.5; refractive index of ethyl alcohol = 1.36]",
+   "options": {
+    "a": "27°",
+    "b": "33.5°",
+    "c": "51.7°",
+    "d": "72.8°"
+   },
+   "correct": "b"
+  },
+  {
+   "id": "waec-phy-2020-017",
+   "number": 17,
+   "myschoolQ": 1947,
+   "stem": "A 60kg man stands on a weighing balance in an elevator. If the elevator accelerates upwards at 5ms⁻², determine the reading of the scale. [g = 10ms⁻²]",
+   "options": {
+    "a": "300N",
+    "b": "600N",
+    "c": "800N",
+    "d": "900N"
+   },
+   "correct": "d"
+  },
+  {
+   "id": "waec-phy-2020-018",
+   "number": 18,
+   "myschoolQ": 1948,
+   "stem": "The length of an iron bar is 100cm at 20°C. At what temperature will its length increase by 0.01%? [Linear expansivity of iron = 1.2 x 10⁻⁵°C]",
+   "options": {
+    "a": "48.0°C",
+    "b": "38.0°C",
+    "c": "28.3°C",
+    "d": "23.0°C"
+   },
+   "correct": "c"
+  },
+  {
+   "id": "waec-phy-2020-019",
+   "number": 19,
+   "myschoolQ": 1949,
+   "stem": "A moving-coil galvanometer which gives a full-scale on deflection with 0.005A is converted to a voltmeter reading up to 5V using an external resistance of 975Ω. What is the resistance of the metre?",
+   "options": {
+    "a": "0.25Ω",
+    "b": "2.50Ω",
+    "c": "25.00Ω",
+    "d": "250.00Ω"
+   },
+   "correct": "c"
+  },
+  {
+   "id": "waec-phy-2020-020",
+   "number": 20,
+   "myschoolQ": 1950,
+   "stem": "A beam consisting of α-particles. β-particles and γ-rays pass through a magnetic field at right angles to the direction of the field. Which of the following observations would be made about the α-particles, β-particles, and γ-rays respectively?",
+   "options": {
+    "a": "Deflected, deflected, deflected",
+    "b": "Deflected, deflected, not deflected",
+    "c": "Deflected, not deflected, deflected",
+    "d": "Not deflected, deflected, deflected"
+   },
+   "correct": "b"
+  },
+  {
+   "id": "waec-phy-2020-021",
+   "number": 21,
+   "myschoolQ": 1951,
+   "stem": "A parallel plate capacitor is charged and the charging battery is subsequently disconnected. If the plates of the capacitor are moved farther apart by means of insulating handles, the",
+   "options": {
+    "a": "capacitance would increase",
+    "b": "capacitance would decrease",
+    "c": "charge on the capacitor would increase",
+    "d": "charge on the capacitor would decrease"
+   },
+   "correct": "b",
+   "note": "FIXED 2026-12-10: stem 'lf the plates' -> 'If the plates' (obvious typo). Answer (b) verified: battery disconnected so charge is fixed; moving plates apart lowers capacitance (C = epsilon*A/d)."
+  },
+  {
+   "id": "waec-phy-2020-022",
+   "number": 22,
+   "myschoolQ": 1952,
+   "stem": "The velocity of sound in air at 15°C is 340ms⁻¹. Calculate the velocity at 47°C",
+   "options": {
+    "a": "790ms⁻¹",
+    "b": "602ms⁻¹",
+    "c": "358ms⁻¹",
+    "d": "322ms⁻¹"
+   },
+   "correct": "c"
+  },
+  {
+   "id": "waec-phy-2020-023",
+   "number": 23,
+   "myschoolQ": 1953,
+   "stem": "Which of the current-voltage characteristics shown above is that exhibited an ohmic conductor?",
+   "options": {
+    "a": "A",
+    "b": "B",
+    "c": "C",
+    "d": "D"
+   },
+   "correct": "b",
+   "hasDiagram": true,
+   "diagramNote": "Diagram: four current-voltage characteristic curves labelled A, B, C, D; figure saved locally.",
+   "image": "/images/waec/physics/2020/waec-2020-phy-obj-23.jpeg",
+   "note": "Figure downloaded and read: four I-V characteristics A-D; B is the straight line through the origin. Answer (b) verified: an ohmic conductor has a linear I-V characteristic through the origin (V = IR)."
+  },
+  {
+   "id": "waec-phy-2020-024",
+   "number": 24,
+   "myschoolQ": 1954,
+   "stem": "A 500N box rests on a horizontal floor. A constant horizontal force is exerted on the box so that it moves through 8m. If the coefficient of kinetic friction between the floor and the box is 0.22, calculate the workdone on the box",
+   "options": {
+    "a": "880J",
+    "b": "440J",
+    "c": "400J",
+    "d": "110J"
+   },
+   "correct": "a"
+  },
+  {
+   "id": "waec-phy-2020-025",
+   "number": 25,
+   "myschoolQ": 1955,
+   "stem": "The diagram illustrates a ball of mass m sliding down a plank inclined at an angle of θ to the horizontal. The kinetic friction between the ball and the plank is F, and the acceleration of free fall is g. The normal force on the ball is?",
+   "options": {
+    "a": "mgsin θ",
+    "b": "mgtan θ, mgcos θ",
+    "c": "mgcos θ",
+    "d": "mgcot θ"
+   },
+   "correct": "c",
+   "hasDiagram": true,
+   "diagramNote": "Diagram: ball on a plank inclined at angle θ to the horizontal, kinetic friction F up the plank; figure saved locally.",
+   "note": "FIXED 2026-12-10: stem 'angle of 0' -> 'angle of θ' (theta rendered as 0; figure shows the incline angle θ and the options use θ). Figure read: ball on a plank inclined at θ, friction F up the plank. Answer (c) verified: normal force = mg cos θ.",
+   "image": "/images/waec/physics/2020/waec-2020-phy-obj-25.png"
+  },
+  {
+   "id": "waec-phy-2020-026",
+   "number": 26,
+   "myschoolQ": 1956,
+   "stem": "The diagram above illustrates a ball of mass m sliding down a plank inclined at an angle of θ to the horizontal. The kinetic friction between the ball and the plank is F and the acceleration of free fall is g. The net force on the ball along the plank is?",
+   "options": {
+    "a": "mgsin θ + F",
+    "b": "F - mgcos θ",
+    "c": "mgsin θ - F",
+    "d": "F + mgcos θ"
+   },
+   "correct": "c",
+   "hasDiagram": true,
+   "diagramNote": "Diagram: same inclined plank as Q25, ball of mass m, friction F up the plank; figure saved locally.",
+   "note": "FIXED 2026-12-10: stem 'angle of 0' -> 'angle of θ' (theta rendered as 0; figure shows the incline angle θ and the options use θ). Figure read: same plank as Q25, friction F up the plank. Answer (c) verified: net force along the plank = component of weight down the plane minus friction = mg sin θ - F.",
+   "image": "/images/waec/physics/2020/waec-2020-phy-obj-26.jpeg"
+  },
+  {
+   "id": "waec-phy-2020-027",
+   "number": 27,
+   "myschoolQ": 1957,
+   "stem": "What factors determine the frequency of a note emitted by a vibrating string?",
+   "options": {
+    "a": "Amplitude of vibration, force constant of string and length of string",
+    "b": "Amplitude of vibration, force constant of string, and tension in string",
+    "c": "Mass per unit length of string, tension in string and length of string",
+    "d": "Force constant of string, tension in string, and length of string."
+   },
+   "correct": "c"
+  },
+  {
+   "id": "waec-phy-2020-028",
+   "number": 28,
+   "myschoolQ": 1958,
+   "stem": "The magnitude of the force experienced by a charge of 1.6 x 10⁻⁸C in a uniform electric field of intensity 5 x 10⁵NC⁻¹ is",
+   "options": {
+    "a": "3.2 x 10⁻¹⁴N",
+    "b": "8.0 x 10⁻¹³N",
+    "c": "8.0 x 10⁻³N",
+    "d": "3.1 x 10¹³ N"
+   },
+   "correct": "c"
+  },
+  {
+   "id": "waec-phy-2020-029",
+   "number": 29,
+   "myschoolQ": 1959,
+   "stem": "A motorcycle starting from rest is uniformly accelerated such that its velocity in 10s is 72kmhr⁻¹. What is its acceleration?",
+   "options": {
+    "a": "108ms⁻²",
+    "b": "86ms⁻²",
+    "c": "4ms²",
+    "d": "2ms²"
+   },
+   "correct": "d",
+   "note": "FIXED 2026-12-10: options a/b '108ms²'/'86ms²' -> '108ms⁻²'/'86ms⁻²' (superscript minus lost in transcription; units must be ms⁻²). Answer (d) verified: 72 km/h = 20 m/s; a = 20/10 = 2 m/s²."
+  },
+  {
+   "id": "waec-phy-2020-030",
+   "number": 30,
+   "myschoolQ": 1960,
+   "stem": "The temperature of an object is raised by 120°C. The resulting increase in its absolute temperature is",
+   "options": {
+    "a": "50K",
+    "b": "120 K",
+    "c": "200K",
+    "d": "393K"
+   },
+   "correct": "b"
+  },
+  {
+   "id": "waec-phy-2020-031",
+   "number": 31,
+   "myschoolQ": 1961,
+   "stem": "Which of the following statements about the motion of a simple pendulum is true?",
+   "options": {
+    "a": "It is a simple harmonic motion when the angle of displacement is large",
+    "b": "It passes the equilibrium position with minimum speed",
+    "c": "It possesses maximum kinetic energy at the extreme positions",
+    "d": "It swings faster at the poles than at the equator"
+   },
+   "correct": "d",
+   "note": "FIXED 2026-12-10: option d 'lt swings' -> 'It swings' (obvious typo). Answer (d) verified: g is larger at the poles, so the pendulum's period is shorter and it swings faster there."
+  },
+  {
+   "id": "waec-phy-2020-032",
+   "number": 32,
+   "myschoolQ": 1962,
+   "stem": "An electron of mass m and charge e moves in a circular path in a magnetic field of flux density B. How long does it take to complete one orbit?",
+   "options": {
+    "a": "2me/Bπ",
+    "b": "2B/meπ",
+    "c": "2π m/Be",
+    "d": "Be/(2 π m)"
+   },
+   "correct": "c"
+  },
+  {
+   "id": "waec-phy-2020-033",
+   "number": 33,
+   "myschoolQ": 1963,
+   "stem": "Which of the following statements about photoelectrons is correct?",
+   "options": {
+    "a": "A faint green light produces photoelectrons with less kinetic energy than a bright red light",
+    "b": "A red light releases a smaller number of electrons than a green light",
+    "c": "A faint green light produces photoelectrons with greater kinetic energy than a bright red light",
+    "d": "A red light produces more photoelectrons than a green light"
+   },
+   "correct": "c",
+   "note": "FIXED 2026-12-10: correct (b) -> (c). Photoelectric effect: K_max = hf - φ, so kinetic energy depends on frequency, not brightness — a faint green light (higher frequency) gives photoelectrons greater kinetic energy than a bright red light, so (c) is the true statement. Option (b) is false: the number of electrons released depends on intensity (photon flux), not colour — at equal intensity red light (more photons per joule) releases more electrons, not fewer. Confirmed against the photoelectric equation and the worked explanation on Prep50 (WAEC 2020 Q34)."
+  },
+  {
+   "id": "waec-phy-2020-034",
+   "number": 34,
+   "myschoolQ": 1964,
+   "stem": "The sketched graph above illustrates the heating curve of a 0.02kg of water. Determine the approximate value of the specific latent heat of vapourization of water",
+   "options": {
+    "a": "2.25 x 10⁶ J kg⁻¹",
+    "b": "4.17 x 10³ J kg⁻¹",
+    "c": "2.00 x 10³ J kg⁻¹",
+    "d": "1.00 x 10³ J kg⁻¹"
+   },
+   "correct": "a",
+   "hasDiagram": true,
+   "diagramNote": "Diagram: heating curve (temperature vs heat supplied) with a flat vaporisation plateau; figure saved locally.",
+   "image": "/images/waec/physics/2020/waec-2020-phy-obj-34.png",
+   "note": "Figure downloaded and read: heating curve, Temp/°C (4, 10, 20) vs Heat/J (8x10², 33x10², 53x10²); the flat plateau is the change-of-state (vaporisation) portion. Answer (a) verified as WAEC's key: 2.25 x 10⁶ J/kg is the standard specific latent heat of vaporisation of water, confirmed by the worked explanation on Prep50 (WAEC 2020 Q35). Note: the graph's printed numbers (plateau heat 2500 J for 0.02 kg) do not arithmetically give 2.25e6, so the question is answerable only as the approximate textbook value — the key, not the sketch, is what is served."
+  },
+  {
+   "id": "waec-phy-2020-035",
+   "number": 35,
+   "myschoolQ": 1965,
+   "stem": "In the hydraulic press, the force F applied is related to the diameter d of the cylinder by",
+   "options": {
+    "a": "F α d²",
+    "b": "F α d",
+    "c": "F α d⁻¹",
+    "d": "F α d⁻²"
+   },
+   "correct": "a"
+  },
+  {
+   "id": "waec-phy-2020-036",
+   "number": 36,
+   "myschoolQ": 1966,
+   "stem": "In an electric circuit, an inductor of inductance 0.5 H and resistance 50Ω is connected to an alternating current source of frequency 60 Hz. Calculate the impedance of the circuit.",
+   "options": {
+    "a": "50.0Ω",
+    "b": "450.5 Ω",
+    "c": "195.0 Ω",
+    "d": "1950.1 Ω"
+   },
+   "correct": "c"
+  },
+  {
+   "id": "waec-phy-2020-037",
+   "number": 37,
+   "myschoolQ": 1967,
+   "stem": "Which of the following statements correctly explains why a total solar eclipse would be seen by people on only a small portion of the earth's surface? The",
+   "options": {
+    "a": "moon is larger in diameter than the earth",
+    "b": "earth is larger in diameter than the sun",
+    "c": "earth revolves around the sun",
+    "d": "earth is larger in diameter than the moon."
+   },
+   "correct": "d"
+  },
+  {
+   "id": "waec-phy-2020-038",
+   "number": 38,
+   "myschoolQ": 1968,
+   "stem": "Water waves have a wavelength of 3.6cm and speed of 18cms⁻¹ in deep water. If the waves enter shallow water with wavelength of 2.0cm, calculate the speed of the waves in the shallow water.",
+   "options": {
+    "a": "0.4cms⁻¹",
+    "b": "2.5cms⁻¹",
+    "c": "10.0cms⁻¹",
+    "d": "10.8cms⁻¹"
+   },
+   "correct": "c"
+  },
+  {
+   "id": "waec-phy-2020-039",
+   "number": 39,
+   "myschoolQ": 1969,
+   "stem": "An a.c. generator can be converted to a d.c. electric motor by replacing the",
+   "options": {
+    "a": "slip rings with a split ring and connecting a battery",
+    "b": "split ring with slip rings and connecting a battery",
+    "c": "a.c. with d.c. source and connecting slip rings",
+    "d": "a.c. with d.c. source and connecting split rings"
+   },
+   "correct": "a"
+  },
+  {
+   "id": "waec-phy-2020-040",
+   "number": 40,
+   "myschoolQ": 1970,
+   "stem": "A ray of light travels obliquely from a less dense medium to a denser medium. Which of the following statements is true about the light?",
+   "options": {
+    "a": "The wavelength of the light increases in the second medium",
+    "b": "The speed of the light increases in the second medium",
+    "c": "The light refracts towards the normal",
+    "d": "There Is a change in the frequency of the light"
+   },
+   "correct": "c"
+  },
+  {
+   "id": "waec-phy-2020-041",
+   "number": 41,
+   "myschoolQ": 1971,
+   "stem": "An electron of mass 9.1x 10⁻³¹ kg is travelling at a speed of 2.0 x 10⁶ms⁻¹. Calculate the associate wavelength of the electron. [h = 6.6 x 10⁻³⁴ Js]",
+   "options": {
+    "a": "3.63 x10⁻¹⁰ m",
+    "b": "3.63 x 10⁻⁸ m",
+    "c": "3.63 x 10⁻⁷ m",
+    "d": "6.89 x 10⁻⁴ m"
+   },
+   "correct": "a",
+   "note": "FIXED 2026-12-10: stem 'h = 6.6. x 10⁻³⁴ Js' -> 'h = 6.6 x 10⁻³⁴ Js' (double dot typo). Answer (a) verified: λ = h/(mv) = 6.6e-34/(9.1e-31 x 2.0e6) = 3.63e-10 m."
+  },
+  {
+   "id": "waec-phy-2020-042",
+   "number": 42,
+   "myschoolQ": 1972,
+   "stem": "Which of the following statements about the process of melting of a solid are true? The temperature of the solid will I. remain steady until melting starts. II. keep rising until melting starts, III. remain steady as melting proceeds. IV. keep rising as melting proceeds.",
+   "options": {
+    "a": "I and III only",
+    "b": "III and IV only",
+    "c": "II and III only",
+    "d": "II and IV only"
+   },
+   "correct": "c",
+   "note": "FIXED 2026-12-10: Roman numerals rendered with lowercase L ('ll', 'Ill') and 'V' for 'IV' restored to I/II/III/IV in stem and options (confirmed against the 2020 WAEC paper text on WikiQuestions). Answer (c) verified: temperature rises until melting starts (II), then stays steady while melting proceeds (III)."
+  },
+  {
+   "id": "waec-phy-2020-043",
+   "number": 43,
+   "myschoolQ": 1973,
+   "stem": "A diver steps off a diving platform that is 10m above the water. If there is no air resistance during the fall, there will be a decrease in the diver's",
+   "options": {
+    "a": "gravitational potential energy",
+    "b": "total mechanical energy",
+    "c": "kinetic energy",
+    "d": "momentum"
+   },
+   "correct": "a"
+  },
+  {
+   "id": "waec-phy-2020-044",
+   "number": 44,
+   "myschoolQ": 1974,
+   "stem": "Which of the following actions would increase the electric force between two positively charged particles?",
+   "options": {
+    "a": "Decreasing the mass of the particles",
+    "b": "Decreasing the distance between the particles",
+    "c": "Increasing the distance between the particles",
+    "d": "Increasing the mass of the particles"
+   },
+   "correct": "b",
+   "note": "FIXED 2026-12-10: option c 'Increasing the assistance between the particles' -> 'Increasing the distance between the particles' (mis-transcription; confirmed against the 2020 WAEC paper text on WikiQuestions). Answer (b) verified: Coulomb force grows as distance decreases."
+  },
+  {
+   "id": "waec-phy-2020-045",
+   "number": 45,
+   "myschoolQ": 1975,
+   "stem": "A luminous object is one that",
+   "options": {
+    "a": "gives off dim blue-green light only in the dark.",
+    "b": "gives out light of its own",
+    "c": "shines by reflected light only",
+    "d": "glows only in the presence of light"
+   },
+   "correct": "b"
+  },
+  {
+   "id": "waec-phy-2020-046",
+   "number": 46,
+   "myschoolQ": 1976,
+   "stem": "Which of the following units is not fundamental?",
+   "options": {
+    "a": "Metre",
+    "b": "Kilogram",
+    "c": "Joule",
+    "d": "Candela"
+   },
+   "correct": "c"
+  },
+  {
+   "id": "waec-phy-2020-047",
+   "number": 47,
+   "myschoolQ": 1977,
+   "stem": "The vacuum between the double walls of a thermos flask reduces heat loss through",
+   "options": {
+    "a": "conduction and radiation",
+    "b": "convection and conduction",
+    "c": "radiation only",
+    "d": "conduction only"
+   },
+   "correct": "b"
+  },
+  {
+   "id": "waec-phy-2020-048",
+   "number": 48,
+   "myschoolQ": 1978,
+   "stem": "In photoelectric effect, the number of electron emitted per second from a metallic surface is proportional to the",
+   "options": {
+    "a": "intensity of the incident radiation",
+    "b": "frequency of the incident radiation",
+    "c": "energy of the incident radiation",
+    "d": "work function of the metal."
+   },
+   "correct": "a",
+   "note": "FIXED 2026-12-10: stem 'number of electrode emitted' -> 'number of electron emitted' (obvious typo). Answer (a) verified: number of photoelectrons emitted per second is proportional to the intensity of the incident radiation."
+  },
+  {
+   "id": "waec-phy-2020-049",
+   "number": 49,
+   "myschoolQ": 1979,
+   "stem": "When two cells of negligible internal resistances and equal e.m.f. denoted by E₁ and E₂ are connected in parallel, combined e.m.f. E is given by",
+   "options": {
+    "a": "E = E₁ + E₂",
+    "b": "1/E = 1/E₁ + 1/E₂",
+    "c": "E = E₁ = E₂",
+    "d": "E = E₁/E₂"
+   },
+   "correct": "c"
+  },
+  {
+   "id": "waec-phy-2020-050",
+   "number": 50,
+   "myschoolQ": 1980,
+   "stem": "Which of the following statement about viscosity is not true? it",
+   "options": {
+    "a": "depends on areas of the surfaces in contact",
+    "b": "occurs in fluids",
+    "c": "is independent of the relative velocity of the layers",
+    "d": "depends on the tangential force between the layers"
+   },
+   "correct": "c"
+  }
+ ],
+ "qualityFlags": {
+  "fixed": [
+   "waec-phy-2020-002",
+   "waec-phy-2020-014",
+   "waec-phy-2020-021",
+   "waec-phy-2020-025",
+   "waec-phy-2020-026",
+   "waec-phy-2020-029",
+   "waec-phy-2020-031",
+   "waec-phy-2020-033",
+   "waec-phy-2020-041",
+   "waec-phy-2020-042",
+   "waec-phy-2020-044",
+   "waec-phy-2020-048"
+  ],
+  "flagged": [
+   "waec-phy-2020-015"
+  ],
+  "notes": [
+   "waec-phy-2020-012",
+   "waec-phy-2020-023",
+   "waec-phy-2020-034"
+  ],
+  "diagramsSaved": [
+   "/images/waec/physics/2020/waec-2020-phy-obj-12.png",
+   "/images/waec/physics/2020/waec-2020-phy-obj-23.jpeg",
+   "/images/waec/physics/2020/waec-2020-phy-obj-25.png",
+   "/images/waec/physics/2020/waec-2020-phy-obj-26.jpeg",
+   "/images/waec/physics/2020/waec-2020-phy-obj-34.png"
+  ],
+  "diagramsNotDownloaded": [],
+  "excludedNonObjective": [
+   "Myschool Q1981",
+   "Myschool Q1982",
+   "Myschool Q1983",
+   "Myschool Q1984",
+   "Myschool Q1985",
+   "Myschool Q1986",
+   "Myschool Q1987",
+   "Myschool Q1988",
+   "Myschool Q1989",
+   "Myschool Q1990",
+   "Myschool Q1991",
+   "Myschool Q1992",
+   "Myschool Q1993",
+   "Myschool Q1994",
+   "Myschool Q1995"
+  ],
+  "duplicates": []
+ }
+}

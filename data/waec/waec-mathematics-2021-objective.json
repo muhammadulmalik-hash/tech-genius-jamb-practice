@@ -1,0 +1,759 @@
+{
+ "paper": "WAEC Mathematics 2021 Objective",
+ "subject": "Mathematics",
+ "subjectSlug": "mathematics",
+ "year": 2021,
+ "type": "objective",
+ "diet": "single-paper-per-year (StudentFirst serves one paper per year; May/June and GCE not split)",
+ "source": "myschool.ng/classroom/mathematics?exam_type=waec (Myschool Q2065–Q2113) — verified and fixed 2026-12-10",
+ "collected": "2026-12-10",
+ "collectedBy": "Myschool bulk fetch (no account)",
+ "totalQuestions": 49,
+ "collectedSoFar": 49,
+ "optionsObserved": 4,
+ "purpose": "bank",
+ "note": "Adopted into the WAEC bank 2026-12-10 after question-by-question verification against subject knowledge. Myschool shows FOUR options (A–D) while real WAEC papers have five; this paper is a 4-option version. Myschool holds only 49 objective questions labelled WAEC 2021 (of 50 in the real paper) — the 50th question is missing from Myschool's listing entirely (all 475 pages checked), so this paper is SHORT by one question; totalQuestions is 49, not 50. Myschool shows the correct option letter only — no worked solutions, so questions carry no solution field. No topic is shown on Myschool, so questions carry no topic field. Diagrams downloaded and localised in figures/ (9 figures). Two questions remain flagged and are excluded from the served set: Q19 (stem incomplete — no right angle/diagram to work the area from) and Q33 (marked answer wrong — figure proves x+y = 205°, not among the options).",
+ "questions": [
+  {
+   "id": "waec-mat-2021-001",
+   "number": 1,
+   "myschoolQ": 2065,
+   "stem": "correct 0.007985 to three significant figures.",
+   "options": {
+    "a": "0.0109",
+    "b": "0.0800",
+    "c": "0.00799",
+    "d": "0.008"
+   },
+   "correct": "c"
+  },
+  {
+   "id": "waec-mat-2021-002",
+   "number": 2,
+   "myschoolQ": 2066,
+   "stem": "Simplify: (11₂)²",
+   "options": {
+    "a": "1001 ₂",
+    "b": "1101 ₂",
+    "c": "101 ₂",
+    "d": "10001 ₂"
+   },
+   "correct": "a",
+   "note": "FIXED 2026-12-10: stem rendering '11 twₒ' tidied to (11₂)²; 11₂ = 3, 3² = 9 = 1001₂, answer (a) verified."
+  },
+  {
+   "id": "waec-mat-2021-003",
+   "number": 3,
+   "myschoolQ": 2067,
+   "stem": "Solve: 2^√(2x+1) = 32",
+   "options": {
+    "a": "13",
+    "b": "24",
+    "c": "12",
+    "d": "11"
+   },
+   "correct": "c",
+   "note": "FIXED 2026-12-10: stem re-rendered as 2^√(2x+1) = 32 — the only reading that yields an option: √(2x+1) = 5, x = 12, answer (c). The plain reading 2^(2x+1) = 32 gives x = 2, which is not among the options."
+  },
+  {
+   "id": "waec-mat-2021-004",
+   "number": 4,
+   "myschoolQ": 2068,
+   "stem": "If log ₁₀ 2 = m and log ₁₀ 3 = n, find log ₁₀ 24 in terms of m and n.",
+   "options": {
+    "a": "3m + n",
+    "b": "m + 3n",
+    "c": "4mn",
+    "d": "3mn"
+   },
+   "correct": "a"
+  },
+  {
+   "id": "waec-mat-2021-005",
+   "number": 5,
+   "myschoolQ": 2069,
+   "stem": "Find the 5th term of the sequence 2,5,10,17....?",
+   "options": {
+    "a": "22",
+    "b": "24",
+    "c": "36",
+    "d": "26"
+   },
+   "correct": "d"
+  },
+  {
+   "id": "waec-mat-2021-006",
+   "number": 6,
+   "myschoolQ": 2070,
+   "stem": "if p = {-3<x<1} and Q = {-1<x<3}, where x is a real number, find P n Q.",
+   "options": {
+    "a": "0",
+    "b": "-3, -2, -1, 0 and 1",
+    "c": "-2, -1 and 0",
+    "d": "-1, 0 and 1"
+   },
+   "correct": "a",
+   "note": "Answer (a) verified under the reading the options force: the only integer common to both sets is 0 (integers of P are -2,-1,0; of Q are 0,1,2). The stem says x is a real number, for which P ∩ Q = {-1 < x < 1}; option (a) '0' is the intended integer answer."
+  },
+  {
+   "id": "waec-mat-2021-007",
+   "number": 7,
+   "myschoolQ": 2071,
+   "stem": "Factorize 6pq-3rs-3ps+6qr",
+   "options": {
+    "a": "3(r -p)(2q + s)",
+    "b": "3(p + r)( 2q - 2q - s)",
+    "c": "3(2q - s)(p + r)",
+    "d": "3(r - p)(s - 2q)"
+   },
+   "correct": "c"
+  },
+  {
+   "id": "waec-mat-2021-008",
+   "number": 8,
+   "myschoolQ": 2072,
+   "stem": "What number should be subtracted from the sum of 2 1/6 and 2 7/12 to give 3 1/4 ?",
+   "options": {
+    "a": "1/3",
+    "b": "1 1/2",
+    "c": "1 1/6",
+    "d": "1/2"
+   },
+   "correct": "b"
+  },
+  {
+   "id": "waec-mat-2021-009",
+   "number": 9,
+   "myschoolQ": 2073,
+   "stem": "Mensah is 5 years old and joyce is thrice as old as mensah. In how many years will joyce be twice as old as Mensah?",
+   "options": {
+    "a": "3 years",
+    "b": "10 years",
+    "c": "5 years",
+    "d": "15 years"
+   },
+   "correct": "c"
+  },
+  {
+   "id": "waec-mat-2021-010",
+   "number": 10,
+   "myschoolQ": 2074,
+   "stem": "If 16 * 2 ⁽ˣ ⁺ ¹⁾ = 4 ˣ * 8 ⁽¹ ⁻ ˣ⁾ , find the value of x.",
+   "options": {
+    "a": "-4",
+    "b": "4",
+    "c": "1",
+    "d": "-1"
+   },
+   "correct": "d"
+  },
+  {
+   "id": "waec-mat-2021-011",
+   "number": 11,
+   "myschoolQ": 2075,
+   "stem": "The circumference of a circular track is 9km. A cyclist rides round it a number of times and stops after covering a distance of 302km. How far is the cyclist from the starting point?",
+   "options": {
+    "a": "5km",
+    "b": "6km",
+    "c": "7km",
+    "d": "3km"
+   },
+   "correct": "a"
+  },
+  {
+   "id": "waec-mat-2021-012",
+   "number": 12,
+   "myschoolQ": 2076,
+   "stem": "Simplify 2√7- 14/√7 + 7/√21",
+   "options": {
+    "a": "√21/21",
+    "b": "7 √21/21",
+    "c": "√21/3",
+    "d": "3√21"
+   },
+   "correct": "c"
+  },
+  {
+   "id": "waec-mat-2021-013",
+   "number": 13,
+   "myschoolQ": 2077,
+   "stem": "If 4x+2y=16 and 6x-2y=4 , find the value of (y-x).",
+   "options": {
+    "a": "8",
+    "b": "2",
+    "c": "4",
+    "d": "6"
+   },
+   "correct": "b"
+  },
+  {
+   "id": "waec-mat-2021-014",
+   "number": 14,
+   "myschoolQ": 2078,
+   "stem": "In the diagram, ∠ABC and ∠BCD are right angles, ∠BAD = t and ∠EDF = 70°. Find the value of t.",
+   "options": {
+    "a": "70°",
+    "b": "165°",
+    "c": "140°",
+    "d": "110°"
+   },
+   "correct": "d",
+   "hasDiagram": true,
+   "diagramNote": "Diagram: figure shown with the question; figure saved locally.",
+   "image": "/images/waec/mathematics/2021/waec-2021-mat-obj-14.jpeg",
+   "note": "Answer (d) 110° verified from the figure: ∠ADC = ∠EDF = 70° (vertically opposite), quadrilateral angles 90° + 90° + t + 70° = 360°, so t = 110°."
+  },
+  {
+   "id": "waec-mat-2021-015",
+   "number": 15,
+   "myschoolQ": 2079,
+   "stem": "The sum of the interior angles of a regular polygon with k sides is (3k-10) right angles. Find the size of the exterior angle?",
+   "options": {
+    "a": "60°",
+    "b": "40°",
+    "c": "90°",
+    "d": "120°"
+   },
+   "correct": "a"
+  },
+  {
+   "id": "waec-mat-2021-016",
+   "number": 16,
+   "myschoolQ": 2080,
+   "stem": "make u the subject in x = (2u-3)/(3u + 2)",
+   "options": {
+    "a": "u = (2x + 3)/(3x - 2)",
+    "b": "u = (2x - 3)/(3x - 2)",
+    "c": "u = (2x + 3)/(2 - 3x)",
+    "d": "u = (2x + 3)/(3x + 2)"
+   },
+   "correct": "c"
+  },
+  {
+   "id": "waec-mat-2021-017",
+   "number": 17,
+   "myschoolQ": 2081,
+   "stem": "A trader paid import duty of 38 kobo in the naira on the cost of an engine. If a total of #22,800.00 was paid as import duty, calculate the cost of the engine.",
+   "options": {
+    "a": "#60,000.00",
+    "b": "#120,000.00",
+    "c": "#24,000.00",
+    "d": "#18,000.00"
+   },
+   "correct": "a"
+  },
+  {
+   "id": "waec-mat-2021-018",
+   "number": 18,
+   "myschoolQ": 2082,
+   "stem": "The height of an equilateral triangle is 10√3 cm. Calculate its perimeter.",
+   "options": {
+    "a": "20cm",
+    "b": "60cm",
+    "c": "40cm",
+    "d": "30cm"
+   },
+   "correct": "b",
+   "note": "FIXED 2026-12-10: garbled stem 'of side is 10√3 cm' corrected to height = 10√3 cm — the only reading that yields an option: side = 20 cm, perimeter 60 cm, answer (b). (Side = 10√3 cm would give perimeter 30√3 cm, not an option.)"
+  },
+  {
+   "id": "waec-mat-2021-019",
+   "number": 19,
+   "myschoolQ": 2083,
+   "stem": "In △LMN, |LM| = 6cm, ∠LNM = x and sin x = 3/5. Find the area of △LMN",
+   "options": {
+    "a": "60cm²",
+    "b": "48cm²",
+    "c": "24cm²",
+    "d": "30cm²"
+   },
+   "correct": "c",
+   "note": "FIXED 2026-12-10: duplicated 'sin x = sin x' tidied to 'sin x'.",
+   "flag": "STEM_INCOMPLETE: the stem as recorded gives no right angle and no diagram, so the area cannot be worked from the stem alone. Marked answer (c) 24 cm² is consistent with the right-angled reading (LM = 6 opposite angle N, sin x = 3/5 gives hypotenuse 10, other side 8, area ½×6×8 = 24), but that reading is not in the stem — the real paper must settle it."
+  },
+  {
+   "id": "waec-mat-2021-020",
+   "number": 20,
+   "myschoolQ": 2084,
+   "stem": "Consider the statements: P = All students offering Literature(L) also offer History(H); Q = Students offering History(H) do not offer Geography(G). Which of the Venn diagrams correctly illustrates the two statements?",
+   "options": {
+    "a": "A",
+    "b": "B",
+    "c": "C",
+    "d": "D"
+   },
+   "correct": "c",
+   "hasDiagram": true,
+   "diagramNote": "Diagram: figure shown with the question; figure saved locally.",
+   "note": "FIXED 2026-12-10: stem grammar tidied ('Which of the Venn diagram correctly illustrate' -> 'Which of the Venn diagrams correctly illustrates'); meaning unchanged. Answer (c) verified from the figure: diagram C shows G separate and L inside H (all L offer H; no H offers G).",
+   "image": "/images/waec/mathematics/2021/waec-2021-mat-obj-20.jpeg"
+  },
+  {
+   "id": "waec-mat-2021-021",
+   "number": 21,
+   "myschoolQ": 2085,
+   "stem": "Find The quadratic Equation Whose Roots Are -2q And 5q.",
+   "options": {
+    "a": "3x² + 3qx - 10q²",
+    "b": "x² + 3qx + 10q²",
+    "c": "x² - 3qx + 10q²",
+    "d": "x² - 3qx - 10q²"
+   },
+   "correct": "d"
+  },
+  {
+   "id": "waec-mat-2021-022",
+   "number": 22,
+   "myschoolQ": 2086,
+   "stem": "If tan θ = 3/4, 180° < θ < 270°, find the value of cos θ.",
+   "options": {
+    "a": "4/5",
+    "b": "3/5",
+    "c": "- 4/5",
+    "d": "- 3/5"
+   },
+   "correct": "c",
+   "note": "FIXED 2026-12-10: garbled 'tanθ = frac34' rendered as tan θ = 3/4; in the 3rd quadrant cos θ = -4/5, answer (c) verified."
+  },
+  {
+   "id": "waec-mat-2021-023",
+   "number": 23,
+   "myschoolQ": 2087,
+   "stem": "If 2/(x-3) - 3/(x-2) = p/((x-3)(x -2)) , find p.",
+   "options": {
+    "a": "5 - x",
+    "b": "- (x + 5)",
+    "c": "13 - x",
+    "d": "- (5x - 13)"
+   },
+   "correct": "a"
+  },
+  {
+   "id": "waec-mat-2021-024",
+   "number": 24,
+   "myschoolQ": 2088,
+   "stem": "The diagonal of a rhombus are 12cm and 5cm. calculate its perimeter",
+   "options": {
+    "a": "26cm",
+    "b": "24cm",
+    "c": "17cm",
+    "d": "34cm"
+   },
+   "correct": "a"
+  },
+  {
+   "id": "waec-mat-2021-025",
+   "number": 25,
+   "myschoolQ": 2089,
+   "stem": "In the diagram, YZ is produced to T. If |XY| = |ZY| and ∠XYT = 40°, find ∠XZT",
+   "options": {
+    "a": "110°",
+    "b": "130°",
+    "c": "140°",
+    "d": "180°"
+   },
+   "correct": "a",
+   "hasDiagram": true,
+   "diagramNote": "Diagram: figure shown with the question; figure saved locally.",
+   "note": "FIXED 2026-12-10: stem '△XYZ is produced to T' corrected to 'YZ is produced to T' (the figure shows the side YZ extended to T); answer (a) 110° verified from the figure: ∠XYZ = 40°, XY = ZY gives base angles 70°, ∠XZT = 180° - 70° = 110°. Answer (a) 110° verified from the figure: ∠XYZ = 40°, XY = ZY gives base angles 70°, ∠XZT = 180° - 70° = 110°.",
+   "image": "/images/waec/mathematics/2021/waec-2021-mat-obj-25.jpeg"
+  },
+  {
+   "id": "waec-mat-2021-026",
+   "number": 26,
+   "myschoolQ": 2090,
+   "stem": "A solid brass cube is melted and recast as a solid cone of height h and base radius r. If the height of the cube is h, find r in terms of h.",
+   "options": {
+    "a": "r = h",
+    "b": "r = √ 3h²/π",
+    "c": "r = πh",
+    "d": "r = h √ 3/h"
+   },
+   "correct": "b"
+  },
+  {
+   "id": "waec-mat-2021-027",
+   "number": 27,
+   "myschoolQ": 2091,
+   "stem": "Which of the following is not an exterior angle of a regular polygon?",
+   "options": {
+    "a": "66°",
+    "b": "72°",
+    "c": "24°",
+    "d": "15°"
+   },
+   "correct": "a"
+  },
+  {
+   "id": "waec-mat-2021-028",
+   "number": 28,
+   "myschoolQ": 2092,
+   "stem": "From a point T, a man moves 12km due west and then moves 12km due south to another point Q. Calculate the bearing of T from Q.",
+   "options": {
+    "a": "225°",
+    "b": "315°",
+    "c": "045°",
+    "d": "135°"
+   },
+   "correct": "c"
+  },
+  {
+   "id": "waec-mat-2021-029",
+   "number": 29,
+   "myschoolQ": 2093,
+   "stem": "In the diagram, O is the centre of the circle PQRS, ∠PQR = 72° and OR is parallel to PS. Find ∠ OPS.",
+   "options": {
+    "a": "18°",
+    "b": "108°",
+    "c": "54°",
+    "d": "36°"
+   },
+   "correct": "d",
+   "hasDiagram": true,
+   "diagramNote": "Diagram: figure shown with the question; figure saved locally.",
+   "image": "/images/waec/mathematics/2021/waec-2021-mat-obj-29.jpeg",
+   "note": "Answer (d) 36° verified from the figure: ∠POR = 2 × ∠PQR = 144° (angle at centre), OR ∥ PS gives ∠OPS = 180° - 144° = 36°."
+  },
+  {
+   "id": "waec-mat-2021-030",
+   "number": 30,
+   "myschoolQ": 2094,
+   "stem": "A trapezium of parallel sides 10cm and 21cm and height 8cm is inscribed in a circle of radius 7cm. Calculate the area of the region not covered by the trapezium. π = 22/7",
+   "options": {
+    "a": "84cm²",
+    "b": "80cm²",
+    "c": "30cm²",
+    "d": "94cm²"
+   },
+   "correct": "c",
+   "note": "FIXED 2026-12-10: typo 'parellel' -> 'parallel'. Trapezium area 124 cm², circle area 154 cm², difference 30 cm², answer (c) verified."
+  },
+  {
+   "id": "waec-mat-2021-031",
+   "number": 31,
+   "myschoolQ": 2095,
+   "stem": "Find, correct to two decimal places, the mean of 1 1/2, 2 2/3, 3 3/4, 4 4/5, and 5 5/6.",
+   "options": {
+    "a": "3.71",
+    "b": "3.70",
+    "c": "3.69",
+    "d": "3.72"
+   },
+   "correct": "a",
+   "note": "FIXED 2026-12-10: 'correct to two decimal' -> 'correct to two decimal places'. Sum 18.55, mean 3.71, answer (a) verified."
+  },
+  {
+   "id": "waec-mat-2021-032",
+   "number": 32,
+   "myschoolQ": 2096,
+   "stem": "A cyclist moved at a speed of X km/h for 2 hours. He then increased his speed by 2 km/h for the next 3 hours. If the total distance covered is 36 km, calculate his initial speed.",
+   "options": {
+    "a": "12km/h",
+    "b": "3km/h",
+    "c": "4km/h",
+    "d": "6km/h"
+   },
+   "correct": "d",
+   "note": "FIXED 2026-12-10: typo 'initials speed' -> 'initial speed'. 2x + 3(x+2) = 36 gives x = 6 km/h, answer (d) verified."
+  },
+  {
+   "id": "waec-mat-2021-033",
+   "number": 33,
+   "myschoolQ": 2097,
+   "stem": "find the value of (x+y)",
+   "options": {
+    "a": "215°",
+    "b": "70°",
+    "c": "135°",
+    "d": "145°"
+   },
+   "correct": "a",
+   "hasDiagram": true,
+   "diagramNote": "Diagram: figure shown with the question; figure saved locally.",
+   "flag": "MARKED_ANSWER_WRONG: the figure gives x = 135° (corresponding angle to the 135° angle, parallels) and y = 70° (110° angle gives the transversal 70° to the horizontal), so x + y = 205°, which is NOT among the options. Marked answer (a) 215° is wrong; no option is correct. Excluded from the served set.",
+   "image": "/images/waec/mathematics/2021/waec-2021-mat-obj-33.jpeg",
+   "note": "Figure saved locally; see flag — the figure proves x + y = 205°, not the marked 215°."
+  },
+  {
+   "id": "waec-mat-2021-034",
+   "number": 34,
+   "myschoolQ": 2098,
+   "stem": "In the diagram, MP̅ is a tangent to the circle NQR, ∠PNQ = 64° and |RQ̅| = |RN̅|. Find the angle marked t.",
+   "options": {
+    "a": "130°",
+    "b": "115°",
+    "c": "58°",
+    "d": "68°"
+   },
+   "correct": "c",
+   "hasDiagram": true,
+   "diagramNote": "Diagram: figure shown with the question; figure saved locally.",
+   "note": "FIXED 2026-12-10: stray '∠NQR,' fragment removed and 'angle market t' -> 'angle marked t'; figure confirms ∠PNQ = 64° and RQ = RN (tick marks). Answer (c) 58° verified from the figure: alternate segment theorem gives ∠NRQ = 64°, and RQ = RN makes ∠RNQ = ∠RQN = (180-64)/2 = 58°. Answer (c) 58° verified from the figure: see note on the stem fix.",
+   "image": "/images/waec/mathematics/2021/waec-2021-mat-obj-34.jpeg"
+  },
+  {
+   "id": "waec-mat-2021-035",
+   "number": 35,
+   "myschoolQ": 2099,
+   "stem": "find the first quartile of 7,8,7,9,11,8,7,9,6 and 8.",
+   "options": {
+    "a": "8.5",
+    "b": "7.0",
+    "c": "7.5",
+    "d": "8.0"
+   },
+   "correct": "b"
+  },
+  {
+   "id": "waec-mat-2021-036",
+   "number": 36,
+   "myschoolQ": 2100,
+   "stem": "In the diagram, PQRS is a cyclic quadrilateral. Find the value of x.",
+   "options": {
+    "a": "50°",
+    "b": "30°",
+    "c": "80°",
+    "d": "100°"
+   },
+   "correct": "a",
+   "hasDiagram": true,
+   "diagramNote": "Diagram: figure shown with the question; figure saved locally.",
+   "note": "FIXED 2026-12-10: 'PQRS is a circle' -> 'PQRS is a cyclic quadrilateral' (the figure shows quadrilateral PQRS inscribed in the circle). Answer (a) 50° verified from the figure: x + (x+y) = 180 and (2y-30) + x = 180 give x = 50, y = 80. Answer (a) 50° verified from the figure: see note on the stem fix.",
+   "image": "/images/waec/mathematics/2021/waec-2021-mat-obj-36.jpeg"
+  },
+  {
+   "id": "waec-mat-2021-037",
+   "number": 37,
+   "myschoolQ": 2101,
+   "stem": "A cone has a base radius of 8cm and height 11cm. calculate , correct to 2d.p, the curved surface area",
+   "options": {
+    "a": "341.98cm²",
+    "b": "276.57cm²",
+    "c": "201.14cm²",
+    "d": "477.71cm²"
+   },
+   "correct": "a"
+  },
+  {
+   "id": "waec-mat-2021-038",
+   "number": 38,
+   "myschoolQ": 2102,
+   "stem": "Given that sin x = 3/5 , 0 ≤ x ≤ 90, evaluate (tan x + 2cosx)",
+   "options": {
+    "a": "2 11/20",
+    "b": "2 7/20",
+    "c": "11/20",
+    "d": "1/20"
+   },
+   "correct": "b"
+  },
+  {
+   "id": "waec-mat-2021-039",
+   "number": 39,
+   "myschoolQ": 2103,
+   "stem": "In the diagram, line EC̅ is a diameter of the circle ABCDE. If angle ABC equals 158°, find ∠ADE",
+   "options": {
+    "a": "112",
+    "b": "90",
+    "c": "68",
+    "d": "22"
+   },
+   "correct": "c",
+   "hasDiagram": true,
+   "diagramNote": "Diagram: figure shown with the question; figure saved locally.",
+   "image": "/images/waec/mathematics/2021/waec-2021-mat-obj-39.jpeg",
+   "note": "Answer (c) 68° verified from the figure: ∠AEC = 180° - 158° = 22° (cyclic quadrilateral ABCE), ∠EAC = 90° (angle in a semicircle on diameter EC), so ∠ACE = 68°, and ∠ADE = ∠ACE (same segment, subtending AE)."
+  },
+  {
+   "id": "waec-mat-2021-040",
+   "number": 40,
+   "myschoolQ": 2104,
+   "stem": "Height(cm) | 160 | 161 | 162 | 163 | 164 | 165; No. of players | 4 | 6 | 3 | 7 | 8 | 9. The table shows the height of 37 players of a basketball team. Calculate, correct to one decimal place, the mean height of the players.",
+   "options": {
+    "a": "163.0",
+    "b": "162.0",
+    "c": "160.0",
+    "d": "165.0"
+   },
+   "correct": "a",
+   "note": "FIXED 2026-12-10: 'calculates correct to one decimal place' -> 'calculate, correct to one decimal place'. Total 6030/37 = 162.97 ≈ 163.0, answer (a) verified."
+  },
+  {
+   "id": "waec-mat-2021-041",
+   "number": 41,
+   "myschoolQ": 2105,
+   "stem": "XY̅ is a line segments with the coordinates X (- 8,- 12) and Y(p,q). if the midpoint of XY̅ is (-4,-2) find the coordinates of Y.",
+   "options": {
+    "a": "(-6,-2)",
+    "b": "(0,8)",
+    "c": "(4,10)",
+    "d": "(0,4)"
+   },
+   "correct": "b"
+  },
+  {
+   "id": "waec-mat-2021-042",
+   "number": 42,
+   "myschoolQ": 2106,
+   "stem": "500 tickets were sold for a concert. Tickets for adults and children were sold at $4.50 and $3.00 respectively. If the total receipts for the concert was $1987.50, how many tickets for adults were sold?",
+   "options": {
+    "a": "325",
+    "b": "235",
+    "c": "175",
+    "d": "400"
+   },
+   "correct": "a",
+   "note": "FIXED 2026-12-10: 'for the concerts' -> 'for the concert'; punctuation added. 4.5a + 3(500-a) = 1987.50 gives a = 325, answer (a) verified."
+  },
+  {
+   "id": "waec-mat-2021-043",
+   "number": 43,
+   "myschoolQ": 2107,
+   "stem": "The distance d between two villages is more than 18 KM but not more than 23 KM. Which of these inequalities represents the statement?",
+   "options": {
+    "a": "18 ≤ d ≤ 23",
+    "b": "18 < d < 23",
+    "c": "18 ≤ d < 23",
+    "d": "18 < d ≤ 23"
+   },
+   "correct": "d",
+   "note": "FIXED 2026-12-10: 'east more than' -> 'is more than' (typo; the inequality options prove the reading). 18 < d ≤ 23, answer (d) verified."
+  },
+  {
+   "id": "waec-mat-2021-044",
+   "number": 44,
+   "myschoolQ": 2108,
+   "stem": "The pie chart represents the distribution of fruits on display in the shop if there are 60 apples on display how many oranges are there?",
+   "options": {
+    "a": "80",
+    "b": "270",
+    "c": "120",
+    "d": "90"
+   },
+   "correct": "d",
+   "hasDiagram": true,
+   "diagramNote": "Diagram: figure shown with the question; figure saved locally.",
+   "image": "/images/waec/mathematics/2021/waec-2021-mat-obj-44.jpeg",
+   "note": "Answer (d) 90 verified from the figure: pie sectors Apple 80°, Banana 60°, Pawpaw 100°, so Orange = 120°; 60 apples at 80° gives 60 × 120/80 = 90 oranges."
+  },
+  {
+   "id": "waec-mat-2021-045",
+   "number": 45,
+   "myschoolQ": 2109,
+   "stem": "A box contains 40 identical balls of which 10 are red and 12 are blue. if a ball is selected at random from the box what is the probability that it is neither red nor blue?",
+   "options": {
+    "a": "9/20",
+    "b": "3/10",
+    "c": "1/4",
+    "d": "11/20"
+   },
+   "correct": "a"
+  },
+  {
+   "id": "waec-mat-2021-046",
+   "number": 46,
+   "myschoolQ": 2110,
+   "stem": "A fair die is tossed twice. What is the probability of getting a sum of at least 10?",
+   "options": {
+    "a": "5/36",
+    "b": "2/3",
+    "c": "5/18",
+    "d": "1/6"
+   },
+   "correct": "d",
+   "note": "FIXED 2026-12-10: 'probability of get a sum' -> 'probability of getting a sum'. Six outcomes (4,6),(5,5),(5,6),(6,4),(6,5),(6,6) out of 36 = 1/6, answer (d) verified."
+  },
+  {
+   "id": "waec-mat-2021-047",
+   "number": 47,
+   "myschoolQ": 2111,
+   "stem": "A man will be (x+10)years old in 8years time. If 2years ago he was 63 years., find the value of x",
+   "options": {
+    "a": "55",
+    "b": "63",
+    "c": "57",
+    "d": "67"
+   },
+   "correct": "b"
+  },
+  {
+   "id": "waec-mat-2021-048",
+   "number": 48,
+   "myschoolQ": 2112,
+   "stem": "The equation of a line is given as 3 x - 5y = 7. Find its gradient (slope)",
+   "options": {
+    "a": "5/3 .",
+    "b": "3/5 .",
+    "c": "(-3)/5 .",
+    "d": "(-5)/3 ."
+   },
+   "correct": "b"
+  },
+  {
+   "id": "waec-mat-2021-049",
+   "number": 49,
+   "myschoolQ": 2113,
+   "stem": "For what value of x is (4 - 2x)/(x + 1) undefined.",
+   "options": {
+    "a": "2",
+    "b": "-1",
+    "c": "1",
+    "d": "-2"
+   },
+   "correct": "b"
+  }
+ ],
+ "qualityFlags": {
+  "fixed": [
+   "waec-mat-2021-002",
+   "waec-mat-2021-003",
+   "waec-mat-2021-018",
+   "waec-mat-2021-019",
+   "waec-mat-2021-020",
+   "waec-mat-2021-022",
+   "waec-mat-2021-025",
+   "waec-mat-2021-030",
+   "waec-mat-2021-031",
+   "waec-mat-2021-032",
+   "waec-mat-2021-034",
+   "waec-mat-2021-036",
+   "waec-mat-2021-040",
+   "waec-mat-2021-042",
+   "waec-mat-2021-043",
+   "waec-mat-2021-046"
+  ],
+  "flagged": [
+   "waec-mat-2021-019",
+   "waec-mat-2021-033"
+  ],
+  "notes": [],
+  "diagramsSaved": [
+   "/images/waec/mathematics/2021/waec-2021-mat-obj-14.jpeg",
+   "/images/waec/mathematics/2021/waec-2021-mat-obj-20.jpeg",
+   "/images/waec/mathematics/2021/waec-2021-mat-obj-25.jpeg",
+   "/images/waec/mathematics/2021/waec-2021-mat-obj-29.jpeg",
+   "/images/waec/mathematics/2021/waec-2021-mat-obj-33.jpeg",
+   "/images/waec/mathematics/2021/waec-2021-mat-obj-34.jpeg",
+   "/images/waec/mathematics/2021/waec-2021-mat-obj-36.jpeg",
+   "/images/waec/mathematics/2021/waec-2021-mat-obj-39.jpeg",
+   "/images/waec/mathematics/2021/waec-2021-mat-obj-44.jpeg"
+  ],
+  "diagramsNotDownloaded": [],
+  "excludedNonObjective": [
+   "Myschool Q2114",
+   "Myschool Q2115",
+   "Myschool Q2116",
+   "Myschool Q2117",
+   "Myschool Q2118",
+   "Myschool Q2119",
+   "Myschool Q2120",
+   "Myschool Q2121",
+   "Myschool Q2122",
+   "Myschool Q2123",
+   "Myschool Q2124",
+   "Myschool Q2125",
+   "Myschool Q2126"
+  ],
+  "duplicates": []
+ }
+}

@@ -1,0 +1,705 @@
+{
+ "paper": "WAEC Mathematics 2022 Objective",
+ "subject": "Mathematics",
+ "subjectSlug": "mathematics",
+ "year": 2022,
+ "type": "objective",
+ "diet": "single-paper-per-year (StudentFirst serves one paper per year; May/June and GCE not split)",
+ "source": "myschool.ng/classroom/mathematics?exam_type=waec (Myschool Q2127–Q2173) — verified and fixed 2026-12-10",
+ "collected": "2026-12-10",
+ "collectedBy": "Myschool bulk fetch (no account)",
+ "totalQuestions": 47,
+ "collectedSoFar": 47,
+ "optionsObserved": 4,
+ "purpose": "bank",
+ "note": "Adopted into the WAEC bank 2026-12-10 after question-by-question verification. SHORT OF 50: Myschool holds only 47 objective questions labelled WAEC 2022 (of 50 in the real paper); 3 questions are missing and do not appear anywhere in Myschool's WAEC Mathematics listing. Myschool shows FOUR options (A–D) while real WAEC papers have five; this paper is a 4-option version. Myschool shows the correct option letter only — no worked solutions, so questions carry no solution or topic field. Diagrams downloaded and localised in figures/ (Q20/Q21 share one circle figure; Q24's figure was also attached to Q25 by Myschool and is not served there). One question remains flagged (Q29, duplicate of Q28) and is excluded from the served set until the real paper settles it.",
+ "questions": [
+  {
+   "id": "waec-mat-2022-001",
+   "number": 1,
+   "myschoolQ": 2127,
+   "stem": "Evaluate, correct to four significant figures, (573.06 x 184.25).",
+   "options": {
+    "a": "105600.00",
+    "b": "105622.00",
+    "c": "105500.00",
+    "d": "105632.00"
+   },
+   "correct": "a"
+  },
+  {
+   "id": "waec-mat-2022-002",
+   "number": 2,
+   "myschoolQ": 2128,
+   "stem": "Change 432₅ to a number in base three.",
+   "options": {
+    "a": "10100₃",
+    "b": "11100₃",
+    "c": "11101₃",
+    "d": "10110₃"
+   },
+   "correct": "b",
+   "note": "FIXED 2026-12-10: garbled subscript rendering tidied ('432 fivₑ' -> '432₅'; options 'tₕrₑₑ' -> '₃'). Meaning unchanged; 432₅ = 117 = 11100₃ (b)."
+  },
+  {
+   "id": "waec-mat-2022-003",
+   "number": 3,
+   "myschoolQ": 2129,
+   "stem": "Given that A and B are sets such that n(A) = 8, n(B)=12 and n(AnB) =3, find n(AuB).",
+   "options": {
+    "a": "15",
+    "b": "17",
+    "c": "20",
+    "d": "23"
+   },
+   "correct": "b"
+  },
+  {
+   "id": "waec-mat-2022-004",
+   "number": 4,
+   "myschoolQ": 2130,
+   "stem": "If √24 + √96 - √600 = y√6, find the value of y",
+   "options": {
+    "a": "4",
+    "b": "2",
+    "c": "-2",
+    "d": "-4"
+   },
+   "correct": "d"
+  },
+  {
+   "id": "waec-mat-2022-005",
+   "number": 5,
+   "myschoolQ": 2131,
+   "stem": "Evaluate 23 x 54 (mod 7)",
+   "options": {
+    "a": "2",
+    "b": "3",
+    "c": "5",
+    "d": "6"
+   },
+   "correct": "b"
+  },
+  {
+   "id": "waec-mat-2022-006",
+   "number": 6,
+   "myschoolQ": 2132,
+   "stem": "If 4³ˣ = 16 ˣ⁺¹ , find the value of x",
+   "options": {
+    "a": "2",
+    "b": "3",
+    "c": "4",
+    "d": "5"
+   },
+   "correct": "a"
+  },
+  {
+   "id": "waec-mat-2022-007",
+   "number": 7,
+   "myschoolQ": 2133,
+   "stem": "A weaver bought a bundle of grass for $ 50.00 from which he made 8 mats. If each mat was sold for $ 15.00, find the percentage profit.",
+   "options": {
+    "a": "240%",
+    "b": "140%",
+    "c": "120%",
+    "d": "40%"
+   },
+   "correct": "b"
+  },
+  {
+   "id": "waec-mat-2022-008",
+   "number": 8,
+   "myschoolQ": 2134,
+   "stem": "Find the 17th term of the Arithmetic Progression (A.P):-6,-1,4",
+   "options": {
+    "a": "-91",
+    "b": "-86",
+    "c": "74",
+    "d": "79"
+   },
+   "correct": "c",
+   "note": "FIXED 2026-12-10: typo '17term' -> '17th term'. Answer verified: -6 + 16 x 5 = 74 (c)."
+  },
+  {
+   "id": "waec-mat-2022-009",
+   "number": 9,
+   "myschoolQ": 2135,
+   "stem": "M varies directly as n and inversely as the square of p. If M= 3 when n = 2 and p = 1, find M in terms of n and p.",
+   "options": {
+    "a": "3n/2p²",
+    "b": "2n/3p²",
+    "c": "2n/3p",
+    "d": "3n²/2p²"
+   },
+   "correct": "a"
+  },
+  {
+   "id": "waec-mat-2022-010",
+   "number": 10,
+   "myschoolQ": 2136,
+   "stem": "If a = 3 and b = -7, find the value of (5b+(a+b)²)/((a-b)²)",
+   "options": {
+    "a": "0.51",
+    "b": "0.91",
+    "c": "-0.19",
+    "d": "-0.51"
+   },
+   "correct": "c"
+  },
+  {
+   "id": "waec-mat-2022-011",
+   "number": 11,
+   "myschoolQ": 2137,
+   "stem": "Three boys shared D 10,500.00 in the ratio 6:7:8. Find the largest share.",
+   "options": {
+    "a": "4000",
+    "b": "5000",
+    "c": "4500",
+    "d": "3500"
+   },
+   "correct": "a"
+  },
+  {
+   "id": "waec-mat-2022-012",
+   "number": 12,
+   "myschoolQ": 2138,
+   "stem": "The length of a piece of stick is 1.75 m. A boy measured it as 1.80 m. Find the percentage error",
+   "options": {
+    "a": "4 4/7",
+    "b": "2 6/7",
+    "c": "2 7/9",
+    "d": "4 7/9"
+   },
+   "correct": "b"
+  },
+  {
+   "id": "waec-mat-2022-013",
+   "number": 13,
+   "myschoolQ": 2139,
+   "stem": "If 5x + 3y=4 and 5x-3y= 2, what is the value of (25x² -9y² )?",
+   "options": {
+    "a": "20",
+    "b": "16",
+    "c": "2",
+    "d": "8"
+   },
+   "correct": "d"
+  },
+  {
+   "id": "waec-mat-2022-014",
+   "number": 14,
+   "myschoolQ": 2140,
+   "stem": "Mary has $ 3.00 more than Ben but $ 5.00 less than Jane. If Mary has $ x, how much does Jane and Ben have altogether?",
+   "options": {
+    "a": "$(2x-8)",
+    "b": "$(2x+8)",
+    "c": "$(2x-2)",
+    "d": "$(2x+2)"
+   },
+   "correct": "d"
+  },
+  {
+   "id": "waec-mat-2022-015",
+   "number": 15,
+   "myschoolQ": 2141,
+   "stem": "Consider the statements: p: Stephen is intelligent q: Stephen is good at Mathematics If p⇒q, which of the following is a valid conclusion?",
+   "options": {
+    "a": "If Stephen is good at Mathematics, then he is intelligent",
+    "b": "If Stephen is not good at Mathematics, then he is not intelligent",
+    "c": "If Stephen is not intelligent, then he is not good at Mathematics",
+    "d": "If Stephen is not good at Mathematics, then he is intelligent"
+   },
+   "correct": "b"
+  },
+  {
+   "id": "waec-mat-2022-016",
+   "number": 16,
+   "myschoolQ": 2142,
+   "stem": "What value of p will make (x² - 4x + p) a perfect square?",
+   "options": {
+    "a": "-2",
+    "b": "16",
+    "c": "4",
+    "d": "-8"
+   },
+   "correct": "c"
+  },
+  {
+   "id": "waec-mat-2022-017",
+   "number": 17,
+   "myschoolQ": 2143,
+   "stem": "Find the value of x such that 1/x + 4/3x - 5/6x + 1 = 0",
+   "options": {
+    "a": "1/6",
+    "b": "1/4",
+    "c": "(-3)/2",
+    "d": "(-7)/6"
+   },
+   "correct": "c",
+   "note": "FIXED 2026-12-10: stray leading '.' removed from stem. Answer verified: 6 + 8 - 5 + 6x = 0 gives x = -3/2 (c)."
+  },
+  {
+   "id": "waec-mat-2022-018",
+   "number": 18,
+   "myschoolQ": 2144,
+   "stem": "Make t the subject of k = m √ (t-p)/r",
+   "options": {
+    "a": "(k²r + p)/m²",
+    "b": "(k²r + pm²)/m²",
+    "c": "(k²r - p)/m²",
+    "d": "(k²r + p²)/m²"
+   },
+   "correct": "b"
+  },
+  {
+   "id": "waec-mat-2022-019",
+   "number": 19,
+   "myschoolQ": 2145,
+   "stem": "An exterior angle of a regular polygon is 22.5°. Find the number of sides.",
+   "options": {
+    "a": "13",
+    "b": "14",
+    "c": "15",
+    "d": "16"
+   },
+   "correct": "d"
+  },
+  {
+   "id": "waec-mat-2022-020",
+   "number": 20,
+   "myschoolQ": 2146,
+   "stem": "In the diagram, ∠POQ = 150° and the radius of the circle PSQR is 4.2cm. [take π = 22/7] What is the length of the minor arc?",
+   "options": {
+    "a": "11cm",
+    "b": "15.4cm",
+    "c": "17.64cm",
+    "d": "23.10cm"
+   },
+   "correct": "a",
+   "hasDiagram": true,
+   "diagramNote": "Circle centre O, radius OP = 4.2 cm, ∠POQ = 150°; figure saved locally.",
+   "image": "/images/waec/mathematics/2022/waec-2022-mat-obj-20.jpeg",
+   "note": "FIXED 2026-12-10: degree symbol added to ∠POQ = 150°. Minor arc verified from the figure: 150/360 x 2 x (22/7) x 4.2 = 11 cm (a)."
+  },
+  {
+   "id": "waec-mat-2022-021",
+   "number": 21,
+   "myschoolQ": 2147,
+   "stem": "Find the area of the sector OPSQ",
+   "options": {
+    "a": "15.40cm²",
+    "b": "17.64cm²",
+    "c": "23.10cm²",
+    "d": "32.34cm²"
+   },
+   "correct": "d",
+   "hasDiagram": true,
+   "diagramNote": "Same circle figure as Q20 (centre O, radius 4.2 cm, ∠POQ = 150°); sector OPSQ is the major sector through S; figure saved locally.",
+   "image": "/images/waec/mathematics/2022/waec-2022-mat-obj-21.jpeg",
+   "note": "Answer (d) verified from the figure: sector OPSQ is the MAJOR sector (360° - 150° = 210°), area = 210/360 x (22/7) x 4.2² = 32.34 cm². The minor sector would be 23.10 cm² (option c)."
+  },
+  {
+   "id": "waec-mat-2022-022",
+   "number": 22,
+   "myschoolQ": 2148,
+   "stem": "A ladder 6m long leans against a vertical wall at an angle 53° to the horizontal. How high up the wall does the ladder reach?",
+   "options": {
+    "a": "3.611m",
+    "b": "4.521m",
+    "c": "4.792m",
+    "d": "3.962m"
+   },
+   "correct": "c"
+  },
+  {
+   "id": "waec-mat-2022-023",
+   "number": 23,
+   "myschoolQ": 2149,
+   "stem": "A cylinder, opened at one end, has a radius of 3.5cm and height 8cm. calculate the total surface area",
+   "options": {
+    "a": "126.5cm²",
+    "b": "165.0cm²",
+    "c": "212.0cm²",
+    "d": "214.5cm²"
+   },
+   "correct": "d"
+  },
+  {
+   "id": "waec-mat-2022-024",
+   "number": 24,
+   "myschoolQ": 2150,
+   "stem": "In the diagram, ∠WZY and ∠WYX are right angles. Find the perimeter of WXYZ.",
+   "options": {
+    "a": "30cm",
+    "b": "32cm",
+    "c": "35cm",
+    "d": "37cm"
+   },
+   "correct": "b",
+   "hasDiagram": true,
+   "diagramNote": "Quadrilateral WXYZ: WZ = 4 cm, ZY = 3 cm, YX = 12 cm, right angles at Z and Y; figure saved locally.",
+   "image": "/images/waec/mathematics/2022/waec-2022-mat-obj-24.jpeg",
+   "note": "FIXED 2026-12-10: garbled angle names restored from the figure ('∠ZWZY and WYX' -> '∠WZY and ∠WYX are right angles'). Perimeter verified from the figure: 3-4-5 triangle gives WY = 5 cm; 5-12-13 triangle gives WX = 13 cm; perimeter = 4 + 3 + 12 + 13 = 32 cm (b)."
+  },
+  {
+   "id": "waec-mat-2022-025",
+   "number": 25,
+   "myschoolQ": 2151,
+   "stem": "The length of a rectangle is 10 cm. If its perimeter is 28 cm, find the area",
+   "options": {
+    "a": "30cm²",
+    "b": "40cm²",
+    "c": "60cm²",
+    "d": "80cm²"
+   },
+   "correct": "b",
+   "note": "Myschool attached the Q24 (quadrilateral WXYZ) figure to this question; it does not illustrate the rectangle, so no figure is served. The stem is self-contained: width = (28 - 20)/2 = 4 cm, area = 10 x 4 = 40 cm² (b)."
+  },
+  {
+   "id": "waec-mat-2022-026",
+   "number": 26,
+   "myschoolQ": 2152,
+   "stem": "A boy 1.4 m tall, stood 10m away from a tree of height 12 m. Calculate, correct to the nearest degree, the angle of elevation of the top of the tree from the boy's eyes.",
+   "options": {
+    "a": "70°",
+    "b": "47°",
+    "c": "19°",
+    "d": "8°"
+   },
+   "correct": "b"
+  },
+  {
+   "id": "waec-mat-2022-027",
+   "number": 27,
+   "myschoolQ": 2153,
+   "stem": "Given that sin (5x-28)° = cos (3x-50)\", 0°≤ x ≤ 90°, find the value of x.",
+   "options": {
+    "a": "39",
+    "b": "32",
+    "c": "21",
+    "d": "14"
+   },
+   "correct": "c"
+  },
+  {
+   "id": "waec-mat-2022-028",
+   "number": 28,
+   "myschoolQ": 2154,
+   "stem": "In the diagram, MNR is a tangent to the circle centre O at N and ∠NOS = 108°. Find ∠OSN",
+   "options": {
+    "a": "72°",
+    "b": "32°",
+    "c": "36°",
+    "d": "18°"
+   },
+   "correct": "c",
+   "hasDiagram": true,
+   "diagramNote": "Tangent MNR at N, circle centre O, ∠NOS = 108°; figure saved locally.",
+   "image": "/images/waec/mathematics/2022/waec-2022-mat-obj-28.jpeg",
+   "note": "Answer (c) verified from the figure: ON = OS (radii), so ∠OSN = (180° - 108°)/2 = 36°."
+  },
+  {
+   "id": "waec-mat-2022-029",
+   "number": 29,
+   "myschoolQ": 2155,
+   "stem": "Find ∠OSN",
+   "options": {
+    "a": "36°",
+    "b": "42°",
+    "c": "54°",
+    "d": "72°"
+   },
+   "correct": "a",
+   "hasDiagram": true,
+   "diagramNote": "Same diagram as Q28 (tangent MNR at N, ∠NOS = 108°); figure saved locally.",
+   "image": "/images/waec/mathematics/2022/waec-2022-mat-obj-29.jpeg",
+   "flag": "DUPLICATE_OF_Q28: same diagram and same ask ('Find ∠OSN') as Q28, with the same marked answer (36°). The real paper's Q29 almost certainly asked a different angle on this diagram (e.g. ∠MNS = 90° - 36° = 54°, option c), but the stem as recorded cannot be settled — excluded from the served set."
+  },
+  {
+   "id": "waec-mat-2022-030",
+   "number": 30,
+   "myschoolQ": 2156,
+   "stem": "Mrs Gabriel is pregnant. The probability that she will give birth to a girl is 1/2 and with blue eyes is 1/4. What is the probability that she will give birth to a girl with blue eyes?",
+   "options": {
+    "a": "1",
+    "b": "3/4",
+    "c": "1/8",
+    "d": "1/4"
+   },
+   "correct": "c"
+  },
+  {
+   "id": "waec-mat-2022-031",
+   "number": 31,
+   "myschoolQ": 2157,
+   "stem": "The mean of a set of 10 numbers is 56. If the mean of the first nine numbers is 55, find the 10th number.",
+   "options": {
+    "a": "75",
+    "b": "65",
+    "c": "55",
+    "d": "45"
+   },
+   "correct": "b"
+  },
+  {
+   "id": "waec-mat-2022-032",
+   "number": 32,
+   "myschoolQ": 2158,
+   "stem": "Simplify (2-18m²)/(1+3m)",
+   "options": {
+    "a": "2[1+3m]",
+    "b": "2[1-3m]",
+    "c": "2[1-3m² ]",
+    "d": "2[1+3m² ]"
+   },
+   "correct": "b"
+  },
+  {
+   "id": "waec-mat-2022-033",
+   "number": 33,
+   "myschoolQ": 2159,
+   "stem": "In the diagram, triangle MNR is inscribed in a circle, and line PQ is a straight line. ∠MRN = 41° and ∠PMR = 141°, find ∠QNR",
+   "options": {
+    "a": "39°",
+    "b": "80°",
+    "c": "110°",
+    "d": "141°"
+   },
+   "correct": "b",
+   "hasDiagram": true,
+   "diagramNote": "Line PQ through the circle at M and N; chord MR and NR meet at R; ∠MRN = 41°, ∠PMR = 141°; figure saved locally.",
+   "image": "/images/waec/mathematics/2022/waec-2022-mat-obj-33.png",
+   "note": "FIXED 2026-12-10: truncated stem restored from the figure ('∠MRN = 41 and = 141' -> '∠MRN = 41° and ∠PMR = 141°'). Answer verified from the figure: ∠NMR = 180° - 141° = 39°; ∠MNR = 180° - 41° - 39° = 100°; ∠QNR = 180° - 100° = 80° (b)."
+  },
+  {
+   "id": "waec-mat-2022-034",
+   "number": 34,
+   "myschoolQ": 2160,
+   "stem": "Solve (y+2)/4 - (y-1)/3 > 1",
+   "options": {
+    "a": "y < -10",
+    "b": "y < -2",
+    "c": "y < 2",
+    "d": "y < 10"
+   },
+   "correct": "b"
+  },
+  {
+   "id": "waec-mat-2022-035",
+   "number": 35,
+   "myschoolQ": 2161,
+   "stem": "The age (years) of some members in a singing group are: 12, 47, 49, 15, 43, 41, 13, 39, 43, 41 and 36. Find the lower quartile",
+   "options": {
+    "a": "12",
+    "b": "13",
+    "c": "15",
+    "d": "20"
+   },
+   "correct": "c"
+  },
+  {
+   "id": "waec-mat-2022-036",
+   "number": 36,
+   "myschoolQ": 2162,
+   "stem": "The age (years) of some members in a singing group are: 12, 47, 49, 15, 43, 41, 13, 39, 43, 41 and 36. Find the mean",
+   "options": {
+    "a": "33.35",
+    "b": "35.54",
+    "c": "34.45",
+    "d": "36.44"
+   },
+   "correct": "c"
+  },
+  {
+   "id": "waec-mat-2022-037",
+   "number": 37,
+   "myschoolQ": 2163,
+   "stem": "Find, correct to two decimal places, the volume of a sphere whose radius is 3cm. [Take π = 22/7 ]",
+   "options": {
+    "a": "72.57cm³",
+    "b": "88.12cm³",
+    "c": "10529cm³",
+    "d": "113.14cm³"
+   },
+   "correct": "d",
+   "note": "FIXED 2026-12-10: garbled word order tidied ('Find the correct to two decimal places, the volume...' -> 'Find, correct to two decimal places, the volume...'). Answer verified: (4/3) x (22/7) x 27 = 113.14 cm³ (d)."
+  },
+  {
+   "id": "waec-mat-2022-038",
+   "number": 38,
+   "myschoolQ": 2164,
+   "stem": "The lengths of the parallel sides of a trapezium are 9cm and 12cm. If the area of the trapezium is 105cm² , find the perpendicular distance between the parallel sides.",
+   "options": {
+    "a": "5cm",
+    "b": "7cm",
+    "c": "10cm",
+    "d": "15cm"
+   },
+   "correct": "c"
+  },
+  {
+   "id": "waec-mat-2022-039",
+   "number": 39,
+   "myschoolQ": 2165,
+   "stem": "Find the volume of a cone of radius 3.5cm and vertical height 12cm. [Take π = 22/7]",
+   "options": {
+    "a": "15.5cm³",
+    "b": "21.0cm³",
+    "c": "142cm³",
+    "d": "154cm³"
+   },
+   "correct": "d"
+  },
+  {
+   "id": "waec-mat-2022-040",
+   "number": 40,
+   "myschoolQ": 2166,
+   "stem": "A local community has two newspapers: the morning times and the evening dispatch. The morning times is read by 45% of the households. The Evening Dispatch is read by 60% of the households. Twenty percent of the households read both papers. What is the probability that a particular household reads at least one paper?",
+   "options": {
+    "a": "0.45",
+    "b": "0.65",
+    "c": "0.85",
+    "d": "0.95"
+   },
+   "correct": "c",
+   "note": "FIXED 2026-12-10: typo 'morning tomes' -> 'morning times'. Answer verified: 0.45 + 0.60 - 0.20 = 0.85 (c)."
+  },
+  {
+   "id": "waec-mat-2022-041",
+   "number": 41,
+   "myschoolQ": 2167,
+   "stem": "A rectangle with width 3/4 cm and area 3 3/8 cm² . Find the length",
+   "options": {
+    "a": "6cm",
+    "b": "4 1/2 cm",
+    "c": "2 5/8 cm",
+    "d": "12cm"
+   },
+   "correct": "b"
+  },
+  {
+   "id": "waec-mat-2022-042",
+   "number": 42,
+   "myschoolQ": 2168,
+   "stem": "The mean of two numbers x and y is 4. Find the mean of four numbers x, 2x, y and 2y",
+   "options": {
+    "a": "2",
+    "b": "4",
+    "c": "6",
+    "d": "8"
+   },
+   "correct": "c"
+  },
+  {
+   "id": "waec-mat-2022-043",
+   "number": 43,
+   "myschoolQ": 2169,
+   "stem": "The straight line y = mx - 4 passes through the point(-4,16). Calculate the gradient of the line",
+   "options": {
+    "a": "-5",
+    "b": "-3",
+    "c": "3",
+    "d": "5"
+   },
+   "correct": "a"
+  },
+  {
+   "id": "waec-mat-2022-044",
+   "number": 44,
+   "myschoolQ": 2170,
+   "stem": "If the equations x² - 5x + 6 = 0 and x² + px + 6 = 0 have the same roots, find the value of p.",
+   "options": {
+    "a": "5",
+    "b": "6",
+    "c": "-5",
+    "d": "-6"
+   },
+   "correct": "c"
+  },
+  {
+   "id": "waec-mat-2022-045",
+   "number": 45,
+   "myschoolQ": 2171,
+   "stem": "A trader made a loss of 15% when an article was sold. Find the ratio of the selling price : cost price",
+   "options": {
+    "a": "3:20",
+    "b": "3:17",
+    "c": "17:20",
+    "d": "20:23"
+   },
+   "correct": "c"
+  },
+  {
+   "id": "waec-mat-2022-046",
+   "number": 46,
+   "myschoolQ": 2172,
+   "stem": "Given that log ₃ 27 = 2x + 1, find the value of x.",
+   "options": {
+    "a": "0",
+    "b": "1",
+    "c": "2",
+    "d": "3"
+   },
+   "correct": "b"
+  },
+  {
+   "id": "waec-mat-2022-047",
+   "number": 47,
+   "myschoolQ": 2173,
+   "stem": "Solve 6x² = 5x - 1",
+   "options": {
+    "a": "x = 2,3",
+    "b": "x = 0,3",
+    "c": "x = 1/2 , 1/3",
+    "d": "x = 1/2 , (-1)/3"
+   },
+   "correct": "c"
+  }
+ ],
+ "qualityFlags": {
+  "fixed": [
+   "waec-mat-2022-002",
+   "waec-mat-2022-008",
+   "waec-mat-2022-017",
+   "waec-mat-2022-020",
+   "waec-mat-2022-024",
+   "waec-mat-2022-033",
+   "waec-mat-2022-037",
+   "waec-mat-2022-040"
+  ],
+  "flagged": [
+   "waec-mat-2022-029"
+  ],
+  "notes": [
+   "Q29 duplicates Q28 (same diagram, same ask 'Find angle OSN', same marked answer 36 deg); the real Q29 probably asked a different angle on that diagram, e.g. angle MNS = 54 deg.",
+   "Q25: Myschool attached the Q24 quadrilateral figure to this question; the figure file waec-2022-mat-obj-25.jpeg is that same image and is not referenced by the bank file.",
+   "Q27: sin(5x-28) = cos(3x-50) also admits x = 34 in range, but 34 is not among the options; the intended answer 21 (c) is the only option that works.",
+   "Q35 lower quartile uses the WAEC (n+1)/4 position method: 3rd value of 11 sorted ages = 15 (c)."
+  ],
+  "diagramsSaved": [
+   "/images/waec/mathematics/2022/waec-2022-mat-obj-20.jpeg",
+   "/images/waec/mathematics/2022/waec-2022-mat-obj-21.jpeg",
+   "/images/waec/mathematics/2022/waec-2022-mat-obj-24.jpeg",
+   "/images/waec/mathematics/2022/waec-2022-mat-obj-28.jpeg",
+   "/images/waec/mathematics/2022/waec-2022-mat-obj-29.jpeg",
+   "/images/waec/mathematics/2022/waec-2022-mat-obj-33.png"
+  ],
+  "diagramsNotDownloaded": [],
+  "excludedNonObjective": [
+   "Myschool Q2174",
+   "Myschool Q2175",
+   "Myschool Q2176",
+   "Myschool Q2177",
+   "Myschool Q2178",
+   "Myschool Q2179",
+   "Myschool Q2180",
+   "Myschool Q2181",
+   "Myschool Q2182",
+   "Myschool Q2183",
+   "Myschool Q2184",
+   "Myschool Q2185",
+   "Myschool Q2186"
+  ],
+  "duplicates": []
+ }
+}

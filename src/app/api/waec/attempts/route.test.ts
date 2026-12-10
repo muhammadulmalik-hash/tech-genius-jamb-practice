@@ -151,7 +151,7 @@ describe("POST /api/waec/attempts", () => {
 
   it("returns 404 for a paper that does not exist", async () => {
     const res = await POST(
-      postRequest({ subject: "chemistry", year: 2024, answers: [] }),
+      postRequest({ subject: "chemistry", year: 2015, answers: [] }),
     );
     expect(res.status).toBe(404);
   });

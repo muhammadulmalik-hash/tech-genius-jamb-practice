@@ -1,0 +1,779 @@
+{
+ "paper": "WAEC Physics 2018 Objective",
+ "subject": "Physics",
+ "subjectSlug": "physics",
+ "year": 2018,
+ "type": "objective",
+ "diet": "single-paper-per-year (StudentFirst serves one paper per year; May/June and GCE not split)",
+ "source": "myschool.ng/classroom/physics?exam_type=waec (2018 block, Myschool Q1456-Q1505) - verified and fixed 2026-12-10",
+ "collected": "2026-12-10",
+ "collectedBy": "Myschool bulk fetch (no account)",
+ "totalQuestions": 50,
+ "collectedSoFar": 50,
+ "optionsObserved": 4,
+ "purpose": "bank",
+ "note": "Adopted into the WAEC bank 2026-12-10 after verification and fixes. Myschool shows FOUR options (A-D) while real WAEC papers have five; this paper is a 4-option version. Myschool shows the correct option letter only - no worked solutions, so questions carry no solution field except Q12, Q27 and Q47 (written during fixing). No topic is shown on Myschool, so questions carry no topic field. Diagrams downloaded and localised in figures/. Three marked answers were corrected on the physics (Q12, Q27, Q47) and two stem typos fixed (Q14, Q25). One question remains flagged (Q10, dimensionally impossible relation as written) and is excluded from the served set until the real paper settles it.",
+ "questions": [
+  {
+   "id": "waec-phy-2018-001",
+   "number": 1,
+   "myschoolQ": 1456,
+   "stem": "The S.I unit for sound energy is",
+   "options": {
+    "a": "Hz",
+    "b": "cd",
+    "c": "dB",
+    "d": "J"
+   },
+   "correct": "d"
+  },
+  {
+   "id": "waec-phy-2018-002",
+   "number": 2,
+   "myschoolQ": 1457,
+   "stem": "The general definition of elastic modulus is",
+   "options": {
+    "a": "stress/strain",
+    "b": "strain/stress",
+    "c": "stress × strain",
+    "d": "√stress/strain"
+   },
+   "correct": "a"
+  },
+  {
+   "id": "waec-phy-2018-003",
+   "number": 3,
+   "myschoolQ": 1458,
+   "stem": "The diagram above illustrates a simple barometer. Which distance measures the atmospheric pressure?",
+   "options": {
+    "a": "PQ",
+    "b": "QR",
+    "c": "RS",
+    "d": "QS"
+   },
+   "correct": "b",
+   "hasDiagram": true,
+   "diagramNote": "Diagram: figure attached on Myschool; figure saved locally.",
+   "image": "/images/waec/physics/2018/waec-2018-phy-obj-03.jpeg",
+   "note": "Answer (b) verified from the diagram: atmospheric pressure is the vertical mercury column QR, from the reservoir surface (R) to the mercury level in the tube (Q)."
+  },
+  {
+   "id": "waec-phy-2018-004",
+   "number": 4,
+   "myschoolQ": 1459,
+   "stem": "The property of a body to remain at rest or to continue in uniform motion in a straight line is called",
+   "options": {
+    "a": "momentum",
+    "b": "Inertia",
+    "c": "impulse",
+    "d": "Energy"
+   },
+   "correct": "b"
+  },
+  {
+   "id": "waec-phy-2018-005",
+   "number": 5,
+   "myschoolQ": 1460,
+   "stem": "During a training session, two footballers pass a ball repeatedly between each other. The 'to and fro' motion of the ball is not simple harmonic because the I. Acceleration of the ball is not directed towards a fixed point II. Restoring force is not directed towards the centre III. Acceleration of the ball is not directly proportional to the displacement from a fixed point Which of the statements above are correct?",
+   "options": {
+    "a": "I and III only",
+    "b": "I and II only",
+    "c": "II and III only",
+    "d": "I, II and III"
+   },
+   "correct": "d"
+  },
+  {
+   "id": "waec-phy-2018-006",
+   "number": 6,
+   "myschoolQ": 1461,
+   "stem": "A dam is able to hold a large quantity of water because its wall is",
+   "options": {
+    "a": "thickest at the top",
+    "b": "thickest at the middle",
+    "c": "thickest at the bottom",
+    "d": "of the same thickness throughout"
+   },
+   "correct": "c"
+  },
+  {
+   "id": "waec-phy-2018-007",
+   "number": 7,
+   "myschoolQ": 1462,
+   "stem": "A body of mass m moving around a circle of radius r with a uniform speed v experiences a centripetal force F. The work done by the centripetal force on it is",
+   "options": {
+    "a": "Fv",
+    "b": "zero",
+    "c": "Fmr",
+    "d": "Fr/m"
+   },
+   "correct": "b"
+  },
+  {
+   "id": "waec-phy-2018-008",
+   "number": 8,
+   "myschoolQ": 1463,
+   "stem": "A block is acted upon by TWO horizontal forces as illustrated in the diagram above. The block accelerates at 1.5ms⁻². Calculate the mass of the block.",
+   "options": {
+    "a": "6kg",
+    "b": "9kg",
+    "c": "10kg",
+    "d": "15kg"
+   },
+   "correct": "a",
+   "hasDiagram": true,
+   "diagramNote": "Diagram: figure attached on Myschool; figure saved locally.",
+   "image": "/images/waec/physics/2018/waec-2018-phy-obj-08.jpeg",
+   "note": "Answer (a) verified from the diagram: net force 10 - 1 = 9 N; m = 9/1.5 = 6 kg."
+  },
+  {
+   "id": "waec-phy-2018-009",
+   "number": 9,
+   "myschoolQ": 1464,
+   "stem": "Which of the following quantities are dimensionally independent? I. Dielectric constant II. Momentum III. Efficiency IV. Refractive index",
+   "options": {
+    "a": "I and II",
+    "b": "II, III and IV",
+    "c": "I, II, III and IV",
+    "d": "I, III and IV"
+   },
+   "correct": "d"
+  },
+  {
+   "id": "waec-phy-2018-010",
+   "number": 10,
+   "myschoolQ": 1465,
+   "stem": "A body is projected with an initial velocity u at angle θ to the horizontal. If Rₘₐₓ is the maximum range of the projectile, what does the relation u²Rₘₐₓ represent?",
+   "options": {
+    "a": "The vertical distance covered",
+    "b": "Acceleration due to gravity",
+    "c": "The horizontal distance covered",
+    "d": "The acceleration of the body"
+   },
+   "correct": "b",
+   "flag": "SITE_ANSWER_DISPUTE: as written, u²Rmax has dimensions m³s⁻², not acceleration; the intended relation is presumably u²/Rmax = g. Myschool marks (b) 'Acceleration due to gravity'. Verify against the StudentFirst paper."
+  },
+  {
+   "id": "waec-phy-2018-011",
+   "number": 11,
+   "myschoolQ": 1466,
+   "stem": "An object at rest is said to possess",
+   "options": {
+    "a": "potential energy",
+    "b": "kinetic energy",
+    "c": "chemical energy",
+    "d": "electrical energy"
+   },
+   "correct": "a"
+  },
+  {
+   "id": "waec-phy-2018-012",
+   "number": 12,
+   "myschoolQ": 1467,
+   "stem": "According to Newton's law of cooling, the heat energy lost per unit area of a body depends on the I. Surface area II. Nature of the surface III. Temperature of the surface IV. Excess temperature over the surroundings",
+   "options": {
+    "a": "I and II only",
+    "b": "II and IV only",
+    "c": "I,II and III",
+    "d": "I, II and IV"
+   },
+   "correct": "b",
+   "solution": "Newton's law of cooling: heat lost per unit area is proportional to the excess temperature over the surroundings (IV) and depends on the nature of the surface (II). Per unit area it does not depend on the total surface area (I), and the law is stated in terms of excess temperature (IV), not the surface temperature alone (III). II and IV only.",
+   "note": "FIXED 2026-12-10: correct (c)->(b). Heat lost PER UNIT AREA does not depend on total surface area (I), and Newton's law of cooling is stated in terms of excess temperature over the surroundings (IV), not the surface temperature alone (III); II and IV only."
+  },
+  {
+   "id": "waec-phy-2018-013",
+   "number": 13,
+   "myschoolQ": 1468,
+   "stem": "The graph of density against temperature for water is correctly illustrated by",
+   "options": {
+    "a": "I",
+    "b": "II",
+    "c": "III",
+    "d": "IV"
+   },
+   "correct": "c",
+   "hasDiagram": true,
+   "diagramNote": "Diagram: figure attached on Myschool; figure saved locally.",
+   "image": "/images/waec/physics/2018/waec-2018-phy-obj-13.jpeg",
+   "note": "Answer (c) verified from the diagram: graph III rises to a maximum density at 4 degC then falls - the density-temperature curve of water."
+  },
+  {
+   "id": "waec-phy-2018-014",
+   "number": 14,
+   "myschoolQ": 1469,
+   "stem": "A football is kicked at an angle of 45° to the horizontal over a defense line up with a velocity of 15ms⁻¹. Calculate the magnitude of horizontal velocity of the ball at its highest point [Neglect friction, g = 10ms⁻²].",
+   "options": {
+    "a": "0.0ms⁻¹",
+    "b": "5.6ms⁻¹",
+    "c": "10.6ms⁻¹",
+    "d": "15.0ms⁻¹"
+   },
+   "correct": "c",
+   "note": "FIXED 2026-12-10: stem typo 'magnitudeof' corrected to 'magnitude of'. Answer (c) verified: horizontal velocity at the highest point = 15 cos 45 deg = 10.6 ms-1."
+  },
+  {
+   "id": "waec-phy-2018-015",
+   "number": 15,
+   "myschoolQ": 1470,
+   "stem": "The ice point on the absolute scale of temperature is",
+   "options": {
+    "a": "0K",
+    "b": "32K",
+    "c": "100K",
+    "d": "273K"
+   },
+   "correct": "d"
+  },
+  {
+   "id": "waec-phy-2018-016",
+   "number": 16,
+   "myschoolQ": 1471,
+   "stem": "Which of the following factors does not increase the rate of evaporation of water in a lake?",
+   "options": {
+    "a": "Increase in the pressure of the atmosphere",
+    "b": "Rise in temperature",
+    "c": "Increase in the surface area of the lake",
+    "d": "Increase in the speed of the wind"
+   },
+   "correct": "a"
+  },
+  {
+   "id": "waec-phy-2018-017",
+   "number": 17,
+   "myschoolQ": 1472,
+   "stem": "The bob of a simple pendulum takes 8.0s to complete 10 oscillations. Determine the frequency of oscillation of the bob.",
+   "options": {
+    "a": "0.125Hz",
+    "b": "1.25Hz",
+    "c": "7.50Hz",
+    "d": "8.00Hz"
+   },
+   "correct": "b"
+  },
+  {
+   "id": "waec-phy-2018-018",
+   "number": 18,
+   "myschoolQ": 1473,
+   "stem": "The diagram above illustrates the mercury-in-glass thermometer used for determining the temperature of a room. Use the data on it to determine the room temperature.",
+   "options": {
+    "a": "3.3°C",
+    "b": "7.0°C",
+    "c": "13°C",
+    "d": "30.0°C"
+   },
+   "correct": "d",
+   "hasDiagram": true,
+   "diagramNote": "Diagram: figure attached on Myschool; figure saved locally.",
+   "image": "/images/waec/physics/2018/waec-2018-phy-obj-18.jpeg",
+   "note": "Answer (d) verified from the diagram: thread length 3 cm of a 10 cm (0-100 degC) scale gives 30 degC."
+  },
+  {
+   "id": "waec-phy-2018-019",
+   "number": 19,
+   "myschoolQ": 1474,
+   "stem": "Frequency is measured in",
+   "options": {
+    "a": "meter per second",
+    "b": "seconds",
+    "c": "hertz",
+    "d": "farad"
+   },
+   "correct": "c"
+  },
+  {
+   "id": "waec-phy-2018-020",
+   "number": 20,
+   "myschoolQ": 1475,
+   "stem": "Which of the following electromagnetic waves is most energetic?",
+   "options": {
+    "a": "Radio waves",
+    "b": "X-ray",
+    "c": "Gamma rays",
+    "d": "Ultra-violet rays"
+   },
+   "correct": "c"
+  },
+  {
+   "id": "waec-phy-2018-021",
+   "number": 21,
+   "myschoolQ": 1476,
+   "stem": "Rainbow formation is a natural phenomenon illustrating that white light",
+   "options": {
+    "a": "splits into three components after rainfall",
+    "b": "is dispersed by glass prisms",
+    "c": "splits into its constituent colours before rainfall",
+    "d": "is dispersed into its constituent colours after rainfall"
+   },
+   "correct": "d",
+   "note": "Stem as shown ends 'white light' (truncated); recorded verbatim."
+  },
+  {
+   "id": "waec-phy-2018-022",
+   "number": 22,
+   "myschoolQ": 1477,
+   "stem": "The lens illustrated above can best be described as a",
+   "options": {
+    "a": "converging meniscus",
+    "b": "plano-convex",
+    "c": "diverging meniscus",
+    "d": "bi-convex"
+   },
+   "correct": "b",
+   "hasDiagram": true,
+   "diagramNote": "Diagram: figure attached on Myschool; figure saved locally.",
+   "image": "/images/waec/physics/2018/waec-2018-phy-obj-22.jpeg",
+   "note": "Answer (b) verified from the diagram: one flat face and one convex face - plano-convex."
+  },
+  {
+   "id": "waec-phy-2018-023",
+   "number": 23,
+   "myschoolQ": 1478,
+   "stem": "Two plane mirrors are inclined to each other such that an object placed between them has 11 images. Determine the angle of inclination",
+   "options": {
+    "a": "30°",
+    "b": "45°",
+    "c": "60°",
+    "d": "90°"
+   },
+   "correct": "a"
+  },
+  {
+   "id": "waec-phy-2018-024",
+   "number": 24,
+   "myschoolQ": 1479,
+   "stem": "The pitch of a note is not affected by",
+   "options": {
+    "a": "frequency",
+    "b": "tension in a vibrating string",
+    "c": "mass of a vibrating string",
+    "d": "amplitude of sound wave"
+   },
+   "correct": "d"
+  },
+  {
+   "id": "waec-phy-2018-025",
+   "number": 25,
+   "myschoolQ": 1480,
+   "stem": "When two flat plate conductors are arranged in such a way that they possess equal and opposite charges separated by a dielectric, they form a/an",
+   "options": {
+    "a": "electroscope",
+    "b": "electrophorus",
+    "c": "capacitor",
+    "d": "cell"
+   },
+   "correct": "c",
+   "note": "FIXED 2026-12-10: stem typo 'seperated' corrected to 'separated'."
+  },
+  {
+   "id": "waec-phy-2018-026",
+   "number": 26,
+   "myschoolQ": 1481,
+   "stem": "Which electrical device is illustrated above?",
+   "options": {
+    "a": "a.c. generator",
+    "b": "a.c. motor",
+    "c": "d.c. generator",
+    "d": "d.c. motor"
+   },
+   "correct": "c",
+   "hasDiagram": true,
+   "diagramNote": "Diagram: figure attached on Myschool; figure saved locally.",
+   "image": "/images/waec/physics/2018/waec-2018-phy-obj-26.jpeg",
+   "note": "Answer (c) verified from the diagram: coil rotating between magnet poles with a split-ring commutator - d.c. generator."
+  },
+  {
+   "id": "waec-phy-2018-027",
+   "number": 27,
+   "myschoolQ": 1482,
+   "stem": "A simple barometer is constructed using a liquid Q₁ of density 16.2g/cm³. Calculate the least length of the tube to be used to measure pressure of 1.5atm. [Density of mercury = 13.6g/cm³, 1atm = 76.0 cm of Mercury]",
+   "options": {
+    "a": "1358mm",
+    "b": "957mm",
+    "c": "760mm",
+    "d": "638mm"
+   },
+   "correct": "b",
+   "note": "FIXED 2026-12-10: correct (d)->(b). 638 mm is the column for 1 atm (76 x 13.6/16.2); for 1.5 atm the column is 1.5 x 76 x 13.6/16.2 = 957 mm (option b). Stem typo 'lenth' corrected to 'length'.",
+   "solution": "Column height h = 1.5 x 76.0 x 13.6/16.2 = 95.7 cm = 957 mm. (638 mm is the column for 1 atm only.)"
+  },
+  {
+   "id": "waec-phy-2018-028",
+   "number": 28,
+   "myschoolQ": 1483,
+   "stem": "A bar AB is balanced horizontally on two knife edges as illustrated as in the diagram above. Determine the weight of the bar.",
+   "options": {
+    "a": "10.0N",
+    "b": "20.0N",
+    "c": "40.0N",
+    "d": "50.0N"
+   },
+   "correct": "c",
+   "hasDiagram": true,
+   "diagramNote": "Diagram: figure attached on Myschool; figure saved locally.",
+   "image": "/images/waec/physics/2018/waec-2018-phy-obj-28.jpeg",
+   "note": "Answer (c) verified from the diagram: F1 = F2 = 20 N at 0 cm and 50 cm; moments about A give W x 25 = 20 x 50, so W = 40 N."
+  },
+  {
+   "id": "waec-phy-2018-029",
+   "number": 29,
+   "myschoolQ": 1484,
+   "stem": "To obtain a virtual, erect and magnified image from a thin converging lens, an object must be placed",
+   "options": {
+    "a": "between the focus and the lens",
+    "b": "at the focus",
+    "c": "between the focal length and twice the focal length",
+    "d": "beyond twice the focal length"
+   },
+   "correct": "a"
+  },
+  {
+   "id": "waec-phy-2018-030",
+   "number": 30,
+   "myschoolQ": 1485,
+   "stem": "The diagram above represents a transverse travelling wave. Which two points are 180° out of phase?",
+   "options": {
+    "a": "A and E",
+    "b": "B and D",
+    "c": "C and F",
+    "d": "D and H"
+   },
+   "correct": "b",
+   "hasDiagram": true,
+   "diagramNote": "Diagram: figure attached on Myschool; figure saved locally.",
+   "image": "/images/waec/physics/2018/waec-2018-phy-obj-30.jpeg",
+   "note": "Answer (b) verified from the diagram: B is a crest and D is a trough, half a wavelength apart - 180 deg out of phase."
+  },
+  {
+   "id": "waec-phy-2018-031",
+   "number": 31,
+   "myschoolQ": 1486,
+   "stem": "Two objects P and Q of masses 100kg and 20kg respectively are 1.2m apart on a horizontal surface. Calculate the net gravitational force acting on Q. [G= 6.67 × 10⁻¹¹ Nm²kg⁻²]",
+   "options": {
+    "a": "1.11× 10⁻⁷ N towards P",
+    "b": "1.11× 10⁻⁷ N towards Q",
+    "c": "9.26× 10⁻⁸ N towards P",
+    "d": "9.26× 10⁻⁸ N towards Q"
+   },
+   "correct": "c"
+  },
+  {
+   "id": "waec-phy-2018-032",
+   "number": 32,
+   "myschoolQ": 1487,
+   "stem": "The primary of a transformer has 100 turns and its secondary has 200 turns. If the voltage at the primary is 100V, determine the voltage at the secondary.",
+   "options": {
+    "a": "50V",
+    "b": "100V",
+    "c": "200V",
+    "d": "400V"
+   },
+   "correct": "c"
+  },
+  {
+   "id": "waec-phy-2018-033",
+   "number": 33,
+   "myschoolQ": 1488,
+   "stem": "In the diagram illustrated a block of mass M is at rest on a plane inclined at an angle θ to the horizontal. As θ increases, the velocity ratio of the plane",
+   "options": {
+    "a": "increases",
+    "b": "decreases",
+    "c": "remain the same",
+    "d": "decreases and later increases"
+   },
+   "correct": "b",
+   "hasDiagram": true,
+   "diagramNote": "Diagram: figure attached on Myschool; figure saved locally.",
+   "image": "/images/waec/physics/2018/waec-2018-phy-obj-33.jpeg",
+   "note": "Answer (b) verified: velocity ratio of an inclined plane is 1/sin theta, which decreases as theta increases. Diagram confirms the incline layout."
+  },
+  {
+   "id": "waec-phy-2018-034",
+   "number": 34,
+   "myschoolQ": 1489,
+   "stem": "When the speed of a car is halved, its kinetic energy is",
+   "options": {
+    "a": "doubled",
+    "b": "quartered",
+    "c": "halved",
+    "d": "quadrupled"
+   },
+   "correct": "b"
+  },
+  {
+   "id": "waec-phy-2018-035",
+   "number": 35,
+   "myschoolQ": 1490,
+   "stem": "A wire of length 400cm is stretched between two fixed points. When plucked, its fundamental frequency is 150Hz. Calculate the speed of the wave produced.",
+   "options": {
+    "a": "250ms⁻¹",
+    "b": "625ms⁻¹",
+    "c": "1200ms⁻¹",
+    "d": "1500ms⁻¹"
+   },
+   "correct": "c"
+  },
+  {
+   "id": "waec-phy-2018-036",
+   "number": 36,
+   "myschoolQ": 1491,
+   "stem": "The diagram above illustrates a waveform. Determine the number of wavelengths in it",
+   "options": {
+    "a": "4",
+    "b": "31/(2)",
+    "c": "21/(2)",
+    "d": "2"
+   },
+   "correct": "c",
+   "hasDiagram": true,
+   "diagramNote": "Diagram: figure attached on Myschool; figure saved locally.",
+   "image": "/images/waec/physics/2018/waec-2018-phy-obj-36.jpeg",
+   "note": "Answer (c) verified from the diagram: three crests and three troughs span 2.5 wavelengths."
+  },
+  {
+   "id": "waec-phy-2018-037",
+   "number": 37,
+   "myschoolQ": 1492,
+   "stem": "A resistor with fixed resistance value is called a",
+   "options": {
+    "a": "resistance box",
+    "b": "standard resistor",
+    "c": "shunt resistor",
+    "d": "multiplier resistor"
+   },
+   "correct": "b"
+  },
+  {
+   "id": "waec-phy-2018-038",
+   "number": 38,
+   "myschoolQ": 1493,
+   "stem": "Which of the following statements is not an advantage of an alkaline accumulator?",
+   "options": {
+    "a": "The electrolyte does not need attention",
+    "b": "It can be recharged",
+    "c": "It has low internal resistance",
+    "d": "It has a much longer life than lead-acid accumulator"
+   },
+   "correct": "c"
+  },
+  {
+   "id": "waec-phy-2018-039",
+   "number": 39,
+   "myschoolQ": 1494,
+   "stem": "The diagram above illustrates the wire connections to a three-pin plug. The wires P, Q and R respectively are:",
+   "options": {
+    "a": "live, neutral and earth",
+    "b": "neutral, earth and live",
+    "c": "earth, live and neutral",
+    "d": "earth, neutral and live"
+   },
+   "correct": "b",
+   "hasDiagram": true,
+   "diagramNote": "Diagram: figure attached on Myschool; figure saved locally.",
+   "image": "/images/waec/physics/2018/waec-2018-phy-obj-39.jpeg",
+   "note": "Answer (b) verified from the diagram: Q goes to the top (earth) pin, P to the left (neutral) pin, R to the right (live) pin through the fuse."
+  },
+  {
+   "id": "waec-phy-2018-040",
+   "number": 40,
+   "myschoolQ": 1495,
+   "stem": "Which of the following statements about parallel plate capacitors is/are correct? I. Capacitance of the capacitor is inversely proportional to the distance between the plates II. Capacitors can filter a.c signals from d.c III. Capacitors can store charges",
+   "options": {
+    "a": "I only",
+    "b": "I and II only",
+    "c": "II and III only",
+    "d": "I, II and III"
+   },
+   "correct": "d"
+  },
+  {
+   "id": "waec-phy-2018-041",
+   "number": 41,
+   "myschoolQ": 1496,
+   "stem": "The circuit contains three ammeters A1, A2 and A3 with readings of A2 and A3 shown as indicated in the diagram. Determine the reading of A1.",
+   "options": {
+    "a": "2A",
+    "b": "3A",
+    "c": "5A",
+    "d": "8A"
+   },
+   "correct": "b",
+   "hasDiagram": true,
+   "diagramNote": "Diagram: figure attached on Myschool; figure saved locally.",
+   "image": "/images/waec/physics/2018/waec-2018-phy-obj-41.jpeg",
+   "note": "Answer (b) verified from the diagram: A3 = 5 A total, A2 = 2 A in one branch, so A1 = 5 - 2 = 3 A."
+  },
+  {
+   "id": "waec-phy-2018-042",
+   "number": 42,
+   "myschoolQ": 1497,
+   "stem": "Which of the following statements about magnetic lines of force is not correct? They",
+   "options": {
+    "a": "pass through even non-magnetic materials",
+    "b": "run from the north pole to the south pole",
+    "c": "are in a state of tension and tend to be shorted",
+    "d": "intersect one another"
+   },
+   "correct": "d"
+  },
+  {
+   "id": "waec-phy-2018-043",
+   "number": 43,
+   "myschoolQ": 1498,
+   "stem": "In which of the following activities is an induction coil not useful?",
+   "options": {
+    "a": "Investigation of high voltages",
+    "b": "Study of electric discharge",
+    "c": "Operation of X-ray tubes",
+    "d": "A.C. power transmission"
+   },
+   "correct": "d"
+  },
+  {
+   "id": "waec-phy-2018-044",
+   "number": 44,
+   "myschoolQ": 1499,
+   "stem": "In a series R-L-C circuit, R = 10Ω, Xc= 4Ω and XL = 9Ω. The impedance of the circuit is",
+   "options": {
+    "a": "4.1Ω",
+    "b": "5.0Ω",
+    "c": "10.8Ω",
+    "d": "11.2Ω"
+   },
+   "correct": "d"
+  },
+  {
+   "id": "waec-phy-2018-045",
+   "number": 45,
+   "myschoolQ": 1500,
+   "stem": "A student uses two compass needles to investigate the magnetic field around a bar magnet. Which of the following diagrams show the correct directions of the needles?",
+   "options": {
+    "a": "A",
+    "b": "B",
+    "c": "C",
+    "d": "D"
+   },
+   "correct": "b",
+   "hasDiagram": true,
+   "diagramNote": "Diagram: figure attached on Myschool; figure saved locally.",
+   "image": "/images/waec/physics/2018/waec-2018-phy-obj-45.jpeg",
+   "note": "Answer (b) verified from the diagram: in B both needles follow the field from N to S; A, C and D each have a needle pointing against the field."
+  },
+  {
+   "id": "waec-phy-2018-046",
+   "number": 46,
+   "myschoolQ": 1501,
+   "stem": "Which of the following is emitted in a process of natural radioactivity?",
+   "options": {
+    "a": "α- particles and β- particles",
+    "b": "α- particles and X-rays",
+    "c": "β- particles and X-rays",
+    "d": "λ- rays and X-rays"
+   },
+   "correct": "a"
+  },
+  {
+   "id": "waec-phy-2018-047",
+   "number": 47,
+   "myschoolQ": 1502,
+   "stem": "In which of the following situations is photoelectric effect employed? I. Automatic devices for switching on light at dusk II. Automatic doors in departmental stores III. Automatic devices for switching on air conditioners IV. Automatic voltage stabilizers",
+   "options": {
+    "a": "I, II and IV only",
+    "b": "I, III and IV only",
+    "c": "III and IV only",
+    "d": "I and II only"
+   },
+   "correct": "d",
+   "solution": "Photoelectric effect is used in light-sensitive switching (I: dusk lights) and light-beam sensors (II: automatic doors). Automatic voltage stabilizers (IV) and air-conditioner switching (III) do not employ it. I and II only.",
+   "note": "FIXED 2026-12-10: correct (a)->(d). Automatic voltage stabilizers (IV) do not employ the photoelectric effect; only I and II do."
+  },
+  {
+   "id": "waec-phy-2018-048",
+   "number": 48,
+   "myschoolQ": 1503,
+   "stem": "Which of the following radiations has the longest wavelength?",
+   "options": {
+    "a": "Gamma ray",
+    "b": "Radio wave",
+    "c": "Infrared ray",
+    "d": "X-ray"
+   },
+   "correct": "b"
+  },
+  {
+   "id": "waec-phy-2018-049",
+   "number": 49,
+   "myschoolQ": 1504,
+   "stem": "In which of the following fields is radioisotopes not used?",
+   "options": {
+    "a": "Medicine",
+    "b": "Oil industry",
+    "c": "Agriculture",
+    "d": "Weather forecast"
+   },
+   "correct": "d"
+  },
+  {
+   "id": "waec-phy-2018-050",
+   "number": 50,
+   "myschoolQ": 1505,
+   "stem": "A nuclide is represented by ₃₂⁷⁰B. Determine its neutron-proton ratio",
+   "options": {
+    "a": "0.5",
+    "b": "0.8",
+    "c": "1.2",
+    "d": "1.5"
+   },
+   "correct": "c"
+  }
+ ],
+ "qualityFlags": {
+  "fixed": [
+   "waec-phy-2018-012",
+   "waec-phy-2018-014",
+   "waec-phy-2018-025",
+   "waec-phy-2018-027",
+   "waec-phy-2018-047"
+  ],
+  "flagged": [
+   "waec-phy-2018-010"
+  ],
+  "notes": [
+   "waec-phy-2018-021"
+  ],
+  "diagramsSaved": [
+   "/images/waec/physics/2018/waec-2018-phy-obj-03.jpeg",
+   "/images/waec/physics/2018/waec-2018-phy-obj-08.jpeg",
+   "/images/waec/physics/2018/waec-2018-phy-obj-13.jpeg",
+   "/images/waec/physics/2018/waec-2018-phy-obj-18.jpeg",
+   "/images/waec/physics/2018/waec-2018-phy-obj-22.jpeg",
+   "/images/waec/physics/2018/waec-2018-phy-obj-26.jpeg",
+   "/images/waec/physics/2018/waec-2018-phy-obj-28.jpeg",
+   "/images/waec/physics/2018/waec-2018-phy-obj-30.jpeg",
+   "/images/waec/physics/2018/waec-2018-phy-obj-33.jpeg",
+   "/images/waec/physics/2018/waec-2018-phy-obj-36.jpeg",
+   "/images/waec/physics/2018/waec-2018-phy-obj-39.jpeg",
+   "/images/waec/physics/2018/waec-2018-phy-obj-41.jpeg",
+   "/images/waec/physics/2018/waec-2018-phy-obj-45.jpeg"
+  ],
+  "diagramsNotDownloaded": [],
+  "excludedNonObjective": [
+   "Myschool Q1556",
+   "Myschool Q1557",
+   "Myschool Q1558",
+   "Myschool Q1559",
+   "Myschool Q1560",
+   "Myschool Q1561",
+   "Myschool Q1562",
+   "Myschool Q1563",
+   "Myschool Q1564",
+   "Myschool Q1565",
+   "Myschool Q1566",
+   "Myschool Q1567",
+   "Myschool Q1999",
+   "Myschool Q2000",
+   "Myschool Q2001"
+  ],
+  "duplicates": []
+ }
+}

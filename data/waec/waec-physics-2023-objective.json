@@ -1,0 +1,738 @@
+{
+ "paper": "WAEC Physics 2023 Objective",
+ "subject": "Physics",
+ "subjectSlug": "physics",
+ "year": 2023,
+ "type": "objective",
+ "diet": "single-paper-per-year (StudentFirst serves one paper per year; May/June and GCE not split)",
+ "source": "myschool.ng/classroom/physics?exam_type=waec (2023 block, Myschool Q2190–Q2239) — verified and fixed 2026-12-10",
+ "collected": "2026-12-10",
+ "collectedBy": "Myschool bulk fetch (no account)",
+ "totalQuestions": 49,
+ "collectedSoFar": 49,
+ "optionsObserved": 4,
+ "purpose": "bank",
+ "note": "Adopted into the WAEC bank 2026-12-10 after verification and fixes. SHORT OF 50: this paper has only 49 questions — Myschool carries 50 objective questions labelled WAEC 2023 (Q2190–Q2239) but Q2234 is an exact duplicate of another question and was removed, so the paper is one question short of a full 50-question paper; no replacement question was invented. Myschool shows FOUR options (A–D) while real WAEC papers have five; this paper is a 4-option version. Myschool shows the correct option letter only — no worked solutions, so questions carry no solution field except Q48 (written during fixing). No topic is shown on Myschool, so questions carry no topic field. All 5 diagram figures downloaded and localised in figures/. Fixes: Q48 correct (a) -> (b) (repulsion is the conclusive test for magnetism); typo fixes Q24, Q28, Q30, Q31, Q44. Two questions remain flagged (Q1 duplicate-meaning options, Q10 escape-velocity options as written) and are excluded from the served set until the real paper settles them.",
+ "questions": [
+  {
+   "id": "waec-phy-2023-001",
+   "number": 1,
+   "myschoolQ": 2190,
+   "stem": "Which of the following statements about the properties of the electric field produced by charged parallel plates is not correct?",
+   "options": {
+    "a": "The electric field in the region outside the parallel plate is zero, except for the edge effects",
+    "b": "The magnitude of the electric field strength at any point between the plates, except near the edges, depends on the magnitude of the charge on each plate.",
+    "c": "The magnitude of the electric field strength at any point between the plates is directly proportional to the magnitude of the charge on each plate.",
+    "d": "The electric field is uniform everywhere in the space between the parallel plates"
+   },
+   "correct": "c",
+   "flag": "OPTIONS_DUPLICATE_MEANING: options (b) and (c) both state true facts — the field strength both 'depends on' and is 'directly proportional to' the charge on the plates (E = sigma/epsilon0 = Q/A*epsilon0) — so there is no unique 'not correct' statement; marked answer (c) cannot be confirmed. Check the real paper."
+  },
+  {
+   "id": "waec-phy-2023-002",
+   "number": 2,
+   "myschoolQ": 2191,
+   "stem": "The diagram above illustrates a mode of vibration of a wire of length 125 cm. The speed of the waves along the wire is 120 ms-1. Use the diagram to answer questions 2 and 3. Determine the wavelength of the waves.",
+   "options": {
+    "a": "1.00m",
+    "b": "0.75m",
+    "c": "0.25m",
+    "d": "0.50m"
+   },
+   "correct": "d",
+   "hasDiagram": true,
+   "diagramNote": "Diagram: standing wave on a 125 cm wire; figure saved locally.",
+   "image": "/images/waec/physics/2023/waec-2023-phy-obj-02.png",
+   "note": "Answer (d) verified from the diagram: the wire shows 2.5 wavelengths in 125 cm, so lambda = 125/2.5 = 50 cm = 0.50 m."
+  },
+  {
+   "id": "waec-phy-2023-003",
+   "number": 3,
+   "myschoolQ": 2192,
+   "stem": "The diagram above illustrates a mode of vibration of a wire of length 125 cm. The speed of the waves along the wire is 120 ms-1. Use the diagram to answer questions 2 and 3. Determine the frequency of the waves",
+   "options": {
+    "a": "240Hz",
+    "b": "24Hz",
+    "c": "192Hz",
+    "d": "286Hz"
+   },
+   "correct": "a",
+   "hasDiagram": true,
+   "diagramNote": "Diagram: standing wave on a 125 cm wire (same figure as Q2); figure saved locally.",
+   "image": "/images/waec/physics/2023/waec-2023-phy-obj-03.png",
+   "note": "Answer (a) verified from the diagram: lambda = 0.50 m (2.5 wavelengths in 125 cm), so f = v/lambda = 120/0.50 = 240 Hz."
+  },
+  {
+   "id": "waec-phy-2023-004",
+   "number": 4,
+   "myschoolQ": 2193,
+   "stem": "Which of the following diagrams correctly illustrates the mode of oscillation of air in a tube for the first overtone? ( The diagrams above are meant to help you in answering this question)",
+   "options": {
+    "a": "A",
+    "b": "B",
+    "c": "C",
+    "d": "D"
+   },
+   "correct": "b",
+   "hasDiagram": true,
+   "diagramNote": "Diagram: four candidate mode patterns A–D for air in a tube; figure saved locally.",
+   "image": "/images/waec/physics/2023/waec-2023-phy-obj-04.jpeg",
+   "note": "Answer (b) verified from the diagram: diagram B shows two loops — the first overtone (2nd harmonic) of an open tube; C is one loop (fundamental), D is three loops."
+  },
+  {
+   "id": "waec-phy-2023-005",
+   "number": 5,
+   "myschoolQ": 2194,
+   "stem": "The process of producing electric current by a changing magnetic field is referred to as",
+   "options": {
+    "a": "magnet induction",
+    "b": "electromagnetic induction",
+    "c": "flux linkage",
+    "d": "electrostatic induction."
+   },
+   "correct": "b"
+  },
+  {
+   "id": "waec-phy-2023-006",
+   "number": 6,
+   "myschoolQ": 2195,
+   "stem": "In a controlled thermal fission reactor, the use of control rods will not affect the",
+   "options": {
+    "a": "energy generated in the nuclear reactor",
+    "b": "rate of production of the neutrons.",
+    "c": "speed of the neutrons released on fission.",
+    "d": "amount of radiation produced in the nuclear reactor."
+   },
+   "correct": "c"
+  },
+  {
+   "id": "waec-phy-2023-007",
+   "number": 7,
+   "myschoolQ": 2196,
+   "stem": "A body starts with an initial velocity of 20 m/s and moves with a uniform acceleration, a, for 15 seconds. Which of the following equations represents the distance, S, traveled?",
+   "options": {
+    "a": "300 + 56a/(2)",
+    "b": "300 + 225a/(2)",
+    "c": "300 + 225/(2a)",
+    "d": "300a + 225/(2)"
+   },
+   "correct": "b"
+  },
+  {
+   "id": "waec-phy-2023-008",
+   "number": 8,
+   "myschoolQ": 2197,
+   "stem": "In a mass spectrometer, an ion of charge, q, and mass, m, moving in a path of radius, r, in a field of flux density, B, has a speed of",
+   "options": {
+    "a": "qBr/m",
+    "b": "mr/qB",
+    "c": "qm/Br",
+    "d": "mq/r"
+   },
+   "correct": "a"
+  },
+  {
+   "id": "waec-phy-2023-009",
+   "number": 9,
+   "myschoolQ": 2198,
+   "stem": "Increasing the frequency of a sound wave produces a sound with",
+   "options": {
+    "a": "higher pitch",
+    "b": "longer wavelength",
+    "c": "more overtones",
+    "d": "reduced loudness"
+   },
+   "correct": "a"
+  },
+  {
+   "id": "waec-phy-2023-010",
+   "number": 10,
+   "myschoolQ": 2199,
+   "stem": "A planet has mass, M, and radius R, If the universal gravitational constant is G, what is the expression for the escape velocity of an object on the planet?",
+   "options": {
+    "a": "√GR2",
+    "b": "√2GMR",
+    "c": "√2GR",
+    "d": "√GMR"
+   },
+   "correct": "b",
+   "flag": "SITE_ANSWER_DISPUTE: Myschool marks (b) '√2GMR', but as written that has dimensions m²s⁻¹, not velocity; the correct escape velocity is √(2GM/R), which does not appear among the options as written (option b may have lost '/R' in rendering). Verify against the StudentFirst paper."
+  },
+  {
+   "id": "waec-phy-2023-011",
+   "number": 11,
+   "myschoolQ": 2200,
+   "stem": "An atom in an excited state is one whose",
+   "options": {
+    "a": "electrons are in the conduction band.",
+    "b": "potential energy is minimum.",
+    "c": "potential energy is maximum.",
+    "d": "electrons have moved to a higher energy level."
+   },
+   "correct": "d"
+  },
+  {
+   "id": "waec-phy-2023-012",
+   "number": 12,
+   "myschoolQ": 2201,
+   "stem": "The most appropriate value of fuse for a kettle rated 220 V, 1.06 kW is",
+   "options": {
+    "a": "3A",
+    "b": "6A",
+    "c": "5A",
+    "d": "4A"
+   },
+   "correct": "c"
+  },
+  {
+   "id": "waec-phy-2023-013",
+   "number": 13,
+   "myschoolQ": 2202,
+   "stem": "A 100 kg device is pulled up a plane inclined at 30° to the horizontal with a force of 1000 N. If the coefficient of friction between the device and the surface is 0.25, determine the total force opposing the motion. [ g = 10 ms-2]",
+   "options": {
+    "a": "283.5N",
+    "b": "975.0N",
+    "c": "216.5N",
+    "d": "716.5N"
+   },
+   "correct": "d"
+  },
+  {
+   "id": "waec-phy-2023-014",
+   "number": 14,
+   "myschoolQ": 2203,
+   "stem": "A solenoid is constructed by winding an insulated copper on a long test tube. A constant direct current is passed through the solenoid. Which of the following actions will not increase the strength of the magnetic field of the solenoid? Inserting a",
+   "options": {
+    "a": "steel rod in the test tube",
+    "b": "Nickel rod in the test tube",
+    "c": "Brass rod in the test tube",
+    "d": "Soft iron rod in the test tube"
+   },
+   "correct": "c"
+  },
+  {
+   "id": "waec-phy-2023-015",
+   "number": 15,
+   "myschoolQ": 2204,
+   "stem": "The following statements are advantages of a solid dielectric material between the plates of a capacitor except that",
+   "options": {
+    "a": "the maximum potential difference the capacitor can withstand is increased.",
+    "b": "it increases the electrical conduction of the capacitor.",
+    "c": "the capacitance of the capacitor of given dimensions is much greater than that of the plates in a vacuum.",
+    "d": "it keeps the plates at a fixed separation."
+   },
+   "correct": "b"
+  },
+  {
+   "id": "waec-phy-2023-016",
+   "number": 16,
+   "myschoolQ": 2205,
+   "stem": "Which of the following devices is used to compare the relative magnitudes of charges on two given bodies?",
+   "options": {
+    "a": "Ebonite rod",
+    "b": "Proof Plane",
+    "c": "Gold Leaf Electroscope",
+    "d": "Electrophorus"
+   },
+   "correct": "c"
+  },
+  {
+   "id": "waec-phy-2023-017",
+   "number": 17,
+   "myschoolQ": 2206,
+   "stem": "The instrument used to measure relative humidity is a",
+   "options": {
+    "a": "Hygrometer",
+    "b": "Barometer",
+    "c": "Hydrometer",
+    "d": "Manometer"
+   },
+   "correct": "a"
+  },
+  {
+   "id": "waec-phy-2023-018",
+   "number": 18,
+   "myschoolQ": 2207,
+   "stem": "A ball of mass 0.8 kg is dropped from a height, H. Just before hitting the ground, its velocity is 5.0 m/s. Determine H. [g = 10 ms-2]",
+   "options": {
+    "a": "1.25m",
+    "b": "4.00m",
+    "c": "6.25m",
+    "d": "1.60m"
+   },
+   "correct": "a"
+  },
+  {
+   "id": "waec-phy-2023-019",
+   "number": 19,
+   "myschoolQ": 2208,
+   "stem": "The following statements are observations made about a towing vehicle and a bus that is being towed I. The force exerted on the bus by the towing vehicle is of the same magnitude as the force that the bus exerts on the road. II. The force exerted on the bus by the towing vehicle is of the same magnitude as the force exerted on the towing vehicle by the bus. III. The towing vehicle exerts a force on the bus greater than the force exerted by the bus on the towing vehicle. IV. The towing vehicle exerts a force on the bus that is the same as the force the road exerts on the towing vehicle. Which of the following statements is/are correct?",
+   "options": {
+    "a": "II, III and IV",
+    "b": "II only",
+    "c": "I, II and III only",
+    "d": "I only"
+   },
+   "correct": "b"
+  },
+  {
+   "id": "waec-phy-2023-020",
+   "number": 20,
+   "myschoolQ": 2209,
+   "stem": "Which of the following statements about a ferromagnetic material is correct? It",
+   "options": {
+    "a": "has a high susceptibility.",
+    "b": "attracts non-magnetic materials.",
+    "c": "has low relative permeability.",
+    "d": "repels other magnetic materials."
+   },
+   "correct": "a"
+  },
+  {
+   "id": "waec-phy-2023-021",
+   "number": 21,
+   "myschoolQ": 2210,
+   "stem": "The type of mirror used by dentists to inspect the teeth of patients is a",
+   "options": {
+    "a": "Plane mirror",
+    "b": "cylindrical mirror",
+    "c": "concave mirror",
+    "d": "convex mirror"
+   },
+   "correct": "c"
+  },
+  {
+   "id": "waec-phy-2023-022",
+   "number": 22,
+   "myschoolQ": 2211,
+   "stem": "In an RLC series circuit at resonance, the voltages across the resistor and the inductor are 30 V and 40 V respectively. Determine the voltage across the capacitor.",
+   "options": {
+    "a": "50V",
+    "b": "30V",
+    "c": "70V",
+    "d": "40V"
+   },
+   "correct": "d"
+  },
+  {
+   "id": "waec-phy-2023-023",
+   "number": 23,
+   "myschoolQ": 2212,
+   "stem": "The diagram above illustrates a velocity-time graph. Determine the distance between X and Y.",
+   "options": {
+    "a": "80.0m",
+    "b": "160.0m",
+    "c": "40.0m",
+    "d": "10.0m"
+   },
+   "correct": "b",
+   "hasDiagram": true,
+   "diagramNote": "Diagram: velocity–time graph, v = 40 m/s from t = 4 s (X) to t = 8 s (Y); figure saved locally.",
+   "image": "/images/waec/physics/2023/waec-2023-phy-obj-23.png",
+   "note": "Answer (b) verified from the diagram: X at t = 4 s, Y at t = 8 s, v = 40 m/s, so distance XY = 40 x (8 - 4) = 160 m."
+  },
+  {
+   "id": "waec-phy-2023-024",
+   "number": 24,
+   "myschoolQ": 2213,
+   "stem": "A sound of frequency 512 Hz reaches a listener 100 m away. If the sound travels in air at s.t.p., what is its wavelength? [speed of sound in air = 331 m/s]",
+   "options": {
+    "a": "1.550m",
+    "b": "0.646m",
+    "c": "5.120m",
+    "d": "0.195m"
+   },
+   "correct": "b",
+   "note": "Option b reads '0,646m' (comma decimal, sic); recorded verbatim. FIXED 2026-12-10: option (b) '0,646m' -> '0.646m' (decimal comma was a scraping typo); lambda = 331/512 = 0.646 m, answer (b) verified."
+  },
+  {
+   "id": "waec-phy-2023-025",
+   "number": 25,
+   "myschoolQ": 2214,
+   "stem": "A charge of 10 C is transferred across a potential difference of 220 V. Determine the work done.",
+   "options": {
+    "a": "22J",
+    "b": "2200J",
+    "c": "210J",
+    "d": "230J"
+   },
+   "correct": "b"
+  },
+  {
+   "id": "waec-phy-2023-026",
+   "number": 26,
+   "myschoolQ": 2215,
+   "stem": "The ratio of maximum range to maximum height of a projectile is 4. Determine the angle of projection.",
+   "options": {
+    "a": "30°",
+    "b": "60°",
+    "c": "45°",
+    "d": "0°"
+   },
+   "correct": "c"
+  },
+  {
+   "id": "waec-phy-2023-027",
+   "number": 27,
+   "myschoolQ": 2216,
+   "stem": "The range of wavelengths of the infrared waves in an electromagnetic spectrum is 10⁻³ m to 10⁻⁶m. The wavelength of the radiation is",
+   "options": {
+    "a": "longer than 10⁻⁶ m.",
+    "b": "shorter than 10⁻⁶ m.",
+    "c": "shorter than 10³ m.",
+    "d": "longer than 10³ m."
+   },
+   "correct": "a",
+   "note": "Stem as shown is incomplete ('The wavelength of the radiation is' with no radiation specified); recorded verbatim."
+  },
+  {
+   "id": "waec-phy-2023-028",
+   "number": 28,
+   "myschoolQ": 2217,
+   "stem": "An electron moves from an energy level of -8.6 eV to another level of -3.5 eV. Determine the frequency of the absorbed radiation. [1 eV = 1.6 × 10⁻¹⁹ J, h = 6.6 × 10⁻³⁴ Js]",
+   "options": {
+    "a": "2.93 × 10¹⁵Hz",
+    "b": "3.59 × 10¹⁶Hz",
+    "c": "5.39 × 10¹⁵Hz",
+    "d": "1.24 × 10¹⁵Hz"
+   },
+   "correct": "d",
+   "note": "Stem shows '1 eV = 1.6 × 10¹⁹ J' and 'h = 6.6 × 10³⁴ Js' (exponent signs missing, sic); recorded verbatim. FIXED 2026-12-10: stem exponent signs restored (1 eV = 1.6 x 10^-19 J, h = 6.6 x 10^-34 Js); delta-E = 5.1 eV gives f = 5.1 x 1.6 x 10^-19 / 6.6 x 10^-34 = 1.24 x 10^15 Hz, answer (d) verified."
+  },
+  {
+   "id": "waec-phy-2023-029",
+   "number": 29,
+   "myschoolQ": 2218,
+   "stem": "A liquid is left in an open dish. After several days, there is less liquid in the dish. Which of the following statements explains this observation? The",
+   "options": {
+    "a": "most energetic molecules leave the surface and escape into the air.",
+    "b": "least energetic molecules leave the surface and escape into air.",
+    "c": "most energetic molecules leave the surface and return.",
+    "d": "least energetic molecules leave the surface and return."
+   },
+   "correct": "a"
+  },
+  {
+   "id": "waec-phy-2023-030",
+   "number": 30,
+   "myschoolQ": 2219,
+   "stem": "The specific latent heat of vapourization of lead is 8.7 × 10⁵ Jkg⁻¹. This means that 8.7 × 10⁵ J of thermal energy is required to change",
+   "options": {
+    "a": "a given mass of molten lead to vapour at constant temperature and pressure.",
+    "b": "1 kg of molten lead to vapour at constant temperature and pressure.",
+    "c": "1 kg of solid lead to vapour at constant temperature and pressure.",
+    "d": "1 kg of molten lead to vapour for every degree rise in temperature."
+   },
+   "correct": "b",
+   "note": "Stem reads '8.7 × 10⁵ Jkg₁' (sic); recorded verbatim. FIXED 2026-12-10: stem unit 'Jkg1' -> 'Jkg^-1' (specific latent heat is energy per unit mass); answer (b) verified."
+  },
+  {
+   "id": "waec-phy-2023-031",
+   "number": 31,
+   "myschoolQ": 2220,
+   "stem": "A car, P, with a velocity of 30 m/s is traveling in the same direction as a car, Q, with a velocity of 20 m/s. The velocity of P relative to Q is",
+   "options": {
+    "a": "50ms⁻¹",
+    "b": "45ms⁻¹",
+    "c": "20ms⁻¹",
+    "d": "10ms⁻¹"
+   },
+   "correct": "d",
+   "note": "Options read 'ms¹' (sic); recorded verbatim. FIXED 2026-12-10: options 'ms1' -> 'ms^-1' (minus sign dropped in scraping); relative velocity 30 - 20 = 10 m/s, answer (d) verified."
+  },
+  {
+   "id": "waec-phy-2023-032",
+   "number": 32,
+   "myschoolQ": 2221,
+   "stem": "When a light-weight body and a massive body are acted upon by the same force for the same period of time, the",
+   "options": {
+    "a": "massive body has a higher momentum.",
+    "b": "massive body builds up a higher velocity.",
+    "c": "lighter body has a higher momentum.",
+    "d": "momenta of both bodies remain the same."
+   },
+   "correct": "d"
+  },
+  {
+   "id": "waec-phy-2023-033",
+   "number": 33,
+   "myschoolQ": 2222,
+   "stem": "A cell of emf 2 V has an internal resistance of 0.5 Ω. A current of 0.4 A passes through an external resistor, P. Determine the resistance of P.",
+   "options": {
+    "a": "4.5Ω",
+    "b": "5Ω",
+    "c": "1Ω",
+    "d": "4Ω"
+   },
+   "correct": "a"
+  },
+  {
+   "id": "waec-phy-2023-034",
+   "number": 34,
+   "myschoolQ": 2223,
+   "stem": "The diagram above illustrates a hot metal suspended at the centre of a closed uniform box. Thermometers E, F, G and H are placed in contact with four sides of the box. Which of the thermometers would register the highest temperature?",
+   "options": {
+    "a": "G",
+    "b": "F",
+    "c": "H",
+    "d": "E"
+   },
+   "correct": "d",
+   "hasDiagram": true,
+   "diagramNote": "Diagram: hot metal at the centre of a closed box; thermometers E (top), F (right), G (bottom), H (left); figure saved locally.",
+   "image": "/images/waec/physics/2023/waec-2023-phy-obj-34.png",
+   "note": "Answer (d) verified from the diagram: E is the thermometer on the top face; hot air rises by convection, so the top thermometer registers the highest temperature."
+  },
+  {
+   "id": "waec-phy-2023-035",
+   "number": 35,
+   "myschoolQ": 2224,
+   "stem": "A direct current cannot pass through a parallel plate capacitor because",
+   "options": {
+    "a": "the plates are non-conducting.",
+    "b": "the dielectric between the plates is non-conducting.",
+    "c": "there is a leakage of charge from the plates.",
+    "d": "the plates have equal but opposite charges."
+   },
+   "correct": "b"
+  },
+  {
+   "id": "waec-phy-2023-036",
+   "number": 36,
+   "myschoolQ": 2225,
+   "stem": "The sagging of overhead electrical wires is caused by",
+   "options": {
+    "a": "radiation of heat.",
+    "b": "rough handling.",
+    "c": "gravitational attraction",
+    "d": "Linear expansion"
+   },
+   "correct": "d"
+  },
+  {
+   "id": "waec-phy-2023-037",
+   "number": 37,
+   "myschoolQ": 2226,
+   "stem": "The property of a body that determines the direction of heat flow when the body is in contact with another body is the",
+   "options": {
+    "a": "Heat capacity",
+    "b": "mass",
+    "c": "Power",
+    "d": "Temperature"
+   },
+   "correct": "d"
+  },
+  {
+   "id": "waec-phy-2023-038",
+   "number": 38,
+   "myschoolQ": 2227,
+   "stem": "The colours of the visible light region of the electromagnetic spectrum that have the shortest and longest wavelengths respectively are",
+   "options": {
+    "a": "red and blue.",
+    "b": "indigo and violet",
+    "c": "violet and red.",
+    "d": "yellow and blue."
+   },
+   "correct": "c"
+  },
+  {
+   "id": "waec-phy-2023-039",
+   "number": 39,
+   "myschoolQ": 2228,
+   "stem": "A ball, P, is released from the roof of a building at the same time as another ball, Q, is thrown vertically upward from the base of the building. Which of the following statements is correct?",
+   "options": {
+    "a": "The acceleration of P is greater than that of Q and both are in the same direction.",
+    "b": "The acceleration of P is less than that of Q and both are in the same direction.",
+    "c": "The acceleration of P is equal to that of Q and both are in the same direction.",
+    "d": "The acceleration of P is equal to that of Q and are in opposite directions."
+   },
+   "correct": "c"
+  },
+  {
+   "id": "waec-phy-2023-040",
+   "number": 40,
+   "myschoolQ": 2229,
+   "stem": "A lead bullet of mass 0.05 kg is fired with a speed of 200 m/s into a lead block of mass 0.95 kg at rest. Given that the lead block moves after the impact, determine its kinetic energy.",
+   "options": {
+    "a": "150J",
+    "b": "200J",
+    "c": "50J",
+    "d": "100J"
+   },
+   "correct": "c"
+  },
+  {
+   "id": "waec-phy-2023-041",
+   "number": 41,
+   "myschoolQ": 2230,
+   "stem": "In the Rutherford scattering experiment, a beam of alpha particles was fired at a thin gold film and few of the particles were deflected considerably. This shows that the nucleus of an atom",
+   "options": {
+    "a": "is positively charged and is concentrated in a tiny volume",
+    "b": "contains protons and electrons distributed in a tiny volume.",
+    "c": "is concentrated in a tiny volume and contains alpha particles.",
+    "d": "is distributed in a tiny volume and emits alpha particles."
+   },
+   "correct": "a"
+  },
+  {
+   "id": "waec-phy-2023-042",
+   "number": 42,
+   "myschoolQ": 2231,
+   "stem": "What is the name given to the force of attraction between the nucleons in the nucleus of an atom?",
+   "options": {
+    "a": "Gravitational force.",
+    "b": "Electrostatic force.",
+    "c": "Magnetic force.",
+    "d": "Nuclear force."
+   },
+   "correct": "d"
+  },
+  {
+   "id": "waec-phy-2023-043",
+   "number": 43,
+   "myschoolQ": 2232,
+   "stem": "When an electron jumps directly from an orbit of n = 4 to n = 2,",
+   "options": {
+    "a": "a photon is absorbed",
+    "b": "a photon is emitted",
+    "c": "two photons are emitted.",
+    "d": "two photons are absorbed"
+   },
+   "correct": "b"
+  },
+  {
+   "id": "waec-phy-2023-044",
+   "number": 44,
+   "myschoolQ": 2233,
+   "stem": "Two objects, A and B, accelerate from rest at uniform rates. B accelerates twice as much as A. Compared to A, B travels",
+   "options": {
+    "a": "at the same distance as A",
+    "b": "six times as far.",
+    "c": "two times as far",
+    "d": "three times as far"
+   },
+   "correct": "c",
+   "note": "Stem reads 'B accelerates twice as much as Compared to A, B travels' (sic); recorded verbatim. FIXED 2026-12-10: stem wording repaired ('...twice as much as Compared to A...' -> '...twice as much as A. Compared to A...'); s = 1/2 a t^2, so double a means double s, answer (c) verified."
+  },
+  {
+   "id": "waec-phy-2023-045",
+   "number": 45,
+   "myschoolQ": 2235,
+   "stem": "Which part of the human eye performs the same function as the diaphragm in a lens camera?",
+   "options": {
+    "a": "Choroid",
+    "b": "Retina",
+    "c": "Iris",
+    "d": "Cornea"
+   },
+   "correct": "c"
+  },
+  {
+   "id": "waec-phy-2023-046",
+   "number": 46,
+   "myschoolQ": 2236,
+   "stem": "Which of the following equations is not a correct mirror formula? [The symbols have their usual meanings]",
+   "options": {
+    "a": "N = 360/θ - 1",
+    "b": "1/f = 1/u + 1/v",
+    "c": "m = v/u",
+    "d": "f = 1/D"
+   },
+   "correct": "d"
+  },
+  {
+   "id": "waec-phy-2023-047",
+   "number": 47,
+   "myschoolQ": 2237,
+   "stem": "Which of the following devices is associated with alternating currents only?",
+   "options": {
+    "a": "Step-up transformer",
+    "b": "Induction coil",
+    "c": "Moving coil galvanometer",
+    "d": "Lead-acid accumulator"
+   },
+   "correct": "a"
+  },
+  {
+   "id": "waec-phy-2023-048",
+   "number": 48,
+   "myschoolQ": 2238,
+   "stem": "The conclusive test for magnetism in a steel bar suspended horizontally at its midpoint is when the bar",
+   "options": {
+    "a": "always settles in the magnetic N-S direction.",
+    "b": "is repelled by a magnet.",
+    "c": "always settles in the magnetic E-W direction",
+    "d": "is attracted by a magnet."
+   },
+   "correct": "b",
+   "solution": "Repulsion is the only conclusive test for magnetism: a magnet attracts unmagnetised iron as well, so attraction (and settling N-S) does not conclusively prove a bar is magnetised.",
+   "note": "FIXED 2026-12-10: correct (a) -> (b). Repulsion is the conclusive test for magnetism — attraction also occurs between a magnet and unmagnetised iron, so settling in the N-S direction is not the conclusive test; the textbook 'conclusive test' is repulsion by a magnet."
+  },
+  {
+   "id": "waec-phy-2023-049",
+   "number": 49,
+   "myschoolQ": 2239,
+   "stem": "The purpose of commutators in a direct current motor is to",
+   "options": {
+    "a": "reverse the direction of the current after every half rotation",
+    "b": "increase the number of rotations per second",
+    "c": "enable a uniform couple to act on the coil.",
+    "d": "increase the efficiency of the motor."
+   },
+   "correct": "a"
+  }
+ ],
+ "qualityFlags": {
+  "fixed": [
+   "waec-phy-2023-024",
+   "waec-phy-2023-028",
+   "waec-phy-2023-030",
+   "waec-phy-2023-031",
+   "waec-phy-2023-044",
+   "waec-phy-2023-048"
+  ],
+  "flagged": [
+   "waec-phy-2023-001",
+   "waec-phy-2023-010"
+  ],
+  "notes": [
+   "waec-phy-2023-002",
+   "waec-phy-2023-003",
+   "waec-phy-2023-004",
+   "waec-phy-2023-023",
+   "waec-phy-2023-024",
+   "waec-phy-2023-027",
+   "waec-phy-2023-028",
+   "waec-phy-2023-030",
+   "waec-phy-2023-031",
+   "waec-phy-2023-034",
+   "waec-phy-2023-044",
+   "waec-phy-2023-048"
+  ],
+  "diagramsSaved": [
+   "/images/waec/physics/2023/waec-2023-phy-obj-02.png",
+   "/images/waec/physics/2023/waec-2023-phy-obj-03.png",
+   "/images/waec/physics/2023/waec-2023-phy-obj-04.jpeg",
+   "/images/waec/physics/2023/waec-2023-phy-obj-23.png",
+   "/images/waec/physics/2023/waec-2023-phy-obj-34.png"
+  ],
+  "diagramsNotDownloaded": [],
+  "excludedNonObjective": [
+   "Myschool Q2240",
+   "Myschool Q2241",
+   "Myschool Q2242",
+   "Myschool Q2243",
+   "Myschool Q2244",
+   "Myschool Q2245",
+   "Myschool Q2246",
+   "Myschool Q2247",
+   "Myschool Q2248",
+   "Myschool Q2249",
+   "Myschool Q2250",
+   "Myschool Q2251"
+  ],
+  "duplicates": [
+   "Myschool Q2234"
+  ]
+ }
+}

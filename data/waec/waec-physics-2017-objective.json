@@ -1,0 +1,780 @@
+{
+ "paper": "WAEC Physics 2017 Objective",
+ "subject": "Physics",
+ "subjectSlug": "physics",
+ "year": 2017,
+ "type": "objective",
+ "diet": "single-paper-per-year (StudentFirst serves one paper per year; May/June and GCE not split)",
+ "source": "myschool.ng/classroom/physics?exam_type=waec (2017 block, Myschool Q1506–Q1555) — verified and fixed 2026-12-10",
+ "collected": "2026-12-10",
+ "collectedBy": "Myschool bulk fetch (no account)",
+ "totalQuestions": 50,
+ "collectedSoFar": 50,
+ "optionsObserved": 4,
+ "purpose": "bank",
+ "note": "Adopted into the WAEC bank 2026-12-10 after verification and fixes. Myschool shows FOUR options (A–D) while real WAEC papers have five; this paper is a 4-option version. Myschool shows the correct option letter only — no worked solutions, so questions carry no solution field. No topic is shown on Myschool, so questions carry no topic field. Diagrams downloaded and localised in figures/. Two questions remain flagged (Q38, no correct option among the four; Q49, two options both defensible) and are excluded from the served set until the real paper settles them. Q6: the listed option value 13.4 ms⁻² differs slightly from the exact 13.1 ms⁻²; (b) is the intended answer.",
+ "questions": [
+  {
+   "id": "waec-phy-2017-001",
+   "number": 1,
+   "myschoolQ": 1506,
+   "stem": "The diagram above is a micrometer screw gauge. Determine its reading.",
+   "options": {
+    "a": "2.44mm",
+    "b": "2.46mm",
+    "c": "2.86mm",
+    "d": "2.96mm"
+   },
+   "correct": "b",
+   "hasDiagram": true,
+   "diagramNote": "Diagram: micrometer screw gauge; figure saved locally.",
+   "image": "/images/waec/physics/2017/waec-2017-phy-obj-01.png",
+   "note": "Answer (b) verified from the figure: main scale 2.0 mm (the half-mm mark is not exposed), thimble reading ~46 x 0.01 mm = 0.46 mm, total 2.46 mm."
+  },
+  {
+   "id": "waec-phy-2017-002",
+   "number": 2,
+   "myschoolQ": 1507,
+   "stem": "Which of the following is the dimension for impulse?",
+   "options": {
+    "a": "MLT⁻¹",
+    "b": "MLT⁻²",
+    "c": "MLT",
+    "d": "ML"
+   },
+   "correct": "a"
+  },
+  {
+   "id": "waec-phy-2017-003",
+   "number": 3,
+   "myschoolQ": 1508,
+   "stem": "A body accelerates uniformly from rest at 2ms⁻². Calculate its velocity when it has travelled a distance of 9m.",
+   "options": {
+    "a": "3.0ms⁻¹",
+    "b": "4.5ms⁻¹",
+    "c": "6.0ms⁻¹",
+    "d": "18.0ms⁻¹"
+   },
+   "correct": "c"
+  },
+  {
+   "id": "waec-phy-2017-004",
+   "number": 4,
+   "myschoolQ": 1509,
+   "stem": "Which of the following statements about matter is not correct?",
+   "options": {
+    "a": "Molecules of solids move more freely than molecules of liquids and gases",
+    "b": "Molecules of solids are more closely packed than those of liquids",
+    "c": "Energy is required to break the intermolecular forces of attraction between molecules",
+    "d": "Molecules of liquids move about within the liquid and they are in constant motion"
+   },
+   "correct": "a"
+  },
+  {
+   "id": "waec-phy-2017-005",
+   "number": 5,
+   "myschoolQ": 1510,
+   "stem": "A ball is projected horizontally from the top of a tower. Neglecting air resistance, which of the following statements about its motion is/are correct? I. Vertical acceleration on the ball decreases as it falls II. The vertical force on the ball remains constant III. The vertical speed of the ball increases as it falls",
+   "options": {
+    "a": "I only",
+    "b": "II only",
+    "c": "I and II only",
+    "d": "II and III only"
+   },
+   "correct": "d"
+  },
+  {
+   "id": "waec-phy-2017-006",
+   "number": 6,
+   "myschoolQ": 1511,
+   "stem": "Two forces 100N and 60N act on an object of mass 10kg as illustrated in the diagram above. Neglecting friction, calculate the acceleration of the object.",
+   "options": {
+    "a": "4.0ms⁻²",
+    "b": "13.4ms⁻²",
+    "c": "16.0ms⁻²",
+    "d": "22.6ms⁻²"
+   },
+   "correct": "b",
+   "hasDiagram": true,
+   "diagramNote": "Diagram: 10 kg block on a horizontal surface with a 100 N force at 45° and a 60 N horizontal force; figure saved locally.",
+   "image": "/images/waec/physics/2017/waec-2017-phy-obj-06.jpeg",
+   "note": "Answer (b) verified as the intended option from the figure: horizontal resultant = 100cos45° + 60 = 130.7 N, a = 130.7/10 = 13.1 ms⁻²; the listed option value 13.4 ms⁻² is the closest option (the exact 13.1 is not listed)."
+  },
+  {
+   "id": "waec-phy-2017-007",
+   "number": 7,
+   "myschoolQ": 1512,
+   "stem": "A body weighing 14N in air is partially immersed in water. If the mass of water displaced in the process is 200g, calculate the upthrust on the body. [g=10m/s²]",
+   "options": {
+    "a": "2.0N",
+    "b": "3.0N",
+    "c": "3.5N",
+    "d": "7.0N"
+   },
+   "correct": "a"
+  },
+  {
+   "id": "waec-phy-2017-008",
+   "number": 8,
+   "myschoolQ": 1513,
+   "stem": "Which of the following processes is not a surface phenomenon?",
+   "options": {
+    "a": "Condensation",
+    "b": "Evaporation",
+    "c": "Photo Emission",
+    "d": "Thermionic Emission"
+   },
+   "correct": "a"
+  },
+  {
+   "id": "waec-phy-2017-009",
+   "number": 9,
+   "myschoolQ": 1514,
+   "stem": "A chemical balance is used for measuring",
+   "options": {
+    "a": "volume",
+    "b": "mass",
+    "c": "thickness",
+    "d": "density"
+   },
+   "correct": "b"
+  },
+  {
+   "id": "waec-phy-2017-010",
+   "number": 10,
+   "myschoolQ": 1515,
+   "stem": "A body is whirled round a circular path at constant speed. Which of the following diagrams correctly indicates the direction of the body's velocity (v) and its acceleration (a)?",
+   "options": {
+    "a": "I",
+    "b": "II",
+    "c": "III",
+    "d": "IV"
+   },
+   "correct": "b",
+   "hasDiagram": true,
+   "diagramNote": "Diagram: four circles showing velocity (v) and acceleration (a) arrows; figure saved locally.",
+   "image": "/images/waec/physics/2017/waec-2017-phy-obj-10.jpeg",
+   "note": "Answer (b) verified from the figure: in II the velocity arrow is tangential and the acceleration arrow points toward the centre; in I, III and IV one or both arrows are wrong."
+  },
+  {
+   "id": "waec-phy-2017-011",
+   "number": 11,
+   "myschoolQ": 1516,
+   "stem": "A motorist travelling at 72kmh⁻¹ had his eyes shut for 0.4s during a hard sneeze. Calculate the distance covered by him during this time interval.",
+   "options": {
+    "a": "50.0m",
+    "b": "28.8m",
+    "c": "18.0m",
+    "d": "8.0m"
+   },
+   "correct": "d"
+  },
+  {
+   "id": "waec-phy-2017-012",
+   "number": 12,
+   "myschoolQ": 1517,
+   "stem": "The angle at which a projectile must be fired to cover maximum range is",
+   "options": {
+    "a": "30°",
+    "b": "45°",
+    "c": "60°",
+    "d": "90°"
+   },
+   "correct": "b"
+  },
+  {
+   "id": "waec-phy-2017-013",
+   "number": 13,
+   "myschoolQ": 1518,
+   "stem": "A body can undergo the following types of motion except",
+   "options": {
+    "a": "random",
+    "b": "rotational",
+    "c": "translational",
+    "d": "relative"
+   },
+   "correct": "d"
+  },
+  {
+   "id": "waec-phy-2017-014",
+   "number": 14,
+   "myschoolQ": 1519,
+   "stem": "Which of the following graphs correctly represents the relationship between the kinetic energy (K.E) and the displacement (d) from point of release of a swinging pendulum bob?",
+   "options": {
+    "a": "I",
+    "b": "II",
+    "c": "III",
+    "d": "IV"
+   },
+   "correct": "b",
+   "hasDiagram": true,
+   "diagramNote": "Diagram: four K.E.–displacement graphs I–IV; figure saved locally.",
+   "image": "/images/waec/physics/2017/waec-2017-phy-obj-14.jpeg",
+   "note": "Answer (b) verified from the figure: K.E. is zero at the point of release (d = 0), rises to a maximum at the equilibrium position and falls to zero at the far extreme — graph II."
+  },
+  {
+   "id": "waec-phy-2017-015",
+   "number": 15,
+   "myschoolQ": 1520,
+   "stem": "The energy stored in a spring of stiffness constant k = 2000Nm⁻¹ when extended 4cm is",
+   "options": {
+    "a": "0.16J",
+    "b": "1.60J",
+    "c": "16.00J",
+    "d": "160.00J"
+   },
+   "correct": "b"
+  },
+  {
+   "id": "waec-phy-2017-016",
+   "number": 16,
+   "myschoolQ": 1521,
+   "stem": "Ice of mass 50g at 0°C was completely melted by 70% of the total heat energy supplied. Calculate the total heat energy supplied [Specific latent heat of fusion of ice = 336Jg⁻¹]",
+   "options": {
+    "a": "2400J",
+    "b": "6800J",
+    "c": "7251J",
+    "d": "24000J"
+   },
+   "correct": "d"
+  },
+  {
+   "id": "waec-phy-2017-017",
+   "number": 17,
+   "myschoolQ": 1522,
+   "stem": "A plane is inclined at an angle θ to the horizontal. Its velocity ratio is",
+   "options": {
+    "a": "sinθ",
+    "b": "tanθ",
+    "c": "1/sinθ",
+    "d": "1/tanθ"
+   },
+   "correct": "c"
+  },
+  {
+   "id": "waec-phy-2017-018",
+   "number": 18,
+   "myschoolQ": 1523,
+   "stem": "The diagram above illustrates a beaker of water being heated. It is observed that as the bubbles rise they get bigger in size.The reason for this observation is",
+   "options": {
+    "a": "water pressure on the bubbles decreases",
+    "b": "density of water increases with rise in temperature",
+    "c": "volume of water increases with rise in temperature",
+    "d": "atmospheric pressure on the bubbles decreases"
+   },
+   "correct": "a",
+   "hasDiagram": true,
+   "diagramNote": "Diagram: beaker of water being heated on a tripod stand, bubbles rising; figure saved locally.",
+   "image": "/images/waec/physics/2017/waec-2017-phy-obj-18.jpeg",
+   "note": "Answer (a) verified from the figure: the bubbles are shown growing as they rise, because the water pressure on them decreases with height."
+  },
+  {
+   "id": "waec-phy-2017-019",
+   "number": 19,
+   "myschoolQ": 1524,
+   "stem": "Which of the following devices converts light energy to electrical energy?",
+   "options": {
+    "a": "Bulb",
+    "b": "Television",
+    "c": "Solar cell",
+    "d": "Light emitting diode (LED)"
+   },
+   "correct": "c"
+  },
+  {
+   "id": "waec-phy-2017-020",
+   "number": 20,
+   "myschoolQ": 1525,
+   "stem": "A motor of a corn mill machine operates on electrical energy of 1.44 × 10⁵J. If one-quarter of the energy is wasted on sound and heat, determine the efficiency of the machine.",
+   "options": {
+    "a": "25%",
+    "b": "36%",
+    "c": "64%",
+    "d": "75%"
+   },
+   "correct": "d"
+  },
+  {
+   "id": "waec-phy-2017-021",
+   "number": 21,
+   "myschoolQ": 1526,
+   "stem": "Thermal energy added or removed from a substance that changes the state of the substance is called",
+   "options": {
+    "a": "latent heat",
+    "b": "heat of reaction",
+    "c": "calorimetry",
+    "d": "specific heat"
+   },
+   "correct": "a"
+  },
+  {
+   "id": "waec-phy-2017-022",
+   "number": 22,
+   "myschoolQ": 1527,
+   "stem": "The maximum density of water occurs at a temperature of",
+   "options": {
+    "a": "0°C",
+    "b": "4°C",
+    "c": "37°C",
+    "d": "273°C"
+   },
+   "correct": "b"
+  },
+  {
+   "id": "waec-phy-2017-023",
+   "number": 23,
+   "myschoolQ": 1528,
+   "stem": "A vapour whose molecules are in dynamic equilibrium with those of its own liquid is said to be",
+   "options": {
+    "a": "unsaturated",
+    "b": "gaseous",
+    "c": "saturated",
+    "d": "diffused"
+   },
+   "correct": "c"
+  },
+  {
+   "id": "waec-phy-2017-024",
+   "number": 24,
+   "myschoolQ": 1529,
+   "stem": "The diagram above illustrates two waves of equal amplitudes A and frequencies approaching each other. When the two waves meet at a point I midway between them, the vertical displacement of the resulting wave will be",
+   "options": {
+    "a": "0",
+    "b": "A/(2)",
+    "c": "A/(4)",
+    "d": "2A"
+   },
+   "correct": "d",
+   "hasDiagram": true,
+   "diagramNote": "Diagram: two wave crests of amplitude A approaching point I from opposite sides; figure saved locally.",
+   "image": "/images/waec/physics/2017/waec-2017-phy-obj-24.jpeg",
+   "note": "Answer (d) verified from the figure: both approaching waves are crests of amplitude A, so when they meet at I the displacements add to 2A."
+  },
+  {
+   "id": "waec-phy-2017-025",
+   "number": 25,
+   "myschoolQ": 1530,
+   "stem": "A rainbow is formed when sunlight is incident on water droplets suspended in the air due to",
+   "options": {
+    "a": "interference",
+    "b": "refraction",
+    "c": "dispersion",
+    "d": "diffraction"
+   },
+   "correct": "c"
+  },
+  {
+   "id": "waec-phy-2017-026",
+   "number": 26,
+   "myschoolQ": 1531,
+   "stem": "Which of the following statements about the 3rd overtone of a vibrating air column of an open pipe is correct? It has",
+   "options": {
+    "a": "4 nodes",
+    "b": "5 nodes",
+    "c": "3 antinodes",
+    "d": "4 antinodes"
+   },
+   "correct": "a"
+  },
+  {
+   "id": "waec-phy-2017-027",
+   "number": 27,
+   "myschoolQ": 1532,
+   "stem": "Consider the wave equation: y = 10sin(x - 50t), What does the number 10 represent?",
+   "options": {
+    "a": "Acceleration",
+    "b": "Speed",
+    "c": "Amplitude",
+    "d": "Wavelength"
+   },
+   "correct": "c"
+  },
+  {
+   "id": "waec-phy-2017-028",
+   "number": 28,
+   "myschoolQ": 1533,
+   "stem": "Plane waves through a narrow gap emerge as circular waves. This phenomenon is known as",
+   "options": {
+    "a": "interference",
+    "b": "dispersion",
+    "c": "refraction",
+    "d": "diffraction"
+   },
+   "correct": "d"
+  },
+  {
+   "id": "waec-phy-2017-029",
+   "number": 29,
+   "myschoolQ": 1534,
+   "stem": "A ray of light incident at an angle θ in a rectangular prism grazes the surface of the prism on emerging from the prism. Determine the value of the angle. [Absolute refractive index of the material of the prism is 1.5]",
+   "options": {
+    "a": "41.8°",
+    "b": "48.2°",
+    "c": "60.8°",
+    "d": "90.0°"
+   },
+   "correct": "a"
+  },
+  {
+   "id": "waec-phy-2017-030",
+   "number": 30,
+   "myschoolQ": 1535,
+   "stem": "The diagram above illustrates a wave setup between two fixed ends 4.0m apart. If the speed of the wave is 1.0ms⁻¹, its wavelength and frequency respectively are",
+   "options": {
+    "a": "1m; 0.25Hz",
+    "b": "2m; 0.25Hz",
+    "c": "2m; 0.50Hz",
+    "d": "4m; 0.50Hz"
+   },
+   "correct": "c",
+   "hasDiagram": true,
+   "diagramNote": "Diagram: standing wave between two fixed ends 4.0 m apart, four loops; figure saved locally.",
+   "image": "/images/waec/physics/2017/waec-2017-phy-obj-30.jpeg",
+   "note": "Answer (c) verified from the figure: four loops fit between the fixed ends 4.0 m apart, so λ = 2 m and f = v/λ = 1.0/2 = 0.50 Hz."
+  },
+  {
+   "id": "waec-phy-2017-031",
+   "number": 31,
+   "myschoolQ": 1536,
+   "stem": "Two plane mirrors are inclined at an angle 20° to each other. Determine the number of images formed when an object is placed between them.",
+   "options": {
+    "a": "17",
+    "b": "18",
+    "c": "19",
+    "d": "20"
+   },
+   "correct": "a"
+  },
+  {
+   "id": "waec-phy-2017-032",
+   "number": 32,
+   "myschoolQ": 1537,
+   "stem": "A converging lens of focal length 10cm forms an erect image three times the size of the real object. Calculate the distance between the image and the object.",
+   "options": {
+    "a": "6.6cm",
+    "b": "11.1cm",
+    "c": "13.3cm",
+    "d": "20.0cm"
+   },
+   "correct": "c"
+  },
+  {
+   "id": "waec-phy-2017-033",
+   "number": 33,
+   "myschoolQ": 1538,
+   "stem": "The inverse of the time required for a wave to complete one full cycle is called",
+   "options": {
+    "a": "wavelength",
+    "b": "period",
+    "c": "frequency",
+    "d": "amplitude"
+   },
+   "correct": "c"
+  },
+  {
+   "id": "waec-phy-2017-034",
+   "number": 34,
+   "myschoolQ": 1539,
+   "stem": "Two bar magnets are placed near each other. Which of the following diagrams correctly illustrates the magnetic field pattern formed by the pair?",
+   "options": {
+    "a": "I",
+    "b": "II",
+    "c": "III",
+    "d": "IV"
+   },
+   "correct": "b",
+   "hasDiagram": true,
+   "diagramNote": "Diagram: four magnetic field patterns I–IV for two bar magnets; figure saved locally.",
+   "image": "/images/waec/physics/2017/waec-2017-phy-obj-34.jpeg",
+   "note": "Answer (b) verified from the figure: in II the field lines leave each N pole and enter each S pole, including the lines joining the facing unlike poles; in I the inter-magnet lines run the wrong way."
+  },
+  {
+   "id": "waec-phy-2017-035",
+   "number": 35,
+   "myschoolQ": 1540,
+   "stem": "The force per unit charge experienced at a point in a field is the",
+   "options": {
+    "a": "gravitational field strength",
+    "b": "electric potential",
+    "c": "electric field intensity",
+    "d": "magnetic field strength"
+   },
+   "correct": "c"
+  },
+  {
+   "id": "waec-phy-2017-036",
+   "number": 36,
+   "myschoolQ": 1541,
+   "stem": "Which of the following objects is not a conductor of electricity?",
+   "options": {
+    "a": "The Earth",
+    "b": "Human body",
+    "c": "Iron rod",
+    "d": "Dry wood"
+   },
+   "correct": "d"
+  },
+  {
+   "id": "waec-phy-2017-037",
+   "number": 37,
+   "myschoolQ": 1542,
+   "stem": "A circuit is set up as shown in the diagram above. When the key is closed, the ammeter reading will be",
+   "options": {
+    "a": "6A",
+    "b": "4A",
+    "c": "2A",
+    "d": "1A"
+   },
+   "correct": "c",
+   "hasDiagram": true,
+   "diagramNote": "Diagram: 3.0 V battery, 1 Ω resistor in series with two 1 Ω resistors in parallel, ammeter in series; figure saved locally.",
+   "image": "/images/waec/physics/2017/waec-2017-phy-obj-37.jpeg",
+   "note": "Answer (c) verified from the figure: total resistance = 1 + (1‖1) = 1.5 Ω, so I = 3.0/1.5 = 2 A."
+  },
+  {
+   "id": "waec-phy-2017-038",
+   "number": 38,
+   "myschoolQ": 1543,
+   "stem": "Which of the following statements is/ are correct? I. Gravitational potential due to a mass at a point a distance r away is proportional to r² II. Gravitational field strength is a vector quantity III. Gravitational intensity is proportional to the weight of a unit mass.",
+   "options": {
+    "a": "I, II and III",
+    "b": "III only",
+    "c": "II only",
+    "d": "I only"
+   },
+   "correct": "d",
+   "flag": "SITE_ANSWER_DISPUTE: Myschool marks (d) 'I only', but statement I is false (gravitational potential varies as 1/r, not r²) and statement II is true (field strength is a vector); no option combines the true statements II and III. Verify against the StudentFirst paper."
+  },
+  {
+   "id": "waec-phy-2017-039",
+   "number": 39,
+   "myschoolQ": 1544,
+   "stem": "The diagrams above illustrate electrical connections to the element of an electric pressing iron.In which of the connections is the fuse correctly fixed?",
+   "options": {
+    "a": "I",
+    "b": "II",
+    "c": "III",
+    "d": "IV"
+   },
+   "correct": "c",
+   "hasDiagram": true,
+   "diagramNote": "Diagram: four pressing-iron element connections I–IV with L, E, N wires; figure saved locally.",
+   "image": "/images/waec/physics/2017/waec-2017-phy-obj-39.jpeg",
+   "note": "Answer (c) verified from the figure: in III the fuse is in series in the live (L) wire; in I it is in the earth wire, in II in the neutral wire, and in IV it is not in series with the live feed."
+  },
+  {
+   "id": "waec-phy-2017-040",
+   "number": 40,
+   "myschoolQ": 1545,
+   "stem": "A transformer connected to a 240Vᵣ.ₘ.ₛ has 3000 turns in its primary coil and 500 turns in its secondary coil. Calculate the output voltage.",
+   "options": {
+    "a": "4000V",
+    "b": "400V",
+    "c": "40V",
+    "d": "4V"
+   },
+   "correct": "c"
+  },
+  {
+   "id": "waec-phy-2017-041",
+   "number": 41,
+   "myschoolQ": 1546,
+   "stem": "A lamp rated 100W, 240V is lit for 5hours. Calculate the cost of lighting the lamp if 1kWh of electrical energy cost N5.",
+   "options": {
+    "a": "N2.50",
+    "b": "N3.20",
+    "c": "N6.50",
+    "d": "N9.60"
+   },
+   "correct": "a"
+  },
+  {
+   "id": "waec-phy-2017-042",
+   "number": 42,
+   "myschoolQ": 1547,
+   "stem": "A battery of e.m.f 3.0V is connected across a potentiometer wire AB of resistance per unit length 10Ω m⁻¹ as illustrated in the diagram above. If the jockey J makes contact at the 30cm mark, determine the resistance of length AJ and voltage across AJ.",
+   "options": {
+    "a": "3.0Ω; 0.9V",
+    "b": "3.0Ω; 3.0V",
+    "c": "3.3Ω; 0.3V",
+    "d": "3.3Ω; 9.0V"
+   },
+   "correct": "a",
+   "hasDiagram": true,
+   "diagramNote": "Diagram: potentiometer wire AB with 3.0 V battery, galvanometer and jockey J at the 30 cm mark; figure saved locally.",
+   "image": "/images/waec/physics/2017/waec-2017-phy-obj-42.jpeg",
+   "note": "FIXED 2026-12-10: garbled stem phrase 'potentiometer wire AB of length 10Ω m⁻¹' -> 'potentiometer wire AB of resistance per unit length 10Ω m⁻¹'. Answer (a) verified from the figure: AJ = 30 cm, so R_AJ = 10 x 0.30 = 3.0 Ω; V_AJ = 0.9 V on the standard 1 m wire (potential gradient 3.0 V/m)."
+  },
+  {
+   "id": "waec-phy-2017-043",
+   "number": 43,
+   "myschoolQ": 1548,
+   "stem": "The main reason why a.c. is transmitted at very high voltage and low current is that",
+   "options": {
+    "a": "flows faster through the conductor",
+    "b": "can be stepped down",
+    "c": "is cheaper to generate",
+    "d": "reduces heat loss"
+   },
+   "correct": "d"
+  },
+  {
+   "id": "waec-phy-2017-044",
+   "number": 44,
+   "myschoolQ": 1549,
+   "stem": "The diagram above illustrates two charged bodies, X and Y separated by a distance r. Each body has charge q and mass m. Which of the following statements about the electrostatic force Fₑ and gravitational force Fg acting between the bodies is correct?",
+   "options": {
+    "a": "Fₑ is attraction while Fg is repulsion",
+    "b": "Both Fₑ and Fg are that of repulsion",
+    "c": "Both Fₑ and Fg is that of attraction",
+    "d": "Fₑ is repulsion while Fg is attraction"
+   },
+   "correct": "d",
+   "hasDiagram": true,
+   "diagramNote": "Diagram: two charged bodies X and Y, each mass m and charge -q, distance r apart; figure saved locally.",
+   "image": "/images/waec/physics/2017/waec-2017-phy-obj-44.jpeg",
+   "note": "Answer (d) verified from the figure: both bodies carry -q (like charges), so the electrostatic force is repulsion, while the gravitational force is always attraction."
+  },
+  {
+   "id": "waec-phy-2017-045",
+   "number": 45,
+   "myschoolQ": 1550,
+   "stem": "The opposition offered to an alternating current in a C-R series circuit is known as",
+   "options": {
+    "a": "impedance",
+    "b": "resistance",
+    "c": "reactance",
+    "d": "friction"
+   },
+   "correct": "a"
+  },
+  {
+   "id": "waec-phy-2017-046",
+   "number": 46,
+   "myschoolQ": 1551,
+   "stem": "Which of the following pairs of concepts constitutes complementary variables as expressess by the Heinsberg uncertainty principle?",
+   "options": {
+    "a": "Momentum and time",
+    "b": "Energy and acceleration",
+    "c": "Position and momentum",
+    "d": "Velocity and Momentum"
+   },
+   "correct": "c",
+   "note": "Stem spells 'Heinsberg' and 'expressess' (sic); recorded verbatim. Answer (c) verified: position and momentum are the complementary pair in the Heisenberg uncertainty principle."
+  },
+  {
+   "id": "waec-phy-2017-047",
+   "number": 47,
+   "myschoolQ": 1552,
+   "stem": "The nucleon number of an atom is the total number of",
+   "options": {
+    "a": "electrons and protons",
+    "b": "electrons and neutrons",
+    "c": "neutrons minus electrons",
+    "d": "protons and neutrons"
+   },
+   "correct": "d"
+  },
+  {
+   "id": "waec-phy-2017-048",
+   "number": 48,
+   "myschoolQ": 1553,
+   "stem": "n = α 0.06eV E=3 -1.6eV E=2 -3.7eV E=1 -5.5eV E=0 -10.4eV The energy levels in the mercury atom is illustrated in the table above. Calculate the ionisation energy of the atom.",
+   "options": {
+    "a": "+21.2eV",
+    "b": "+10.4eV",
+    "c": "-10.4eV",
+    "d": "-21.2eV"
+   },
+   "correct": "b",
+   "note": "Stem table is garbled in the text, but the ground state -10.4 eV is legible; ionisation energy = 0 - (-10.4) = 10.4 eV. Answer (b) verified."
+  },
+  {
+   "id": "waec-phy-2017-049",
+   "number": 49,
+   "myschoolQ": 1554,
+   "stem": "Which of the following statements about Gamma radiation is correct? Gamma radiation can",
+   "options": {
+    "a": "be seen by the naked eye",
+    "b": "not pass through an aluminium foil",
+    "c": "be present naturally in our surroundings",
+    "d": "be used as a tracer"
+   },
+   "correct": "d",
+   "flag": "OPTION_AMBIGUITY: Myschool marks (d) 'be used as a tracer', but option (c) 'be present naturally in our surroundings' is also factually true (natural background gamma radiation exists). Verify against the StudentFirst paper."
+  },
+  {
+   "id": "waec-phy-2017-050",
+   "number": 50,
+   "myschoolQ": 1555,
+   "stem": "Radio wave Micro wave Infrared wave P Q R Gamma Ray The table above shows the components of electromagnetic spectrum in order of increaasing frequency.Which of the following sets correctly identifies P, Q, R respectively?",
+   "options": {
+    "a": "Visible, ultraviolet, X-ray",
+    "b": "X-ray, visible, ultraviolet",
+    "c": "Ultraviolet, visible, X-ray",
+    "d": "X-ray, ultraviolet, visible"
+   },
+   "correct": "a",
+   "note": "Stem spells 'increaasing' (sic); recorded verbatim."
+  }
+ ],
+ "qualityFlags": {
+  "fixed": [
+   "waec-phy-2017-041",
+   "waec-phy-2017-042"
+  ],
+  "flagged": [
+   "waec-phy-2017-038",
+   "waec-phy-2017-049"
+  ],
+  "notes": [
+   "waec-phy-2017-001",
+   "waec-phy-2017-006",
+   "waec-phy-2017-010",
+   "waec-phy-2017-014",
+   "waec-phy-2017-018",
+   "waec-phy-2017-024",
+   "waec-phy-2017-030",
+   "waec-phy-2017-034",
+   "waec-phy-2017-037",
+   "waec-phy-2017-039",
+   "waec-phy-2017-042",
+   "waec-phy-2017-044",
+   "waec-phy-2017-046",
+   "waec-phy-2017-048"
+  ],
+  "diagramsSaved": [
+   "/images/waec/physics/2017/waec-2017-phy-obj-01.png",
+   "/images/waec/physics/2017/waec-2017-phy-obj-06.jpeg",
+   "/images/waec/physics/2017/waec-2017-phy-obj-10.jpeg",
+   "/images/waec/physics/2017/waec-2017-phy-obj-14.jpeg",
+   "/images/waec/physics/2017/waec-2017-phy-obj-18.jpeg",
+   "/images/waec/physics/2017/waec-2017-phy-obj-24.jpeg",
+   "/images/waec/physics/2017/waec-2017-phy-obj-30.jpeg",
+   "/images/waec/physics/2017/waec-2017-phy-obj-34.jpeg",
+   "/images/waec/physics/2017/waec-2017-phy-obj-37.jpeg",
+   "/images/waec/physics/2017/waec-2017-phy-obj-39.jpeg",
+   "/images/waec/physics/2017/waec-2017-phy-obj-42.jpeg",
+   "/images/waec/physics/2017/waec-2017-phy-obj-44.jpeg"
+  ],
+  "diagramsNotDownloaded": [],
+  "excludedNonObjective": [
+   "Myschool Q1568",
+   "Myschool Q1569",
+   "Myschool Q1570",
+   "Myschool Q1571",
+   "Myschool Q1572",
+   "Myschool Q1573",
+   "Myschool Q1574",
+   "Myschool Q1575",
+   "Myschool Q1576",
+   "Myschool Q1577",
+   "Myschool Q1578",
+   "Myschool Q1579",
+   "Myschool Q2002",
+   "Myschool Q2003",
+   "Myschool Q2004"
+  ],
+  "duplicates": []
+ }
+}
