@@ -118,14 +118,14 @@ describe("question sets (batches)", () => {
     await expect(loadAllBanks(99)).rejects.toThrow("Unknown question set 99");
   });
 
-  it("Lekki Headmaster batch 2 is a fresh set of 100, with no overlap with batch 1", async () => {
+  it("Wounds to Wings batch 2 is a fresh set of 100, with no overlap with batch 1", async () => {
     // The novel now has a real second set, so a month-2 subscriber
-    // gets 100 new questions instead of the same ones again. The
+    // gets 70 new questions instead of the same ones again. The
     // missing-file fallback itself is still covered in
     // questions-fallback.test.ts, which fakes the batch-2 file away.
-    const batch1 = await loadQuestionBank("lekki-headmaster", 1);
-    const batch2 = await loadQuestionBank("lekki-headmaster", 2);
-    expect(batch2).toHaveLength(100);
+    const batch1 = await loadQuestionBank("wounds-to-wings", 1);
+    const batch2 = await loadQuestionBank("wounds-to-wings", 2);
+    expect(batch2).toHaveLength(70);
     expect(batch2.every((q) => q.id.includes("-b2-"))).toBe(true);
     const ids1 = new Set(batch1.map((q) => q.id));
     const texts1 = new Set(batch1.map((q) => q.question));

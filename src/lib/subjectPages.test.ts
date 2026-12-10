@@ -24,13 +24,13 @@ function forbiddenWordsFound(text: string): string[] {
 }
 
 describe("subject landing pages — one page per JAMB subject", () => {
-  it("has exactly one page for each of the 26 subjects, and none for Lekki Headmaster", () => {
+  it("has exactly one page for each of the 26 subjects, and none for Wounds to Wings", () => {
     expect(SUBJECT_PAGE_SEOS).toHaveLength(SUBJECTS.length);
     expect(SUBJECTS).toHaveLength(26);
     const slugs = SUBJECT_PAGE_SEOS.map((page) => page.path.replace("/subjects/", ""));
     expect(new Set(slugs).size).toBe(slugs.length);
     expect([...slugs].sort()).toEqual(SUBJECTS.map((s) => s.slug).sort());
-    expect(slugs).not.toContain("lekki-headmaster");
+    expect(slugs).not.toContain("wounds-to-wings");
     for (const subject of SUBJECTS) {
       expect(subjectSeo(subject).path).toBe(`/subjects/${subject.slug}`);
     }
@@ -83,7 +83,7 @@ describe("subject pages in the sitemap", () => {
     for (const subject of SUBJECTS) {
       expect(paths).toContain(`/subjects/${subject.slug}`);
     }
-    expect(paths).not.toContain("/subjects/lekki-headmaster");
+    expect(paths).not.toContain("/subjects/wounds-to-wings");
     // 3 existing pages + index + 26 subjects.
     expect(PUBLIC_PAGES).toHaveLength(30);
   });
@@ -96,7 +96,7 @@ describe("subject pages in the sitemap", () => {
     for (const subject of SUBJECTS) {
       expect(urls).toContain(`${SITE_URL}/subjects/${subject.slug}`);
     }
-    expect(urls).not.toContain(`${SITE_URL}/subjects/lekki-headmaster`);
+    expect(urls).not.toContain(`${SITE_URL}/subjects/wounds-to-wings`);
   });
 });
 

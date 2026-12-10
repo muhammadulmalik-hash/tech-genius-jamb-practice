@@ -72,7 +72,7 @@ export const SUBJECT_INDEX_SEO: SeoPage = {
  * One landing page per JAMB subject: the subject's own title,
  * description and canonical path, built from the single SUBJECTS
  * list in ./jamb so a subject can never exist in the mock system
- * without a page, or a page without a subject. Lekki Headmaster
+ * without a page, or a page without a subject. Wounds to Wings
  * is practice-only and is not in SUBJECTS, so it gets no page
  * here — its story page already exists. The descriptions carry
  * no prices and no subscription mentions: nothing about
