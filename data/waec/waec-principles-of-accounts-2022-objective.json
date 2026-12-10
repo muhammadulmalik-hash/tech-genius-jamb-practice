@@ -1,0 +1,710 @@
+{
+ "paper": "WAEC Principles of Accounts 2022 Objective",
+ "subject": "Principles of Accounts",
+ "subjectSlug": "principles-of-accounts",
+ "year": 2022,
+ "type": "objective",
+ "diet": "single-paper-per-year (one paper per year; May/June and GCE not split)",
+ "source": "9japastquestions.com/questions/waec/accounting/2022-objective (full 50-question paper) — collected free with no account, verified and fixed 2026-12-10; second source DanTops Academy worked solutions (dantopsacademy.com.ng/questions/waec/principles-of-accounts/2022/<n>, all 50 objective questions checked on the 8 disputed ones) + Myschool cross-check copy papers/myschool-crosscheck/waec-acc-2022-objective.json (Myschool Q1661–Q1710, same 50 questions in a different order)",
+ "collected": "2026-12-10",
+ "collectedBy": "9japastquestions.com (no account, free)",
+ "totalQuestions": 50,
+ "collectedSoFar": 50,
+ "optionsObserved": 4,
+ "purpose": "bank",
+ "note": "Full 50-question paper adopted 2026-12-10 from 9japastquestions.com (WAEC Accounting 2022 Objective, free, no account). Second-source check: DanTops Academy worked solutions and the Myschool cross-check copy carry the same 50 questions (Myschool/DanTops order differs from 9JP, but every stem matches 1:1, so this is one paper, not two sets). DanTops' worked solutions were read on 7 of the 8 disputed questions (Q10, Q14, Q15, Q17, Q19, Q33, Q34 in 9JP numbering) and in every case its own working confirms the adopted key, even where its recorded key says otherwise; Q3 was settled by 9JP's own working plus the Myschool key. Fixes: Q3 (key corrected D -> C: 116,780 + 53,220 − 41,650 = 128,350), Q9 (solution arithmetic corrected: 750 − 300 + 150 = 600 Cr; key C unchanged), Q33 (key set to C #60,000: interest 10,000 + residual share 50,000; 9JP had no answer, Myschool/DanTops record #70,000), Q34 (option set completed from Myschool/DanTops: 9JP showed only two options, neither correct; full set A #15,000, B #25,000, C #10,000, D #75,000, key A), Q45 (stem data corrected: closing stock 22,800, not 130,000 as 9JP garbled it; COGS GH¢107,200, key B), Q46 (same stem fix; gross profit GH¢88,800, key C). No questions flagged — all 50 usable. No figures: the 9JP 2022 page carries no figure images (only the site logo) and neither Myschool nor DanTops shows any diagram for this paper, so there is nothing to download; the data tables and information blocks are printed as text and are embedded verbatim in the stems, so every question is self-contained with no image needed. Four options (A-D) observed throughout; the real WAEC paper has five options, so this is a 4-option version.",
+ "questions": [
+  {
+   "correct": "A",
+   "id": "waec-acc-2022-001",
+   "number": 1,
+   "options": {
+    "A": "director",
+    "B": "customer",
+    "C": "shareholder",
+    "D": "employee"
+   },
+   "solution": "The director is responsible for the overall performance and management of the business on behalf of the owners.",
+   "stem": "The user of accounting information who is responsible for overall performance of the business is the"
+  },
+  {
+   "correct": "C",
+   "id": "waec-acc-2022-002",
+   "number": 2,
+   "options": {
+    "A": "#258,600",
+    "B": "#180,000",
+    "C": "#101,400",
+    "D": "#78,600"
+   },
+   "solution": "Capital = (Current Assets + Fixed Assets) − Liabilities = (52,550 + 127,450) − 78,600 = 180,000 − 78,600 = #101,400.",
+   "stem": "Use the following information to answer questions 2 and 3. Years | Current Assets(#) | Liabilities(#) | Fixed Assets(#) | Capital(#); 2018 | 52,550 | 78,600 | 127,450 | X; 2017 | 41,650 | 53,220 | Y | 116,780. The letter X represents"
+  },
+  {
+   "correct": "C",
+   "id": "waec-acc-2022-003",
+   "number": 3,
+   "options": {
+    "A": "#211,650",
+    "B": "#170,000",
+    "C": "#128,350",
+    "D": "#94,870"
+   },
+   "solution": "Assets = Capital + Liabilities, so Fixed Assets (Y) = Capital + Liabilities − Current Assets = 116,780 + 53,220 − 41,650 = #128,350.",
+   "stem": "Use the following information to answer questions 2 and 3. Years | Current Assets(#) | Liabilities(#) | Fixed Assets(#) | Capital(#); 2018 | 52,550 | 78,600 | 127,450 | X; 2017 | 41,650 | 53,220 | Y | 116,780. The letter Y represents",
+   "note": "FIXED 2026-12-10: key corrected D -> C. 9JP's own worked solution computes 116,780 + 53,220 − 41,650 = 128,350 (option C) but its printed key says D; Myschool keys B (#128,350) and DanTops' worked solution also computes 128,350."
+  },
+  {
+   "correct": "B",
+   "id": "waec-acc-2022-004",
+   "number": 4,
+   "options": {
+    "A": "sales order",
+    "B": "purchase order",
+    "C": "credit note",
+    "D": "proforma invoice"
+   },
+   "solution": "A purchase order is issued by the buyer to the seller, listing the goods/items the buyer wants to purchase.",
+   "stem": "The document prepared by the buyer and sent to the seller listing the items to be supplied is"
+  },
+  {
+   "correct": "C",
+   "id": "waec-acc-2022-005",
+   "number": 5,
+   "options": {
+    "A": "credit transfer",
+    "B": "direct debit",
+    "C": "standing order",
+    "D": "bank charges"
+   },
+   "solution": "A standing order is an instruction to a bank to pay a fixed amount to a named payee at regular (e.g. quarterly) intervals.",
+   "stem": "Adiza gave an instruction to her banker to pay a premium of Le 30,000 from her account to Union Rock Insurance on a quarterly basis for a policy. This instruction is an example of"
+  },
+  {
+   "correct": "A",
+   "id": "waec-acc-2022-006",
+   "number": 6,
+   "options": {
+    "A": "general journal",
+    "B": "general ledger",
+    "C": "balance sheet",
+    "D": "trial balance"
+   },
+   "solution": "The general journal is used to record opening entries in the books of account, such as opening balances.",
+   "stem": "Books of accounts are opened by the use of"
+  },
+  {
+   "correct": "B",
+   "id": "waec-acc-2022-007",
+   "number": 7,
+   "options": {
+    "A": "journal",
+    "B": "ledger",
+    "C": "trial balance",
+    "D": "balance sheet"
+   },
+   "solution": "The ledger is the principal book of account; it classifies and summarizes transactions recorded first in the journal.",
+   "stem": "The principal book of account where accounts are classified and summarized is"
+  },
+  {
+   "correct": "C",
+   "id": "waec-acc-2022-008",
+   "number": 8,
+   "options": {
+    "A": "debit Cash Account; credit Bank Account",
+    "B": "debit Bank Account, credit Cash Account",
+    "C": "debit Drawings Account; credit Bank Account",
+    "D": "debit Cash Account; credit Drawings Account"
+   },
+   "solution": "Cash drawn from the bank for the owner's personal use is drawings. The accounting entry is Debit Drawings Account, Credit Bank Account.",
+   "stem": "The entries for cash drawn from the bank by a proprietor for private use is:"
+  },
+  {
+   "correct": "C",
+   "id": "waec-acc-2022-009",
+   "number": 9,
+   "options": {
+    "A": "$1,200 Cr.",
+    "B": "$900 Cr.",
+    "C": "$600 Cr.",
+    "D": "$300 Dr."
+   },
+   "solution": "A credit balance in the cash book is an overdraft of $750. A direct credit of $300 reduces the overdraft to $450 Cr, and bank charges of $150 increase it to $600 Cr. Adjusted cash book balance = $600 Cr.",
+   "stem": "Use the following information to answer questions 9 and 10. Cash book balance (credit) $750; Uncredited cheques $500; Unpresented cheques $1,680; Direct credit $300; Bank charges $150. The adjusted cash book balance is",
+   "note": "FIXED 2026-12-10: solution arithmetic corrected. 9JP's printed explanation computes '750 + 300 − 150 = 900', which is the wrong direction for a credit (overdrawn) balance; the correct adjustment is 750 − 300 + 150 = 600 Cr. Key C unchanged; Myschool also keys A ($600 Cr)."
+  },
+  {
+   "correct": "B",
+   "id": "waec-acc-2022-010",
+   "number": 10,
+   "options": {
+    "A": "$1,430 Cr.",
+    "B": "$580 Cr.",
+    "C": "$430 Cr.",
+    "D": "$430 Dr"
+   },
+   "solution": "From the adjusted cash book balance of $600 Cr (overdraft $600): add unpresented cheques $1,680 (issued but not yet deducted by the bank) and deduct uncredited cheques $500 (lodged but not yet credited): −600 + 1,680 − 500 = +$580. A favourable balance appears on the bank statement as a credit balance: $580 Cr.",
+   "stem": "Use the following information to answer questions 9 and 10. Cash book balance (credit) $750; Uncredited cheques $500; Unpresented cheques $1,680; Direct credit $300; Bank charges $150. Balance as per bank statement is",
+   "note": "NOTE 2026-12-10: key B confirmed against Myschool/DanTops, which record C ($430 Cr). DanTops' own worked solution computes −600 + 1,680 − 500 = +$580 and states the true answer is $580 Cr (a favourable balance is a credit on the bank statement); $430 comes from wrongly starting from the unadjusted $750 balance. Key B unchanged."
+  },
+  {
+   "correct": "B",
+   "id": "waec-acc-2022-011",
+   "number": 11,
+   "options": {
+    "A": "business entity concept",
+    "B": "materiality concept",
+    "C": "dual aspect concept",
+    "D": "realization concept"
+   },
+   "solution": "The materiality concept states that insignificant amounts should be written off as expenses rather than capitalized as assets.",
+   "stem": "The accounting concept which states that expenditure involving insignificant amounts should be regarded as expenses and not assets is"
+  },
+  {
+   "correct": "B",
+   "id": "waec-acc-2022-012",
+   "number": 12,
+   "options": {
+    "A": "capital",
+    "B": "assets",
+    "C": "liabilities",
+    "D": "drawings"
+   },
+   "solution": "Assets are defined as resources owned and controlled by a business.",
+   "stem": "Resources owned and controlled by a business are classified as"
+  },
+  {
+   "correct": "C",
+   "id": "waec-acc-2022-013",
+   "number": 13,
+   "options": {
+    "A": "credit balance on a supplier's account",
+    "B": "credit balance on the capital account",
+    "C": "debit balance on a customer's account",
+    "D": "debit balance on drawings account"
+   },
+   "solution": "A debit balance on a customer's account indicates the customer owes the business money — the customer is a debtor, which is an asset.",
+   "stem": "Items shown in the balance sheet as assets include"
+  },
+  {
+   "correct": "B",
+   "id": "waec-acc-2022-014",
+   "number": 14,
+   "options": {
+    "A": "#12,000",
+    "B": "#8,000",
+    "C": "#6,000",
+    "D": "#4,000"
+   },
+   "solution": "Cost of goods sold = ¾ × 16,000 = 12,000. Gross profit = Sales − Cost of goods sold = 20,000 − 12,000 = #8,000.",
+   "stem": "Use the following information to answer questions 14 and 15. A trader bought goods worth #16,000 and sold three-quarter of it for #20,000. The gross profit is",
+   "note": "NOTE 2026-12-10: key B confirmed against Myschool/DanTops, which record A (#4,000). DanTops' own worked solution computes cost of goods sold 12,000 and gross profit 8,000 (option B) and notes #4,000 wrongly takes the whole purchase cost as sold; #4,000 would only arise by ignoring the unsold quarter (closing stock #4,000). Key B unchanged."
+  },
+  {
+   "correct": "D",
+   "id": "waec-acc-2022-015",
+   "number": 15,
+   "options": {
+    "A": "2/3",
+    "B": "1/3",
+    "C": "1/2",
+    "D": "2/5"
+   },
+   "solution": "Margin = Gross profit ÷ Sales = 8,000 ÷ 20,000 = 2/5.",
+   "stem": "Use the following information to answer questions 14 and 15. A trader bought goods worth #16,000 and sold three-quarter of it for #20,000. The margin would be",
+   "note": "NOTE 2026-12-10: key D confirmed against Myschool/DanTops, which record B (1/5). DanTops' own worked solution computes margin = 8,000 / 20,000 = 2/5 (option C in its order) and notes 1/5 follows only from the wrong #4,000 gross profit. Key D unchanged."
+  },
+  {
+   "correct": "C",
+   "id": "waec-acc-2022-016",
+   "number": 16,
+   "options": {
+    "A": "decrease in gross profit",
+    "B": "increase in gross profit",
+    "C": "decrease in net profit",
+    "D": "increase in net profit"
+   },
+   "solution": "An increase in the provision for doubtful debts is an additional expense charged to the profit and loss account, which reduces net profit (gross profit is unaffected since provision for doubtful debts is not a trading account item).",
+   "stem": "An increase in provision for doubtful debts would result in"
+  },
+  {
+   "correct": "B",
+   "id": "waec-acc-2022-017",
+   "number": 17,
+   "options": {
+    "A": "D480,000",
+    "B": "D412,680",
+    "C": "D325,200",
+    "D": "D320,000"
+   },
+   "solution": "2018 dep = 10%×1,200,000=120,000. 2019 dep=10%×(1,200,000−120,000)=108,000. 2020 dep=10%×(1,200,000−120,000−108,000)=97,200. 2021 dep=10%×(1,200,000−120,000−108,000−97,200)=87,480. Accumulated depreciation = 120,000+108,000+97,200+87,480 = D412,680.",
+   "stem": "Use the following information to answer questions 17 to 19. Kako Ltd bought a machine for D1,200,000 on 1st January 2018. Depreciation was provided annually at a rate of 10% using the diminishing balance method. The machine was sold for D880,000 on 31st December 2021. The accumulated depreciation as at the date of disposal was",
+   "note": "NOTE 2026-12-10: key B confirmed against Myschool/DanTops, which record B in their order (D325,200). DanTops' own worked solution sums all four years (2018–2021) to D412,680 and notes D325,200 is only three years' depreciation (to end-2020), inconsistent with disposal on 31st December 2021. Key B unchanged."
+  },
+  {
+   "correct": "C",
+   "id": "waec-acc-2022-018",
+   "number": 18,
+   "options": {
+    "A": "D1,080,000",
+    "B": "D972,000",
+    "C": "D874,800",
+    "D": "D787,320"
+   },
+   "solution": "NBV as at 2020 = 1,200,000 − 120,000 − 108,000 − 97,200 = D874,800.",
+   "stem": "Use the following information to answer questions 17 to 19. Kako Ltd bought a machine for D1,200,000 on 1st January 2018. Depreciation was provided annually at a rate of 10% using the diminishing balance method. The machine was sold for D880,000 on 31st December 2021. The net book value of the machine in the balance sheet as at 31st December 2020 was"
+  },
+  {
+   "correct": "C",
+   "id": "waec-acc-2022-019",
+   "number": 19,
+   "options": {
+    "A": "D320,000 loss",
+    "B": "D280,000 profit",
+    "C": "D92,680 profit",
+    "D": "D87,480 loss"
+   },
+   "solution": "NBV at disposal = 874,800 − 87,480 = 787,320. Profit on disposal = Sale price − NBV = 880,000 − 787,320 = D92,680 profit.",
+   "stem": "Use the following information to answer questions 17 to 19. Kako Ltd bought a machine for D1,200,000 on 1st January 2018. Depreciation was provided annually at a rate of 10% using the diminishing balance method. The machine was sold for D880,000 on 31st December 2021. The profit or loss on disposal of the machine was",
+   "note": "NOTE 2026-12-10: key C confirmed against Myschool/DanTops, which record B (D87,480 loss). DanTops' own worked solution computes profit on disposal D92,680 and notes D87,480 is the 2021 depreciation expense itself, not a disposal loss. Key C unchanged."
+  },
+  {
+   "correct": "B",
+   "id": "waec-acc-2022-020",
+   "number": 20,
+   "options": {
+    "A": "profit on goods produced",
+    "B": "cost of goods produced",
+    "C": "cost of goods sold",
+    "D": "profit on goods sold"
+   },
+   "solution": "A manufacturing account is prepared specifically to determine the cost of goods produced (manufactured) during a period.",
+   "stem": "Manufacturing account is prepared to ascertain"
+  },
+  {
+   "correct": "B",
+   "id": "waec-acc-2022-021",
+   "number": 21,
+   "options": {
+    "A": "Le 947,000",
+    "B": "Le 932,000",
+    "C": "Le 402,000",
+    "D": "Le 372,000"
+   },
+   "solution": "Cost of raw materials available for production = Opening stock + Purchases − Returns = 822,000 + 125,000 − 15,000 = Le 932,000.",
+   "stem": "Use the following information to answer questions 21 and 22. Le; Raw materials: Stock (01/01/2017) 822,000; Stock (31/12/2017) 560,000; Purchases 125,000; Returns of raw materials 15,000. The cost of raw materials available for production is"
+  },
+  {
+   "correct": "D",
+   "id": "waec-acc-2022-022",
+   "number": 22,
+   "options": {
+    "A": "Le 932,000",
+    "B": "Le 947,000",
+    "C": "Le 402,000",
+    "D": "Le 372,000"
+   },
+   "solution": "Cost of raw materials consumed = Raw materials available for production − Closing stock = 932,000 − 560,000 = Le 372,000.",
+   "stem": "Use the following information to answer questions 21 and 22. Le; Raw materials: Stock (01/01/2017) 822,000; Stock (31/12/2017) 560,000; Purchases 125,000; Returns of raw materials 15,000. The cost of raw materials consumed is"
+  },
+  {
+   "correct": "B",
+   "id": "waec-acc-2022-023",
+   "number": 23,
+   "options": {
+    "A": "bills accepted by debtors",
+    "B": "bills dishonoured by debtors",
+    "C": "returns inwards",
+    "D": "bad debt"
+   },
+   "solution": "When a debtor's bill of exchange is dishonoured, the amount is debited back to the sales ledger control account (reversing the earlier credit).",
+   "stem": "One of the items on the debit side of sales ledger control account is"
+  },
+  {
+   "correct": "A",
+   "id": "waec-acc-2022-024",
+   "number": 24,
+   "options": {
+    "A": "trade debtors",
+    "B": "credit sales",
+    "C": "trade creditors",
+    "D": "cash sales"
+   },
+   "solution": "The sales ledger contains the individual personal accounts of trade debtors (customers who owe the business money).",
+   "stem": "The sales ledger contains accounts of"
+  },
+  {
+   "correct": "B",
+   "id": "waec-acc-2022-025",
+   "number": 25,
+   "options": {
+    "A": "25%",
+    "B": "20%",
+    "C": "15%",
+    "D": "10%"
+   },
+   "solution": "Cost of goods sold = 40,000+170,000−50,000=160,000. Gross profit = 200,000−160,000=40,000. Gross profit % = 40,000/200,000 × 100 = 20%.",
+   "stem": "Use the following information to answer questions 25 and 26. GH¢; Sales 200,000; Purchases 170,000; Opening stock 40,000; Closing stock 50,000. The gross profit percentage is"
+  },
+  {
+   "correct": "C",
+   "id": "waec-acc-2022-026",
+   "number": 26,
+   "options": {
+    "A": "4 times",
+    "B": "3.78 times",
+    "C": "3.56 times",
+    "D": "3.2 times"
+   },
+   "solution": "Stock turnover = Cost of goods sold ÷ Average stock = 160,000 ÷ [(40,000+50,000)/2] = 160,000 ÷ 45,000 = 3.56 times.",
+   "stem": "Use the following information to answer questions 25 and 26. GH¢; Sales 200,000; Purchases 170,000; Opening stock 40,000; Closing stock 50,000. Stock turnover ratio is"
+  },
+  {
+   "correct": "B",
+   "id": "waec-acc-2022-027",
+   "number": 27,
+   "options": {
+    "A": "materiality concept",
+    "B": "prudence concept",
+    "C": "money measurement concept",
+    "D": "business entity concept"
+   },
+   "solution": "The prudence (conservatism) concept requires an accountant to anticipate possible losses (such as doubtful debts) so as not to overstate profit or assets.",
+   "stem": "Provision for doubtful debts is made in conformity with"
+  },
+  {
+   "correct": "A",
+   "id": "waec-acc-2022-028",
+   "number": 28,
+   "options": {
+    "A": "current liabilities",
+    "B": "current assets",
+    "C": "accumulated fund",
+    "D": "long-term liabilities"
+   },
+   "solution": "Subscription in advance is income received but not yet earned, so it is treated as a current liability in the balance sheet.",
+   "stem": "Subscriptions in advance is treated in the balance sheet under"
+  },
+  {
+   "correct": "C",
+   "id": "waec-acc-2022-029",
+   "number": 29,
+   "options": {
+    "A": "fixed assets",
+    "B": "long-term liabilities",
+    "C": "current assets",
+    "D": "current liabilities"
+   },
+   "solution": "Subscriptions in arrears represent income that is due but not yet received/paid — it is a current asset.",
+   "stem": "In the balance sheet of not-for-profit-making organizations, subscriptions in arrears is shown under"
+  },
+  {
+   "correct": "C",
+   "id": "waec-acc-2022-030",
+   "number": 30,
+   "options": {
+    "A": "seal",
+    "B": "code",
+    "C": "deed",
+    "D": "business"
+   },
+   "solution": "The rules guiding the operation of a partnership are contained in the partnership deed.",
+   "stem": "A set of rules and procedures guiding the operations of a partnership is called"
+  },
+  {
+   "correct": "B",
+   "id": "waec-acc-2022-031",
+   "number": 31,
+   "options": {
+    "A": "credited to current account",
+    "B": "debited to current account",
+    "C": "credited to appropriation account",
+    "D": "debited to appropriation account"
+   },
+   "solution": "Drawings made by a partner reduce the partner's equity, and are debited to the partner's current account.",
+   "stem": "Drawings made by a partner would be"
+  },
+  {
+   "correct": "B",
+   "id": "waec-acc-2022-032",
+   "number": 32,
+   "options": {
+    "A": "#90,000",
+    "B": "#75,000",
+    "C": "#60,000",
+    "D": "#50,000"
+   },
+   "solution": "Interest on capital: Teteh = 5%×300,000=15,000; Kukuma = 5%×200,000=10,000; total = 25,000. Net profit after interest = 150,000−25,000 = 125,000, shared in the capital ratio 300,000:200,000 (3:2). Teteh's share of the residual profit = (3/5)×125,000 = 75,000.",
+   "stem": "Use the following information to answer questions 32 to 34. Teteh and Kukuma are in partnership with capital balances of #300,000 and #200,000 respectively. They agreed to share profit on the basis of their capital. The profit for the year is #150,000 and the interest on capital is 5%. Teteh's share of profit is"
+  },
+  {
+   "correct": "C",
+   "id": "waec-acc-2022-033",
+   "number": 33,
+   "options": {
+    "A": "#90,000",
+    "B": "#70,000",
+    "C": "#60,000",
+    "D": "#50,000"
+   },
+   "solution": "Kukuma's current account is credited with interest on capital (5% × 200,000 = 10,000) and her share of the residual profit (2/5 × 125,000 = 50,000): 10,000 + 50,000 = #60,000.",
+   "stem": "Use the following information to answer questions 32 to 34. Teteh and Kukuma are in partnership with capital balances of #300,000 and #200,000 respectively. They agreed to share profit on the basis of their capital. The profit for the year is #150,000 and the interest on capital is 5%. Kukuma's current account balance is",
+   "note": "FIXED 2026-12-10: key corrected to C (#60,000). 9JP marks this question 'No answer'/incomplete (the opening current account balance was not in its extraction) and Myschool/DanTops record B (#70,000), but DanTops' own worked solution computes interest 10,000 + residual share 50,000 = 60,000 and notes #70,000 would wrongly share the full #150,000 without deducting interest on capital, contradicting the #75,000 residual share in Q32. Adopted C."
+  },
+  {
+   "correct": "A",
+   "id": "waec-acc-2022-034",
+   "number": 34,
+   "options": {
+    "A": "#15,000",
+    "B": "#25,000",
+    "C": "#10,000",
+    "D": "#75,000"
+   },
+   "solution": "Interest on capital = 5% × #300,000 = #15,000.",
+   "stem": "Use the following information to answer questions 32 to 34. Teteh and Kukuma are in partnership with capital balances of #300,000 and #200,000 respectively. They agreed to share profit on the basis of their capital. The profit for the year is #150,000 and the interest on capital is 5%. Teteh's share of interest on capital is",
+   "note": "FIXED 2026-12-10: option set completed from Myschool/DanTops. 9JP shows only two options (A #75,000, B #25,000), neither of which is the correct value, and its key gives no clear numeric answer ('Check solution to 32'). Myschool and DanTops both print the full four options (A #15,000, B #25,000, C #10,000, D #75,000) and key A; the correct value 5% × 300,000 = #15,000 is proved by arithmetic. Adopted A."
+  },
+  {
+   "correct": "A",
+   "id": "waec-acc-2022-035",
+   "number": 35,
+   "options": {
+    "A": "formation expenses",
+    "B": "general expenses",
+    "C": "administrative expenses",
+    "D": "distribution expenses"
+   },
+   "solution": "Preliminary expenses are the costs incurred in forming (incorporating) a company — i.e. formation expenses.",
+   "stem": "An item that would be classified as preliminary expenses in a company's account is"
+  },
+  {
+   "correct": "D",
+   "id": "waec-acc-2022-036",
+   "number": 36,
+   "options": {
+    "A": "general reserve",
+    "B": "capital reserve",
+    "C": "ordinary dividend",
+    "D": "preference dividend"
+   },
+   "solution": "Preference dividends are a first charge against profit — they must be paid before ordinary dividends or transfers to reserves.",
+   "stem": "An item that would be considered a first charge against profit in a company's account is"
+  },
+  {
+   "correct": "B",
+   "id": "waec-acc-2022-037",
+   "number": 37,
+   "options": {
+    "A": "reserve capital",
+    "B": "authorized capital",
+    "C": "paid-up capital",
+    "D": "loan capital"
+   },
+   "solution": "Authorised (registered) capital is the maximum amount of share capital a company is legally permitted to issue, as stated in its memorandum of association.",
+   "stem": "The maximum amount a company can raise through the issue of shares is"
+  },
+  {
+   "correct": "A",
+   "id": "waec-acc-2022-038",
+   "number": 38,
+   "options": {
+    "A": "a share",
+    "B": "stock",
+    "C": "premium",
+    "D": "debenture"
+   },
+   "solution": "A share is the basic unit into which a company's capital is divided, representing a unit of ownership.",
+   "stem": "A unit of a company's capital is"
+  },
+  {
+   "correct": "C",
+   "id": "waec-acc-2022-039",
+   "number": 39,
+   "options": {
+    "A": "GH¢6,966",
+    "B": "GH¢3,684",
+    "C": "GH¢1,072",
+    "D": "GH¢1,034"
+   },
+   "solution": "The GH¢1,072 paid to Biodun, a creditor, is posted to his personal account in the (purchases/creditors) ledger, not merely recorded in the petty cash book.",
+   "stem": "Use the following information to answer questions 39 to 41. Bola, a grocer, keeps petty cash on the imprest system, the float being GH¢8,000. These transactions took place in January 2018. January 1 Petty cash in hand — GH¢1,034; January 1 Petty cash to restore float — GH¢6,966; January 6 Bought note books — GH¢656; January 7 Paid wages — GH¢1,828; January 14 Bought postage stamps — GH¢750; January 16 Paid to Biodun, a creditor — GH¢1,072; January 18 Paid wages — GH¢1,856; January 23 Purchased envelopes — GH¢874; January 28 Purchased postage stamps — GH¢420. Amount posted to the personal ledger was"
+  },
+  {
+   "correct": "A",
+   "id": "waec-acc-2022-040",
+   "number": 40,
+   "options": {
+    "A": "GH¢1,530",
+    "B": "GH¢1,170",
+    "C": "GH¢1,076",
+    "D": "GH¢874"
+   },
+   "solution": "Stationery items: note books (656) + envelopes (874) = GH¢1,530.",
+   "stem": "Use the following information to answer questions 39 to 41. Bola, a grocer, keeps petty cash on the imprest system, the float being GH¢8,000. These transactions took place in January 2018. January 1 Petty cash in hand — GH¢1,034; January 1 Petty cash to restore float — GH¢6,966; January 6 Bought note books — GH¢656; January 7 Paid wages — GH¢1,828; January 14 Bought postage stamps — GH¢750; January 16 Paid to Biodun, a creditor — GH¢1,072; January 18 Paid wages — GH¢1,856; January 23 Purchased envelopes — GH¢874; January 28 Purchased postage stamps — GH¢420. Amount spent on stationery was"
+  },
+  {
+   "correct": "B",
+   "id": "waec-acc-2022-041",
+   "number": 41,
+   "options": {
+    "A": "GH¢8,000",
+    "B": "GH¢7,456",
+    "C": "GH¢6,966",
+    "D": "GH¢6,928"
+   },
+   "solution": "Total spent from the petty cash book in January (excluding the entry to restore the float itself): 656 + 1,828 + 750 + 1,072 + 1,856 + 874 + 420 = GH¢7,456 — this is the amount reimbursed to restore the imprest float.",
+   "stem": "Use the following information to answer questions 39 to 41. Bola, a grocer, keeps petty cash on the imprest system, the float being GH¢8,000. These transactions took place in January 2018. January 1 Petty cash in hand — GH¢1,034; January 1 Petty cash to restore float — GH¢6,966; January 6 Bought note books — GH¢656; January 7 Paid wages — GH¢1,828; January 14 Bought postage stamps — GH¢750; January 16 Paid to Biodun, a creditor — GH¢1,072; January 18 Paid wages — GH¢1,856; January 23 Purchased envelopes — GH¢874; January 28 Purchased postage stamps — GH¢420. Amount reimbursed at the end of the month was"
+  },
+  {
+   "correct": "C",
+   "id": "waec-acc-2022-042",
+   "number": 42,
+   "options": {
+    "A": "carriage inwards",
+    "B": "carriage outwards",
+    "C": "returns outwards",
+    "D": "returns inwards"
+   },
+   "solution": "Returns outwards (purchases returns) reduces purchases and carries a credit balance, so it appears on the credit side of the trial balance.",
+   "stem": "One of the items on the credit column of a trial balance is"
+  },
+  {
+   "correct": "D",
+   "id": "waec-acc-2022-043",
+   "number": 43,
+   "options": {
+    "A": "theatre equipment",
+    "B": "incubators",
+    "C": "X-ray machine",
+    "D": "drugs"
+   },
+   "solution": "Drugs are a recurring, day-to-day operational cost (consumed and replenished regularly), making them revenue expenditure rather than capital expenditure.",
+   "stem": "Revenue expenditure of a local government includes purchase of"
+  },
+  {
+   "correct": "D",
+   "id": "waec-acc-2022-044",
+   "number": 44,
+   "options": {
+    "A": "virement warrant",
+    "B": "reserved expenditure warrant",
+    "C": "supplementary general warrant",
+    "D": "contingency warrant"
+   },
+   "solution": "A contingency warrant provides authority for unforeseen emergency expenditure, such as that arising from a natural disaster.",
+   "stem": "The authority to incur expenditure to address natural disaster is contained in"
+  },
+  {
+   "correct": "B",
+   "id": "waec-acc-2022-045",
+   "number": 45,
+   "options": {
+    "A": "GH¢152,800",
+    "B": "GH¢107,200",
+    "C": "GH¢88,800",
+    "D": "GH¢43,200"
+   },
+   "solution": "Goods available for sale = Opening stock 10,000 + Purchases 120,000 = 130,000. Cost of goods sold = 130,000 − Closing stock 22,800 = GH¢107,200.",
+   "stem": "Use the following information to answer questions 45 to 47. Trading Account of Umeh Enterprises for the year ended 31st December 2019. GH¢ | GH¢; Opening stock 10,000 | Sales 200,000; Purchases 120,000 | Less returns inwards: (4,000); Goods available for sale 130,000 | Net sales 196,000; Closing stock (22,800) | ; Cost of goods sold — | Gross profit —; 196,000 | 196,000. The cost of goods sold is",
+   "note": "FIXED 2026-12-10: stem data corrected from Myschool/DanTops and key set to B. 9JP's extraction garbles the trading account (it prints closing stock as 130,000 and marks the question 'Incomplete question'); Myschool and DanTops both print closing stock (22,800) with goods available for sale 130,000, giving COGS = 130,000 − 22,800 = GH¢107,200, and both key B. The account then balances (196,000 = 196,000). Option D's mojibake in 9JP ('GH��43,200') is also cleaned to GH¢43,200."
+  },
+  {
+   "correct": "C",
+   "id": "waec-acc-2022-046",
+   "number": 46,
+   "options": {
+    "A": "GH¢152,800",
+    "B": "GH¢107,200",
+    "C": "GH¢88,800",
+    "D": "GH¢43,200"
+   },
+   "solution": "Net sales = Sales 200,000 − Returns inwards 4,000 = 196,000. Gross profit = 196,000 − Cost of goods sold 107,200 = GH¢88,800.",
+   "stem": "Use the following information to answer questions 45 to 47. Trading Account of Umeh Enterprises for the year ended 31st December 2019. GH¢ | GH¢; Opening stock 10,000 | Sales 200,000; Purchases 120,000 | Less returns inwards: (4,000); Goods available for sale 130,000 | Net sales 196,000; Closing stock (22,800) | ; Cost of goods sold — | Gross profit —; 196,000 | 196,000. The gross profit is",
+   "note": "FIXED 2026-12-10: stem data corrected from Myschool/DanTops (same garbled trading account as Q45: closing stock 22,800, not 130,000) and key set to C. Myschool and DanTops both key A in their option order (GH¢88,800); 196,000 − 107,200 = 88,800."
+  },
+  {
+   "correct": "C",
+   "id": "waec-acc-2022-047",
+   "number": 47,
+   "options": {
+    "A": "carriage inwards",
+    "B": "carriage outwards",
+    "C": "returns inwards",
+    "D": "returns outwards"
+   },
+   "solution": "The GH¢4,000 is deducted from Sales (on the credit side of the trading account), which indicates it is a sales return, i.e. returns inwards.",
+   "stem": "Use the following information to answer questions 45 to 47. Trading Account of Umeh Enterprises for the year ended 31st December 2019. GH¢ | GH¢; Opening stock 10,000 | Sales 200,000; Purchases 120,000 | Less returns inwards: (4,000); Goods available for sale 130,000 | Net sales 196,000; Closing stock (22,800) | ; Cost of goods sold — | Gross profit —; 196,000 | 196,000. The GH¢4,000 on the credit side is"
+  },
+  {
+   "correct": "D",
+   "id": "waec-acc-2022-048",
+   "number": 48,
+   "options": {
+    "A": "D867,350",
+    "B": "D832,350",
+    "C": "D544,350",
+    "D": "D264,350"
+   },
+   "solution": "Capital = Total assets − Total liabilities = (500,000+35,000+18,000+12,850) − (280,000+21,500) = 565,850 − 301,500 = D264,350.",
+   "stem": "Use the following information to answer questions 48 to 50. D; Motor vehicle 500,000; Stock 35,000; Debtors 18,000; Cash 12,850; Bank overdraft 280,000; Creditors 21,500. The capital is"
+  },
+  {
+   "correct": "D",
+   "id": "waec-acc-2022-049",
+   "number": 49,
+   "options": {
+    "A": "D367,350",
+    "B": "D345,850",
+    "C": "D87,850",
+    "D": "D65,850"
+   },
+   "solution": "Current assets = Stock + Debtors + Cash = 35,000 + 18,000 + 12,850 = D65,850.",
+   "stem": "Use the following information to answer questions 48 to 50. D; Motor vehicle 500,000; Stock 35,000; Debtors 18,000; Cash 12,850; Bank overdraft 280,000; Creditors 21,500. The total current asset is"
+  },
+  {
+   "correct": "A",
+   "id": "waec-acc-2022-050",
+   "number": 50,
+   "options": {
+    "A": "D301,500",
+    "B": "D280,000",
+    "C": "D264,350",
+    "D": "D258,500"
+   },
+   "solution": "Current liabilities = Bank overdraft + Creditors = 280,000 + 21,500 = D301,500.",
+   "stem": "Use the following information to answer questions 48 to 50. D; Motor vehicle 500,000; Stock 35,000; Debtors 18,000; Cash 12,850; Bank overdraft 280,000; Creditors 21,500. The total current liability is"
+  }
+ ],
+ "qualityFlags": {
+  "fixed": [
+   "waec-acc-2022-003",
+   "waec-acc-2022-009",
+   "waec-acc-2022-033",
+   "waec-acc-2022-034",
+   "waec-acc-2022-045",
+   "waec-acc-2022-046"
+  ],
+  "flagged": [],
+  "notes": [
+   "Q3: key corrected D -> C (see the fix note on the question); 9JP's own working computes 128,350 and Myschool keys B (#128,350).",
+   "Q9: solution arithmetic corrected (see the fix note); key C ($600 Cr) confirmed by Myschool.",
+   "Q10: key B ($580 Cr) confirmed against Myschool/DanTops, which record C ($430 Cr); DanTops' own working computes −600 + 1,680 − 500 = +$580 and states a favourable balance is a credit on the bank statement. $430 comes from wrongly starting from the unadjusted $750 balance.",
+   "Q14/Q15: Myschool/DanTops recorded keys (#4,000 / 1/5) are wrong, but their own workings compute gross profit #8,000 and margin 2/5, confirming the 9JP keys B and D.",
+   "Q17/Q19: Myschool/DanTops recorded keys (D325,200 / D87,480 loss) are wrong, but their own workings compute accumulated depreciation D412,680 and profit on disposal D92,680, confirming the 9JP keys B and C.",
+   "Q32: key B (#75,000, residual share after interest on capital) confirmed by Myschool and by DanTops' Q28 working, which cites the #75,000 residual share.",
+   "Q33: key set to C (#60,000) — see the fix note; DanTops' own worked solution computes 10,000 + 50,000 = 60,000 and calls its recorded #70,000 wrong.",
+   "Q34: option set completed from Myschool/DanTops — see the fix note; both print the same four options and key A (#15,000).",
+   "Q45/Q46: stem data corrected from Myschool/DanTops (closing stock 22,800) — see the fix notes; the trading account then balances at 196,000 = 196,000.",
+   "Myschool/DanTops numbering is shuffled relative to 9JP (e.g. their Q1–Q3 are 9JP Q48–Q50, their Q6–Q7 are 9JP Q14–Q15, their Q39–Q40 are 9JP Q45–Q46); every one of their 50 objective questions was matched to a 9JP stem — same paper, one set, no merge conflict.",
+   "No figures for this paper: the 9JP 2022 page HTML contains no question figures (only the site logo); neither the Myschool cross-check copy nor DanTops shows any diagram for this paper; the data tables for Q2–Q3, Q9–Q10, Q14–Q15, Q17–Q19, Q21–Q22, Q25–Q26, Q32–Q34, Q39–Q41 and Q45–Q47 and the information blocks for Q48–Q50 are printed as text and are embedded verbatim in the stems, so no question is left dependent on a missing figure."
+  ],
+  "diagramsSaved": [],
+  "diagramsNotDownloaded": [],
+  "excludedNonObjective": "Theory questions not collected — objective paper only; the 9JP listing has a separate 2022 Theory paper (17 questions) and DanTops holds theory Q51-59; none were collected.",
+  "duplicates": [],
+  "solutionsRewritten": [
+   "waec-acc-2022-009"
+  ]
+ }
+}

@@ -1,0 +1,725 @@
+{
+ "paper": "WAEC Principles of Accounts 2023 Objective",
+ "subject": "Principles of Accounts",
+ "subjectSlug": "principles-of-accounts",
+ "year": 2023,
+ "type": "objective",
+ "diet": "single-paper-per-year (one paper per year; May/June and GCE not split)",
+ "source": "9japastquestions.com/questions/waec/accounting/2023-objective (full 50-question paper) — collected free with no account, verified and fixed 2026-12-10; second source DanTops Academy worked solutions (dantopsacademy.com.ng/questions/waec/principles-of-accounts/2023/<n>, all 50 objective questions) + jobzilla.ng WAEC Accounting questions (Q2 cross-check) + WAEC chief examiner report waeconline.org.ng (theory Q1 provenance)",
+ "collected": "2026-12-10",
+ "collectedBy": "9japastquestions.com (no account, free)",
+ "totalQuestions": 50,
+ "collectedSoFar": 50,
+ "optionsObserved": 4,
+ "purpose": "bank",
+ "note": "Full 50-question paper adopted 2026-12-10 from 9japastquestions.com (WAEC Accounting 2023 Objective, free, no account). Second-source check: DanTops Academy worked solutions cover all 50 objective questions (its numbering is shuffled relative to 9JP, but every stem matches 1:1) and confirm the 9JP keys on 46 questions outright; on Q15, Q18, Q29, Q35, Q39, Q45, Q46 and Q50 DanTops' recorded keys are wrong but its own worked explanations confirm the 9JP keys. Fixes: Q4 (key corrected D -> C: the control account sums to $113,000, not $111,000), Q9 (duplicated option C corrected to D 21,620), Q14 (key corrected A -> B: machine operators' wages are direct labour, not a direct expense). Flagged: Q2 (key disputed — 9JP May/June keys direct manufacturing cost for the hired crane, DanTops, jobzilla and 9JP's own GCE page key overhead; excluded from the served set). No figures: the 9JP 2023 page carries no figure images at all (verified in the page HTML — only the site logo), so there is nothing to download; the data tables and information blocks are printed as text by DanTops and are embedded verbatim in the stems, so every question is self-contained with no image needed. Four options (A-D) observed throughout; the real WAEC paper has five options, so this is a 4-option version.",
+ "questions": [
+  {
+   "correct": "B",
+   "id": "waec-acc-2023-001",
+   "number": 1,
+   "options": {
+    "A": "government",
+    "B": "management",
+    "C": "creditors",
+    "D": "investors"
+   },
+   "solution": "Internal users are those within the organisation who use accounting information; management operates within the organisation, so it is an internal user.",
+   "stem": "One of the internal users of accounting information is the"
+  },
+  {
+   "correct": "B",
+   "id": "waec-acc-2023-002",
+   "number": 2,
+   "options": {
+    "A": "a financial cost",
+    "B": "a direct manufacturing cost",
+    "C": "an overhead cost",
+    "D": "an administration cost"
+   },
+   "solution": "The crane contributes directly to the construction (manufacturing) of the project, so its hire cost is a direct manufacturing cost.",
+   "stem": "A crane hired by a building construction company would be classified as",
+   "flag": "KEY_DISPUTED: 9JP's May/June 2023 page keys B (direct manufacturing cost), but DanTops, jobzilla.ng and 9JP's own separate GCE 2023 page all key overhead cost for the identical stem (a hired crane is not traceable to one specific building/product, so it is an overhead). No source settles WAEC's marking scheme for this sitting, so the question is excluded from the served set.",
+   "note": "FLAGGED 2026-12-10: key disputed (see flag). 9JP May/June keys B ('direct manufacturing cost'); DanTops (Q50) keys D ('overhead cost', its option order differs) on the grounds that general plant hire across a firm's operations is a production/site overhead; jobzilla.ng keys D with the same reasoning; and 9JP's own GCE 2023 Objective page keys C ('overhead cost') for the identical stem and options. The GCE 2023 paper is a different set (its expo key 1-10 CBADCBBBBA does not match this paper's keys), so it is not merged; the conflict is recorded here and the question is excluded from the served set."
+  },
+  {
+   "correct": "B",
+   "id": "waec-acc-2023-003",
+   "number": 3,
+   "options": {
+    "A": "consistency concept",
+    "B": "prudence concept",
+    "C": "dual aspect concept",
+    "D": "going concern concept"
+   },
+   "solution": "The prudence concept requires that income should not be recognised until it is actually earned.",
+   "stem": "A business should not lay claim to any profit before it is earned. This is in accordance with the"
+  },
+  {
+   "correct": "C",
+   "id": "waec-acc-2023-004",
+   "number": 4,
+   "options": {
+    "A": "$121,000",
+    "B": "$117,000",
+    "C": "$113,000",
+    "D": "$111,000"
+   },
+   "solution": "From the trade creditors control account: cheques paid to creditors $110,000 + closing creditors $6,000 - opening creditors $4,000 = credit purchases of $112,000; adding carriage inwards of $1,000 (a direct cost of the purchases) gives total purchases of $113,000.",
+   "stem": "(Trade creditors 31/12/2020 $4,000; Paid for purchases in 2021 - Cheques $110,000, Carriage inwards $1,000; Trade creditors 31/12/2021 $6,000.) The total purchases in 2021 is",
+   "note": "FIXED 2026-12-10: key corrected D -> C. The source (9JP) keyed D ($111,000) but its own explanation is arithmetically self-contradictory: it claims 'Bal b/d 4,000 + Credit purchases 111,000 = Bank 110,000 + Carriage inward 1,000 + Bal c/d 6,000 (both sides = 116,000)', yet 4,000 + 111,000 = 115,000 and 110,000 + 1,000 + 6,000 = 117,000. Correctly summed, the control account gives credit purchases of $113,000 (110,000 + 1,000 + 6,000 - 4,000), and DanTops' worked solution agrees: credit purchases 110,000 + 6,000 - 4,000 = $112,000, plus carriage inwards $1,000 = $113,000 ('$111,000 wrongly subtracts carriage inwards instead of adding it')."
+  },
+  {
+   "correct": "D",
+   "id": "waec-acc-2023-005",
+   "number": 5,
+   "options": {
+    "A": "current asset",
+    "B": "fixed asset",
+    "C": "long-term liability",
+    "D": "short-term liability"
+   },
+   "solution": "Trade creditors are short-term liabilities, so their balance is posted to current (short-term) liabilities in the balance sheet.",
+   "stem": "The balance c/d on trade creditors will be recorded in the balance sheet as"
+  },
+  {
+   "correct": "C",
+   "id": "waec-acc-2023-006",
+   "number": 6,
+   "options": {
+    "A": "consistency concept",
+    "B": "dual aspect concept",
+    "C": "historical cost concept",
+    "D": "accrual concept"
+   },
+   "solution": "The historical cost concept states that assets should be recorded in the accounts based on their original (historical) cost.",
+   "stem": "The accounting concept which is the basis upon which assets of a business are valued is the"
+  },
+  {
+   "correct": "A",
+   "id": "waec-acc-2023-007",
+   "number": 7,
+   "options": {
+    "A": "D 159,860",
+    "B": "D 159,380",
+    "C": "D 159,260",
+    "D": "D 159,120"
+   },
+   "solution": "Cost of goods available for sale = Purchases (160,000) + Carriage inwards (740) - Returns outwards (880) = D159,860.",
+   "stem": "(Osei Enterprises, year ended 31 Dec 2020: Purchases 160,000; Returns outwards 880; Carriage inwards 740; Returns inwards 620; Sales 195,000; Salaries 27,600; Closing stock 14,100.) The cost of goods available for sale is",
+   "note": "NOTE 2026-12-10: DanTops' options for this question are corrupted (D 175,860/175,380/175,120/175,460 — each 9JP value + 16,000, implying an unstated opening stock), but its own explanation computes the true cost of goods available for sale as D 159,860, matching 9JP option A; the gross-profit and net-profit option sets in both sources are also consistent only with no opening stock (GP 48,620, NP 21,020), so the 9JP set is adopted unchanged."
+  },
+  {
+   "correct": "C",
+   "id": "waec-acc-2023-008",
+   "number": 8,
+   "options": {
+    "A": "D 49,360",
+    "B": "D 49,220",
+    "C": "D 48,620",
+    "D": "D 45,860"
+   },
+   "solution": "Gross profit = Net sales (195,000 - 620 = 194,380) - Cost of goods sold (159,860 - 14,100 = 145,760) = D48,620.",
+   "stem": "The gross profit is",
+   "note": "NOTE 2026-12-10: DanTops' options for this question are corrupted (D 39,360/38,620/36,360/39,220), but its own explanation computes the gross profit as D 48,620 and states none of its printed options equals it; 9JP option C (D 48,620) is the true value and the key is unchanged."
+  },
+  {
+   "correct": "B",
+   "id": "waec-acc-2023-009",
+   "number": 9,
+   "options": {
+    "A": "D 21,760",
+    "B": "D 21,020",
+    "C": "D 21,620",
+    "D": "D 18,260"
+   },
+   "solution": "Net profit = Gross profit (48,620) - Salaries (27,600) = D21,020.",
+   "stem": "The net profit is",
+   "note": "FIXED 2026-12-10: option C corrected from 'D 21,020' to 'D 21,620'. The source (9JP) printed the same value, D 21,020, for both options B and C. DanTops' option set for this question has four distinct values (D 21,760, D 18,260, D 21,020, D 21,620) and its worked solution confirms the net profit is D 21,020 (48,620 - 27,600), so the key stays B and the duplicated option is the misprint; D 21,620 is the only value in DanTops' set missing from 9JP's."
+  },
+  {
+   "correct": "B",
+   "id": "waec-acc-2023-010",
+   "number": 10,
+   "options": {
+    "A": "accrual concept",
+    "B": "duality concept",
+    "C": "money measurement concept",
+    "D": "historical cost concept"
+   },
+   "solution": "The duality concept states that every financial transaction has two entries - the fundamental principle of double entry bookkeeping.",
+   "stem": "The concept which underlies double entry bookkeeping is"
+  },
+  {
+   "correct": "C",
+   "id": "waec-acc-2023-011",
+   "number": 11,
+   "options": {
+    "A": "Goodwill",
+    "B": "Lease",
+    "C": "Machinery",
+    "D": "Copyright"
+   },
+   "solution": "A tangible asset can be seen and touched; among the options, only machinery is tangible.",
+   "stem": "Which of the following items is a tangible asset?"
+  },
+  {
+   "correct": "A",
+   "id": "waec-acc-2023-012",
+   "number": 12,
+   "options": {
+    "A": "an expense",
+    "B": "an income",
+    "C": "an asset",
+    "D": "a liability"
+   },
+   "solution": "Discount allowed is an expense incurred by the business and is shown in the profit and loss account.",
+   "stem": "Discount allowed is shown in financial statements as"
+  },
+  {
+   "correct": "D",
+   "id": "waec-acc-2023-013",
+   "number": 13,
+   "options": {
+    "A": "it is an expense on goods sold to customers",
+    "B": "carriage outwards is an expense item in the profit and loss account",
+    "C": "it does not appear in the balance sheet",
+    "D": "it is an expense on goods purchased"
+   },
+   "solution": "Carriage inwards is part of the cost of goods purchased, so it must be included in the trading account to properly reflect the cost of purchases.",
+   "stem": "The reason for treating carriage inwards in the trading account is because"
+  },
+  {
+   "correct": "B",
+   "id": "waec-acc-2023-014",
+   "number": 14,
+   "options": {
+    "A": "direct expenses",
+    "B": "direct labour",
+    "C": "indirect expenses",
+    "D": "indirect labour"
+   },
+   "solution": "Wages of machine operators are direct labour: the operators work directly on the machines that transform raw materials into finished products, so their wages form part of prime cost in the manufacturing account. Direct expenses are non-labour costs incurred directly for production (e.g. hire of special plant); indirect labour (supervisors, cleaners) goes to factory overheads.",
+   "stem": "Wages of machine operators in manufacturing account are treated as",
+   "note": "FIXED 2026-12-10: key corrected A -> B. The source (9JP) keyed A ('direct expenses') with the rationale that the wages are 'directly related to output', but wages are labour, not an expense, in cost classification: machine operators' wages are direct labour forming part of prime cost. DanTops keys C ('direct labour', its option order differs) with the same reasoning, and the adopted Principles of Accounts 2024 paper keys the same treatment (machine operators' wages are direct labour) for its Q6."
+  },
+  {
+   "correct": "C",
+   "id": "waec-acc-2023-015",
+   "number": 15,
+   "options": {
+    "A": "#4,000",
+    "B": "#3,000",
+    "C": "#2,000",
+    "D": "#1,000"
+   },
+   "solution": "Depreciable amount = 12,000-2,000 = #10,000; sum of digits (4+3+2+1) = 10; year 3 factor = 2/10 → 2/10 × 10,000 = #2,000.",
+   "stem": "(Sammy acquired plant and machinery costing #12,000 with an estimated useful life of 4 years and residual value of #2,000. The sum of the years' digits method is used.) The depreciation to be charged for the third year will be",
+   "note": "NOTE 2026-12-10: DanTops' stem prints the cost as N120,000 (an extra zero), but its own explanation notes all printed options reflect the intended cost of N12,000 and confirms the Year 3 sum-of-the-years'-digits charge is D 2,000 (2/10 x 10,000); the 9JP stem (#12,000) and key C are used."
+  },
+  {
+   "correct": "A",
+   "id": "waec-acc-2023-016",
+   "number": 16,
+   "options": {
+    "A": "#8,000",
+    "B": "#5,000",
+    "C": "#3,000",
+    "D": "#2,000"
+   },
+   "solution": "Year 1 depreciation = 4/10 × 10,000 = #4,000; Net book value = 12,000 - 4,000 = #8,000.",
+   "stem": "The value of the asset at end of the first year is"
+  },
+  {
+   "correct": "B",
+   "id": "waec-acc-2023-017",
+   "number": 17,
+   "options": {
+    "A": "float",
+    "B": "vote",
+    "C": "virement",
+    "D": "budget"
+   },
+   "solution": "Funds are transferred to accounting heads based on the votes approved for the executives/departments.",
+   "stem": "The allocation of funds from treasury to accounting heads in public sector is"
+  },
+  {
+   "correct": "A",
+   "id": "waec-acc-2023-018",
+   "number": 18,
+   "options": {
+    "A": "common fund allocation",
+    "B": "excise duties",
+    "C": "road tolls",
+    "D": "foreign loans"
+   },
+   "solution": "Common fund allocation is one of the major sources of funds available to local governments/district assemblies.",
+   "stem": "The source of funds available to a local government/district assembly includes",
+   "note": "NOTE 2026-12-10: DanTops' option set for this question is corrupted (it replaces 'foreign loans' with 'none of the above' and records that as the key), but its own explanation states the true answer is common fund allocation; the 9JP set and key A are used."
+  },
+  {
+   "correct": "A",
+   "id": "waec-acc-2023-019",
+   "number": 19,
+   "options": {
+    "A": "manufacturing account",
+    "B": "trading account",
+    "C": "profit and loss account",
+    "D": "balance sheet"
+   },
+   "solution": "Carriage inwards on raw materials must reflect in the cost of materials purchased, so it is treated in the manufacturing account.",
+   "stem": "Carriage inwards on raw materials is recorded in the"
+  },
+  {
+   "correct": "C",
+   "id": "waec-acc-2023-020",
+   "number": 20,
+   "options": {
+    "A": "Le 445,000",
+    "B": "Le 370,000",
+    "C": "Le 320,000",
+    "D": "Le 125,000"
+   },
+   "solution": "Capital expenditure = Construction of wards (200,000) + Hospital beds (20,000) + X-ray machine (100,000) = Le320,000.",
+   "stem": "(Banjul Local Government health department 2020 expenditures: Construction of hospital wards Le200,000; Purchase of hospital beds Le20,000; Purchase of stationeries Le15,000; Salaries and wages Le60,000; Purchase of drugs Le50,000; Purchase of X-ray machine Le100,000.) The capital expenditure for the year is"
+  },
+  {
+   "correct": "D",
+   "id": "waec-acc-2023-021",
+   "number": 21,
+   "options": {
+    "A": "Le 445,000",
+    "B": "Le 370,000",
+    "C": "Le 320,000",
+    "D": "Le 125,000"
+   },
+   "solution": "Recurrent expenditure = Stationeries (15,000) + Salaries and wages (60,000) + Drugs (50,000) = Le125,000.",
+   "stem": "The recurrent expenditure for the year is"
+  },
+  {
+   "correct": "D",
+   "id": "waec-acc-2023-022",
+   "number": 22,
+   "options": {
+    "A": "accounting rules and guidelines are applied",
+    "B": "information is comprehensive",
+    "C": "report is prepared promptly",
+    "D": "information is prepared based on evidence"
+   },
+   "solution": "Reliability means that the information used in preparing accounts must be evidenced/verifiable.",
+   "stem": "Reliability as a quality of accounting information means that"
+  },
+  {
+   "correct": "D",
+   "id": "waec-acc-2023-023",
+   "number": 23,
+   "options": {
+    "A": "error of commission",
+    "B": "error of principle",
+    "C": "compensating error",
+    "D": "casting error"
+   },
+   "solution": "Casting errors (wrong totals carried into accounts) affect the agreement of a trial balance; the other listed errors do not.",
+   "stem": "The error that affects the agreement of a trial balance totals is",
+   "note": "NOTE 2026-12-10: DanTops' wording for the correct option is 'undercasting' where 9JP prints 'casting error'; both are the same casting-type error (a wrongly added total) and the keys agree; the 9JP wording is kept."
+  },
+  {
+   "correct": "C",
+   "id": "waec-acc-2023-024",
+   "number": 24,
+   "options": {
+    "A": "interest",
+    "B": "surplus",
+    "C": "dividend",
+    "D": "reserve"
+   },
+   "solution": "Shareholders receive their share of company profit in the form of dividends.",
+   "stem": "Profit distributed to ordinary shareholders of a limited liability company is"
+  },
+  {
+   "correct": "B",
+   "id": "waec-acc-2023-025",
+   "number": 25,
+   "options": {
+    "A": "cash purchases",
+    "B": "credit purchases",
+    "C": "purchases returns",
+    "D": "total purchases"
+   },
+   "solution": "The purchases day book records only credit purchases of goods for resale.",
+   "stem": "The purchases day book is used to record"
+  },
+  {
+   "correct": "B",
+   "id": "waec-acc-2023-026",
+   "number": 26,
+   "options": {
+    "A": "trading account",
+    "B": "profit and loss account",
+    "C": "capital account",
+    "D": "current account"
+   },
+   "solution": "Debenture interest is an expense to the business and is charged in the profit and loss account.",
+   "stem": "In the final account of a limited liability company, debenture interest paid is recorded in the"
+  },
+  {
+   "correct": "A",
+   "id": "waec-acc-2023-027",
+   "number": 27,
+   "options": {
+    "A": "purchases ledger",
+    "B": "sales ledger",
+    "C": "private ledger",
+    "D": "nominal ledger"
+   },
+   "solution": "The purchases ledger records the personal accounts of all suppliers from whom the business buys on credit.",
+   "stem": "Suppliers' personal account are found in the"
+  },
+  {
+   "correct": "B",
+   "id": "waec-acc-2023-028",
+   "number": 28,
+   "options": {
+    "A": "credit sales",
+    "B": "gross profit",
+    "C": "closing stock",
+    "D": "opening stock"
+   },
+   "solution": "A memorandum branch account is prepared to determine the gross profit made by a branch.",
+   "stem": "Memorandum branch account is prepared to determine"
+  },
+  {
+   "correct": "D",
+   "id": "waec-acc-2023-029",
+   "number": 29,
+   "options": {
+    "A": "GH¢ 3,000,000",
+    "B": "GH¢ 2,000,000",
+    "C": "GH¢ 1,200,000",
+    "D": "GH¢ 1,100,000"
+   },
+   "solution": "Paid-up capital = (0.40 × 3,000,000) - 100,000 (unpaid call) = 1,200,000 - 100,000 = GH¢1,100,000.",
+   "stem": "(Tauras Ltd was incorporated with the legal right to issue 5 million ordinary shares. The company has issued 3 million shares at GH¢0.60 per share. To date, calls of GH¢0.40 per share have been made, all paid except GH¢100,000 owing from one shareholder.) The paid-up share capital is",
+   "note": "NOTE 2026-12-10: DanTops' options for this question are corrupted (GHc 300,000/250,000/500,000/600,000), but its own explanation computes the paid-up capital as GHc 1,100,000 (3,000,000 x 0.40 - 100,000) and states none of its printed options equals it; the 9JP set and key D are used."
+  },
+  {
+   "correct": "B",
+   "id": "waec-acc-2023-030",
+   "number": 30,
+   "options": {
+    "A": "8,000,000",
+    "B": "5,000,000",
+    "C": "3,000,000",
+    "D": "100,000"
+   },
+   "solution": "The authorised share capital is the total number of shares (5,000,000) which the company's memorandum of association permits it to issue.",
+   "stem": "The authorized number of shares is"
+  },
+  {
+   "correct": "B",
+   "id": "waec-acc-2023-031",
+   "number": 31,
+   "options": {
+    "A": "income and capital",
+    "B": "expenses and income",
+    "C": "liabilities and capital",
+    "D": "assets and liabilities"
+   },
+   "solution": "Expense and income accounts are the accounts maintained in the nominal ledger.",
+   "stem": "The accounts maintained in the nominal ledger are"
+  },
+  {
+   "correct": "C",
+   "id": "waec-acc-2023-032",
+   "number": 32,
+   "options": {
+    "A": "Selling and distribution expenses",
+    "B": "Lighting and cooling expenses",
+    "C": "Carriage inwards",
+    "D": "Carriage outwards"
+   },
+   "solution": "Carriage inwards depends on the volume of purchases, so it is more fairly apportioned between departments on the basis of purchases.",
+   "stem": "Which of the following items are apportioned on the basis of purchases in preparing departmental accounts?"
+  },
+  {
+   "correct": "C",
+   "id": "waec-acc-2023-033",
+   "number": 33,
+   "options": {
+    "A": "receipts and payments in cash only",
+    "B": "receipts and payments by cheque only",
+    "C": "all receipts and payments both in cash and by cheque",
+    "D": "all receipts in cash only and payments by cheque"
+   },
+   "solution": "A two column cash book has separate columns for cash and bank, recording all receipts and payments in both cash and by cheque.",
+   "stem": "The two column cash book records"
+  },
+  {
+   "correct": "A",
+   "id": "waec-acc-2023-034",
+   "number": 34,
+   "options": {
+    "A": "D 17,800",
+    "B": "D 17,000",
+    "C": "D 16,800",
+    "D": "D 16,200"
+   },
+   "solution": "Purchases for the year = Cash paid + Closing amount owing - Opening amount owing = 17,000 + 7,300 - 6,500 = D17,800.",
+   "stem": "(All Girls' Social Club, 2021: Bar Sales D30,000; Bar purchases (cash paid) D17,000; Rent D1,200. Stock at bar 2020/2021: D1,400/D1,600; Owing for bar supplies 2020/2021: D6,500/D7,300.) The value of purchases for the year is"
+  },
+  {
+   "correct": "D",
+   "id": "waec-acc-2023-035",
+   "number": 35,
+   "options": {
+    "A": "D 13,000",
+    "B": "D 12,400",
+    "C": "D 11,800",
+    "D": "D 11,200"
+   },
+   "solution": "Bar trading account: Sales 30,000 - Cost of goods sold (Opening stock 1,400 + Purchases - Closing stock 1,600) = Gross profit 12,400; less Rent 1,200 = Net profit D11,200.",
+   "stem": "The net profit on the bar to be transferred to the income and expenditure account for the year ended 31st December 2021 is",
+   "note": "NOTE 2026-12-10: DanTops' options for this question are corrupted (D 11,600/11,800/13,000/12,400, with no 11,200), but its own explanation computes the bar net profit as D 11,200 and states none of its printed options equals it; the 9JP set and key D are used."
+  },
+  {
+   "correct": "C",
+   "id": "waec-acc-2023-036",
+   "number": 36,
+   "options": {
+    "A": "on drawings at the rate of 5% per annum",
+    "B": "on agreed capital contributed at 5% per annum",
+    "C": "on any contribution in excess of agreed capital at 5% per annum",
+    "D": "at 5% per annum on current account balances"
+   },
+   "solution": "In the absence of a partnership deed, interest at 5% per annum is payable only on any contribution made by a partner in excess of the agreed capital (treated as a loan).",
+   "stem": "Which of the following rules is applicable in the absence of a partnership agreement? Interest is payable"
+  },
+  {
+   "correct": "D",
+   "id": "waec-acc-2023-037",
+   "number": 37,
+   "options": {
+    "A": "the business does not make profit",
+    "B": "the business is not a trading concern",
+    "C": "double entry shows the true profit",
+    "D": "double entry is expensive to maintain"
+   },
+   "solution": "A business may lack the capacity/resources to maintain full double entry records, since double entry bookkeeping can be expensive to maintain.",
+   "stem": "A reason a business is not able to keep full set of accounting records is that"
+  },
+  {
+   "correct": "B",
+   "id": "waec-acc-2023-038",
+   "number": 38,
+   "options": {
+    "A": "A cash shortage of #30,000 was recorded",
+    "B": "Drawings of #20,000 was made",
+    "C": "Beauty was paid a salary of #40,000",
+    "D": "The opening capital of #40,000 was invested"
+   },
+   "solution": "Opening capital + Profit - Drawings = Closing capital → 40,000 + 50,000 - Drawings = 70,000 → Drawings = #20,000.",
+   "stem": "Beauty started business with #40,000, made a profit of #50,000 and ended the year with #70,000 capital. What would have accounted for the closing capital?",
+   "note": "NOTE 2026-12-10: DanTops' option C for this question reads 'salary of N90,000' where 9JP prints 'salary of #40,000'; the option is a distractor either way (neither gives the closing capital of #70,000) and the 9JP wording is kept; key B confirmed by DanTops' worked explanation."
+  },
+  {
+   "correct": "A",
+   "id": "waec-acc-2023-039",
+   "number": 39,
+   "options": {
+    "A": "D 9,600",
+    "B": "D 9,000",
+    "C": "D 3,000",
+    "D": "D 2,400"
+   },
+   "solution": "A 25% mark-up equals a margin of 1/5 (20%) of sales: profit = 1/5 × 12,000 = D2,400; Cost of sales = 12,000 - 2,400 = D9,600.",
+   "stem": "If sales is D 12,000 and the gross profit mark-up percentage is 25%. What is the cost of sales?",
+   "note": "NOTE 2026-12-10: DanTops' worked explanation confirms the true answer is D 9,600 (cost of sales = 12,000 / 1.25, a 25% mark-up on cost, not a 25% margin on sales), although its recorded key marks B; the 9JP key A is used."
+  },
+  {
+   "correct": "C",
+   "id": "waec-acc-2023-040",
+   "number": 40,
+   "options": {
+    "A": "assets + liabilities",
+    "B": "assets - liabilities + capital",
+    "C": "assets - liabilities",
+    "D": "capital + liabilities"
+   },
+   "solution": "Accumulated fund = Assets - Liabilities, the not-for-profit equivalent of capital.",
+   "stem": "The accumulated fund for a not-for-profit making organization is"
+  },
+  {
+   "correct": "B",
+   "id": "waec-acc-2023-041",
+   "number": 41,
+   "options": {
+    "A": "D 306,900",
+    "B": "D 278,300",
+    "C": "D 180,000",
+    "D": "D 154,800"
+   },
+   "solution": "Total income = Commission received (180,000) + Receipts from Ojah (98,300) = D278,300 (excluding the opening balance b/f, which is not income).",
+   "stem": "(Cash book of Ibusah, February 2019: Balance b/f 200,000; Commission received 180,000; Receipts from Ojah 98,300; Electricity bill 40,000; Rent 73,400; Drawings 28,600; Insurance 12,800.) The total income for the month is",
+   "note": "NOTE 2026-12-10: DanTops prints 'Receipts from Ojah 98,000' in its stem (a transcription slip), but its own options print the totals D 478,300 and D 323,500, which imply 98,300 as 9JP prints; the 9JP figure 98,300 is used."
+  },
+  {
+   "correct": "B",
+   "id": "waec-acc-2023-042",
+   "number": 42,
+   "options": {
+    "A": "D478,300",
+    "B": "D 323,500",
+    "C": "D 278,300",
+    "D": "D 154,800"
+   },
+   "solution": "Total receipts (200,000+180,000+98,300=478,300) less total payments (40,000+73,400+28,600+12,800=154,800) leaves a closing balance of D323,500.",
+   "stem": "The balance brought down at the end of the month is",
+   "note": "NOTE 2026-12-10: DanTops' own explanation notes the same D 300 transcription discrepancy (its stem prints 98,000 while its options print 478,300/323,500) and confirms D 323,500 as the intended answer; the 9JP figure 98,300 is used."
+  },
+  {
+   "correct": "D",
+   "id": "waec-acc-2023-043",
+   "number": 43,
+   "options": {
+    "A": "D 478,300",
+    "B": "D 323,500",
+    "C": "D 278,300",
+    "D": "D 154,800"
+   },
+   "solution": "Total expenses = Electricity (40,000) + Rent (73,400) + Drawings (28,600) + Insurance (12,800) = D154,800.",
+   "stem": "The total expenses for the month is",
+   "note": "NOTE 2026-12-10: DanTops' own explanation for this question states that strictly in financial accounting Drawings (D 28,600) are owner withdrawals, not business expenses (true expenses D 126,200), but the question groups all credit-side cash book payments together to give D 154,800; key D kept, as the only option summing all four payments listed."
+  },
+  {
+   "correct": "B",
+   "id": "waec-acc-2023-044",
+   "number": 44,
+   "options": {
+    "A": "Financial charges",
+    "B": "Construction works' cost",
+    "C": "Training and conference cost",
+    "D": "Wages and salaries"
+   },
+   "solution": "Construction works' cost is a capital expenditure since it is a one-off cost that does not recur regularly, unlike the other items.",
+   "stem": "Which of the following items is classified as capital expenditure in public sector accounting?"
+  },
+  {
+   "correct": "A",
+   "id": "waec-acc-2023-045",
+   "number": 45,
+   "options": {
+    "A": "Le 763,800",
+    "B": "Le 595,400",
+    "C": "Le 417,900",
+    "D": "Le 167,900"
+   },
+   "solution": "Opening capital + Net profit - Drawings + Additional capital = Closing capital → Net profit = Le417,900; Gross profit = Net profit + Expenses = 417,900 + 345,900 = Le763,800.",
+   "stem": "(Capital 01/01/2020: Le1,934,600; Capital 31/12/2020: Le2,530,000; Expenses Le345,900; Drawings for 2020 Le72,500; Additional capital for 2020 Le250,000.) The gross profit for the year is",
+   "note": "NOTE 2026-12-10: DanTops' worked explanation computes the gross profit as Le 763,800 (net profit 417,900 + expenses 345,900) although its recorded key marks C (the net profit); the 9JP key A is used."
+  },
+  {
+   "correct": "C",
+   "id": "waec-acc-2023-046",
+   "number": 46,
+   "options": {
+    "A": "Le 595,400",
+    "B": "Le 522,900",
+    "C": "Le 417,900",
+    "D": "Le 72,000"
+   },
+   "solution": "From the capital reconciliation, Net profit for the year = Le417,900.",
+   "stem": "The net profit for 2020 is",
+   "note": "NOTE 2026-12-10: DanTops' worked explanation confirms the net profit is Le 417,900; the 9JP key C is used."
+  },
+  {
+   "correct": "B",
+   "id": "waec-acc-2023-047",
+   "number": 47,
+   "options": {
+    "A": "only one person",
+    "B": "two or more individuals",
+    "C": "two or more companies",
+    "D": "two individuals"
+   },
+   "solution": "A partnership is a form of business ownership formed by two or more individuals.",
+   "stem": "A partnership is formed by"
+  },
+  {
+   "correct": "B",
+   "id": "waec-acc-2023-048",
+   "number": 48,
+   "options": {
+    "A": "GH¢ 1,920",
+    "B": "GH¢ 1,120",
+    "C": "GH¢ 800",
+    "D": "GH¢ 700"
+   },
+   "solution": "Interest on Ant's drawings = 8% × 14,000 = GH¢1,120.",
+   "stem": "(Ant and Bee withdrew GH¢14,000 and GH¢10,000 respectively at 8% per annum from the partnership.) The interest on drawings for Ant is"
+  },
+  {
+   "correct": "A",
+   "id": "waec-acc-2023-049",
+   "number": 49,
+   "options": {
+    "A": "GH¢ 1,920",
+    "B": "GH¢ 1,120",
+    "C": "GH¢ 800",
+    "D": "GH¢ 700"
+   },
+   "solution": "Total interest on drawings = Ant's interest (1,120) + Bee's interest (8% × 10,000 = 800) = GH¢1,920.",
+   "stem": "The total interest on drawings to be charged to profit and loss appropriation account is"
+  },
+  {
+   "correct": "C",
+   "id": "waec-acc-2023-050",
+   "number": 50,
+   "options": {
+    "A": "Proceeds from issue of shares",
+    "B": "Proposed dividend",
+    "C": "Directors' remuneration",
+    "D": "Transfer to general reserves"
+   },
+   "solution": "Directors' remuneration is an expense similar to wages/salaries of other employees, and so appears in the profit and loss account.",
+   "stem": "Which of the following items is found in the profit and loss account of a company?",
+   "note": "NOTE 2026-12-10: DanTops' worked explanation states the true answer is directors' remuneration although its recorded key marks A (proposed dividends, which is an appropriation, not a profit and loss account item); the 9JP key C is used."
+  }
+ ],
+ "qualityFlags": {
+  "fixed": [
+   "waec-acc-2023-004",
+   "waec-acc-2023-009",
+   "waec-acc-2023-014"
+  ],
+  "flagged": [
+   "waec-acc-2023-002"
+  ],
+  "notes": [
+   "Q2: key disputed between sources (9JP May/June: direct manufacturing cost; DanTops, jobzilla.ng, 9JP GCE page: overhead cost); flagged and excluded from the served set — see the question flag.",
+   "Q4: key corrected D -> C (see the fix note on the question); DanTops' worked solution agrees the true answer is $113,000.",
+   "Q9: option C corrected D 21,020 -> D 21,620 (9JP printed the same value for B and C); DanTops' distinct option set supplies the missing value; key B unchanged.",
+   "Q14: key corrected A -> B (machine operators' wages are direct labour, part of prime cost); DanTops keys direct labour too, and the adopted 2024 paper keys the same treatment.",
+   "Q7/Q8: DanTops' option sets are corrupted (+16,000 on Q7, wrong leading digits on Q8) but its own explanations compute 159,860 and 48,620, matching the 9JP options and keys; adopted unchanged.",
+   "Q15: DanTops' stem prints the Sammy cost as N120,000 (extra zero); its explanation confirms the intended N12,000 and the Year 3 charge D 2,000; 9JP stem and key C used.",
+   "Q18: DanTops' option set replaces 'foreign loans' with 'none of the above' and records it as the key, but its explanation confirms common fund allocation; 9JP key A used.",
+   "Q29/Q35: DanTops' option sets are corrupted, but its own explanations compute GHc 1,100,000 and D 11,200, matching the 9JP keys D and D; adopted unchanged.",
+   "Q39/Q45/Q50: DanTops' recorded keys are wrong (B/C/A) but its own worked explanations confirm the 9JP keys (A/A/C); adopted unchanged.",
+   "Q41/Q42: DanTops' stem prints Receipts from Ojah as 98,000, but its own options print 478,300/323,500, implying 98,300 as 9JP prints; 9JP figure used.",
+   "Q43: DanTops notes Drawings are strictly owner withdrawals, not expenses, but the question groups all cash-book payments (D 154,800); key D kept.",
+   "Q23: DanTops words the correct option 'undercasting' where 9JP prints 'casting error' — same error type; keys agree.",
+   "Q38: DanTops' option C reads 'salary of N90,000' where 9JP prints 'salary of #40,000'; distractor either way; 9JP wording kept.",
+   "DanTops numbering is shuffled relative to 9JP (e.g. its Q4-Q6 are 9JP Q41-Q43, its Q50 is 9JP Q2); every one of its 50 objective questions was matched to a 9JP stem.",
+   "GCE 2023 is a different paper (its expo key 1-10 CBADCBBBBA does not match this paper; 9JP carries a separate GCE 2023 Objective page) and was not merged, per the single-paper-per-year rule. The hired-crane stem appears in both sittings with conflicting keys — see the Q2 flag.",
+   "qandahelp has no Principles of Accounts / Financial Accounting 2023 paper (no result; same as 2024/2025 — only Book Keeping); examoga has no 2023 Accounts paper indexed; no Myschool cross-check copy exists for this paper; Skolra carries Accounts papers but its keys are untrustworthy and was not used; PrepPlug holds the paper behind a paywall (closed) and was not used.",
+   "No figures for this paper: the 9JP 2023 page HTML contains no question figures (only the site logo); the data tables for Q7-Q9, Q20-Q21, Q34-Q35, Q41-Q43 and Q45-Q46 and the information blocks for Q4-Q5, Q15-Q16, Q17-Q18, Q29-Q30 and Q48-Q49 are printed as text by DanTops and are embedded verbatim in the stems, so no question is left dependent on a missing figure."
+  ],
+  "diagramsSaved": [],
+  "diagramsNotDownloaded": [],
+  "excludedNonObjective": "Theory questions not collected — objective paper only; the 9JP listing has a separate 2023 Theory paper and DanTops holds theory Q51-58 (including Q51 incomplete records, confirmed as the real 2023 theory Q1 by the WAEC chief examiner report at waeconline.org.ng); none were collected.",
+  "duplicates": [],
+  "solutionsRewritten": [
+   "waec-acc-2023-004",
+   "waec-acc-2023-014"
+  ]
+ }
+}
