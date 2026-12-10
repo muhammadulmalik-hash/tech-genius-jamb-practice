@@ -10,6 +10,7 @@ const mocks = vi.hoisted(() => ({
   limitUpdate: vi.fn(),
   limitDeleteMany: vi.fn(),
   createSession: vi.fn(),
+  issueCode: vi.fn(),
 }));
 
 vi.mock("@/lib/prisma", () => ({
@@ -27,6 +28,10 @@ vi.mock("@/lib/prisma", () => ({
 vi.mock("@/lib/auth", async (importOriginal) => ({
   ...(await importOriginal<typeof import("@/lib/auth")>()),
   createSession: mocks.createSession,
+}));
+
+vi.mock("@/lib/verification", () => ({
+  issueVerificationCode: mocks.issueCode,
 }));
 
 vi.mock("next/headers", () => ({
@@ -64,19 +69,33 @@ describe("POST /api/auth/signin", () => {
     mocks.limitDeleteMany.mockResolvedValue({ count: 1 });
     mocks.userUpdate.mockResolvedValue({});
     mocks.createSession.mockResolvedValue(undefined);
+    mocks.issueCode.mockResolvedValue({ ok: true, emailSent: true });
   });
 
-  it("signs in a verified account and clears its failure count", async () => {
+  it("a correct password sends a sign-in code and creates NO session yet", async () => {
     const res = await post({ email: "aisha@example.com", password: PASSWORD });
     expect(res.status).toBe(200);
     expect(await res.json()).toEqual({
       ok: true,
-      user: { id: "user-1", name: "Aisha Bello", email: "aisha@example.com" },
+      needsSigninCode: true,
+      email: "aisha@example.com",
+      emailSent: true,
     });
-    expect(mocks.createSession).toHaveBeenCalledWith("user-1");
+    // Step 1 only: the code goes out, and no session exists
+    // until the code is entered (see /api/auth/signin/verify).
+    expect(mocks.issueCode).toHaveBeenCalledWith("user-1", "aisha@example.com");
+    expect(mocks.createSession).not.toHaveBeenCalled();
     expect(mocks.limitDeleteMany).toHaveBeenCalledWith({
       where: { key: "signin:account:aisha@example.com" },
     });
+  });
+
+  it("a code asked for a moment ago is refused with 429", async () => {
+    mocks.issueCode.mockResolvedValue({ ok: false, reason: "cooldown", retryAfterSeconds: 45 });
+    const res = await post({ email: "aisha@example.com", password: PASSWORD });
+    expect(res.status).toBe(429);
+    expect((await res.json()).error).toContain("just sent");
+    expect(mocks.createSession).not.toHaveBeenCalled();
   });
 
   it("signs in with a dotted Gmail variant of the canonical account", async () => {
@@ -98,9 +117,12 @@ describe("POST /api/auth/signin", () => {
     expect(res.status).toBe(200);
     expect(await res.json()).toEqual({
       ok: true,
-      user: { id: "user-1", name: "Kennedy", email: "kennedy@gmail.com" },
+      needsSigninCode: true,
+      email: "kennedy@gmail.com",
+      emailSent: true,
     });
-    expect(mocks.createSession).toHaveBeenCalledWith("user-1");
+    expect(mocks.issueCode).toHaveBeenCalledWith("user-1", "kennedy@gmail.com");
+    expect(mocks.createSession).not.toHaveBeenCalled();
     // The canonical account was already stored normalised, so no
     // migration ran.
     expect(mocks.userUpdate).not.toHaveBeenCalled();
@@ -126,13 +148,16 @@ describe("POST /api/auth/signin", () => {
     expect(res.status).toBe(200);
     expect(await res.json()).toEqual({
       ok: true,
-      user: { id: "user-1", name: "Kennedy", email: "kennedy@gmail.com" },
+      needsSigninCode: true,
+      email: "kennedy@gmail.com",
+      emailSent: true,
     });
     expect(mocks.userUpdate).toHaveBeenCalledWith({
       where: { id: "user-1" },
       data: { email: "kennedy@gmail.com" },
     });
-    expect(mocks.createSession).toHaveBeenCalledWith("user-1");
+    expect(mocks.issueCode).toHaveBeenCalledWith("user-1", "kennedy@gmail.com");
+    expect(mocks.createSession).not.toHaveBeenCalled();
   });
 
   it("a non-Gmail dotted address is looked up exactly once, as typed", async () => {
@@ -145,25 +170,54 @@ describe("POST /api/auth/signin", () => {
     });
     const res = await post({ email: "john.doe@yahoo.com", password: PASSWORD });
     expect(res.status).toBe(200);
+    expect(await res.json()).toEqual({
+      ok: true,
+      needsSigninCode: true,
+      email: "john.doe@yahoo.com",
+      emailSent: true,
+    });
     // Dots are significant outside Gmail, so raw and normalised
     // are the same address and there is no second lookup.
     expect(mocks.userFindUnique).toHaveBeenCalledTimes(1);
     expect(mocks.userFindUnique).toHaveBeenCalledWith({ where: { email: "john.doe@yahoo.com" } });
     expect(mocks.userUpdate).not.toHaveBeenCalled();
+    expect(mocks.createSession).not.toHaveBeenCalled();
   });
 
-  it("a wrong password reads exactly like an unknown email", async () => {
+  it("a wrong password reads exactly like an unknown email, and sends no code", async () => {
     const wrongPassword = await post({ email: "aisha@example.com", password: "wrong password here" });
     expect(wrongPassword.status).toBe(401);
     expect(await wrongPassword.json()).toEqual({
       error: "That email and password do not match an account.",
     });
+    expect(mocks.issueCode).not.toHaveBeenCalled();
+    expect(mocks.createSession).not.toHaveBeenCalled();
     mocks.userFindUnique.mockResolvedValue(null);
     const unknownEmail = await post({ email: "ghost@example.com", password: "wrong password here" });
     expect(unknownEmail.status).toBe(401);
     expect(await unknownEmail.json()).toEqual({
       error: "That email and password do not match an account.",
     });
+    expect(mocks.issueCode).not.toHaveBeenCalled();
+  });
+
+  it("a Google-only account has no password to check, so it reads as a wrong password", async () => {
+    // Google accounts sign in through Google, never with a
+    // password — the password step must not send them a code.
+    mocks.userFindUnique.mockResolvedValue({
+      id: "user-1",
+      name: "Aisha Bello",
+      email: "aisha@example.com",
+      passwordHash: null,
+      emailVerified: true,
+    });
+    const res = await post({ email: "aisha@example.com", password: PASSWORD });
+    expect(res.status).toBe(401);
+    expect(await res.json()).toEqual({
+      error: "That email and password do not match an account.",
+    });
+    expect(mocks.issueCode).not.toHaveBeenCalled();
+    expect(mocks.createSession).not.toHaveBeenCalled();
   });
 
   it("a wrong password counts against the account and the address", async () => {
@@ -205,9 +259,11 @@ describe("POST /api/auth/signin", () => {
       email: "aisha@example.com",
     });
     expect(mocks.createSession).not.toHaveBeenCalled();
-    // A correct password is not a failure: nothing is counted.
+    // A correct password is not a failure: nothing is counted —
+    // and no sign-in code is sent to an unverified account.
     expect(mocks.limitUpsert).not.toHaveBeenCalled();
     expect(mocks.limitUpdate).not.toHaveBeenCalled();
+    expect(mocks.issueCode).not.toHaveBeenCalled();
   });
 
   it("blocks sign-in when the account is locked out", async () => {

@@ -104,28 +104,25 @@ export type VerifyCodeResult =
   | { ok: false; reason: "invalid" | "expired" | "locked" };
 
 /**
- * Check a code for an email. Wrong guesses are counted on the
- * token; the 5th wrong guess deletes it. An expired code is
- * deleted when it is found. Success deletes the token and marks
- * the account verified — the code can never be used again.
- *
- * There is deliberately no shortcut for an already-verified
- * account: a code is the only thing that verifies, and a used
- * code is gone. Otherwise anyone who knows an email could sign
- * in as that account with any six digits.
+ * The shared code check behind both verifyCode (sign-up) and
+ * verifySigninCode (sign-in): find the account, find its live
+ * code, and check the given code against the stored hash.
+ * Wrong guesses are counted on the token; the 5th wrong guess
+ * deletes it. An expired code is deleted when it is found. On
+ * success the token is NOT deleted here — the caller deletes it
+ * together with whatever else the success means (marking the
+ * email verified, or opening a session), so the two writes stay
+ * in one step.
  */
-export async function verifyCode(
-  email: string,
+async function checkCode(
+  user: { id: string },
   code: string,
-  now = new Date(),
-): Promise<VerifyCodeResult> {
+  now: Date,
+): Promise<
+  | { ok: true; userId: string; tokenId: string }
+  | { ok: false; reason: "invalid" | "expired" | "locked" }
+> {
   if (!prisma) throw new Error("Account storage is not set up yet (DATABASE_URL is missing).");
-  // The lookup goes through findUserByEmail: a dotted or "+"
-  // variant of a Gmail address finds the canonical account, and
-  // an account stored before Gmail normalisation is found via
-  // the raw address and migrated to the normalised form.
-  const user = await findUserByEmail(email);
-  if (!user) return { ok: false, reason: "invalid" };
   const token = await prisma.verificationToken.findFirst({
     where: { userId: user.id },
     orderBy: { createdAt: "desc" },
@@ -154,10 +151,61 @@ export async function verifyCode(
     });
     return { ok: false, reason: "invalid" };
   }
+  return { ok: true, userId: user.id, tokenId: token.id };
+}
+
+/**
+ * Check a code for an email. Success deletes the token and marks
+ * the account verified — the code can never be used again.
+ *
+ * There is deliberately no shortcut for an already-verified
+ * account: a code is the only thing that verifies, and a used
+ * code is gone. Otherwise anyone who knows an email could sign
+ * in as that account with any six digits.
+ */
+export async function verifyCode(
+  email: string,
+  code: string,
+  now = new Date(),
+): Promise<VerifyCodeResult> {
+  if (!prisma) throw new Error("Account storage is not set up yet (DATABASE_URL is missing).");
+  // The lookup goes through findUserByEmail: a dotted or "+"
+  // variant of a Gmail address finds the canonical account, and
+  // an account stored before Gmail normalisation is found via
+  // the raw address and migrated to the normalised form.
+  const user = await findUserByEmail(email);
+  if (!user) return { ok: false, reason: "invalid" };
+  const checked = await checkCode(user, code, now);
+  if (!checked.ok) return checked;
   await prisma.$transaction([
-    prisma.verificationToken.delete({ where: { id: token.id } }),
+    prisma.verificationToken.delete({ where: { id: checked.tokenId } }),
     prisma.user.update({ where: { id: user.id }, data: { emailVerified: true } }),
   ]);
+  return { ok: true, userId: user.id };
+}
+
+/**
+ * Check a sign-in code: the code sent after a correct password
+ * at sign-in. Same rules as the sign-up code — 6 digits, 20
+ * minutes, 5 wrong guesses kill it, single-use — but it does
+ * NOT touch emailVerified: the account is already verified, and
+ * the code only proves the signer holds the inbox.
+ *
+ * A Google-only account has no password, so it can never reach
+ * the code step — but the check refuses it anyway, so a code
+ * alone can never sign in as an account that has no password.
+ */
+export async function verifySigninCode(
+  email: string,
+  code: string,
+  now = new Date(),
+): Promise<VerifyCodeResult> {
+  if (!prisma) throw new Error("Account storage is not set up yet (DATABASE_URL is missing).");
+  const user = await findUserByEmail(email);
+  if (!user || !user.passwordHash) return { ok: false, reason: "invalid" };
+  const checked = await checkCode(user, code, now);
+  if (!checked.ok) return checked;
+  await prisma.verificationToken.delete({ where: { id: checked.tokenId } });
   return { ok: true, userId: user.id };
 }
 
@@ -179,6 +227,29 @@ export async function resendVerificationCode(
   if (!prisma) throw new Error("Account storage is not set up yet (DATABASE_URL is missing).");
   const user = await findUserByEmail(email);
   if (!user || user.emailVerified) return { ok: true, sent: false };
+  // Send to the stored address (migrated to normalised form when
+  // the fallback found a pre-fix account) — the same inbox either
+  // way, but the canonical address is what the account holds now.
+  const issued = await issueVerificationCode(user.id, user.email, transporter, now);
+  if (!issued.ok) return issued;
+  return { ok: true, sent: issued.emailSent };
+}
+
+/**
+ * Send a fresh sign-in code to a VERIFIED account that signs in
+ * with a password. For an unknown email, an unverified account,
+ * or a Google-only account (no password), nothing is sent — the
+ * caller answers the same way either way, so the response never
+ * reveals whether the email exists or how the account signs in.
+ */
+export async function resendSigninCode(
+  email: string,
+  transporter?: Transporter,
+  now = new Date(),
+): Promise<ResendResult> {
+  if (!prisma) throw new Error("Account storage is not set up yet (DATABASE_URL is missing).");
+  const user = await findUserByEmail(email);
+  if (!user || !user.emailVerified || !user.passwordHash) return { ok: true, sent: false };
   // Send to the stored address (migrated to normalised form when
   // the fallback found a pre-fix account) — the same inbox either
   // way, but the canonical address is what the account holds now.
