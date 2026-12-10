@@ -1,0 +1,402 @@
+import { mkdtemp, rm, writeFile } from "node:fs/promises";
+import { tmpdir } from "node:os";
+import path from "node:path";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+import {
+  listWaecPapers,
+  loadWaecPaper,
+  scoreWaecPaper,
+  toWaecClientQuestions,
+  validateWaecPaper,
+  waecPaperFileName,
+  type WaecPaper,
+  type WaecQuestion,
+} from "./waec";
+
+function question(overrides: Partial<WaecQuestion> = {}): WaecQuestion {
+  return {
+    id: "waec-mat-2024-001",
+    number: 1,
+    topic: "Indices",
+    stem: "Multiply 3.4 × 10⁻⁵ by 7.1 × 10⁸ and leave the answer in standard form.",
+    options: { A: "2.414 × 10²", B: "2.414 × 10³", C: "2.414 × 10⁴", D: "2.414 × 10⁵" },
+    correct: "C",
+    solution: "Answer: 2.414 × 10⁴.",
+    ...overrides,
+  };
+}
+
+function paper(questions: WaecQuestion[], overrides: Record<string, unknown> = {}): Record<string, unknown> {
+  return {
+    paper: "WAEC Mathematics 2024 Objective",
+    subject: "Mathematics",
+    subjectSlug: "mathematics",
+    year: 2024,
+    type: "objective",
+    totalQuestions: questions.length,
+    optionsObserved: 4,
+    source: "studentfirst.ng/waec/mathematics/2024/objective",
+    questions,
+    ...overrides,
+  };
+}
+
+const tempDirs: string[] = [];
+async function makeTempPaper(fileName: string, contents: unknown): Promise<string> {
+  const dir = await mkdtemp(path.join(tmpdir(), "waec-test-"));
+  tempDirs.push(dir);
+  await writeFile(path.join(dir, fileName), JSON.stringify(contents));
+  return dir;
+}
+
+afterEach(async () => {
+  while (tempDirs.length > 0) {
+    const dir = tempDirs.pop()!;
+    await rm(dir, { recursive: true, force: true });
+  }
+  vi.restoreAllMocks();
+});
+
+describe("waecPaperFileName", () => {
+  it("names papers waec-<slug>-<year>-objective.json", () => {
+    expect(waecPaperFileName("mathematics", 2024)).toBe("waec-mathematics-2024-objective.json");
+    expect(waecPaperFileName("english", 2016)).toBe("waec-english-2016-objective.json");
+  });
+});
+
+describe("loadWaecPaper with the real collected paper", () => {
+  it("loads WAEC Mathematics 2024: 50 usable, none skipped, numbers 1–50", async () => {
+    const loaded = await loadWaecPaper("mathematics", 2024);
+    expect(loaded).not.toBeNull();
+    const paper = loaded as WaecPaper;
+    expect(paper.subject).toBe("Mathematics");
+    expect(paper.year).toBe(2024);
+    expect(paper.totalQuestions).toBe(50);
+    expect(paper.questions).toHaveLength(50);
+    expect(paper.skipped).toEqual([]);
+    expect(paper.questions.map((q) => q.number)).toEqual(
+      Array.from({ length: 50 }, (_, i) => i + 1),
+    );
+    expect(new Set(paper.questions.map((q) => q.id)).size).toBe(50);
+    for (const q of paper.questions) {
+      expect(q.correct in q.options).toBe(true);
+    }
+  });
+
+  it("returns null for a paper that does not exist yet", async () => {
+    expect(await loadWaecPaper("chemistry", 2024)).toBeNull();
+    expect(await loadWaecPaper("mathematics", 2016)).toBeNull();
+  });
+
+  it("returns null for a slug or year that cannot name a file", async () => {
+    expect(await loadWaecPaper("../../etc", 2024)).toBeNull();
+    expect(await loadWaecPaper("mathematics", Number.NaN)).toBeNull();
+    expect(await loadWaecPaper("mathematics", 2024.5)).toBeNull();
+  });
+
+  it("serves the diagram images as public paths", async () => {
+    const loaded = (await loadWaecPaper("mathematics", 2024)) as WaecPaper;
+    const withImages = loaded.questions.filter((q) => q.image !== undefined);
+    expect(withImages).toHaveLength(8);
+    for (const q of withImages) {
+      expect(q.image!.startsWith("/images/waec/mathematics/2024/")).toBe(true);
+    }
+  });
+});
+
+describe("loadWaecPaper with the adopted Myschool Physics paper", () => {
+  it("loads WAEC Physics 2024: 49 usable, 1 flagged skipped, no topics, mostly no solutions", async () => {
+    const loaded = await loadWaecPaper("physics", 2024);
+    expect(loaded).not.toBeNull();
+    const paper = loaded as WaecPaper;
+    expect(paper.subject).toBe("Physics");
+    expect(paper.year).toBe(2024);
+    expect(paper.totalQuestions).toBe(50);
+    expect(paper.questions).toHaveLength(49);
+    expect(paper.skipped).toHaveLength(1);
+    expect(paper.skipped[0].id).toBe("waec-phy-2024-031");
+    expect(paper.skipped[0].reason).toContain("OPTIONS_DUPLICATE_MEANING");
+    expect(paper.questions.every((q) => q.topic === undefined)).toBe(true);
+    const withSolutions = paper.questions.filter((q) => q.solution && q.solution.trim() !== "");
+    expect(withSolutions.map((q) => q.number).sort((a, b) => a - b)).toEqual([11, 15, 21]);
+    // Lowercase option keys and correct letters are normalised to upper case.
+    for (const q of paper.questions) {
+      expect(Object.keys(q.options).sort()).toEqual(["A", "B", "C", "D"]);
+      expect(q.correct).toMatch(/^[A-D]$/);
+    }
+  });
+
+  it("serves the Physics diagram images as public paths", async () => {
+    const loaded = (await loadWaecPaper("physics", 2024)) as WaecPaper;
+    const withImages = loaded.questions.filter((q) => q.image !== undefined);
+    expect(withImages.map((q) => q.number).sort((a, b) => a - b)).toEqual([6, 19, 22, 27, 50]);
+    for (const q of withImages) {
+      expect(q.image!.startsWith("/images/waec/physics/2024/")).toBe(true);
+    }
+  });
+});
+
+describe("listWaecPapers", () => {
+  it("lists the papers on disk, newest first per subject", async () => {
+    const listed = await listWaecPapers();
+    expect(listed.length).toBeGreaterThanOrEqual(1);
+    expect(listed[0]).toMatchObject({ subjectSlug: "mathematics", year: 2024, totalQuestions: 50 });
+  });
+
+  it("lists both adopted papers once the Physics paper lands", async () => {
+    const listed = await listWaecPapers();
+    expect(listed.map((p) => `${p.subjectSlug}-${p.year}`).sort()).toEqual([
+      "mathematics-2024",
+      "physics-2024",
+    ]);
+  });
+});
+
+describe("validateWaecPaper — exclusion of flagged and incomplete questions", () => {
+  it("excludes flagged and stem-incomplete questions and records why", () => {
+    const warn = vi.spyOn(console, "warn").mockImplementation(() => {});
+    const { questions, skipped } = validateWaecPaper(
+      paper([
+        question(),
+        question({ id: "waec-mat-2024-002", number: 2, flag: "marked answer disagrees with working" }),
+        question({ id: "waec-mat-2024-003", number: 3, stemIncomplete: true }),
+      ]),
+      "waec-mathematics-2024-objective.json",
+    );
+    expect(questions.map((q) => q.id)).toEqual(["waec-mat-2024-001"]);
+    expect(skipped).toEqual([
+      { id: "waec-mat-2024-002", reason: "flag: marked answer disagrees with working" },
+      { id: "waec-mat-2024-003", reason: "stemIncomplete" },
+    ]);
+    expect(warn).not.toHaveBeenCalled();
+  });
+
+  it("logs skipped questions when a paper is loaded from disk", async () => {
+    const warn = vi.spyOn(console, "warn").mockImplementation(() => {});
+    const dir = await makeTempPaper(
+      "waec-mathematics-2024-objective.json",
+      paper([
+        question(),
+        question({ id: "waec-mat-2024-002", number: 2, flag: "disputed" }),
+      ]),
+    );
+    const loaded = await loadWaecPaper("mathematics", 2024, dir);
+    expect(loaded?.questions).toHaveLength(1);
+    expect(loaded?.skipped).toEqual([{ id: "waec-mat-2024-002", reason: "flag: disputed" }]);
+    expect(warn).toHaveBeenCalledWith(
+      expect.stringContaining("skipped 1 question(s) — waec-mat-2024-002 (flag: disputed)"),
+    );
+  });
+
+  it("accepts a five-option paper", () => {
+    const { questions } = validateWaecPaper(
+      paper([
+        question({
+          options: { A: "1", B: "2", C: "3", D: "4", E: "5" },
+          correct: "E",
+        }),
+      ]),
+      "waec-mathematics-2024-objective.json",
+    );
+    expect(questions).toHaveLength(1);
+  });
+
+  it("loads a Myschool-style question with no topic and no solution", () => {
+    const { questions } = validateWaecPaper(
+      paper([
+        {
+          id: "waec-phy-2024-001",
+          number: 1,
+          stem: "The vacuum and silvered walls of a vacuum flask are respectively",
+          options: { a: "one", b: "two", c: "three", d: "four" },
+          correct: "b",
+        } as unknown as WaecQuestion,
+      ]),
+      "waec-physics-2024-objective.json",
+    );
+    expect(questions).toHaveLength(1);
+    expect(questions[0].topic).toBeUndefined();
+    expect(questions[0].solution).toBe("");
+    // Lowercase keys and answer are normalised to upper case.
+    expect(Object.keys(questions[0].options)).toEqual(["A", "B", "C", "D"]);
+    expect(questions[0].correct).toBe("B");
+  });
+
+  it("rejects option keys that collide after upper-casing", () => {
+    expect(() =>
+      validateWaecPaper(
+        paper([
+          question({
+            options: { a: "1", A: "2", c: "3", d: "4" } as unknown as Record<string, string>,
+            correct: "a",
+          }),
+        ]),
+        "waec-physics-2024-objective.json",
+      ),
+    ).toThrow("duplicate option A");
+  });
+});
+
+describe("validateWaecPaper — malformed papers fail loudly", () => {
+  it("rejects a duplicate question id", () => {
+    expect(() =>
+      validateWaecPaper(
+        paper([question(), question({ number: 2 })]),
+        "waec-mathematics-2024-objective.json",
+      ),
+    ).toThrow("duplicate question id");
+  });
+
+  it("rejects a duplicate question number", () => {
+    expect(() =>
+      validateWaecPaper(
+        paper([question(), question({ id: "waec-mat-2024-002" })]),
+        "waec-mathematics-2024-objective.json",
+      ),
+    ).toThrow("duplicate question number");
+  });
+
+  it("rejects a correct letter that is not among the options", () => {
+    expect(() =>
+      validateWaecPaper(
+        paper([question({ correct: "E" })]),
+        "waec-mathematics-2024-objective.json",
+      ),
+    ).toThrow("one correct option");
+  });
+
+  it("rejects a file whose question count does not match its metadata", () => {
+    expect(() =>
+      validateWaecPaper(
+        paper([question()], { totalQuestions: 50 }),
+        "waec-mathematics-2024-objective.json",
+      ),
+    ).toThrow("not 50");
+  });
+
+  it("rejects an image that is not a public path", () => {
+    expect(() =>
+      validateWaecPaper(
+        paper([question({ image: "figures/waec-2024-mat-obj-21.jpeg" })]),
+        "waec-mathematics-2024-objective.json",
+      ),
+    ).toThrow('starting with "/"');
+  });
+
+  it("rejects a non-objective paper", () => {
+    expect(() =>
+      validateWaecPaper(
+        paper([question()], { type: "theory" }),
+        "waec-mathematics-2024-objective.json",
+      ),
+    ).toThrow("only objective papers");
+  });
+
+  it("throws on a corrupt JSON file instead of serving a partial paper", async () => {
+    const dir = await mkdtemp(path.join(tmpdir(), "waec-test-"));
+    tempDirs.push(dir);
+    await writeFile(path.join(dir, "waec-mathematics-2024-objective.json"), "{not json");
+    await expect(loadWaecPaper("mathematics", 2024, dir)).rejects.toThrow("not valid JSON");
+  });
+});
+
+describe("toWaecClientQuestions", () => {
+  it("strips the correct letter, the solution and provenance notes", async () => {
+    const loaded = (await loadWaecPaper("mathematics", 2024)) as WaecPaper;
+    const client = toWaecClientQuestions(loaded);
+    expect(client).toHaveLength(50);
+    for (const q of client) {
+      expect(q).not.toHaveProperty("correct");
+      expect(q).not.toHaveProperty("solution");
+      expect(q).not.toHaveProperty("note");
+      expect(q).not.toHaveProperty("flag");
+      expect(Array.isArray(q.options)).toBe(true);
+      expect(q.options.map((o) => o.letter)).toEqual(["A", "B", "C", "D"]);
+    }
+    // The diagram question keeps its image; a plain question carries none.
+    const withImage = client.find((q) => q.number === 21)!;
+    expect(withImage.image).toBe("/images/waec/mathematics/2024/waec-2024-mat-obj-21.jpeg");
+    expect(client.find((q) => q.number === 1)).not.toHaveProperty("image");
+  });
+
+  it("carries no topic for an adopted Myschool paper, and upper-case option letters", async () => {
+    const loaded = (await loadWaecPaper("physics", 2024)) as WaecPaper;
+    const client = toWaecClientQuestions(loaded);
+    expect(client).toHaveLength(49);
+    for (const q of client) {
+      expect(q).not.toHaveProperty("topic");
+      expect(q.options.map((o) => o.letter)).toEqual(["A", "B", "C", "D"]);
+    }
+    expect(client.find((q) => q.number === 6)?.image).toBe(
+      "/images/waec/physics/2024/waec-2024-phy-obj-06.png",
+    );
+  });
+});
+
+describe("scoreWaecPaper", () => {
+  it("scores the real paper end to end: all correct, one wrong, none answered", async () => {
+    const loaded = (await loadWaecPaper("mathematics", 2024)) as WaecPaper;
+    const allCorrect = loaded.questions.map((q) => ({ id: q.id, chosen: q.correct }));
+    const scored = scoreWaecPaper(loaded, allCorrect);
+    expect(scored.correct).toBe(50);
+    expect(scored.total).toBe(50);
+    expect(scored.percent).toBe(100);
+    expect(scored.review).toHaveLength(50);
+    expect(scored.review[0]).toMatchObject({ id: "waec-mat-2024-001", chosen: "C", correct: "C" });
+    expect(scored.review[0].solution.length).toBeGreaterThan(0);
+
+    const oneWrong = allCorrect.map((a, i) => (i === 0 ? { ...a, chosen: "A" } : a));
+    expect(scoreWaecPaper(loaded, oneWrong).correct).toBe(49);
+
+    const noneAnswered = loaded.questions.map((q) => ({ id: q.id, chosen: null }));
+    const unanswered = scoreWaecPaper(loaded, noneAnswered);
+    expect(unanswered.correct).toBe(0);
+    expect(unanswered.percent).toBe(0);
+    expect(unanswered.review.every((r) => r.chosen === null)).toBe(true);
+
+    // A missing answer counts as unanswered, not an error.
+    expect(scoreWaecPaper(loaded, []).correct).toBe(0);
+  });
+
+  it("throws on an unknown question id, a duplicate answer, or an invalid letter", async () => {
+    const loaded = (await loadWaecPaper("mathematics", 2024)) as WaecPaper;
+    expect(() => scoreWaecPaper(loaded, [{ id: "waec-mat-2024-999", chosen: "A" }])).toThrow(
+      "Unknown question",
+    );
+    expect(() =>
+      scoreWaecPaper(loaded, [
+        { id: "waec-mat-2024-001", chosen: "A" },
+        { id: "waec-mat-2024-001", chosen: "B" },
+      ]),
+    ).toThrow("Duplicate answer");
+    expect(() => scoreWaecPaper(loaded, [{ id: "waec-mat-2024-001", chosen: "E" }])).toThrow(
+      "Invalid answer",
+    );
+  });
+
+  it("scores the adopted Physics paper: 49 usable, review shows answers without solutions", async () => {
+    const loaded = (await loadWaecPaper("physics", 2024)) as WaecPaper;
+    const allCorrect = loaded.questions.map((q) => ({ id: q.id, chosen: q.correct }));
+    const scored = scoreWaecPaper(loaded, allCorrect);
+    expect(scored.correct).toBe(49);
+    expect(scored.total).toBe(49);
+    expect(scored.percent).toBe(100);
+    expect(scored.review).toHaveLength(49);
+    // No topics anywhere in the review.
+    expect(scored.review.every((r) => r.topic === undefined)).toBe(true);
+    // Most review items have no solution — but the correct answer is always present.
+    const withSolution = scored.review.filter((r) => r.solution.trim() !== "");
+    expect(withSolution.map((r) => r.number).sort((a, b) => a - b)).toEqual([11, 15, 21]);
+    for (const item of scored.review) {
+      expect(item.correct).toMatch(/^[A-D]$/);
+    }
+  });
+});
+
+describe("loadWaecPaper caching", () => {
+  it("returns the same paper on a second load", async () => {
+    const first = await loadWaecPaper("mathematics", 2024);
+    const second = await loadWaecPaper("mathematics", 2024);
+    expect(second).toBe(first);
+  });
+});

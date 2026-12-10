@@ -1,0 +1,781 @@
+{
+ "collected": "2026-12-10",
+ "collectedBy": "signed-in cloud browser, Muhammad Malik account",
+ "collectedSoFar": 50,
+ "diet": "single-paper-per-year (StudentFirst serves one paper per year; May/June and GCE not split)",
+ "note": "StudentFirst shows 4 options (A-D) on this paper. Solutions are the site's worked step-by-step answers, recorded verbatim.",
+ "optionsObserved": 4,
+ "paper": "WAEC Mathematics 2024 Objective",
+ "questions": [
+  {
+   "correct": "C",
+   "id": "waec-mat-2024-001",
+   "number": 1,
+   "options": {
+    "A": "2.414 × 10²",
+    "B": "2.414 × 10³",
+    "C": "2.414 × 10⁴",
+    "D": "2.414 × 10⁵"
+   },
+   "solution": "Given: 3.4 × 10⁻⁵, 7.1 × 10⁸. Step 1: Multiply the significant figures and add the indices. (3.4 × 7.1) × (10⁻⁵ × 10⁸) = 24.14 × 10³. Step 2: Rewrite in standard form. 24.14 × 10³ = 2.414 × 10⁴. Answer: 2.414 × 10⁴.",
+   "stem": "Multiply 3.4 × 10⁻⁵ by 7.1 × 10⁸ and leave the answer in standard form.",
+   "topic": "Indices"
+  },
+  {
+   "correct": "B",
+   "id": "waec-mat-2024-002",
+   "number": 2,
+   "options": {
+    "A": "{4, 8, 10, 16}",
+    "B": "{4, 8, 12, 16}",
+    "C": "{4, 8, 12, 16, 20}",
+    "D": "{4, 8, 12, 16, 20, 24}"
+   },
+   "solution": "Given: P = {p: 1 < p < 20}, p integer; R = {r: 0 ≤ r ≤ 25}, r a multiple of 4. Step 1: List the sets. P = {2, 3, 4, …, 19}; R = {0, 4, 8, 12, 16, 20, 24}. Step 2: Intersection (members of both sets). P ∩ R = {4, 8, 12, 16} (0 and 20, 24 are not in P; 20 is not less than 20.) Answer: {4, 8, 12, 16}.",
+   "stem": "Given that P = {p: 1 < p < 20}, where p is an integer, and R = {r: 0 ≤ r ≤ 25}, where r is a multiple of 4. Find P ∩ R.",
+   "topic": "Sets"
+  },
+  {
+   "correct": "C",
+   "id": "waec-mat-2024-003",
+   "number": 3,
+   "options": {
+    "A": "8",
+    "B": "9",
+    "C": "10",
+    "D": "11"
+   },
+   "solution": "Given: a = 2, Tₙ = 29, d = 3. Step 1: Use Tₙ = a + (n − 1)d. 29 = 2 + (n − 1)3; 29 = 2 + 3n − 3; 29 = 3n − 1. Step 2: Solve for n. 3n = 30; n = 10. Answer: 10.",
+   "stem": "The first term of an Arithmetic Progression (A.P.) is 2 and the last term is 29. If the common difference is 3, how many terms are in the A.P.?",
+   "topic": "Sequence and Series"
+  },
+  {
+   "correct": "D",
+   "id": "waec-mat-2024-004",
+   "number": 4,
+   "options": {
+    "A": "x + y = 3",
+    "B": "xy = 3",
+    "C": "x + y = a³",
+    "D": "xy = a³"
+   },
+   "solution": "Given: logₐ x + logₐ y = 3. Step 1: Use logₐ x + logₐ y = logₐ(xy). logₐ(xy) = 3. Step 2: Change to index form. logₐ b = c ⇒ b = aᶜ. xy = a³. Answer: xy = a³.",
+   "stem": "Express in index form: logₐ x + logₐ y = 3.",
+   "topic": "Logarithms"
+  },
+  {
+   "correct": "A",
+   "id": "waec-mat-2024-005",
+   "number": 5,
+   "options": {
+    "A": "3p(p − 2q)",
+    "B": "2p(p − 3q)",
+    "C": "3p(2p − q)",
+    "D": "2p(3p − q)"
+   },
+   "solution": "Given: (2p − q)² − (p + q)². Step 1: Difference of two squares: A² − B² = (A + B)(A − B). A = 2p − q, B = p + q. (2p − q + p + q)(2p − q − p − q) = (3p)(p − 2q). Step 2: Factor. 3p(p − 2q). Answer: 3p(p − 2q).",
+   "stem": "Simplify: (2p − q)² − (p + q)².",
+   "topic": "Simple Operations on Algebraic Expressions"
+  },
+  {
+   "correct": "A",
+   "id": "waec-mat-2024-006",
+   "number": 6,
+   "options": {
+    "A": "5",
+    "B": "−5",
+    "C": "−21",
+    "D": "21"
+   },
+   "solution": "Given: (3 − 4√2)(1 + 3√2) = a + b√2. Step 1: Expand. 3(1) + 3(3√2) − 4√2(1) − 4√2(3√2) = 3 + 9√2 − 4√2 − 12 × 2 = 3 + 5√2 − 24. Step 2: Collect like terms. −21 + 5√2. So a = −21 and b = 5. Answer: 5.",
+   "stem": "If (3 − 4√2)(1 + 3√2) = a + b√2, find the value of b.",
+   "topic": "Surds (Radicals)"
+  },
+  {
+   "correct": "D",
+   "id": "waec-mat-2024-007",
+   "number": 7,
+   "options": {
+    "A": "2 years",
+    "B": "3 years",
+    "C": "4 years",
+    "D": "5 years"
+   },
+   "solution": "Given: P = $1,250.00, A = $2,031.25, R = 12.5% per annum. Step 1: Find the interest. I = A − P; I = 2031.25 − 1250; I = 781.25. Step 2: Use I = PRT/100. 781.25 = (1250 × 12.5 × T)/100; T = (781.25 × 100)/(1250 × 12.5); T = 5 years. Answer: 5 years.",
+   "stem": "Find the time for which $1,250.00 will amount to $2,031.25 at 12.5% per annum simple interest.",
+   "topic": "Financial Arithmetic"
+  },
+  {
+   "correct": "D",
+   "id": "waec-mat-2024-008",
+   "number": 8,
+   "options": {
+    "A": "8",
+    "B": "16",
+    "C": "64",
+    "D": "122"
+   },
+   "solution": "Given: log₃(2x − 1) = 5. Step 1: Change to index form. 2x − 1 = 3⁵; 2x − 1 = 243. Step 2: Solve for x. 2x = 244; x = 122. Answer: 122.",
+   "stem": "If log₃(2x − 1) = 5, find the value of x.",
+   "topic": "Logarithms"
+  },
+  {
+   "correct": "B",
+   "id": "waec-mat-2024-009",
+   "number": 9,
+   "options": {
+    "A": "3,182",
+    "B": "3,278",
+    "C": "6,591",
+    "D": "7,515"
+   },
+   "solution": "Given: Initial population P₀ = 3,000 (year 2000); growth rate r = 3% per year; n = 3 years (to 2003). Step 1: Use compound growth Pₙ = P₀(1 + r/100)ⁿ. P₃ = 3000(1.03)³. Step 2: Evaluate. (1.03)³ = 1.092727; P₃ = 3000 × 1.092727; P₃ = 3,278. Answer: 3,278.",
+   "stem": "The population of a town increases by 3% every year. In the year 2000, the population was 3,000. Find the population in the year 2003.",
+   "topic": "Percentages"
+  },
+  {
+   "correct": "A",
+   "id": "waec-mat-2024-010",
+   "number": 10,
+   "options": {
+    "A": "5 5/19%",
+    "B": "5 5/9%",
+    "C": "5 7/19%",
+    "D": "5 7/9%"
+   },
+   "solution": "Given: True value = ₦570.00; Wrong value = ₦540.00. Step 1: Error. Error = 570 − 540; Error = 30. Step 2: Percentage error = |error| / true value × 100%. % error = 30/570 × 100%; % error = 3000/570%; % error = 300/57%; % error = 100/19%; % error = 5 5/19%. Answer: 5 5/19%.",
+   "stem": "A trader gave a change of ₦540.00 instead of ₦570.00 to a customer. Calculate the percentage error.",
+   "topic": "Percentages"
+  },
+  {
+   "correct": "A",
+   "id": "waec-mat-2024-011",
+   "number": 11,
+   "options": {
+    "A": "30",
+    "B": "24",
+    "C": "15",
+    "D": "12"
+   },
+   "solution": "Given: Interior angle = 168°. Step 1: Find the exterior angle. Exterior angle = 180° − 168° = 12°. Step 2: Use n = 360° / exterior angle. n = 360° / 12°; n = 30. Answer: 30.",
+   "stem": "The interior angle of a regular polygon is 168°. Find the number of sides of the polygon.",
+   "topic": "Circles"
+  },
+  {
+   "correct": "C",
+   "id": "waec-mat-2024-012",
+   "number": 12,
+   "options": {
+    "A": "1/5",
+    "B": "−1/5",
+    "C": "−3/5",
+    "D": "3/5"
+   },
+   "solution": "Given: 3x − 2y = −5 (1); x + 2y = 9 (2). Step 1: Add (1) and (2). 4x = 4; x = 1. Step 2: Substitute x = 1 into (2). 1 + 2y = 9; 2y = 8; y = 4. Step 3: Evaluate (x − y)/(x + y). (1 − 4)/(1 + 4) = −3/5. Answer: −3/5.",
+   "stem": "If 3x − 2y = −5 and x + 2y = 9, find (x − y)/(x + y).",
+   "topic": "Simultaneous Linear Equations"
+  },
+  {
+   "correct": "C",
+   "id": "waec-mat-2024-013",
+   "number": 13,
+   "options": {
+    "A": "W = (k₁M)/(k₂P)",
+    "B": "W = (k₁ + k₂)M/P",
+    "C": "W = k₁M + k₂/P",
+    "D": "W = (k₁ + k₂)M + P"
+   },
+   "solution": "Given: W varies partly as M and partly inversely as P. Step 1: W varies partly as M: W₁ = k₁M. Step 2: W varies partly inversely as P: W₂ = k₂/P. Step 3: Add the parts. W = W₁ + W₂; W = k₁M + k₂/P. Answer: W = k₁M + k₂/P.",
+   "stem": "W varies partly as M and partly inversely as P. If k₁ and k₂ are constants of variation, express W in terms of k₁, k₂, M and P.",
+   "topic": "Variation"
+  },
+  {
+   "correct": "C",
+   "id": "waec-mat-2024-014",
+   "number": 14,
+   "options": {
+    "A": "2.8 m²",
+    "B": "3.5 m²",
+    "C": "4.0 m²",
+    "D": "4.6 m²"
+   },
+   "solution": "Given: Height h = 2.5 m; Radius r = 0.245 m; Closed at one end; π = 22/7. Step 1: Formula: TSA = πr² + 2πrh = πr(r + 2h). Step 2: Substitute. TSA = (22/7) × 0.245 × (0.245 + 2 × 2.5); TSA = 0.77 × (0.245 + 5); TSA = 0.77 × 5.245; TSA = 4.03865 m²; TSA ≈ 4.0 m². Answer: 4.0 m².",
+   "stem": "A barrel, closed at one end, has height 2.5 m and radius 0.245 m. Calculate its total surface area. [Take π = 22/7.]",
+   "topic": "Areas"
+  },
+  {
+   "correct": "A",
+   "id": "waec-mat-2024-015",
+   "number": 15,
+   "options": {
+    "A": "R = √(V/(πl) + r²)",
+    "B": "R = √(V/(πl) − r²)",
+    "C": "R = √(V − πlr²)",
+    "D": "R = √(V + πlr²)"
+   },
+   "solution": "Given: V = πl(R² − r²). Step 1: Divide both sides by πl. V/(πl) = R² − r². Step 2: Make R² the subject. R² = V/(πl) + r². Step 3: Take the square root. R = √(V/(πl) + r²). Answer: R = √(V/(πl) + r²).",
+   "stem": "Make R the subject of the relation V = πl(R² − r²).",
+   "topic": "Mensuration"
+  },
+  {
+   "correct": "D",
+   "id": "waec-mat-2024-016",
+   "number": 16,
+   "options": {
+    "A": "m ⇒ n",
+    "B": "~m ⇒ ~n",
+    "C": "~n ⇒ ~m",
+    "D": "n ⇒ ~m"
+   },
+   "solution": "Given: If m is true then n is false. Step 1: The statement is m ⇒ ~n. Step 2: The contrapositive of p ⇒ q is ~q ⇒ ~p. Contrapositive is ~(~n) ⇒ ~m. Step 3: Simplify ~(~n) = n. Contrapositive is n ⇒ ~m. Answer: n ⇒ ~m (option D).",
+   "stem": "Write the contrapositive of: \"If m is true then n is false\".",
+   "topic": "Logic",
+   "note": "FIXED 2026-12-10: the site marked C, but its own working derives D; the correct contrapositive is n ⇒ ~m (option D). Corroborated by Myschool's options (a. ¬n⇒¬m, b. ¬m⇒¬n, c. n⇒~m, d. m⇒n) — logically c, matching this fix."
+  },
+  {
+   "correct": "D",
+   "id": "waec-mat-2024-017",
+   "number": 17,
+   "options": {
+    "A": "2",
+    "B": "3",
+    "C": "5",
+    "D": "6"
+   },
+   "solution": "Given: (1 + x)/(8 + x) = 1/2. Step 1: Cross multiply. 2(1 + x) = 1(8 + x); 2 + 2x = 8 + x. Step 2: Collect like terms. 2x − x = 8 − 2; x = 6. Answer: 6.",
+   "stem": "If (1 + x)/(8 + x) = 1/2, find the value of x.",
+   "topic": "Algebraic Fractions"
+  },
+  {
+   "correct": "B",
+   "id": "waec-mat-2024-018",
+   "number": 18,
+   "options": {
+    "A": "16",
+    "B": "12",
+    "C": "20",
+    "D": "28"
+   },
+   "solution": "Total ratio = 5 + 3 + 7 = 15. Justina's share = (3/15) × 60 = 12 oranges. Answer: 12.",
+   "stem": "Gifty, Justina, and Frank shared 60 oranges in the ratio 5:3:7 respectively. How many oranges did Justina receive?",
+   "topic": "Ratio and Proportion",
+   "note": "REPLACED 2026-12-10: StudentFirst's Q18 (goals table, sums to 26, solution claimed 60) was a mixed stem/solution; replaced with Myschool's Q18 (oranges ratio), cross-checked correct B (12)."
+  },
+  {
+   "correct": "A",
+   "id": "waec-mat-2024-019",
+   "number": 19,
+   "options": {
+    "A": "3x² + x − 2 = 0",
+    "B": "3x² + x + 2 = 0",
+    "C": "3x² − x + 2 = 0",
+    "D": "3x² − x − 2 = 0"
+   },
+   "solution": "Given: Roots α = 2/3, β = −1. Step 1: Sum of roots. α + β = 2/3 + (−1) = −1/3. Step 2: Product of roots. αβ = (2/3)(−1) = −2/3. Step 3: Use x² − (α + β)x + αβ = 0. x² − (−1/3)x + (−2/3) = 0; x² + (1/3)x − 2/3 = 0. Step 4: Multiply by 3. 3x² + x − 2 = 0. Answer: 3x² + x − 2 = 0.",
+   "stem": "Find the quadratic equation whose roots are 2/3 and −1.",
+   "topic": "Quadratic Equations"
+  },
+  {
+   "correct": "A",
+   "id": "waec-mat-2024-020",
+   "number": 20,
+   "options": {
+    "A": "8 m",
+    "B": "9 m",
+    "C": "14 m",
+    "D": "18 m"
+   },
+   "solution": "Given: Perimeter = 44 m; Length : Breadth = 7 : 4. Step 1: Let the breadth be 4x and the length 7x. Perimeter = 2(length + breadth); 44 = 2(7x + 4x); 44 = 22x; x = 2. Step 2: Breadth = 4x = 4 × 2 = 8 m. Answer: 8 m.",
+   "stem": "The perimeter of a rectangular field is 44 m. If the length of the field is 7:4 to its breadth, find the breadth of the field.",
+   "topic": "Areas"
+  },
+  {
+   "correct": "B",
+   "diagramNote": "Similar triangles MXN and LXK; figure saved locally.",
+   "hasDiagram": true,
+   "id": "waec-mat-2024-021",
+   "number": 21,
+   "options": {
+    "A": "6 cm²",
+    "B": "9 cm²",
+    "C": "12 cm²",
+    "D": "16 cm²"
+   },
+   "solution": "Given: MN ∥ KL; |MN| = 12 cm; |KL| = 9 cm; Area of △MXN = 16 cm². Step 1: Similar triangles. △MXN ~ △LXK. Step 2: The ratio of areas equals the square of the ratio of corresponding sides. Area of △LXK / Area of △MXN = (KL/MN)²; = (9/12)²; = 81/144 = 9/16. Step 3: Solve. Area of △LXK = (9/16) × 16; Area of △LXK = 9 cm². Answer: 9 cm².",
+   "stem": "In the diagram, MN is parallel to KL, |MN| = 12 cm and |KL| = 9 cm. The area of triangle MXN is 16 cm². Calculate the area of triangle LXK.",
+   "topic": "Areas",
+   "image": "/images/waec/mathematics/2024/waec-2024-mat-obj-21.jpeg"
+  },
+  {
+   "correct": "D",
+   "id": "waec-mat-2024-022",
+   "number": 22,
+   "options": {
+    "A": "3.5 m",
+    "B": "4.0 m",
+    "C": "4.2 m",
+    "D": "4.6 m"
+   },
+   "solution": "Given: Ladder length = 15 m; Angle with horizontal = 72°. Step 1: Let d be the distance from the foot of the ladder to the pole. cos 72° = d/15. Step 2: Solve. d = 15 cos 72°; d = 15 × 0.3090; d = 4.635 m; d ≈ 4.6 m (1 d.p.). Answer: 4.6 m.",
+   "stem": "A ladder of length 15 m makes an angle of 72° with the horizontal. Calculate, correct to one decimal place, the distance between the foot of the ladder and the pole.",
+   "topic": "Trigonometry"
+  },
+  {
+   "correct": "A",
+   "diagramNote": "Circle centre O, radius OA = 25 cm, chord AB = 40 cm, H midpoint of AB; figure saved locally.",
+   "hasDiagram": true,
+   "id": "waec-mat-2024-023",
+   "number": 23,
+   "options": {
+    "A": "15 cm",
+    "B": "10 cm",
+    "C": "20 cm",
+    "D": "25 cm"
+   },
+   "solution": "Given: Radius OA = 25 cm; Chord AB = 40 cm; H is the midpoint of AB. Step 1: H is the midpoint of AB, so AH = 40/2 = 20 cm. Step 2: The line from the centre to the midpoint of a chord is perpendicular to the chord. OH² + AH² = OA²; OH² + 20² = 25²; OH² = 625 − 400; OH² = 225; OH = 15 cm. Answer: 15 cm.",
+   "stem": "In the diagram, O is the centre of a circle with radius 25 cm. AB is a chord of length 40 cm. H is the midpoint of AB. Calculate |OH|.",
+   "topic": "Circles",
+   "image": "/images/waec/mathematics/2024/waec-2024-mat-obj-23.jpeg"
+  },
+  {
+   "correct": "B",
+   "id": "waec-mat-2024-024",
+   "number": 24,
+   "options": {
+    "A": "25.2 m",
+    "B": "21.7 m",
+    "C": "19.8 m",
+    "D": "18.5 m"
+   },
+   "solution": "Given: Distance PQ = 25 m; Bearing of P from Q = 330°. Step 1: Draw the right triangle. The angle between the north line and QP is 360° − 330° = 30°. Step 2: The southward distance is the adjacent side. Southward distance = 25 cos 30°; = 25 × 0.8660; = 21.650 m; ≈ 21.7 m. Answer: 21.7 m.",
+   "stem": "Point P is 25 m from point Q on a bearing of 330°. How far south of P is Q?",
+   "topic": "Bearings"
+  },
+  {
+   "correct": "C",
+   "id": "waec-mat-2024-025",
+   "number": 25,
+   "options": {
+    "A": "$540,000.00",
+    "B": "$500,000.00",
+    "C": "$486,000.00",
+    "D": "$480,000.00"
+   },
+   "solution": "Given: Initial value = $600,000.00; Depreciation rate = 10% per year; Time = 2 years. Step 1: Value after 1 year = 600,000 × (1 − 10/100) = 600,000 × 0.9 = 540,000. Step 2: Value after 2 years = 540,000 × 0.9 = 486,000. Value after 2 years = $486,000.00. Answer: $486,000.00.",
+   "stem": "A car worth $600,000.00 depreciates by 10% each year. Find its value after 2 years.",
+   "topic": "Financial Arithmetic"
+  },
+  {
+   "correct": "B",
+   "id": "waec-mat-2024-026",
+   "number": 26,
+   "options": {
+    "A": "828 cm²",
+    "B": "838 cm²",
+    "C": "848 cm²",
+    "D": "858 cm²"
+   },
+   "solution": "Given: Length l = 15 cm; Breadth b = 8 cm; Volume V = 1,560 cm³. Step 1: Find the height. V = l × b × h; 1,560 = 15 × 8 × h; 1,560 = 120h; h = 13 cm. Step 2: Total surface area = 2(lb + lh + bh). TSA = 2(15 × 8 + 15 × 13 + 8 × 13); TSA = 2(120 + 195 + 104); TSA = 2(419); TSA = 838 cm². Answer: 838 cm².",
+   "stem": "A cuboid of length 15 cm and breadth 8 cm has a volume of 1,560 cm³. Find the total surface area of the cuboid.",
+   "topic": "Mensuration"
+  },
+  {
+   "correct": "A",
+   "id": "waec-mat-2024-027",
+   "note": "FIXED 2026-12-10: the page's subscript rendering was garbled; the first number is 6244 (not 624) — the solution's expansion (6x³ + 2x² + 4x + 4) and the result x = 7 only work with 6244.",
+   "number": 27,
+   "options": {
+    "A": "Seven",
+    "B": "Eight",
+    "C": "Nine",
+    "D": "Ten"
+   },
+   "solution": "Given: 6244ₓ − 1621ₓ = 4323ₓ. Step 1: Expand in base x. (6x³ + 2x² + 4x + 4) − (x³ + 6x² + 2x + 1) = 4x³ + 3x² + 2x + 3. Step 2: Simplify. 5x³ − 4x² + 2x + 3 = 4x³ + 3x² + 2x + 3. Step 3: Solve. x³ − 7x² = 0; x²(x − 7) = 0; x = 7 (x ≠ 0). Answer: 7.",
+   "stem": "If 6244ₓ − 1621ₓ = 4323ₓ, find the value of x.",
+   "topic": "Number Bases"
+  },
+  {
+   "correct": "B",
+   "id": "waec-mat-2024-028",
+   "number": 28,
+   "options": {
+    "A": "3(3x + 4y)(3x + 4y)",
+    "B": "3(3x + 4y)(3x − 4y)",
+    "C": "3(9x − 16y)(9x + 16y)",
+    "D": "3(9x − 16y)(9x − 16y)"
+   },
+   "solution": "Given: 27x² − 48y². Step 1: Factor out 3. 3(9x² − 16y²). Step 2: Difference of two squares. 3[(3x)² − (4y)²]; 3(3x + 4y)(3x − 4y). Answer: 3(3x + 4y)(3x − 4y).",
+   "stem": "Factorise: 27x² − 48y².",
+   "topic": "Simple Operations on Algebraic Expressions"
+  },
+  {
+   "correct": "C",
+   "id": "waec-mat-2024-029",
+   "number": 29,
+   "options": {
+    "A": "x ≤ 7",
+    "B": "x ≤ 5",
+    "C": "x ≥ 7",
+    "D": "x ≥ 5"
+   },
+   "solution": "Given: (x − 3)/4 + (x + 1)/8 ≥ 2. Step 1: Multiply through by 8. 2(x − 3) + (x + 1) ≥ 16; 2x − 6 + x + 1 ≥ 16; 3x − 5 ≥ 16. Step 2: Solve. 3x ≥ 21; x ≥ 7. Answer: x ≥ 7.",
+   "stem": "Solve the inequality: (x − 3)/4 + (x + 1)/8 ≥ 2.",
+   "topic": "Linear Inequalities"
+  },
+  {
+   "correct": "C",
+   "diagramNote": "Cyclic quadrilateral PQST; y is ∠QPT; figure saved locally.",
+   "hasDiagram": true,
+   "id": "waec-mat-2024-030",
+   "number": 30,
+   "options": {
+    "A": "68°",
+    "B": "90°",
+    "C": "112°",
+    "D": "124°"
+   },
+   "solution": "Given: ∠SQR = 52°; ∠PRT = 16°; y = ∠QPT. Step 1: In △SQR, ∠QSR = 180° − 52° − 16° = 112°. Step 2: T, S, R are collinear, so ∠QST = 180° − 112° = 68°. Step 3: PQST is cyclic, so opposite angles sum to 180°. y + 68° = 180°; y = 112°. Answer: 112°.",
+   "stem": "Use the diagram to answer this question. In the diagram, ∠SQR = 52° and ∠PRT = 16°. Find y.",
+   "topic": "Circles",
+   "image": "/images/waec/mathematics/2024/waec-2024-mat-obj-30.jpeg"
+  },
+  {
+   "correct": "B",
+   "diagramNote": "Tangent JL at K, chord KG, x is ∠GLK; figure saved locally.",
+   "hasDiagram": true,
+   "id": "waec-mat-2024-031",
+   "number": 31,
+   "options": {
+    "A": "52°",
+    "B": "55°",
+    "C": "68°",
+    "D": "112°"
+   },
+   "solution": "Given: JL is a tangent at K; ∠HIG = 87°; ∠LKG = 38°; x = ∠GLK. Step 1: ∠HKG = 180° − 87° = 93° (opposite angles of cyclic quadrilateral GHIK sum to 180°). Step 2: ∠GKL = 38° (given, the angle between the tangent and chord KG). Step 3: In △KGL, ∠KGL = 87° (from the diagram) and x = 180° − 38° − 87° = 55°. Answer: 55°.",
+   "stem": "Use the diagram to answer this question. In the diagram, JL is a tangent to the circle at K. If ∠HIG = 87° and ∠LKG = 38°, find the value of x.",
+   "topic": "Circles",
+   "image": "/images/waec/mathematics/2024/waec-2024-mat-obj-31.jpeg",
+   "note": "SOLUTION REWRITTEN 2026-12-10: the site's working ended at 93° but marked B (55°); the marked value 55° is confirmed by Myschool (option b). The option set differs between sources (StudentFirst 52/55/68/112; Myschool 93/55/42/23) — check against the real paper."
+  },
+  {
+   "correct": "B",
+   "id": "waec-mat-2024-032",
+   "note": "FIXED 2026-12-10: the stem was truncated in the page display ('...the radius of the cy…'); the missing words are restored from the solution, which asks for the ratio of the height of the cylinder to the height of the cone. Confirmed by Myschool (stem + correct b 4:3).",
+   "number": 32,
+   "options": {
+    "A": "5:4",
+    "B": "4:3",
+    "C": "3:2",
+    "D": "3:4"
+   },
+   "solution": "Given: V_cone = V_cylinder; R = 2r (cone radius R, cylinder radius r). Step 1: Volumes. V_cone = (1/3)πR²h_c; V_cylinder = πr²h. Step 2: Equate. (1/3)π(2r)²h_c = πr²h; (1/3) × 4h_c = h; (4/3)h_c = h. Step 3: Ratio. h/h_c = 4/3; h : h_c = 4 : 3. Answer: 4 : 3.",
+   "stem": "A cone and a cylinder are of equal volume. The base radius of the cone is twice the radius of the cylinder. Find the ratio of the height of the cylinder to the height of the cone.",
+   "topic": "Mensuration"
+  },
+  {
+   "correct": "C",
+   "diagramNote": "Trapezium with vertical side 17 m, base 19 m, sloping side 20 m; h is the height; figure saved locally.",
+   "hasDiagram": true,
+   "id": "waec-mat-2024-033",
+   "number": 33,
+   "options": {
+    "A": "15 m",
+    "B": "22 m",
+    "C": "23 m",
+    "D": "18 m"
+   },
+   "solution": "Given: One side = 17 m; Slant side = 20 m; Base = 19 m. Step 1: Use Pythagoras. h − 17 = √(20² − 19²); h − 17 = √(400 − 361); h − 17 = √39; h − 17 = 6.245. Step 2: Solve. h = 17 + 6.245; h = 23.245; h ≈ 23 m. Answer: 23 m.",
+   "stem": "Use the diagram to answer this question. In the diagram, find the height h of the trapezium.",
+   "topic": "Areas",
+   "image": "/images/waec/mathematics/2024/waec-2024-mat-obj-33.jpeg"
+  },
+  {
+   "correct": "C",
+   "id": "waec-mat-2024-034",
+   "number": 34,
+   "options": {
+    "A": "−8",
+    "B": "−5",
+    "C": "−4",
+    "D": "0"
+   },
+   "solution": "Given: Points (2, −8) and (1, y); Gradient = −4. Step 1: Use gradient = (y₂ − y₁)/(x₂ − x₁). −4 = (y − (−8))/(1 − 2); −4 = (y + 8)/(−1). Step 2: Solve. y + 8 = 4; y = −4. Answer: −4.",
+   "stem": "The gradient of the line joining (2, −8) and (1, y) is −4. Find the value of y.",
+   "topic": "Coordinate Geometry of Straight Lines"
+  },
+  {
+   "correct": "C",
+   "diagramNote": "Parallel lines SU and RV with transversal; ∠WTX = 44°, ∠TXY = 50°; figure saved locally.",
+   "hasDiagram": true,
+   "id": "waec-mat-2024-035",
+   "number": 35,
+   "options": {
+    "A": "44°",
+    "B": "50°",
+    "C": "86°",
+    "D": "136°"
+   },
+   "solution": "Given: SU ∥ RV; ∠WTX = 44°; ∠TXY = 50°. Step 1: ∠WTX + ∠TXW + ∠TXY = 180° (angles on a straight line); 44° + ∠TXW + 50° = 180°. Step 2: Solve. ∠TXW + 94° = 180°; ∠TXW = 86°. Answer: 86°.",
+   "stem": "Use the diagram to answer this question. In the diagram, SU is parallel to RV. If ∠WTX = 44° and ∠TXY = 50°, find ∠TXW.",
+   "topic": "Angles and Lines",
+   "image": "/images/waec/mathematics/2024/waec-2024-mat-obj-35.jpeg"
+  },
+  {
+   "correct": "D",
+   "id": "waec-mat-2024-036",
+   "number": 36,
+   "options": {
+    "A": "22 m",
+    "B": "23 m",
+    "C": "24 m",
+    "D": "26 m"
+   },
+   "solution": "Given: Perimeter = 90 m; Width = Length − 7 m. Step 1: Let the length be l. Then the width is (l − 7) m. Perimeter = 2(l + w); 90 = 2(l + l − 7); 90 = 2(2l − 7); 90 = 4l − 14. Step 2: Solve. 4l = 104; l = 26 m. Answer: 26 m.",
+   "stem": "The perimeter of a rectangular field is 90 m. The width of the field is 7 m shorter than its length. Find the length of the field.",
+   "topic": "Areas"
+  },
+  {
+   "correct": "D",
+   "id": "waec-mat-2024-037",
+   "number": 37,
+   "options": {
+    "A": "110°",
+    "B": "130°",
+    "C": "140°",
+    "D": "150°"
+   },
+   "solution": "Given: Four angles: 110°, 100°, 90°, 120°; Remaining two angles are equal. Step 1: Sum of interior angles of a hexagon = (6 − 2) × 180° = 720°. Step 2: Sum of the four given angles = 110° + 100° + 90° + 120° = 420°. Step 3: Sum of the remaining two = 720° − 420° = 300°. Step 4: Each remaining angle = 300°/2 = 150°. Answer: 150°.",
+   "stem": "Four angles of a hexagon are 110°, 100°, 90° and 120°. If the remaining two angles are equal, find the size of each of the remaining angles.",
+   "topic": "Polygons"
+  },
+  {
+   "correct": "C",
+   "diagramNote": "Triangle MNP with QR parallel to MP and SR parallel to MN; x is the angle at R/Q as labelled; figure saved locally.",
+   "hasDiagram": true,
+   "id": "waec-mat-2024-038",
+   "number": 38,
+   "options": {
+    "A": "60°",
+    "B": "65°",
+    "C": "120°",
+    "D": "125°"
+   },
+   "solution": "Given: ∠MNP = 65°; ∠MPN = 55°; QR ∥ MP; x = ∠RQM. Step 1: ∠NMP = 180° − 65° − 55° = 60° (angle sum in △MNP). Step 2: QR ∥ MP, so ∠NQR = ∠NMP = 60° (corresponding angles). Step 3: x + ∠NQR = 180° (angles on the straight line MN), so x = 180° − 60° = 120°. Answer: 120°.",
+   "stem": "Use the diagram to answer this question. In the diagram, ∠MNP = 65° and ∠MPN = 55°. Find x.",
+   "topic": "Triangles and Polygons",
+   "image": "/images/waec/mathematics/2024/waec-2024-mat-obj-38.jpeg",
+   "note": "SOLUTION REWRITTEN 2026-12-10: the site's working gave an impossible −10° but marked C (120°); the marked value 120° is confirmed by Myschool (option a). The option set differs between sources (StudentFirst 60/65/120/125; Myschool 120/100/60/150) — check against the real paper."
+  },
+  {
+   "correct": "C",
+   "id": "waec-mat-2024-039",
+   "number": 39,
+   "options": {
+    "A": "40 kg",
+    "B": "45 kg",
+    "C": "50 kg",
+    "D": "59 kg"
+   },
+   "solution": "Given: Masses: 59, 44, 53, 49, 57, 40, 48, 50 kg. Step 1: Sum. Sum = 59 + 44 + 53 + 49 + 57 + 40 + 48 + 50 = 400 kg. Step 2: Mean = Sum / Number of values. Mean = 400/8 = 50 kg. Answer: 50 kg.",
+   "stem": "Find the mean of the following masses: 59 kg, 44 kg, 53 kg, 49 kg, 57 kg, 40 kg, 48 kg and 50 kg.",
+   "topic": "Statistics and Probability"
+  },
+  {
+   "correct": "A",
+   "id": "waec-mat-2024-040",
+   "number": 40,
+   "options": {
+    "A": "35",
+    "B": "36",
+    "C": "40",
+    "D": "50"
+   },
+   "solution": "Mean = (59 + 44 + 53 + 49 + 57 + 40 + 48 + 50)/8 = 400/8 = 50. Squared deviations: (59−50)² + (44−50)² + (53−50)² + (49−50)² + (57−50)² + (40−50)² + (48−50)² + (50−50)² = 81 + 36 + 9 + 1 + 49 + 100 + 4 + 0 = 280. Variance = 280/8 = 35. Answer: 35.",
+   "stem": "The following are the masses (in kg) of members in a club: 59, 44, 53, 49, 57, 40, 48, and 50. Calculate the variance of the distribution.",
+   "topic": "Statistics and Probability",
+   "note": "REPLACED 2026-12-10: StudentFirst's Q40 (sequence, sum of first 10 terms; working 215, not among the options) does not appear in Myschool's 2024 paper; replaced with Myschool's Q40 (variance of the same masses), cross-checked correct A (35). The value 35 coincides (10th term = 35; variance = 35)."
+  },
+  {
+   "correct": "B",
+   "id": "waec-mat-2024-041",
+   "number": 41,
+   "options": {
+    "A": "45",
+    "B": "65",
+    "C": "125",
+    "D": "165"
+   },
+   "solution": "Given: Opposite sides 5x + 3 and 2x + 9; Adjacent side 6x − 7. Step 1: Equate opposite sides. 5x + 3 = 2x + 9; 3x = 6; x = 2. Step 2: Find the dimensions. Length = 5(2) + 3 = 13 m; Width = 6(2) − 7 = 5 m. Step 3: Area. Area = 13 × 5; Area = 65 m². Answer: 65.",
+   "stem": "Two opposite sides of a rectangle are (5x + 3) m and (2x + 9) m. If an adjacent side is (6x − 7) m, find in m², the area of the rectangle.",
+   "topic": "Areas"
+  },
+  {
+   "correct": "A",
+   "id": "waec-mat-2024-042",
+   "number": 42,
+   "options": {
+    "A": "1/2",
+    "B": "1/6",
+    "C": "1/3",
+    "D": "2/3"
+   },
+   "solution": "Given: Fair die: outcomes {1, 2, 3, 4, 5, 6}. Step 1: Prime faces are 2, 3, 5 (three outcomes). Step 2: Probability. P(prime) = 3/6; P(prime) = 1/2. Answer: 1/2.",
+   "stem": "A die is tossed once. Find the probability of getting a prime number.",
+   "topic": "Statistics and Probability"
+  },
+  {
+   "correct": "B",
+   "id": "waec-mat-2024-043",
+   "number": 43,
+   "options": {
+    "A": "60°",
+    "B": "120°",
+    "C": "150°",
+    "D": "180°"
+   },
+   "solution": "Given: r = 7 cm; Area of sector = 51.3 cm²; π = 22/7. Step 1: Use Area = (θ/360) × πr². 51.3 = (θ/360) × (22/7) × 7²; 51.3 = (θ/360) × 154. Step 2: Solve for θ. θ = (51.3 × 360)/154; θ ≈ 119.92; θ ≈ 120° (nearest whole number). Answer: 120°.",
+   "stem": "The area of a sector of a circle with radius 7 cm is 51.3 cm². Calculate, correct to the nearest whole number, the angle of the sector. [Take π = 22/7.]",
+   "topic": "Areas"
+  },
+  {
+   "correct": "A",
+   "id": "waec-mat-2024-044",
+   "note": "FIXED 2026-12-10: the stem was truncated in the page display ('...the angle of depression o…'); the ending is restored from the solution, which defines θ as the angle of depression. Confirmed by Myschool (stem + correct a 76°).",
+   "number": 44,
+   "options": {
+    "A": "76°",
+    "B": "64°",
+    "C": "36°",
+    "D": "24°"
+   },
+   "solution": "Given: Height = 87 m; Horizontal distance = 22 m. Step 1: Let the angle of depression be θ. Then tan θ = 87/22. Step 2: Evaluate. tan θ = 3.9545; θ = tan⁻¹(3.9545); θ ≈ 75.8°; θ ≈ 76° (nearest degree). Answer: 76°.",
+   "stem": "A cliff on the bank of a river is 87 m high. A boat on the river is 22 m away from the foot of the cliff. Calculate, correct to the nearest degree, the angle of depression of the boat from the top of the cliff.",
+   "topic": "Trigonometry"
+  },
+  {
+   "correct": "A",
+   "diagramNote": "Tangent TU at P with chords; ∠PTS = 44°, ∠SQP = 35°; figure saved locally.",
+   "hasDiagram": true,
+   "id": "waec-mat-2024-045",
+   "number": 45,
+   "options": {
+    "A": "101°",
+    "B": "125°",
+    "C": "130°",
+    "D": "135°"
+   },
+   "solution": "Given: TU tangent at P; ∠PTS = 44°; ∠SQP = 35°. Step 1: Alternate segment theorem: the angle between the tangent and chord PS equals the angle in the alternate segment. ∠TPS = ∠SQP = 35°. Step 2: Angle sum in △TPS. ∠PST + 44° + 35° = 180°; ∠PST + 79° = 180°; ∠PST = 101°. Answer: 101°.",
+   "stem": "Use the diagram below to answer this question. In the diagram TU is a tangent to the circle SPQR at P. If ∠PTS = 44° and ∠SQP = 35°, find ∠PST.",
+   "topic": "Circles",
+   "image": "/images/waec/mathematics/2024/waec-2024-mat-obj-45.jpeg"
+  },
+  {
+   "correct": "B",
+   "id": "waec-mat-2024-046",
+   "number": 46,
+   "options": {
+    "A": "2/21",
+    "B": "4/21",
+    "C": "5/21",
+    "D": "9/21"
+   },
+   "solution": "Given: P(A) = 3/7; P(B) = 4/9; Independent events. Step 1: P(A and B) = P(A) × P(B). P(both) = (3/7) × (4/9). Step 2: Simplify. P(both) = 12/63; P(both) = 4/21. Answer: 4/21.",
+   "stem": "The probability that Amaka will pass an examination is 3/7 and that Bala will pass is 4/9. Find the probability that both will pass the examination.",
+   "topic": "Statistics and Probability"
+  },
+  {
+   "correct": "B",
+   "id": "waec-mat-2024-047",
+   "number": 47,
+   "options": {
+    "A": "(1, 1)",
+    "B": "(1, −1)",
+    "C": "(−1, 1)",
+    "D": "(−1, −1)"
+   },
+   "solution": "Given: 3x − 8y = 11. Step 1: Test (1, −1). 3(1) − 8(−1) = 3 + 8; 3 + 8 = 11. The point satisfies the equation. Answer: (1, −1).",
+   "stem": "Which of the following points lies on the line 3x − 8y = 11?",
+   "topic": "Coordinate Geometry of Straight Lines"
+  },
+  {
+   "correct": "B",
+   "id": "waec-mat-2024-048",
+   "number": 48,
+   "options": {
+    "A": "22",
+    "B": "24",
+    "C": "25",
+    "D": "27"
+   },
+   "solution": "Given: Data: 28, 29, 39, 38, 33, 37, 26, 20, 15, 25. Step 1: Identify extremes. Maximum = 39; Minimum = 15. Step 2: Range = maximum − minimum. Range = 39 − 15; Range = 24. Answer: 24.",
+   "stem": "Find the range of the following set of numbers: 28, 29, 39, 38, 33, 37, 26, 20, 15 and 25.",
+   "topic": "Statistics and Probability"
+  },
+  {
+   "correct": "B",
+   "id": "waec-mat-2024-049",
+   "number": 49,
+   "options": {
+    "A": "−6",
+    "B": "6",
+    "C": "−2",
+    "D": "2"
+   },
+   "solution": "Given: T₄ = 16; T₈ = 40. Step 1: Write in terms of a and d. a + 3d = 16 (1); a + 7d = 40 (2). Step 2: Subtract (1) from (2). 4d = 24; d = 6. Answer: 6.",
+   "stem": "The fourth and eighth terms of an Arithmetic Progression are 16 and 40 respectively. Find the common difference.",
+   "topic": "Sequence and Series"
+  },
+  {
+   "correct": "D",
+   "id": "waec-mat-2024-050",
+   "number": 50,
+   "options": {
+    "A": "−3/4, −1/2",
+    "B": "−3/4, 1/2",
+    "C": "3/4, −1/2",
+    "D": "3/4, 1/2"
+   },
+   "solution": "Given: (y + 2)/(8y² − 10y + 3). Undefined when the denominator is zero. Step 1: Solve 8y² − 10y + 3 = 0. (4y − 3)(2y − 1) = 0. Step 2: Roots. 4y − 3 = 0 ⇒ y = 3/4; 2y − 1 = 0 ⇒ y = 1/2. Answer: 3/4, 1/2.",
+   "stem": "For what values of y is (y + 2)/(8y² − 10y + 3) not defined?",
+   "topic": "Algebraic Fractions"
+  }
+ ],
+ "source": "studentfirst.ng/waec/mathematics/2024/objective",
+ "subject": "Mathematics",
+ "subjectSlug": "mathematics",
+ "totalQuestions": 50,
+ "type": "objective",
+ "year": 2024,
+ "qualityFlags": {
+  "fixed": [
+   "waec-mat-2024-016",
+   "waec-mat-2024-027",
+   "waec-mat-2024-032",
+   "waec-mat-2024-044"
+  ],
+  "replacedFromMyschool": [
+   "waec-mat-2024-018",
+   "waec-mat-2024-040"
+  ],
+  "solutionsRewritten": [
+   "waec-mat-2024-031",
+   "waec-mat-2024-038"
+  ],
+  "optionSetsDiffer": [
+   "waec-mat-2024-031",
+   "waec-mat-2024-038"
+  ],
+  "siteAnswerDisputesPending": [],
+  "pendingCrossCheck": [],
+  "diagramsSaved": [
+   "/images/waec/mathematics/2024/waec-2024-mat-obj-21.jpeg",
+   "/images/waec/mathematics/2024/waec-2024-mat-obj-23.jpeg",
+   "/images/waec/mathematics/2024/waec-2024-mat-obj-30.jpeg",
+   "/images/waec/mathematics/2024/waec-2024-mat-obj-31.jpeg",
+   "/images/waec/mathematics/2024/waec-2024-mat-obj-33.jpeg",
+   "/images/waec/mathematics/2024/waec-2024-mat-obj-35.jpeg",
+   "/images/waec/mathematics/2024/waec-2024-mat-obj-38.jpeg",
+   "/images/waec/mathematics/2024/waec-2024-mat-obj-45.jpeg"
+  ]
+ }
+}

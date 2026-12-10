@@ -104,6 +104,25 @@ export const ATTEMPTS_IP_RULE: RateLimitRule = {
   blockMs: 60 * 60 * 1000,
 };
 
+/** WAEC scoring, per account: 30 in 1 hour → blocked for 1 hour.
+ * Same cap as the JAMB scorer, on separate keys — a WAEC
+ * submission never eats a JAMB scoring budget, and a JAMB one
+ * never eats a WAEC budget. A real student scores once per
+ * finished paper, so 30 an hour is generous and only stops abuse. */
+export const WAEC_SCORING_USER_RULE: RateLimitRule = {
+  max: 30,
+  windowMs: 60 * 60 * 1000,
+  blockMs: 60 * 60 * 1000,
+};
+
+/** WAEC scoring, per address: 120 in 1 hour → blocked for 1 hour.
+ * Same classroom reasoning as the JAMB scorer, on a separate key. */
+export const WAEC_SCORING_IP_RULE: RateLimitRule = {
+  max: 120,
+  windowMs: 60 * 60 * 1000,
+  blockMs: 60 * 60 * 1000,
+};
+
 export function signinAccountKey(email: string): string {
   return `signin:account:${email}`;
 }
@@ -134,6 +153,14 @@ export function attemptsUserKey(userId: string): string {
 
 export function attemptsIpKey(ip: string): string {
   return `attempts:ip:${ip}`;
+}
+
+export function waecScoringUserKey(userId: string): string {
+  return `waec-scoring:user:${userId}`;
+}
+
+export function waecScoringIpKey(ip: string): string {
+  return `waec-scoring:ip:${ip}`;
 }
 
 /** The caller's address: the LAST entry of x-forwarded-for,

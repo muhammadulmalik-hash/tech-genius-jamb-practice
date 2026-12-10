@@ -75,6 +75,21 @@ export default async function HomePage() {
         </div>
       </section>
 
+      {/* WAEC / GCE */}
+      <section className="mt-8">
+        <p className="eyebrow">WAEC / GCE</p>
+        <h2 className="section-title mt-1">Past questions by subject and year</h2>
+        <p className="mt-2 max-w-2xl text-sm leading-relaxed text-slate-600">
+          Take a real WAEC paper as a practice test — pick a subject and a year, answer the
+          paper, and review every question with a worked solution.
+        </p>
+        <div className="mt-4">
+          <Link href="/waec" className="btn btn-primary">
+            WAEC / GCE past questions →
+          </Link>
+        </div>
+      </section>
+
       {/* How it works */}
       <section className="card mt-8">
         <p className="eyebrow">How it works</p>

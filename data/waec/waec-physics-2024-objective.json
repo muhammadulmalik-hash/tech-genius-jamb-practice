@@ -1,0 +1,746 @@
+{
+ "paper": "WAEC Physics 2024 Objective",
+ "subject": "Physics",
+ "subjectSlug": "physics",
+ "year": 2024,
+ "type": "objective",
+ "diet": "single-paper-per-year (StudentFirst serves one paper per year; May/June and GCE not split)",
+ "source": "myschool.ng/classroom/physics?exam_type=waec (2024 block, Myschool Q2252–Q2301) — verified and fixed by main chat 2026-12-10",
+ "collected": "2026-12-10",
+ "collectedBy": "Myschool bulk fetch (no account)",
+ "totalQuestions": 50,
+ "collectedSoFar": 50,
+ "optionsObserved": 4,
+ "purpose": "bank",
+ "note": "Adopted into the WAEC bank 2026-12-10 after verification and fixes by the main chat. Myschool shows FOUR options (A–D) while real WAEC papers have five; this paper is a 4-option version. Myschool shows the correct option letter only — no worked solutions, so questions carry no solution field except Q11, Q15 and Q21 (written during fixing). No topic is shown on Myschool, so questions carry no topic field. Diagrams downloaded and localised in figures/. One question remains flagged (Q31, duplicate-meaning options) and is excluded from the served set until the real paper settles it.",
+ "questions": [
+  {
+   "id": "waec-phy-2024-001",
+   "number": 1,
+   "myschoolQ": 2252,
+   "stem": "The vacuum and silvered walls of a vacuum flask are respectively",
+   "options": {
+    "a": "minimize conduction and convection and prevent radiation",
+    "b": "prevent conduction and convection and minimize radiation",
+    "c": "prevent conduction and minimize convection and radiation",
+    "d": "minimize convection and prevent conduction and radiation"
+   },
+   "correct": "b",
+   "note": "FIXED 2026-12-10: stem wording tidied ('...wall surfaces of a vacuum flask walls...' -> '...walls of a vacuum flask...'); meaning unchanged. Answer (b) verified: vacuum prevents conduction and convection; silvered walls minimise radiation."
+  },
+  {
+   "id": "waec-phy-2024-002",
+   "number": 2,
+   "myschoolQ": 2253,
+   "stem": "The magnitude of the acceleration of a moving object is equal to the",
+   "options": {
+    "a": "gradient of a displacement-time graph",
+    "b": "gradient of a velocity-time graph",
+    "c": "area below a force-time graph",
+    "d": "area below a velocity-time graph"
+   },
+   "correct": "b"
+  },
+  {
+   "id": "waec-phy-2024-003",
+   "number": 3,
+   "myschoolQ": 2254,
+   "stem": "In which of the following states is MAXIMUM pressure exerted on a person",
+   "options": {
+    "a": "Standing on two feet",
+    "b": "Standing on one foot",
+    "c": "Lying on the floor",
+    "d": "Kneeling on the floor"
+   },
+   "correct": "b"
+  },
+  {
+   "id": "waec-phy-2024-004",
+   "number": 4,
+   "myschoolQ": 2255,
+   "stem": "What are cathode rays?",
+   "options": {
+    "a": "Stream of electrons",
+    "b": "Beam of neutrons",
+    "c": "Beam of protons",
+    "d": "Stream of alpha particles"
+   },
+   "correct": "a"
+  },
+  {
+   "id": "waec-phy-2024-005",
+   "number": 5,
+   "myschoolQ": 2256,
+   "stem": "The capacitance of a parallel plate capacitor",
+   "options": {
+    "a": "decreases when the temperature between the plates decreases",
+    "b": "increases when the potential difference between the plates is increased",
+    "c": "is greater without a dielectric between the plates than with dielectric",
+    "d": "is greater with dielectric between the plates than without dielectric."
+   },
+   "correct": "d"
+  },
+  {
+   "id": "waec-phy-2024-006",
+   "number": 6,
+   "myschoolQ": 2257,
+   "stem": "The diagram above illustrates the motion of a cyclist from P to R. The distance travelled is determined by the",
+   "options": {
+    "a": "area under QR",
+    "b": "area under PQR",
+    "c": "gradient of PQR",
+    "d": "gradient of QR"
+   },
+   "correct": "b",
+   "hasDiagram": true,
+   "diagramNote": "Diagram: velocity-time graph for a cyclist moving from P to R; figure saved locally.",
+   "image": "/images/waec/physics/2024/waec-2024-phy-obj-06.png",
+   "note": "Answer (b) verified: distance travelled is the area under the velocity-time graph (PQR)."
+  },
+  {
+   "id": "waec-phy-2024-007",
+   "number": 7,
+   "myschoolQ": 2258,
+   "stem": "A ray of light travels from a less dense medium to a denser medium. How are the speed and frequency of the light affected? The speed",
+   "options": {
+    "a": "Increases and the frequency increases",
+    "b": "decreases and the frequency decreases",
+    "c": "increases and the frequency remains the same",
+    "d": "decreases and the frequency remains the same"
+   },
+   "correct": "d"
+  },
+  {
+   "id": "waec-phy-2024-008",
+   "number": 8,
+   "myschoolQ": 2259,
+   "stem": "The function of a fuse in an electric circuit is to",
+   "options": {
+    "a": "break the circuit when the current exceeds a certain value",
+    "b": "save energy by reducing voltage",
+    "c": "ensure that the current in the circuit exceeds a certain value",
+    "d": "save energy by reducing the current"
+   },
+   "correct": "a"
+  },
+  {
+   "id": "waec-phy-2024-009",
+   "number": 9,
+   "myschoolQ": 2260,
+   "stem": "A body moves with uniform velocity when the resultant force on it is",
+   "options": {
+    "a": "greater than the frictional force acting on it",
+    "b": "less than the frictional force acting on it",
+    "c": "equal to zero",
+    "d": "equal to unity"
+   },
+   "correct": "c"
+  },
+  {
+   "id": "waec-phy-2024-010",
+   "number": 10,
+   "myschoolQ": 2261,
+   "stem": "The law of conservation of momentum is stated for closed and isolated system. What are the two conditions for a system to be closed and isolated?",
+   "options": {
+    "a": "No external force acts on the system and there is no change in mass of the system.",
+    "b": "No external force acts on the system and there is a gain in mass.",
+    "c": "No external force acts on the system and there is a loss in mass.",
+    "d": "An external force acts on the system and there is no change in mass."
+   },
+   "correct": "a"
+  },
+  {
+   "id": "waec-phy-2024-011",
+   "number": 11,
+   "myschoolQ": 2262,
+   "stem": "A stone of mass 200 g attached to a string is made to revolve in a vertical circle of radius 1.5 m at a steady speed of 5 m/s. Calculate the tension in the string at the bottom of the circle.",
+   "options": {
+    "a": "5.3 N",
+    "b": "3.3 N",
+    "c": "2.0 N",
+    "d": "1.3 N"
+   },
+   "correct": "a",
+   "solution": "T = mv²/r + mg = (0.2 × 5²)/1.5 + 0.2 × 9.8 = 3.33 + 1.96 = 5.29 ≈ 5.3 N. Answer: 5.3 N.",
+   "note": "FIXED 2026-12-10: the stem said 'horizontal circle' but also 'at the bottom of the circle' — a horizontal circle has no bottom; the intended question is the vertical-circle one. Stem corrected to 'vertical circle'; answer (a) 5.3 N stands (mv²/r + mg)."
+  },
+  {
+   "id": "waec-phy-2024-012",
+   "number": 12,
+   "myschoolQ": 2263,
+   "stem": "To convert a milli-ammeter to an ammeter, it is necessary to connect a resistor of",
+   "options": {
+    "a": "low value in series with it",
+    "b": "high value in series with it",
+    "c": "low value in parallel with it",
+    "d": "high value in parallel with it"
+   },
+   "correct": "c",
+   "note": "FIXED 2026-12-10: garbled stem restored to the standard phrasing. Answer (c) verified: a low-value resistor (shunt) in parallel."
+  },
+  {
+   "id": "waec-phy-2024-013",
+   "number": 13,
+   "myschoolQ": 2264,
+   "stem": "An object is placed 1.5 m from a plane mirror. How far is the image from the object?",
+   "options": {
+    "a": "3.0 m",
+    "b": "1.3 m",
+    "c": "1.0 m",
+    "d": "0.3 m"
+   },
+   "correct": "a"
+  },
+  {
+   "id": "waec-phy-2024-014",
+   "number": 14,
+   "myschoolQ": 2265,
+   "stem": "Chromatic aberration in lenses can be corrected by using a combination of",
+   "options": {
+    "a": "diverging and converging lenses.",
+    "b": "an opaque material to cover the rims of lenses.",
+    "c": "wide parallel beams on the lenses' surface.",
+    "d": "a thin convex lens."
+   },
+   "correct": "a"
+  },
+  {
+   "id": "waec-phy-2024-015",
+   "number": 15,
+   "myschoolQ": 2266,
+   "stem": "A cube of wood with side 10.0 cm floats vertically in water with 4.5 cm of its length submerged. Calculate the density of the wood. [Density of water = 1 g/cm³]",
+   "options": {
+    "a": "0.090 g/cm³",
+    "b": "0.450 g/cm³",
+    "c": "0.230 g/cm³",
+    "d": "0.0450 g/cm³"
+   },
+   "correct": "b",
+   "solution": "Fraction submerged = 4.5/10 = 0.45; density of wood = 0.45 × 1 g/cm³ = 0.450 g/cm³. Answer: 0.450 g/cm³.",
+   "note": "FIXED 2026-12-10: 'cube of water' -> 'cube of wood' (the question asks for the density of the wood); the bracketed 'D = 0.090 g/cm³' was wrong and is removed. Answer (b) 0.450 g/cm³ verified."
+  },
+  {
+   "id": "waec-phy-2024-016",
+   "number": 16,
+   "myschoolQ": 2267,
+   "stem": "A temperature of 60° C is equivalent to",
+   "options": {
+    "a": "25°F",
+    "b": "140°F",
+    "c": "50°F",
+    "d": "108°F"
+   },
+   "correct": "b"
+  },
+  {
+   "id": "waec-phy-2024-017",
+   "number": 17,
+   "myschoolQ": 2268,
+   "stem": "All of the following uses are practical applications of x-ray except",
+   "options": {
+    "a": "the treatment of tumors",
+    "b": "determining the depth of a mine",
+    "c": "dental operation",
+    "d": "detecting fractures in bones"
+   },
+   "correct": "b"
+  },
+  {
+   "id": "waec-phy-2024-018",
+   "number": 18,
+   "myschoolQ": 2269,
+   "stem": "Two isolated charged spheres each of magnitude + 1.0 x 10⁻⁶ C are separated by a distance of 2.0 x 10⁻¹ m. Calculate the magnitude of the electrostatic force between them [K = 1/(4π εₒ) = 9 x 10⁹Nm²C⁻²]",
+   "options": {
+    "a": "2.25 x 10⁻¹N",
+    "b": "4.50 x 10⁻¹N",
+    "c": "2.25 x 10¹N",
+    "d": "4.50 x 10¹N"
+   },
+   "correct": "a",
+   "note": "FIXED 2026-12-10: typo 'seperated' -> 'separated'. Answer (a) verified: F = kq²/r² = 9×10⁹ × (10⁻⁶)² / (0.2)² = 0.225 N."
+  },
+  {
+   "id": "waec-phy-2024-019",
+   "number": 19,
+   "myschoolQ": 2270,
+   "stem": "In the circuit diagram above, which lamp causes the other to go off?",
+   "options": {
+    "a": "P",
+    "b": "Q",
+    "c": "R",
+    "d": "S"
+   },
+   "correct": "d",
+   "hasDiagram": true,
+   "diagramNote": "Diagram: circuit with lamps P, Q, R, S; figure saved locally.",
+   "image": "/images/waec/physics/2024/waec-2024-phy-obj-19.png",
+   "note": "Answer (d) verified from the diagram: S is in the only path back to the battery, so if S fails all lamps go off."
+  },
+  {
+   "id": "waec-phy-2024-020",
+   "number": 20,
+   "myschoolQ": 2271,
+   "stem": "A particle of mass 3.6 x 10⁻⁶kg revolving around the earth has a radial acceleration of 4.3 x 10⁷ms⁻². Calculate the centripetal force of the particle.",
+   "options": {
+    "a": "1.55 x 10²N",
+    "b": "2.00 x 10⁻²N",
+    "c": "6.25 x 10⁻¹⁴N",
+    "d": "1.00 x 10²N"
+   },
+   "correct": "a"
+  },
+  {
+   "id": "waec-phy-2024-021",
+   "number": 21,
+   "myschoolQ": 2272,
+   "stem": "For a convex lens to form a real image, the distance between the object and the screen will be:",
+   "options": {
+    "a": "equal to the focal length of the lens",
+    "b": "less than the focal length of the lens",
+    "c": "twice the focal length of the lens",
+    "d": "four times the focal length of the lens"
+   },
+   "correct": "d",
+   "solution": "From 1/f = 1/u + 1/v, the object–screen distance D = u + v is at least 4f; a real image forms only when D ≥ 4f, so the minimum distance is four times the focal length. Answer: four times the focal length.",
+   "note": "FIXED 2026-12-10: Myschool marked (c) twice the focal length, but the minimum object–screen distance for a real image is 4f (option d). Correct changed to (d)."
+  },
+  {
+   "id": "waec-phy-2024-022",
+   "number": 22,
+   "myschoolQ": 2273,
+   "stem": "A constant voltage source supplies a sinusoidal alternating e.m.f. The voltage marked against the components are their peak values. Determine the peak value of the applied e.m.f",
+   "options": {
+    "a": "1V",
+    "b": "4V",
+    "c": "5V",
+    "d": "2V"
+   },
+   "correct": "c",
+   "hasDiagram": true,
+   "diagramNote": "Diagram: series RLC circuit; figure saved locally.",
+   "image": "/images/waec/physics/2024/waec-2024-phy-obj-22.png",
+   "note": "Answer (c) verified: peak voltages V_R = 3 V, V_L = 6 V, V_C = 2 V; V_applied = √(3² + (6−2)²) = √25 = 5 V. (The figure's handwritten labels read \"6 H / 3 Ω / 2 V\"; the values used are the peak voltages 6 V, 3 V, 2 V.)"
+  },
+  {
+   "id": "waec-phy-2024-023",
+   "number": 23,
+   "myschoolQ": 2274,
+   "stem": "A 2 μF capacitor is connected directly across a 150 Vᵣₘₛ, 60 Hz A.C source. Calculate the r m s value of the current.",
+   "options": {
+    "a": "0.113 A",
+    "b": "0.160 A",
+    "c": "150 A",
+    "d": "1324 A"
+   },
+   "correct": "a"
+  },
+  {
+   "id": "waec-phy-2024-024",
+   "number": 24,
+   "myschoolQ": 2275,
+   "stem": "A body of mass, m is projected vertically upward with a velocity, y. At what position will the potential energy be maximum?",
+   "options": {
+    "a": "y/g",
+    "b": "2y²/g",
+    "c": "y²/(2g)",
+    "d": "y²/(4g)"
+   },
+   "correct": "c"
+  },
+  {
+   "id": "waec-phy-2024-025",
+   "number": 25,
+   "myschoolQ": 2276,
+   "stem": "Light of energy 1.12 x 10⁻¹⁸ J is incident on a metal of ejected electrons with maximum energy of 8.0 x 10⁻¹⁹J. Calculate the threshold frequency of the metal. [h = 6.626 x 10⁻³⁴Js]",
+   "options": {
+    "a": "4.8 x 10¹⁴Hz",
+    "b": "1.2 x 10¹⁵Hz",
+    "c": "1.7 x 10¹⁵Hz",
+    "d": "2.8 x 10¹⁵Hz"
+   },
+   "correct": "a"
+  },
+  {
+   "id": "waec-phy-2024-026",
+   "number": 26,
+   "myschoolQ": 2277,
+   "stem": "An object 2.0 cm high is placed at the radius of curvature of a concave mirror such that it is perpendicular to the principal axis of the mirror. Determine the height of the image.",
+   "options": {
+    "a": "0.5 cm",
+    "b": "1.0 cm",
+    "c": "1.5 cm",
+    "d": "2.0 cm"
+   },
+   "correct": "d"
+  },
+  {
+   "id": "waec-phy-2024-027",
+   "number": 27,
+   "myschoolQ": 2278,
+   "stem": "The diagram above illustrates two boxes P and Q of masses 27.3 kg and 6.2 kg respectively on a smooth horizontal surface. If a force F of 150 N is applied to the combined masses, calculate the acceleration.",
+   "options": {
+    "a": "4.5 ms⁻²",
+    "b": "33.5 ms⁻²",
+    "c": "70 ms⁻²",
+    "d": "150 ms⁻²"
+   },
+   "correct": "a",
+   "hasDiagram": true,
+   "diagramNote": "Diagram: two boxes P and Q (27.3 kg and 6.2 kg) on a smooth horizontal surface with force F applied; figure saved locally.",
+   "note": "FIXED 2026-12-10: 'combined forces' -> 'combined masses'. Answer (a) verified: total mass 27.3 + 6.2 = 33.5 kg; a = 150/33.5 = 4.5 m/s².",
+   "image": "/images/waec/physics/2024/waec-2024-phy-obj-27.png"
+  },
+  {
+   "id": "waec-phy-2024-028",
+   "number": 28,
+   "myschoolQ": 2279,
+   "stem": "A boy of mass 40 kg jumps off a stationary skateboard and moves horizontally with a speed of 1.5 m/s while the skateboard moves in the opposite direction with a speed of 20 m/s. Calculate the mass of the skateboard.",
+   "options": {
+    "a": "60 kg",
+    "b": "40 kg",
+    "c": "3 kg",
+    "d": "2 kg"
+   },
+   "correct": "c"
+  },
+  {
+   "id": "waec-phy-2024-029",
+   "number": 29,
+   "myschoolQ": 2280,
+   "stem": "The depolarizing agent in a Leclanché cell is",
+   "options": {
+    "a": "powdered carbon.",
+    "b": "manganese (IV) oxide.",
+    "c": "carbon rod.",
+    "d": "ammonium."
+   },
+   "correct": "b"
+  },
+  {
+   "id": "waec-phy-2024-030",
+   "number": 30,
+   "myschoolQ": 2281,
+   "stem": "Which of the following terms has different dimension from the others?",
+   "options": {
+    "a": "Stress x Strain",
+    "b": "Pressure",
+    "c": "stress/strain",
+    "d": "Torque"
+   },
+   "correct": "d"
+  },
+  {
+   "id": "waec-phy-2024-031",
+   "number": 31,
+   "myschoolQ": 2282,
+   "stem": "A capacitor described as a mica capacitor has",
+   "options": {
+    "a": "both plates are made of mica.",
+    "b": "a mica dielectric.",
+    "c": "a dielectric made of mica",
+    "d": "the same capacitance as that of mica"
+   },
+   "correct": "c",
+   "flag": "OPTIONS_DUPLICATE_MEANING: options (b) 'a mica dielectric' and (c) 'a dielectric made of mica' state the same thing — two options are correct as worded. Marked answer (c) kept; the real paper should be checked to settle which phrasing it uses."
+  },
+  {
+   "id": "waec-phy-2024-032",
+   "number": 32,
+   "myschoolQ": 2283,
+   "stem": "In which of the following devices is the thermal expansion considered a disadvantage?",
+   "options": {
+    "a": "Fire alarm",
+    "b": "Thermostat",
+    "c": "Bimetallic thermometer",
+    "d": "Balance wheel of a watch"
+   },
+   "correct": "d"
+  },
+  {
+   "id": "waec-phy-2024-033",
+   "number": 33,
+   "myschoolQ": 2284,
+   "stem": "The inside portion of a hollow metal sphere of diameter 20 cm is polished. The portion will therefore form a",
+   "options": {
+    "a": "Concave mirror of focal length 5cm.",
+    "b": "Concave mirror of focal length 10 cm.",
+    "c": "Convex mirror of focal length 10 cm",
+    "d": "Convex mirror of focal length 5cm"
+   },
+   "correct": "a"
+  },
+  {
+   "id": "waec-phy-2024-034",
+   "number": 34,
+   "myschoolQ": 2285,
+   "stem": "Which of the following statements about a projectile is not correct?",
+   "options": {
+    "a": "Projectile motion is a two-dimensional motion.",
+    "b": "A projectile is an object launched into the air and allowed to move freely due to gravity.",
+    "c": "The range of a projectile is independent of the acceleration due to gravity.",
+    "d": "The time of flight is dependent on the acceleration due to gravity"
+   },
+   "correct": "c",
+   "note": "FIXED 2026-12-10: option (d) grammar fixed (added 'is', 'dependent on'). Answer (c) verified: the range of a projectile depends on g (R = u²sin2θ/g)."
+  },
+  {
+   "id": "waec-phy-2024-035",
+   "number": 35,
+   "myschoolQ": 2286,
+   "stem": "Atmospheric pressure decreases with an increase in altitude because:",
+   "options": {
+    "a": "Acceleration due to gravity increases with altitude.",
+    "b": "Temperature increases with altitude.",
+    "c": "Internal energy increases with altitude.",
+    "d": "Interaction among air molecules decreases due to less quantity of air."
+   },
+   "correct": "d"
+  },
+  {
+   "id": "waec-phy-2024-036",
+   "number": 36,
+   "myschoolQ": 2287,
+   "stem": "The main difference between X-rays and gamma rays is in their",
+   "options": {
+    "a": "ionizing ability.",
+    "b": "absorbing rate.",
+    "c": "mode of propagation.",
+    "d": "mode of production."
+   },
+   "correct": "d"
+  },
+  {
+   "id": "waec-phy-2024-037",
+   "number": 37,
+   "myschoolQ": 2288,
+   "stem": "The phenomenon used for explaining the formation of a rainbow in the sky is",
+   "options": {
+    "a": "interference.",
+    "b": "refraction.",
+    "c": "reflection.",
+    "d": "dispersion."
+   },
+   "correct": "d"
+  },
+  {
+   "id": "waec-phy-2024-038",
+   "number": 38,
+   "myschoolQ": 2289,
+   "stem": "Which of the following modes is the most economical method of transmitting electrical power over a long distance?",
+   "options": {
+    "a": "Alternating current at high voltage and low current.",
+    "b": "Alternating current at low voltage and high current.",
+    "c": "Direct current at high voltage and low current.",
+    "d": "Direct current at low voltage and high current."
+   },
+   "correct": "a"
+  },
+  {
+   "id": "waec-phy-2024-039",
+   "number": 39,
+   "myschoolQ": 2290,
+   "stem": "The correct sequence of ionization power of alpha particle, gamma ray, and beta particle respectively is",
+   "options": {
+    "a": "low, medium, high.",
+    "b": "high, medium, low.",
+    "c": "medium, low, high.",
+    "d": "high, low, medium."
+   },
+   "correct": "d"
+  },
+  {
+   "id": "waec-phy-2024-040",
+   "number": 40,
+   "myschoolQ": 2291,
+   "stem": "Four pieces of constantan wire, marked E, F, G, and H, each of length 1.0m, are at the same temperature. Their respective diameters are 1 mm, 2 mm, 6 mm, and 10 mm. Which wire has the highest resistance?",
+   "options": {
+    "a": "E",
+    "b": "F",
+    "c": "G",
+    "d": "H"
+   },
+   "correct": "a",
+   "note": "FIXED 2026-12-10: incomplete phrase completed ('are at the same temperature'). Answer (a) verified: same length and material, smallest diameter (E, 1 mm) has the highest resistance."
+  },
+  {
+   "id": "waec-phy-2024-041",
+   "number": 41,
+   "myschoolQ": 2292,
+   "stem": "The maximum displacement of particles from equilibrium position in a wave motion is known as",
+   "options": {
+    "a": "wave length.",
+    "b": "amplitude.",
+    "c": "frequency.",
+    "d": "polarization."
+   },
+   "correct": "b"
+  },
+  {
+   "id": "waec-phy-2024-042",
+   "number": 42,
+   "myschoolQ": 2293,
+   "stem": "A non-conducting vessel contains a liquid of mass 70 g at 25° C. Another 70.0g of the same liquid at 35°C is quickly poured into the vessel. Determine the final temperature of the mixture",
+   "options": {
+    "a": "15°C",
+    "b": "20°C",
+    "c": "30°C",
+    "d": "40°C"
+   },
+   "correct": "c"
+  },
+  {
+   "id": "waec-phy-2024-043",
+   "number": 43,
+   "myschoolQ": 2294,
+   "stem": "A galvanometer of full-scale deflection 10 mA has a resistance of 5Ω. Calculate the shunt needed to convert it to measure currents of 2 A.",
+   "options": {
+    "a": "0.025Ω",
+    "b": "0.050Ω",
+    "c": "0.250Ω",
+    "d": "0.500Ω"
+   },
+   "correct": "a"
+  },
+  {
+   "id": "waec-phy-2024-044",
+   "number": 44,
+   "myschoolQ": 2295,
+   "stem": "In storing magnets, the keeper is used to",
+   "options": {
+    "a": "cancel the effect of the earth's magnetism",
+    "b": "reduce self demagnetization",
+    "c": "protect the magnet from stray electric field",
+    "d": "increase the strength of the magnet."
+   },
+   "correct": "b"
+  },
+  {
+   "id": "waec-phy-2024-045",
+   "number": 45,
+   "myschoolQ": 2296,
+   "stem": "Which of the following factors does not affect the speed of sound?",
+   "options": {
+    "a": "Loudness.",
+    "b": "Wind direction",
+    "c": "Temperature",
+    "d": "Material density"
+   },
+   "correct": "a"
+  },
+  {
+   "id": "waec-phy-2024-046",
+   "number": 46,
+   "myschoolQ": 2297,
+   "stem": "A convex mirror is used as a driving mirror; however, a disadvantage in this regard is that the image",
+   "options": {
+    "a": "it produces is virtual",
+    "b": "it produces is real",
+    "c": "is not as bright as we would like",
+    "d": "appears farther away from the driver"
+   },
+   "correct": "d"
+  },
+  {
+   "id": "waec-phy-2024-047",
+   "number": 47,
+   "myschoolQ": 2298,
+   "stem": "The amount of heat energy that will be extracted when 0.02kg of water vapor condenses to water at 97°C is [specific heat capacity of water = 4200Jkg⁻¹k⁻¹, Specific heat of vaporization of water = 2.26 x 10⁶Jkg⁻¹]",
+   "options": {
+    "a": "45,452J",
+    "b": "45,200J",
+    "c": "25,200J",
+    "d": "252J"
+   },
+   "correct": "a"
+  },
+  {
+   "id": "waec-phy-2024-048",
+   "number": 48,
+   "myschoolQ": 2299,
+   "stem": "Water is readily available but it is not a thermometric liquid mainly because",
+   "options": {
+    "a": "clings to glass",
+    "b": "does not expand uniformly",
+    "c": "boils at low temperature",
+    "d": "is colourless"
+   },
+   "correct": "b",
+   "note": "FIXED 2026-12-10: typo 'uniformily' -> 'uniformly'. Answer (b) verified."
+  },
+  {
+   "id": "waec-phy-2024-049",
+   "number": 49,
+   "myschoolQ": 2300,
+   "stem": "The constant temperature at which a liquid change into gaseous state is known as",
+   "options": {
+    "a": "evaporation point",
+    "b": "boiling point",
+    "c": "melting point",
+    "d": "dew point"
+   },
+   "correct": "b"
+  },
+  {
+   "id": "waec-phy-2024-050",
+   "number": 50,
+   "myschoolQ": 2301,
+   "stem": "The diagram above illustrates the graph for",
+   "options": {
+    "a": "the variation of the volume of a gas with increasing temperature",
+    "b": "expansion curve of mercury",
+    "c": "expansion curve of liquid oxygen",
+    "d": "anomalous expansion of water"
+   },
+   "correct": "d",
+   "hasDiagram": true,
+   "diagramNote": "Diagram: volume–temperature graph with a minimum at 4 °C; figure saved locally.",
+   "image": "/images/waec/physics/2024/waec-2024-phy-obj-50.png",
+   "note": "Answer (d) verified from the diagram: the volume–temperature curve with a minimum at 4 °C is the anomalous expansion of water."
+  }
+ ],
+ "qualityFlags": {
+  "fixed": [
+   "waec-phy-2024-001",
+   "waec-phy-2024-011",
+   "waec-phy-2024-012",
+   "waec-phy-2024-015",
+   "waec-phy-2024-018",
+   "waec-phy-2024-021",
+   "waec-phy-2024-027",
+   "waec-phy-2024-034",
+   "waec-phy-2024-040",
+   "waec-phy-2024-048"
+  ],
+  "flagged": [
+   "waec-phy-2024-031"
+  ],
+  "notes": [],
+  "diagramsSaved": [
+   "/images/waec/physics/2024/waec-2024-phy-obj-06.png",
+   "/images/waec/physics/2024/waec-2024-phy-obj-19.png",
+   "/images/waec/physics/2024/waec-2024-phy-obj-22.png",
+   "/images/waec/physics/2024/waec-2024-phy-obj-27.png",
+   "/images/waec/physics/2024/waec-2024-phy-obj-50.png"
+  ],
+  "diagramsNotDownloaded": [],
+  "excludedNonObjective": [
+   "Myschool Q2302",
+   "Myschool Q2303",
+   "Myschool Q2304",
+   "Myschool Q2305",
+   "Myschool Q2306",
+   "Myschool Q2307",
+   "Myschool Q2308",
+   "Myschool Q2309",
+   "Myschool Q2310",
+   "Myschool Q2311",
+   "Myschool Q2312",
+   "Myschool Q2313",
+   "Myschool Q2314",
+   "Myschool Q2315",
+   "Myschool Q2316",
+   "Myschool Q2317"
+  ],
+  "duplicates": []
+ }
+}
