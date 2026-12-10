@@ -221,6 +221,27 @@ describe("getExamPin", () => {
       where: { userId_sessionKey: { userId: "user-1", sessionKey: "missing" } },
     });
   });
+
+  it("retries once when the connection dies, then returns the pin", async () => {
+    const stored = pinFromExam("user-1", "k", makeExam(), 2, NOW);
+    const deadConnection = Object.assign(
+      new Error("08P01: server conn crashed? (FATAL)"),
+      { code: "P1017" },
+    );
+    mocks.findUnique
+      .mockRejectedValueOnce(deadConnection)
+      .mockResolvedValueOnce(rowFromPin(stored));
+    expect(await getExamPin("user-1", "k", NOW)).toEqual(stored);
+    expect(mocks.findUnique).toHaveBeenCalledTimes(2);
+  });
+
+  it("does not retry a non-connection error", async () => {
+    mocks.findUnique.mockRejectedValueOnce(
+      Object.assign(new Error("record not found"), { code: "P2025" }),
+    );
+    await expect(getExamPin("user-1", "k", NOW)).rejects.toThrow("record not found");
+    expect(mocks.findUnique).toHaveBeenCalledTimes(1);
+  });
 });
 
 describe("getPinnedQuestion", () => {

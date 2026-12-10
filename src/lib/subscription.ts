@@ -20,6 +20,7 @@
  */
 
 import { prisma } from "./prisma";
+import { withDbRetry } from "./dbRetry";
 import { getMonthlyPriceKobo, SUBSCRIPTION_DAYS } from "./pricing";
 import { QUESTION_BATCH_COUNT } from "./questions";
 import { groupForMockIndex } from "./jamb";
@@ -34,11 +35,16 @@ export type ActiveSubscription = {
 /** The student's current subscription, or null when none is active. */
 export async function getActiveSubscription(userId: string): Promise<ActiveSubscription | null> {
   if (!prisma) return null;
+  const db = prisma;
   const now = new Date();
-  const sub = await prisma.subscription.findFirst({
-    where: { userId, endsAt: { gt: now } },
-    orderBy: { endsAt: "desc" },
-  });
+  // One retry when the connection died (see ./dbRetry): this read
+  // runs on every question fetch, through hasActiveSubscription.
+  const sub = await withDbRetry(() =>
+    db.subscription.findFirst({
+      where: { userId, endsAt: { gt: now } },
+      orderBy: { endsAt: "desc" },
+    }),
+  );
   if (!sub) return null;
   return { id: sub.id, startsAt: sub.startsAt, endsAt: sub.endsAt };
 }

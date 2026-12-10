@@ -29,6 +29,7 @@
 
 import type { Prisma } from "@prisma/client";
 import { prisma } from "./prisma";
+import { withDbRetry } from "./dbRetry";
 import type { AssembledExam, SubjectSlug } from "./jamb";
 import {
   shellFromAssembledExam,
@@ -134,19 +135,29 @@ export async function recordQuestionView(
 ): Promise<ViewBudgetDecision | null> {
   if (!prisma) return null;
   if (!Number.isInteger(index) || index < 0) return null;
-  const row = await prisma.examSession.findUnique({
-    where: { userId_sessionKey: { userId, sessionKey } },
-    select: { viewedIndices: true },
+  const db = prisma;
+  // One retry when the connection died (see ./dbRetry). The
+  // whole read-then-write is retried as one unit, which is safe
+  // because the write is idempotent: re-recording an index that
+  // is already recorded writes the same list again, and when the
+  // write landed but its response was lost, the retry's re-read
+  // sees the index already there and returns alreadyViewed
+  // without writing at all.
+  return withDbRetry(async () => {
+    const row = await db.examSession.findUnique({
+      where: { userId_sessionKey: { userId, sessionKey } },
+      select: { viewedIndices: true },
+    });
+    if (!row) return null;
+    const viewed = parseViewedIndices(row.viewedIndices);
+    const decision = checkViewBudget(viewed, index);
+    if (!decision.allowed || decision.alreadyViewed) return decision;
+    await db.examSession.update({
+      where: { userId_sessionKey: { userId, sessionKey } },
+      data: { viewedIndices: addViewedIndex(viewed, index) },
+    });
+    return decision;
   });
-  if (!row) return null;
-  const viewed = parseViewedIndices(row.viewedIndices);
-  const decision = checkViewBudget(viewed, index);
-  if (!decision.allowed || decision.alreadyViewed) return decision;
-  await prisma.examSession.update({
-    where: { userId_sessionKey: { userId, sessionKey } },
-    data: { viewedIndices: addViewedIndex(viewed, index) },
-  });
-  return decision;
 }
 
 /** The pinned exam, as the server holds it. */
@@ -272,9 +283,15 @@ export async function getExamPin(
   now = new Date(),
 ): Promise<ExamPin | null> {
   if (!prisma) return null;
-  const row = await prisma.examSession.findUnique({
-    where: { userId_sessionKey: { userId, sessionKey } },
-  });
+  const db = prisma;
+  // One retry when the connection died (see ./dbRetry): the pin
+  // read is the first database call of every question fetch, so
+  // it is the one a flaky free-tier connection most often kills.
+  const row = await withDbRetry(() =>
+    db.examSession.findUnique({
+      where: { userId_sessionKey: { userId, sessionKey } },
+    }),
+  );
   if (!row) return null;
   return pinFromRow(row, now);
 }

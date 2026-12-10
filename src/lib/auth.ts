@@ -18,6 +18,7 @@ import type { User } from "@prisma/client";
 import { cache } from "react";
 import { cookies } from "next/headers";
 import { prisma } from "./prisma";
+import { withDbRetry } from "./dbRetry";
 
 const scrypt = promisify(scryptCb);
 
@@ -157,13 +158,16 @@ export type SessionUser = {
  */
 export const getCurrentUser = cache(async (): Promise<SessionUser | null> => {
   if (!prisma) return null;
+  const db = prisma;
   const store = await cookies();
   const token = store.get(SESSION_COOKIE)?.value;
   if (!token) return null;
-  const session = await prisma.session.findUnique({
-    where: { tokenHash: hashSessionToken(token) },
-    include: { user: true },
-  });
+  const session = await withDbRetry(() =>
+    db.session.findUnique({
+      where: { tokenHash: hashSessionToken(token) },
+      include: { user: true },
+    }),
+  );
   if (!session || session.expiresAt <= new Date()) return null;
   return {
     id: session.user.id,
