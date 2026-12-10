@@ -1,0 +1,706 @@
+{
+ "paper": "WAEC Computer Studies 2025 Objective",
+ "subject": "Computer Studies",
+ "subjectSlug": "computer-studies",
+ "year": 2025,
+ "type": "objective",
+ "diet": "single-paper-per-year (one paper per year; May/June and GCE not split)",
+ "source": "9japastquestions.com/questions/waec/computer-studies/2025-objective (questions 1-50) \u2014 collected free with no account, verified and fixed 2026-12-10",
+ "collected": "2026-12-10",
+ "collectedBy": "9japastquestions.com (no account, free)",
+ "totalQuestions": 50,
+ "collectedSoFar": 50,
+ "optionsObserved": 4,
+ "purpose": "bank",
+ "note": "Full 50/50 questions collected \u2014 no shortfall. Primary source 9japastquestions.com (questions/waec/computer-studies/2025-objective/1-50, free, no account), cross-checked stem-by-stem against qandahelp.com/waec-ssce-internal/computer-studies/2025 (all 50 stems present; 42 identical, 8 differ only in minor wording such as \"a\" vs \"the\") and against nwantas.com (Q1-Q15 stems match) and PrepPlug sample Q1-Q3. CONFLICT (same pattern as Economics/Commerce 2025): ExamPadi carries a DIFFERENT Computer Studies 2025 set (Q1 \"Which of the following software can be used for graphic production?\"); the two sets were NOT merged \u2014 the adopted set is the one on which 9japastquestions, qandahelp and nwantas agree, and the ExamPadi set is presumably the GCE paper. examoga.com/waec/computer-studies returns 404 and the examoga WAEC listing shows no Computer Studies link; dantopsacademy.com.ng/questions/waec/ returns 406 and holds no Computer Studies paper; no Myschool crosscheck file exists for Computer Studies 2025. All 50 questions have 4 options (A-D), as in the other adopted 2025 papers. Fixes: Q3 (stem \"B & F\" -> \"B8F\"), Q34 (answer A -> D, Table, solution rewritten). Two questions remain flagged and are excluded from the served set: Q8 (options B and C identical) and Q30 (two defensible answers, A and D). Usable: 50 collected; 2 flagged, so 48 served. Figures: Q10-Q12 share one image (Figures 1 and 2 \u2014 AND gate and NOT gate, verified by viewing); Q35 is the Excel Wrap Text icon; Q36 is the CorelDraw Pick (arrow) tool \u2014 all five downloaded as WebP and verified with `file`.",
+ "questions": [
+  {
+   "correct": "D",
+   "id": "waec-csc-2025-001",
+   "number": 1,
+   "options": {
+    "A": "A collection of static hardware components",
+    "B": "A digital means of solving problems",
+    "C": "A method of computerization",
+    "D": "A set of objects connected to form a whole unit"
+   },
+   "solution": "A system is broadly defined as a set of connected objects forming a whole unit.",
+   "stem": "A system is described as a:"
+  },
+  {
+   "correct": "C",
+   "id": "waec-csc-2025-002",
+   "number": 2,
+   "options": {
+    "A": "Calculation",
+    "B": "Conversion",
+    "C": "Observation",
+    "D": "Transmission"
+   },
+   "solution": "Observation is a direct method of obtaining data by watching or monitoring events. Others include surveys, questionnaires, and interviews.",
+   "stem": "One method of obtaining data is through:"
+  },
+  {
+   "correct": "C",
+   "id": "waec-csc-2025-003",
+   "number": 3,
+   "options": {
+    "A": "Binary system",
+    "B": "Decimal system",
+    "C": "Hexadecimal system",
+    "D": "Octal system"
+   },
+   "solution": "Hexadecimal (base-16) uses digits 0-9 and letters A-F to represent values; A to F represent 10 to 15.",
+   "stem": "The number B8F is written in:",
+   "note": "FIXED 2026-12-10: source renders the stem as \"The number B & F is written in\" (the \"8\" mangled to \"&\"); nwantas.com lists the same question as \"The number B8F is written in\", and B8F is a hexadecimal number, so the stem was corrected to B8F."
+  },
+  {
+   "correct": "B",
+   "id": "waec-csc-2025-004",
+   "number": 4,
+   "options": {
+    "A": "A laptop can be connected directly to the Internet through WiFi but a desktop can only be connected through Ethernet",
+    "B": "A laptop contains a high capacity battery that powers it for an extensive period while a desktop mainly uses UPS for alternative power source",
+    "C": "A desktop does not support the use of a mouse",
+    "D": "A laptop uses only serial ports for connections while a desktop uses only parallel ports for all connections"
+   },
+   "solution": "A laptop contains a high-capacity battery for extended use, while a desktop mainly relies on a UPS as an alternative power source.",
+   "stem": "One difference between a desktop computer and a laptop computer is that:"
+  },
+  {
+   "correct": "D",
+   "id": "waec-csc-2025-005",
+   "number": 5,
+   "options": {
+    "A": "Jacquard's Loom",
+    "B": "Pascaline",
+    "C": "Slide Rule",
+    "D": "Stepped Reckoner"
+   },
+   "solution": "The Stepped Reckoner (invented by Wilhelm Leibniz) was a mechanical calculator that could perform all four arithmetic operations, including multiplication by repeated addition.",
+   "stem": "A mechanical device that allows the operation of multiplication through repeated addition is the:"
+  },
+  {
+   "correct": "B",
+   "id": "waec-csc-2025-006",
+   "number": 6,
+   "options": {
+    "A": "I and II only",
+    "B": "I and III only",
+    "C": "II and III only",
+    "D": "I, II and III"
+   },
+   "solution": "Statement I is correct (resetting corrects overflow). Statement II is wrong (slide rules cannot directly perform addition/subtraction). Statement III is correct (the slide rule's principle is based on logarithms).",
+   "stem": "Which of the following statements about the Slide Rule are true?\nI. Multiplication that goes off the slide can be corrected by resetting the slide.\nII. Operations of addition can be carried out by directly adding two or more numbers together on the slide.\nIII. Logarithm is used to transform the operations of multiplication and division to addition and subtraction."
+  },
+  {
+   "correct": "D",
+   "id": "waec-csc-2025-007",
+   "number": 7,
+   "options": {
+    "A": "High processing speed",
+    "B": "Number of users connected at once",
+    "C": "Physical size",
+    "D": "Small memory capacity"
+   },
+   "solution": "Supercomputers are designed for extreme computational power and have high processing speed, can handle many users at once, large physical size, and LARGE memory capacity \u2014 not small.",
+   "stem": "The following features distinguish a supercomputer from other types of computer EXCEPT:"
+  },
+  {
+   "correct": "B",
+   "id": "waec-csc-2025-008",
+   "number": 8,
+   "options": {
+    "A": "I, II and III only",
+    "B": "I, II and IV only",
+    "C": "I, II and IV only",
+    "D": "I, II, III and IV"
+   },
+   "solution": "I and II are true (buttons select objects; device moves the on-screen pointer). III is false \u2014 it is reversed (older devices used a mechanical ball, newer ones use optical/laser technology). IV is true (most pointing devices are moved across a flat surface).",
+   "stem": "Which of the following statements are true about pointing devices?\nI. Device has buttons used to select objects.\nII. Device moves an onscreen pointer to allow the user select objects.\nIII. Older types of the device used a laser, an optical technology that tracks movements with light while newer types of the device use a ball only.\nIV. User slides the device along a flat surface to move the pointer around the screen.",
+   "flag": "DUPLICATE OPTIONS \u2014 the source lists option B and option C identically as \"I, II and IV only\"; the source marks B correct, but with two identical options the question is defective as served. The true option C cannot be recovered from any second source, so the question is flagged pending the user\u2019s call."
+  },
+  {
+   "correct": "C",
+   "id": "waec-csc-2025-009",
+   "number": 9,
+   "options": {
+    "A": "AND gate",
+    "B": "EX-NOR gate",
+    "C": "EX-OR gate",
+    "D": "NOR gate"
+   },
+   "solution": "A non-equivalent gate produces an output of 1 when its inputs are different. The EX-OR (XOR) gate exhibits this behaviour: output is 1 if inputs are (0,1) or (1,0), but 0 if both inputs are the same.",
+   "stem": "Which of the following logic devices is a non-equivalent gate?"
+  },
+  {
+   "correct": "C",
+   "id": "waec-csc-2025-010",
+   "number": 10,
+   "options": {
+    "A": "1110",
+    "B": "1000",
+    "C": "0001",
+    "D": "0111"
+   },
+   "solution": "Figure 1 is an AND gate. Z = X AND Y = 0011 AND 0101 = 0001 (bit-by-bit AND of the two 4-bit values).",
+   "stem": "Use the logic devices in Figures 1 and 2 to answer this question. The input variables X and Y have values of 0011 and 0101 respectively. Compute the value of the output Z in Figure 1 using the values of X and Y given.",
+   "image": "/images/waec/computer-studies/2025/waec-2025-csc-obj-10.webp"
+  },
+  {
+   "correct": "B",
+   "id": "waec-csc-2025-011",
+   "number": 11,
+   "options": {
+    "A": "1001",
+    "B": "0100",
+    "C": "1101",
+    "D": "1110"
+   },
+   "solution": "Figure 2 is a NOT gate. X = 0011 after passing through the NOT gate becomes 1100. Then Z = X AND Y = 1100 AND 0101 = 0100.",
+   "stem": "If the input variable X in Figure 1 is passed through the device in Figure 2 before going into the logic gate in Figure 1, what will be the output Z?",
+   "image": "/images/waec/computer-studies/2025/waec-2025-csc-obj-11.webp"
+  },
+  {
+   "correct": "C",
+   "id": "waec-csc-2025-012",
+   "number": 12,
+   "options": {
+    "A": "11010",
+    "B": "0100",
+    "C": "0010",
+    "D": "0001"
+   },
+   "solution": "Y = 0101 passing through a NOT gate becomes 1010. Then Z = X AND Y = 0011 AND 1010 = 0010.",
+   "stem": "If the input variable Y in Figure 1 is passed through the device in Figure 2 before going into the logic gate in Figure 1, compute the output at Z.",
+   "image": "/images/waec/computer-studies/2025/waec-2025-csc-obj-12.webp"
+  },
+  {
+   "correct": "A",
+   "id": "waec-csc-2025-013",
+   "number": 13,
+   "options": {
+    "A": "1 TB",
+    "B": "100 GB",
+    "C": "500 MB",
+    "D": "960 KB"
+   },
+   "solution": "1 TB = 1024 GB = 1,048,576 MB, which is far larger than 100 GB, 500 MB, or 960 KB.",
+   "stem": "Which of the following memory capacities is the largest?"
+  },
+  {
+   "correct": "C",
+   "id": "waec-csc-2025-014",
+   "number": 14,
+   "options": {
+    "A": "The output of an AND gate is low if both inputs are high",
+    "B": "The output of an AND gate is high if either of the inputs is low",
+    "C": "The output of a NOT gate is high if the input is low",
+    "D": "The output of an OR gate is low if both inputs are high"
+   },
+   "solution": "A NOT gate inverts its input \u2014 if the input is low (0), the output is high (1).",
+   "stem": "Which one of the following statements is true about logic gates?"
+  },
+  {
+   "correct": "D",
+   "id": "waec-csc-2025-015",
+   "number": 15,
+   "options": {
+    "A": "Assembler",
+    "B": "Byte",
+    "C": "Pseudocode",
+    "D": "Software"
+   },
+   "solution": "Software is a set of instructions written in the language of the computer to solve the user's problem.",
+   "stem": "A set of instructions written in the language of the computer to solve a user's problem is called:"
+  },
+  {
+   "correct": "C",
+   "id": "waec-csc-2025-016",
+   "number": 16,
+   "options": {
+    "A": "Device drivers",
+    "B": "Embedded system",
+    "C": "Operating system",
+    "D": "Peripheral devices"
+   },
+   "solution": "The operating system (OS) is the major software that manages computer hardware and software; one of its key functions is loading and starting application programs.",
+   "stem": "In computer operation, the loading and starting of application programs is carried out by the:"
+  },
+  {
+   "correct": "C",
+   "id": "waec-csc-2025-017",
+   "number": 17,
+   "options": {
+    "A": "Checking the effect of viruses on the computer",
+    "B": "Creating tasks for computer programmers",
+    "C": "Making the most efficient use of the computer hardware",
+    "D": "Teaching new skills to computer users through videos"
+   },
+   "solution": "The operating system is responsible for making the most efficient use of the computer hardware.",
+   "stem": "The operating system is responsible for:"
+  },
+  {
+   "correct": "C",
+   "id": "waec-csc-2025-018",
+   "number": 18,
+   "options": {
+    "A": "Converts source code to object code",
+    "B": "Enables hardware to communicate with the computer",
+    "C": "Helps to clean disk space and manages installation of applications",
+    "D": "Helps to improve the functionality of hardware devices"
+   },
+   "solution": "Utility software is system software designed to help manage, maintain, and optimize computer resources, such as disk cleanup and managing application installations.",
+   "stem": "Which one of the following statements explains the function of utility software?"
+  },
+  {
+   "correct": "A",
+   "id": "waec-csc-2025-019",
+   "number": 19,
+   "options": {
+    "A": "Algorithm",
+    "B": "Flowchart",
+    "C": "Interpretation",
+    "D": "Programming"
+   },
+   "solution": "An algorithm is the clear and precise step-by-step procedure of solving a particular problem.",
+   "stem": "The clear and precise step-by-step procedure of solving a particular problem is called:"
+  },
+  {
+   "correct": "B",
+   "id": "waec-csc-2025-020",
+   "number": 20,
+   "options": {
+    "A": "Code converter",
+    "B": "Language translator",
+    "C": "Operating system",
+    "D": "Utility software"
+   },
+   "solution": "A translator is a software that converts source code (written by a programmer in a high-level language) into equivalent machine code/object code.",
+   "stem": "A program written in source code can be converted to object code by a/an:"
+  },
+  {
+   "correct": "B",
+   "id": "waec-csc-2025-021",
+   "number": 21,
+   "options": {
+    "A": "Compilation",
+    "B": "Debugging",
+    "C": "Execution",
+    "D": "Normalization"
+   },
+   "solution": "Debugging is the process of searching for errors and eliminating them in a computer program.",
+   "stem": "The process of searching for errors and eliminating them in a computer program is called:"
+  },
+  {
+   "correct": "C",
+   "id": "waec-csc-2025-022",
+   "number": 22,
+   "options": {
+    "A": "Assign variable names before the execution of the current program",
+    "B": "Create memory locations for all the variables that will be declared in the current program",
+    "C": "Erase previously printed output on the screen before the output of the current program",
+    "D": "Indicate that the current program is command based"
+   },
+   "solution": "The CLS command simply clears (erases) previously printed output on the screen before the output of the current program.",
+   "stem": "The main function of the statement in line 20 (CLS) in the given QBASIC program is to:"
+  },
+  {
+   "correct": "D",
+   "id": "waec-csc-2025-023",
+   "number": 23,
+   "options": {
+    "A": "All symbols of a flowchart are connected with a Terminal Box",
+    "B": "All flowchart process symbols are connected with an on-page connector to show the flow of operation",
+    "C": "All flowcharts start with a Start Box and end with a Decision Box",
+    "D": "The flow of control must always enter an object from top to bottom"
+   },
+   "solution": "A, B and C are false. The correct rule is that flow of control must always enter an object from top to bottom (symbols are connected by flow-lines, off/on-page connectors are only used when needed, and flowcharts start with a START box and end with an END box).",
+   "stem": "Which one of the following statements is correct about the rules of flowcharting?"
+  },
+  {
+   "correct": "A",
+   "id": "waec-csc-2025-024",
+   "number": 24,
+   "options": {
+    "A": "High level languages are less memory efficient while low level languages are more memory efficient",
+    "B": "High level languages will not need a translator but low level languages will",
+    "C": "Low level languages are slower while high level languages are faster",
+    "D": "Low level languages are interpreted while high level languages are assembled"
+   },
+   "solution": "High-level languages are slower and less memory-efficient than low-level languages, though they are easier to understand, write, and are less cumbersome/complex.",
+   "stem": "The major difference between low level programming languages and high level programming languages is that:"
+  },
+  {
+   "correct": "A",
+   "id": "waec-csc-2025-025",
+   "number": 25,
+   "options": {
+    "A": "Avoid the need for a full native compiler for every new machine that will run the source code",
+    "B": "Change the analysis portion for different programs",
+    "C": "Prevent modification of the program source code by unauthorized persons",
+    "D": "Prevent the synthesis part of the compiler from changing for any target machine"
+   },
+   "solution": "Intermediate codes during translation allow for platform independence, avoiding the need for a full native compiler for every new machine that will run the source code.",
+   "stem": "In computer programming, source codes are usually translated to intermediate codes in order to:"
+  },
+  {
+   "correct": "C",
+   "id": "waec-csc-2025-026",
+   "number": 26,
+   "options": {
+    "A": "Connectivity",
+    "B": "Ethics",
+    "C": "Protocol",
+    "D": "Topology"
+   },
+   "solution": "A protocol is the set of rules that governs how communication takes place over a network, e.g. TCP/IP, HTTP, FTP.",
+   "stem": "The set of rules by which communication takes place over a network is called:"
+  },
+  {
+   "correct": "C",
+   "id": "waec-csc-2025-027",
+   "number": 27,
+   "options": {
+    "A": "Token and Mesh",
+    "B": "Star and Token",
+    "C": "Ring and Bus",
+    "D": "Bus and Node"
+   },
+   "solution": "Ring and Bus are both types of network topology describing how devices are connected (others include Star and Mesh). Nodes are the devices connected in a network, and Token is a method of access control used in topologies.",
+   "stem": "Which one of the following pairs contains types of network topology?"
+  },
+  {
+   "correct": "D",
+   "id": "waec-csc-2025-028",
+   "number": 28,
+   "options": {
+    "A": "The cost of equipment is low",
+    "B": "The equipment does not require close supervision",
+    "C": "Pollution is reduced",
+    "D": "Products follow consistent standards"
+   },
+   "solution": "CAM uses software to control machine tools in the manufacturing of workpieces, ensuring that products follow consistent standards.",
+   "stem": "An advantage of using Computer Aided Manufacturing (CAM) in the car manufacturing industry is that:"
+  },
+  {
+   "correct": "A",
+   "id": "waec-csc-2025-029",
+   "number": 29,
+   "options": {
+    "A": "Interconnect devices on the Internet",
+    "B": "Retrieve email from a mail server",
+    "C": "Transfer files from a server to a client",
+    "D": "Send email from one user to another"
+   },
+   "solution": "TCP/IP is a protocol that guides the transfer and interconnection of devices on the Internet.",
+   "stem": "The Transmission Control Protocol/Internet Protocol (TCP/IP) is used to:"
+  },
+  {
+   "correct": "A",
+   "id": "waec-csc-2025-030",
+   "number": 30,
+   "options": {
+    "A": "Intranetworking is more secure compared to internetworking",
+    "B": "Intranetworking has unlimited coverage compared to internetworking",
+    "C": "Internetworking is publicly owned while intranetworking is privately owned",
+    "D": "Internetworking can be accessed by everyone while intranetworking is accessible only to the staff of an organization"
+   },
+   "solution": "Intranetworking involves an intranet (a private network accessible only to an organization's staff), hence it is more secure than internetworking.",
+   "stem": "One difference between intranetworking and internetworking is that:",
+   "flag": "TWO DEFENSIBLE ANSWERS \u2014 A (\"Intranetworking is more secure compared to internetworking\") and D (\"Internetworking can be accessed by everyone while intranetworking is accessible only to the staff of an organization\") are both true differences between an intranet and the internet. The source marks A; flagged rather than silently keeping a key with a second correct option."
+  },
+  {
+   "correct": "B",
+   "id": "waec-csc-2025-031",
+   "number": 31,
+   "options": {
+    "A": "It is a browser which stores email messages",
+    "B": "It is a program which enables users to send and receive email",
+    "C": "It is a person using email services to serve the public",
+    "D": "It is a computer which provides email services to users"
+   },
+   "solution": "An email client is a program that enables users to send and receive email, e.g. Outlook, Thunderbird.",
+   "stem": "Which one of the following statements is true about an email client?"
+  },
+  {
+   "correct": "A",
+   "id": "waec-csc-2025-032",
+   "number": 32,
+   "options": {
+    "A": "Key field",
+    "B": "Attribute",
+    "C": "Entity relationship",
+    "D": "Object identifier"
+   },
+   "solution": "A record in a database can be identified using a key field (a unique identifier for each record in a table).",
+   "stem": "A record in a database can be identified using a/an:"
+  },
+  {
+   "correct": "D",
+   "id": "waec-csc-2025-033",
+   "number": 33,
+   "options": {
+    "A": "Microsoft Word",
+    "B": "Microsoft Publisher",
+    "C": "Microsoft PowerPoint",
+    "D": "Microsoft Excel"
+   },
+   "solution": "Microsoft Excel is a spreadsheet program mostly used for financial calculations, data analysis, budgeting, and record keeping \u2014 very suitable for preparing staff payment.",
+   "stem": "Which one of the following software can be used by a company accountant to prepare staff payment?"
+  },
+  {
+   "correct": "D",
+   "id": "waec-csc-2025-034",
+   "number": 34,
+   "options": {
+    "A": "Form",
+    "B": "Macro",
+    "C": "Report",
+    "D": "Table"
+   },
+   "solution": "In MS Access, Tables are the foundation objects: a table must exist before any query, form, report or macro can be built on it, so the Table is the first object created. A Form is built on top of a table or query and cannot precede it.",
+   "stem": "In MS Access, the first object to be created which will enable the user to create or use other objects is a:",
+   "note": "FIXED 2026-12-10: source marks A (Form) with the hedge \"according to the source material, a Form must be created first\"; that is wrong \u2014 in MS Access tables are created first and all other objects depend on them. Answer changed A -> D (Table) and the solution was rewritten."
+  },
+  {
+   "correct": "D",
+   "id": "waec-csc-2025-035",
+   "number": 35,
+   "options": {
+    "A": "Change the row height or column width",
+    "B": "Continue a series or pattern into neighbouring cells in any direction",
+    "C": "Remove the selection and put it on the clipboard so that it can be pasted elsewhere",
+    "D": "Wrap extra-long text into multiple lines to allow a user view all of it"
+   },
+   "solution": "The icon shown is the 'Wrap Text' command in Microsoft Excel \u2014 it ensures text that is too long for the default cell width automatically adjusts and displays on multiple lines within the same cell.",
+   "stem": "The Microsoft Excel menu bar icon shown in Figure 3 represents a command used to:",
+   "image": "/images/waec/computer-studies/2025/waec-2025-csc-obj-35.webp"
+  },
+  {
+   "correct": "A",
+   "id": "waec-csc-2025-036",
+   "number": 36,
+   "options": {
+    "A": "Select and transform objects",
+    "B": "Edit the shape of objects",
+    "C": "Draw lines and curves",
+    "D": "Change the magnification level in the drawing window"
+   },
+   "solution": "This object is a selection tool (Pick tool) in CorelDraw used to select and transform objects.",
+   "stem": "The CorelDraw Toolbox object shown in Figure 4 is used to:",
+   "image": "/images/waec/computer-studies/2025/waec-2025-csc-obj-36.webp"
+  },
+  {
+   "correct": "D",
+   "id": "waec-csc-2025-037",
+   "number": 37,
+   "options": {
+    "A": "Only the texts of all slides are shown",
+    "B": "Preview presentation takes place",
+    "C": "Slide thumbnail versions appear on the screen",
+    "D": "Thumbnail versions of all slides are arranged for easy arrangement and organization"
+   },
+   "solution": "Slide Sorter View is used to show small preview thumbnails of all slides for easy arrangement and organization.",
+   "stem": "Which one of the following statements is true about the Slide Sorter View in Microsoft PowerPoint?"
+  },
+  {
+   "correct": "D",
+   "id": "waec-csc-2025-038",
+   "number": 38,
+   "options": {
+    "A": "I, II, III, IV",
+    "B": "II, III, I, IV",
+    "C": "I, II, IV, III",
+    "D": "III, I, II, IV"
+   },
+   "solution": "Correct order: click CREATE > Query Design (III), choose the tables (I), choose the fields/adjust criteria (II), then click RUN/switch to Data Sheet View (IV).",
+   "stem": "Arrange the following steps in the correct order of creating queries in Microsoft Access:\nI. Choose the tables to include in the query.\nII. Choose the fields to include and adjust the criteria.\nIII. Click the CREATE > Query Design button on the ribbon.\nIV. Click the RUN button/switch to Data Sheet View."
+  },
+  {
+   "correct": "C",
+   "id": "waec-csc-2025-039",
+   "number": 39,
+   "options": {
+    "A": "Taskbar",
+    "B": "Toolbar",
+    "C": "Icon",
+    "D": "Image"
+   },
+   "solution": "An icon is a small picture or object that represents a file, program, webpage, or comment in windows.",
+   "stem": "A small picture or object that represents a file, program, webpage or comment in windows is called a/an:"
+  },
+  {
+   "correct": "D",
+   "id": "waec-csc-2025-040",
+   "number": 40,
+   "options": {
+    "A": "Visual user interface and command driven interface",
+    "B": "Soft user interface and graphical user interface",
+    "C": "Graphical user interface and visual user interface",
+    "D": "Graphical user interface and command line interface"
+   },
+   "solution": "The two main types of user interface (UI) are Graphical User Interface (GUI) and Command Line Interface (CLI).",
+   "stem": "The two main types of user interface are:"
+  },
+  {
+   "correct": "A",
+   "id": "waec-csc-2025-041",
+   "number": 41,
+   "options": {
+    "A": "Date, hardware status and system configuration",
+    "B": "Date, time and system configuration",
+    "C": "Date, time, data file and hardware status",
+    "D": "Date, time, hardware status and text file"
+   },
+   "solution": "The BIOS (Basic Input/Output System) needs to know the system's basic settings, hardware status, and date/time to start correctly.",
+   "stem": "To initiate the startup process, the BIOS requires:"
+  },
+  {
+   "correct": "B",
+   "id": "waec-csc-2025-042",
+   "number": 42,
+   "options": {
+    "A": "A defective monitor",
+    "B": "A disconnected VGA cable",
+    "C": "Low memory",
+    "D": "Power failure"
+   },
+   "solution": "'No input signal' mostly means the cable connecting the computer to the monitor is disconnected or faulty.",
+   "stem": "A desktop computer is switched on and the monitor displays an error message which reads: 'No input signal'. The likely cause of this error is:"
+  },
+  {
+   "correct": "D",
+   "id": "waec-csc-2025-043",
+   "number": 43,
+   "options": {
+    "A": "Nibbles and bytes",
+    "B": "Strings and integers",
+    "C": "Words and numbers",
+    "D": "Zone bits and numerical bits"
+   },
+   "solution": "EBCDIC (Extended Binary Coded Decimal Interchange Code) uses zone bits and numerical bits to represent characters.",
+   "stem": "The parts of the EBCDIC are:"
+  },
+  {
+   "correct": "B",
+   "id": "waec-csc-2025-044",
+   "number": 44,
+   "options": {
+    "A": "25",
+    "B": "37",
+    "C": "45",
+    "D": "211"
+   },
+   "solution": "Denary is another name for base 10. 100101\u2082 = (1\u00d72\u2075)+(0\u00d72\u2074)+(0\u00d72\u00b3)+(1\u00d72\u00b2)+(0\u00d72\u00b9)+(1\u00d72\u2070) = 32+0+0+4+0+1 = 37.",
+   "stem": "The binary number 100101 can be written in denary as:"
+  },
+  {
+   "correct": "B",
+   "id": "waec-csc-2025-045",
+   "number": 45,
+   "options": {
+    "A": "018",
+    "B": "106",
+    "C": "601",
+    "D": "810"
+   },
+   "solution": "70\u2081\u2080 \u00f7 8 = 8 remainder 6; 8 \u00f7 8 = 1 remainder 0; 1 \u00f7 8 = 0 remainder 1. Reading remainders bottom-up gives 106\u2088.",
+   "stem": "Convert 70 from base ten to octal."
+  },
+  {
+   "correct": "C",
+   "id": "waec-csc-2025-046",
+   "number": 46,
+   "options": {
+    "A": "Updating files in the main storage area",
+    "B": "Storing an extra copy of files in the main memory of the computer",
+    "C": "Storing an extra copy of files in an external storage location",
+    "D": "Storing an extra copy of files on the computer's main storage area"
+   },
+   "solution": "Backing up computer files involves storing an extra copy of files in an external storage location for recovery purposes.",
+   "stem": "Backing up of computer files is the process of:"
+  },
+  {
+   "correct": "A",
+   "id": "waec-csc-2025-047",
+   "number": 47,
+   "options": {
+    "A": "Data \u2192 Field \u2192 Record \u2192 File",
+    "B": "Record \u2192 Data \u2192 File \u2192 Field",
+    "C": "Field \u2192 Record \u2192 Data \u2192 File",
+    "D": "File \u2192 Record \u2192 Data \u2192 Field"
+   },
+   "solution": "The correct ascending order is Data \u2192 Field \u2192 Record \u2192 File: a field is made up of data, a record is a collection of related fields, and a file is a collection of related records.",
+   "stem": "The file structure is represented systematically in ascending order as:"
+  },
+  {
+   "correct": "C",
+   "id": "waec-csc-2025-048",
+   "number": 48,
+   "options": {
+    "A": "I and II only",
+    "B": "I and III only",
+    "C": "II and III only",
+    "D": "I, II and III"
+   },
+   "solution": "Data backup is mainly for the need for future reference and protection against data loss. Need for duplication is not usually a goal of backup.",
+   "stem": "Which of the following statements supports the goals of data backup?\nI. Need for duplication.\nII. Need for future reference.\nIII. Protection against data loss."
+  },
+  {
+   "correct": "A",
+   "id": "waec-csc-2025-049",
+   "number": 49,
+   "options": {
+    "A": "Hacking",
+    "B": "Phishing",
+    "C": "Piracy",
+    "D": "Spamming"
+   },
+   "solution": "Hacking is the unauthorized use of computer and network resources. Phishing involves tricking users for credentials; piracy is unauthorized copying/distribution of software or media; spamming is unsolicited messaging.",
+   "stem": "The unauthorized use of computer and network resources is known as:"
+  },
+  {
+   "correct": "B",
+   "id": "waec-csc-2025-050",
+   "number": 50,
+   "options": {
+    "A": "Phishing",
+    "B": "Security breach",
+    "C": "Spamming",
+    "D": "Virus infection"
+   },
+   "solution": "A security breach is a likely consequence of poor implementation of network or lack of ICT policies.",
+   "stem": "Poor implementation of network or lack of ICT policies may result in:"
+  }
+ ],
+ "qualityFlags": {
+  "fixed": [
+   "waec-csc-2025-003",
+   "waec-csc-2025-034"
+  ],
+  "flagged": [
+   "waec-csc-2025-008",
+   "waec-csc-2025-030"
+  ],
+  "notes": [
+   "Q22 stem refers to \"the given QBASIC program\" (line 20) but the source does not reproduce the program listing; the question is still answerable because CLS has only one function (clear the screen), so it was kept, not flagged.",
+   "Q12 option A is \"11010\" (five bits) while the other options are four bits; left as the source gives it \u2014 it is a distractor and does not affect the key.",
+   "Solutions had a \"Previous question\" navigation artifact stripped from the end of each explanation; no solution content was changed except Q34 (rewritten, see its note).",
+   "Q10 stem in the adopted source is the fuller form (\"Use the logic devices in Figures 1 and 2 ... X and Y have values of 0011 and 0101 respectively\"); qandahelp/nwantas carry a shorter form of the same stem without the values. The fuller form was kept because the values are needed to answer."
+  ],
+  "diagramsSaved": [
+   "waec-2025-csc-obj-10.webp",
+   "waec-2025-csc-obj-11.webp",
+   "waec-2025-csc-obj-12.webp",
+   "waec-2025-csc-obj-35.webp",
+   "waec-2025-csc-obj-36.webp"
+  ],
+  "diagramsNotDownloaded": [],
+  "excludedNonObjective": "Theory questions not collected \u2014 objective paper only; no theory questions appeared in the fetched pages.",
+  "duplicates": [],
+  "solutionsRewritten": [
+   "waec-csc-2025-034"
+  ]
+ }
+}

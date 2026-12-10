@@ -1,0 +1,791 @@
+{
+ "paper": "WAEC Economics 2021 Objective",
+ "subject": "Economics",
+ "subjectSlug": "economics",
+ "year": 2021,
+ "type": "objective",
+ "diet": "single-paper-per-year (one paper per year; May/June and GCE not split)",
+ "source": "https://www.9japastquestions.com/questions/waec/economics/2021-objective — collected free with no account, verified and fixed 2026-12-10; cross-checked question by question against https://qandahelp.com/waec-ssce-internal/economics/2021, https://www.examoga.com/waec/economics?year=2021, https://dantopsacademy.com.ng/questions/waec/economics/2021 and the Myschool cross-check copy (papers/myschool-crosscheck/waec-eco-2021-objective.json, Myschool Q1839–Q1888)",
+ "collected": "2026-12-10",
+ "collectedBy": "9japastquestions.com (no account, free), cross-checked against qandahelp.com, examoga.com, DanTops Academy and Myschool",
+ "totalQuestions": 50,
+ "collectedSoFar": 50,
+ "optionsObserved": 4,
+ "purpose": "bank",
+ "note": "Adopted into the WAEC bank 2026-12-10 after question-by-question verification against qandahelp.com, examoga.com, DanTops Academy and the Myschool cross-check copy. Full 50/50 objective questions — no shortfall. All four stem-carrying sources carry the SAME 50-question set in the same order (no second-set conflict, unlike Economics 2025); question order follows 9japastquestions/qandahelp (= Myschool order). 9japastquestions shows FOUR options (A–D) while real WAEC papers have five; this paper is a 4-option version. Fixes (7 marked answers settled by the economics + a second source, 4 solutions rewritten, 8 text cleanups): Q10 B->C (elasticity of supply of land is zero), Q13 kept D (subsidies shift supply; the shared Myschool/DanTops key A is wrong), Q28 D->B (reclamation and irrigation), Q31 kept A (GNP $3,050; the shared key B is wrong), Q32 B->C (NNP at factor cost $2,230), Q39 C->B (tax inelastic-demand goods; option B wording restored from Myschool/qandahelp/DanTops), Q48 kept B (IMF, not IBRD); solutions rewritten for Q10, Q13, Q28, Q32, Q39; text cleanups Q4, Q15, Q16, Q19 ('$I00.'->'$100.'), Q21, Q22, Q31 ('$ 3.050'->'$3,050', '$210'->'$2,100'), Q44. No questions flagged — every dispute was settled by the second source, the subject, or the diagrams. Diagrams: Q19/Q20 cost table (fixed cost $100 at zero output; average cost $440/40 = $11 at 40 bags) and Q26/Q27 age-distribution table (working population 16–60 = 60%; dependency ratio 40:60 = 2:3), both downloaded from 9japastquestions and localised; the same figure serves each pair and the tables are also written into the stems so the questions are self-contained. Set conflict NOT merged: DanTops carries different stems for Q46 and Q48 (same topics, same keys B) and reworded stems for Q47/Q49/Q50 — recorded here, not merged; the adopted Q46–Q50 stems are the ones 9japastquestions, Myschool and qandahelp agree on. Poscholars has no 2021 Economics page (the 2022-pattern URL returns 404).",
+ "questions": [
+  {
+   "id": "waec-eco-2021-001",
+   "number": 1,
+   "myschoolQ": 1839,
+   "stem": "The study of economics is important to every society because it",
+   "options": {
+    "A": "enables individuals to satisfy all their wants",
+    "B": "helps in the utilization of scarce resources",
+    "C": "helps producers to know what to produce",
+    "D": "restores equilibrium between producers and consumers"
+   },
+   "correct": "B",
+   "solution": "Economics centrally concerns how to make the best use of limited (scarce) resources to meet unlimited wants."
+  },
+  {
+   "id": "waec-eco-2021-002",
+   "number": 2,
+   "myschoolQ": 1840,
+   "stem": "A consumer with $10 needs a dress, a pair of shoes, a handbag and jewellery costing $20, $10, $7 and $3 respectively. The opportunity cost of buying the pair of shoes is the",
+   "options": {
+    "A": "dress.",
+    "B": "jewellery.",
+    "C": "handbag and jewellery.",
+    "D": "dress and jewellery."
+   },
+   "correct": "C",
+   "solution": "With only $10, buying the shoes ($10) means forgoing the next-best alternative combination affordable with that money — the handbag and jewellery ($7+$3=$10)."
+  },
+  {
+   "id": "waec-eco-2021-003",
+   "number": 3,
+   "myschoolQ": 1841,
+   "stem": "The distinguishing function of an entrepreneur is",
+   "options": {
+    "A": "planning.",
+    "B": "control.",
+    "C": "risk-bearing.",
+    "D": "management."
+   },
+   "correct": "C",
+   "solution": "Risk-bearing is what uniquely distinguishes the entrepreneur from other factors of production/organisational roles."
+  },
+  {
+   "id": "waec-eco-2021-004",
+   "number": 4,
+   "myschoolQ": 1842,
+   "stem": "When a commodity market operates without government interference, commodities are distributed through",
+   "options": {
+    "A": "government distribution agencies.",
+    "B": "the operation of price mechanism.",
+    "C": "a central planning committee.",
+    "D": "retailers only."
+   },
+   "correct": "B",
+   "solution": "In a free market (no government interference), the price mechanism (forces of demand and supply) determines how scarce resources/goods are allocated.",
+   "note": "FIXED 2026-12-10: stem 'scarce commodities are distributed through' (9japastquestions) corrected to 'commodities are distributed through' (Myschool/qandahelp wording)."
+  },
+  {
+   "id": "waec-eco-2021-005",
+   "number": 5,
+   "myschoolQ": 1843,
+   "stem": "One way of obtaining the median of a given data is to",
+   "options": {
+    "A": "sum the value and divide by the number of items.",
+    "B": "arrange the data in ascending order and subtract each item from the mean.",
+    "C": "arrange the data in descending order, and add each item to the least.",
+    "D": "arrange the data in either ascending or descending order and find what item divides the set in two equal parts."
+   },
+   "correct": "D",
+   "solution": "The median is the middle value of a data set once it's arranged in order — the point that divides the data into two equal halves."
+  },
+  {
+   "id": "waec-eco-2021-006",
+   "number": 6,
+   "myschoolQ": 1844,
+   "stem": "An increase in rice harvest, all things being equal, may cause",
+   "options": {
+    "A": "price to increase substantially.",
+    "B": "price to fall substantially.",
+    "C": "demand to fall substantially.",
+    "D": "farmer's incomes to be more than doubled."
+   },
+   "correct": "B",
+   "solution": "A bumper harvest increases supply; with demand unchanged, the excess supply drives the price down substantially."
+  },
+  {
+   "id": "waec-eco-2021-007",
+   "number": 7,
+   "myschoolQ": 1845,
+   "stem": "The demand for wood and labour is an example of",
+   "options": {
+    "A": "effective demand.",
+    "B": "complementary demand.",
+    "C": "derived demand.",
+    "D": "competitive demand."
+   },
+   "correct": "C",
+   "solution": "Demand for labour to work the wood arises from (is derived from) the demand for the wood itself — a derived demand."
+  },
+  {
+   "id": "waec-eco-2021-008",
+   "number": 8,
+   "myschoolQ": 1846,
+   "stem": "What will be the reaction of consumers in a market if there is a fall in the price of the substitute of commodity X?",
+   "options": {
+    "A": "Price of commodity X will increase",
+    "B": "Demand for the substitute of commodity X will decrease",
+    "C": "Demand for commodity X will decrease",
+    "D": "Supply of both commodity X and its substitute will increase"
+   },
+   "correct": "C",
+   "solution": "A cheaper substitute draws consumers away from commodity X, so demand for X decreases."
+  },
+  {
+   "id": "waec-eco-2021-009",
+   "number": 9,
+   "myschoolQ": 1847,
+   "stem": "An increase in market supply is caused by the following factors except",
+   "options": {
+    "A": "improvement in innovation and technology.",
+    "B": "an increase in the price of the commodity.",
+    "C": "a reduction in cost of raw materials.",
+    "D": "a favourable weather condition."
+   },
+   "correct": "B",
+   "solution": "A price rise causes a movement along the supply curve (increase in quantity supplied), not a shift of the whole supply curve (increase in supply)."
+  },
+  {
+   "id": "waec-eco-2021-010",
+   "number": 10,
+   "myschoolQ": 1848,
+   "stem": "The coefficient of price elasticity of supply of land is usually",
+   "options": {
+    "A": "one.",
+    "B": "greater than one.",
+    "C": "zero.",
+    "D": "less than one."
+   },
+   "correct": "C",
+   "solution": "The total physical supply of land is fixed regardless of price, so the quantity supplied does not respond to price at all — supply is perfectly inelastic and the coefficient of price elasticity of supply is zero.",
+   "note": "FIXED 2026-12-10: marked answer corrected B->C (Myschool/DanTops key) — the supply of land is fixed, so its price elasticity of supply is zero (perfectly inelastic); 9japastquestions keys B 'greater than one' and its own explanation contradicts itself trying to justify it ('land supply is normally treated as fixed/inelastic... but... stated to be greater than one'). Solution rewritten."
+  },
+  {
+   "id": "waec-eco-2021-011",
+   "number": 11,
+   "myschoolQ": 1849,
+   "stem": "The price of soap rose from $10 to $20, causing a trader to increase supply from 50 to 120 boxes per week. This makes supply",
+   "options": {
+    "A": "unitary elastic.",
+    "B": "perfectly inelastic.",
+    "C": "fairly elastic.",
+    "D": "inelastic."
+   },
+   "correct": "C",
+   "solution": "Price elasticity of supply = (% change in quantity)/(% change in price) = 140%/100% = 1.4, which is greater than 1 (elastic) but not extreme — described as fairly elastic."
+  },
+  {
+   "id": "waec-eco-2021-012",
+   "number": 12,
+   "myschoolQ": 1850,
+   "stem": "A leftward shift in the supply curve for a commodity indicates",
+   "options": {
+    "A": "an increase in quantity supplied.",
+    "B": "a decrease in supply.",
+    "C": "a reduction in quantity supplied.",
+    "D": "an increase in supply."
+   },
+   "correct": "B",
+   "solution": "A shift of the entire supply curve to the left represents a decrease in supply (less is offered at every price)."
+  },
+  {
+   "id": "waec-eco-2021-013",
+   "number": 13,
+   "myschoolQ": 1851,
+   "stem": "Market supply may increase if there is an increase in the",
+   "options": {
+    "A": "price of the product.",
+    "B": "prices of factors of production.",
+    "C": "tax paid on raw materials.",
+    "D": "subsidies on raw materials."
+   },
+   "correct": "D",
+   "solution": "Subsidies on raw materials lower production costs, giving producers more funds to increase input and output — increasing supply. A higher price of the product only increases the quantity supplied (a movement along the curve), not supply itself.",
+   "note": "FIXED 2026-12-10: 9japastquestions key D kept against the Myschool/examoga/DanTops shared key A ('price of the product') — a price rise moves along the supply curve, it does not shift it; DanTops' own explanation proves D ('higher subsidies on raw materials lower costs and increase market supply') while its recorded key repeats A. Solution rewritten."
+  },
+  {
+   "id": "waec-eco-2021-014",
+   "number": 14,
+   "myschoolQ": 1852,
+   "stem": "Governments can increase farmers' incomes by",
+   "options": {
+    "A": "fixing maximum prices.",
+    "B": "fixing minimum prices.",
+    "C": "encouraging them to produce surplus output.",
+    "D": "increasing taxes on inputs."
+   },
+   "correct": "B",
+   "solution": "Setting a minimum (support) price above the market price allows farmers to sell at a guaranteed higher price, raising their income."
+  },
+  {
+   "id": "waec-eco-2021-015",
+   "number": 15,
+   "myschoolQ": 1853,
+   "stem": "When market supply increases, the equilibrium price",
+   "options": {
+    "A": "rises and quantity falls.",
+    "B": "falls and quantity rises.",
+    "C": "rises and quantity rises.",
+    "D": "falls and quantity falls."
+   },
+   "correct": "B",
+   "solution": "An increase in supply shifts the supply curve right, resulting in a lower equilibrium price and a higher equilibrium quantity.",
+   "note": "FIXED 2026-12-10: options C/D completed from 9japastquestions ('rises and quantity rises' / 'falls and quantity falls') — Myschool/examoga truncate them as 'And quantity increase' / 'And quantity fall.'"
+  },
+  {
+   "id": "waec-eco-2021-016",
+   "number": 16,
+   "myschoolQ": 1854,
+   "stem": "The supply of mangoes is represented as P=0.3Q, where P is the price and Q is the quantity. What is P when Q is 50?",
+   "options": {
+    "A": "$1.50",
+    "B": "$15.00",
+    "C": "$150.00",
+    "D": "$166.67"
+   },
+   "correct": "B",
+   "solution": "Substituting Q=50: P = 0.3×50 = 15.",
+   "note": "FIXED 2026-12-10: option C '$150.03' (Myschool) corrected to '$150.00' (9japastquestions) — a transcription slip; the value follows from 0.3×500."
+  },
+  {
+   "id": "waec-eco-2021-017",
+   "number": 17,
+   "myschoolQ": 1855,
+   "stem": "The output of an extra unit of an input is referred to as",
+   "options": {
+    "A": "output of the input.",
+    "B": "marginal product of the input.",
+    "C": "average product of the input.",
+    "D": "utility of the input employed."
+   },
+   "correct": "B",
+   "solution": "The additional output produced by using one more unit of an input is, by definition, the marginal product of that input."
+  },
+  {
+   "id": "waec-eco-2021-018",
+   "number": 18,
+   "myschoolQ": 1856,
+   "stem": "The law of diminishing returns is applicable to the",
+   "options": {
+    "A": "fixed inputs of production",
+    "B": "variable factors of production",
+    "C": "plants and machinery of a firm",
+    "D": "equipment and other capital"
+   },
+   "correct": "B",
+   "solution": "The law of diminishing returns describes how output changes as more units of a variable input are added to a fixed input — it applies specifically to the variable factors."
+  },
+  {
+   "id": "waec-eco-2021-019",
+   "number": 19,
+   "myschoolQ": 1857,
+   "stem": "A firm incurred the following costs of production. Use the information in the table to answer questions 19 and 20. Output (bags of rice): 0, 10, 20, 30, 40, 50, 60; Total Cost ($): 100, 200, 300, 380, 440, 520, 600. The fixed cost of production is",
+   "options": {
+    "A": "$100.",
+    "B": "$200.",
+    "C": "$300.",
+    "D": "$600."
+   },
+   "correct": "A",
+   "solution": "Fixed cost is the cost incurred even at zero output — from the table, total cost is $100 when output is 0 bags, so the fixed cost is $100.",
+   "image": "/images/waec/economics/2021/waec-2021-eco-obj-19.webp",
+   "hasDiagram": true,
+   "diagramNote": "Cost table: Output (bags of rice) 0, 10, 20, 30, 40, 50, 60; Total Cost ($) 100, 200, 300, 380, 440, 520, 600; figure saved locally and shared with Q20.",
+   "note": "Diagram verified 2026-12-10: the figure shows the cost table (Output 0/10/20/30/40/50/60 bags; Total Cost $100/200/300/380/440/520/600); total cost at zero output is $100, so the fixed cost is $100. The same figure serves Q20. FIXED 2026-12-10: option A '$I00.' (Myschool, capital I) corrected to '$100.' (9japastquestions); stem completed with the table in text (Myschool wording) so the question is self-contained."
+  },
+  {
+   "id": "waec-eco-2021-020",
+   "number": 20,
+   "myschoolQ": 1858,
+   "stem": "A firm incurred the following costs of production. Use the information in the table to answer questions 19 and 20. Output (bags of rice): 0, 10, 20, 30, 40, 50, 60; Total Cost ($): 100, 200, 300, 380, 440, 520, 600. The average cost of producing 40 bags of rice is",
+   "options": {
+    "A": "$10.",
+    "B": "$11.",
+    "C": "$60.",
+    "D": "$80."
+   },
+   "correct": "B",
+   "solution": "Average cost = Total cost ÷ Total output = 440/40 = $11.",
+   "image": "/images/waec/economics/2021/waec-2021-eco-obj-19.webp",
+   "hasDiagram": true,
+   "diagramNote": "Cost table (same figure as Q19): Output (bags of rice) 0, 10, 20, 30, 40, 50, 60; Total Cost ($) 100, 200, 300, 380, 440, 520, 600; figure saved locally.",
+   "note": "Diagram verified 2026-12-10: the figure shows the cost table; total cost at 40 bags is $440, so average cost is $440/40 = $11. The same figure serves Q19. Stem completed with the table in text (Myschool wording) so the question is self-contained."
+  },
+  {
+   "id": "waec-eco-2021-021",
+   "number": 21,
+   "myschoolQ": 1859,
+   "stem": "The relationship between the Marginal Revenue (MR) and the Average Revenue (AR) of a monopolist is that the marginal revenue curve",
+   "options": {
+    "A": "is above the average revenue curve.",
+    "B": "slopes down to the right and is below the AR curve.",
+    "C": "and the AR curve are downward sloping and are identical.",
+    "D": "is vertical while the average revenue curve is horizontal."
+   },
+   "correct": "B",
+   "solution": "For a monopolist facing a downward-sloping demand (AR) curve, the MR curve slopes down to the right and lies below the AR curve at every output level.",
+   "note": "FIXED 2026-12-10: option B wording to the fuller Myschool form ('slopes down to the right and is below the AR curve.') — 9japastquestions shortens it to 'is below the average revenue curve.' Key (B) unchanged."
+  },
+  {
+   "id": "waec-eco-2021-022",
+   "number": 22,
+   "myschoolQ": 1860,
+   "stem": "A major source of finance to the Railway Corporation in West African countries is",
+   "options": {
+    "A": "sale of shares.",
+    "B": "government subvention.",
+    "C": "trade credit.",
+    "D": "bank loans."
+   },
+   "correct": "B",
+   "solution": "State-owned railway corporations in West Africa are mainly financed through government subvention (grants/subsidies).",
+   "note": "FIXED 2026-12-10: option D 'surplus' (Myschool) replaced with 'bank loans.' (9japastquestions). Key (B) unchanged."
+  },
+  {
+   "id": "waec-eco-2021-023",
+   "number": 23,
+   "myschoolQ": 1861,
+   "stem": "Separation of ownership of resources and their control is mostly found in",
+   "options": {
+    "A": "Sole proprietorship.",
+    "B": "partnership.",
+    "C": "joint stock company.",
+    "D": "consumer co-operative."
+   },
+   "correct": "C",
+   "solution": "In a joint stock (public limited) company, shareholders (owners) are typically separate from the managers/directors who control day-to-day operations."
+  },
+  {
+   "id": "waec-eco-2021-024",
+   "number": 24,
+   "myschoolQ": 1862,
+   "stem": "By-passing the middlemen in the chain of distribution can lead to",
+   "options": {
+    "A": "a problem of unemployment of labour.",
+    "B": "the creation of artificial scarcity.",
+    "C": "high prices of goods and services.",
+    "D": "an increase in government tax revenue."
+   },
+   "correct": "A",
+   "solution": "People normally employed as middlemen in distribution would lose their jobs if that stage of the chain is removed."
+  },
+  {
+   "id": "waec-eco-2021-025",
+   "number": 25,
+   "myschoolQ": 1863,
+   "stem": "Two factors which can improve the efficiency of labour are",
+   "options": {
+    "A": "population size and age of retirement.",
+    "B": "school leaving age and number of disabled workers.",
+    "C": "work environment and health status of workers",
+    "D": "school leaving age and number of part-time workers."
+   },
+   "correct": "C",
+   "solution": "A good working environment and good worker health directly improve how productively and effectively labour performs."
+  },
+  {
+   "id": "waec-eco-2021-026",
+   "number": 26,
+   "myschoolQ": 1864,
+   "stem": "The age distribution of a country's population is shown below. Use the information to answer questions 26 and 27. Age group (years): 0–15, 16–40, 41–60, Over 60; Population: 30%, 45%, 15%, 10%. What is the percentage of the working population?",
+   "options": {
+    "A": "75%",
+    "B": "60%",
+    "C": "45%",
+    "D": "15%"
+   },
+   "correct": "B",
+   "solution": "Taking the working-age groups (16–40 and 41–60) together gives 45%+15%=60% of the population as the working population.",
+   "image": "/images/waec/economics/2021/waec-2021-eco-obj-26.webp",
+   "hasDiagram": true,
+   "diagramNote": "Age-distribution table: Age group (years) 0–15, 16–40, 41–60, Over 60; Population 30%, 45%, 15%, 10%; figure saved locally and shared with Q27.",
+   "note": "Diagram verified 2026-12-10: the figure shows the age-distribution table (0–15: 30%, 16–40: 45%, 41–60: 15%, Over 60: 10%); the working-age groups 16–60 sum to 45%+15% = 60%. The same figure serves Q27. Stem completed with the table in text (Myschool wording) so the question is self-contained."
+  },
+  {
+   "id": "waec-eco-2021-027",
+   "number": 27,
+   "myschoolQ": 1865,
+   "stem": "The age distribution of a country's population is shown below. Use the information to answer questions 26 and 27. Age group (years): 0–15, 16–40, 41–60, Over 60; Population: 30%, 45%, 15%, 10%. What is the dependency ratio?",
+   "options": {
+    "A": "2:3",
+    "B": "3:2",
+    "C": "1:2",
+    "D": "6:1"
+   },
+   "correct": "A",
+   "solution": "With 60% working and 40% dependent, the dependency ratio (non-working : working) = 40:60 = 2:3.",
+   "image": "/images/waec/economics/2021/waec-2021-eco-obj-26.webp",
+   "hasDiagram": true,
+   "diagramNote": "Age-distribution table (same figure as Q26): Age group (years) 0–15, 16–40, 41–60, Over 60; Population 30%, 45%, 15%, 10%; figure saved locally.",
+   "note": "Diagram verified 2026-12-10: the figure shows the age-distribution table; dependents (0–15: 30% + Over 60: 10% = 40%) against the working population (60%) gives 40:60 = 2:3. The same figure serves Q26. Stem completed with the table in text (Myschool wording) so the question is self-contained."
+  },
+  {
+   "id": "waec-eco-2021-028",
+   "number": 28,
+   "myschoolQ": 1866,
+   "stem": "The supply of land for agricultural purpose can be increased through",
+   "options": {
+    "A": "the introduction of mechanized farming.",
+    "B": "reclamation and irrigation.",
+    "C": "increase in prices of land.",
+    "D": "conversion of building sites to farmlands."
+   },
+   "correct": "B",
+   "solution": "Although total land area is fixed, the economic supply of usable agricultural land can be expanded through land reclamation (draining swamps/coastal land) and irrigation of arid soils.",
+   "note": "FIXED 2026-12-10: marked answer corrected D->B (Myschool/DanTops key) — reclamation and irrigation increase the supply of usable agricultural land; 9japastquestions keys D 'conversion of building sites to farmlands' and its own explanation argues for D, but the textbook answer is reclamation (DanTops' explanation). Solution rewritten."
+  },
+  {
+   "id": "waec-eco-2021-029",
+   "number": 29,
+   "myschoolQ": 1867,
+   "stem": "Non-economic factors that influence the location of firms include",
+   "options": {
+    "A": "the existence of required materials for production.",
+    "B": "availability of population of buyers.",
+    "C": "adequate supply of power, good road and rail network.",
+    "D": "the activities of politicians in deciding location of firms."
+   },
+   "correct": "D",
+   "solution": "Political decisions about where firms are sited are not based on economic efficiency, making this a non-economic factor."
+  },
+  {
+   "id": "waec-eco-2021-030",
+   "number": 30,
+   "myschoolQ": 1868,
+   "stem": "Which of the following is not an argument for the policy of privatization in West Africa?",
+   "options": {
+    "A": "To make businesses more profitable",
+    "B": "Government is able to participate and control the operation of the privatized businesses",
+    "C": "Members of the public are able to acquire shares",
+    "D": "It encourages the inflow of capital and expertise from local and foreign sources"
+   },
+   "correct": "B",
+   "solution": "Privatization means transferring control from government to private owners, so government retaining control contradicts (is not an argument for) privatization."
+  },
+  {
+   "id": "waec-eco-2021-031",
+   "number": 31,
+   "myschoolQ": 1869,
+   "stem": "The following data relates to the national income of a country. Gross domestic product = $2,800; Net factor income from abroad = $250; Depreciation = $700; Indirect taxes = $120. Use it to answer questions 31 and 32. What is the country's Gross National Product (GNP)?",
+   "options": {
+    "A": "$3,050",
+    "B": "$2,680",
+    "C": "$2,350",
+    "D": "$2,100"
+   },
+   "correct": "A",
+   "solution": "GNP = GDP + Net Factor Income from Abroad = $2,800 + $250 = $3,050.",
+   "note": "FIXED 2026-12-10: 9japastquestions key A kept against the Myschool/examoga/DanTops shared key B ($2,680) — GNP = GDP + net factor income from abroad = $2,800 + $250 = $3,050; DanTops' own explanation computes $3,050 (Option A) while its recorded key repeats B. Option A '$ 3.050' (Myschool) corrected to '$3,050'; option D '$210' (9japastquestions) corrected to '$2,100' (Myschool/DanTops). Stem completed with the data in text (Myschool/DanTops wording) so the question is self-contained."
+  },
+  {
+   "id": "waec-eco-2021-032",
+   "number": 32,
+   "myschoolQ": 1870,
+   "stem": "The following data relates to the national income of a country. Gross domestic product = $2,800; Net factor income from abroad = $250; Depreciation = $700; Indirect taxes = $120. Use it to answer questions 31 and 32. What is the country's Net National Product (NNP) at factor cost?",
+   "options": {
+    "A": "$3,050",
+    "B": "$2,680",
+    "C": "$2,230",
+    "D": "$2,220"
+   },
+   "correct": "C",
+   "solution": "NNP at factor cost = GNP − depreciation − indirect taxes = $3,050 − $700 − $120 = $2,230.",
+   "note": "FIXED 2026-12-10: marked answer corrected B->C (Myschool/DanTops key) — NNP at factor cost = GNP − depreciation − indirect taxes = 3050 − 700 − 120 = $2,230; 9japastquestions keys B ($2,680) and its explanation wrongly omits indirect taxes. DanTops' explanation shows the full working. Stem completed with the data in text (Myschool/DanTops wording) so the question is self-contained. Solution rewritten."
+  },
+  {
+   "id": "waec-eco-2021-033",
+   "number": 33,
+   "myschoolQ": 1871,
+   "stem": "The standard of living in two countries can be compared using the",
+   "options": {
+    "A": "number of industries in each country.",
+    "B": "size of their arms and ammunition.",
+    "C": "size of their national incomes only.",
+    "D": "gross national product per head."
+   },
+   "correct": "D",
+   "solution": "GNP per capita (per head) accounts for population size, making it a fairer measure for comparing living standards between countries."
+  },
+  {
+   "id": "waec-eco-2021-034",
+   "number": 34,
+   "myschoolQ": 1872,
+   "stem": "Government can curb inflation by",
+   "options": {
+    "A": "encouraging banks to lend for any purpose.",
+    "B": "increasing her own expenditure.",
+    "C": "buying treasury bills in the open market.",
+    "D": "selling securities in the open market."
+   },
+   "correct": "D",
+   "solution": "Selling securities in the open market withdraws cash from circulation, reducing the money supply and purchasing power, which helps curb inflation."
+  },
+  {
+   "id": "waec-eco-2021-035",
+   "number": 35,
+   "myschoolQ": 1873,
+   "stem": "Functions of money does not include",
+   "options": {
+    "A": "store of value.",
+    "B": "medium of exchange.",
+    "C": "standard of deferred payment.",
+    "D": "general acceptability."
+   },
+   "correct": "D",
+   "solution": "General acceptability is a required quality/characteristic of money, not one of its core functions (which are store of value, medium of exchange, and standard of deferred payment, among others)."
+  },
+  {
+   "id": "waec-eco-2021-036",
+   "number": 36,
+   "myschoolQ": 1874,
+   "stem": "Demand-pull inflation can be as a result of",
+   "options": {
+    "A": "increase in the cost of production.",
+    "B": "excessive supply of foodstuff.",
+    "C": "deficit financing by the government.",
+    "D": "increase in import duties."
+   },
+   "correct": "C",
+   "solution": "Deficit financing means the government spends more than it earns, injecting extra money into the economy — if unmatched by increased production, this excess demand pulls prices up (demand-pull inflation)."
+  },
+  {
+   "id": "waec-eco-2021-037",
+   "number": 37,
+   "myschoolQ": 1875,
+   "stem": "An increase in cash ratio by the central bank will",
+   "options": {
+    "A": "increase the supply of money.",
+    "B": "increase banks' lending.",
+    "C": "encourage borrowing.",
+    "D": "reduce the supply of money."
+   },
+   "correct": "D",
+   "solution": "A higher required cash ratio means banks must hold more reserves and can lend less, reducing the overall money supply."
+  },
+  {
+   "id": "waec-eco-2021-038",
+   "number": 38,
+   "myschoolQ": 1876,
+   "stem": "When a government cuts down her expenditure to reduce inflation, she has embarked on",
+   "options": {
+    "A": "a restrictive fiscal policy.",
+    "B": "an expansionary monetary policy.",
+    "C": "physical policy.",
+    "D": "implementing budget deficit."
+   },
+   "correct": "A",
+   "solution": "Cutting government spending to fight inflation is a contractionary (restrictive) fiscal policy.",
+   "note": "qandahelp's listing duplicates option B ('an expansionary monetary policy') as option C — a qandahelp data glitch; the C option 'physical policy.' follows 9japastquestions/Myschool/DanTops."
+  },
+  {
+   "id": "waec-eco-2021-039",
+   "number": 39,
+   "myschoolQ": 1877,
+   "stem": "In order to enable the government of a country to increase its tax revenue, it will be advisable for it to increase taxes on",
+   "options": {
+    "A": "textile materials with elastic demand.",
+    "B": "alcoholic beverages with inelastic demand.",
+    "C": "agricultural products with inelastic supply.",
+    "D": "luxury goods with elastic supply."
+   },
+   "correct": "B",
+   "solution": "To maximise tax revenue, government should tax commodities with price-inelastic demand — such as alcoholic beverages — since consumers cut back consumption relatively little when the tax raises the price.",
+   "note": "FIXED 2026-12-10: marked answer corrected C->B and option B wording corrected: 9japastquestions reads 'alcoholic beverages with elastic demand' and keys C 'agricultural products with inelastic supply', but Myschool, qandahelp and DanTops all carry option B as 'alcoholic beverages with inelastic demand', and DanTops' own explanation argues B ('tax commodities with price-inelastic demand — such as alcoholic beverages') while its recorded key repeats the shared Myschool key A. Taxing an inelastic-demand good maximises revenue. Stem 'increase tax on' corrected to 'increase taxes on' (Myschool/DanTops). Solution rewritten."
+  },
+  {
+   "id": "waec-eco-2021-040",
+   "number": 40,
+   "myschoolQ": 1878,
+   "stem": "People who dispose of their assets are expected to pay",
+   "options": {
+    "A": "value added tax.",
+    "B": "capital gains tax.",
+    "C": "expenditure tax.",
+    "D": "sales tax."
+   },
+   "correct": "B",
+   "solution": "Tax paid on the profit from disposing of (selling) an asset is capital gains tax."
+  },
+  {
+   "id": "waec-eco-2021-041",
+   "number": 41,
+   "myschoolQ": 1879,
+   "stem": "A floating exchange rate means that the exchange rate is fixed by the",
+   "options": {
+    "A": "central bank of the country.",
+    "B": "forces of demand and supply.",
+    "C": "International Monetary Fund (IMF).",
+    "D": "Ministry of Finance."
+   },
+   "correct": "B",
+   "solution": "Under a floating exchange rate system, the rate is determined by market forces — the interaction of demand and supply for the currency."
+  },
+  {
+   "id": "waec-eco-2021-042",
+   "number": 42,
+   "myschoolQ": 1880,
+   "stem": "A measure that can be adopted to correct a country's balance of payments deficit is to",
+   "options": {
+    "A": "allow the currency to appreciate to encourage imports.",
+    "B": "allow the currency to depreciate to encourage imports.",
+    "C": "adopt import substitution strategy.",
+    "D": "restrict trade with all countries."
+   },
+   "correct": "C",
+   "solution": "Import substitution means producing locally what was previously imported, reducing import spending and easing a balance of payments deficit."
+  },
+  {
+   "id": "waec-eco-2021-043",
+   "number": 43,
+   "myschoolQ": 1881,
+   "stem": "Records of a country's invisible trade are recorded in her",
+   "options": {
+    "A": "trade account.",
+    "B": "capital account.",
+    "C": "current account.",
+    "D": "financial account."
+   },
+   "correct": "C",
+   "solution": "Invisible trade (services, e.g. banking, tourism, insurance) is recorded in the current account of the balance of payments."
+  },
+  {
+   "id": "waec-eco-2021-044",
+   "number": 44,
+   "myschoolQ": 1882,
+   "stem": "If a country's import bill is high, she can encourage exports by",
+   "options": {
+    "A": "allowing her currency to depreciate.",
+    "B": "allowing her currency to appreciate.",
+    "C": "liberalizing importation.",
+    "D": "increasing taxes on all locally produced goods."
+   },
+   "correct": "A",
+   "solution": "A depreciated (weaker) currency makes the country's exports cheaper for foreign buyers, encouraging exports.",
+   "note": "FIXED 2026-12-10: stem 'If a country's import bill is high, to encourage exports by' (9japastquestions, ungrammatical) corrected to 'she can encourage exports by' (Myschool/qandahelp wording). Key (A) unchanged."
+  },
+  {
+   "id": "waec-eco-2021-045",
+   "number": 45,
+   "myschoolQ": 1883,
+   "stem": "If a country imposes a barrier on trade, the resultant effect will be",
+   "options": {
+    "A": "a fall in buying and selling.",
+    "B": "high demand for goods from local industries.",
+    "C": "a decrease in the demand for local produced goods.",
+    "D": "shutdown of local industries."
+   },
+   "correct": "B",
+   "solution": "Trade barriers restrict imports, so consumers turn to (increase demand for) locally produced goods instead.",
+   "note": "Myschool keys the same content in another option position (C 'an increase in the demand for locally produced goods'); the adopted option set and key B follow 9japastquestions/qandahelp."
+  },
+  {
+   "id": "waec-eco-2021-046",
+   "number": 46,
+   "myschoolQ": 1884,
+   "stem": "A country may be able to earn more from exports if she",
+   "options": {
+    "A": "increases her export duty.",
+    "B": "devalues her currency.",
+    "C": "increases her import duty.",
+    "D": "allows her currency to appreciate."
+   },
+   "correct": "B",
+   "solution": "Devaluing the currency makes exports cheaper and more attractive to foreign buyers, boosting export earnings."
+  },
+  {
+   "id": "waec-eco-2021-047",
+   "number": 47,
+   "myschoolQ": 1885,
+   "stem": "A customs union is an economic grouping which has",
+   "options": {
+    "A": "free movement of factors of production.",
+    "B": "common tariffs against non-members.",
+    "C": "common currency for trading.",
+    "D": "common military defence."
+   },
+   "correct": "B",
+   "solution": "A customs union is defined by member countries applying a common external tariff against non-member countries while removing tariffs among themselves."
+  },
+  {
+   "id": "waec-eco-2021-048",
+   "number": 48,
+   "myschoolQ": 1886,
+   "stem": "Balance of payments and trade problems that arose after the world wars were resolved by the",
+   "options": {
+    "A": "International Bank for Reconstruction and Development.",
+    "B": "International Monetary Fund.",
+    "C": "African Development Bank.",
+    "D": "Organization of Petroleum Exporting Countries."
+   },
+   "correct": "B",
+   "solution": "The IMF was established to help member countries address balance of payments difficulties, including those arising after the World Wars.",
+   "note": "FIXED 2026-12-10: 9japastquestions key B kept against the Myschool shared key A (IBRD) — the IMF, not the World Bank, is the institution for balance-of-payments support; DanTops' differently-worded Q48 ('An international financial institution that provides short-term financial assistance...') also keys B (IMF)."
+  },
+  {
+   "id": "waec-eco-2021-049",
+   "number": 49,
+   "myschoolQ": 1887,
+   "stem": "Examples of land that are non-renewable include",
+   "options": {
+    "A": "marshy and water-logged land.",
+    "B": "farmlands already used for many years.",
+    "C": "some natural resources such as natural gas.",
+    "D": "oxygen and carbon dioxide in the atmosphere."
+   },
+   "correct": "C",
+   "solution": "Natural resources like natural gas, once extracted and used, cannot be replenished/recovered within a human timescale — they are non-renewable."
+  },
+  {
+   "id": "waec-eco-2021-050",
+   "number": 50,
+   "myschoolQ": 1888,
+   "stem": "Abundant natural resources do not contribute to economic growth in developing countries because of",
+   "options": {
+    "A": "rate of inflation.",
+    "B": "urban congestion.",
+    "C": "over-reliance on multiple commodities.",
+    "D": "mismanagement and corruption."
+   },
+   "correct": "D",
+   "solution": "Even where a country has abundant natural wealth, mismanagement and corruption prevent that wealth from translating into real economic development — a pattern common in many developing/third-world countries."
+  }
+ ],
+ "qualityFlags": {
+  "fixed": [
+   "waec-eco-2021-004",
+   "waec-eco-2021-010",
+   "waec-eco-2021-013",
+   "waec-eco-2021-015",
+   "waec-eco-2021-016",
+   "waec-eco-2021-019",
+   "waec-eco-2021-020",
+   "waec-eco-2021-021",
+   "waec-eco-2021-022",
+   "waec-eco-2021-026",
+   "waec-eco-2021-027",
+   "waec-eco-2021-028",
+   "waec-eco-2021-031",
+   "waec-eco-2021-032",
+   "waec-eco-2021-039",
+   "waec-eco-2021-044",
+   "waec-eco-2021-045",
+   "waec-eco-2021-048"
+  ],
+  "flagged": [],
+  "notes": [
+   "DanTops Q46/Q48 carry different stems (same topics, same keys B) and Q47/Q49/Q50 reworded stems — a different/reworded set, not merged; adopted Q46–Q50 stems are the 9japastquestions/Myschool/qandahelp ones.",
+   "Myschool, examoga and DanTops share one data lineage (same order, same typos); their agreement counts as one vote. Their shared keys are wrong on Q13, Q31, Q39 and Q48; 9japastquestions is wrong on Q10, Q28, Q32 and Q39.",
+   "qandahelp's listing duplicates option B as option C on Q38 (data glitch); the C option 'physical policy.' follows 9japastquestions/Myschool/DanTops."
+  ],
+  "diagramsSaved": [
+   "/images/waec/economics/2021/waec-2021-eco-obj-19.webp",
+   "/images/waec/economics/2021/waec-2021-eco-obj-26.webp"
+  ],
+  "diagramsNotDownloaded": [],
+  "excludedNonObjective": "Theory questions not collected — objective paper only. 9japastquestions lists a separate 2021 Theory paper; Myschool Q1889–Q1896 are theory (8 questions); DanTops Q51–Q58 are theory (8 questions).",
+  "duplicates": [],
+  "solutionsRewritten": [
+   "waec-eco-2021-010",
+   "waec-eco-2021-013",
+   "waec-eco-2021-028",
+   "waec-eco-2021-032",
+   "waec-eco-2021-039"
+  ]
+ }
+}

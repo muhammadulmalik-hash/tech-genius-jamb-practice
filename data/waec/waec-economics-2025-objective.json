@@ -1,0 +1,712 @@
+{
+ "collected": "2026-12-10",
+ "collectedBy": "9japastquestions.com (no account, free), cross-checked against qandahelp.com",
+ "collectedSoFar": 50,
+ "diet": "single-paper-per-year (one paper per year; May/June and GCE not split)",
+ "note": "Adopted into the WAEC bank 2026-12-10 after question-by-question verification against qandahelp.com. Full 50/50 objective questions — no shortfall. SOURCE CONFLICT RESOLVED: examoga.com lists a DIFFERENT set of 50 Economics 2025 objective questions (Q1 'The study of economics is important to every society because it...', no diagram questions at all); 9japastquestions and qandahelp agree with each other on the set adopted here, qandahelp labels it 'waec-ssce-internal' (May/June school candidates), and the two sources also agreed exactly on the 2024 paper, so the adopted set is the May/June 2025 paper and examoga's set is a different 2025 paper (presumably the GCE/private-candidates paper) — it was NOT merged in, per the single-paper-per-year diet rule. Examoga also lists 2 theory questions (Q51-52, image-only essay questions) for its own set; they were not collected (objective only). 9japastquestions shows FOUR options (A-D) while real WAEC papers have five; this paper is a 4-option version. Fixes (5 marked answers settled by the economics + a second source, 2 solutions rewritten): Q17 D->C, Q22 D->C, Q37 A->B, Q44 B->D, Q48 C->A; Q23 and Q24 solutions rewritten (marked answers unchanged). Q44 stem fixed ('then major source' -> 'then the major source'). No questions flagged — every dispute was settled by the second source and the diagrams. Diagrams: Q6 Figure 1 (component bar chart) and Q22-Q24 Figure 2 (short-run cost curves, X=MC, Y=AC, Z=AVC) downloaded and localised; Q25 carries no image — its stem references no figure and the paper's own intro says 'Use Figure 2 to answer questions 22 to 24' (9japastquestions attaches a copy of Figure 2 to Q25, which is a site artefact, not part of the question). Q46's tax table is saved as the question image.",
+ "optionsObserved": 4,
+ "paper": "WAEC Economics 2025 Objective",
+ "purpose": "bank",
+ "qualityFlags": {
+  "diagramsNotDownloaded": [],
+  "diagramsSaved": [
+   "waec-2025-eco-obj-06.png",
+   "waec-2025-eco-obj-22.png",
+   "waec-2025-eco-obj-23.png",
+   "waec-2025-eco-obj-24.png",
+   "waec-2025-eco-obj-46.png"
+  ],
+  "duplicates": [],
+  "excludedNonObjective": "Theory questions not collected — objective paper only; no theory questions appeared in the 9japastquestions/qandahelp objective listings. Examoga lists 2 theory questions (Q51-52, image-only essay questions) for a different 2025 Economics set — not collected.",
+  "fixed": [
+   "waec-eco-2025-017",
+   "waec-eco-2025-022",
+   "waec-eco-2025-023",
+   "waec-eco-2025-024",
+   "waec-eco-2025-037",
+   "waec-eco-2025-044",
+   "waec-eco-2025-048"
+  ],
+  "flagged": [],
+  "notes": [],
+  "solutionsRewritten": [
+   "waec-eco-2025-017",
+   "waec-eco-2025-022",
+   "waec-eco-2025-023",
+   "waec-eco-2025-024",
+   "waec-eco-2025-037",
+   "waec-eco-2025-044",
+   "waec-eco-2025-048"
+  ]
+ },
+ "questions": [
+  {
+   "correct": "C",
+   "id": "waec-eco-2025-001",
+   "number": 1,
+   "options": {
+    "A": "goods are of various qualities.",
+    "B": "goods have different prices.",
+    "C": "resources are inadequate.",
+    "D": "consumers' wants differ."
+   },
+   "solution": "Choice arises because human wants are unlimited while the resources available to satisfy them are limited (scarce).",
+   "stem": "In Economics, it is necessary that choice be made mainly because"
+  },
+  {
+   "correct": "B",
+   "id": "waec-eco-2025-002",
+   "number": 2,
+   "options": {
+    "A": "rice has a greater opportunity cost of production than maize.",
+    "B": "maize has a higher opportunity cost of production than rice.",
+    "C": "both rice and maize have no opportunity costs of production.",
+    "D": "rice and maize have equal opportunity costs of production."
+   },
+   "solution": "The opportunity cost of maize is the 5 bags of rice forgone, which is a large sacrifice, so maize has a higher opportunity cost than rice.",
+   "stem": "If the production of 5 bags of rice are given up by a farmer in order to produce 1 bag of maize, this implies that, to the farmer,"
+  },
+  {
+   "correct": "D",
+   "id": "waec-eco-2025-003",
+   "number": 3,
+   "options": {
+    "A": "its quality is the same everywhere.",
+    "B": "it can be put to unlimited uses.",
+    "C": "it is a free gift of nature.",
+    "D": "its total surface area cannot be changed."
+   },
+   "solution": "Land is said to be fixed in supply because its total surface area is constant and cannot be increased or decreased.",
+   "stem": "One of the distinguishing features of land is that it is fixed in supply. This means that"
+  },
+  {
+   "correct": "B",
+   "id": "waec-eco-2025-004",
+   "number": 4,
+   "options": {
+    "A": "guarantees full employment of labour.",
+    "B": "gives incentives for innovation.",
+    "C": "guarantees income equality.",
+    "D": "allocates public goods."
+   },
+   "solution": "Competition and the profit motive in a free market economy encourage producers to innovate.",
+   "stem": "One advantage of a free market economy is that it"
+  },
+  {
+   "correct": "C",
+   "id": "waec-eco-2025-005",
+   "number": 5,
+   "options": {
+    "A": "the employers.",
+    "B": "trade unions.",
+    "C": "central planning committee.",
+    "D": "forces of demand and supply."
+   },
+   "solution": "In a command (planned) economy, the central planning authority/committee controls and determines wages, not market forces.",
+   "stem": "In a command economy, wages are determined by"
+  },
+  {
+   "correct": "C",
+   "id": "waec-eco-2025-006",
+   "image": "/images/waec/economics/2025/waec-2025-eco-obj-06.png",
+   "number": 6,
+   "options": {
+    "A": "Multiple bar graph",
+    "B": "Simple bar chart",
+    "C": "Component bar chart",
+    "D": "Three-column bar graph"
+   },
+   "solution": "Figure 1 is a component (compound) bar chart because each bar is divided into components/segments (dotted, crossed and slanted-line sections); each full bar represents a total while the sections show its parts.",
+   "stem": "Use the diagram to answer question 6. What name is given to the diagram in Figure 1?"
+  },
+  {
+   "correct": "D",
+   "id": "waec-eco-2025-007",
+   "number": 7,
+   "options": {
+    "A": "ensuring marginal utility is equal to its price.",
+    "B": "buying more as income rises.",
+    "C": "maximizing his satisfaction.",
+    "D": "buying more at a higher price."
+   },
+   "solution": "A rational consumer buys less, not more, as price rises; buying more at a higher price contradicts the law of demand.",
+   "stem": "A rational consumer of a normal good, ceteris paribus, will do the following except"
+  },
+  {
+   "correct": "A",
+   "id": "waec-eco-2025-008",
+   "number": 8,
+   "options": {
+    "A": "inferior goods.",
+    "B": "normal goods.",
+    "C": "substitute goods.",
+    "D": "complementary goods."
+   },
+   "solution": "Inferior goods have negative income elasticity because demand for them falls as income rises.",
+   "stem": "Commodities with negative income elasticities of demand are categorized as"
+  },
+  {
+   "correct": "C",
+   "id": "waec-eco-2025-009",
+   "number": 9,
+   "options": {
+    "A": "price elastic.",
+    "B": "perfectly price elastic.",
+    "C": "price inelastic.",
+    "D": "income elastic."
+   },
+   "solution": "Matches take up a negligible portion of a rich consumer's income, so demand barely responds to price changes (inelastic).",
+   "stem": "The demand for a box of matches by a rich consumer is most likely to be"
+  },
+  {
+   "correct": "D",
+   "id": "waec-eco-2025-010",
+   "number": 10,
+   "options": {
+    "A": "it has many close substitutes.",
+    "B": "is a luxury good.",
+    "C": "is not purchased out of habit.",
+    "D": "has few substitutes."
+   },
+   "solution": "A low elasticity (0.25) shows the good is fairly inelastic, usually because it has few or no close substitutes.",
+   "stem": "Good X has a price elasticity of demand of 0.25. This means that"
+  },
+  {
+   "correct": "A",
+   "id": "waec-eco-2025-011",
+   "number": 11,
+   "options": {
+    "A": "vertically sloped.",
+    "B": "negatively sloped.",
+    "C": "horizontally sloped.",
+    "D": "positively sloped."
+   },
+   "solution": "A necessary good with no substitute has a perfectly inelastic (vertical) demand curve since quantity demanded barely changes with price.",
+   "stem": "The demand curve for a necessary good without any substitute is usually"
+  },
+  {
+   "correct": "B",
+   "id": "waec-eco-2025-012",
+   "number": 12,
+   "options": {
+    "A": "the price of cocoa has increased.",
+    "B": "subsidy on farm equipment has increased.",
+    "C": "the weather condition has worsened.",
+    "D": "the number of farmers has reduced."
+   },
+   "solution": "A subsidy on farm equipment lowers production costs, encouraging more supply and shifting the supply curve rightward.",
+   "stem": "A rightward shift of the supply curve of cocoa implies that"
+  },
+  {
+   "correct": "C",
+   "id": "waec-eco-2025-013",
+   "number": 13,
+   "options": {
+    "A": "Availability of labour",
+    "B": "Cost of production",
+    "C": "Consumers' income level",
+    "D": "Government policy"
+   },
+   "solution": "Consumers' income level affects demand elasticity, not supply elasticity, which depends on production-side factors.",
+   "stem": "Which of the following factors is not a determinant of price elasticity of supply?"
+  },
+  {
+   "correct": "A",
+   "id": "waec-eco-2025-014",
+   "number": 14,
+   "options": {
+    "A": "supply of goods to decrease.",
+    "B": "more firms to enter the market.",
+    "C": "the government to increase taxes.",
+    "D": "the quantity supplied of the factor input to decrease."
+   },
+   "solution": "Higher factor prices raise production costs, causing firms to reduce output and the supply curve to shift leftward.",
+   "stem": "An increase in the price of a factor of production in an industry will cause"
+  },
+  {
+   "correct": "D",
+   "id": "waec-eco-2025-015",
+   "number": 15,
+   "options": {
+    "A": "is zero.",
+    "B": "increases.",
+    "C": "is constant.",
+    "D": "decreases."
+   },
+   "solution": "When marginal utility becomes negative, each extra unit reduces satisfaction, so total utility decreases.",
+   "stem": "At a point where marginal utility is negative, total utility"
+  },
+  {
+   "correct": "B",
+   "id": "waec-eco-2025-016",
+   "number": 16,
+   "options": {
+    "A": "consume more to increase total utility.",
+    "B": "consume less to increase marginal utility.",
+    "C": "buy more to minimise total utility.",
+    "D": "buy more to add to average utility."
+   },
+   "solution": "If price exceeds marginal utility, the consumer buys less so that marginal utility rises back to equal price (utility maximisation).",
+   "stem": "If the price of a commodity is higher than its marginal utility, the consumer will"
+  },
+  {
+   "correct": "C",
+   "id": "waec-eco-2025-017",
+   "note": "FIXED 2026-12-10: marked answer changed D -> C. 9japastquestions marked D ('reduce the quantity of cassava supplied') but its own explanation admitted the official key says C in one part; qandahelp marks C with the price-floor reasoning, which is the correct economics: a minimum price above equilibrium is meant to encourage (protect) farmers.",
+   "number": 17,
+   "options": {
+    "A": "discourage cassava farmers.",
+    "B": "favour consumers of cassava.",
+    "C": "encourage cassava farmers.",
+    "D": "reduce the quantity of cassava supplied."
+   },
+   "solution": "A price fixed above equilibrium is a minimum price (price floor), introduced to protect producers: the higher price gives farmers more income and encourages them to produce more.",
+   "stem": "If the price of cassava is fixed above the equilibrium, this policy is meant to"
+  },
+  {
+   "correct": "D",
+   "id": "waec-eco-2025-018",
+   "number": 18,
+   "options": {
+    "A": "an increase in equilibrium price and quantity.",
+    "B": "a fall in equilibrium price and an increase in equilibrium quantity.",
+    "C": "a fall in equilibrium quantity while equilibrium price remains constant.",
+    "D": "an increase in equilibrium quantity while equilibrium price is fixed."
+   },
+   "solution": "With a perfectly elastic (horizontal) demand curve, price stays fixed; an increase in supply only raises the equilibrium quantity.",
+   "stem": "If the supply of a product with a perfectly elastic demand increases, there will be"
+  },
+  {
+   "correct": "B",
+   "id": "waec-eco-2025-019",
+   "number": 19,
+   "options": {
+    "A": "increasing its fixed assets.",
+    "B": "buying more raw materials.",
+    "C": "employing skilled managers.",
+    "D": "building a new factory."
+   },
+   "solution": "In the short run only variable inputs like raw materials can be increased; fixed inputs (factories, fixed assets) cannot be changed.",
+   "stem": "A firm can increase production in the short-run by"
+  },
+  {
+   "correct": "C",
+   "id": "waec-eco-2025-020",
+   "number": 20,
+   "options": {
+    "A": "managerial economies.",
+    "B": "financial economies.",
+    "C": "technical economies.",
+    "D": "marketing economies."
+   },
+   "solution": "Using larger, more efficient machinery/plant to cut unit costs is a technical economy of scale.",
+   "stem": "By installing a larger and more efficient production plant, a firm enjoys"
+  },
+  {
+   "correct": "B",
+   "id": "waec-eco-2025-021",
+   "number": 21,
+   "options": {
+    "A": "marginal product of the variable factor will decrease continuously.",
+    "B": "marginal product of the variable factor rises and later falls.",
+    "C": "total product will rise continuously.",
+    "D": "average product will decline and later increase."
+   },
+   "solution": "This describes the law of diminishing returns: as more variable input is added to a fixed input, marginal product rises initially then eventually falls.",
+   "stem": "When a firm increases the quantities of its variable factor given a fixed factor, the"
+  },
+  {
+   "correct": "C",
+   "id": "waec-eco-2025-022",
+   "image": "/images/waec/economics/2025/waec-2025-eco-obj-22.png",
+   "note": "FIXED 2026-12-10: marked answer changed D -> C. 9japastquestions marked D (average fixed cost), but qandahelp marks C and the Figure 2 diagram itself proves it: curve Z is U-shaped, while average fixed cost falls continuously and has no U-shape; Z sits below Y (average cost), as AVC must since AC = AFC + AVC.",
+   "number": 22,
+   "options": {
+    "A": "average cost curve.",
+    "B": "marginal cost curve.",
+    "C": "average variable cost curve.",
+    "D": "average fixed cost curve."
+   },
+   "solution": "In the short-run cost diagram X is marginal cost (the steep curve that cuts the average cost curves from below), Y is average cost (above AVC, since AC = AFC + AVC) and Z is average variable cost. Z is not average fixed cost: average fixed cost slopes downward continuously as output increases and does not have this U-shape.",
+   "stem": "Use Figure 2 to answer questions 22 to 24. The curve labelled Z is"
+  },
+  {
+   "correct": "A",
+   "id": "waec-eco-2025-023",
+   "image": "/images/waec/economics/2025/waec-2025-eco-obj-23.png",
+   "note": "FIXED 2026-12-10: solution rewritten — 9japastquestions' explanation wrongly said equilibrium is where MC intersects AC (that is the break-even point, the minimum of AC); the correct rule is MC = MR, and curve X (MC) cuts the AR = MR line at Q, as qandahelp also confirms. Marked answer A unchanged.",
+   "number": 23,
+   "options": {
+    "A": "Q",
+    "B": "R",
+    "C": "S",
+    "D": "T"
+   },
+   "solution": "A firm is in equilibrium where marginal cost equals marginal revenue (MC = MR). In Figure 2, AR = MR is the horizontal line and the marginal cost curve is X; curve X cuts the AR = MR line at output Q.",
+   "stem": "Use Figure 2 to answer questions 22 to 24. The equilibrium output level is at output"
+  },
+  {
+   "correct": "B",
+   "id": "waec-eco-2025-024",
+   "image": "/images/waec/economics/2025/waec-2025-eco-obj-24.png",
+   "note": "FIXED 2026-12-10: solution rewritten — 9japastquestions' explanation contradicted its own marked answer, saying the Y-Z gap 'represents average variable cost' while marking B (average fixed cost); the correct working is Y = AC, Z = AVC, so the gap is AC - AVC = AFC, as qandahelp also confirms. Marked answer B unchanged.",
+   "number": 24,
+   "options": {
+    "A": "total fixed cost.",
+    "B": "average fixed cost.",
+    "C": "average total cost.",
+    "D": "total cost."
+   },
+   "solution": "In Figure 2, Y is average cost (AC) and Z is average variable cost (AVC). Since AC = AVC + AFC, the vertical gap between them is AC - AVC = AFC, average fixed cost.",
+   "stem": "Use Figure 2 to answer questions 22 to 24. The interval between curves Y and Z represents"
+  },
+  {
+   "correct": "C",
+   "id": "waec-eco-2025-025",
+   "number": 25,
+   "options": {
+    "A": "employ more labour.",
+    "B": "increase its production capacity.",
+    "C": "shut down completely.",
+    "D": "pay new allowances to its workers."
+   },
+   "solution": "If average revenue cannot even cover average variable cost, the firm should shut down immediately to avoid worsening losses.",
+   "stem": "If a firm's minimum average variable cost exceeds its average revenue, the firm must"
+  },
+  {
+   "correct": "D",
+   "id": "waec-eco-2025-026",
+   "number": 26,
+   "options": {
+    "A": "lower than average revenue.",
+    "B": "lower than his production cost per unit.",
+    "C": "higher than average revenue.",
+    "D": "higher than marginal revenue."
+   },
+   "solution": "For a monopolist, the demand (AR) curve lies above the MR curve, so price (AR) is always higher than marginal revenue.",
+   "stem": "The monopolist's price is always"
+  },
+  {
+   "correct": "D",
+   "id": "waec-eco-2025-027",
+   "number": 27,
+   "options": {
+    "A": "the business shares its liabilities with the owners.",
+    "B": "it has all the features of a human being.",
+    "C": "it is governed by a deed of partnership.",
+    "D": "it is recognized as a corporate entity."
+   },
+   "solution": "A business becomes a separate legal (artificial) person once it is recognised as a corporate entity, distinct from its owners.",
+   "stem": "A business is a separate legal person if"
+  },
+  {
+   "correct": "B",
+   "id": "waec-eco-2025-028",
+   "number": 28,
+   "options": {
+    "A": "It is a type of share with variable rate of dividend",
+    "B": "Its holders are creditors to the company",
+    "C": "It is available to all business organizations",
+    "D": "Its interest rate increases with profit"
+   },
+   "solution": "A debenture is a loan to the company, so debenture holders are creditors, not shareholders, of the issuing company.",
+   "stem": "Which of the following statements is true of a debenture?"
+  },
+  {
+   "correct": "A",
+   "id": "waec-eco-2025-029",
+   "number": 29,
+   "options": {
+    "A": "geographical mobility of labour.",
+    "B": "occupational mobility of labour.",
+    "C": "vertical mobility of labour.",
+    "D": "horizontal mobility of labour."
+   },
+   "solution": "Refusing to relocate to another town due to family ties is a barrier to geographical mobility of labour.",
+   "stem": "If an individual refuses to take a lucrative job in another town because of ties to his family, this reason can be seen as an impediment to"
+  },
+  {
+   "correct": "C",
+   "id": "waec-eco-2025-030",
+   "number": 30,
+   "options": {
+    "A": "cyclical unemployment.",
+    "B": "seasonal unemployment.",
+    "C": "structural unemployment.",
+    "D": "frictional unemployment."
+   },
+   "solution": "Structural unemployment occurs when the structure of an industry changes (e.g. typewriters to computers), making some skills obsolete.",
+   "stem": "If a typist is laid-off because he is not computer literate then he is facing"
+  },
+  {
+   "correct": "A",
+   "id": "waec-eco-2025-031",
+   "number": 31,
+   "options": {
+    "A": "peasant farming.",
+    "B": "plantation agriculture.",
+    "C": "state farming.",
+    "D": "commercial farming."
+   },
+   "solution": "Peasant farming is mainly for home/subsistence consumption and does not require the large equipment used in capital-intensive farming.",
+   "stem": "Capital intensive production method is least adopted in"
+  },
+  {
+   "correct": "B",
+   "id": "waec-eco-2025-032",
+   "number": 32,
+   "options": {
+    "A": "lay emphasis on export of one primary agricultural product.",
+    "B": "offer more than one product from various sectors for export.",
+    "C": "export only industrial products.",
+    "D": "reduce domination of the economies by foreigners."
+   },
+   "solution": "Diversification means producing and exporting a variety of products from different sectors instead of relying on one.",
+   "stem": "Diversification of the economies of developing countries will enable them to"
+  },
+  {
+   "correct": "B",
+   "id": "waec-eco-2025-033",
+   "number": 33,
+   "options": {
+    "A": "market.",
+    "B": "source of raw material.",
+    "C": "source of power.",
+    "D": "skilled labour."
+   },
+   "solution": "Since the finished product is much lighter than the raw material, the industry should locate near the raw material source to cut transport costs.",
+   "stem": "An industry whose products lose considerable weight after processing must be sited close to the"
+  },
+  {
+   "correct": "D",
+   "id": "waec-eco-2025-034",
+   "number": 34,
+   "options": {
+    "A": "inclusion of wages of house-keepers.",
+    "B": "inclusion of the output of subsistence producers.",
+    "C": "use of value-added method for its calculation.",
+    "D": "inclusion of pension payments to retirees."
+   },
+   "solution": "Pension payments are transfer payments (not earned from current production); including them overstates national income.",
+   "stem": "A factor that may cause the national income to be overstated is the"
+  },
+  {
+   "correct": "C",
+   "id": "waec-eco-2025-035",
+   "number": 35,
+   "options": {
+    "A": "prices of commodities remain stable.",
+    "B": "value of money is constant.",
+    "C": "real composition of output is not fully known.",
+    "D": "working conditions are uniform in all countries."
+   },
+   "solution": "National income does not reveal what the output actually consists of (e.g. mostly raw materials vs. finished goods), limiting its use as a living-standards measure.",
+   "stem": "The national income figure is limited as a measure of standard of living because the"
+  },
+  {
+   "correct": "D",
+   "id": "waec-eco-2025-036",
+   "number": 36,
+   "options": {
+    "A": "increase aggregate demand for commodities.",
+    "B": "lead to a fall in the value of money.",
+    "C": "increase in price level.",
+    "D": "cause the value of money to rise."
+   },
+   "solution": "Reducing the money supply makes money scarcer relative to goods, raising the value (purchasing power) of money.",
+   "stem": "Other things being equal, a contraction in the amount of money in circulation will"
+  },
+  {
+   "correct": "B",
+   "id": "waec-eco-2025-037",
+   "note": "FIXED 2026-12-10: marked answer changed A -> B. 9japastquestions marked A (borrowers) while its own explanation admitted borrowers benefit from inflation; qandahelp marks B with the balance-of-payments reasoning, which is the correct economics: inflation hurts the balance of payments, not borrowers.",
+   "number": 37,
+   "options": {
+    "A": "borrowers.",
+    "B": "balance of payments.",
+    "C": "shareholders' dividends.",
+    "D": "sales revenue of firms."
+   },
+   "solution": "Inflation makes a country's goods more expensive to foreigners, so exports fall, while imports become relatively cheaper, so imports rise — worsening the balance of payments. Borrowers usually GAIN from inflation, since they repay loans with money that has lost value.",
+   "stem": "Inflation will usually have a negative effect on"
+  },
+  {
+   "correct": "D",
+   "id": "waec-eco-2025-038",
+   "number": 38,
+   "options": {
+    "A": "a high rate of interest.",
+    "B": "convenient system of payment.",
+    "C": "short interval between paydays.",
+    "D": "high degree of uncertainty."
+   },
+   "solution": "People hold more money for precautionary purposes when there is greater uncertainty about the future.",
+   "stem": "A factor that positively influences the precautionary motive for holding money is"
+  },
+  {
+   "correct": "C",
+   "id": "waec-eco-2025-039",
+   "number": 39,
+   "options": {
+    "A": "Bank notes",
+    "B": "Current account deposits",
+    "C": "Promissory notes",
+    "D": "Fiat coins"
+   },
+   "solution": "Promissory notes are credit instruments/IOUs, not a recognised form of money like notes, coins, or bank deposits.",
+   "stem": "Which of the following is not a form of money?"
+  },
+  {
+   "correct": "A",
+   "id": "waec-eco-2025-040",
+   "number": 40,
+   "options": {
+    "A": "Shareholders' funds",
+    "B": "Physical buildings and equipment",
+    "C": "Loans granted to customers",
+    "D": "Vehicle and office equipment"
+   },
+   "solution": "Shareholders' funds are a liability/equity claim on the bank (owed to shareholders), not an asset the bank owns.",
+   "stem": "Which of the following items is not an asset to commercial banks?"
+  },
+  {
+   "correct": "B",
+   "id": "waec-eco-2025-041",
+   "number": 41,
+   "options": {
+    "A": "higher than proposed expenditure.",
+    "B": "lower than proposed expenditure.",
+    "C": "equal to proposed expenditure.",
+    "D": "falling as consumers' incomes increase."
+   },
+   "solution": "A deficit budget is one where planned/projected revenue is lower than planned expenditure.",
+   "stem": "In a deficit budget, the expected revenue would be"
+  },
+  {
+   "correct": "A",
+   "id": "waec-eco-2025-042",
+   "number": 42,
+   "options": {
+    "A": "specific tax.",
+    "B": "progressive tax.",
+    "C": "regressive tax.",
+    "D": "ad valorem tax."
+   },
+   "solution": "A tax charged as a fixed amount per unit of a good, regardless of its price, is a specific tax.",
+   "stem": "A flat tax rate of 10% levied per unit of a commodity is an example of"
+  },
+  {
+   "correct": "C",
+   "id": "waec-eco-2025-043",
+   "number": 43,
+   "options": {
+    "A": "conceal income deliberately thereby paying no tax.",
+    "B": "always seek for tax holidays during which he will not pay tax.",
+    "C": "legally exploit the loopholes in tax laws to pay less tax.",
+    "D": "escape illegally from the tax net thereby paying no tax at all."
+   },
+   "solution": "Tax avoidance is the legal exploitation of loopholes in tax law to reduce one's tax liability.",
+   "stem": "Tax avoidance best refers to attempts by a payer to"
+  },
+  {
+   "correct": "D",
+   "id": "waec-eco-2025-044",
+   "note": "FIXED 2026-12-10: marked answer changed B -> D. 9japastquestions marked B (grants and loans) 'according to the answer key', but grants and loans are financing, not revenue; qandahelp marks D (indirect taxes), which is the correct economics. Stem also fixed: missing 'the' restored ('then major source' -> 'then the major source'), as qandahelp has it.",
+   "number": 44,
+   "options": {
+    "A": "royalties and rent.",
+    "B": "grants and loans.",
+    "C": "sale of government assets.",
+    "D": "indirect taxes."
+   },
+   "solution": "Developing countries rely heavily on indirect taxes (VAT, excise duties, import duties), which are easier to collect because they are added to the prices of goods and services; direct taxes are harder to collect where many people work in the informal sector. Grants and loans are external financing, not government revenue.",
+   "stem": "If governments in developing countries want to raise revenue, then the major source to rely on is"
+  },
+  {
+   "correct": "C",
+   "id": "waec-eco-2025-045",
+   "number": 45,
+   "options": {
+    "A": "Balance of trade section",
+    "B": "Current account section",
+    "C": "Capital account section",
+    "D": "Official financing section"
+   },
+   "solution": "Long-term investment flows are capital flows, recorded in the capital account section of the balance of payments.",
+   "stem": "In which section of a country's balance of payments will the inflow of long-term investments be recorded?"
+  },
+  {
+   "correct": "D",
+   "id": "waec-eco-2025-046",
+   "image": "/images/waec/economics/2025/waec-2025-eco-obj-46.png",
+   "number": 46,
+   "options": {
+    "A": "Q",
+    "B": "T",
+    "C": "S",
+    "D": "R"
+   },
+   "solution": "A progressive tax system is one where the percentage tax rate rises as income rises. From the table: Q pays 10% at every income level (proportional); T pays 90%, 70%, 30% (regressive); S pays 20%, 65%, 40% (neither — the rate rises then falls); R pays 10% at $100, 40% at $500 and 70% at $1000 — the rate rises with income, so R is progressive.",
+   "stem": "The table shows the percentage paid as tax on different income levels. Use it to answer question 46. Which tax system is progressive?"
+  },
+  {
+   "correct": "B",
+   "id": "waec-eco-2025-047",
+   "number": 47,
+   "options": {
+    "A": "an increase in the wage bill of the importing country.",
+    "B": "unemployment in the importing country.",
+    "C": "production of more local goods.",
+    "D": "an increase in tax revenues from local industries."
+   },
+   "solution": "Dumping floods the importing country with cheap goods, undermining local industries and causing unemployment there.",
+   "stem": "Dumping of goods is not desirable since it leads to"
+  },
+  {
+   "correct": "A",
+   "id": "waec-eco-2025-048",
+   "note": "FIXED 2026-12-10: marked answer changed C -> A. 9japastquestions marked C (using up foreign currency reserves), but reserves only finance a short-term shortfall; qandahelp marks A (reducing or removing export duties), the long-term correction that encourages exports.",
+   "number": 48,
+   "options": {
+    "A": "reducing or removing export duties.",
+    "B": "revaluing the domestic currency.",
+    "C": "using up foreign currency reserves.",
+    "D": "receiving gifts from other countries."
+   },
+   "solution": "A long-term adverse balance of payments means the country has spent more foreign exchange than it earns for a long period. Reducing or removing export duties makes exports cheaper and more attractive to foreign buyers, increasing exports and earning more foreign exchange. Using up foreign currency reserves only finances a short-term shortfall; it cannot correct a long-term deficit.",
+   "stem": "A long-term adverse balance of payments can be corrected by"
+  },
+  {
+   "correct": "D",
+   "id": "waec-eco-2025-049",
+   "number": 49,
+   "options": {
+    "A": "Availability of a variety of commodities",
+    "B": "Free mobility of factors of production",
+    "C": "Expansion of market size",
+    "D": "Complete independence of each nation"
+   },
+   "solution": "Economic integration involves interdependence among member countries, not complete independence.",
+   "stem": "Which of the following benefits is not applicable to economic integration?"
+  },
+  {
+   "correct": "B",
+   "id": "waec-eco-2025-050",
+   "number": 50,
+   "options": {
+    "A": "buying up the extra volume produced by members in the oil market.",
+    "B": "fixing production quotas for all member countries.",
+    "C": "expelling erring member countries from the organization.",
+    "D": "taking legal actions against members at the world court."
+   },
+   "solution": "OPEC controls global oil supply mainly by setting production quotas for its member countries.",
+   "stem": "The Organization of Petroleum Exporting Countries (OPEC) prevents excess global supply of crude oil by"
+  }
+ ],
+ "source": "https://www.9japastquestions.com/questions/waec/economics/2025-objective — collected free with no account, verified and fixed 2026-12-10; cross-checked question by question against https://qandahelp.com/waec-ssce-internal/economics/2025",
+ "subject": "Economics",
+ "subjectSlug": "economics",
+ "totalQuestions": 50,
+ "type": "objective",
+ "year": 2025
+}

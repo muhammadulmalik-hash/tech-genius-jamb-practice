@@ -1,0 +1,731 @@
+{
+ "paper": "WAEC Computer Studies 2024 Objective",
+ "subject": "Computer Studies",
+ "subjectSlug": "computer-studies",
+ "year": 2024,
+ "type": "objective",
+ "diet": "single-paper-per-year (one paper per year; May/June and GCE not split)",
+ "source": "9japastquestions.com/questions/waec/computer-studies/2024-objective (questions 1-50) — collected free with no account, verified and fixed 2026-12-10",
+ "collected": "2026-12-10",
+ "collectedBy": "9japastquestions.com (no account, free)",
+ "totalQuestions": 50,
+ "collectedSoFar": 50,
+ "optionsObserved": 4,
+ "purpose": "bank",
+ "note": "Full 50/50 questions collected — no shortfall. Primary source 9japastquestions.com (questions/waec/computer-studies/2024-objective/1-50, free, no account), cross-checked stem-by-stem against qandahelp.com/waec-ssce-internal/computer-studies/2024 (all 50 stems present; all agree apart from the trailing \" A.\" option-letter artifact and the Q23 division sign, fixed) and against ExamPadi's 2024 sample (8 questions, all present in this set with identical stems and options except Q22 option D, where ExamPadi reads \"PEMDAS\" — a transcription error on their side, since PEMDAS is not an operation; the adopted D is \"Subtraction\", as on both 9japastquestions and qandahelp). Unlike 2025, ExamPadi's 2024 set is the SAME set as the adopted one (49 questions, one short of 50), so there is no May/June-vs-GCE conflict for 2024. PrepPlug's public sample Q1 also matches the adopted set. No Myschool crosscheck file exists for Computer Studies 2024. All 50 questions have 4 options (A-D), as in the other adopted papers. Fixes: Q9 (instruction moved to Q10), Q10 (instruction prepended), Q11 (answer D -> C, OR/NOT arithmetic), Q14 (answer A -> C, memory unit), Q23 (stem division sign). Three questions remain flagged and are excluded from the served set: Q23 (options A and B are the same correct expression), Q42 (options A and C both describe warm booting), Q48 (key uncertain, B vs C). Usable: 50 collected; 3 flagged, so 47 served. Figures: 11 downloaded as WebP from 9japastquestions and verified with `file` and by viewing — Table 1 (Q9), Figures 1+2 combined OR/NOT gates (Q10-Q13, byte-identical copies), Figure 3 CPU block diagram (Q14), Figure 4 flowchart diamond (Q20-Q21, byte-identical copies), Figure 5 Excel Paste icon (Q35), Figure 6 CorelDraw Pick tool (Q37), Figure 7 Bluetooth file transfer (Q47). Logic-gate answers recomputed from the figure: Q10 0011 OR 0101 = 0111, Q11 NOT(0011) OR 0101 = 1101 (source wrong), Q12 NOT(0101) OR 0011 = 1011, Q13 NOT(0111) = 1000.",
+ "questions": [
+  {
+   "correct": "D",
+   "id": "waec-csc-2024-001",
+   "number": 1,
+   "options": {
+    "A": "is operated using sophisticated skills.",
+    "B": "needs fuel before it can be operated by humans.",
+    "C": "performs different kinds of tasks diligently.",
+    "D": "requires little or no human intervention to work."
+   },
+   "solution": "An automatic system is one that requires little or no human intervention to work.",
+   "stem": "An automatic system is one that"
+  },
+  {
+   "correct": "B",
+   "id": "waec-csc-2024-002",
+   "number": 2,
+   "options": {
+    "A": "Accuracy",
+    "B": "Competitiveness",
+    "C": "Completeness",
+    "D": "Timeliness"
+   },
+   "solution": "Information must be accurate, complete and timely to be useful; competitiveness is not a standard quality feature of information.",
+   "stem": "Which of the following features of information is not important for meaningful decision?"
+  },
+  {
+   "correct": "C",
+   "id": "waec-csc-2024-003",
+   "number": 3,
+   "options": {
+    "A": "bot.",
+    "B": "console.",
+    "C": "embedded computer.",
+    "D": "mainframe computer."
+   },
+   "solution": "An embedded computer is designed to be within a larger device or system; the washing machine is one such case.",
+   "stem": "The microprocessor that controls a washing machine is known as"
+  },
+  {
+   "correct": "A",
+   "id": "waec-csc-2024-004",
+   "number": 4,
+   "options": {
+    "A": "Information is a product of data while knowledge is a product of information.",
+    "B": "Data produces knowledge while knowledge produces information.",
+    "C": "Data is a product of information while knowledge produces information.",
+    "D": "Knowledge is a product of data. Knowledge produces information while information produces data."
+   },
+   "solution": "Data provides the foundation upon which information is built; knowledge then emerges from information being applied.",
+   "stem": "Which of the following statements is true about data?"
+  },
+  {
+   "correct": "C",
+   "id": "waec-csc-2024-005",
+   "number": 5,
+   "options": {
+    "A": "assemblers.",
+    "B": "low level language.",
+    "C": "machine language.",
+    "D": "mnemonics."
+   },
+   "solution": "First generation computers used machine language, which consists of binary code (0's and 1's).",
+   "stem": "Instructions were written to the first generation computers using"
+  },
+  {
+   "correct": "B",
+   "id": "waec-csc-2024-006",
+   "number": 6,
+   "options": {
+    "A": "bars.",
+    "B": "beads.",
+    "C": "frame.",
+    "D": "string."
+   },
+   "solution": "Addition and subtraction in an abacus are done using the beads.",
+   "stem": "Addition and subtraction of numbers in Abacus are done using"
+  },
+  {
+   "correct": "A",
+   "id": "waec-csc-2024-007",
+   "number": 7,
+   "options": {
+    "A": "resetting the slide.",
+    "B": "using circular slide rule.",
+    "C": "using flat scales.",
+    "D": "using folded scales."
+   },
+   "solution": "Resetting the slide does not correct multiplication that goes off scale; rather it signifies the start of a new calculation.",
+   "stem": "In using the slide rule, multiplication that goes off the scale can be corrected by the following approaches except"
+  },
+  {
+   "correct": "D",
+   "id": "waec-csc-2024-008",
+   "number": 8,
+   "options": {
+    "A": "arithmetic logic unit.",
+    "B": "arithmetic operator.",
+    "C": "control unit.",
+    "D": "random access memory."
+   },
+   "solution": "RAM (Random Access Memory) only stores programs the computer is currently working on; once the program closes, RAM deletes it, hence it is short-term memory.",
+   "stem": "The computer's short-term memory is the"
+  },
+  {
+   "correct": "B",
+   "id": "waec-csc-2024-009",
+   "number": 9,
+   "options": {
+    "A": "AND",
+    "B": "EX-NOR",
+    "C": "EXOR",
+    "D": "NOR"
+   },
+   "solution": "An EX-NOR gate is a digital logic gate that outputs true (1) when an even number of true (1) inputs are present, making it an equivalent gate.",
+   "stem": "Which of the following logic devices is considered as equivalent gate?",
+   "note": "FIXED 2026-12-10: removed the instruction paragraph \"(Use the devices in Figures 1 and 2 to answer questions 10 to 13 given that the input variables X and Y have values of 0011 and 0101 respectively as shown in Table 1.)\" that 9japastquestions attaches to this stem; qandahelp carries the stem without it, and the instruction belongs before Q10, where it now opens the Q10 stem (same treatment as Computer Studies 2025 Q10). Its figure is Table 1 (X = 0011, Y = 0101) with the instruction text; the values are also stated in the Q10 stem.",
+   "image": "/images/waec/computer-studies/2024/waec-2024-csc-obj-09.webp"
+  },
+  {
+   "correct": "C",
+   "id": "waec-csc-2024-010",
+   "number": 10,
+   "options": {
+    "A": "0001",
+    "B": "0110",
+    "C": "0111",
+    "D": "1000"
+   },
+   "solution": "The gate in Figure 1 is an OR gate that gives 0 only when both inputs are 0, else it gives 1. With X=0011,Y=0101: Z=0111.",
+   "stem": "Use the devices in Figures 1 and 2 to answer this question. The input variables X and Y have values of 0011 and 0101 respectively. Compute the value of the output Z in Figure 1 using the values of X and Y given.",
+   "note": "FIXED 2026-12-10: instruction paragraph moved here from the Q9 stem (see Q9 note); the values X = 0011 and Y = 0101 are needed to answer, and the fuller stem follows the Computer Studies 2025 Q10 precedent.",
+   "image": "/images/waec/computer-studies/2024/waec-2024-csc-obj-10.webp"
+  },
+  {
+   "correct": "C",
+   "id": "waec-csc-2024-011",
+   "number": 11,
+   "options": {
+    "A": "0111",
+    "B": "1011",
+    "C": "1101",
+    "D": "1110"
+   },
+   "solution": "Figure 2 is a NOT gate. Passing X = 0011 through it gives 1100; 1100 OR Y (0101) = 1101.",
+   "stem": "If the input variable X in Figure 1 is passed through the device in Figure 2 before going into the logic gate in Figure 1, what will be the value of the output Z?",
+   "note": "FIXED 2026-12-10: answer changed D -> C. Figure 1 is an OR gate and Figure 2 a NOT gate (verified from the downloaded figure): NOT(0011) = 1100, and 1100 OR 0101 = 1101, which is option C. The source marks D (1110) and its explanation claims 1100 OR 0101 = 1110, which is wrong bitwise (1|0=1, 1|1=1, 0|0=0, 0|1=1). Solution rewritten.",
+   "image": "/images/waec/computer-studies/2024/waec-2024-csc-obj-11.webp"
+  },
+  {
+   "correct": "B",
+   "id": "waec-csc-2024-012",
+   "number": 12,
+   "options": {
+    "A": "0111",
+    "B": "1011",
+    "C": "1101",
+    "D": "0110"
+   },
+   "solution": "Y=0101 passed through the NOT gate becomes 1010. Passed through the OR gate with X=0011, Z=1011.",
+   "stem": "If the input variable Y in Figure 1 is passed through the device in Figure 2 before going into the logic gate in Figure 1, compute the resulting value of the output at Z.",
+   "image": "/images/waec/computer-studies/2024/waec-2024-csc-obj-12.webp"
+  },
+  {
+   "correct": "D",
+   "id": "waec-csc-2024-013",
+   "number": 13,
+   "options": {
+    "A": "0001",
+    "B": "0110",
+    "C": "0111",
+    "D": "1000"
+   },
+   "solution": "The original output Z from Figure 1 is 0111. Passing it through the NOT gate in Figure 2 gives 1000.",
+   "stem": "Using the given values of X and Y for the device in Figure 1, what will be the value of the output Z if it is passed through the device in Figure 2?",
+   "image": "/images/waec/computer-studies/2024/waec-2024-csc-obj-13.webp"
+  },
+  {
+   "correct": "C",
+   "id": "waec-csc-2024-014",
+   "number": 14,
+   "options": {
+    "A": "control unit.",
+    "B": "data bus.",
+    "C": "memory unit.",
+    "D": "register."
+   },
+   "solution": "In Figure 3, Q is the unit inside the system unit that exchanges data and instructions with the CPU; that is the memory unit. The control unit is a part of the CPU itself, not a separate box beside it.",
+   "stem": "The part labelled Q in Figure 3 is called",
+   "note": "FIXED 2026-12-10: answer changed A -> C (memory unit). Figure 3 (verified from the downloaded figure and qandahelp's cleaner copy) shows Q as the box inside the system unit exchanging data with the CPU below it; that is the memory unit. The source marks A (control unit), but the control unit sits inside the CPU, and the source's own explanation describes the memory unit (\"relies on the memory unit to store and retrieve data\") before concluding \"control unit\". Solution rewritten.",
+   "image": "/images/waec/computer-studies/2024/waec-2024-csc-obj-14.webp"
+  },
+  {
+   "correct": "D",
+   "id": "waec-csc-2024-015",
+   "number": 15,
+   "options": {
+    "A": "word processing package.",
+    "B": "spreadsheet application.",
+    "C": "graphic software.",
+    "D": "database management system."
+   },
+   "solution": "MS Access is an example of a database management system, similar to MySQL, Oracle and MongoDB.",
+   "stem": "MS Access is an example of"
+  },
+  {
+   "correct": "D",
+   "id": "waec-csc-2024-016",
+   "number": 16,
+   "options": {
+    "A": "convert source code to object code.",
+    "B": "enable hardware and software control and manage the system.",
+    "C": "help to clean disk space and manage installation of applications.",
+    "D": "help to improve the functionality of hardware devices."
+   },
+   "solution": "Device drivers improve the functionality of hardware devices.",
+   "stem": "Which of the following statements explains the function of device drivers? They"
+  },
+  {
+   "correct": "C",
+   "id": "waec-csc-2024-017",
+   "number": 17,
+   "options": {
+    "A": "conversion of source code to object code.",
+    "B": "enhancement of communication between hardware and the computer system.",
+    "C": "removal of malware from the computer.",
+    "D": "to improve the functionality of hardware devices."
+   },
+   "solution": "Utility software performs tasks that help manage, maintain and optimize computer systems, including removal of malware.",
+   "stem": "One usefulness of utility software in the computer is"
+  },
+  {
+   "correct": "D",
+   "id": "waec-csc-2024-018",
+   "number": 18,
+   "options": {
+    "A": "enhances the booting process.",
+    "B": "manages computer devices.",
+    "C": "manages storage location.",
+    "D": "protects the computer from surge."
+   },
+   "solution": "The Operating System does not protect the computer from surge; that is the job of a surge protector, e.g. an Uninterruptible Power Supply (UPS).",
+   "stem": "Which of the following statements about operating system is false? It"
+  },
+  {
+   "correct": "A",
+   "id": "waec-csc-2024-019",
+   "number": 19,
+   "options": {
+    "A": "fixing errors.",
+    "B": "introducing bugs.",
+    "C": "removing virus.",
+    "D": "writing error messages."
+   },
+   "solution": "Debugging is the process of identifying, isolating and fixing errors, bugs or glitches in a program.",
+   "stem": "Debugging in program development is the process of"
+  },
+  {
+   "correct": "A",
+   "id": "waec-csc-2024-020",
+   "number": 20,
+   "options": {
+    "A": "Decision box",
+    "B": "Manual input",
+    "C": "Preparation",
+    "D": "Process"
+   },
+   "solution": "This diamond symbol represents the decision box.",
+   "stem": "Identify the flowchart symbol in Figure 4.",
+   "image": "/images/waec/computer-studies/2024/waec-2024-csc-obj-20.webp"
+  },
+  {
+   "correct": "B",
+   "id": "waec-csc-2024-021",
+   "number": 21,
+   "options": {
+    "A": "show the preparation stage.",
+    "B": "represent a decision-making point.",
+    "C": "input data manually in a flowchart.",
+    "D": "execute a process."
+   },
+   "solution": "The symbol is used to represent a decision-making point.",
+   "stem": "The flowchart symbol in Figure 4 is used to",
+   "image": "/images/waec/computer-studies/2024/waec-2024-csc-obj-21.webp"
+  },
+  {
+   "correct": "D",
+   "id": "waec-csc-2024-022",
+   "number": 22,
+   "options": {
+    "A": "Addition",
+    "B": "Division",
+    "C": "Exponentiation",
+    "D": "Subtraction"
+   },
+   "solution": "Order of operations is PEMDAS: Parentheses, Exponents, Multiplication, Division, Addition, Subtraction -- Subtraction is executed last.",
+   "stem": "Which of the following operations will be executed last in a program?"
+  },
+  {
+   "correct": "B",
+   "id": "waec-csc-2024-023",
+   "number": 23,
+   "options": {
+    "A": "X = P + Q*(R/S)",
+    "B": "X = P + Q*(R/S)",
+    "C": "X = P + Q(R/S)",
+    "D": "X = P + Q(R/S)"
+   },
+   "solution": "In QBASIC, multiplication is represented by an asterisk (*) and division by a forward slash (/), so x = p + q(r ÷ s) becomes X = P + Q*(R/S).",
+   "stem": "The equation x = p + q(r ÷ s) can be expressed in QBASIC programming as",
+   "note": "FIXED 2026-12-10: stem corrected \"q(r + s)\" -> \"q(r ÷ s)\"; qandahelp's text carries the division sign and all four options contain R/S (division), so the source's \"+\" is a mangled \"÷\". The source's option text carries a literal \"(as printed, variant)\" placeholder on B and D; the true options were read from qandahelp's rendered image of the question: A and B are both X = P + Q*(R/S) (one typeset as a fraction, one inline) and C and D are both X = P + Q(R/S). The question is FLAGGED because options A and B are the same correct expression.",
+   "flag": "DUPLICATE_CORRECT_OPTIONS: options A and B are the same expression X = P + Q*(R/S) (fraction vs inline typesetting in the source image), so the question has two correct options; the source marks B. Excluded from the served set."
+  },
+  {
+   "correct": "A",
+   "id": "waec-csc-2024-024",
+   "number": 24,
+   "options": {
+    "A": "All boxes of flowcharts are connected with arrows to show the logical connection between them.",
+    "B": "All flowchart process boxes are connected with on page connector to show the flow of operation.",
+    "C": "All flowcharts start with a start box and end with a decision box.",
+    "D": "The flow of control must always enter an object from bottom to top."
+   },
+   "solution": "All boxes in a flowchart must be connected with arrows to show the logical connection between them.",
+   "stem": "Which of the following statements is true about the rules of flowcharting?"
+  },
+  {
+   "correct": "C",
+   "id": "waec-csc-2024-025",
+   "number": 25,
+   "options": {
+    "A": "change the analysis portion for different compilers.",
+    "B": "ensure that full native compiler is used for every new machine that will run the program.",
+    "C": "make it easier to apply the source code modifications to improve code performance.",
+    "D": "make the synthesis part of the compiler target-machine dependent."
+   },
+   "solution": "Translating source code into intermediate code makes it easier to apply source code modifications to improve code performance.",
+   "stem": "In computer programming, it is advised to translate source code into intermediate code to"
+  },
+  {
+   "correct": "B",
+   "id": "waec-csc-2024-026",
+   "number": 26,
+   "options": {
+    "A": "domain name.",
+    "B": "hyperlink.",
+    "C": "shortcut.",
+    "D": "icon."
+   },
+   "solution": "A hyperlink is a graphic or text in a document or webpage that links to another file, object, or other document.",
+   "stem": "A graphic or text in a document or web page that links to another file or object is referred to as"
+  },
+  {
+   "correct": "C",
+   "id": "waec-csc-2024-027",
+   "number": 27,
+   "options": {
+    "A": "podcast.",
+    "B": "email.",
+    "C": "chat room.",
+    "D": "facsimile."
+   },
+   "solution": "Chat rooms allow for real-time text-based conversations with little to no time lag.",
+   "stem": "Instant messages can be sent with little or no time lag using"
+  },
+  {
+   "correct": "B",
+   "id": "waec-csc-2024-028",
+   "number": 28,
+   "options": {
+    "A": "Ensure that antivirus is updated regularly",
+    "B": "Do not click on links in emails from untrusted sources",
+    "C": "Do not download from untrusted sites",
+    "D": "Use a strong password at all times"
+   },
+   "solution": "Phishing is a cybercrime where attackers try to trick individuals into revealing sensitive information; one way to prevent it is to not click on links in emails from untrusted sources.",
+   "stem": "Which of the following statements is true about preventing phishing?"
+  },
+  {
+   "correct": "B",
+   "id": "waec-csc-2024-029",
+   "number": 29,
+   "options": {
+    "A": "Computers are connected node-to-node.",
+    "B": "Computers are connected to a central device.",
+    "C": "The connection is linear in shape.",
+    "D": "The connection is a tree-like structure."
+   },
+   "solution": "In star topology, computers are connected to a central device (hub or switch).",
+   "stem": "Which of the following statements is true about star topologies?"
+  },
+  {
+   "correct": "D",
+   "id": "waec-csc-2024-030",
+   "number": 30,
+   "options": {
+    "A": "wasscesc2024",
+    "B": "WASSCESC2024",
+    "C": "2024wasscesc",
+    "D": "WASSCEScHool-Candidates@2024"
+   },
+   "solution": "A very secure password is one with a large number of characters, complex (uppercase, lowercase and special characters mixed) and unpredictable.",
+   "stem": "An internet user secures his social media account by regularly changing passwords. Which of the following passwords produces the best security?"
+  },
+  {
+   "correct": "B",
+   "id": "waec-csc-2024-031",
+   "number": 31,
+   "options": {
+    "A": "Private network that uses internet protocol and is accessible by all visitors to an organization's website.",
+    "B": "Private network that uses internet protocol and is accessible by employees of an organization.",
+    "C": "Private network which does not use internet protocol and is accessible by an employee of an organization.",
+    "D": "Public network that uses internet protocol and is accessible by all visitors to an organization's website."
+   },
+   "solution": "The intranet is a private network that uses internet protocol and is accessible by the employees of an organization.",
+   "stem": "Which of the following statements is true about intranet?"
+  },
+  {
+   "correct": "D",
+   "id": "waec-csc-2024-032",
+   "number": 32,
+   "options": {
+    "A": "editing.",
+    "B": "formatting.",
+    "C": "modifying.",
+    "D": "proof reading."
+   },
+   "solution": "Proof-reading is the art of checking for errors in a word document before publishing.",
+   "stem": "The art of checking for errors in a Word document before publishing is referred to as"
+  },
+  {
+   "correct": "A",
+   "id": "waec-csc-2024-033",
+   "number": 33,
+   "options": {
+    "A": "fields.",
+    "B": "files.",
+    "C": "records.",
+    "D": "tuples."
+   },
+   "solution": "Columns in MS Access are called fields. Rows are called records.",
+   "stem": "Columns in MS Access are referred to as"
+  },
+  {
+   "correct": "B",
+   "id": "waec-csc-2024-034",
+   "number": 34,
+   "options": {
+    "A": "Word processor",
+    "B": "Spreadsheet package",
+    "C": "Graphic package",
+    "D": "Database Management System"
+   },
+   "solution": "Spreadsheet package is suitable for making budgets.",
+   "stem": "Which of the following application packages is suitable for making budgets?"
+  },
+  {
+   "correct": "C",
+   "id": "waec-csc-2024-035",
+   "number": 35,
+   "options": {
+    "A": "A copy of the selection is put on the clipboard so that user can paste somewhere else.",
+    "B": "A label that spans multiple columns is created.",
+    "C": "Content on the clipboard is added to the document.",
+    "D": "Selected range of cells is quickly converted to a table with its own style."
+   },
+   "solution": "This icon is the paste icon. When clicked, the content on the clipboard is added to the document.",
+   "stem": "What happens when a user clicks on the icon in Figure 5 on the Microsoft Excel menu bar?",
+   "image": "/images/waec/computer-studies/2024/waec-2024-csc-obj-35.webp"
+  },
+  {
+   "correct": "D",
+   "id": "waec-csc-2024-036",
+   "number": 36,
+   "options": {
+    "A": "Edit -> Comment.",
+    "B": "File -> Comment.",
+    "C": "Insert -> Comment.",
+    "D": "Review -> Comment."
+   },
+   "solution": "To add a new comment in MS Excel, go to the Review tab and click new comment.",
+   "stem": "New comment can be added to a cell in MS Excel by using the procedure"
+  },
+  {
+   "correct": "D",
+   "id": "waec-csc-2024-037",
+   "number": 37,
+   "options": {
+    "A": "change the magnification level in drawing window.",
+    "B": "draw lines and curves.",
+    "C": "edit the shape of objects.",
+    "D": "select and transform objects."
+   },
+   "solution": "The object shown is the Pick tool. It is used to select and transform objects.",
+   "stem": "What is the function of the CorelDraw Toolbox object shown in Figure 6? It is used to",
+   "image": "/images/waec/computer-studies/2024/waec-2024-csc-obj-37.webp"
+  },
+  {
+   "correct": "B",
+   "id": "waec-csc-2024-038",
+   "number": 38,
+   "options": {
+    "A": "It is a data structure that reduces the speed of data retrieval operations on a database table.",
+    "B": "It is used to quickly locate data without searching every row in a table.",
+    "C": "It is created using only two rows of a database table to uniquely identify each record.",
+    "D": "It allows relational database to split and store data in different tables, while linking disparate items."
+   },
+   "solution": "An index data structure can be used to quickly locate data without searching every row in a table every time a database table is accessed.",
+   "stem": "Which of the following statements about index is true?"
+  },
+  {
+   "correct": "D",
+   "id": "waec-csc-2024-039",
+   "number": 39,
+   "options": {
+    "A": "system bus.",
+    "B": "data bus.",
+    "C": "data cable.",
+    "D": "address bus."
+   },
+   "solution": "Address bus is a collection of computer wires used to identify memory location in a computer.",
+   "stem": "A collection of computer wires used to identify memory location in a computer is"
+  },
+  {
+   "correct": "B",
+   "id": "waec-csc-2024-040",
+   "number": 40,
+   "options": {
+    "A": "current program in operation.",
+    "B": "preset instructions for operation.",
+    "C": "user instructions.",
+    "D": "volatile programs."
+   },
+   "solution": "The ROM contains preset instructions for operation. It is a non-volatile memory.",
+   "stem": "Read Only Memory (ROM) contains"
+  },
+  {
+   "correct": "B",
+   "id": "waec-csc-2024-041",
+   "number": 41,
+   "options": {
+    "A": "uninstalled from the computer.",
+    "B": "permanently deleted from the computer.",
+    "C": "deleted and sent to the Recycle Bin.",
+    "D": "deleted and kept in the clipboard."
+   },
+   "solution": "This permanently deletes the file from the computer without storing it in the Recycle Bin.",
+   "stem": "What happens when the Shift key is pressed down while deleting a file from the computer? The file is"
+  },
+  {
+   "correct": "A",
+   "id": "waec-csc-2024-042",
+   "number": 42,
+   "options": {
+    "A": "reloads the operating system while still running in the background.",
+    "B": "loads the operating system into memory from the power-on button.",
+    "C": "reloads the operating system into memory while still running.",
+    "D": "loads the application into memory from rest state."
+   },
+   "solution": "Warm booting reloads the operating system while running in the background.",
+   "stem": "Which of the following statements about warm booting is true? The computer",
+   "flag": "DUPLICATE_MEANING_OPTIONS: options A (\"reloads the operating system while still running in the background\") and C (\"reloads the operating system into memory while still running\") both describe warm booting correctly; the same pair appears on ExamPadi, so the defect is in the paper as printed, not the transcription. The source marks A. Excluded from the served set."
+  },
+  {
+   "correct": "C",
+   "id": "waec-csc-2024-043",
+   "number": 43,
+   "options": {
+    "A": "0 to 32.",
+    "B": "0 to 64.",
+    "C": "0 to 127.",
+    "D": "0 to 128."
+   },
+   "solution": "The ASCII character set represents characters using numeric code ranging from 0 to 127 (128 characters in total).",
+   "stem": "The ASCII character set represents alphabetical and control characters using numeric code ranging from"
+  },
+  {
+   "correct": "A",
+   "id": "waec-csc-2024-044",
+   "number": 44,
+   "options": {
+    "A": "2TB",
+    "B": "12GB",
+    "C": "240MB",
+    "D": "800KB"
+   },
+   "solution": "1TB=1024GB, so 2TB=2x1024=2048GB, which is larger than any other option.",
+   "stem": "Which of the following hard disk drive memory capacities can store the largest size of data?"
+  },
+  {
+   "correct": "A",
+   "id": "waec-csc-2024-045",
+   "number": 45,
+   "options": {
+    "A": "01000001",
+    "B": "01000010",
+    "C": "01100001",
+    "D": "01100010"
+   },
+   "solution": "A in standard ASCII is 65 (decimal), which is 01000001 in binary form.",
+   "stem": "The equivalent of the letter A in the standard ASCII is"
+  },
+  {
+   "correct": "D",
+   "id": "waec-csc-2024-046",
+   "number": 46,
+   "options": {
+    "A": "brand name.",
+    "B": "payroll.",
+    "C": "price list.",
+    "D": "stock."
+   },
+   "solution": "Stock file contains reference data (e.g. quantity of inventory) that is frequently altered to reflect changes.",
+   "stem": "One example of a file containing reference data which is usually altered is"
+  },
+  {
+   "correct": "C",
+   "id": "waec-csc-2024-047",
+   "number": 47,
+   "options": {
+    "A": "backup files on a computer.",
+    "B": "repair a corrupted file on a computer.",
+    "C": "transfer files from one device to another.",
+    "D": "update software on a device."
+   },
+   "solution": "This process involves the transfer of files from one device to another via Bluetooth.",
+   "stem": "Figure 7 represents a procedure to",
+   "image": "/images/waec/computer-studies/2024/waec-2024-csc-obj-47.webp"
+  },
+  {
+   "correct": "C",
+   "id": "waec-csc-2024-048",
+   "number": 48,
+   "options": {
+    "A": "the file is shared.",
+    "B": "the file is corrupt.",
+    "C": "the removable storage device is corrupt.",
+    "D": "there is a link to the file."
+   },
+   "solution": "This can occur when the storage device is corrupt, making the file inaccessible and appear as a shortcut icon.",
+   "stem": "A user observed that a certain file in a removable storage device changed to a shortcut icon. This implies that",
+   "flag": "UNCERTAIN_KEY: the source marks C (\"the removable storage device is corrupt\"), but B (\"the file is corrupt\") is also defensible for a file that changed to a shortcut icon (the classic shortcut-virus symptom is neither option exactly), and no second source exposes a key for this question. Excluded from the served set."
+  },
+  {
+   "correct": "C",
+   "id": "waec-csc-2024-049",
+   "number": 49,
+   "options": {
+    "A": "encoder.",
+    "B": "binary code.",
+    "C": "password.",
+    "D": "barcode."
+   },
+   "solution": "Password is a set of characters used to authenticate a computer user.",
+   "stem": "Set of characters used to authenticate a computer user is called"
+  },
+  {
+   "correct": "B",
+   "id": "waec-csc-2024-050",
+   "number": 50,
+   "options": {
+    "A": "A network transmission system that increases the speed of incoming and outgoing network traffic.",
+    "B": "A network security system that establishes a barrier between a trusted internal network and an untrusted external network such as the Internet.",
+    "C": "A data structure that improves the speed of data retrieval operations.",
+    "D": "A data structure created using only two rows of a database table to uniquely identify each record."
+   },
+   "solution": "A firewall is a network security system that establishes a barrier between a trusted internal network and an untrusted external network such as the Internet.",
+   "stem": "Which of the following statements about firewall is correct?"
+  }
+ ],
+ "qualityFlags": {
+  "fixed": [
+   "waec-csc-2024-009",
+   "waec-csc-2024-010",
+   "waec-csc-2024-011",
+   "waec-csc-2024-014",
+   "waec-csc-2024-023"
+  ],
+  "flagged": [
+   "waec-csc-2024-023",
+   "waec-csc-2024-042",
+   "waec-csc-2024-048"
+  ],
+  "notes": [
+   "Q7 (slide rule): \"resetting the slide\" kept as the exception answer; resetting starts a new calculation rather than correcting an off-scale product.",
+   "Q22 option D: ExamPadi reads \"PEMDAS\" where 9japastquestions and qandahelp read \"Subtraction\"; PEMDAS is the acronym for the order of operations, not an operation, so ExamPadi's D is a transcription error and \"Subtraction\" was kept.",
+   "Q25 (intermediate code): kept as the source marks it (C); the standard compiler-design rationale is that intermediate code makes the synthesis part machine-independent and the analysis part reusable.",
+   "Q36: D (\"Review -> Comment\") kept as marked; in current MS Excel New Comment sits on the Review tab.",
+   "Q46: D (\"stock\") kept as marked; a stock file holds reference data (quantities) that is altered frequently.",
+   "Q9's figure is Table 1 with the instruction text for questions 10-13; the X/Y values are also stated in the Q10 stem.",
+   "Stems had the source's trailing \" A.\" option-letter artifact stripped (same treatment as the 2025 paper); no stem wording was changed otherwise except Q9, Q10 and Q23 (see their notes)."
+  ],
+  "diagramsSaved": [
+   "waec-2024-csc-obj-09.webp",
+   "waec-2024-csc-obj-10.webp",
+   "waec-2024-csc-obj-11.webp",
+   "waec-2024-csc-obj-12.webp",
+   "waec-2024-csc-obj-13.webp",
+   "waec-2024-csc-obj-14.webp",
+   "waec-2024-csc-obj-20.webp",
+   "waec-2024-csc-obj-21.webp",
+   "waec-2024-csc-obj-35.webp",
+   "waec-2024-csc-obj-37.webp",
+   "waec-2024-csc-obj-47.webp"
+  ],
+  "diagramsNotDownloaded": [],
+  "excludedNonObjective": "Theory questions not collected — objective paper only; no theory questions appeared in the fetched pages. (The separate 2024 Theory paper, 5 questions, exists on 9japastquestions and was not collected.)",
+  "duplicates": [],
+  "solutionsRewritten": [
+   "waec-csc-2024-011",
+   "waec-csc-2024-014",
+   "waec-csc-2024-023"
+  ]
+ }
+}
