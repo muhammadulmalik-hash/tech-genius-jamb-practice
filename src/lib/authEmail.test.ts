@@ -1,8 +1,10 @@
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import {
   buildPasswordResetEmail,
+  buildSigninCodeEmail,
   buildVerificationEmail,
   sendPasswordResetEmail,
+  sendSigninCodeEmail,
   sendVerificationCodeEmail,
 } from "./authEmail";
 
@@ -35,6 +37,36 @@ describe("account emails", () => {
     expect(text).toContain("482916");
     expect(text).toContain("20 minutes");
     expect(html).toContain("482916");
+  });
+
+  it("the sign-in code email is worded for signing in, not creating an account", () => {
+    const { subject, text, html } = buildSigninCodeEmail("482916", 20);
+    expect(subject).toContain("sign-in code");
+    expect(text).toContain("482916");
+    expect(text).toContain("20 minutes");
+    expect(text).toContain("finish signing in");
+    expect(text).not.toContain("creating your account");
+    expect(html).toContain("482916");
+    expect(html).toContain("finish signing in");
+    expect(html).not.toContain("creating your account");
+  });
+
+  it("the sign-up verification email still says finish creating your account", () => {
+    const { text, html } = buildVerificationEmail("482916", 20);
+    expect(text).toContain("finish creating your account");
+    expect(html).toContain("finish creating your account");
+  });
+
+  it("sends the sign-in code through an injected transporter", async () => {
+    const mailer = fakeTransporter();
+    const result = await sendSigninCodeEmail("aisha@example.com", "482916", 20, mailer as never);
+    expect(result).toEqual({ sent: true });
+    expect(mailer.sendMail).toHaveBeenCalledOnce();
+    const args = mailer.sendMail.mock.calls[0][0] as { to: string; text: string };
+    expect(args.to).toBe("aisha@example.com");
+    expect(args.text).toContain("482916");
+    expect(args.text).toContain("finish signing in");
+    expect(args.text).not.toContain("creating your account");
   });
 
   it("the reset email carries the link and the expiry", () => {

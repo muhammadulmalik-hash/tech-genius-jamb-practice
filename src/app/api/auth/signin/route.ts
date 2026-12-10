@@ -1,6 +1,6 @@
 import { NextResponse } from "next/server";
 import { prisma } from "@/lib/prisma";
-import { createSession, findUserByEmail, isValidEmail, normaliseEmail, verifyPassword } from "@/lib/auth";
+import { findUserByEmail, isValidEmail, normaliseEmail, verifyPassword } from "@/lib/auth";
 import {
   clearLimit,
   clientIp,
@@ -12,6 +12,7 @@ import {
   SIGNIN_ACCOUNT_RULE,
   SIGNIN_IP_RULE,
 } from "@/lib/rateLimit";
+import { issueSigninCode } from "@/lib/verification";
 
 function unavailable() {
   return NextResponse.json(
@@ -21,15 +22,22 @@ function unavailable() {
 }
 
 /**
- * Sign in with email + password. The error never says whether the
- * email or the password was wrong — both failures read the same.
+ * Sign in with email + password — step 1 of 2. The error never
+ * says whether the email or the password was wrong — both
+ * failures read the same.
+ *
+ * A correct password does NOT open a session: it earns a
+ * 6-digit code to the email, exactly as at sign-up, and only
+ * entering that code (see /api/auth/signin/verify) signs the
+ * student in. No session, cookie or token is created here.
  *
  * Brute-force limits: 5 wrong passwords in 15 minutes blocks
  * that account's sign-ins for 15 minutes, and 30 wrong passwords
  * in 15 minutes from one address blocks that address. A
- * successful sign-in clears the account's failure count. A
- * correct password for an UNVERIFIED email does not sign in —
- * it answers 403 and points at verification instead.
+ * successful password clears the account's failure count. A
+ * correct password for an UNVERIFIED email does not send a
+ * sign-in code — it answers 403 and points at verification
+ * instead.
  */
 export async function POST(request: Request) {
   if (!prisma) return unavailable();
@@ -91,6 +99,21 @@ export async function POST(request: Request) {
     );
   }
   await clearLimit(accountKey);
-  await createSession(user.id);
-  return NextResponse.json({ ok: true, user: { id: user.id, name: user.name, email: user.email } });
+  // The password was right, but the student is not signed in
+  // yet: a fresh code goes to the email, and only entering it
+  // opens the session. A code asked for within a minute of the
+  // last one is refused — the student already has a live code.
+  const issued = await issueSigninCode(user.id, user.email);
+  if (!issued.ok) {
+    return NextResponse.json(
+      { error: "A code was just sent to that email. Wait a minute before asking again." },
+      { status: 429 },
+    );
+  }
+  return NextResponse.json({
+    ok: true,
+    needsSigninCode: true,
+    email,
+    emailSent: issued.emailSent,
+  });
 }
