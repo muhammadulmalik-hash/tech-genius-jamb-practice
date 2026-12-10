@@ -31,7 +31,7 @@ vi.mock("@/lib/auth", async (importOriginal) => ({
 }));
 
 vi.mock("@/lib/verification", () => ({
-  issueVerificationCode: mocks.issueCode,
+  issueSigninCode: mocks.issueCode,
 }));
 
 vi.mock("next/headers", () => ({

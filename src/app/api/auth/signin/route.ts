@@ -12,7 +12,7 @@ import {
   SIGNIN_ACCOUNT_RULE,
   SIGNIN_IP_RULE,
 } from "@/lib/rateLimit";
-import { issueVerificationCode } from "@/lib/verification";
+import { issueSigninCode } from "@/lib/verification";
 
 function unavailable() {
   return NextResponse.json(
@@ -103,7 +103,7 @@ export async function POST(request: Request) {
   // yet: a fresh code goes to the email, and only entering it
   // opens the session. A code asked for within a minute of the
   // last one is refused — the student already has a live code.
-  const issued = await issueVerificationCode(user.id, user.email);
+  const issued = await issueSigninCode(user.id, user.email);
   if (!issued.ok) {
     return NextResponse.json(
       { error: "A code was just sent to that email. Wait a minute before asking again." },

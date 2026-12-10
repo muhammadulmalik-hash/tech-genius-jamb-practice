@@ -21,7 +21,7 @@ import { randomInt, createHash, timingSafeEqual } from "node:crypto";
 import type { Transporter } from "nodemailer";
 import { prisma } from "./prisma";
 import { findUserByEmail } from "./auth";
-import { sendVerificationCodeEmail } from "./authEmail";
+import { sendSigninCodeEmail, sendVerificationCodeEmail } from "./authEmail";
 
 /** A code is valid for 20 minutes. */
 export const VERIFICATION_CODE_MINUTES = 20;
@@ -50,10 +50,16 @@ export type IssueCodeResult =
  * the mail setup is missing or the send fails — the account
  * stays, and the student can ask for a new code from the
  * verification page.
+ *
+ * The kind picks the email wording: "signup" for the code sent
+ * at account creation, "signin" for the code sent after a
+ * correct password at sign-in. Same code, same expiry, same
+ * limits — only the wording differs.
  */
-export async function issueVerificationCode(
+async function issueCode(
   userId: string,
   email: string,
+  kind: "signup" | "signin",
   transporter?: Transporter,
   now = new Date(),
 ): Promise<IssueCodeResult> {
@@ -86,17 +92,36 @@ export async function issueVerificationCode(
   });
   let emailSent = false;
   try {
-    const sent = await sendVerificationCodeEmail(
-      email,
-      code,
-      VERIFICATION_CODE_MINUTES,
-      transporter,
-    );
+    const sendCodeEmail =
+      kind === "signin" ? sendSigninCodeEmail : sendVerificationCodeEmail;
+    const sent = await sendCodeEmail(email, code, VERIFICATION_CODE_MINUTES, transporter);
     emailSent = sent.sent;
   } catch (err) {
     console.error("verification: could not send code", err);
   }
   return { ok: true, emailSent };
+}
+
+/** Issue a fresh sign-up code — the code sent at account creation. */
+export async function issueVerificationCode(
+  userId: string,
+  email: string,
+  transporter?: Transporter,
+  now = new Date(),
+): Promise<IssueCodeResult> {
+  return issueCode(userId, email, "signup", transporter, now);
+}
+
+/** Issue a fresh sign-in code — the code sent after a correct
+ * password at sign-in. Same code, same expiry, same limits as
+ * the sign-up code; only the email wording is for signing in. */
+export async function issueSigninCode(
+  userId: string,
+  email: string,
+  transporter?: Transporter,
+  now = new Date(),
+): Promise<IssueCodeResult> {
+  return issueCode(userId, email, "signin", transporter, now);
 }
 
 export type VerifyCodeResult =
@@ -253,7 +278,7 @@ export async function resendSigninCode(
   // Send to the stored address (migrated to normalised form when
   // the fallback found a pre-fix account) — the same inbox either
   // way, but the canonical address is what the account holds now.
-  const issued = await issueVerificationCode(user.id, user.email, transporter, now);
+  const issued = await issueSigninCode(user.id, user.email, transporter, now);
   if (!issued.ok) return issued;
   return { ok: true, sent: issued.emailSent };
 }

@@ -1,6 +1,7 @@
 import { describe, expect, it, vi, beforeEach } from "vitest";
 import {
   hashVerificationCode,
+  issueSigninCode,
   issueVerificationCode,
   resendSigninCode,
   resendVerificationCode,
@@ -65,6 +66,11 @@ function codeFromMail(mailer: { sendMail: ReturnType<typeof vi.fn> }): string {
   const match = args.text.match(/\b(\d{6})\b/);
   if (!match) throw new Error("no code in the sent email");
   return match[1];
+}
+
+function lastMailText(mailer: { sendMail: ReturnType<typeof vi.fn> }): string {
+  const calls = mailer.sendMail.mock.calls;
+  return (calls[calls.length - 1][0] as { text: string }).text;
 }
 
 function wireStore() {
@@ -163,6 +169,15 @@ describe("email verification", () => {
     expect(result).toEqual({ ok: true, userId: "user-1" });
     expect(users.get("user-1")?.emailVerified).toBe(true);
     expect(tokens.size).toBe(0);
+  });
+
+  it("a sign-up code email is still worded for creating the account", async () => {
+    seedUser(false);
+    const mailer = fakeMailer();
+    await issueVerificationCode("user-1", "aisha@example.com", mailer as never, NOW);
+    const text = lastMailText(mailer);
+    expect(text).toContain("finish creating your account");
+    expect(text).not.toContain("signing in");
   });
 
   it("a used code cannot be used again", async () => {
@@ -334,10 +349,22 @@ describe("sign-in codes", () => {
     wireStore();
   });
 
+  it("a sign-in code email is worded for signing in, not creating an account", async () => {
+    seedUser(true);
+    const mailer = fakeMailer();
+    await issueSigninCode("user-1", "aisha@example.com", mailer as never, NOW);
+    const text = lastMailText(mailer);
+    expect(text).toContain("finish signing in");
+    expect(text).not.toContain("creating your account");
+    // The code in that email still verifies the sign-in.
+    const code = codeFromMail(mailer);
+    expect(await verifySigninCode("aisha@example.com", code, NOW)).toMatchObject({ ok: true });
+  });
+
   it("a sign-in code works for a verified password account and is single-use", async () => {
     seedUser(true);
     const mailer = fakeMailer();
-    await issueVerificationCode("user-1", "aisha@example.com", mailer as never, NOW);
+    await issueSigninCode("user-1", "aisha@example.com", mailer as never, NOW);
     const code = codeFromMail(mailer);
 
     const result = await verifySigninCode("aisha@example.com", code, new Date(NOW.getTime() + MINUTE));
@@ -358,7 +385,7 @@ describe("sign-in codes", () => {
     // alone can never sign in as an account that has no password.
     seedUser(true, "aisha@example.com", null);
     const mailer = fakeMailer();
-    await issueVerificationCode("user-1", "aisha@example.com", mailer as never, NOW);
+    await issueSigninCode("user-1", "aisha@example.com", mailer as never, NOW);
     const code = codeFromMail(mailer);
     expect(await verifySigninCode("aisha@example.com", code, NOW)).toEqual({
       ok: false,
@@ -372,7 +399,7 @@ describe("sign-in codes", () => {
   it("a wrong sign-in code is counted, and the 5th kills the code", async () => {
     seedUser(true);
     const mailer = fakeMailer();
-    await issueVerificationCode("user-1", "aisha@example.com", mailer as never, NOW);
+    await issueSigninCode("user-1", "aisha@example.com", mailer as never, NOW);
     const code = codeFromMail(mailer);
     for (let i = 0; i < MAX_VERIFICATION_ATTEMPTS - 1; i += 1) {
       expect(await verifySigninCode("aisha@example.com", "000000", NOW)).toEqual({
@@ -394,7 +421,7 @@ describe("sign-in codes", () => {
   it("an expired sign-in code is rejected and deleted", async () => {
     seedUser(true);
     const mailer = fakeMailer();
-    await issueVerificationCode("user-1", "aisha@example.com", mailer as never, NOW);
+    await issueSigninCode("user-1", "aisha@example.com", mailer as never, NOW);
     const code = codeFromMail(mailer);
     expect(
       await verifySigninCode("aisha@example.com", code, new Date(NOW.getTime() + 21 * MINUTE)),
@@ -405,7 +432,7 @@ describe("sign-in codes", () => {
   it("a sign-in resend issues a fresh code to a verified password account", async () => {
     seedUser(true);
     const mailer = fakeMailer();
-    await issueVerificationCode("user-1", "aisha@example.com", mailer as never, NOW);
+    await issueSigninCode("user-1", "aisha@example.com", mailer as never, NOW);
     const firstCode = codeFromMail(mailer);
     const again = await resendSigninCode(
       "aisha@example.com",
@@ -427,7 +454,7 @@ describe("sign-in codes", () => {
   it("a sign-in resend is refused within a minute of the last code", async () => {
     seedUser(true);
     const mailer = fakeMailer();
-    await issueVerificationCode("user-1", "aisha@example.com", mailer as never, NOW);
+    await issueSigninCode("user-1", "aisha@example.com", mailer as never, NOW);
     const again = await resendSigninCode(
       "aisha@example.com",
       mailer as never,
