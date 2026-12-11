@@ -89,11 +89,122 @@ function buttonByText(text: string): HTMLButtonElement {
   return found as HTMLButtonElement;
 }
 
-/** The question fetches, split into display fetches and prefetches. */
+/** Every question fetch the room made. */
 function questionFetches() {
   return fetchMock.mock.calls
     .map((call) => String(call[0]))
     .filter((url) => url.includes("/api/waec/questions"));
+}
+
+
+/** The run fetches (indices=...), which record no views. */
+function runFetches() {
+  return questionFetches().filter((u) => u.includes("indices="));
+}
+
+/** The single-stem display fetches (index=...), which record views. */
+function recordingFetches() {
+  return questionFetches().filter((u) => u.includes("index="));
+}
+
+/** Serve stems from a bank the way the endpoint does: a run
+ * (indices=...) gets one entry per index, a display fetch
+ * (index=...) gets the single question. */
+function serveQuestions(url: string, bank: WaecClientQuestion[]) {
+  const parsed = new URL(url, "http://localhost");
+  const rawIndices = parsed.searchParams.get("indices");
+  if (rawIndices !== null) {
+    const indices = rawIndices.split(",").map(Number);
+    return {
+      ok: true,
+      status: 200,
+      json: async () => ({
+        questions: indices.map((index) => ({ index, question: bank[index] })),
+      }),
+    };
+  }
+  const index = Number(parsed.searchParams.get("index"));
+  return {
+    ok: true,
+    status: 200,
+    json: async () => ({ question: bank[index] }),
+  };
+}
+
+function paywalledResponse() {
+  return {
+    ok: false,
+    status: 402,
+    json: async () => ({
+      error: "You have viewed your 10 free questions for this test.",
+      needsSubscription: true,
+      freeViewLimit: 10,
+    }),
+  };
+}
+
+/** A free user whose budget is already spent past index 9:
+ * runs withhold indices 10+ as refused entries, a display
+ * fetch for one is a 402. */
+function serveCappedAt10(url: string) {
+  const bank = makeQuestions(12);
+  const parsed = new URL(url, "http://localhost");
+  const rawIndices = parsed.searchParams.get("indices");
+  if (rawIndices !== null) {
+    const indices = rawIndices.split(",").map(Number);
+    return {
+      ok: true,
+      status: 200,
+      json: async () => ({
+        questions: indices.map((index) =>
+          index >= 10 ? { index, refused: true } : { index, question: bank[index] },
+        ),
+      }),
+    };
+  }
+  const index = Number(parsed.searchParams.get("index"));
+  if (index >= 10) return paywalledResponse();
+  return {
+    ok: true,
+    status: 200,
+    json: async () => ({ question: bank[index] }),
+  };
+}
+
+/** A server-shaped free-budget mock: a run fetch only checks
+ * the budget in request order and records nothing; a display
+ * fetch records the view and refuses the 11th distinct
+ * question with a 402. */
+function makeBudgetServer(bank: WaecClientQuestion[]) {
+  const viewed = new Set<number>();
+  const handler = async (url: string) => {
+    const parsed = new URL(url, "http://localhost");
+    const rawIndices = parsed.searchParams.get("indices");
+    if (rawIndices !== null) {
+      const indices = rawIndices.split(",").map(Number);
+      const allowedNew = new Set<number>();
+      const questions = indices.map((index) => {
+        if (viewed.has(index) || allowedNew.has(index)) {
+          return { index, question: bank[index] };
+        }
+        if (viewed.size + allowedNew.size < 10) {
+          allowedNew.add(index);
+          return { index, question: bank[index] };
+        }
+        return { index, refused: true };
+      });
+      return { ok: true, status: 200, json: async () => ({ questions }) };
+    }
+    const index = Number(parsed.searchParams.get("index"));
+    if (!viewed.has(index) && viewed.size >= 10) return paywalledResponse();
+    viewed.add(index);
+    return {
+      ok: true,
+      status: 200,
+      json: async () => ({ question: bank[index] }),
+    };
+  };
+  return { viewed, handler };
 }
 
 /** The answer-save requests, with their parsed bodies. */
@@ -120,20 +231,12 @@ function unmountRoom(): void {
 
 beforeEach(() => {
   fetchMock.mockReset();
-  // By default every question fetch serves the question at its
-  // index of the 3-question paper (or the 12-question paper
-  // when the test renders one). The paywall test overrides this
-  // to refuse indices 10 and up with a 402.
-  fetchMock.mockImplementation(async (url: string) => {
-    const parsed = new URL(url, "http://localhost");
-    const index = Number(parsed.searchParams.get("index"));
-    const bank = index < 3 ? QUESTIONS : makeQuestions(12);
-    return {
-      ok: true,
-      status: 200,
-      json: async () => ({ question: bank[index] }),
-    };
-  });
+  // By default every question fetch serves stems from a
+  // 50-question bank — runs and single display fetches alike,
+  // with no budget. The paywall tests override this.
+  fetchMock.mockImplementation(async (url: string) =>
+    serveQuestions(String(url), makeQuestions(50)),
+  );
   vi.stubGlobal("fetch", fetchMock);
 });
 
@@ -166,36 +269,48 @@ describe("WaecExamRoom — delivery", () => {
     expect(el.querySelectorAll('button[aria-label^="Question"]').length).toBe(3);
     expect(el.querySelector("select")).toBeNull();
     expect(el.querySelector('input[type="number"]')).toBeNull();
-    // Only one stem was served at load: the first question.
-    expect(questionFetches().length).toBeGreaterThanOrEqual(1);
-    expect(questionFetches()[0]).toContain("index=0");
-    expect(questionFetches()[0]).not.toContain("prefetch=1");
+    // The whole 3-question paper arrived in one run fetch,
+    // and opening question 1 recorded its view.
+    expect(runFetches()).toEqual([expect.stringContaining("indices=0,1,2")]);
+    expect(recordingFetches()).toEqual([expect.stringContaining("index=0")]);
   });
 
-  it("prefetches the next question without recording a view, and opening it records the view", async () => {
-    const el = renderRoom();
+  it("fetches a run of questions at once, and navigating inside it makes no further stem fetches", async () => {
+    const el = renderRoom({ questionIds: makeQuestions(12).map((q) => q.id) });
     await flush();
-    // On load: a display fetch for question 1 and a prefetch
-    // for question 2 — the prefetch carries prefetch=1, which
-    // is what tells the server not to record the view.
-    expect(questionFetches().some((u) => u.includes("index=1&prefetch=1"))).toBe(true);
+    // On load: one run fetch for questions 1–10, and the
+    // view-recording fetch for question 1. The run records no
+    // views — recordingFetches holds only question 1.
+    expect(runFetches()).toEqual([
+      expect.stringContaining("indices=0,1,2,3,4,5,6,7,8,9"),
+    ]);
+    expect(recordingFetches()).toEqual([expect.stringContaining("index=0")]);
     act(() => {
       buttonByText("Next →").click();
     });
     await flush();
-    expect(el.textContent).toContain("Question 2 of 3");
+    expect(el.textContent).toContain("Question 2 of 12");
     expect(el.textContent).toContain("WAEC question 2?");
-    // Question 2's stem was already on screen from the
-    // prefetch, but opening it still makes a display fetch for
-    // index 1: that fetch is what records the view on the
-    // server. Without it the budget would never advance past
-    // the first question and the 11th-question paywall would
-    // never fire.
-    const displayFetches = questionFetches().filter((u) => !u.includes("prefetch=1"));
-    expect(displayFetches).toEqual([
+    // Question 2's stem was already on the phone from the run,
+    // so no new stem fetch — but opening it still makes the
+    // recording fetch for index 1: that fetch is what records
+    // the view on the server. Without it the budget would
+    // never advance past the first question and the
+    // 11th-question paywall would never fire.
+    expect(runFetches()).toHaveLength(1);
+    expect(recordingFetches()).toEqual([
       expect.stringContaining("index=0"),
       expect.stringContaining("index=1"),
     ]);
+    // Moving further inside the run is the same: instant, no
+    // stem fetch, one recording per question opened.
+    act(() => {
+      buttonByText("Next →").click();
+    });
+    await flush();
+    expect(el.textContent).toContain("Question 3 of 12");
+    expect(runFetches()).toHaveLength(1);
+    expect(recordingFetches()).toHaveLength(3);
   });
 
   it("selects an answer and moves to the next question", async () => {
@@ -242,26 +357,7 @@ describe("WaecExamRoom — delivery", () => {
   });
 
   it("shows the subscribe prompt on the 11th question for a non-subscriber, and going back works", async () => {
-    fetchMock.mockImplementation(async (url: string) => {
-      const parsed = new URL(url, "http://localhost");
-      const index = Number(parsed.searchParams.get("index"));
-      if (index >= 10) {
-        return {
-          ok: false,
-          status: 402,
-          json: async () => ({
-            error: "You have viewed your 10 free questions for this test.",
-            needsSubscription: true,
-            freeViewLimit: 10,
-          }),
-        };
-      }
-      return {
-        ok: true,
-        status: 200,
-        json: async () => ({ question: makeQuestions(12)[index] }),
-      };
-    });
+    fetchMock.mockImplementation(async (url: string) => serveCappedAt10(String(url)));
     const el = renderRoom({ questionIds: makeQuestions(12).map((q) => q.id) });
     await flush();
     expect(el.textContent).toContain("Question 1 of 12");
@@ -284,42 +380,16 @@ describe("WaecExamRoom — delivery", () => {
   });
 
   it("records a view on every question opened in sequence, and the 11th distinct question shows the subscribe prompt", async () => {
-    // A server-shaped mock: a display fetch records the view
-    // and refuses the 11th distinct question with a 402; a
-    // prefetch never records anything. The prefetch here always
-    // serves the stem — the worst case, a prefetch that landed
-    // before the 10th view was recorded — so the room must
-    // still refuse the 11th question on its display fetch and
-    // drop the cached stem instead of showing it.
-    const viewed = new Set<number>();
-    fetchMock.mockImplementation(async (url: string) => {
-      const parsed = new URL(url, "http://localhost");
-      const index = Number(parsed.searchParams.get("index"));
-      if (parsed.searchParams.get("prefetch") === "1") {
-        return {
-          ok: true,
-          status: 200,
-          json: async () => ({ question: makeQuestions(12)[index] }),
-        };
-      }
-      if (!viewed.has(index) && viewed.size >= 10) {
-        return {
-          ok: false,
-          status: 402,
-          json: async () => ({
-            error: "You have viewed your 10 free questions for this test.",
-            needsSubscription: true,
-            freeViewLimit: 10,
-          }),
-        };
-      }
-      viewed.add(index);
-      return {
-        ok: true,
-        status: 200,
-        json: async () => ({ question: makeQuestions(12)[index] }),
-      };
-    });
+    // A server-shaped mock: a run fetch only checks the budget
+    // and records nothing; a display fetch records the view
+    // and refuses the 11th distinct question with a 402. The
+    // background run here brings question 11's stem while
+    // budget remains — the worst case — so the room must still
+    // refuse it on its display fetch and drop the cached stem
+    // instead of showing it.
+    const server = makeBudgetServer(makeQuestions(12));
+    const viewed = server.viewed;
+    fetchMock.mockImplementation(server.handler);
     const el = renderRoom({ questionIds: makeQuestions(12).map((q) => q.id) });
     await flush();
     expect(el.textContent).toContain("Question 1 of 12");
@@ -331,7 +401,7 @@ describe("WaecExamRoom — delivery", () => {
       await flush();
     }
     // The 11th question is behind the paywall, even though its
-    // stem was prefetched while on question 10: the display
+    // stem arrived in a run while budget remained: the display
     // fetch refused it and the cached stem was dropped.
     expect(el.textContent).toContain("You have viewed your 10 free questions");
     expect(el.textContent).toContain("Subscribe for full usage");
@@ -339,43 +409,17 @@ describe("WaecExamRoom — delivery", () => {
     // Every question opened made a display fetch — the view was
     // recorded for each of the first 10, and the 11th was
     // refused on its display fetch.
-    const displayFetches = questionFetches().filter((u) => !u.includes("prefetch=1"));
     for (let i = 0; i <= 10; i++) {
-      expect(displayFetches.some((u) => u.includes(`index=${i}`))).toBe(true);
+      expect(recordingFetches().some((u) => u.includes(`index=${i}`))).toBe(true);
     }
+    // Each of the first 10 views was recorded exactly once.
+    expect(recordingFetches()).toHaveLength(11);
     expect(viewed.size).toBe(10);
   });
 
   it("re-opens a question already viewed after the budget is spent, and the paywall does not follow it", async () => {
-    const viewed = new Set<number>();
-    fetchMock.mockImplementation(async (url: string) => {
-      const parsed = new URL(url, "http://localhost");
-      const index = Number(parsed.searchParams.get("index"));
-      if (parsed.searchParams.get("prefetch") === "1") {
-        return {
-          ok: true,
-          status: 200,
-          json: async () => ({ question: makeQuestions(12)[index] }),
-        };
-      }
-      if (!viewed.has(index) && viewed.size >= 10) {
-        return {
-          ok: false,
-          status: 402,
-          json: async () => ({
-            error: "You have viewed your 10 free questions for this test.",
-            needsSubscription: true,
-            freeViewLimit: 10,
-          }),
-        };
-      }
-      viewed.add(index);
-      return {
-        ok: true,
-        status: 200,
-        json: async () => ({ question: makeQuestions(12)[index] }),
-      };
-    });
+    const server = makeBudgetServer(makeQuestions(12));
+    fetchMock.mockImplementation(server.handler);
     const el = renderRoom({ questionIds: makeQuestions(12).map((q) => q.id) });
     await flush();
     for (let n = 2; n <= 11; n++) {
@@ -406,6 +450,295 @@ describe("WaecExamRoom — delivery", () => {
     expect(el.textContent).toContain("WAEC question 1?");
     expect(el.textContent).not.toContain("You have viewed your 10 free questions");
   });
+  it("fetches the next run in the background before the boundary", async () => {
+    const el = renderRoom({ questionIds: makeQuestions(25).map((q) => q.id) });
+    await flush();
+    expect(runFetches()).toEqual([
+      expect.stringContaining("indices=0,1,2,3,4,5,6,7,8,9"),
+    ]);
+    // On question 6 only four cached questions remain ahead,
+    // so the next run is fetched in the background.
+    act(() => {
+      el.querySelector('button[aria-label="Question 6"]')!.dispatchEvent(
+        new MouseEvent("click", { bubbles: true }),
+      );
+    });
+    await flush();
+    expect(el.textContent).toContain("Question 6 of 25");
+    expect(runFetches()).toHaveLength(2);
+    expect(runFetches()[1]).toContain("indices=10,11,12,13,14,15,16,17,18,19");
+    // Crossing the boundary is instant: question 11 is already
+    // on the phone, so opening it makes no stem fetch.
+    act(() => {
+      el.querySelector('button[aria-label="Question 11"]')!.dispatchEvent(
+        new MouseEvent("click", { bubbles: true }),
+      );
+    });
+    await flush();
+    expect(el.textContent).toContain("Question 11 of 25");
+    expect(el.textContent).toContain("WAEC question 11?");
+    expect(runFetches()).toHaveLength(2);
+  });
+
+  it("a failed background run is silent — the boundary still loads on display", async () => {
+    vi.useFakeTimers();
+    let backgroundFails = true;
+    fetchMock.mockImplementation(async (url: string) => {
+      if (String(url).includes("/api/waec/answers")) {
+        return { ok: true, status: 200, json: async () => ({ ok: true }) };
+      }
+      const parsed = new URL(String(url), "http://localhost");
+      const rawIndices = parsed.searchParams.get("indices");
+      if (backgroundFails && rawIndices !== null && rawIndices.startsWith("10")) {
+        return { ok: false, status: 500, json: async () => ({ error: "down" }) };
+      }
+      return serveQuestions(String(url), makeQuestions(25));
+    });
+    const el = renderRoom({ questionIds: makeQuestions(25).map((q) => q.id) });
+    await flush();
+    act(() => {
+      el.querySelector('button[aria-label="Question 6"]')!.dispatchEvent(
+        new MouseEvent("click", { bubbles: true }),
+      );
+    });
+    await flush();
+    expect(el.textContent).toContain("Question 6 of 25");
+    // The background run retries itself (1s, 2s, 4s) and still
+    // fails — silently: no error card while reading question 6.
+    for (const delay of [1000, 2000, 4000]) {
+      await act(async () => {
+        vi.advanceTimersByTime(delay);
+      });
+      await flush();
+    }
+    expect(el.textContent).toContain("Question 6 of 25");
+    expect(el.textContent).not.toContain("could not be loaded");
+    // The connection is back: opening question 11 fetches its
+    // run on display and shows it.
+    backgroundFails = false;
+    act(() => {
+      el.querySelector('button[aria-label="Question 11"]')!.dispatchEvent(
+        new MouseEvent("click", { bubbles: true }),
+      );
+    });
+    await flush();
+    expect(el.textContent).toContain("Question 11 of 25");
+    expect(el.textContent).toContain("WAEC question 11?");
+  });
+
+  it("retries a failed run fetch automatically before showing any error", async () => {
+    vi.useFakeTimers();
+    let runAttempts = 0;
+    fetchMock.mockImplementation(async (url: string) => {
+      const parsed = new URL(String(url), "http://localhost");
+      if (parsed.searchParams.get("indices") !== null) {
+        runAttempts += 1;
+        if (runAttempts === 1) throw new Error("network down");
+      }
+      return serveQuestions(String(url), makeQuestions(12));
+    });
+    const el = renderRoom({ questionIds: makeQuestions(12).map((q) => q.id) });
+    await flush();
+    // First attempt dropped: still loading, no error card yet.
+    expect(el.textContent).toContain("Loading question…");
+    expect(el.textContent).not.toContain("could not be loaded");
+    await act(async () => {
+      vi.advanceTimersByTime(1000);
+    });
+    await flush();
+    expect(runAttempts).toBe(2);
+    expect(el.textContent).toContain("Question 1 of 12");
+    expect(el.textContent).toContain("WAEC question 1?");
+  });
+
+  it("shows the error card only after every automatic retry fails, and manual retry runs the cycle again", async () => {
+    vi.useFakeTimers();
+    let runAttempts = 0;
+    let connectionBack = false;
+    fetchMock.mockImplementation(async (url: string) => {
+      const parsed = new URL(String(url), "http://localhost");
+      if (parsed.searchParams.get("indices") !== null) {
+        runAttempts += 1;
+        if (!connectionBack) {
+          return { ok: false, status: 503, json: async () => ({ error: "down" }) };
+        }
+      }
+      return serveQuestions(String(url), makeQuestions(12));
+    });
+    const el = renderRoom({ questionIds: makeQuestions(12).map((q) => q.id) });
+    await flush();
+    expect(el.textContent).toContain("Loading question…");
+    for (const delay of [1000, 2000]) {
+      await act(async () => {
+        vi.advanceTimersByTime(delay);
+      });
+      await flush();
+      expect(el.textContent).toContain("Loading question…");
+      expect(el.textContent).not.toContain("could not be loaded");
+    }
+    await act(async () => {
+      vi.advanceTimersByTime(4000);
+    });
+    await flush();
+    // First attempt plus three retries, then the card.
+    expect(runAttempts).toBe(4);
+    expect(el.textContent).toContain("could not be loaded");
+    connectionBack = true;
+    act(() => {
+      buttonByText("Try again").click();
+    });
+    await flush();
+    expect(runAttempts).toBe(5);
+    expect(el.textContent).toContain("Question 1 of 12");
+  });
+
+  it("leaving the room cancels a pending retry", async () => {
+    vi.useFakeTimers();
+    let runAttempts = 0;
+    fetchMock.mockImplementation(async (url: string) => {
+      const parsed = new URL(String(url), "http://localhost");
+      if (parsed.searchParams.get("indices") !== null) {
+        runAttempts += 1;
+        throw new Error("network down");
+      }
+      return serveQuestions(String(url), makeQuestions(12));
+    });
+    renderRoom({ questionIds: makeQuestions(12).map((q) => q.id) });
+    await flush();
+    expect(runAttempts).toBe(1);
+    unmountRoom();
+    await act(async () => {
+      vi.advanceTimersByTime(10000);
+    });
+    await flush();
+    expect(runAttempts).toBe(1);
+  });
+
+  it("never retries a 402 refusal", async () => {
+    vi.useFakeTimers();
+    fetchMock.mockImplementation(async (url: string) => serveCappedAt10(String(url)));
+    const el = renderRoom({
+      questionIds: makeQuestions(12).map((q) => q.id),
+      initialCurrent: 10,
+    });
+    await flush();
+    expect(el.textContent).toContain("You have viewed your 10 free questions");
+    expect(runFetches()).toHaveLength(1);
+    await act(async () => {
+      vi.advanceTimersByTime(10000);
+    });
+    await flush();
+    expect(runFetches()).toHaveLength(1);
+    expect(el.textContent).toContain("You have viewed your 10 free questions");
+  });
+
+  it("never retries another 4xx refusal", async () => {
+    vi.useFakeTimers();
+    let runAttempts = 0;
+    fetchMock.mockImplementation(async (url: string) => {
+      const parsed = new URL(String(url), "http://localhost");
+      if (parsed.searchParams.get("indices") !== null) {
+        runAttempts += 1;
+        return { ok: false, status: 404, json: async () => ({ error: "gone" }) };
+      }
+      return serveQuestions(String(url), makeQuestions(12));
+    });
+    const el = renderRoom({ questionIds: makeQuestions(12).map((q) => q.id) });
+    await flush();
+    expect(runAttempts).toBe(1);
+    expect(el.textContent).toContain("could not be loaded");
+    await act(async () => {
+      vi.advanceTimersByTime(10000);
+    });
+    await flush();
+    expect(runAttempts).toBe(1);
+  });
+
+  it("opening a budget-refused index shows the paywall with no fetch", async () => {
+    fetchMock.mockImplementation(async (url: string) => serveCappedAt10(String(url)));
+    const el = renderRoom({ questionIds: makeQuestions(12).map((q) => q.id) });
+    await flush();
+    expect(el.textContent).toContain("Question 1 of 12");
+    act(() => {
+      el.querySelector('button[aria-label="Question 11"]')!.dispatchEvent(
+        new MouseEvent("click", { bubbles: true }),
+      );
+    });
+    await flush();
+    expect(el.textContent).toContain("You have viewed your 10 free questions");
+    expect(el.textContent).not.toContain("WAEC question 11?");
+    const runsAtPaywall = runFetches().length;
+    // Back to question 10, then to 11 again: the refusal is
+    // remembered, so the paywall shows with no fetch at all.
+    act(() => {
+      buttonByText("Go back to your questions").click();
+    });
+    await flush();
+    expect(el.textContent).toContain("Question 10 of 12");
+    act(() => {
+      el.querySelector('button[aria-label="Question 11"]')!.dispatchEvent(
+        new MouseEvent("click", { bubbles: true }),
+      );
+    });
+    await flush();
+    expect(el.textContent).toContain("You have viewed your 10 free questions");
+    expect(runFetches()).toHaveLength(runsAtPaywall);
+    expect(recordingFetches().some((u) => u.includes("index=10"))).toBe(false);
+  });
+
+  it("cached-but-undisplayed stems never count as views", async () => {
+    const server = makeBudgetServer(makeQuestions(25));
+    fetchMock.mockImplementation(server.handler);
+    const el = renderRoom({ questionIds: makeQuestions(25).map((q) => q.id) });
+    await flush();
+    // The first run brought questions 1–10; only question 1
+    // was opened, so only one view is recorded.
+    expect(server.viewed).toEqual(new Set([0]));
+    // Jump to question 10, then 11: questions 2–9 sat cached
+    // and undisplayed, so question 11 is only the third
+    // distinct question opened — no paywall.
+    act(() => {
+      el.querySelector('button[aria-label="Question 10"]')!.dispatchEvent(
+        new MouseEvent("click", { bubbles: true }),
+      );
+    });
+    await flush();
+    expect(el.textContent).toContain("Question 10 of 25");
+    act(() => {
+      el.querySelector('button[aria-label="Question 11"]')!.dispatchEvent(
+        new MouseEvent("click", { bubbles: true }),
+      );
+    });
+    await flush();
+    expect(el.textContent).toContain("Question 11 of 25");
+    expect(el.textContent).toContain("WAEC question 11?");
+    expect(el.textContent).not.toContain("You have viewed your 10 free questions");
+    expect(server.viewed).toEqual(new Set([0, 9, 10]));
+  });
+
+  it("a subscriber receives full runs with no paywall", async () => {
+    const el = renderRoom({ questionIds: makeQuestions(25).map((q) => q.id) });
+    await flush();
+    act(() => {
+      el.querySelector('button[aria-label="Question 11"]')!.dispatchEvent(
+        new MouseEvent("click", { bubbles: true }),
+      );
+    });
+    await flush();
+    expect(el.textContent).toContain("Question 11 of 25");
+    expect(el.textContent).toContain("WAEC question 11?");
+    act(() => {
+      el.querySelector('button[aria-label="Question 21"]')!.dispatchEvent(
+        new MouseEvent("click", { bubbles: true }),
+      );
+    });
+    await flush();
+    expect(el.textContent).toContain("Question 21 of 25");
+    expect(el.textContent).toContain("WAEC question 21?");
+    expect(el.textContent).not.toContain("You have viewed your 10 free questions");
+    expect(runFetches().some((u) => u.includes("indices=10,11,12,13,14,15,16,17,18,19"))).toBe(true);
+    expect(runFetches().some((u) => u.includes("indices=20,21,22,23,24"))).toBe(true);
+  });
 });
 
 describe("WaecExamRoom — submitting", () => {
@@ -432,9 +765,7 @@ describe("WaecExamRoom — submitting", () => {
           }),
         };
       }
-      const parsed = new URL(String(url), "http://localhost");
-      const index = Number(parsed.searchParams.get("index"));
-      return { ok: true, status: 200, json: async () => ({ question: QUESTIONS[index] }) };
+      return serveQuestions(String(url), QUESTIONS);
     });
     const el = renderRoom();
     await flush();
@@ -503,9 +834,7 @@ describe("WaecExamRoom — submitting", () => {
           }),
         };
       }
-      const parsed = new URL(String(url), "http://localhost");
-      const index = Number(parsed.searchParams.get("index"));
-      return { ok: true, status: 200, json: async () => ({ question: QUESTIONS[index] }) };
+      return serveQuestions(String(url), QUESTIONS);
     });
     const el = renderRoom();
     await flush();
@@ -543,9 +872,7 @@ describe("WaecExamRoom — submitting", () => {
           json: async () => ({ error: "That WAEC paper is not available." }),
         };
       }
-      const parsed = new URL(String(url), "http://localhost");
-      const index = Number(parsed.searchParams.get("index"));
-      return { ok: true, status: 200, json: async () => ({ question: QUESTIONS[index] }) };
+      return serveQuestions(String(url), QUESTIONS);
     });
     const el = renderRoom();
     await flush();
@@ -598,9 +925,7 @@ describe("WaecExamRoom — submitting", () => {
           }),
         };
       }
-      const parsed = new URL(String(url), "http://localhost");
-      const index = Number(parsed.searchParams.get("index"));
-      return { ok: true, status: 200, json: async () => ({ question: topicless[index] }) };
+      return serveQuestions(String(url), topicless);
     });
     const el = renderRoom({
       questionIds: topicless.map((q) => q.id),
@@ -672,9 +997,7 @@ describe("WaecExamRoom — timed and untimed", () => {
           }),
         };
       }
-      const parsed = new URL(String(url), "http://localhost");
-      const index = Number(parsed.searchParams.get("index"));
-      return { ok: true, status: 200, json: async () => ({ question: QUESTIONS[index] }) };
+      return serveQuestions(String(url), QUESTIONS);
     });
     const deadlineMs = Date.now() + 2000;
     const el = renderRoom({ timed: true, deadlineMs, durationMin: 33 });
@@ -817,26 +1140,7 @@ describe("WaecExamRoom — answer persistence", () => {
   });
 
   it("a restored position on a paywalled question shows the prompt, not the stem", async () => {
-    fetchMock.mockImplementation(async (url: string) => {
-      const parsed = new URL(url, "http://localhost");
-      const index = Number(parsed.searchParams.get("index"));
-      if (index >= 10) {
-        return {
-          ok: false,
-          status: 402,
-          json: async () => ({
-            error: "You have viewed your 10 free questions for this test.",
-            needsSubscription: true,
-            freeViewLimit: 10,
-          }),
-        };
-      }
-      return {
-        ok: true,
-        status: 200,
-        json: async () => ({ question: makeQuestions(12)[index] }),
-      };
-    });
+    fetchMock.mockImplementation(async (url: string) => serveCappedAt10(String(url)));
     // The student was on question 11 when the page went away:
     // resuming lands there, and the paywall greets them
     // exactly as if they had navigated to it.
@@ -877,9 +1181,7 @@ describe("WaecExamRoom — answer persistence", () => {
   it("a failed save never blocks answering", async () => {
     fetchMock.mockImplementation(async (url: string) => {
       if (String(url).includes("/api/waec/answers")) throw new Error("network down");
-      const parsed = new URL(String(url), "http://localhost");
-      const index = Number(parsed.searchParams.get("index"));
-      return { ok: true, status: 200, json: async () => ({ question: QUESTIONS[index] }) };
+      return serveQuestions(String(url), QUESTIONS);
     });
     vi.useFakeTimers();
     const el = renderRoom();
@@ -935,9 +1237,7 @@ describe("WaecExamRoom — site navigation lock", () => {
           }),
         };
       }
-      const parsed = new URL(String(url), "http://localhost");
-      const index = Number(parsed.searchParams.get("index"));
-      return { ok: true, status: 200, json: async () => ({ question: QUESTIONS[index] }) };
+      return serveQuestions(String(url), QUESTIONS);
     });
     const el = renderRoom();
     await flush();
@@ -981,26 +1281,7 @@ describe("WaecExamRoom — site navigation lock", () => {
   });
 
   it("keeps the flag at the paywall, and the subscribe link still works", async () => {
-    fetchMock.mockImplementation(async (url: string) => {
-      const parsed = new URL(url, "http://localhost");
-      const index = Number(parsed.searchParams.get("index"));
-      if (index >= 10) {
-        return {
-          ok: false,
-          status: 402,
-          json: async () => ({
-            error: "You have viewed your 10 free questions for this test.",
-            needsSubscription: true,
-            freeViewLimit: 10,
-          }),
-        };
-      }
-      return {
-        ok: true,
-        status: 200,
-        json: async () => ({ question: makeQuestions(12)[index] }),
-      };
-    });
+    fetchMock.mockImplementation(async (url: string) => serveCappedAt10(String(url)));
     const el = renderRoom({ questionIds: makeQuestions(12).map((q) => q.id) });
     await flush();
     act(() => {
@@ -1026,9 +1307,7 @@ describe("WaecExamRoom — site navigation lock", () => {
           json: async () => ({ ok: false, error: "Marking failed." }),
         };
       }
-      const parsed = new URL(String(url), "http://localhost");
-      const index = Number(parsed.searchParams.get("index"));
-      return { ok: true, status: 200, json: async () => ({ question: QUESTIONS[index] }) };
+      return serveQuestions(String(url), QUESTIONS);
     });
     const el = renderRoom();
     await flush();

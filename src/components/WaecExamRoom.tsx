@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import QuestionImage from "./QuestionImage";
 import { createSubmitOnce, formatDuration } from "@/lib/jamb";
@@ -20,20 +20,25 @@ import type { WaecClientQuestion, WaecReviewItem } from "@/lib/waec";
  * and submits itself at zero; an untimed test has no timer and
  * never auto-submits.
  *
- * Unlike the first version of this room, it does NOT hold the
- * whole paper at once: the page sends only the pinned test's
- * question ids, in shuffled order — no stems. Each stem is
- * fetched one at a time from GET /api/waec/questions, by its
- * index into the pinned test, only when the student opens that
- * question (see the display fetch below). While the student
- * reads one question, the NEXT question's stem is prefetched
- * in the background (see the prefetch effect), so moving on
- * never waits on the network — one question only, and a
- * prefetched stem never counts as a view: the view is recorded
- * by the display fetch when the student opens it. Nothing in
- * this room ever reads a correct answer — there is none to
- * read: the stems arrive without answers (see
- * toWaecClientQuestions), and the score is computed server-side.
+ * Unlike the first version of this room, it does NOT hold
+ * the whole paper at once: the page sends only the pinned test's
+ * question ids, in shuffled order — no stems. Stems are
+ * fetched from GET /api/waec/questions, by their indices into
+ * the pinned test, in RUNS — the question being opened and
+ * the next ones in the paper (see QUESTION_RUN_SIZE) — and
+ * kept, so moving through a run never waits on the network.
+ * Before the student reaches the end of the cached run, the
+ * next run is fetched in the background, and every stem fetch
+ * retries a dropped request automatically before any error
+ * card shows: on a slow connection the room rides out the
+ * bad patch instead of stranding the student on a load error.
+ * A run never counts as a view: the view is recorded by the
+ * display fetch when the student opens that question, exactly
+ * as the one-question prefetch before it. Nothing in this
+ * room ever reads a correct answer — there is none to read:
+ * the stems arrive without answers (see
+ * toWaecClientQuestions), and the score is computed
+ * server-side.
  *
  * The trial, as the room sees it: a student without an active
  * subscription may open 10 distinct questions in this test.
@@ -64,41 +69,211 @@ import type { WaecClientQuestion, WaecReviewItem } from "@/lib/waec";
  * Fetch one question's stem from the pinned test — the same
  * client-safe payload the display fetch has always used: stem,
  * options and image, never the answer or the explanation.
- *
- * `prefetch` asks the endpoint not to record the view (see
- * prefetch=1 on GET /api/waec/questions): a prefetched stem is
- * held until the student opens it, and the view is recorded by
- * the display fetch then. Returns null when the free view
- * budget refuses the question (402 with needsSubscription) —
- * the caller shows the subscribe prompt instead of a load
- * error, for a display fetch, and ignores it for a prefetch
- * (the display fetch refuses again when the student gets
- * there). `signal` lets a stale prefetch be aborted when the
- * student moves on before it lands.
+ * This is the view-recording fetch: opening a question whose
+ * stem arrived by run fetch (below) fires this in the
+ * background to record the view. Returns null when the free
+ * view budget refuses the question (402 with
+ * needsSubscription) — the caller shows the subscribe prompt
+ * instead of a load error.
  */
+/**
+ * A question fetch the server answered with an error status.
+ * The status is carried on the error so the retry can tell a
+ * refusal (a 4xx — never worth retrying) from a server
+ * failure (a 5xx — worth another try on a slow connection).
+ */
+class QuestionFetchError extends Error {
+  readonly status: number;
+
+  constructor(status: number) {
+    super(`Question ${status}`);
+    this.name = "QuestionFetchError";
+    this.status = status;
+  }
+}
+
 async function fetchQuestionStem(
   sessionKey: string,
   index: number,
-  prefetch: boolean,
-  signal?: AbortSignal,
 ): Promise<WaecClientQuestion | null> {
   const url =
     `/api/waec/questions?sessionKey=${encodeURIComponent(sessionKey)}` +
-    `&index=${index}${prefetch ? "&prefetch=1" : ""}`;
-  const res = await fetch(url, signal ? { signal } : undefined);
+    `&index=${index}`;
+  const res = await fetch(url);
   if (res.status === 402) {
     const data = (await res.json().catch(() => ({}))) as {
       needsSubscription?: unknown;
     };
     if (data.needsSubscription === true) return null;
-    throw new Error(`Question ${res.status}`);
+    throw new QuestionFetchError(res.status);
   }
-  if (!res.ok) throw new Error(`Question ${res.status}`);
+  if (!res.ok) throw new QuestionFetchError(res.status);
   const data = (await res.json()) as { question?: WaecClientQuestion };
   if (!data.question || typeof data.question !== "object") {
     throw new Error("Bad question");
   }
   return data.question;
+}
+
+/**
+ * How many stems one run fetch asks for. A run covers the
+ * question being opened and the next ones in the paper, so
+ * moving through them never waits on the network: a
+ * 50-question paper is about five run fetches instead of 50
+ * single ones, and a flaky connection only has to work at the
+ * run boundaries. Ten matches the free view budget, so a free
+ * user's first run is their whole free allowance in one
+ * request — and the server withholds anything past the
+ * budget, so a run never carries an 11th stem.
+ */
+const QUESTION_RUN_SIZE = 10;
+
+/**
+ * How few cached questions ahead of the student triggers the
+ * background fetch of the next run: once fewer than this many
+ * consecutive questions ahead are already on the phone, the
+ * next run is fetched while the student reads, so crossing
+ * the run boundary is instant too. Half a run gives the fetch
+ * several questions of reading time to land on a slow
+ * connection, and the gap between trigger and boundary is
+ * what stops the background fetch firing again on every step.
+ */
+const QUESTION_RUN_AHEAD_MIN = 5;
+
+/** A run of stems fetched in one request: the stems the budget allowed, by display index, and the indices it refused. */
+interface QuestionRun {
+  stems: Map<number, WaecClientQuestion>;
+  refused: Set<number>;
+}
+
+/**
+ * Fetch a run of stems in one request — the question being
+ * opened and the next ones in the paper (see
+ * QUESTION_RUN_SIZE), so moving through the run never waits
+ * on the network. A run fetch records NO views, exactly like
+ * the prefetch it generalises: the budget counts questions
+ * actually opened, so the server only checks which of the
+ * run's stems the student may be sent, in request order, and
+ * withholds the rest as refused entries with no stem at all.
+ * Each stem's view is recorded by the display fetch when the
+ * student opens that question. `signal` lets a stale
+ * background run be aborted when the student moves past it.
+ *
+ * Every requested index must be answered for — a stem or a
+ * refusal — or the response is treated as broken: the room
+ * must never have to guess whether a missing stem was
+ * withheld by the budget or lost on the wire.
+ */
+async function fetchQuestionRun(
+  sessionKey: string,
+  indices: number[],
+  signal?: AbortSignal,
+): Promise<QuestionRun> {
+  const url =
+    `/api/waec/questions?sessionKey=${encodeURIComponent(sessionKey)}` +
+    `&indices=${indices.join(",")}`;
+  const res = await fetch(url, signal ? { signal } : undefined);
+  if (!res.ok) throw new QuestionFetchError(res.status);
+  const data = (await res.json()) as {
+    questions?: { index?: unknown; question?: WaecClientQuestion; refused?: unknown }[];
+  };
+  if (!Array.isArray(data.questions)) throw new Error("Bad question run");
+  const stems = new Map<number, WaecClientQuestion>();
+  const refused = new Set<number>();
+  for (const entry of data.questions) {
+    if (!entry || typeof entry.index !== "number") {
+      throw new Error("Bad question run");
+    }
+    if (entry.refused === true) {
+      refused.add(entry.index);
+    } else if (entry.question && typeof entry.question === "object") {
+      stems.set(entry.index, entry.question);
+    } else {
+      throw new Error("Bad question run");
+    }
+  }
+  for (const index of indices) {
+    if (!stems.has(index) && !refused.has(index)) {
+      throw new Error("Bad question run");
+    }
+  }
+  return { stems, refused };
+}
+
+/**
+ * The display indices of one run: the positions from
+ * `fromPosition` up to a run's length, never past the end of
+ * the paper — a WAEC paper is one subject paper, so there is
+ * no section boundary to stop at — leaving out stems already
+ * on the phone and indices the budget already refused.
+ * Request order is display order, so the question being
+ * opened claims the remaining budget first.
+ */
+function runIndicesFrom(
+  fromPosition: number,
+  total: number,
+  loaded: Map<number, WaecClientQuestion>,
+  refused: Set<number>,
+): number[] {
+  const indices: number[] = [];
+  const end = Math.min(fromPosition + QUESTION_RUN_SIZE, total);
+  for (let pos = fromPosition; pos < end; pos += 1) {
+    if (loaded.has(pos) || refused.has(pos)) continue;
+    indices.push(pos);
+  }
+  return indices;
+}
+
+/**
+ * How long a stem fetch waits before each automatic retry:
+ * three retries after the first attempt, a second, then two,
+ * then four apart. On a very slow connection a single
+ * dropped request used to land the student on the load-error
+ * card at once; riding out a few seconds of bad network
+ * first covers most of those, and the card — with its manual
+ * retry — is still there when every attempt has failed.
+ */
+const QUESTION_FETCH_RETRY_DELAYS_MS = [1000, 2000, 4000];
+
+/**
+ * Fetch stems, retrying transient failures automatically.
+ * Every stem fetch retries this way — the run fetch that
+ * opens a question and the background run fetch alike — so a
+ * slow connection is ridden out before any error card shows.
+ * The background view-recording fetch for a stem already on
+ * screen is the one exception: it keeps its
+ * re-record-on-return behaviour.
+ *
+ * A refusal is never retried: any 4xx — the 402 view budget
+ * above all — is the server saying no, not a connection
+ * problem, and the subscribe prompt (or the error card) shows
+ * at once. Network failures, 5xx responses and unreadable
+ * payloads are retried after the delays above.
+ *
+ * `isCancelled` is the caller's own flag: once the student
+ * has moved on, no further attempt is made — a retry already
+ * waiting out its delay is abandoned when the delay ends, and
+ * the caller ignores the failure it then sees. Retries change
+ * nothing about the view accounting: a run records no views
+ * however many attempts it took, and a view is still recorded
+ * exactly once, when the question is opened.
+ */
+async function withQuestionFetchRetry<T>(
+  attemptFetch: () => Promise<T>,
+  isCancelled: () => boolean,
+): Promise<T> {
+  for (let attempt = 0; ; attempt += 1) {
+    try {
+      return await attemptFetch();
+    } catch (error) {
+      const delay = QUESTION_FETCH_RETRY_DELAYS_MS[attempt];
+      const refusal =
+        error instanceof QuestionFetchError && error.status < 500;
+      if (delay === undefined || refusal || isCancelled()) throw error;
+      await new Promise((resolve) => setTimeout(resolve, delay));
+      if (isCancelled()) throw error;
+    }
+  }
 }
 
 type Stage = "answering" | "submitting" | "result" | "timeUp";
@@ -264,8 +439,12 @@ export default function WaecExamRoom({
     };
   }, [sessionKey, questionIds]);
 
-  // The stems fetched so far, by display index — the display
-  // fetch fills the one on screen, the prefetch fills the next.
+  // The stems fetched so far, by display index: the runs the
+  // student has entered — the questions opened and the next
+  // ones in each run. A stem is fetched once and kept for the
+  // rest of the test, so going back to it never refetches —
+  // but a run never reaches past the free view budget, so the
+  // whole paper is never in here at once for a free user.
   const [loaded, setLoaded] = useState<Map<number, WaecClientQuestion>>(new Map());
   const [stage, setStage] = useState<Stage>("answering");
   const [confirmSubmit, setConfirmSubmit] = useState(false);
@@ -285,16 +464,18 @@ export default function WaecExamRoom({
   // to a question already opened loads it as normal, so the
   // number stays tied to the refused question, not to the room.
   const [viewPaywalledFor, setViewPaywalledFor] = useState<number | null>(null);
-  // Indices whose view the server has already recorded for this
-  // test — a display fetch records the view, so an index lands
-  // here only once its display fetch has served its stem. The
-  // display fetch below fires for a question even when its stem
-  // is already on screen from the prefetch: the prefetch never
-  // records a view, so without this the room would show every
-  // later question from the prefetched cache and never record a
-  // view past the first one — the 11th-question paywall would
-  // never fire (see the recording branch below). Same pattern
-  // as the JAMB room's recordedRef (PR #62).
+  // Indices whose view the server has already recorded for
+  // this test. A stem counts only once the recording fetch for
+  // it has landed: a run fetch records no views, so every stem
+  // it brings is unrecorded until the student opens it and the
+  // recording fetch lands. The display fetch below fires for a
+  // question even when its stem is already on screen from a
+  // run: without this the room would show every later question
+  // from the cached run and never record a view past the first
+  // one — the 11th-question paywall would never fire (see the
+  // recording branch below). Same pattern as the JAMB room's
+  // recordedRef. A ref, not state: it never changes what
+  // renders, only which fetches the effects fire.
   const recordedRef = useRef<Set<number>>(new Set());
   // Indices with a view-recording fetch in flight right now, so
   // the display effect never fires two recordings for one
@@ -303,10 +484,44 @@ export default function WaecExamRoom({
   // Bumped by the retry button so the fetch effect runs again
   // for the same question.
   const [fetchAttempt, setFetchAttempt] = useState(0);
-  // The one prefetch in flight, if any — its index and its
-  // abort controller, so a prefetch for a question that is no
-  // longer next is stopped instead of landing late.
-  const prefetchRef = useRef<{ index: number; controller: AbortController } | null>(null);
+  // Display indices the server withheld from a run because
+  // the free view budget is spent. The budget only shrinks
+  // within a visit — paying reloads the page, and the
+  // paywall's "try again" clears this — so a refused index
+  // stays refused: it is never asked for again, and opening
+  // it shows the subscribe prompt with no fetch at all. A ref,
+  // not state: it only steers which fetches the effects fire.
+  const refusedRef = useRef<Set<number>>(new Set());
+  // The one background run fetch in flight, if any — the
+  // display position its run starts at and its abort
+  // controller, so a run the student has moved past is
+  // stopped instead of landing late on a slow connection.
+  const backgroundRunRef = useRef<{
+    fromPosition: number;
+    controller: AbortController;
+  } | null>(null);
+  // Land a fetched run: its stems join the cache (a stem
+  // already there is kept — the same question, fetched once)
+  // and its refused indices are remembered, so they are never
+  // asked for again. Merging is always safe, even when the
+  // student has already moved on: the stems were paid for in
+  // bandwidth, and displaying any of them still goes through
+  // the view recording and the paywall render gate.
+  const mergeRun = useCallback((run: QuestionRun) => {
+    for (const index of run.refused) refusedRef.current.add(index);
+    if (run.stems.size === 0) return;
+    setLoaded((prev) => {
+      let changed = false;
+      const next = new Map(prev);
+      for (const [index, question] of run.stems) {
+        if (!next.has(index)) {
+          next.set(index, question);
+          changed = true;
+        }
+      }
+      return changed ? next : prev;
+    });
+  }, []);
   // Seconds left on a timed test, from the pinned deadline.
   const [secondsLeft, setSecondsLeft] = useState<number>(() =>
     timed && deadlineMs !== null
@@ -342,26 +557,30 @@ export default function WaecExamRoom({
   const answeredCount = answers.filter((a) => a !== null).length;
   const question = loaded.get(current);
 
-  // The display fetch: the stem of the question on screen, one
-  // at a time, from the pinned test. A 402 means the free view
-  // budget is spent for this question — show the subscribe
-  // prompt instead of a load error. Any other failure can be
-  // retried; nothing else about the attempt is lost.
+  // Fetch the stems around the question on screen, a run at a
+  // time, from the pinned test. A failed fetch leaves the
+  // answers alone — the run fetch retries transient failures
+  // automatically before the retry card below shows, and
+  // moving to another question fetches that run instead. A
+  // question the free view budget refuses is NOT a failure:
+  // the room shows the subscribe prompt for that question
+  // instead of a load error — the question is not broken, it
+  // is behind the subscription.
   //
-  // A stem that arrived by prefetch is already on screen, so
+  // A stem that arrived by run fetch is already on screen, so
   // the student sees it at once — but its view has not been
-  // recorded yet (a prefetch never counts as a view). Opening
-  // it fires the same fetch again, in the background, to
-  // record the view: the stem stays on screen whatever that
-  // fetch does, and a failed recording is retried when the
-  // student comes back to the question. If the recording is
-  // refused with a 402 — the budget was spent on other
-  // questions after the prefetch landed — the cached stem is
-  // dropped and the subscribe prompt shows instead of it: a
-  // free user never sees an 11th stem. Without this branch the
-  // room showed every question after the first from the
-  // prefetched cache and the view budget never advanced, so
-  // the paywall never fired.
+  // recorded yet (a run never counts as a view). Opening it
+  // fires the single-stem fetch in the background to record
+  // the view: the stem stays on screen whatever that fetch
+  // does, and a failed recording is retried when the student
+  // comes back to the question. If the recording is refused
+  // with a 402 — the budget was spent on other questions
+  // after the run landed — the cached stem is dropped and the
+  // subscribe prompt shows instead of it: a free user never
+  // sees an 11th stem. Without this branch the room showed
+  // every question after the first from the cached run and
+  // the view budget never advanced, so the paywall never
+  // fired.
   useEffect(() => {
     if (stage !== "answering") return;
     if (viewPaywalledFor === current) return;
@@ -369,20 +588,20 @@ export default function WaecExamRoom({
     if (loaded.has(current) && recordedRef.current.has(current)) return;
     let cancelled = false;
     if (loaded.has(current)) {
-      // Prefetched stem on screen: show it at once and record
+      // Run-fetched stem on screen: show it at once and record
       // the view in the background.
       if (recordingRef.current.has(current)) return;
       recordingRef.current.add(current);
       setLoadError(null);
-      fetchQuestionStem(sessionKey, current, false)
+      fetchQuestionStem(sessionKey, current)
         .then((q) => {
           recordingRef.current.delete(current);
           if (q === null) {
             // 402: the budget verdict must not be lost even if
-            // a prefetch landed while this fetch was in flight
-            // — its setLoaded runs this effect's cleanup, which
+            // a run landed while this fetch was in flight —
+            // its setLoaded runs this effect's cleanup, which
             // would otherwise discard the refusal and leave the
-            // prefetched stem on screen. The paywall is tied to
+            // cached stem on screen. The paywall is tied to
             // the question's index, not to the question on
             // screen right now, so setting it here is safe even
             // when the student has already moved on.
@@ -406,7 +625,7 @@ export default function WaecExamRoom({
         })
         .catch(() => {
           recordingRef.current.delete(current);
-          // Silent: the prefetched stem is on screen, and the
+          // Silent: the cached stem is on screen, and the
           // recording is retried when the student comes back
           // to this question.
         });
@@ -414,29 +633,40 @@ export default function WaecExamRoom({
         cancelled = true;
       };
     }
-    // Not loaded: fetch it as before — the question appears
-    // only when its stem arrives, and a failure shows the retry
-    // card.
+    // The budget already refused this question in an earlier
+    // run: the subscribe prompt, with no fetch at all.
+    if (refusedRef.current.has(current)) {
+      setViewPaywalledFor(current);
+      return;
+    }
+    // Not loaded: fetch the run starting here — this question
+    // and the next ones in the paper, in one request — so
+    // moving through the run never waits on the network. A
+    // transient failure (a dropped request on a slow
+    // connection, a 5xx) is retried automatically a few times
+    // while the loading card stays up; only when every attempt
+    // has failed does the retry card show. A refusal is never
+    // retried: if the run withholds this question, the
+    // subscribe prompt shows at once. The run's stems are
+    // merged even if the student has moved on by the time it
+    // lands — they were paid for in bandwidth, and the next
+    // run boundary is that much further away.
     setLoadError(null);
-    fetchQuestionStem(sessionKey, current, false)
-      .then((q) => {
-        if (q === null) {
-          // 402: the budget verdict must not be lost even if a
-          // prefetch landed while this fetch was in flight (see
-          // the recording branch above) — the paywall is tied
-          // to the question's index, so setting it here is safe
-          // even when the student has already moved on.
-          setViewPaywalledFor(current);
-          return;
-        }
+    // The question on screen comes first: a background run
+    // still in flight gives the connection up to this fetch.
+    if (backgroundRunRef.current) {
+      backgroundRunRef.current.controller.abort();
+      backgroundRunRef.current = null;
+    }
+    const indices = runIndicesFrom(current, total, loaded, refusedRef.current);
+    withQuestionFetchRetry(
+      () => fetchQuestionRun(sessionKey, indices),
+      () => cancelled,
+    )
+      .then((run) => {
+        mergeRun(run);
         if (cancelled) return;
-        recordedRef.current.add(current);
-        setLoaded((prev) => {
-          if (prev.has(current)) return prev;
-          const next = new Map(prev);
-          next.set(current, q);
-          return next;
-        });
+        if (run.refused.has(current)) setViewPaywalledFor(current);
       })
       .catch(() => {
         if (!cancelled) {
@@ -446,50 +676,96 @@ export default function WaecExamRoom({
     return () => {
       cancelled = true;
     };
-  }, [current, sessionKey, fetchAttempt, loaded, stage, viewPaywalledFor]);
+  }, [current, sessionKey, fetchAttempt, loaded, stage, viewPaywalledFor, total, mergeRun]);
 
-  // Prefetch the next question's stem while the student reads
-  // this one, so moving on never waits on the network. One
-  // question only — the next in the test, never past its end —
-  // and never a question already opened: a stem already in
-  // `loaded` is shown from there. The prefetch never records a
-  // view and never shows an error: a failed prefetch just means
-  // the next question is fetched when the student gets to it,
-  // exactly as before, and a 402 means the display fetch will
-  // show the subscribe prompt then. A prefetch for a question
-  // that is no longer next is aborted, so a slow connection is
-  // never spent on a stem the student moved past.
+  // Fetch the next run in the background before the student
+  // reaches the end of the cached one, so crossing the run
+  // boundary never waits on the network either. The fetch
+  // starts once fewer than QUESTION_RUN_AHEAD_MIN consecutive
+  // questions ahead are already on the phone, and covers the
+  // next run from the first gap — to the end of the paper,
+  // never past it. Like every run fetch it records no views
+  // and retries a dropped request automatically, and it never
+  // shows an error: a background run that still fails just
+  // means the display fetch at the boundary does the work,
+  // with the retry card behind it. A run the student has
+  // moved past is aborted, so a slow connection is never spent
+  // on stems no longer ahead. And once the budget has refused
+  // the questions ahead, there is nothing more to fetch for
+  // them: the subscribe prompt is what waits there, not a stem.
   useEffect(() => {
     if (stage !== "answering") return;
-    if (current >= total - 1) return;
-    const nextIndex = current + 1;
-    // The target changed: stop a prefetch for a question that
-    // is no longer next.
-    if (prefetchRef.current && prefetchRef.current.index !== nextIndex) {
-      prefetchRef.current.controller.abort();
-      prefetchRef.current = null;
+    if (!question) return;
+    if (viewPaywalledFor === current) return;
+    // How far the cache reaches ahead without a gap, and
+    // where the first gap is.
+    let ahead = 0;
+    let firstGap = -1;
+    for (let pos = current + 1; pos < total; pos += 1) {
+      if (loaded.has(pos)) {
+        ahead += 1;
+        continue;
+      }
+      firstGap = pos;
+      break;
     }
-    if (loaded.has(nextIndex)) return;
-    // Already prefetching this exact question: leave it alone.
-    if (prefetchRef.current?.index === nextIndex) return;
+    const inFlight = backgroundRunRef.current;
+    // The target moved: stop a background run that no longer
+    // overlaps the questions ahead of the student.
+    if (
+      inFlight &&
+      (inFlight.fromPosition <= current || inFlight.fromPosition >= total)
+    ) {
+      inFlight.controller.abort();
+      backgroundRunRef.current = null;
+    }
+    if (firstGap === -1) return;
+    if (ahead >= QUESTION_RUN_AHEAD_MIN) return;
+    if (refusedRef.current.has(firstGap)) return;
+    // One background run at a time: the one in flight is
+    // already fetching the questions ahead.
+    if (backgroundRunRef.current) return;
+    const indices = runIndicesFrom(firstGap, total, loaded, refusedRef.current);
+    if (indices.length === 0) return;
     const controller = new AbortController();
-    prefetchRef.current = { index: nextIndex, controller };
-    fetchQuestionStem(sessionKey, nextIndex, true, controller.signal)
-      .then((q) => {
-        if (prefetchRef.current?.index === nextIndex) prefetchRef.current = null;
-        if (q === null) return;
-        setLoaded((prev) => {
-          if (prev.has(nextIndex)) return prev;
-          const next = new Map(prev);
-          next.set(nextIndex, q);
-          return next;
-        });
+    backgroundRunRef.current = { fromPosition: firstGap, controller };
+    withQuestionFetchRetry(
+      () => fetchQuestionRun(sessionKey, indices, controller.signal),
+      () => controller.signal.aborted,
+    )
+      .then((run) => {
+        if (backgroundRunRef.current?.controller === controller) {
+          backgroundRunRef.current = null;
+        }
+        mergeRun(run);
       })
       .catch(() => {
-        if (prefetchRef.current?.index === nextIndex) prefetchRef.current = null;
-        // Silent: the next question is fetched on display.
+        if (backgroundRunRef.current?.controller === controller) {
+          backgroundRunRef.current = null;
+        }
+        // Silent: the display fetch at the boundary retries
+        // with the error card behind it.
       });
-  }, [current, loaded, sessionKey, stage, total]);
+  }, [current, question, loaded, sessionKey, stage, total, viewPaywalledFor, mergeRun]);
+
+  // Leaving the room cancels a pending background retry: a
+  // submit, time-up, or unmount stops the background run
+  // instead of spending a slow connection on stems nobody is
+  // waiting for. (The display run's retry is cancelled by its
+  // own effect cleanup.)
+  useEffect(() => {
+    if (stage !== "answering" && backgroundRunRef.current) {
+      backgroundRunRef.current.controller.abort();
+      backgroundRunRef.current = null;
+    }
+  }, [stage]);
+  useEffect(
+    () => () => {
+      backgroundRunRef.current?.controller.abort();
+      backgroundRunRef.current = null;
+    },
+    [],
+  );
 
   function choose(letter: string) {
     if (stage !== "answering") return;
@@ -743,6 +1019,10 @@ export default function WaecExamRoom({
               type="button"
               className="font-bold text-tg-blue underline"
               onClick={() => {
+                // The subscription may have changed since the
+                // budget refused these questions: forget the
+                // refusals so the fetch checks again.
+                refusedRef.current.clear();
                 setViewPaywalledFor(null);
                 setFetchAttempt((n) => n + 1);
               }}

@@ -11,10 +11,12 @@
  * same shuffled order and the same timed mode: the pin records
  * what the first visit produced, it never re-runs it.
  *
- * The exam room then fetches each question's stem from
- * GET /api/waec/questions by its index into the pin. The fetch
- * can only ever serve a question from this student's own pinned
- * test, at an index inside it — there is no way to ask for a
+ * The exam room then fetches question stems from
+ * GET /api/waec/questions by their indices into the pin — one
+ * at a time to record a view, or a run at once so moving
+ * through the run never waits on the network. The fetch can
+ * only ever serve questions from this student's own pinned
+ * test, at indices inside it — there is no way to ask for a
  * question by id, so the endpoint cannot be used to enumerate
  * the bank, and a question from another paper is never served.
  *
@@ -131,6 +133,42 @@ export function checkWaecViewBudget(
     allowed: alreadyViewed || viewed.length < WAEC_FREE_VIEW_LIMIT,
     alreadyViewed,
   };
+}
+
+/**
+ * The budget decisions for a RUN of WAEC questions — the stems
+ * the exam room fetches in one request so moving through them
+ * never waits on the network (see the run fetch on
+ * GET /api/waec/questions). Pure — no database. The decisions
+ * are made in request order, exactly as if the student opened
+ * the questions one by one in that order: a question already
+ * viewed is always allowed and costs nothing; a new question
+ * is allowed only while the budget still has room for it,
+ * counting the new stems already allowed earlier in this same
+ * run. So a run response can never carry a stem beyond the
+ * remaining budget — the stems past it are withheld, and the
+ * paywall still meets the student on the 11th distinct
+ * question they actually open. A repeated index in one run is
+ * decided once: the second occurrence is the same stem, never
+ * a second charge against the budget.
+ */
+export function checkWaecRunBudget(
+  viewed: number[],
+  indices: number[],
+): { index: number; allowed: boolean; alreadyViewed: boolean }[] {
+  const viewedSet = new Set(viewed);
+  const allowedNew = new Set<number>();
+  return indices.map((index) => {
+    const alreadyViewed = viewedSet.has(index);
+    if (alreadyViewed || allowedNew.has(index)) {
+      return { index, allowed: true, alreadyViewed };
+    }
+    if (viewed.length + allowedNew.size < WAEC_FREE_VIEW_LIMIT) {
+      allowedNew.add(index);
+      return { index, allowed: true, alreadyViewed: false };
+    }
+    return { index, allowed: false, alreadyViewed: false };
+  });
 }
 
 /** The viewed list with one more index recorded. Pure: a
@@ -333,6 +371,40 @@ export async function checkWaecQuestionView(
     });
     if (!row) return null;
     return checkWaecViewBudget(parseWaecViewedIndices(row.viewedIndices), index);
+  });
+}
+
+/**
+ * The budget decisions for a run of WAEC questions, WITHOUT
+ * recording anything — for a run fetch (see
+ * GET /api/waec/questions with indices=...). Fetching a run
+ * records no views, exactly like a prefetch: the budget counts
+ * questions actually opened, so the run only checks which of
+ * its stems the student may be sent. Each stem's view is
+ * recorded by the display fetch when the student opens that
+ * question. Returns null when there is no pin for this test.
+ * Read-only: the row is never written, so a run can never
+ * spend a view on a question the student never opens — and
+ * the stems past the budget are withheld from the response,
+ * so a free user can never see an 11th stem by way of a run.
+ */
+export async function checkWaecQuestionRun(
+  userId: string,
+  sessionKey: string,
+  indices: number[],
+): Promise<{ index: number; allowed: boolean; alreadyViewed: boolean }[] | null> {
+  if (!prisma) return null;
+  if (indices.some((index) => !Number.isInteger(index) || index < 0)) return null;
+  const db = prisma;
+  // One retry when the connection died (see ./dbRetry), exactly
+  // like the single-question check above.
+  return withDbRetry(async () => {
+    const row = await db.waecSession.findUnique({
+      where: { userId_sessionKey: { userId, sessionKey } },
+      select: { viewedIndices: true },
+    });
+    if (!row) return null;
+    return checkWaecRunBudget(parseWaecViewedIndices(row.viewedIndices), indices);
   });
 }
 
@@ -615,6 +687,41 @@ export async function getWaecPinnedQuestion(
     id: pin.questionIds[index],
     subjectSlug: pin.subjectSlug,
     year: pin.year,
+  };
+}
+
+/**
+ * The questions at a run of indices of this student's pinned
+ * WAEC test — the run fetch (see GET /api/waec/questions with
+ * indices=...), resolved against the pin in one read. Each
+ * entry names the question id at that index, in request order,
+ * with the paper they came from; the caller looks the stems up
+ * by id in the paper. Null when there is no pin, the pin has
+ * expired, or ANY index is outside the test: a run is served
+ * whole or not at all, and the response never says which index
+ * was wrong — the same one-message rule as the single-question
+ * fetch above. The indices are the only thing the browser
+ * sends, so no question outside the pinned test can be asked
+ * for, in a run any more than one at a time.
+ */
+export async function getWaecPinnedQuestions(
+  userId: string,
+  sessionKey: string,
+  indices: number[],
+  now = new Date(),
+): Promise<{
+  subjectSlug: string;
+  year: number;
+  questions: { index: number; id: string }[];
+} | null> {
+  if (indices.some((index) => !Number.isInteger(index) || index < 0)) return null;
+  const pin = await getWaecSession(userId, sessionKey, now);
+  if (!pin) return null;
+  if (indices.some((index) => index >= pin.questionIds.length)) return null;
+  return {
+    subjectSlug: pin.subjectSlug,
+    year: pin.year,
+    questions: indices.map((index) => ({ index, id: pin.questionIds[index] })),
   };
 }
 

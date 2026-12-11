@@ -3,11 +3,14 @@ import {
   WAEC_FREE_TEST_LIMIT,
   WAEC_FREE_VIEW_LIMIT,
   addWaecViewedIndex,
+  checkWaecQuestionRun,
   checkWaecQuestionView,
+  checkWaecRunBudget,
   checkWaecViewBudget,
   countWaecFreeTestStarts,
   getOrCreateWaecSession,
   getWaecPinnedQuestion,
+  getWaecPinnedQuestions,
   getWaecSession,
   getWaecStoredAnswers,
   getWaecStoredState,
@@ -552,5 +555,63 @@ describe("stored WAEC answers (persistence)", () => {
     );
     mocks.updateMany.mockResolvedValue({ count: 0 });
     expect(await saveWaecAnswers("user-1", "waec:mathematics:2024", answers)).toBe(false);
+  });
+});
+
+describe("the WAEC run budget", () => {
+  it("decides in request order and never allows a stem past the remaining budget", () => {
+    // Eight viewed, so two new stems may be sent: 8 and 9 are
+    // allowed, 10 and 11 are past the budget; 0 was already
+    // viewed and costs nothing; the repeated 8 is decided once.
+    expect(checkWaecRunBudget([0, 1, 2, 3, 4, 5, 6, 7], [8, 9, 10, 0, 8, 11])).toEqual([
+      { index: 8, allowed: true, alreadyViewed: false },
+      { index: 9, allowed: true, alreadyViewed: false },
+      { index: 10, allowed: false, alreadyViewed: false },
+      { index: 0, allowed: true, alreadyViewed: true },
+      { index: 8, allowed: true, alreadyViewed: false },
+      { index: 11, allowed: false, alreadyViewed: false },
+    ]);
+  });
+
+  it("allows a fresh run of 10 and refuses the 11th new stem in the same run", () => {
+    const decisions = checkWaecRunBudget([], [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10]);
+    expect(decisions.filter((d) => d.allowed)).toHaveLength(10);
+    expect(decisions[10]).toEqual({ index: 10, allowed: false, alreadyViewed: false });
+  });
+
+  it("checks a run without recording anything, and returns null when the pin is gone", async () => {
+    mocks.findUnique.mockResolvedValue({ viewedIndices: [0, 1, 2, 3, 4, 5, 6, 7] });
+    expect(await checkWaecQuestionRun("user-1", "waec:mathematics:2024", [8, 9, 10])).toEqual([
+      { index: 8, allowed: true, alreadyViewed: false },
+      { index: 9, allowed: true, alreadyViewed: false },
+      { index: 10, allowed: false, alreadyViewed: false },
+    ]);
+    expect(mocks.update).not.toHaveBeenCalled();
+    mocks.findUnique.mockResolvedValue(null);
+    expect(await checkWaecQuestionRun("user-1", "waec:mathematics:2024", [0])).toBeNull();
+    expect(mocks.update).not.toHaveBeenCalled();
+  });
+
+  it("resolves a run against the pin in request order, whole or not at all", async () => {
+    mocks.findUnique.mockResolvedValue(rowFromPin(makePin()));
+    expect(
+      await getWaecPinnedQuestions("user-1", "waec:mathematics:2024", [2, 0, 2], NOW),
+    ).toEqual({
+      subjectSlug: "mathematics",
+      year: 2024,
+      questions: [
+        { index: 2, id: "waec-mat-2024-003" },
+        { index: 0, id: "waec-mat-2024-001" },
+        { index: 2, id: "waec-mat-2024-003" },
+      ],
+    });
+    mocks.findUnique.mockResolvedValue(rowFromPin(makePin()));
+    expect(
+      await getWaecPinnedQuestions("user-1", "waec:mathematics:2024", [0, 3], NOW),
+    ).toBeNull();
+    mocks.findUnique.mockResolvedValue(null);
+    expect(
+      await getWaecPinnedQuestions("user-1", "waec:mathematics:2024", [0], NOW),
+    ).toBeNull();
   });
 });
