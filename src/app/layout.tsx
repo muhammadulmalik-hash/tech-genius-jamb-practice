@@ -2,9 +2,9 @@ import type { Metadata, Viewport } from "next";
 import type { ReactNode } from "react";
 import Script from "next/script";
 import AttributionCapture from "@/components/AttributionCapture";
+import FooterNav from "@/components/FooterNav";
 import JsonLd from "@/components/JsonLd";
 import ServiceWorkerRegister from "@/components/ServiceWorkerRegister";
-import SiteFooterNav from "@/components/SiteFooterNav";
 import SiteHeader from "@/components/SiteHeader";
 import { HOME_SEO, SITE_URL, organizationJsonLd, webSiteJsonLd } from "@/lib/seo";
 import { getCurrentUser } from "@/lib/auth";
@@ -66,7 +66,7 @@ export default async function RootLayout({ children }: { children: ReactNode }) 
                 <p className="mt-1 text-sm italic text-slate-500">Technology. Innovation. Excellence.</p>
                 <p className="mt-2 text-sm font-medium text-slate-600">{/* Contact */}techgenius872@gmail.com</p>
               </div>
-              <SiteFooterNav />
+              <FooterNav />
             </div>
           </div>
         </footer>

@@ -1,13 +1,14 @@
 /**
  * Exam-active signal: while a student is taking a test, the test page
  * marks the document with a `data-exam-active` attribute holding which
- * kind of test it is ("mock", "practice" or "waec"), and the site
- * header watches it and locks its navigation (see SiteHeader) — and
- * the footer navigation watches it too (see SiteFooterNav). The flag
- * is cleared as soon as the test ends — submitted, timed out, or
- * auto-submitted — or when the test page unmounts, so navigation
- * always comes back. Safe to import on the server: every function
- * no-ops when there is no document.
+ * kind of test it is ("mock", "practice" or "waec"), and the site header and
+ * footer navigation watch it and hide themselves entirely (see
+ * SiteHeader, FooterNav and LockedLink) — the links are gone until
+ * the test is submitted, so the student cannot tap away from it.
+ * The flag is cleared as soon as the test ends — submitted, timed
+ * out, or auto-submitted — or when the test page unmounts, so
+ * navigation always comes back. Safe to import on the server: every
+ * function no-ops when there is no document.
  */
 
 /** Attribute on <html> while a test is in progress; its value is the kind. */

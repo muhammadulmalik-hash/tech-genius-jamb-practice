@@ -1,7 +1,10 @@
 import { describe, expect, it } from "vitest";
 import {
   clearInProgress,
+  clearLeaveSubmitted,
   loadInProgress,
+  loadLeaveSubmitted,
+  markLeaveSubmitted,
   saveInProgress,
   type InProgressSession,
 } from "./inProgress";
@@ -228,5 +231,40 @@ describe("in-progress session storage", () => {
     saveInProgress(storage, key, makeSession());
     clearInProgress(storage, key);
     expect(loadInProgress(storage, key)).toBeNull();
+  });
+});
+
+describe("leave auto-submit marker", () => {
+  it("round-trips the sitting it submitted", () => {
+    const storage = memoryStorage();
+    const key = "mock:mathematics,physics,chemistry:shuffle=1:batch=1:group=1";
+    expect(loadLeaveSubmitted(storage, key)).toBeNull();
+    markLeaveSubmitted(storage, key, 1700000000000);
+    expect(loadLeaveSubmitted(storage, key)).toBe(1700000000000);
+  });
+
+  it("keeps different tests apart, and a later sitting replaces the marker", () => {
+    const storage = memoryStorage();
+    markLeaveSubmitted(storage, "mock:a", 1700000000000);
+    markLeaveSubmitted(storage, "mock:b", 1700003600000);
+    expect(loadLeaveSubmitted(storage, "mock:a")).toBe(1700000000000);
+    expect(loadLeaveSubmitted(storage, "mock:b")).toBe(1700003600000);
+    // The same test taken again later is a new sitting: its
+    // leave submit replaces the marker, so the old sitting's
+    // marker never blocks the new one's resume.
+    markLeaveSubmitted(storage, "mock:a", 1700007200000);
+    expect(loadLeaveSubmitted(storage, "mock:a")).toBe(1700007200000);
+  });
+
+  it("clearing drops the marker, and corrupt markers read as none", () => {
+    const storage = memoryStorage();
+    const key = "mock:a";
+    markLeaveSubmitted(storage, key, 1700000000000);
+    clearLeaveSubmitted(storage, key);
+    expect(loadLeaveSubmitted(storage, key)).toBeNull();
+    storage.setItem(`tg-jamb-leave-submitted:${key}`, "not json");
+    expect(loadLeaveSubmitted(storage, key)).toBeNull();
+    storage.setItem(`tg-jamb-leave-submitted:${key}`, JSON.stringify({ startedAt: "soon" }));
+    expect(loadLeaveSubmitted(storage, key)).toBeNull();
   });
 });
