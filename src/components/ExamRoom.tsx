@@ -962,8 +962,14 @@ export default function ExamRoom({
       // this page is still alive: if the page dies before the
       // score comes back (tab closed mid-submit), the results
       // page re-scores it from here instead of losing the attempt.
-      // It is cleared below once the score is in.
+      // It is cleared below once the score is in. Any result
+      // stored from an earlier sitting is dropped at the same
+      // moment: the results page shows a stored result before
+      // it looks at the pending submission, so a leftover result
+      // would shadow this sitting's recovery and the student
+      // would be shown the previous sitting's score.
       try {
+        sessionStorage.removeItem(RESULT_STORAGE_KEY);
         const pending: PendingSubmission = { submission, subscribed };
         sessionStorage.setItem(PENDING_STORAGE_KEY, JSON.stringify(pending));
       } catch {
@@ -1096,8 +1102,17 @@ export default function ExamRoom({
     };
     // Written before the request, while this page is still
     // alive, exactly as finish() writes it: if the score never
-    // comes back, the results page re-scores from here.
+    // comes back, the results page re-scores from here. The
+    // previous sitting's stored result is dropped with it —
+    // it is NOT this sitting's result, and the results page
+    // would otherwise show it instead of recovering this
+    // pending submission (consecutive auto-submitted mocks
+    // each showed the first one's score). Dropping it does
+    // not mark this sitting finished: the resume check names
+    // a sitting by session key AND start time, and no result
+    // for THIS sitting is written here.
     try {
+      sessionStorage.removeItem(RESULT_STORAGE_KEY);
       const pending: PendingSubmission = { submission, subscribed };
       sessionStorage.setItem(PENDING_STORAGE_KEY, JSON.stringify(pending));
     } catch {
@@ -1187,6 +1202,19 @@ export default function ExamRoom({
   }, [leaveSubmitted, router]);
 
   function startSession() {
+    // A new sitting supersedes the last one: drop its stored
+    // result and any pending submission it left, so neither can
+    // be shown as this sitting's result (the results page
+    // prefers a stored result, and recovers a pending one).
+    // Resuming a sitting never comes through here — only the
+    // Start tap does — so a refresh or paywall return keeps
+    // everything it needs.
+    try {
+      sessionStorage.removeItem(RESULT_STORAGE_KEY);
+      sessionStorage.removeItem(PENDING_STORAGE_KEY);
+    } catch {
+      // sessionStorage unavailable — nothing to drop.
+    }
     // eslint-disable-next-line react-hooks/purity -- starting the test is a user gesture, not a render: the start time is read once, when the student taps Start, and the timer is a fixed deadline from it.
     startedAtRef.current = Date.now();
     if (examDurationMin !== null) setSecondsLeft(examDurationMin * 60);

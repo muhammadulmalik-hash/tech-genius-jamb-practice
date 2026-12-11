@@ -1009,6 +1009,40 @@ describe("ExamRoom leave auto-submit", () => {
     expect(push).toHaveBeenCalledWith("/results");
   });
 
+  it("drops the previous sitting's stored result when it auto-submits, so the results page recovers this sitting", async () => {
+    // The previous auto-submitted sitting's result is still in
+    // storage when this sitting starts and is auto-submitted.
+    // The results page shows a stored result before it looks at
+    // the pending submission, so leaving it there re-showed the
+    // previous score after consecutive auto-submits.
+    await renderLeaveRoom();
+    await click(buttonWith("Start practice"));
+    // Seed it after Start (starting a sitting drops it too), so
+    // this proves the auto-submit itself clears it.
+    sessionStorage.setItem(
+      "tg-jamb-result",
+      JSON.stringify({
+        result: { totalScore: 28 },
+        sessionKey: "mock:previous",
+        startedAt: 1_000,
+      }),
+    );
+    const radio = container.querySelector(
+      'input[type="radio"]',
+    ) as HTMLInputElement;
+    await click(radio);
+    await leavePage();
+    expect(submittedAttempts()).toHaveLength(1);
+    expect(sessionStorage.getItem("tg-jamb-result")).toBeNull();
+    const pending = JSON.parse(
+      sessionStorage.getItem("tg-jamb-pending-submit") ?? "{}",
+    ) as { submission?: { sessionKey?: string } };
+    expect(pending.submission?.sessionKey).toBe(
+      "practice:physics:count=12:timed=0:shuffle=0:batch=1",
+    );
+    expect(push).toHaveBeenCalledWith("/results");
+  });
+
   it("does not auto-submit when the subscribe prompt is showing", async () => {
     await renderLeaveRoom();
     await click(buttonWith("Start practice"));

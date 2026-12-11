@@ -42,33 +42,108 @@ import { practiceSubjectBySlug, type ExamQuestion, type ReviewItem } from "@/lib
  * truthfully whether the result is in the account. (Forcing
  * save off here made every minimise auto-submit report "could
  * not be saved" even when it had saved fine.)
+ *
+ * A pending submission for a LATER sitting than the stored
+ * result wins over that result: an auto-submit writes its
+ * pending submission and navigates here without storing a
+ * result of its own, so after consecutive auto-submitted
+ * mocks the stored result is the previous sitting's and the
+ * pending one is the current sitting's — showing the stored
+ * one first re-showed the first score every time. A pending
+ * submission for the SAME sitting as the stored result (the
+ * score did come back and was stored) or an older one is
+ * stale and dropped.
  */
+
+function readStoredResult(): StoredResult | null {
+  try {
+    const raw = sessionStorage.getItem(RESULT_STORAGE_KEY);
+    return raw ? (JSON.parse(raw) as StoredResult) : null;
+  } catch {
+    return null;
+  }
+}
+
+function readPendingSubmission(): PendingSubmission | null {
+  try {
+    const raw = sessionStorage.getItem(PENDING_STORAGE_KEY);
+    const pending = raw ? (JSON.parse(raw) as PendingSubmission) : null;
+    return pending?.submission ? pending : null;
+  } catch {
+    return null;
+  }
+}
+
+/**
+ * True when the pending submission is the sitting whose result
+ * this page must show, superseding any stored result: there is
+ * no stored result, or the pending sitting is not the stored
+ * result's sitting and did not start before it. Sittings are
+ * named by session key + start time, exactly as the exam room
+ * and the attempt upsert name them.
+ */
+function pendingSupersedes(
+  stored: StoredResult | null,
+  pending: PendingSubmission | null,
+): boolean {
+  if (!pending) return false;
+  if (!stored) return true;
+  const { sessionKey, startedAt } = pending.submission;
+  if (
+    stored.sessionKey !== undefined &&
+    stored.sessionKey === sessionKey &&
+    stored.startedAt !== undefined &&
+    stored.startedAt === startedAt
+  ) {
+    return false;
+  }
+  if (
+    typeof stored.startedAt === "number" &&
+    typeof startedAt === "number" &&
+    startedAt < stored.startedAt
+  ) {
+    return false;
+  }
+  return true;
+}
+
 export default function ResultsPage() {
   const router = useRouter();
   const [stored, setStored] = useState<StoredResult | null | undefined>(() => {
     if (typeof window === "undefined") return undefined;
-    try {
-      const raw = sessionStorage.getItem(RESULT_STORAGE_KEY);
-      return raw ? (JSON.parse(raw) as StoredResult) : null;
-    } catch {
-      return null;
-    }
+    const result = readStoredResult();
+    // A pending submission for a later sitting is the current
+    // result: hold the previous sitting's stored result back
+    // entirely, so it is never shown — not even for one paint —
+    // while the recovery below re-scores the pending one.
+    return pendingSupersedes(result, readPendingSubmission()) ? null : result;
   });
   // Re-scoring a pending submission after a mid-submit page death.
-  const [recovering, setRecovering] = useState(false);
+  const [recovering, setRecovering] = useState<boolean>(() => {
+    if (typeof window === "undefined") return false;
+    return pendingSupersedes(readStoredResult(), readPendingSubmission());
+  });
   const [recoverError, setRecoverError] = useState<string | null>(null);
 
   /* eslint-disable react-hooks/set-state-in-effect -- client-only recovery, see above */
   useEffect(() => {
-    if (stored !== null) return;
-    let pending: PendingSubmission | null = null;
-    try {
-      const raw = sessionStorage.getItem(PENDING_STORAGE_KEY);
-      pending = raw ? (JSON.parse(raw) as PendingSubmission) : null;
-    } catch {
-      pending = null;
+    const pending = readPendingSubmission();
+    if (stored) {
+      // The stored result is the one to show; a pending
+      // submission that does not supersede it is stale (same
+      // sitting already scored, or an older sitting) and is
+      // dropped so it can never be recovered over a later
+      // result.
+      if (pending && !pendingSupersedes(stored, pending)) {
+        try {
+          sessionStorage.removeItem(PENDING_STORAGE_KEY);
+        } catch {
+          // Nothing to clear, or the store is unavailable.
+        }
+      }
+      return;
     }
-    if (!pending?.submission) return;
+    if (!pending) return;
     setRecovering(true);
     setRecoverError(null);
     // Score it AND save it, exactly as the submit that left
