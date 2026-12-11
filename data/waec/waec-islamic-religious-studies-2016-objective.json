@@ -1,0 +1,807 @@
+{
+ "collected": "2026-12-11",
+ "collectedBy": "Myschool cross-check copy + DanTops listing/pages (no account, free)",
+ "collectedSoFar": 50,
+ "diet": "single-paper-per-year (one paper per year; May/June and GCE not split)",
+ "note": "Adopted from the Myschool WAEC IRS 2016 objective set (Myschool Q96-Q145, 50 questions, paper order 1-50). Myschool shows FOUR options (A-D) while real WAEC papers have five; this paper is a 4-option version - no 5th option invented. DanTops holds the identical paper (its Q11-Q60, same stems/options/typos and same keys; its Q1-Q10 are the theory paper), so it confirms the paper's identity and order but is NOT an independent key source - several DanTops explanations contradict their own recorded key. No other full source: 9japastquestions 2016-objective, qandahelp islamic-studies/2016 and examoga islamic-studies?year=2016 all return 404; Skolra's IRS pages were not used as a key source (keys untrustworthy). RE-LISTING CHECK (done first): 0/50 exact normalised stems and 0 fuzzy (>=0.75) matches against every adopted IRS year (2017, 2018, 2019, 2020, 2021, 2023, 2024, 2025) - not a re-listing (contrast IRS 2022 = 2025). Every question verified by subject knowledge. Myschool/DanTops keys are wrong on 16 questions and were fixed where the subject proves the answer: Q3 D->B, Q4 D->A, Q5 D->C, Q13 B->A, Q19 C->A (flagged, 3 options), Q23 B->C, Q25 B->C, Q27 C->D, Q30 A->B, Q41 D->C, Q43 B->D, Q44 D->A, Q45 C->D, Q46 C->A, Q47 C->D, Q50 C->A. Six flagged and excluded: Q14 (two valid reasons), Q19 (only 3 options in every source), Q26 (truncated option C), Q29 (Zamzam curative vs quenches thirst), Q34 (Quraysh clan vs tribe), Q40 (all four true of al-Fatiha; duplicate option label on Myschool). 44 of 50 usable. No diagram is referenced by any stem; 0 figures.",
+ "optionsObserved": 4,
+ "paper": "WAEC Islamic Religious Studies 2016 Objective",
+ "purpose": "bank",
+ "qualityFlags": {
+  "diagramsNotDownloaded": [],
+  "diagramsSaved": [],
+  "duplicates": [],
+  "excludedNonObjective": "Theory paper not collected (objective only): Myschool Q28-Q31 and Q90-Q95 (10 theory items); DanTops Q1-Q10 (I'tikaf, Muhammad birth-to-prophethood, arrangement of the Qur'an, al-Fatiha vv.5-6, Salat as-Subh, an-Nasr/al-Kafirun, Hadith 16, Jahiliyyah background, parent-child relationship, Zakat/Sadaqah benefits).",
+  "fixed": [
+   "waec-irs-2016-001",
+   "waec-irs-2016-003",
+   "waec-irs-2016-004",
+   "waec-irs-2016-005",
+   "waec-irs-2016-008",
+   "waec-irs-2016-009",
+   "waec-irs-2016-012",
+   "waec-irs-2016-013",
+   "waec-irs-2016-016",
+   "waec-irs-2016-018",
+   "waec-irs-2016-019",
+   "waec-irs-2016-021",
+   "waec-irs-2016-022",
+   "waec-irs-2016-023",
+   "waec-irs-2016-025",
+   "waec-irs-2016-027",
+   "waec-irs-2016-029",
+   "waec-irs-2016-030",
+   "waec-irs-2016-031",
+   "waec-irs-2016-032",
+   "waec-irs-2016-039",
+   "waec-irs-2016-041",
+   "waec-irs-2016-043",
+   "waec-irs-2016-044",
+   "waec-irs-2016-045",
+   "waec-irs-2016-046",
+   "waec-irs-2016-047",
+   "waec-irs-2016-049",
+   "waec-irs-2016-050"
+  ],
+  "flagged": [
+   "waec-irs-2016-014",
+   "waec-irs-2016-019",
+   "waec-irs-2016-026",
+   "waec-irs-2016-029",
+   "waec-irs-2016-034",
+   "waec-irs-2016-040"
+  ],
+  "notes": [
+   "Re-listing check: 0/50 exact normalised stems and 0 fuzzy (>=0.75) stems shared with adopted IRS 2017/2018/2019/2020/2021/2023/2024/2025. Not a re-listing.",
+   "DanTops 2016 (Q1-Q10 theory, Q11-Q60 objective) is the same paper as Myschool's, typos included, with identical keys - identity/order confirmation only, not an independent key. DanTops explanations contradict the recorded key on e.g. Q3 (states B, keys D).",
+   "16 Myschool/DanTops keys proved wrong by subject knowledge and fixed (see note); Q14's key B is also wrong but the question is flagged because A and D both hold.",
+   "Q19 and Q40: DanTops shows only 3 options; Myschool Q40 has duplicate labels (a, a, b, c) recorded by position. Q19's fourth option exists in no source found.",
+   "Q37 Makkan suwar 93 follows the 93/21 textbook classification the option set assumes; other classifications (86/28) are not offered.",
+   "Flagged Q14, Q19, Q26, Q29, Q34, Q40 are excluded from the served set; see each flag field."
+  ]
+ },
+ "questions": [
+  {
+   "correct": "D",
+   "id": "waec-irs-2016-001",
+   "myschoolQ": 96,
+   "note": "FIXED 2026-12-11: stem 'rate' -> 'rite'.",
+   "number": 1,
+   "options": {
+    "A": "Observance of Nawafil",
+    "B": "Slaughtering of animals",
+    "C": "Going round the ka'bah",
+    "D": "throwing of pebbles"
+   },
+   "solution": "Ramy (ramy al-jamarat) is the throwing of pebbles at the jamarat during Hajj.",
+   "stem": "Ramy as a rite of Hajj involves"
+  },
+  {
+   "correct": "C",
+   "id": "waec-irs-2016-002",
+   "myschoolQ": 97,
+   "number": 2,
+   "options": {
+    "A": "maturity of the would be pilgrim",
+    "B": "Freedom from any danger on the road",
+    "C": "begging financial assistance",
+    "D": "physical ability to undertake the journey"
+   },
+   "solution": "Maturity, safety on the road and physical/financial ability are conditions of Hajj; begging for assistance is not.",
+   "stem": "The following are conditions of Hajj except"
+  },
+  {
+   "correct": "B",
+   "id": "waec-irs-2016-003",
+   "myschoolQ": 98,
+   "note": "FIXED 2026-12-11: key D->B. Hadith 3 is the five pillars hadith; DanTops' explanation states B while its recorded key says D.",
+   "number": 3,
+   "options": {
+    "A": "importance of intentions",
+    "B": "Pillars of islam",
+    "C": "Effect of anger",
+    "D": "reward of good deeds"
+   },
+   "solution": "Hadith 3 of an-Nawawi: 'Islam is built upon five' - the pillars of Islam.",
+   "stem": "Hadith 3 of an-Nawawi dwells on the"
+  },
+  {
+   "correct": "A",
+   "id": "waec-irs-2016-004",
+   "myschoolQ": 99,
+   "note": "FIXED 2026-12-11: key D->A (610 C.E. is the first revelation, not the Hijrah). Exact day/month conventions vary; A is the only option in the correct year.",
+   "number": 4,
+   "options": {
+    "A": "June 20, 622 C.E",
+    "B": "September 10,620 C.E",
+    "C": "June 12, 612 C.E",
+    "D": "January 15,610 C.E"
+   },
+   "solution": "The Hijrah to Madinah took place in 622 C.E.; it is the only 622 option.",
+   "stem": "The prophet performed his Hijrah precisely in"
+  },
+  {
+   "correct": "C",
+   "id": "waec-irs-2016-005",
+   "myschoolQ": 100,
+   "note": "FIXED 2026-12-11: key D->C.",
+   "number": 5,
+   "options": {
+    "A": "2:177",
+    "B": "3:102",
+    "C": "3:104",
+    "D": "2:255"
+   },
+   "solution": "Hadith 34 (changing evil with hand, tongue or heart) corroborates Q.3:104, enjoining right and forbidding wrong.",
+   "stem": "Hadith 34 of an-Nawawi corroborates Qur'an"
+  },
+  {
+   "correct": "D",
+   "id": "waec-irs-2016-006",
+   "myschoolQ": 101,
+   "number": 6,
+   "options": {
+    "A": "water",
+    "B": "clay",
+    "C": "fire",
+    "D": "light"
+   },
+   "solution": "Angels were created from light (nur).",
+   "stem": "Angels of Allah were created from"
+  },
+  {
+   "correct": "A",
+   "id": "waec-irs-2016-007",
+   "myschoolQ": 102,
+   "number": 7,
+   "options": {
+    "A": "al-Ghazālī",
+    "B": "ibn Khaldūn",
+    "C": "Ar-Rāzi",
+    "D": "ibn Sina"
+   },
+   "solution": "Al-Ghazali reconciled Tasawwuf (Sufism) with the Shari'ah.",
+   "stem": "The jurist who made Tasawwuf compatible with the Shari'ah was"
+  },
+  {
+   "correct": "C",
+   "id": "waec-irs-2016-008",
+   "myschoolQ": 103,
+   "note": "FIXED 2026-12-11: spelling 'Abu-Tablib' -> 'Abu Talib'.",
+   "number": 8,
+   "options": {
+    "A": "40",
+    "B": "45",
+    "C": "49",
+    "D": "25"
+   },
+   "solution": "Abu Talib died in the Year of Sorrow (c. 619 C.E.), when the Prophet was about 49.",
+   "stem": "Abu Talib died when the Prophet (SAW) attained the age of"
+  },
+  {
+   "correct": "B",
+   "id": "waec-irs-2016-009",
+   "myschoolQ": 104,
+   "note": "FIXED 2026-12-11: spelling 'Ayyab' -> 'Ayyub'.",
+   "number": 9,
+   "options": {
+    "A": "Yusuf",
+    "B": "Sulayman",
+    "C": "Ayyub",
+    "D": "Ibrahim"
+   },
+   "solution": "Solomon is Sulayman in the Qur'an.",
+   "stem": "The Qur'anic equivalent of prophet solomon is"
+  },
+  {
+   "correct": "C",
+   "id": "waec-irs-2016-010",
+   "myschoolQ": 105,
+   "number": 10,
+   "options": {
+    "A": "Fatihah",
+    "B": "inshirah",
+    "C": "Alaq",
+    "D": "Ikhlas"
+   },
+   "solution": "The first revelation (Q.96:1-5) is in Surah al-'Alaq.",
+   "stem": "The first revelation to prophet can be found in saratul"
+  },
+  {
+   "correct": "B",
+   "id": "waec-irs-2016-011",
+   "myschoolQ": 106,
+   "number": 11,
+   "options": {
+    "A": "Talha",
+    "B": "Abu Bakr",
+    "C": "Aishah",
+    "D": "Zubayr"
+   },
+   "solution": "Talha, az-Zubayr and 'A'ishah were at the Battle of the Camel (656 C.E.); Abu Bakr had died in 634 C.E.",
+   "stem": "The following participate in the battle of camel except"
+  },
+  {
+   "correct": "B",
+   "id": "waec-irs-2016-012",
+   "myschoolQ": 107,
+   "note": "FIXED 2026-12-11: spellings 'Sujudus-sahwi is perfomed' -> 'Sujud as-sahw is performed'; 'a error' -> 'an error'.",
+   "number": 12,
+   "options": {
+    "A": "increase the number of rak'ah in an obligatory salat",
+    "B": "correct an error in the course of salat",
+    "C": "decrease the number of rak'ah of a supererogatory salat",
+    "D": "add quality to an on-going salat"
+   },
+   "solution": "Sujud as-sahw (prostration of forgetfulness) corrects an error made in salat.",
+   "stem": "Sujud as-sahw is performed to"
+  },
+  {
+   "correct": "A",
+   "id": "waec-irs-2016-013",
+   "myschoolQ": 108,
+   "note": "FIXED 2026-12-11: key B->A (light is an-Nur, not at-Tanzil); stem de-duplicated ('is another is another') and 'at-Tamzil' -> 'at-Tanzil'.",
+   "number": 13,
+   "options": {
+    "A": "Revelation",
+    "B": "light",
+    "C": "Guide",
+    "D": "book"
+   },
+   "solution": "At-Tanzil means the Revelation sent down.",
+   "stem": "At-Tanzil is another name of the Qur'an which means the"
+  },
+  {
+   "correct": "D",
+   "flag": "FLAG: ambiguous - A (they received revelation as a sign of honour) and D (they are to be imitated as role models, recorded here) both state valid reasons for believing in Allah's prophets; Myschool/DanTops key B ('raised from different communities') is not a reason at all. No independent source settles the intended key, so excluded rather than guessed.",
+   "id": "waec-irs-2016-014",
+   "myschoolQ": 109,
+   "number": 14,
+   "options": {
+    "A": "Recieved revelation as a sign of honour",
+    "B": "Were raised from different communities",
+    "C": "are mentioned in the Qur'an",
+    "D": "are to be imitated as role models"
+   },
+   "solution": "Prophets are role models to be imitated.",
+   "stem": "Muslims should believe in Allah's prophet because by implication, they"
+  },
+  {
+   "correct": "D",
+   "id": "waec-irs-2016-015",
+   "myschoolQ": 110,
+   "number": 15,
+   "options": {
+    "A": "trinity",
+    "B": "polytheism",
+    "C": "Humanism",
+    "D": "atheism"
+   },
+   "solution": "Disbelief in the existence of Allah is atheism.",
+   "stem": "The type of shirk involving disbelief in the existence of Allah"
+  },
+  {
+   "correct": "A",
+   "id": "waec-irs-2016-016",
+   "myschoolQ": 111,
+   "note": "FIXED 2026-12-11: stem garble 'th revelationof' -> 'the revelation of'.",
+   "number": 16,
+   "options": {
+    "A": "Enable the prophet understand it",
+    "B": "Distinguish it from other revealed books",
+    "C": "restrict it in-depth understanding to the Arabs",
+    "D": "make popular the language of the prophet"
+   },
+   "solution": "Q.43:3: 'We have made it an Arabic Qur'an that you may understand.'",
+   "stem": "According to Qur'an 43:3 the revelation of the Qur'an in Arabic is to"
+  },
+  {
+   "correct": "D",
+   "id": "waec-irs-2016-017",
+   "myschoolQ": 112,
+   "number": 17,
+   "options": {
+    "A": "Khul",
+    "B": "Faskh",
+    "C": "Ila",
+    "D": "Iddah"
+   },
+   "solution": "The confinement/waiting period is al-'iddah.",
+   "stem": "The confinement period of a muslim woman"
+  },
+  {
+   "correct": "C",
+   "id": "waec-irs-2016-018",
+   "myschoolQ": 113,
+   "note": "FIXED 2026-12-11: stem 'has to die with' -> 'has to do with'.",
+   "number": 18,
+   "options": {
+    "A": "an inspiration",
+    "B": "a vision",
+    "C": "dreams",
+    "D": "Angels"
+   },
+   "solution": "Ru'ya is revelation through true dreams/visions in sleep.",
+   "stem": "Ru'ya as a form of revelation has to do with"
+  },
+  {
+   "correct": "A",
+   "flag": "FLAG: only 3 options in both Myschool and DanTops - the fourth option is missing from every source found and must not be invented; excluded. Recorded key A is the Q.113:4 answer.",
+   "id": "waec-irs-2016-019",
+   "myschoolQ": 114,
+   "note": "FIXED 2026-12-11: key C->A (C is Q.113:5, not 113:4).",
+   "number": 19,
+   "options": {
+    "A": "Evil of Maligant witchcraft",
+    "B": "Lord of the early morning hours",
+    "C": "Evil of the envier when he envies"
+   },
+   "solution": "Q.113:4 seeks refuge from 'the evil of the blowers in knots' (witchcraft); the envier is verse 5.",
+   "stem": "Mankind is directed in Saratul-Falaq (Q.113:4) to seek refuges from the"
+  },
+  {
+   "correct": "D",
+   "id": "waec-irs-2016-020",
+   "myschoolQ": 115,
+   "number": 20,
+   "options": {
+    "A": "Following good things with bad ones",
+    "B": "Disagreement with each other",
+    "C": "Wishful thinking",
+    "D": "excessive questioning"
+   },
+   "solution": "Hadith 9 of an-Nawawi warns against excessive questioning (and disagreement with the prophets).",
+   "stem": "Hadith 9 of an-Nawawi is an admonition against"
+  },
+  {
+   "correct": "C",
+   "id": "waec-irs-2016-021",
+   "myschoolQ": 116,
+   "note": "FIXED 2026-12-11: spellings 'as-sidiq' -> 'as-Siddiq', 'Abdall,ah' -> 'Abdullah'.",
+   "number": 21,
+   "options": {
+    "A": "Abdullah b. Umar",
+    "B": "Uthman b. Affan",
+    "C": "Abu Bakr b. Abi Quhafah",
+    "D": "Ali b. Abi Talib"
+   },
+   "solution": "As-Siddiq (the Truthful) is Abu Bakr b. Abi Quhafah.",
+   "stem": "The title as-Siddiq is associated with"
+  },
+  {
+   "correct": "B",
+   "id": "waec-irs-2016-022",
+   "myschoolQ": 117,
+   "note": "FIXED 2026-12-11: phrase 'Sami'a Allahu Imam Hamidah' -> 'Sami'a Allahu liman hamidah'.",
+   "number": 22,
+   "options": {
+    "A": "Sujud",
+    "B": "I'tidal",
+    "C": "Jalsah",
+    "D": "Roku"
+   },
+   "solution": "'Sami'a Allahu liman hamidah' is said on rising to i'tidal (standing after ruku').",
+   "stem": "The phrase 'Sami'a Allahu liman hamidah' is recited in"
+  },
+  {
+   "correct": "C",
+   "id": "waec-irs-2016-023",
+   "myschoolQ": 118,
+   "note": "FIXED 2026-12-11: key B->C; stem 'Tamid' -> 'Tahmid'.",
+   "number": 23,
+   "options": {
+    "A": "Potrays one's reliance on Allah",
+    "B": "shows humility and obedience to Allah",
+    "C": "Expresses one's gratitude to Allah",
+    "D": "indicates the greatness and power of Allah"
+   },
+   "solution": "At-Tahmid ('al-hamdu lillah') expresses gratitude/praise to Allah.",
+   "stem": "Tahmid is significant because it"
+  },
+  {
+   "correct": "A",
+   "id": "waec-irs-2016-024",
+   "myschoolQ": 119,
+   "number": 24,
+   "options": {
+    "A": "Uthman b. Affan",
+    "B": "Abdullahi b. Umar",
+    "C": "Harun ar-Rashid",
+    "D": "Umar b. AbdulAzeez"
+   },
+   "solution": "Musa is among the anbiya' (prophets); Uthman b. Affan is among the khulafa' ar-rashidun (rightly guided caliphs).",
+   "stem": "Anbiya is to musa (AS) as khulafaur-Rashidun is to"
+  },
+  {
+   "correct": "C",
+   "id": "waec-irs-2016-025",
+   "myschoolQ": 120,
+   "note": "FIXED 2026-12-11: key B->C; stem garble corrected.",
+   "number": 25,
+   "options": {
+    "A": "al-ihsan",
+    "B": "al-Taqwah",
+    "C": "al-tawhid",
+    "D": "al-Tijarah"
+   },
+   "solution": "Q.4:48 (Allah does not forgive shirk) centres on at-tawhid, the oneness of Allah.",
+   "stem": "'Allah forgives not that partners should be set up with Him' (Q.4:48) centres on"
+  },
+  {
+   "correct": "C",
+   "flag": "FLAG: option C is truncated in both sources ('Strength is derived' - derived from what is missing) and the other options state no Badr lesson; the intended answer is clear in direction but the option text is incomplete, so excluded rather than completed by guesswork.",
+   "id": "waec-irs-2016-026",
+   "myschoolQ": 121,
+   "number": 26,
+   "options": {
+    "A": "Retreat when necessary",
+    "B": "Love and wealth",
+    "C": "Strength is derived",
+    "D": "Ethnic solidarity"
+   },
+   "solution": "The lesson intended is that strength/victory comes from Allah, as at Badr.",
+   "stem": "Which of the following lessons can be derived from the battle of Badr?"
+  },
+  {
+   "correct": "D",
+   "id": "waec-irs-2016-027",
+   "myschoolQ": 122,
+   "note": "FIXED 2026-12-11: key C->D (hubb means love).",
+   "number": 27,
+   "options": {
+    "A": "it-Tihad",
+    "B": "infaq",
+    "C": "hubb",
+    "D": "Idrar"
+   },
+   "solution": "Prolonged unjustified absence/desertion harming the wife is idrar.",
+   "stem": "Long absence of a husband from home without justification could be termed as"
+  },
+  {
+   "correct": "C",
+   "id": "waec-irs-2016-028",
+   "myschoolQ": 123,
+   "note": "Note: intention (B) precedes the act in practice but is not in Q.5:6; the stem asks according to the verse, whose order is face then hands, so C stands.",
+   "number": 28,
+   "options": {
+    "A": "Wiping of the two hands",
+    "B": "Declaration of intention",
+    "C": "Wiping the face",
+    "D": "Blowing the nostrils"
+   },
+   "solution": "Q.5:6 mentions wiping the face first, then the hands, in tayammum.",
+   "stem": "According to Qur'an 5:6 the first step in the performance of tayammum is"
+  },
+  {
+   "correct": "D",
+   "flag": "FLAG: duplicate-meaning options - C (curative properties) and D (quenches thirst, recorded key) are both true benefits of Zamzam; no independent source settles the intended key, so excluded.",
+   "id": "waec-irs-2016-029",
+   "myschoolQ": 124,
+   "note": "FIXED 2026-12-11: option D garble 'squenches their first' -> 'quenches their thirst'.",
+   "number": 29,
+   "options": {
+    "A": "it is very close to the ka'bah",
+    "B": "it shelters them from sunshine",
+    "C": "it has curative properties",
+    "D": "it quenches their thirst"
+   },
+   "solution": "Zamzam quenches thirst and is held to have curative properties.",
+   "stem": "The ZamZam is beneficialto pilgrims because it"
+  },
+  {
+   "correct": "B",
+   "id": "waec-irs-2016-030",
+   "myschoolQ": 125,
+   "note": "FIXED 2026-12-11: key A->B (bigamy/polygamy is permitted, Q.4:3).",
+   "number": 30,
+   "options": {
+    "A": "Bigamy",
+    "B": "Divorce",
+    "C": "Polygamy",
+    "D": "monogamy"
+   },
+   "solution": "Divorce, though lawful, is discouraged - 'the most hateful of lawful things to Allah'.",
+   "stem": "Which of the following is discouraged by islam"
+  },
+  {
+   "correct": "D",
+   "id": "waec-irs-2016-031",
+   "myschoolQ": 126,
+   "note": "FIXED 2026-12-11: stem garble corrected.",
+   "number": 31,
+   "options": {
+    "A": "Qira'ah",
+    "B": "Tahil",
+    "C": "Ijthad",
+    "D": "Tafsir"
+   },
+   "solution": "Clarification/explanation of Qur'anic verses is tafsir.",
+   "stem": "Clarification of Qur'anic verses is achieved through"
+  },
+  {
+   "correct": "A",
+   "id": "waec-irs-2016-032",
+   "myschoolQ": 127,
+   "note": "FIXED 2026-12-11: stem 'traditional complied' -> 'traditionists compiled'.",
+   "number": 32,
+   "options": {
+    "A": "Bukhari and muslim",
+    "B": "Malik and ibn Hanbal",
+    "C": "Tirmidhi and an-Nasa'i",
+    "D": "Abu Daud and Ibn Majah"
+   },
+   "solution": "The Sahihayn are the Sahih collections of al-Bukhari and Muslim.",
+   "stem": "Which of the following traditionists compiled the Sahihayn?"
+  },
+  {
+   "correct": "A",
+   "id": "waec-irs-2016-033",
+   "myschoolQ": 128,
+   "number": 33,
+   "options": {
+    "A": "monotheism",
+    "B": "brotherhood",
+    "C": "Allah's Ominiscience",
+    "D": "Allah's Majesty"
+   },
+   "solution": "La ilaha illa Allah declares monotheism (tawhid).",
+   "stem": "La ilaha illa Allah is the declaration of"
+  },
+  {
+   "correct": "C",
+   "flag": "FLAG: duplicate-meaning options - Quraysh is described both as the Prophet's clan (C, Myschool/DanTops key) and his tribe (D); precisely, Banu Hashim is the clan and Quraysh the tribe, so C and D cannot both be offered with one key. Excluded rather than guessed.",
+   "id": "waec-irs-2016-034",
+   "myschoolQ": 129,
+   "number": 34,
+   "options": {
+    "A": "community",
+    "B": "family",
+    "C": "Clan",
+    "D": "Tribe"
+   },
+   "solution": "Quraysh was the Prophet's tribe; his clan was Banu Hashim.",
+   "stem": "The 'Quraysh' in chapter 106 of the Qur'an refers to the Prophet's"
+  },
+  {
+   "correct": "C",
+   "id": "waec-irs-2016-035",
+   "myschoolQ": 130,
+   "number": 35,
+   "options": {
+    "A": "Khadijah",
+    "B": "Aishah",
+    "C": "Hajar",
+    "D": "Aminah"
+   },
+   "solution": "Sa'y between Safa and Marwah recalls Hajar's search for water for Isma'il.",
+   "stem": "The hastening between safa and marwah reminds pilgrims of"
+  },
+  {
+   "correct": "B",
+   "id": "waec-irs-2016-036",
+   "myschoolQ": 131,
+   "number": 36,
+   "options": {
+    "A": "Wa",
+    "B": "fa",
+    "C": "Thuma",
+    "D": "inna"
+   },
+   "solution": "Q.94:4 begins 'wa rafa'na...' and verse 5 'fa inna ma'a al-'usri yusra' - the differentiating word is fa.",
+   "stem": "The word that differentiates verse 4 of suratul inshirah (Q.94) from verse 5 is"
+  },
+  {
+   "correct": "A",
+   "id": "waec-irs-2016-037",
+   "myschoolQ": 132,
+   "note": "Note: Makkan/Madinan counts vary by classification (e.g. 86/28); the option set (93, 90, 21, 91) only admits the 93/21 scheme, so A stands.",
+   "number": 37,
+   "options": {
+    "A": "93",
+    "B": "90",
+    "C": "21",
+    "D": "91"
+   },
+   "solution": "On the 93/21 classification used in Nigerian textbooks, 93 suwar are Makkan and 21 Madinan.",
+   "stem": "Of the 114 chapters in the Qur'an, Makkan suwar are"
+  },
+  {
+   "correct": "A",
+   "id": "waec-irs-2016-038",
+   "myschoolQ": 133,
+   "number": 38,
+   "options": {
+    "A": "656 C.E",
+    "B": "632 C.E",
+    "C": "634 C.E",
+    "D": "644 C.E"
+   },
+   "solution": "Ali b. Abi Talib became caliph in June 656 C.E. after Uthman's death.",
+   "stem": "The caliphate of Ali b. Abi Talib began in june"
+  },
+  {
+   "correct": "C",
+   "id": "waec-irs-2016-039",
+   "myschoolQ": 134,
+   "note": "FIXED 2026-12-11: spelling 'batte' -> 'battle'.",
+   "number": 39,
+   "options": {
+    "A": "it occured at a place known as khandaq",
+    "B": "The Jews of Yathrib collaborated with other to attack the Muslims",
+    "C": "the Muslim dug a ditch to defend madinah",
+    "D": "The prophet (SAW) decided to name it so"
+   },
+   "solution": "Khandaq means the trench/ditch dug to defend Madinah.",
+   "stem": "The battle of Khandaq is so called because"
+  },
+  {
+   "correct": "C",
+   "flag": "FLAG: ambiguous 'except' - all four statements are true of al-Fatiha (it also extols Allah's attributes, C, the recorded key, which overlaps D 'magnifies Allah by indicating His oneness'); Myschool also shows a duplicate option label (a, a, b, c) and DanTops only 3 options. Excluded rather than guessed.",
+   "id": "waec-irs-2016-040",
+   "myschoolQ": 135,
+   "number": 40,
+   "options": {
+    "A": "Summaries the Qur'an as a whole",
+    "B": "Unfolds the Fundamentals principles",
+    "C": "extols the attributes of the divine being",
+    "D": "Magnifies Allah by Indicating his Oneness"
+   },
+   "solution": "Al-Fatiha summarises the Qur'an, unfolds fundamental principles and magnifies Allah's oneness.",
+   "stem": "The following can be deduced from al-Fatiha except that it"
+  },
+  {
+   "correct": "C",
+   "id": "waec-irs-2016-041",
+   "myschoolQ": 136,
+   "note": "FIXED 2026-12-11: key D->C; spelling 'walmah' -> 'walimah'. Announcing the marriage is the walimah's defining purpose.",
+   "number": 41,
+   "options": {
+    "A": "entertain friends and relatives",
+    "B": "support the couple",
+    "C": "publicize the union",
+    "D": "Empower the bride"
+   },
+   "solution": "The walimah (marriage feast) publicises/announces the union.",
+   "stem": "The walimah in marriage is meant to"
+  },
+  {
+   "correct": "A",
+   "id": "waec-irs-2016-042",
+   "myschoolQ": 137,
+   "number": 42,
+   "options": {
+    "A": "7",
+    "B": "10",
+    "C": "9",
+    "D": "5"
+   },
+   "solution": "'Religion is sincerity' (ad-dinu an-nasihah) is Hadith 7 of an-Nawawi.",
+   "stem": "Religion is sincerity is part of an-Nawawi's Hadith"
+  },
+  {
+   "correct": "D",
+   "id": "waec-irs-2016-043",
+   "myschoolQ": 138,
+   "note": "FIXED 2026-12-11: key B->D.",
+   "number": 43,
+   "options": {
+    "A": "5 months",
+    "B": "2 months",
+    "C": "3 months",
+    "D": "4 months"
+   },
+   "solution": "Q.2:226 gives those who swear ila' (abstention) a waiting period of four months.",
+   "stem": "The waiting period prescribed in Q2:226 for taking an oath abstention before divorce is"
+  },
+  {
+   "correct": "A",
+   "id": "waec-irs-2016-044",
+   "myschoolQ": 139,
+   "note": "FIXED 2026-12-11: key D->A; spellings corrected.",
+   "number": 44,
+   "options": {
+    "A": "gave orders for the collection of Hadith",
+    "B": "studied under Aishah, the widow of the Prophet",
+    "C": "instituted Tafsir of Hadith in the Islamic empire",
+    "D": "was the first to memorise the Sahihayn"
+   },
+   "solution": "Umar b. Abd al-Aziz ordered the official collection/compilation of Hadith.",
+   "stem": "Umar b. Abdul Aziz is remembered in the development of Hadith because he"
+  },
+  {
+   "correct": "D",
+   "id": "waec-irs-2016-045",
+   "myschoolQ": 140,
+   "note": "FIXED 2026-12-11: key C->D; spellings 'sinnah/ijma/Ijihad' -> 'Sunnah/Ijma'/Ijtihad'.",
+   "number": 45,
+   "options": {
+    "A": "Sunnah",
+    "B": "Ijma'",
+    "C": "Ijtihad",
+    "D": "Qiyas"
+   },
+   "solution": "The sources of Shari'ah are Qur'an, Sunnah, Ijma' and Qiyas - the fourth is Qiyas.",
+   "stem": "The fourth source of shari'ah is"
+  },
+  {
+   "correct": "A",
+   "id": "waec-irs-2016-046",
+   "myschoolQ": 141,
+   "note": "FIXED 2026-12-11: key C->A.",
+   "number": 46,
+   "options": {
+    "A": "Ahad",
+    "B": "lam yalid",
+    "C": "lam yulad",
+    "D": "as-samad"
+   },
+   "solution": "Surah al-Ikhlas opens 'Qul huwallahu Ahad' - the first attribute stated is Ahad (the One).",
+   "stem": "The first attribute of Allah in Surah al-Ikhlas is"
+  },
+  {
+   "correct": "D",
+   "id": "waec-irs-2016-047",
+   "myschoolQ": 142,
+   "note": "FIXED 2026-12-11: key C->D (same hadith as Q5).",
+   "number": 47,
+   "options": {
+    "A": "unity and brotherhood",
+    "B": "fear of allah",
+    "C": "Leadership and justice",
+    "D": "correction of evil"
+   },
+   "solution": "Hadith 34 of an-Nawawi centres on correcting/changing evil.",
+   "stem": "Hadith 34 of an-Nawawi centres on"
+  },
+  {
+   "correct": "A",
+   "id": "waec-irs-2016-048",
+   "myschoolQ": 143,
+   "number": 48,
+   "options": {
+    "A": "$250,000",
+    "B": "$50,000",
+    "C": "$150,000",
+    "D": "$200,000"
+   },
+   "solution": "Zakat on money is 2.5%: 2.5% of $10,000,000 = $250,000.",
+   "stem": "The Zakat payable on 10 million dollars is"
+  },
+  {
+   "correct": "D",
+   "id": "waec-irs-2016-049",
+   "myschoolQ": 144,
+   "note": "FIXED 2026-12-11: spelling 'th Qur'an' -> 'the Qur'an'.",
+   "number": 49,
+   "options": {
+    "A": "teaches the Qur'an",
+    "B": "records the Qur'an",
+    "C": "memorises the Qur'an",
+    "D": "interprets the Qur'an"
+   },
+   "solution": "A mufassir interprets the Qur'an; a hafiz memorises it.",
+   "stem": "The Mufassir is different from the Hafiz because the former"
+  },
+  {
+   "correct": "A",
+   "id": "waec-irs-2016-050",
+   "myschoolQ": 145,
+   "note": "FIXED 2026-12-11: key C->A; spelling 'Eqypt' -> 'Egypt'.",
+   "number": 50,
+   "options": {
+    "A": "Abyssinia",
+    "B": "Egypt",
+    "C": "Morocco",
+    "D": "Libya"
+   },
+   "solution": "Abyssinia (Ethiopia) was the first African land in contact with Islam - the migration of 615 C.E. to the Negus.",
+   "stem": "The first African country to have contacts with Islam was"
+  }
+ ],
+ "source": "myschool.ng/classroom/islamic-religious-knowledge-irk?exam_type=waec (Myschool Q96-Q145 objective; cross-check copy papers/myschool-crosscheck/waec-irs-2016-objective.json), cross-checked against dantopsacademy.com.ng/questions/waec/islamic-studies/2016 (Q11-Q60 = objective 1-50; Q1-Q10 theory)",
+ "subject": "Islamic Religious Studies",
+ "subjectSlug": "islamic-religious-studies",
+ "totalQuestions": 50,
+ "type": "objective",
+ "year": 2016
+}

@@ -1,0 +1,754 @@
+{
+  "collected": "2026-12-11",
+  "collectedBy": "Myschool cross-check copy + qandahelp.com + DeeepSolve + prep50.ng (no accounts, free)",
+  "collectedSoFar": 50,
+  "diet": "single-paper-per-year (one paper per year; May/June and GCE not split)",
+  "note": "Full 50/50 questions collected — the Myschool cross-check copy holds only 49 (Myschool Q168-Q216 objective, 6 theory/practical excluded) because it omits paper Q12 (disk formatting/initialization); qandahelp carries the full 50 in paper order and Q12 is recovered from it, which also explains Myschool's numbering running one behind from its Q12 onward and its BASIC stem referring to 'questions 23 to 25'. Q12 is FLAGGED and excluded from the served set (49 served): qandahelp's A 'formatting' / B 'initialization' are synonyms for this stem and prep50 carries A 'coupling' for the same stem, so the printed option/key cannot be settled. Base transcription verified stem-by-stem, option-by-option and key-by-key against qandahelp (50 questions, full options and marked keys) and DeeepSolve's 2016 page (the same 49 Myschool questions, scrambled order, worked answers; Myschool-lineage text, so counted as corroboration of the reasoning, not an independent transcription — it dissents on Q21, repeating Myschool's D, and errs on Q24). NO second-set divergence: qandahelp carries the same stems in the same order with Q12 inserted. Seven Myschool keys are wrong and fixed (Q20, Q21, Q34, Q39, Q40, Q43, Q46); Q36's key letter differs only because qandahelp reverses options A/B. Myschool's Q16 duplicate-option-label flag is resolved and its Q21 diagram-not-downloaded is resolved: the flowchart-symbols figure is downloaded, viewed and wired (C = arrow/flowline). 9japastquestions has NO 2016 Computer Studies paper (404) and examoga 404s on Computer Studies 2016; no DanTops 2016 Computer Studies paper was found. All 50 questions have 4 options (A-D); the real paper as printed carries four options per question (the 2023 booklet itself says \"Each question is followed by four options lettered A to D\").",
+  "optionsObserved": 4,
+  "paper": "WAEC Computer Studies 2016 Objective",
+  "purpose": "bank",
+  "qualityFlags": {
+    "diagramsNotDownloaded": [],
+    "diagramsSaved": [
+      "waec-2016-csc-obj-21.png"
+    ],
+    "duplicates": [],
+    "excludedNonObjective": "Theory questions not collected — objective paper only. The separate 2016 Theory paper (Paper 2) and Practical paper (Paper 3) were not collected. (Myschool's cross-check file separately excludes 6 theory/practical questions, Myschool Q217-Q222.)",
+    "fixed": [
+      "waec-csc-2016-001",
+      "waec-csc-2016-002",
+      "waec-csc-2016-003",
+      "waec-csc-2016-005",
+      "waec-csc-2016-006",
+      "waec-csc-2016-007",
+      "waec-csc-2016-012",
+      "waec-csc-2016-016",
+      "waec-csc-2016-017",
+      "waec-csc-2016-018",
+      "waec-csc-2016-020",
+      "waec-csc-2016-021",
+      "waec-csc-2016-022",
+      "waec-csc-2016-023",
+      "waec-csc-2016-024",
+      "waec-csc-2016-025",
+      "waec-csc-2016-027",
+      "waec-csc-2016-029",
+      "waec-csc-2016-030",
+      "waec-csc-2016-034",
+      "waec-csc-2016-036",
+      "waec-csc-2016-038",
+      "waec-csc-2016-039",
+      "waec-csc-2016-040",
+      "waec-csc-2016-043",
+      "waec-csc-2016-044",
+      "waec-csc-2016-045",
+      "waec-csc-2016-046",
+      "waec-csc-2016-050"
+    ],
+    "flagged": [
+      "waec-csc-2016-012"
+    ],
+    "notes": [
+      "Q12 (recovered missing question) is flagged and excluded: qandahelp A 'formatting' vs prep50 A 'coupling' for the same stem, with B 'initialization' in both; formatting/initializing are synonyms for this stem, so no unique key can be proved (see the Q12 flag). If the printed paper is ever seen, only option A / the key / the flag change.",
+      "Q36: qandahelp reverses options A/B against Myschool/DeeepSolve; adopted qandahelp's order, key A (I, II and IV only) — same content as Myschool's key B.",
+      "Q27 option B follows Myschool (I, II and IV only); qandahelp's B is garbled ('I. III and V only').",
+      "Figure is a qandahelp clean redraw (faint 'qandahelp.com' watermark baked in): A diamond, B parallelogram, C arrow, D oval — confirms key C for Q21 against Myschool/DeeepSolve D.",
+      "DeeepSolve (Myschool lineage, one vote) corroborates six of the seven corrected keys with worked answers (Q20, Q34, Q39, Q40, Q43, Q46), dissents on Q21 (D, repeating Myschool) and errs on Q24 (B, stopping after three outputs).",
+      "Genuineness: zero exact stem overlaps with the adopted Computer Studies 2017 and 2019 papers; two stems repeat in 2018 (data-transfer speed, one megabyte — different option sets), consistent with WAEC reusing questions."
+    ],
+    "optionSetsDiffer": [
+      "waec-csc-2016-012",
+      "waec-csc-2016-027",
+      "waec-csc-2016-036"
+    ]
+  },
+  "questions": [
+    {
+      "correct": "A",
+      "id": "waec-csc-2016-001",
+      "note": "FIXED 2026-12-11: option D \"Napier bones\" -> \"Napier's bones\" (qandahelp). Key A agreed.",
+      "number": 1,
+      "options": {
+        "A": "Abacus.",
+        "B": "Census machine.",
+        "C": "Difference engine.",
+        "D": "Napier's bones."
+      },
+      "solution": "The abacus is the earliest known calculating device, used long before mechanical calculators.",
+      "stem": "The first calculating device is the"
+    },
+    {
+      "correct": "C",
+      "id": "waec-csc-2016-002",
+      "note": "FIXED 2026-12-11: Roman numerals normalised (Myschool/qandahelp 'Il'/'lII' garbling); option A follows qandahelp (I, II and III only) against Myschool's garbled 'I, Il and ll only'. Key C agreed.",
+      "number": 2,
+      "options": {
+        "A": "I, II and III only",
+        "B": "I, II and IV only",
+        "C": "I, III and IV only",
+        "D": "II, III and IV only"
+      },
+      "solution": "A computer is built from electronic components, stores data and programs, and provides for input and output; it has no self-regeneration capability, so I, III and IV only.",
+      "stem": "Which of the following represents features of a computer? I. It is constructed from electronic components. II. It has self regeneration capability. III. It has facility for storage of data and programs. IV. It has provision for input and output data."
+    },
+    {
+      "correct": "A",
+      "id": "waec-csc-2016-003",
+      "note": "FIXED 2026-12-11: answer is A in both sources (computed: slide rule c.1620, Pascaline 1642, difference engine 1822, analytical engine 1837); stem item IV normalised from Myschool's 'v. difference engine'; option B follows qandahelp (III, IV, I and II) against Myschool's scrambled 'II, IV, and Il'.",
+      "number": 3,
+      "options": {
+        "A": "I, II, IV and III",
+        "B": "III, IV, I and II",
+        "C": "III, IV, II and I",
+        "D": "I, II, III and IV"
+      },
+      "solution": "By date: slide rule (about 1620), Pascaline (1642), difference engine (1822), analytical engine (1837) — I, II, IV and III.",
+      "stem": "Arrange in a hierarchical order by date, the following inventions: I. slide rule; II. pascaline; III. analytical engine; IV. difference engine."
+    },
+    {
+      "correct": "D",
+      "id": "waec-csc-2016-004",
+      "number": 4,
+      "options": {
+        "A": "It is well categorized",
+        "B": "It exists in oral form only",
+        "C": "It exists in written form only",
+        "D": "It cannot be relied on to make decision"
+      },
+      "solution": "Raw data are unprocessed facts, so they cannot be relied on to make a decision until they are processed into information.",
+      "stem": "Which of the following is true about raw data?"
+    },
+    {
+      "correct": "A",
+      "id": "waec-csc-2016-005",
+      "note": "FIXED 2026-12-11: stem spelling 'Jacquad' -> 'Jacquard'. Key A agreed.",
+      "number": 5,
+      "options": {
+        "A": "Punched card",
+        "B": "Smart card",
+        "C": "Smart chip",
+        "D": "Sound card"
+      },
+      "solution": "Jacquard's loom was controlled by punched cards, an idea later adopted in computing.",
+      "stem": "Which of the following was used by Joseph Marie Jacquard in inventing the loom?"
+    },
+    {
+      "correct": "A",
+      "id": "waec-csc-2016-006",
+      "note": "FIXED 2026-12-11: stem spelling 'vaccum' (Myschool) -> 'vacuum' (qandahelp). Key A agreed.",
+      "number": 6,
+      "options": {
+        "A": "First generation",
+        "B": "Second generation",
+        "C": "Third generation",
+        "D": "Fourth generation"
+      },
+      "solution": "First-generation computers used vacuum tubes in their circuitry.",
+      "stem": "Which generation of computers used vacuum tubes in their circuitry?"
+    },
+    {
+      "correct": "B",
+      "id": "waec-csc-2016-007",
+      "note": "FIXED 2026-12-11: options C/D follow qandahelp ('Electronic Numeric Integration/Integrated Automatic Calculator') against Myschool's 'Numerical' variants. Key B agreed.",
+      "number": 7,
+      "options": {
+        "A": "Electronic Numerical Integrator and Calculator.",
+        "B": "Electronic Numerical Integrator and Computer.",
+        "C": "Electronic Numeric Integration Automatic Calculator.",
+        "D": "Electronic Numeric Integrated Automatic Calculator."
+      },
+      "solution": "ENIAC stands for Electronic Numerical Integrator and Computer.",
+      "stem": "The full meaning of the acronym ENIAC is"
+    },
+    {
+      "correct": "D",
+      "id": "waec-csc-2016-008",
+      "number": 8,
+      "options": {
+        "A": "register and random access memory.",
+        "B": "mass storage and read only memory.",
+        "C": "volatile memory and auxiliary memory.",
+        "D": "random access memory and read only memory."
+      },
+      "solution": "Primary (main) memory is divided into random access memory (RAM) and read only memory (ROM).",
+      "stem": "The primary memory of the computer can be divided into"
+    },
+    {
+      "correct": "A",
+      "id": "waec-csc-2016-009",
+      "number": 9,
+      "options": {
+        "A": "bus.",
+        "B": "channel.",
+        "C": "firmware.",
+        "D": "register."
+      },
+      "solution": "A bus is the common communication pathway shared by hardware components in the computer.",
+      "stem": "A common communication pathway shared by hardware components in the computer is called"
+    },
+    {
+      "correct": "B",
+      "id": "waec-csc-2016-010",
+      "number": 10,
+      "options": {
+        "A": "BIOS",
+        "B": "Microprocessor",
+        "C": "RAM chip",
+        "D": "System clock"
+      },
+      "solution": "The microprocessor (CPU) carries out the processing, so it is described as the brain of the computer hardware.",
+      "stem": "Which of the following can be described as the brain of the computer hardware?"
+    },
+    {
+      "correct": "A",
+      "id": "waec-csc-2016-011",
+      "number": 11,
+      "options": {
+        "A": "Disk",
+        "B": "Plotter",
+        "C": "Printer",
+        "D": "Speaker"
+      },
+      "solution": "A disk is a storage device, not an output device; plotter, printer and speaker all produce output.",
+      "stem": "Which of the following is not a computer output device?"
+    },
+    {
+      "correct": "A",
+      "flag": "AMBIGUOUS / OPTION-SET CONFLICT: qandahelp carries A 'formatting', B 'initialization' and marks A, but formatting is also called initializing (the stem is the textbook glossary definition of formatting: 'also called initializing; a computer process that electronically prepares a diskette so it can store data'), so A and B are both defensible as printed. prep50.ng carries the same stem with A 'coupling' instead of 'formatting' (B initialization, C decoding, D standardization — B/C/D identical), which would make B the unique answer. With no third transcription of this question (Myschool and DeeepSolve both lack it), the printed option A and key cannot be settled; excluded from the served set rather than guessing.",
+      "id": "waec-csc-2016-012",
+      "note": "FIXED 2026-12-11: RECOVERED from qandahelp — this is the question missing from the Myschool copy (49/50), which is why Myschool's numbering from its Q12 onward is one behind the paper and its BASIC stem says 'questions 23 to 25'. FLAGGED, not served: see flag.",
+      "number": 12,
+      "options": {
+        "A": "formatting",
+        "B": "initialization",
+        "C": "decoding.",
+        "D": "standardization."
+      },
+      "solution": "Formatting electronically prepares a disk, setting up tracks, sectors and the file system so it can store data.",
+      "stem": "The computer process that electronically prepares a disk to store data is called"
+    },
+    {
+      "correct": "D",
+      "id": "waec-csc-2016-013",
+      "number": 13,
+      "options": {
+        "A": "auxiliary storage.",
+        "B": "backing storage.",
+        "C": "main storage.",
+        "D": "random access memory."
+      },
+      "solution": "Data about to be processed by the microprocessor is held temporarily in random access memory (RAM).",
+      "stem": "Data to be processed by the microprocessor is temporarily stored in the"
+    },
+    {
+      "correct": "D",
+      "id": "waec-csc-2016-014",
+      "number": 14,
+      "options": {
+        "A": "1 bit.",
+        "B": "2 bits.",
+        "C": "4 bits.",
+        "D": "8 bits."
+      },
+      "solution": "The smallest addressable unit of memory is the byte, which is 8 bits.",
+      "stem": "The smallest unit of information representation which is addressable on the computer memory is"
+    },
+    {
+      "correct": "A",
+      "id": "waec-csc-2016-015",
+      "number": 15,
+      "options": {
+        "A": "generic term for computer programs.",
+        "B": "physical components of the computer.",
+        "C": "part of the computer for communication.",
+        "D": "part of the computer which is breakable."
+      },
+      "solution": "Software is the generic term for computer programs, as opposed to the physical hardware.",
+      "stem": "Software is referred to as the"
+    },
+    {
+      "correct": "A",
+      "id": "waec-csc-2016-016",
+      "note": "FIXED 2026-12-11: Myschool's DUPLICATE OPTION LABEL flag (source tags a, b, b, d for application software/firmware/malware/system software) is resolved — qandahelp carries the same four options in the same order with clean A-D labels. Key A agreed.",
+      "number": 16,
+      "options": {
+        "A": "application software.",
+        "B": "firmware.",
+        "C": "malware.",
+        "D": "system software."
+      },
+      "solution": "Application software is written for the human user to carry out tasks; system software and firmware serve the machine itself.",
+      "stem": "The software whose output is intended for the human user is called"
+    },
+    {
+      "correct": "C",
+      "id": "waec-csc-2016-017",
+      "note": "FIXED 2026-12-11: Roman numerals normalised; option A/D follow qandahelp. Key C agreed (II, III and IV only).",
+      "number": 17,
+      "options": {
+        "A": "I, II and IV only",
+        "B": "I, III and IV only",
+        "C": "II, III and IV only",
+        "D": "I, II, III and IV"
+      },
+      "solution": "The taskbar contains the Start button, the system tray and the Quick Launch toolbar; the Recycle Bin sits on the desktop, so II, III and IV only.",
+      "stem": "The parts of the taskbar include: I. Recycle bin; II. Start button; III. System tray; IV. Quick Launch toolbar."
+    },
+    {
+      "correct": "B",
+      "id": "waec-csc-2016-018",
+      "note": "FIXED 2026-12-11: Roman numerals normalised; option D follows qandahelp (I, II, III and IV) against Myschool's 'I, I, Ill and IV'. Key B agreed.",
+      "number": 18,
+      "options": {
+        "A": "I, II and IV only",
+        "B": "I, III and IV only",
+        "C": "II, III and IV only",
+        "D": "I, II, III and IV"
+      },
+      "solution": "Main memory and registers are both volatile, are protected inside the system unit and are for system use; neither is under the direct control of the user, so I, III and IV only.",
+      "stem": "The similarities between main memory and registers is that they are: I. volatile; II. under the direct control of the user; III. protected by the system unit; IV. for system use only."
+    },
+    {
+      "correct": "B",
+      "id": "waec-csc-2016-019",
+      "number": 19,
+      "options": {
+        "A": "diagram.",
+        "B": "flowchart.",
+        "C": "pseudocode.",
+        "D": "software."
+      },
+      "solution": "A flowchart is the pictorial representation of the logic of a program.",
+      "stem": "A pictorial representation of the logic of a program is called"
+    },
+    {
+      "correct": "B",
+      "id": "waec-csc-2016-020",
+      "note": "FIXED 2026-12-11: answer changed C -> B. Myschool marks C (process); qandahelp and DeeepSolve's worked answer mark B (predefined process), which is the flowchart symbol used to call a subroutine.",
+      "number": 20,
+      "options": {
+        "A": "data.",
+        "B": "predefined process.",
+        "C": "process.",
+        "D": "terminator."
+      },
+      "solution": "A subroutine call is shown in a flowchart with the predefined process symbol.",
+      "stem": "A subroutine is called in a flowchart through the use of"
+    },
+    {
+      "correct": "C",
+      "id": "waec-csc-2016-021",
+      "image": "/images/waec/computer-studies/2016/waec-2016-csc-obj-21.png",
+      "note": "FIXED 2026-12-11: answer changed D -> C and figure wired. Myschool marks D with the diagram not downloaded; the downloaded figure shows A = diamond (decision), B = parallelogram (input/output), C = arrow (flowline), D = oval (terminator), so execution flow is C, as qandahelp marks. DeeepSolve repeats Myschool's D. Flag resolved.",
+      "number": 21,
+      "options": {
+        "A": "A",
+        "B": "B",
+        "C": "C",
+        "D": "D"
+      },
+      "solution": "Execution flow in a flowchart is shown by the flowline (arrow) symbol.",
+      "stem": "The symbol used to represent an execution flow in a flowchart is"
+    },
+    {
+      "correct": "A",
+      "id": "waec-csc-2016-022",
+      "note": "FIXED 2026-12-11: options C/D follow qandahelp ('m ** c^2.' / 'm * c * ^2.') against Myschool's 'm * c' / 'm * c * ²'. Key A agreed.",
+      "number": 22,
+      "options": {
+        "A": "m * c^2.",
+        "B": "m * c * 2.",
+        "C": "m ** c^2.",
+        "D": "m * c * ^2."
+      },
+      "solution": "In BASIC, exponentiation is written with ^, so mc² is m * c^2.",
+      "stem": "A suitable BASIC notation for the expression mc² is"
+    },
+    {
+      "correct": "C",
+      "id": "waec-csc-2016-023",
+      "note": "FIXED 2026-12-11: program stem restored from qandahelp's intro: line 40 is 'FOR J = K TO L STEP 2' (Myschool drops the L) and line 50 is 'SUM = SUM + J^2'. Computed: J = 2, 4, 6, 8, so 4 repetitions. Key C agreed.",
+      "number": 23,
+      "options": {
+        "A": "2.",
+        "B": "3.",
+        "C": "4.",
+        "D": "5."
+      },
+      "solution": "J takes the values 2, 4, 6 and 8 (K = 2 to L = 9 in steps of 2), so lines 50 and 60 run 4 times.",
+      "stem": "Use the BASIC program below to answer questions 23 to 25. 10 LET K = 2 20 LET L = 9 30 LET SUM = 0 40 FOR J = K TO L STEP 2 50 SUM = SUM + J^2 60 PRINT \"ANSWER =\", SUM 70 NEXT J 80 END How many times will the statement lines 50 and 60 be repeated?"
+    },
+    {
+      "correct": "D",
+      "id": "waec-csc-2016-024",
+      "note": "FIXED 2026-12-11: program stem restored as Q23. Computed outputs 4, 20, 56, 120, so key D agreed; DeeepSolve's worked answer B (4, 20, 36) stops after three outputs and is wrong.",
+      "number": 24,
+      "options": {
+        "A": "2,4",
+        "B": "4,20,36",
+        "C": "4, 16, 36, 64",
+        "D": "4, 20, 56, 120"
+      },
+      "solution": "SUM accumulates the squares: 4, 4+16 = 20, 20+36 = 56, 56+64 = 120, so the outputs are 4, 20, 56, 120.",
+      "stem": "Use the BASIC program below to answer questions 23 to 25. 10 LET K = 2 20 LET L = 9 30 LET SUM = 0 40 FOR J = K TO L STEP 2 50 SUM = SUM + J^2 60 PRINT \"ANSWER =\", SUM 70 NEXT J 80 END Which of the following best represents the sequence of output from the program?"
+    },
+    {
+      "correct": "D",
+      "id": "waec-csc-2016-025",
+      "note": "FIXED 2026-12-11: program stem restored as Q23. Last output 120. Key D agreed.",
+      "number": 25,
+      "options": {
+        "A": "20.",
+        "B": "36.",
+        "C": "64.",
+        "D": "120."
+      },
+      "solution": "The final accumulated sum printed is 120.",
+      "stem": "Use the BASIC program below to answer questions 23 to 25. 10 LET K = 2 20 LET L = 9 30 LET SUM = 0 40 FOR J = K TO L STEP 2 50 SUM = SUM + J^2 60 PRINT \"ANSWER =\", SUM 70 NEXT J 80 END The last output that will be displayed by the program is"
+    },
+    {
+      "correct": "C",
+      "id": "waec-csc-2016-026",
+      "number": 26,
+      "options": {
+        "A": "Metropolitan Area Network",
+        "B": "Personal Area Network",
+        "C": "Wide Area Network",
+        "D": "Wireless Area Network"
+      },
+      "solution": "A Wide Area Network (WAN) can be extended over very large distances, even across continents.",
+      "stem": "Which of the following network can be extended to cover continents"
+    },
+    {
+      "correct": "C",
+      "id": "waec-csc-2016-027",
+      "note": "FIXED 2026-12-11: option B follows Myschool (I, II and IV only); qandahelp's B is garbled ('I. III and V only' — there is no item V). Key C agreed.",
+      "number": 27,
+      "options": {
+        "A": "I, II and III only.",
+        "B": "I, II and IV only",
+        "C": "II, III and IV only",
+        "D": "I, II, III and IV only"
+      },
+      "solution": "Netscape Navigator, Opera and Mozilla Firefox are web browsers; Telnet is a remote-login protocol, so II, III and IV only.",
+      "stem": "Identify the browsers in the following list: I. Telnet; II. Netscape Navigator; III. Opera; IV. Mozilla Firefox."
+    },
+    {
+      "correct": "D",
+      "id": "waec-csc-2016-028",
+      "number": 28,
+      "options": {
+        "A": "adware.",
+        "B": "computer worms.",
+        "C": "firewall.",
+        "D": "trojan horses."
+      },
+      "solution": "Trap doors and logic bombs are hidden malicious code of the trojan horse type.",
+      "stem": "Trap doors and bombs are typical examples of"
+    },
+    {
+      "correct": "C",
+      "id": "waec-csc-2016-029",
+      "note": "FIXED 2026-12-11: option B follows qandahelp (II, I, IV and III) against Myschool's scrambled 'I, II, IV and Il'. Key C agreed.",
+      "number": 29,
+      "options": {
+        "A": "I, II, IV and III",
+        "B": "II, I, IV and III",
+        "C": "II, IV, III and I",
+        "D": "IV, II, I and III"
+      },
+      "solution": "The order is: go to the provider's home page (II), click 'mail' (IV), click 'create new account' (III), then click 'Create my account' (I) — II, IV, III and I.",
+      "stem": "The first four steps required to open an email account include: I. click on \"Create my account\"; II. go to home page of the service provider; III. click \"create new account\"; IV. click on \"mail\"."
+    },
+    {
+      "correct": "C",
+      "id": "waec-csc-2016-030",
+      "note": "FIXED 2026-12-11: option B 'receiver and determinator' (Myschool) -> 'receiver and terminator.' (qandahelp). Key C agreed.",
+      "number": 30,
+      "options": {
+        "A": "transmitter and terminal.",
+        "B": "receiver and terminator.",
+        "C": "transmitter and receiver.",
+        "D": "transmitter and terminator."
+      },
+      "solution": "A radio communication system is made up of a transmitter and a receiver.",
+      "stem": "The two main components of a radio communication system are"
+    },
+    {
+      "correct": "C",
+      "id": "waec-csc-2016-031",
+      "number": 31,
+      "options": {
+        "A": "DNS",
+        "B": "GPRS",
+        "C": "GPS",
+        "D": "TCP"
+      },
+      "solution": "GPS (Global Positioning System) gives a traveller his position and direction to his destination.",
+      "stem": "Which of the following can a traveler who finds himself in a new environment rely on for direction to his final destination?"
+    },
+    {
+      "correct": "C",
+      "id": "waec-csc-2016-032",
+      "number": 32,
+      "options": {
+        "A": "one.",
+        "B": "two.",
+        "C": "three.",
+        "D": "four."
+      },
+      "solution": "A new workbook in the Excel version of the period opens with three default worksheets.",
+      "stem": "The default number of sheets of a workbook is"
+    },
+    {
+      "correct": "C",
+      "id": "waec-csc-2016-033",
+      "number": 33,
+      "options": {
+        "A": "area chart.",
+        "B": "bar chart.",
+        "C": "pie chart.",
+        "D": "scatter diagram."
+      },
+      "solution": "The chart type that does not have the X and Y axes display is the pie chart.",
+      "stem": "The chart type that does not have the X and Y axes display is the"
+    },
+    {
+      "correct": "A",
+      "id": "waec-csc-2016-034",
+      "note": "FIXED 2026-12-11: answer changed B -> A. Myschool marks B (sent to the recycle bin); qandahelp and DeeepSolve mark A (lost forever) — a deleted Excel worksheet cannot be recovered and does not go to the Recycle Bin.",
+      "number": 34,
+      "options": {
+        "A": "lost forever.",
+        "B": "sent to the recycle bin.",
+        "C": "sent to the original folder.",
+        "D": "stored permanently in main memory."
+      },
+      "solution": "A deleted worksheet cannot be recovered — it is lost forever and does not go to the Recycle Bin.",
+      "stem": "When a worksheet is deleted from a workbook, it is"
+    },
+    {
+      "correct": "B",
+      "id": "waec-csc-2016-035",
+      "number": 35,
+      "options": {
+        "A": "margin.",
+        "B": "paragraph.",
+        "C": "white space.",
+        "D": "word wrap."
+      },
+      "solution": "The block of text ended by pressing the Enter key is a paragraph.",
+      "stem": "A block of text that is marked by the tab key when the enter key is pressed can be referred to as"
+    },
+    {
+      "correct": "A",
+      "id": "waec-csc-2016-036",
+      "note": "FIXED 2026-12-11: options A/B follow qandahelp's order (A = I, II and IV only, B = I, III and IV only), the reverse of Myschool's, so the key letter is A here against Myschool's B for the same content (I, II and IV); DeeepSolve carries Myschool's order and marks B. Stem 'deft articles' (Myschool) -> 'draft articles' (qandahelp).",
+      "number": 36,
+      "options": {
+        "A": "I, II and IV only",
+        "B": "I, III and IV only",
+        "C": "II, III and IV only.",
+        "D": "I, II, III and IV only"
+      },
+      "solution": "Word processors are used for draft articles, reports and newsletters; preparing accounts is spreadsheet work, so I, II and IV only.",
+      "stem": "Principal uses of word processing software packages include: I. preparing draft articles for publication; II. preparing reports for top management; III. preparing accounts; IV. preparing organization's newsletter."
+    },
+    {
+      "correct": "B",
+      "id": "waec-csc-2016-037",
+      "number": 37,
+      "options": {
+        "A": "text only.",
+        "B": "unique entries.",
+        "C": "duplicate values.",
+        "D": "numeric value only."
+      },
+      "solution": "A primary key field contains unique entries, so each record can be identified.",
+      "stem": "In a database, a primary key is a field which contains"
+    },
+    {
+      "correct": "A",
+      "id": "waec-csc-2016-038",
+      "note": "FIXED 2026-12-11: option C trailing '.ci' in qandahelp removed. Key A agreed.",
+      "number": 38,
+      "options": {
+        "A": "one million bytes.",
+        "B": "two million bytes.",
+        "C": "three million bytes.",
+        "D": "four million bytes."
+      },
+      "solution": "One megabyte is approximately one million bytes.",
+      "stem": "One megabyte is equivalent to"
+    },
+    {
+      "correct": "B",
+      "id": "waec-csc-2016-039",
+      "note": "FIXED 2026-12-11: answer changed C -> B. Myschool marks C (0100 1000 0111); computed 4B7₁₆ = 0100 1011 0111₂ (4=0100, B=1011, 7=0111), option B, as qandahelp and DeeepSolve mark. Subscript notation used for the bases.",
+      "number": 39,
+      "options": {
+        "A": "0100 1010 0111₂",
+        "B": "0100 1011 0111₂",
+        "C": "0100 1000 0111₂",
+        "D": "0100 1100 0111₂"
+      },
+      "solution": "Each hex digit becomes 4 bits: 4 = 0100, B = 1011, 7 = 0111, giving 0100 1011 0111 in binary.",
+      "stem": "Converting 4B7₁₆ to binary is"
+    },
+    {
+      "correct": "B",
+      "id": "waec-csc-2016-040",
+      "note": "FIXED 2026-12-11: answer changed C -> B. Myschool marks C (bus speed and storage media); qandahelp and DeeepSolve mark B (bus speed and width). The same stem in the adopted 2018 paper also keys bus speed and bus width.",
+      "number": 40,
+      "options": {
+        "A": "protocol and bus speed.",
+        "B": "bus speed and width.",
+        "C": "bus speed and storage media.",
+        "D": "bus width and storage media."
+      },
+      "solution": "Data transfer speed on a bus depends on the bus speed and the bus width (bits carried at once).",
+      "stem": "The speed of data transfer in the computer can be determined in terms of"
+    },
+    {
+      "correct": "A",
+      "id": "waec-csc-2016-041",
+      "number": 41,
+      "options": {
+        "A": "desktop.",
+        "B": "interface.",
+        "C": "software.",
+        "D": "taskbar."
+      },
+      "solution": "After booting, the initial screen displayed is the desktop.",
+      "stem": "The initial screen that is displayed after a computer booting is referred to as"
+    },
+    {
+      "correct": "B",
+      "id": "waec-csc-2016-042",
+      "number": 42,
+      "options": {
+        "A": "Finger prints.",
+        "B": "Password.",
+        "C": "Pattern of eye iris.",
+        "D": "Sound of the voice."
+      },
+      "solution": "A password is something you know, not biometric data; fingerprints, iris pattern and voice are body characteristics.",
+      "stem": "Which of the following is not a biometric data?"
+    },
+    {
+      "correct": "D",
+      "id": "waec-csc-2016-043",
+      "note": "FIXED 2026-12-11: answer changed A -> D. Myschool marks A (maximization of profit); qandahelp and DeeepSolve mark D (encouragement of innovations), and prep50 carries the same option set.",
+      "number": 43,
+      "options": {
+        "A": "maximization of profit.",
+        "B": "discovering of brilliant persons.",
+        "C": "discovering of sharing.",
+        "D": "encouragement of innovations."
+      },
+      "solution": "Intellectual property rights protect creators and so encourage innovation.",
+      "stem": "The main advantage of intellectual property right is"
+    },
+    {
+      "correct": "A",
+      "id": "waec-csc-2016-044",
+      "note": "FIXED 2026-12-11: option B 'the value zero of more' (Myschool) -> 'the value zero or more.' (qandahelp). Key A agreed.",
+      "number": 44,
+      "options": {
+        "A": "the value zero or one.",
+        "B": "the value zero or more.",
+        "C": "central processing unit command.",
+        "D": "central processing unit instructions."
+      },
+      "solution": "A bit is a binary digit, which takes the value zero or one.",
+      "stem": "The word bit refers to"
+    },
+    {
+      "correct": "B",
+      "id": "waec-csc-2016-045",
+      "note": "FIXED 2026-12-11: subscript base notation from qandahelp (400₁₆ etc.). Computed: 1024 = 400₁₆. Key B agreed.",
+      "number": 45,
+      "options": {
+        "A": "24₁₆",
+        "B": "400₁₆",
+        "C": "3E8₁₆",
+        "D": "8BB₁₆"
+      },
+      "solution": "1024 = 4 × 256 = 400 in hexadecimal (4×16²).",
+      "stem": "The decimal number 1024 in hexadecimal equivalent is"
+    },
+    {
+      "correct": "C",
+      "id": "waec-csc-2016-046",
+      "note": "FIXED 2026-12-11: answer changed A -> C. Myschool marks A (at least two inputs, one output); qandahelp and DeeepSolve mark C (one or more inputs, one output) — a NOT gate has a single input, so C is the statement true of every digital logic gate.",
+      "number": 46,
+      "options": {
+        "A": "It has at least two inputs but only one output.",
+        "B": "It has many outputs and inputs.",
+        "C": "It has at least one or more inputs but only one output.",
+        "D": "It has at least one input and two outputs."
+      },
+      "solution": "A logic gate has one or more inputs (a NOT gate has one) but only one output.",
+      "stem": "Which of the following is true of a digital logic gate?"
+    },
+    {
+      "correct": "D",
+      "id": "waec-csc-2016-047",
+      "number": 47,
+      "options": {
+        "A": "Refresh file",
+        "B": "Master file",
+        "C": "System file",
+        "D": "Transaction file"
+      },
+      "solution": "A transaction file holds temporary data used once to update the master file and then discarded.",
+      "stem": "Which of the following is a temporary file that can be used only once and then discarded?"
+    },
+    {
+      "correct": "C",
+      "id": "waec-csc-2016-048",
+      "number": 48,
+      "options": {
+        "A": "random file.",
+        "B": "indirect file.",
+        "C": "sequential file.",
+        "D": "indexed sequential file."
+      },
+      "solution": "Records must be sorted into key order to create a sequential file.",
+      "stem": "Sorting of records is sufficient and a necessary condition for creating"
+    },
+    {
+      "correct": "D",
+      "id": "waec-csc-2016-049",
+      "number": 49,
+      "options": {
+        "A": "hacking.",
+        "B": "spamming.",
+        "C": "hardware piracy.",
+        "D": "software piracy."
+      },
+      "solution": "Illegal copying and use of copyrighted software is software piracy.",
+      "stem": "The illegal copying and use of proprietary/copyrighted software is called"
+    },
+    {
+      "correct": "C",
+      "id": "waec-csc-2016-050",
+      "note": "FIXED 2026-12-11: Roman numerals normalised. Key C agreed (II, III and IV only).",
+      "number": 50,
+      "options": {
+        "A": "I, II and III only",
+        "B": "I, III and IV only",
+        "C": "II, III and IV only",
+        "D": "I, II, III and IV"
+      },
+      "solution": "Virus symptoms include drive activity without reason, unexplainable printer activity and disappearing or strange files; improved speed is not a symptom, so II, III and IV only.",
+      "stem": "Symptoms of computer virus attack include: I. improved processing speeds; II. drive light coming up without apparent reason; III. unexplainable printer activity; IV. file disappearance or strange files appearance on screen."
+    }
+  ],
+  "source": "myschool.ng/classroom/computer-studies?exam_type=waec (Myschool Q168-Q216, 49 objective — paper Q12 missing) as the base transcription, verified and fixed 2026-12-11; full 50-question paper order, options, marked keys and the Q21 figure from qandahelp.com/waec-ssce-internal/computer-studies/2016; worked answers corroborated by deeepsolve.com/wassce/computer-studies/2016 (49 questions, scrambled order); Q12/Q28/Q43 option sets checked against prep50.ng explanations",
+  "subject": "Computer Studies",
+  "subjectSlug": "computer-studies",
+  "totalQuestions": 50,
+  "type": "objective",
+  "year": 2016
+}
