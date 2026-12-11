@@ -158,6 +158,60 @@ async function fetchQuestionStem(
 }
 
 /**
+ * How long the display fetch waits before each automatic
+ * retry: three retries after the first attempt, a second,
+ * then two, then four apart. On a very slow connection a
+ * single dropped request used to land the student on the
+ * "Could not load this question" card at once; riding out a
+ * few seconds of bad network first covers most of those,
+ * and the card — with its manual retry — is still there
+ * when every attempt has failed.
+ */
+const QUESTION_FETCH_RETRY_DELAYS_MS = [1000, 2000, 4000];
+
+/**
+ * Fetch a question for display, retrying transient failures
+ * automatically. Only the display fetch retries: a prefetch
+ * stays silent on failure, and the background view-recording
+ * fetch for a prefetched stem keeps its re-record-on-return
+ * behaviour.
+ *
+ * A 402 is never retried — fetchQuestionStem returns null for
+ * it (the view budget is spent), and null is returned to the
+ * caller at once so the subscribe prompt shows immediately.
+ * Any other 4xx is a refusal, not a connection problem, and
+ * is not retried either. Network failures, 5xx responses and
+ * unreadable payloads are retried after the delays above.
+ *
+ * `isCancelled` is the display effect's own flag: once the
+ * student has moved to another question, no further attempt
+ * is made for this one — a retry already waiting out its
+ * delay is abandoned when the delay ends, and the caller
+ * ignores the failure it then sees, exactly as it ignores a
+ * stale fetch today. A successful attempt returns the stem
+ * and the caller records the view once, as before: retries
+ * change nothing about the view accounting.
+ */
+async function fetchQuestionStemForDisplay(
+  sessionKey: string,
+  index: number,
+  isCancelled: () => boolean,
+): Promise<ClientQuestion | null> {
+  for (let attempt = 0; ; attempt += 1) {
+    try {
+      return await fetchQuestionStem(sessionKey, index, false);
+    } catch (error) {
+      const delay = QUESTION_FETCH_RETRY_DELAYS_MS[attempt];
+      const refusal =
+        error instanceof QuestionFetchError && error.status < 500;
+      if (delay === undefined || refusal || isCancelled()) throw error;
+      await new Promise((resolve) => setTimeout(resolve, delay));
+      if (isCancelled()) throw error;
+    }
+  }
+}
+
+/**
  * Whether this page load is a refresh of the same page (see
  * isReloadNavigation). The old page cannot tell a refresh from
  * a close while it unloads — both fire the leave handlers —
