@@ -25,6 +25,7 @@ import {
   loadInProgress,
   loadLeaveSubmitted,
   markLeaveSubmitted,
+  previousGroupSessionKey,
   saveInProgress,
 } from "@/lib/inProgress";
 import { formatNaira } from "@/lib/pricing";
@@ -39,8 +40,8 @@ export const RESULT_STORAGE_KEY = "tg-jamb-result";
 /**
  * sessionStorage key for a submission whose score never came
  * back — the page was closed or refreshed mid-submit. The
- * results page re-scores it from here (without saving again)
- * instead of losing the attempt.
+ * results page re-scores it from here (saving through the
+ * same sitting-keyed upsert) instead of losing the attempt.
  */
 export const PENDING_STORAGE_KEY = "tg-jamb-pending-submit";
 
@@ -475,12 +476,12 @@ function isReload(): boolean {
  * - `priceNgn`: the monthly price, shown only on the paywall.
  */
 export default function ExamRoom({
-  shell,
+  shell: pageShell,
   shuffle,
   autoSubmitOnLeave,
   persist,
   subscribed,
-  sessionKey,
+  sessionKey: pageSessionKey,
   priceNgn,
 }: {
   shell: ExamShell;
@@ -492,6 +493,15 @@ export default function ExamRoom({
   priceNgn: number;
 }) {
   const router = useRouter();
+  // The test this room is actually running. Normally the one
+  // the page served — but a refresh can be served the NEXT
+  // mock group's key and shell when the leave auto-submit's
+  // saved attempt advanced the group before the reload read
+  // it (see the resume effect), and then the room adopts the
+  // in-progress sitting's own key and shell instead, so the
+  // refresh resumes the same sitting rather than restarting.
+  const [shell, setShell] = useState(pageShell);
+  const [sessionKey, setSessionKey] = useState(pageSessionKey);
   const [stage, setStage] = useState<Stage>("ready");
   const [answers, setAnswers] = useState<(number | null)[]>([]);
   // The order this student sees the questions in, as original
@@ -722,7 +732,31 @@ export default function ExamRoom({
   // the one extra render is invisible.
   /* eslint-disable react-hooks/set-state-in-effect -- client-only restore, see above */
   useEffect(() => {
-    const saved = loadInProgress(sessionStorage, sessionKey);
+    let resumeKey = pageSessionKey;
+    let resumeShell = pageShell;
+    let saved = loadInProgress(sessionStorage, resumeKey);
+    if (!saved && isReload()) {
+      // A refresh fires the leave auto-submit, which saves an
+      // attempt — and the mock group counts saved attempts. If
+      // that save landed before this reload read the group,
+      // the page was served under the NEXT group's key, and
+      // this sitting's save sits under the previous group's
+      // key, invisible above. On a reload (only a reload: a
+      // fresh visit after minimising must start the next
+      // group, never resume the submitted sitting) adopt that
+      // sitting — its key, so stem fetches and the final
+      // submit name the same sitting the leave submit saved,
+      // and its shell, so the questions are the sitting's own.
+      const previousKey = previousGroupSessionKey(pageSessionKey);
+      const previousSaved = previousKey
+        ? loadInProgress(sessionStorage, previousKey)
+        : null;
+      if (previousKey && previousSaved) {
+        saved = previousSaved;
+        resumeKey = previousKey;
+        if (previousSaved.shell) resumeShell = previousSaved.shell;
+      }
+    }
     // A test this student already submitted must never resume.
     // The submit clears the saved session, but a save left from
     // before that fix — or written back after the clear by the
@@ -741,15 +775,15 @@ export default function ExamRoom({
       if (raw && saved) {
         const prev = JSON.parse(raw) as Partial<StoredResult>;
         alreadyFinished =
-          prev?.sessionKey === sessionKey && prev?.startedAt === saved.startedAt;
+          prev?.sessionKey === resumeKey && prev?.startedAt === saved.startedAt;
       }
     } catch {
       // An unreadable result is treated as no result: the saved
       // session below is what decides.
     }
     if (alreadyFinished) {
-      clearInProgress(sessionStorage, sessionKey);
-      clearLeaveSubmitted(sessionStorage, sessionKey);
+      clearInProgress(sessionStorage, resumeKey);
+      clearLeaveSubmitted(sessionStorage, resumeKey);
       setBooted(true);
       return;
     }
@@ -770,10 +804,10 @@ export default function ExamRoom({
       // the return from paying still resumes exactly as before.
       if (
         !isReload() &&
-        loadLeaveSubmitted(sessionStorage, sessionKey) === saved.startedAt
+        loadLeaveSubmitted(sessionStorage, resumeKey) === saved.startedAt
       ) {
-        clearInProgress(sessionStorage, sessionKey);
-        clearLeaveSubmitted(sessionStorage, sessionKey);
+        clearInProgress(sessionStorage, resumeKey);
+        clearLeaveSubmitted(sessionStorage, resumeKey);
         setBooted(true);
         return;
       }
@@ -788,12 +822,21 @@ export default function ExamRoom({
       const savedShell = saved.shell;
       if (
         savedShell &&
-        (savedShell.questionIds.length !== shell.questionIds.length ||
-          savedShell.questionIds.some((id, i) => id !== shell.questionIds[i]))
+        (savedShell.questionIds.length !== resumeShell.questionIds.length ||
+          savedShell.questionIds.some((id, i) => id !== resumeShell.questionIds[i]))
       ) {
-        clearInProgress(sessionStorage, sessionKey);
+        clearInProgress(sessionStorage, resumeKey);
         setBooted(true);
         return;
+      }
+      // The sitting resumes: run the room as that sitting —
+      // its key for fetches, saves and submits, its shell for
+      // the questions — even when the page served the next
+      // group's. (On an ordinary resume these are the page's
+      // own values and nothing changes.)
+      if (resumeKey !== pageSessionKey) {
+        setSessionKey(resumeKey);
+        setShell(resumeShell);
       }
       if (saved.exam) setRestoredExam(saved.exam);
       setOrder(saved.order);

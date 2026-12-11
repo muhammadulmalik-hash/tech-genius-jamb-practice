@@ -5,6 +5,7 @@ import {
   loadInProgress,
   loadLeaveSubmitted,
   markLeaveSubmitted,
+  previousGroupSessionKey,
   saveInProgress,
   type InProgressSession,
 } from "./inProgress";
@@ -266,5 +267,24 @@ describe("leave auto-submit marker", () => {
     expect(loadLeaveSubmitted(storage, key)).toBeNull();
     storage.setItem(`tg-jamb-leave-submitted:${key}`, JSON.stringify({ startedAt: "soon" }));
     expect(loadLeaveSubmitted(storage, key)).toBeNull();
+  });
+});
+
+describe("previousGroupSessionKey", () => {
+  it("names the same mock one group earlier in the 1..7 cycle", () => {
+    expect(
+      previousGroupSessionKey("mock:physics,chemistry,biology:shuffle=1:batch=2:group=3"),
+    ).toBe("mock:physics,chemistry,biology:shuffle=1:batch=2:group=2");
+    expect(previousGroupSessionKey("mock:physics:shuffle=1:batch=1:group=1")).toBe(
+      "mock:physics:shuffle=1:batch=1:group=7",
+    );
+  });
+
+  it("returns null for practice keys and out-of-range groups", () => {
+    expect(
+      previousGroupSessionKey("practice:physics:count=40:timed=1:shuffle=1:batch=1"),
+    ).toBeNull();
+    expect(previousGroupSessionKey("mock:physics:shuffle=1:batch=1:group=8")).toBeNull();
+    expect(previousGroupSessionKey("mock:physics:shuffle=1:batch=1")).toBeNull();
   });
 });

@@ -30,6 +30,11 @@ const mocks = vi.hoisted(() => ({
   findUnique: vi.fn(),
   create: vi.fn(),
   update: vi.fn(),
+  captureMessage: vi.fn(),
+}));
+
+vi.mock("@sentry/nextjs", () => ({
+  captureMessage: mocks.captureMessage,
 }));
 
 vi.mock("@/lib/prisma", () => ({
@@ -89,6 +94,7 @@ beforeEach(() => {
   mocks.findUnique.mockClear();
   mocks.create.mockClear();
   mocks.update.mockClear();
+  mocks.captureMessage.mockClear();
   mocks.findUnique.mockResolvedValue(null);
   mocks.create.mockResolvedValue({ id: "pin-1" });
   mocks.update.mockResolvedValue({ id: "pin-1" });
@@ -195,15 +201,54 @@ describe("getOrCreateExamPin — the pin, not a re-assembly", () => {
     expect(pin.batch).toBe(2);
   });
 
-  it("pins a fresh exam when the stored pin has expired", async () => {
+  it("replaces an expired pin row in place — the shell served is the pin the endpoint reads", async () => {
+    // The stuck-account bug: the expired row still holds the
+    // unique key, so creating beside it failed and the
+    // in-memory pin was served — every stem fetch then 404'd.
     const stored = pinFromExam("user-1", "k", makeExam(), 1, NOW);
     mocks.findUnique.mockResolvedValue({
       ...rowFromPin(stored),
       expiresAt: new Date(NOW.getTime() - 1000),
     });
+    const expected = pinFromExam("user-1", "k", makeExam(), 1, NOW);
+    mocks.update.mockResolvedValue(rowFromPin(expected));
     const pin = await getOrCreateExamPin("user-1", "k", makeExam(), 1, NOW);
-    expect(mocks.create).toHaveBeenCalledTimes(1);
-    expect(pin.expiresAt.getTime()).toBe(NOW.getTime() + EXAM_SESSION_TTL_MS);
+    expect(mocks.create).not.toHaveBeenCalled();
+    expect(mocks.update).toHaveBeenCalledTimes(1);
+    const update = mocks.update.mock.calls[0][0];
+    expect(update.where).toEqual({
+      userId_sessionKey: { userId: "user-1", sessionKey: "k" },
+    });
+    expect(update.data.viewedIndices).toEqual([]);
+    expect(update.data.expiresAt.getTime()).toBe(NOW.getTime() + EXAM_SESSION_TTL_MS);
+    expect(pin).toEqual(expected);
+    // Reported, so a stuck account is never silent again.
+    expect(mocks.captureMessage).toHaveBeenCalledTimes(1);
+    expect(mocks.captureMessage.mock.calls[0][1].extra).toEqual({
+      sessionKey: "k",
+      expired: true,
+    });
+    // And the question fetch now finds the pin.
+    mocks.findUnique.mockResolvedValue(rowFromPin(expected));
+    expect(await getPinnedQuestion("user-1", "k", 0, NOW)).toMatchObject({
+      id: "eng-1",
+    });
+  });
+
+  it("replaces an invalid pin row in place and reports it as not expired", async () => {
+    const stored = pinFromExam("user-1", "k", makeExam(), 1, NOW);
+    mocks.findUnique.mockResolvedValue({
+      ...rowFromPin(stored),
+      subjects: ["physics", "english"],
+    });
+    const expected = pinFromExam("user-1", "k", makeExam(), 1, NOW);
+    mocks.update.mockResolvedValue(rowFromPin(expected));
+    const pin = await getOrCreateExamPin("user-1", "k", makeExam(), 1, NOW);
+    expect(mocks.create).not.toHaveBeenCalled();
+    expect(mocks.update).toHaveBeenCalledTimes(1);
+    expect(pin).toEqual(expected);
+    expect(mocks.captureMessage).toHaveBeenCalledTimes(1);
+    expect(mocks.captureMessage.mock.calls[0][1].extra.expired).toBe(false);
   });
 
   it("two visits racing to pin the same test both get the one row that lands first", async () => {

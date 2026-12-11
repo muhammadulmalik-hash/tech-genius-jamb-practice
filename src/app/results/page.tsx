@@ -35,8 +35,13 @@ import { practiceSubjectBySlug, type ExamQuestion, type ReviewItem } from "@/lib
  *
  * A submit whose score never came back (the page was closed or
  * refreshed mid-submit) is re-scored here, from the pending
- * submission the exam room stored — without saving again, so the
- * attempt the submit already saved is never doubled.
+ * submission the exam room stored. The recovery saves too: the
+ * attempt upsert is keyed on the sitting (session key + start
+ * time), so re-saving replaces the row the first submit wrote
+ * instead of doubling it — and savedToAccount then says
+ * truthfully whether the result is in the account. (Forcing
+ * save off here made every minimise auto-submit report "could
+ * not be saved" even when it had saved fine.)
  */
 export default function ResultsPage() {
   const router = useRouter();
@@ -66,11 +71,12 @@ export default function ResultsPage() {
     if (!pending?.submission) return;
     setRecovering(true);
     setRecoverError(null);
-    // Score it, but do not save it: the submit that left this
-    // pending already saved the attempt (or never reached the
-    // server, in which case the account simply misses that one
-    // auto-submitted session — the result below still shows).
-    const submission = { ...pending.submission, save: false };
+    // Score it AND save it, exactly as the submit that left
+    // this pending tried to: the upsert is keyed on the
+    // sitting, so when that submit did save, this replaces its
+    // row; when it never reached the server, this is the save
+    // that lands. Either way savedToAccount is the truth.
+    const submission = pending.submission;
     fetch("/api/attempts", {
       method: "POST",
       headers: { "Content-Type": "application/json" },

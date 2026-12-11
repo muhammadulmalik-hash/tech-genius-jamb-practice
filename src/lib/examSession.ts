@@ -28,6 +28,7 @@
  */
 
 import type { Prisma } from "@prisma/client";
+import * as Sentry from "@sentry/nextjs";
 import { prisma } from "./prisma";
 import { withDbRetry } from "./dbRetry";
 import type { AssembledExam, SubjectSlug } from "./jamb";
@@ -382,6 +383,20 @@ export function pinFromRow(
   };
 }
 
+/** The stored row for this student and test, valid or not. */
+async function readExamSessionRow(userId: string, sessionKey: string) {
+  if (!prisma) return null;
+  const db = prisma;
+  // One retry when the connection died (see ./dbRetry): the pin
+  // read is the first database call of every question fetch, so
+  // it is the one a flaky free-tier connection most often kills.
+  return withDbRetry(() =>
+    db.examSession.findUnique({
+      where: { userId_sessionKey: { userId, sessionKey } },
+    }),
+  );
+}
+
 /** The live pin for this student and test, or null when there
  * is none (first visit) or it has expired. Without a database
  * there is nowhere to pin to, so the answer is always null. */
@@ -390,18 +405,36 @@ export async function getExamPin(
   sessionKey: string,
   now = new Date(),
 ): Promise<ExamPin | null> {
-  if (!prisma) return null;
-  const db = prisma;
-  // One retry when the connection died (see ./dbRetry): the pin
-  // read is the first database call of every question fetch, so
-  // it is the one a flaky free-tier connection most often kills.
-  const row = await withDbRetry(() =>
-    db.examSession.findUnique({
-      where: { userId_sessionKey: { userId, sessionKey } },
-    }),
-  );
+  const row = await readExamSessionRow(userId, sessionKey);
   if (!row) return null;
   return pinFromRow(row, now);
+}
+
+/**
+ * Report a stored pin row that had to be replaced because it
+ * was expired or did not hold a usable shell. The question
+ * endpoint answers a deliberate 404 for such a test, which is
+ * a handled response, not an exception — so without this
+ * capture nothing ever alerts anyone that an account is stuck
+ * (the oldest accounts, whose session keys recycle onto rows
+ * pinned a month earlier, are the ones that hit it).
+ */
+function reportReplacedPin(
+  sessionKey: string,
+  row: { expiresAt: unknown },
+  now: Date,
+): void {
+  Sentry.captureMessage(
+    "ExamSession pin row was expired or invalid and has been replaced",
+    {
+      level: "warning",
+      extra: {
+        sessionKey,
+        expired:
+          row.expiresAt instanceof Date && row.expiresAt.getTime() <= now.getTime(),
+      },
+    },
+  );
 }
 
 /**
@@ -414,7 +447,12 @@ export async function getExamPin(
  * order never change mid-test. Two visits racing to pin the
  * same test both get the one row that lands first (the unique
  * key rejects the second write, and the stored pin is read
- * back instead) — never two different exams for one test.
+ * back instead) — never two different exams for one test. A
+ * stored row that has expired or no longer holds a usable
+ * shell is REPLACED in place (and reported to Sentry): it
+ * still holds the unique key, so a fresh pin cannot be
+ * created beside it, and an unstored pin would serve a shell
+ * whose every stem fetch 404s.
  * The row records whether the start was free (see freeStart
  * in the schema): a test started while subscribed is not a
  * free start and never counts towards the free-test limit
@@ -431,32 +469,61 @@ export async function getOrCreateExamPin(
   now = new Date(),
   subscribed = false,
 ): Promise<ExamPin> {
-  const existing = await getExamPin(userId, sessionKey, now);
-  if (existing) return existing;
   const pin = pinFromExam(userId, sessionKey, exam, batch, now);
   if (!prisma) return pin;
+  const db = prisma;
+  const data = {
+    userId: pin.userId,
+    sessionKey: pin.sessionKey,
+    mode: pin.mode,
+    title: pin.title,
+    durationMin: pin.durationMin,
+    subjects: pin.subjects,
+    sections: pin.sections as unknown as Prisma.InputJsonValue,
+    batch: pin.batch,
+    expiresAt: pin.expiresAt,
+    viewedIndices: [] as unknown as Prisma.InputJsonValue,
+    freeStart: !subscribed,
+  };
+  // A stored row that pinFromRow rejects — expired, or not a
+  // usable shell — still holds the unique key, so creating a
+  // fresh pin beside it can only fail, and returning the
+  // in-memory pin would serve a shell whose stems the question
+  // endpoint can never find (every fetch 404s, instantly, for
+  // that account and test only). Replace the row in place
+  // instead: the pin the shell is served from is then the pin
+  // the endpoint reads, and the account heals itself on this
+  // visit. The viewed indices reset with the pin — it is a new
+  // test, so the view budget starts again.
+  const replaceRow = async (row: { expiresAt: unknown }): Promise<ExamPin> => {
+    reportReplacedPin(sessionKey, row, now);
+    const updated = await withDbRetry(() =>
+      db.examSession.update({
+        where: { userId_sessionKey: { userId, sessionKey } },
+        data,
+      }),
+    );
+    return pinFromRow(updated, now) ?? pin;
+  };
+  const row = await readExamSessionRow(userId, sessionKey);
+  if (row) {
+    const existing = pinFromRow(row, now);
+    if (existing) return existing;
+    return replaceRow(row);
+  }
   try {
-    await prisma.examSession.create({
-      data: {
-        userId: pin.userId,
-        sessionKey: pin.sessionKey,
-        mode: pin.mode,
-        title: pin.title,
-        durationMin: pin.durationMin,
-        subjects: pin.subjects,
-        sections: pin.sections as unknown as Prisma.InputJsonValue,
-        batch: pin.batch,
-        expiresAt: pin.expiresAt,
-        freeStart: !subscribed,
-      },
-    });
+    await db.examSession.create({ data });
   } catch (err) {
     // The unique key fired: another visit pinned this test
     // first. The stored pin is the exam for this test — read
-    // it back instead of failing, or the in-memory pin when
-    // even the read misses (it cannot differ: the row is there).
+    // it back instead of failing. If even that row is expired
+    // or invalid, replace it as above rather than returning a
+    // pin that was never stored.
     if ((err as { code?: string })?.code === "P2002") {
-      return (await getExamPin(userId, sessionKey, now)) ?? pin;
+      const raced = await readExamSessionRow(userId, sessionKey);
+      if (!raced) return pin;
+      const existing = pinFromRow(raced, now);
+      return existing ?? replaceRow(raced);
     }
     throw err;
   }

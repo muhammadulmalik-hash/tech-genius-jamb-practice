@@ -259,3 +259,24 @@ export function clearLeaveSubmitted(storage: Storage, sessionKey: string): void 
     // Nothing to clear, or the store is unavailable.
   }
 }
+
+/**
+ * The session key of the previous mock group — the same mock
+ * (same subjects, shuffle and batch) one group earlier in the
+ * 1..7 cycle — or null when the key is not a mock key with a
+ * group. A refresh fires the leave auto-submit, which saves
+ * an attempt; the mock group counts saved attempts, so when
+ * that save lands before the reloaded page reads the group,
+ * the page is served under the NEXT group's key and the
+ * in-progress save under this sitting's key is invisible to
+ * it. The room looks here on a reload (and only on a reload:
+ * a fresh visit after minimising must start the next group,
+ * never resume the submitted sitting).
+ */
+export function previousGroupSessionKey(sessionKey: string): string | null {
+  const match = /^(mock:.*:group=)(\d+)$/.exec(sessionKey);
+  if (!match) return null;
+  const group = Number(match[2]);
+  if (!Number.isInteger(group) || group < 1 || group > 7) return null;
+  return `${match[1]}${group === 1 ? 7 : group - 1}`;
+}
