@@ -1,0 +1,788 @@
+{
+ "paper": "WAEC Biology 2019 Objective",
+ "subject": "Biology",
+ "subjectSlug": "biology",
+ "year": 2019,
+ "type": "objective",
+ "diet": "single-paper-per-year (StudentFirst serves one paper per year; May/June and GCE not split)",
+ "source": "myschool.ng/classroom/biology?exam_type=waec (Myschool Q1932-Q1981) - verified and fixed by subagent 2026-12-10; cross-checked question by question against 9japastquestions.com, qandahelp.com, examoga.com and dantopsacademy.com, plus 9JP's scans of the printed paper pages",
+ "collected": "2026-12-10",
+ "collectedBy": "Myschool (myschool.ng) primary, no sign-in; 9japastquestions.com, qandahelp.com, examoga.com and dantopsacademy.com cross-check, no sign-in; printed-page scans via 9japastquestions.com",
+ "totalQuestions": 50,
+ "collectedSoFar": 50,
+ "optionsObserved": 4,
+ "purpose": "bank",
+ "note": "Adopted into the WAEC bank 2026-12-10 after question-by-question verification. Myschool shows FOUR options (A-D) while real WAEC papers have five; this paper is a 4-option version. No 2024-style mislabelling trap for 2019: the 9japastquestions 'WAEC Biology 2019' page IS the same paper as Myschool's (all 50 stems match, same order, same diagram groups), and qandahelp.com, examoga.com and dantopsacademy.com carry the same 50-question set. Three Myschool keys corrected from the cross-check evidence and subject knowledge: Q4 key B->A (figure proves I is a tap root / dicot, II fibrous / monocot; 9JP and the qandahelp FAQ agree, DanTops' own explanation misdescribes the figure), Q13 key D->C (anthocyanins, not resins; 9JP and the qandahelp FAQ agree, DanTops' explanation argues for C while its recorded key marks D), Q18 key D->B (ciliary muscle relaxes and the lens gets thinner; 9JP and the qandahelp FAQ agree, DanTops' explanation argues for B while its recorded key marks D). Spelling/grammar repairs: Q3 'Parameciumn'->'Paramecium', Q4 option C 'Dicotyledoncae'->'Dicotyledoneae', Q13 'discoloration'->'colouration', Q16 option D 'medülla oblongata'->'medulla oblongata', Q19 option C 'birth canal foetus'->'birth canal', Q27/Q32/Q34 accented-í typos, Q29 option B 'end of the rain'->'end of the rainy season', Q30 '100 m.'->'100 m²', Q47 'blood up'->'blood group'. Shared intro lines added from the printed paper for all grouped questions (Q5-6, Q16-17, Q20-21, Q43-44). Diagrams downloaded and localised in figures/ (11 figures). 50 usable; 0 flagged.",
+ "questions": [
+  {
+   "id": "waec-bio-2019-001",
+   "number": 1,
+   "myschoolQ": 1932,
+   "stem": "Which of the following structures will NOT be found in the nucleus of a cell?",
+   "options": {
+    "a": "DNA",
+    "b": "Nucleolus",
+    "c": "Lysosome",
+    "d": "Centriole"
+   },
+   "correct": "c"
+  },
+  {
+   "id": "waec-bio-2019-002",
+   "number": 2,
+   "myschoolQ": 1933,
+   "stem": "An example of organ level of organization is _______",
+   "options": {
+    "a": "bird",
+    "b": "kidney",
+    "c": "spermatozoon",
+    "d": "xylem"
+   },
+   "correct": "b"
+  },
+  {
+   "id": "waec-bio-2019-003",
+   "number": 3,
+   "myschoolQ": 1934,
+   "stem": "A structural similarity between Paramecium and Amoeba is the presence of______",
+   "options": {
+    "a": "one food vacuole",
+    "b": "two contractile vacuoles",
+    "c": "two nuclei",
+    "d": "one gullet"
+   },
+   "correct": "a",
+   "note": "Spelling 'Parameciumn' corrected to 'Paramecium' per 9JP, qandahelp and DanTops. Key A (one food vacuole) in Myschool, examoga, qandahelp FAQ and DanTops; 9JP alone keys B (two contractile vacuoles) with a self-contradictory explanation (it concedes Paramecium has two of each while Amoeba has one of each). DanTops' explanation: both enclose food in food vacuoles; Amoeba has one contractile vacuole, one nucleus and no gullet, while Paramecium has two contractile vacuoles, two nuclei and a gullet — so A is the intended similarity."
+  },
+  {
+   "id": "waec-bio-2019-004",
+   "number": 4,
+   "myschoolQ": 1935,
+   "stem": "The classes of plants the root systems in diagrams I and II above represent respectively are______________",
+   "options": {
+    "a": "Dicotyledoneae and Monocotyledoneae",
+    "b": "Monocotyledoneae and Dicotyledoneae",
+    "c": "Dicotyledoneae and Dicotyledoneae",
+    "d": "Monocotyledoneae and Monocotyledoneae"
+   },
+   "correct": "a",
+   "image": "/images/waec/biology/2019/waec-2019-bio-obj-04.jpeg",
+   "note": "FIXED 2026-12-10: key B->A; option C 'Dicotyledoncae' corrected to 'Dicotyledoneae'. Figure verified three ways (Myschool scan, qandahelp clean redraw, 9JP scan of the printed page): diagram I is a tap-root system (dicot), II a fibrous root system (monocot). 9JP and the qandahelp FAQ both key A; Myschool/examoga/DanTops record B, and DanTops' own explanation misdescribes the figure (it calls diagram I fibrous)."
+  },
+  {
+   "id": "waec-bio-2019-005",
+   "number": 5,
+   "myschoolQ": 1936,
+   "stem": "The diagram below is an illustration of a stage in a biological process. Study it and answer questions 5 and 6. What stage of cell division is illustrated in the diagram?",
+   "options": {
+    "a": "Prophase",
+    "b": "Metaphase",
+    "c": "Anaphase",
+    "d": "Telophase"
+   },
+   "correct": "b",
+   "image": "/images/waec/biology/2019/waec-2019-bio-obj-05.jpeg",
+   "note": "Figure verified: metaphase — chromosomes aligned at the equator, label I at the pole aster. Myschool/examoga/9JP/DanTops all key B. Shared intro added from the printed page (9JP scan shows 'Study it and answer questions 5 and...')."
+  },
+  {
+   "id": "waec-bio-2019-006",
+   "number": 6,
+   "myschoolQ": 1937,
+   "stem": "The diagram below is an illustration of a stage in a biological process. Study it and answer questions 5 and 6. The part labelled I is the________",
+   "options": {
+    "a": "centromere",
+    "b": "spindle fibre",
+    "c": "centriole",
+    "d": "chiasmata"
+   },
+   "correct": "c",
+   "image": "/images/waec/biology/2019/waec-2019-bio-obj-06.jpeg",
+   "note": "Figure verified: same metaphase figure; I is the centriole (pole aster), not the centromere (on the equatorial chromosomes). Myschool/examoga key C; 9JP marks A but its own explanation says 'the part labelled I is the centriole'. Shared intro added as Q5."
+  },
+  {
+   "id": "waec-bio-2019-007",
+   "number": 7,
+   "myschoolQ": 1938,
+   "stem": "The rate of diffusion of molecules between two media will be higher if_________?",
+   "options": {
+    "a": "the difference in concentration of the two media is low",
+    "b": "the difference in concentration of the two media is negligible",
+    "c": "the difference in concentration of the two media is high",
+    "d": "there is no difference in the concentration of the two media"
+   },
+   "correct": "c"
+  },
+  {
+   "id": "waec-bio-2019-008",
+   "number": 8,
+   "myschoolQ": 1939,
+   "stem": "Anaerobic respiration in the organism illustrated in the diagram above produces carbon dioxide and________",
+   "options": {
+    "a": "ethanol",
+    "b": "water",
+    "c": "oxygen",
+    "d": "glucose"
+   },
+   "correct": "a",
+   "image": "/images/waec/biology/2019/waec-2019-bio-obj-08.jpeg",
+   "note": "Figure verified: budding yeast cells; anaerobic respiration in yeast yields ethanol and carbon dioxide. Myschool/examoga/9JP/DanTops all key A."
+  },
+  {
+   "id": "waec-bio-2019-009",
+   "number": 9,
+   "myschoolQ": 1940,
+   "stem": "Underground storage stems which grow horizontally in the soil are_______",
+   "options": {
+    "a": "bulbs",
+    "b": "runners",
+    "c": "rhizomes",
+    "d": "corms"
+   },
+   "correct": "c"
+  },
+  {
+   "id": "waec-bio-2019-010",
+   "number": 10,
+   "myschoolQ": 1941,
+   "stem": "Muscle fatigue in the body of an athlete is due to__________",
+   "options": {
+    "a": "low pH",
+    "b": "high oxygen content",
+    "c": "accumulation of lactic acid",
+    "d": "accumulation of carbonic acid"
+   },
+   "correct": "c"
+  },
+  {
+   "id": "waec-bio-2019-011",
+   "number": 11,
+   "myschoolQ": 1942,
+   "stem": "The heart can beat continuously without being fatigued because it is composed of________",
+   "options": {
+    "a": "skeletal muscles",
+    "b": "smooth muscles",
+    "c": "cardiac muscles",
+    "d": "renal muscles"
+   },
+   "correct": "c"
+  },
+  {
+   "id": "waec-bio-2019-012",
+   "number": 12,
+   "myschoolQ": 1943,
+   "stem": "The products of tissue respiration are_________",
+   "options": {
+    "a": "glucose, oxygen, and water",
+    "b": "oxygen, water, and energy",
+    "c": "glucose, carbon dioxide, and energy",
+    "d": "water, carbon dioxide, and energy"
+   },
+   "correct": "d"
+  },
+  {
+   "id": "waec-bio-2019-013",
+   "number": 13,
+   "myschoolQ": 1944,
+   "stem": "Excretory products in plants responsible for the colouration of flowers are called__________",
+   "options": {
+    "a": "alkaloids",
+    "b": "tannins",
+    "c": "anthocyanins",
+    "d": "resins"
+   },
+   "correct": "c",
+   "note": "FIXED 2026-12-10: key D->C; stem 'discoloration' corrected to 'colouration' per 9JP and qandahelp. 9JP and the qandahelp FAQ both key C (anthocyanins); DanTops' own explanation argues for C ('Anthocyanins are water-soluble flavonoid pigments ... that produce red, purple, and blue hues') while its recorded key marks D (resins). Anthocyanins are the WAEC-classified excretory pigments responsible for flower colouration."
+  },
+  {
+   "id": "waec-bio-2019-014",
+   "number": 14,
+   "myschoolQ": 1945,
+   "stem": "The process of maintaining a steady internal environment is known as__________",
+   "options": {
+    "a": "osmoregulation",
+    "b": "equilibration",
+    "c": "homeostasis",
+    "d": "plasmolysis"
+   },
+   "correct": "c"
+  },
+  {
+   "id": "waec-bio-2019-015",
+   "number": 15,
+   "myschoolQ": 1946,
+   "stem": "Which of the following statements is not true about hormones?",
+   "options": {
+    "a": "Their responses are voluntary",
+    "b": "They may affect more than one target organ",
+    "c": "They are chemical messengers in animals",
+    "d": "They are transported by the blood to the target organs"
+   },
+   "correct": "a"
+  },
+  {
+   "id": "waec-bio-2019-016",
+   "number": 16,
+   "myschoolQ": 1947,
+   "stem": "The diagram below is an illustration of a human brain. Study it and answer questions 16 and 17. The part labelled I is the_________",
+   "options": {
+    "a": "olfactory lobe",
+    "b": "cerebellum",
+    "c": "cerebrum",
+    "d": "medulla oblongata"
+   },
+   "correct": "c",
+   "image": "/images/waec/biology/2019/waec-2019-bio-obj-16.jpeg",
+   "note": "Figure verified: dorsal view of the human brain; I is the cerebrum. Myschool/examoga/9JP/DanTops all key C; 9JP's own brain figure (a different drawing of the same paper figure) labels I the cerebrum and II the spinal cord. Option D 'medülla oblongata' corrected to 'medulla oblongata'. Shared intro added (9JP bracketed intro; Myschool/examoga say 'above', printed-paper convention 'below')."
+  },
+  {
+   "id": "waec-bio-2019-017",
+   "number": 17,
+   "myschoolQ": 1948,
+   "stem": "The diagram below is an illustration of a human brain. Study it and answer questions 16 and 17. The function of the part labelled II is that it controls_______",
+   "options": {
+    "a": "posture and balance of the body",
+    "b": "all voluntary actions",
+    "c": "temperature and appetite",
+    "d": "many involuntary actions"
+   },
+   "correct": "d",
+   "image": "/images/waec/biology/2019/waec-2019-bio-obj-17.jpeg",
+   "note": "Figure verified: same brain figure; II is the spinal cord, which controls many involuntary (reflex) actions. Myschool/examoga/9JP/DanTops all key D. Shared intro added as Q16."
+  },
+  {
+   "id": "waec-bio-2019-018",
+   "number": 18,
+   "myschoolQ": 1949,
+   "stem": "To focus on a distant object, the ciliary muscle of the eye______",
+   "options": {
+    "a": "contracts and the eye lens gets thicker",
+    "b": "relaxes and the eye lens gets thinner",
+    "c": "contracts and the eye lens gets thinner",
+    "d": "relaxes and the eye lens gets thicker"
+   },
+   "correct": "b",
+   "note": "FIXED 2026-12-10: key D->B. 9JP and the qandahelp FAQ both key B (relaxes and the eye lens gets thinner); DanTops' own explanation says the lens 'becomes thinner (Option B)' while its recorded key marks D. The biology is unambiguous: for a distant object the ciliary muscle relaxes, the suspensory ligaments pull the lens thinner."
+  },
+  {
+   "id": "waec-bio-2019-019",
+   "number": 19,
+   "myschoolQ": 1950,
+   "stem": "The main function of the amniotic fluid is for______________",
+   "options": {
+    "a": "respiration in the foetus",
+    "b": "protection of the foetus from shock",
+    "c": "lubricating the birth canal",
+    "d": "nourishing the foetus"
+   },
+   "correct": "b",
+   "note": "Option C 'Lubricating the birth canal foetus' corrected to 'lubricating the birth canal' per 9JP and qandahelp. Key B unchanged."
+  },
+  {
+   "id": "waec-bio-2019-020",
+   "number": 20,
+   "myschoolQ": 1951,
+   "stem": "The diagram below is an illustration of the longitudinal section of a flower. Study it and answer questions 20 and 21. Which part of the flower is responsible for the protection of young flower buds?",
+   "options": {
+    "a": "I",
+    "b": "II",
+    "c": "III",
+    "d": "IV"
+   },
+   "correct": "b",
+   "image": "/images/waec/biology/2019/waec-2019-bio-obj-20.jpeg",
+   "note": "Figure verified: whole-flower longitudinal section, labels I-VI; II is the sepal, which protects young flower buds. Myschool/examoga/9JP/DanTops all key B; the 9JP scan of the printed page shows the same figure and the same Q20/Q21 wording — unlike 2020, Myschool's figure IS the paper's figure here. Shared intro added from the printed page (9JP scan shows '...and 21')."
+  },
+  {
+   "id": "waec-bio-2019-021",
+   "number": 21,
+   "myschoolQ": 1952,
+   "stem": "The diagram below is an illustration of the longitudinal section of a flower. Study it and answer questions 20 and 21. The essential parts of the flower are labelled_______",
+   "options": {
+    "a": "I, II and III",
+    "b": "II, III and IV",
+    "c": "III, V and VI",
+    "d": "IV, V and VI"
+   },
+   "correct": "d",
+   "image": "/images/waec/biology/2019/waec-2019-bio-obj-21.jpeg",
+   "note": "Figure verified: same flower figure; IV and V are stamens, VI the carpel (stigma/style) — the essential parts of the flower. Myschool/examoga/9JP/DanTops all key D. Shared intro added as Q20."
+  },
+  {
+   "id": "waec-bio-2019-022",
+   "number": 22,
+   "myschoolQ": 1953,
+   "stem": "Deficiency in insulin could lead to________",
+   "options": {
+    "a": "cirrhosis",
+    "b": "hepatitis",
+    "c": "diabetes",
+    "d": "nephritis"
+   },
+   "correct": "c"
+  },
+  {
+   "id": "waec-bio-2019-023",
+   "number": 23,
+   "myschoolQ": 1954,
+   "stem": "Which of the following forms of energy is utilized during photosynthesis?",
+   "options": {
+    "a": "Potential",
+    "b": "Kinetic",
+    "c": "Solar",
+    "d": "Chemical"
+   },
+   "correct": "c"
+  },
+  {
+   "id": "waec-bio-2019-024",
+   "number": 24,
+   "myschoolQ": 1955,
+   "stem": "Light is excluded from a water culture experiment in order to________",
+   "options": {
+    "a": "prevent overheating of the roots",
+    "b": "enable the roots to grow straight down",
+    "c": "prevent ionization of water molecules",
+    "d": "prevent the growth of algae"
+   },
+   "correct": "d"
+  },
+  {
+   "id": "waec-bio-2019-025",
+   "number": 25,
+   "myschoolQ": 1956,
+   "stem": "The major mineral present in the shell of Molluscs is________",
+   "options": {
+    "a": "Copper",
+    "b": "Sodium",
+    "c": "Iron",
+    "d": "Calcium"
+   },
+   "correct": "d"
+  },
+  {
+   "id": "waec-bio-2019-026",
+   "number": 26,
+   "myschoolQ": 1957,
+   "stem": "The digestion of proteins starts in the______",
+   "options": {
+    "a": "small intestine",
+    "b": "stomach",
+    "c": "large intestine",
+    "d": "mouth"
+   },
+   "correct": "b"
+  },
+  {
+   "id": "waec-bio-2019-027",
+   "number": 27,
+   "myschoolQ": 1958,
+   "stem": "Tooth decay is usually caused by___________",
+   "options": {
+    "a": "undigested and absorbed food",
+    "b": "eating a limited amount of sweetened food.",
+    "c": "the bacteria in the mouth that metabolize sugar to acids",
+    "d": "eating a lot of proteinous foods"
+   },
+   "correct": "c",
+   "note": "'the bacteria ín the mouth' corrected to 'the bacteria in the mouth' per 9JP and qandahelp. Key C unchanged."
+  },
+  {
+   "id": "waec-bio-2019-028",
+   "number": 28,
+   "myschoolQ": 1959,
+   "stem": "The conversion of ammonium salts into nitrates is called_______",
+   "options": {
+    "a": "putrefaction",
+    "b": "denitrification",
+    "c": "fixation",
+    "d": "nitrification"
+   },
+   "correct": "d"
+  },
+  {
+   "id": "waec-bio-2019-029",
+   "number": 29,
+   "myschoolQ": 1960,
+   "stem": "The salinity of a brackish habitat________",
+   "options": {
+    "a": "increases immediately after rainfall",
+    "b": "increases at the end of the rainy season",
+    "c": "decreases with an increase in the number of organisms",
+    "d": "increases during the dry season"
+   },
+   "correct": "d",
+   "note": "Option B 'increases at the end of the rain' corrected to 'increases at the end of the rainy season' per 9JP and qandahelp. Key D unchanged."
+  },
+  {
+   "id": "waec-bio-2019-030",
+   "number": 30,
+   "myschoolQ": 1961,
+   "stem": "If 90 ants are found in a field with a total area of 100 m², what is the population density of the ants?",
+   "options": {
+    "a": "0.09",
+    "b": "0.90",
+    "c": "9.00",
+    "d": "90.00"
+   },
+   "correct": "b",
+   "note": "Stem '100 m.' corrected to '100 m²' per 9JP and qandahelp (population density = 90/100 = 0.90 per m²). Key B unchanged."
+  },
+  {
+   "id": "waec-bio-2019-031",
+   "number": 31,
+   "myschoolQ": 1962,
+   "stem": "The complex relationship between the members of a community and their physical environment is known as________",
+   "options": {
+    "a": "commensalism",
+    "b": "symbiosis",
+    "c": "saprophytism",
+    "d": "ecology"
+   },
+   "correct": "d"
+  },
+  {
+   "id": "waec-bio-2019-032",
+   "number": 32,
+   "myschoolQ": 1963,
+   "stem": "The specific role of a species within its environment is known as its_________",
+   "options": {
+    "a": "habitat",
+    "b": "niche",
+    "c": "trophic level",
+    "d": "biotic community"
+   },
+   "correct": "b",
+   "note": "'within íts environment' corrected to 'within its environment' per 9JP and qandahelp. Key B unchanged."
+  },
+  {
+   "id": "waec-bio-2019-033",
+   "number": 33,
+   "myschoolQ": 1964,
+   "stem": "Which of the following soil fertility improvement methods will have the most negative effect on the ecosystem if not controlled?",
+   "options": {
+    "a": "Application of N-P-K fertilizer",
+    "b": "Shifting cultivation",
+    "c": "Mixed farming",
+    "d": "Crop rotation"
+   },
+   "correct": "a"
+  },
+  {
+   "id": "waec-bio-2019-034",
+   "number": 34,
+   "myschoolQ": 1965,
+   "stem": "Organisms in an ecosystem are usually grouped according to their trophic level into__________",
+   "options": {
+    "a": "carnivores and omnivores",
+    "b": "consumers and parasites",
+    "c": "producers, and saprophytes",
+    "d": "Producers and consumers"
+   },
+   "correct": "d",
+   "note": "Option A 'carnivores and omnívores,' corrected to 'carnivores and omnivores' per 9JP. Key D unchanged."
+  },
+  {
+   "id": "waec-bio-2019-035",
+   "number": 35,
+   "myschoolQ": 1966,
+   "stem": "In the pyramid of energy illustrated above, the organism with the least amount of transferred energy is___________",
+   "options": {
+    "a": "Spirogyra",
+    "b": "Tadpole",
+    "c": "Fish",
+    "d": "Bird"
+   },
+   "correct": "d",
+   "image": "/images/waec/biology/2019/waec-2019-bio-obj-35.jpeg",
+   "note": "Figure verified: energy pyramid Spirogyra (base) -> tadpole -> fish -> bird (top); the least transferred energy is at the top trophic level, the bird. Myschool/examoga/9JP/DanTops all key D."
+  },
+  {
+   "id": "waec-bio-2019-036",
+   "number": 36,
+   "myschoolQ": 1967,
+   "stem": "Tall trees with unbranched trunks which grow above the upper storey of the forest are commonly referred to as _____",
+   "options": {
+    "a": "Emergents",
+    "b": "Herbs",
+    "c": "Lianes",
+    "d": "Shrubs"
+   },
+   "correct": "a",
+   "note": "Myschool/qandahelp/DanTops read 'unbranched trunks'; 9JP alone reads 'branched trunks'. Myschool wording kept. Key A (Emergents) either way."
+  },
+  {
+   "id": "waec-bio-2019-037",
+   "number": 37,
+   "myschoolQ": 1968,
+   "stem": "Maize grains are best stored against insect attacks by__________________",
+   "options": {
+    "a": "keeping in a silo",
+    "b": "storing in the room",
+    "c": "leaving them on their cobs",
+    "d": "covering with leaves"
+   },
+   "correct": "a",
+   "note": "Myschool/qandahelp option B 'storing in the room' kept; 9JP reads 'storing them on air'. Key A (silo) either way."
+  },
+  {
+   "id": "waec-bio-2019-038",
+   "number": 38,
+   "myschoolQ": 1969,
+   "stem": "Cholera is mostly spread by_______",
+   "options": {
+    "a": "air",
+    "b": "soil",
+    "c": "water",
+    "d": "noise"
+   },
+   "correct": "c",
+   "note": "Myschool/qandahelp/examoga option order kept (A air, B soil, C water, D noise), key C (water); 9JP uses a different order (A soil, B water, C cob, D noise) and keys B — same answer, different letter."
+  },
+  {
+   "id": "waec-bio-2019-039",
+   "number": 39,
+   "myschoolQ": 1970,
+   "stem": "Which of the following resources is renewable?",
+   "options": {
+    "a": "Petroleum",
+    "b": "Coal",
+    "c": "Iron",
+    "d": "Trees"
+   },
+   "correct": "d"
+  },
+  {
+   "id": "waec-bio-2019-040",
+   "number": 40,
+   "myschoolQ": 1971,
+   "stem": "Which of the following roles is not performed by a government agency responsible for forest maintenance?",
+   "options": {
+    "a": "Regulating the harvest of timber and poaching",
+    "b": "Creating, protecting and managing the forest reserves",
+    "c": "Tracking the movement of timber, wood, and wildlife",
+    "d": "Regulating mining activities in the forest"
+   },
+   "correct": "d"
+  },
+  {
+   "id": "waec-bio-2019-041",
+   "number": 41,
+   "myschoolQ": 1972,
+   "stem": "Which of the following factors is not a source of variation in living organisms?",
+   "options": {
+    "a": "Environment",
+    "b": "Inheritance",
+    "c": "Mitosis",
+    "d": "Meiosis"
+   },
+   "correct": "c"
+  },
+  {
+   "id": "waec-bio-2019-042",
+   "number": 42,
+   "myschoolQ": 1973,
+   "stem": "Individuals with blood group AB can donate blood to individuals with blood group(s)___________?",
+   "options": {
+    "a": "A and B",
+    "b": "A and O",
+    "c": "AB only",
+    "d": "O only"
+   },
+   "correct": "c"
+  },
+  {
+   "id": "waec-bio-2019-043",
+   "number": 43,
+   "myschoolQ": 1974,
+   "stem": "The diagram below is an illustration of a process occurring in a living animal cell. Study it and answer questions 43 and 44. The process occurs in the _______",
+   "options": {
+    "a": "Nucleus",
+    "b": "Mitochondrion",
+    "c": "Golgi body",
+    "d": "Cytoplasm"
+   },
+   "correct": "a",
+   "image": "/images/waec/biology/2019/waec-2019-bio-obj-43.jpeg",
+   "note": "Figure verified: DNA double helix unzipping into two identical helices — replication, which occurs in the nucleus. Myschool/examoga/9JP/DanTops all key A. Shared intro added (9JP bracketed intro)."
+  },
+  {
+   "id": "waec-bio-2019-044",
+   "number": 44,
+   "myschoolQ": 1975,
+   "stem": "The diagram below is an illustration of a process occurring in a living animal cell. Study it and answer questions 43 and 44. The process is called_______",
+   "options": {
+    "a": "replication",
+    "b": "cell maturation",
+    "c": "crossing over",
+    "d": "mutation"
+   },
+   "correct": "a",
+   "image": "/images/waec/biology/2019/waec-2019-bio-obj-44.jpeg",
+   "note": "Figure verified: same replication figure. Myschool/examoga key A; 9JP marks B (cell maturation) but its own explanation says 'The process is called replication'. Key A kept. Shared intro added as Q43."
+  },
+  {
+   "id": "waec-bio-2019-045",
+   "number": 45,
+   "myschoolQ": 1976,
+   "stem": "Which of the following nucleotides is not found in the DNA molecules?",
+   "options": {
+    "a": "Adenine",
+    "b": "Cytosine",
+    "c": "Guanine",
+    "d": "Uracil"
+   },
+   "correct": "d"
+  },
+  {
+   "id": "waec-bio-2019-046",
+   "number": 46,
+   "myschoolQ": 1977,
+   "stem": "In a complete dominance monohybrid cross between a pure breeding yellow-flowered plant Y and a pure breeding white-flowered plant y, the result of the first filial generation is _________",
+   "options": {
+    "a": "50% yellow flowers",
+    "b": "75% yellow flowers",
+    "c": "all yellow flowers",
+    "d": "all white flowers"
+   },
+   "correct": "c",
+   "note": "Myschool/qandahelp option A '50% yellow flowers' kept; 9JP reads '5% yellow flowers'. Key C (all yellow flowers) either way."
+  },
+  {
+   "id": "waec-bio-2019-047",
+   "number": 47,
+   "myschoolQ": 1978,
+   "stem": "A man whose blood group is heterozygous B is married to a woman whose blood group is also heterozygous B Which of the following statements is correct about the blood group of their four offspring?",
+   "options": {
+    "a": "Three of them belong to blood group B",
+    "b": "Three of them belong to blood group O",
+    "c": "None of them belongs to blood group O",
+    "d": "Two of them belong to blood group B"
+   },
+   "correct": "a",
+   "note": "Stem 'blood up is also heterozygous B' corrected to 'blood group is also heterozygous B' per 9JP and qandahelp. Key A: Bb x Bb gives 3/4 blood group B and 1/4 O; 9JP marks D but its own explanation says 'three out of four offspring will belong to group B'. Key A kept."
+  },
+  {
+   "id": "waec-bio-2019-048",
+   "number": 48,
+   "myschoolQ": 1979,
+   "stem": "The cross between RrTt and rrtt where R is a gene for red colour and T for tallness will result in______",
+   "options": {
+    "a": "all the offspring being tall with red fruits",
+    "b": "25% tall with red fruits",
+    "c": "50% tall with red fruits",
+    "d": "75% tall with red fruits"
+   },
+   "correct": "b",
+   "note": "Key B (25% tall with red fruits) in Myschool/examoga; 9JP keys C (50%) with a wrong explanation — RrTt x rrtt gives 1/4 RrTt (tall red), 1/4 Rrtt, 1/4 rrTt, 1/4 rrtt. Key B kept."
+  },
+  {
+   "id": "waec-bio-2019-049",
+   "number": 49,
+   "myschoolQ": 1980,
+   "stem": "The yellow and black stripes on the body of wasps is an example of________",
+   "options": {
+    "a": "mimicry",
+    "b": "courtship behaviour",
+    "c": "camouflage",
+    "d": "warning colouration"
+   },
+   "correct": "d"
+  },
+  {
+   "id": "waec-bio-2019-050",
+   "number": 50,
+   "myschoolQ": 1981,
+   "stem": "The biological importance of the dance by the worker honeybee is that it___________",
+   "options": {
+    "a": "acts as a signal for mating",
+    "b": "serves as a warning signal",
+    "c": "signals the availability of food",
+    "d": "serves as a means of identifying members of the caste"
+   },
+   "correct": "c"
+  }
+ ],
+ "qualityFlags": {
+  "fixed": [
+   "waec-bio-2019-003",
+   "waec-bio-2019-004",
+   "waec-bio-2019-013",
+   "waec-bio-2019-016",
+   "waec-bio-2019-018",
+   "waec-bio-2019-019",
+   "waec-bio-2019-027",
+   "waec-bio-2019-029",
+   "waec-bio-2019-030",
+   "waec-bio-2019-032",
+   "waec-bio-2019-034",
+   "waec-bio-2019-047"
+  ],
+  "flagged": [],
+  "notes": [
+   "waec-bio-2019-003",
+   "waec-bio-2019-004",
+   "waec-bio-2019-005",
+   "waec-bio-2019-006",
+   "waec-bio-2019-008",
+   "waec-bio-2019-013",
+   "waec-bio-2019-016",
+   "waec-bio-2019-017",
+   "waec-bio-2019-018",
+   "waec-bio-2019-019",
+   "waec-bio-2019-020",
+   "waec-bio-2019-021",
+   "waec-bio-2019-027",
+   "waec-bio-2019-029",
+   "waec-bio-2019-030",
+   "waec-bio-2019-032",
+   "waec-bio-2019-034",
+   "waec-bio-2019-035",
+   "waec-bio-2019-036",
+   "waec-bio-2019-037",
+   "waec-bio-2019-038",
+   "waec-bio-2019-043",
+   "waec-bio-2019-044",
+   "waec-bio-2019-046",
+   "waec-bio-2019-047",
+   "waec-bio-2019-048"
+  ],
+  "diagramsSaved": [
+   "/images/waec/biology/2019/waec-2019-bio-obj-04.jpeg",
+   "/images/waec/biology/2019/waec-2019-bio-obj-05.jpeg",
+   "/images/waec/biology/2019/waec-2019-bio-obj-06.jpeg",
+   "/images/waec/biology/2019/waec-2019-bio-obj-08.jpeg",
+   "/images/waec/biology/2019/waec-2019-bio-obj-16.jpeg",
+   "/images/waec/biology/2019/waec-2019-bio-obj-17.jpeg",
+   "/images/waec/biology/2019/waec-2019-bio-obj-20.jpeg",
+   "/images/waec/biology/2019/waec-2019-bio-obj-21.jpeg",
+   "/images/waec/biology/2019/waec-2019-bio-obj-35.jpeg",
+   "/images/waec/biology/2019/waec-2019-bio-obj-43.jpeg",
+   "/images/waec/biology/2019/waec-2019-bio-obj-44.jpeg"
+  ],
+  "diagramsNotDownloaded": [],
+  "excludedNonObjective": [
+   "Myschool Q1917-Q1922, Q1927-Q1931, Q2096-Q2098: 14 theory/practical items in the Myschool WAEC Biology 2019 listing, not objective questions"
+  ],
+  "duplicates": [],
+  "crossSourceDifferences": [
+   "Q3: Myschool/examoga/qandahelp FAQ/DanTops key A (one food vacuole); 9JP alone keys B (two contractile vacuoles) with a self-contradictory explanation — key A kept",
+   "Q4: Myschool/examoga/DanTops record B; 9JP and the qandahelp FAQ key A; the figure (Myschool scan, qandahelp redraw, 9JP printed-page scan) proves I is a tap root (dicot) and II a fibrous root (monocot) — key corrected B->A; DanTops' explanation misdescribes the figure (calls diagram I fibrous)",
+   "Q4 option C: Myschool/examoga/DanTops 'Dicotyledoncae' corrected to 'Dicotyledoneae' per qandahelp",
+   "Q6: Myschool/examoga key C (centriole); 9JP marks A (centromere) but its own explanation says 'the part labelled I is the centriole' — key C kept, figure proves I is the pole centriole",
+   "Q13: Myschool/examoga/DanTops record D (resins); 9JP and the qandahelp FAQ key C (anthocyanins); DanTops' own explanation argues for C while its recorded key marks D — key corrected D->C; stem 'discoloration' corrected to 'colouration' per 9JP and qandahelp",
+   "Q18: Myschool/examoga/DanTops record D (relaxes, lens gets thicker); 9JP and the qandahelp FAQ key B (relaxes, lens gets thinner); DanTops' own explanation says the lens 'becomes thinner (Option B)' while its recorded key marks D — key corrected D->B",
+   "Q36: Myschool/qandahelp/DanTops 'unbranched trunks'; 9JP alone 'branched trunks' — Myschool wording kept, key A either way",
+   "Q37 option B: Myschool/qandahelp 'storing in the room'; 9JP 'storing them on air' — Myschool wording kept, key A either way",
+   "Q38 option order: Myschool/qandahelp/examoga A air, B soil, C water, D noise, key C; 9JP A soil, B water, C cob, D noise, keys B — same answer, different letter; Myschool order kept",
+   "Q44: Myschool/examoga key A (replication); 9JP marks B (cell maturation) but its own explanation says 'The process is called replication' — key A kept",
+   "Q46 option A: Myschool/qandahelp '50% yellow flowers'; 9JP '5% yellow flowers' — Myschool wording kept, key C either way",
+   "Q47: Myschool/examoga/DanTops key A; 9JP marks D but its own explanation says 'three out of four offspring will belong to group B' — key A kept; stem 'blood up' corrected to 'blood group' per 9JP and qandahelp",
+   "Q48: Myschool/examoga key B (25% tall with red fruits); 9JP keys C (50%) with a wrong explanation (RrTt x rrtt gives 1/4 tall-red) — key B kept",
+   "examoga.com mirrors the Myschool data for this paper (same image URLs, same 'Parameciumn'/'discoloration'/'blood up' typos, same Q4/Q13/Q18 keys) — it confirms the set and keys but is not an independent lineage",
+   "DanTops mirrors Myschool stems/options throughout (same typos); its Q13 and Q18 explanations argue for the corrected keys while its recorded keys mark the Myschool keys, and its Q4 explanation misdescribes the figure",
+   "9JP's 'WAEC Biology 2019' page IS the same paper as Myschool's (all 50 stems match in the same order) — no 2024-style mislabelling trap for 2019 — but its marked keys slip on Q6, Q44 and Q47 (each contradicted by its own explanation) and it is wrong on Q3 and Q48; its printed-page scans (Q4 roots, Q5 metaphase, Q16 brain, Q20 flower) are the closest thing to the printed paper and were used to settle the figures and shared intros",
+   "Shared intros: Myschool/examoga render the grouped-question intros inline with 'above' ('The diagram above is...'); the printed-paper convention (9JP bracketed intros and the 2020 precedent) is 'below', adopted here for Q5-6, Q16-17, Q20-21 and Q43-44",
+   "Numbering: real paper order (printed-page scans/qandahelp/9JP/DanTops), identical to Myschool listing order Q1932-Q1981 (contiguous, no gaps); Myschool Q1923-Q1926 do not appear in the cross-check data (numbering gaps in the Myschool listing)"
+  ]
+ }
+}

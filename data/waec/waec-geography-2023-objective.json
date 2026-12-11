@@ -1,0 +1,789 @@
+{
+ "collected": "2026-12-11",
+ "collectedBy": "qandahelp.com (no account, free); cross-checked against DanTops Academy (no account, free), Myschool cross-check copy and 9japastquestions.com (no account, free)",
+ "collectedSoFar": 50,
+ "diet": "single-paper-per-year (one paper per year; May/June and GCE not split)",
+ "note": "Adopted into the WAEC bank 2026-12-11 after question-by-question verification against the downloaded figures (ABADA DISTRICT map, Station Z table) and Geography subject knowledge. qandahelp shows FOUR options (A-D) while real WAEC papers have five; this paper is a 4-option version. SET AGREEMENT: qandahelp (50 Qs), DanTops (50 objective + 6 theory) and Myschool (49 Qs) carry the same ABADA DISTRICT / Station Z paper stem-for-stem, except that Myschool and DanTops both lack the latitude-distance question, which qandahelp carries as Q22; that question is recovered here at its paper-order position (Q22), so questions 23-50 here are numbered one higher than in Myschool/DanTops. DanTops carries the parallel-faulting question twice (Q30 and Q32) with different option sets; only one is adopted here. FIXED: Q5 correct B->D (feature P is a ridge, not a knoll - elongated ~2:1 contours, near-parallel; Myschool/DanTops/9japastquestions all mark ridge); Q6 18 km -> 23 km (measured ~22.7 km on the map); Q7 22 deg -> 40 deg (measured ~36.9 deg); Q9 Youthful -> Mature stage (meanders + flood plain on the map; 9japastquestions' own explanation agrees); Q12 May -> April (Station Z table: Apr 32 degC is the maximum); Q14 B->A (rotation/revolution - DanTops' key is false, its own explanation describes it correctly); Q23 A->B (aeroplane 14 degC - DanTops' own working gives 14 degC); Q24 C->faulting (DanTops' own explanation says faulting); Q26 'at right angle' -> 'in the same direction as the prevailing winds' (barchans migrate downwind); Q32 levee -> screes; Q38 Cocoa -> Rye (DanTops' own explanation says Rye is not a plantation crop). FLAGGED (excluded from the served set): none - every disputed item was resolved from the figures or subject knowledge. Both figures carry a faint qandahelp.com watermark (noted, still usable).",
+ "optionsObserved": 4,
+ "paper": "WAEC Geography 2023 Objective",
+ "purpose": "bank",
+ "qualityFlags": {
+  "diagramsNotDownloaded": [],
+  "diagramsSaved": [
+   "/images/waec/geography/2023/waec-2023-geo-obj-map.png",
+   "/images/waec/geography/2023/waec-2023-geo-obj-table.png"
+  ],
+  "duplicates": [
+   "DanTops Q32 duplicates DanTops Q30 (parallel faulting, different option set); one adopted"
+  ],
+  "excludedNonObjective": [
+   "Myschool Q1987",
+   "Myschool Q2006",
+   "Myschool Q2007",
+   "Myschool Q2008",
+   "Myschool Q2009",
+   "Myschool Q2010",
+   "Myschool Q2011",
+   "DanTops Q51",
+   "DanTops Q52",
+   "DanTops Q53",
+   "DanTops Q54",
+   "DanTops Q55",
+   "DanTops Q56"
+  ],
+  "fixed": [
+   "waec-geo-2023-005"
+  ],
+  "flagged": [],
+  "notes": [
+   "Q5: measured on the downloaded map - the 200/250/300 m contours around P span ~156 px along the NW-SE axis vs ~75 px across (~2:1), near-parallel; ridge, not knoll.",
+   "Q6: measured on the downloaded map - Umughara-Ndifu Achara ~498 px; scale bar 0-8 km ~175 px (21.9 px/km), i.e. ~22.7 km; closest option 23 km.",
+   "Q7: measured on the downloaded map - bearing of Ameka from the Aba Omege road junction ~36.9 deg; closest option 40 deg.",
+   "Q10: measured on the downloaded map - frame ~719 x 669 px at 21.9 px/km = ~32.8 x 30.5 km = ~1003 km2; closest option 1010 km2 (9japastquestions marks 900 km2).",
+   "Q12: Station Z table read directly from the downloaded figure - temperatures Jan 22, Feb 25, Mar 29, Apr 32, May 31, Jun 28, Jul 27, Aug 26, Sep 27, Oct 27, Nov 26, Dec 23 degC; rainfall Jan 0, Feb 3, Mar 3, Apr 13, May 64, Jun 122, Jul 208, Aug 307, Sep 140, Oct 13, Nov 0, Dec 0 mm.",
+   "Q22: recovered missing question - absent from Myschool and DanTops; qandahelp only; verified 60 deg x 111 km = 6660 km.",
+   "Q28 and Q33 in Myschool/DanTops numbering (rotation/revolution and block mountain): duplicate option labels (A/A/C/D); options recorded here by position, matching qandahelp.",
+   "Q33: Myschool/DanTops duplicate 'moderating influence of the sea' in options A and B; qandahelp's four distinct options adopted.",
+   "Q46 in Myschool numbering (hillslopes): duplicate option labels (A/C/D/E); options recorded here by position.",
+   "Both figures carry a faint qandahelp.com watermark.",
+   "DanTops' recorded keys copy Myschool's lineage in several places; where DanTops' own worked explanation contradicted its recorded key (Q14, Q23, Q24, Q38), the explanation and subject knowledge governed. 9japastquestions' keys mostly follow the same lineage and its Q6 working ('1 cm = 2 km') contradicts the agreed RF 1:100,000; its Q9 explanation contradicts its own key (says mature, marks youthful).",
+   "DanTops Q32 is a duplicate of its Q30 (parallel faulting) with a different option set; not adopted separately."
+  ]
+ },
+ "questions": [
+  {
+   "correct": "C",
+   "diagramNote": "ABADA DISTRICT topographic map (linear scale 0-8 km, RF 1:100,000); figure saved locally.",
+   "hasDiagram": true,
+   "id": "waec-geo-2023-001",
+   "image": "/images/waec/geography/2023/waec-2023-geo-obj-map.png",
+   "intro": "Study the map of ABADA DISTRICT and use it to answer questions 1 to 10.",
+   "note": "Map figure read directly: ABADA DISTRICT map, linear scale bar 0-8 km, RF 1:100,000 (all four sources agree).",
+   "number": 1,
+   "options": {
+    "A": "1:25,000",
+    "B": "1:50,000",
+    "C": "1:100,000",
+    "D": "1:200,000"
+   },
+   "solution": "Option C: 1:100,000 From the linear scale on the map, the scale shows that: [ 1 cm on the map = 1 km on the ground ] Now convert (1 km) to centimetres: [ 1 km = 1000 m ] [ 1000 m = 100,000 cm ] So the Representative Fraction is: [ 1 cm: 100,000 cm ] [ = 1:100,000 ] So, the RF scale of the map is (1:100,000).",
+   "stem": "The scale of the map in Representative Fraction (RF) is"
+  },
+  {
+   "correct": "B",
+   "diagramNote": "ABADA DISTRICT topographic map (linear scale 0-8 km, RF 1:100,000); figure saved locally.",
+   "hasDiagram": true,
+   "id": "waec-geo-2023-002",
+   "image": "/images/waec/geography/2023/waec-2023-geo-obj-map.png",
+   "intro": "Study the map of ABADA DISTRICT and use it to answer questions 1 to 10.",
+   "note": "Highest contour 500 m: the contour above the labelled 450 m line in the north-west highland; all sources agree.",
+   "number": 2,
+   "options": {
+    "A": "600 metres",
+    "B": "500 metres",
+    "C": "400 metres",
+    "D": "300 metres"
+   },
+   "solution": "Option B: 500 metres On the map, the highest area is around the north-western part, near Umughara/Okwel. The contour values rise in this order: [ 250,m, 300,m, 350,m, 400,m, 450,m ] The contour interval is: [ 50,m ] So the next contour line after: [ 450,m ] is: [ 450,m + 50,m = 500,m ] That means the highest contour line shown in the mapped area is (500,m).",
+   "stem": "What is the highest contour line in the mapped area?"
+  },
+  {
+   "correct": "C",
+   "diagramNote": "ABADA DISTRICT topographic map (linear scale 0-8 km, RF 1:100,000); figure saved locally.",
+   "hasDiagram": true,
+   "id": "waec-geo-2023-003",
+   "image": "/images/waec/geography/2023/waec-2023-geo-obj-map.png",
+   "intro": "Study the map of ABADA DISTRICT and use it to answer questions 1 to 10.",
+   "note": "Option A 'Agubia' (qandahelp) kept: the settlement is labelled Agubia on the map; Myschool/DanTops truncate it to 'Agub'. Quarry symbol visible beside Umughara.",
+   "number": 3,
+   "options": {
+    "A": "Agubia",
+    "B": "Noyo",
+    "C": "Umughara",
+    "D": "Ameka"
+   },
+   "solution": "Option C: Umughara Stone crushing is usually associated with a quarry, because stones are obtained from rocks and then crushed for construction purposes. On the map, the symbol for quarry is shown in the key as crossed tools. This same quarry symbol appears near Umughara. So, since quarrying supports stone crushing, the economic activity is found at Umughara.",
+   "stem": "Stone crushing is an economic activity at"
+  },
+  {
+   "correct": "D",
+   "diagramNote": "ABADA DISTRICT topographic map (linear scale 0-8 km, RF 1:100,000); figure saved locally.",
+   "hasDiagram": true,
+   "id": "waec-geo-2023-004",
+   "image": "/images/waec/geography/2023/waec-2023-geo-obj-map.png",
+   "intro": "Study the map of ABADA DISTRICT and use it to answer questions 1 to 10.",
+   "note": "Not intervisible from Agubia: Nsuba - the P ridge lies on the Agubia-Nsuba sightline. All sources agree.",
+   "number": 4,
+   "options": {
+    "A": "Ameka",
+    "B": "ABADA",
+    "C": "Ndifu Achara",
+    "D": "Nsuba"
+   },
+   "solution": "Option D: Nsuba From Agubia to Nsuba, the line of sight passes close to the high land around feature P. That area has closed contour lines with heights rising inward: [ 200,m, 250,m, 300,m ] This shows a small hill/knoll between the two settlements. Since Agubia and Nsuba are on lower ground, the higher land around P would block direct visibility. So, Nsuba is not intervisible from Agubia.",
+   "stem": "Which of the following towns is not intervisible from Agubia?"
+  },
+  {
+   "correct": "D",
+   "diagramNote": "ABADA DISTRICT topographic map (linear scale 0-8 km, RF 1:100,000); figure saved locally.",
+   "hasDiagram": true,
+   "id": "waec-geo-2023-005",
+   "image": "/images/waec/geography/2023/waec-2023-geo-obj-map.png",
+   "intro": "Study the map of ABADA DISTRICT and use it to answer questions 1 to 10.",
+   "note": "FIXED 2026-12-11: correct B->D - qandahelp marks B (knoll), but Myschool, DanTops and 9japastquestions all mark D (ridge), and the downloaded map supports ridge: the 200/250/300 m contours around P form an elongated (~2:1) hill running NW-SE with near-parallel contours, i.e. a ridge, not a small round knoll.",
+   "number": 5,
+   "options": {
+    "A": "mountain",
+    "B": "knoll",
+    "C": "valley",
+    "D": "ridge"
+   },
+   "solution": "Option D: ridge. The feature marked P is an elongated highland running NW-SE: its 200, 250 and 300 m contours are closed, nested and nearly parallel along the long axis (about twice as long as wide). A ridge is a long, narrow strip of highland; a knoll is a small, round, isolated hill, and P is too elongated for that.",
+   "stem": "The feature marked P in the mapped area can best be described as a"
+  },
+  {
+   "correct": "D",
+   "diagramNote": "ABADA DISTRICT topographic map (linear scale 0-8 km, RF 1:100,000); figure saved locally.",
+   "hasDiagram": true,
+   "id": "waec-geo-2023-006",
+   "image": "/images/waec/geography/2023/waec-2023-geo-obj-map.png",
+   "intro": "Study the map of ABADA DISTRICT and use it to answer questions 1 to 10.",
+   "note": "FIXED vs Myschool/DanTops (18 km): measured on the downloaded map, Umughara-Ndifu Achara straight line ~498 px against the 0-8 km scale bar (~175 px, 21.9 px/km), i.e. ~22.7 km, so 23 km (D) is the closest option. 9japastquestions also marks 18 km but its working is wrong ('1 cm = 2 km' contradicts the agreed RF 1:100,000).",
+   "number": 6,
+   "options": {
+    "A": "8 km",
+    "B": "11 km",
+    "C": "18 km",
+    "D": "23 km"
+   },
+   "solution": "Option D: 23 km. As the crow flies means the straight-line distance. Measured on the ABADA DISTRICT map, Umughara to Ndifu Achara is ~498 px; the 0-8 km scale bar is ~175 px, i.e. ~21.9 px per km, so the distance is ~22.7 km - closest to 23 km.",
+   "stem": "The distance between Umughara and Ndifu Achara as the crow flies is approximately"
+  },
+  {
+   "correct": "B",
+   "diagramNote": "ABADA DISTRICT topographic map (linear scale 0-8 km, RF 1:100,000); figure saved locally.",
+   "hasDiagram": true,
+   "id": "waec-geo-2023-007",
+   "image": "/images/waec/geography/2023/waec-2023-geo-obj-map.png",
+   "intro": "Study the map of ABADA DISTRICT and use it to answer questions 1 to 10.",
+   "note": "FIXED vs Myschool/DanTops (22 deg): measured on the downloaded map, Ameka lies ~36.9 deg clockwise from north at the Aba Omege road junction, so 40 deg (B) is the closest option; 9japastquestions also marks 40 deg.",
+   "number": 7,
+   "options": {
+    "A": "22°",
+    "B": "40°",
+    "C": "90°",
+    "D": "220°"
+   },
+   "solution": "Option B: 40 deg. Bearing is measured clockwise from north. From the Aba Omege road junction, Ameka lies to the north-east; measured on the map the line to Ameka makes ~37 deg with north, closest to 40 deg.",
+   "stem": "The bearing of Ameka from Aba Omege road junction is approximately"
+  },
+  {
+   "correct": "A",
+   "diagramNote": "ABADA DISTRICT topographic map (linear scale 0-8 km, RF 1:100,000); figure saved locally.",
+   "hasDiagram": true,
+   "id": "waec-geo-2023-008",
+   "image": "/images/waec/geography/2023/waec-2023-geo-obj-map.png",
+   "intro": "Study the map of ABADA DISTRICT and use it to answer questions 1 to 10.",
+   "note": "Ndifu Achara is surrounded by rice-farm symbols on the map; all sources agree.",
+   "number": 8,
+   "options": {
+    "A": "rice farming",
+    "B": "trading",
+    "C": "gold mining",
+    "D": "lumbering"
+   },
+   "solution": "Option A: rice farming Ndifu Achara is located close to the area marked with the rice farm symbol on the map. The key shows rice farm with this symbol: [ psi psi ] Around Ndifu Achara, that same symbol appears many times, especially near R. Aboye and the flood plain area. So, the people living there are most likely engaged in: [ rice farming ] Therefore, the answer is A. rice farming.",
+   "stem": "The likely occupation of the people of Ndifu Achara settlement is"
+  },
+  {
+   "correct": "B",
+   "diagramNote": "ABADA DISTRICT topographic map (linear scale 0-8 km, RF 1:100,000); figure saved locally.",
+   "hasDiagram": true,
+   "id": "waec-geo-2023-009",
+   "image": "/images/waec/geography/2023/waec-2023-geo-obj-map.png",
+   "intro": "Study the map of ABADA DISTRICT and use it to answer questions 1 to 10.",
+   "note": "FIXED vs Myschool/DanTops (Youthful stage): River Aboye meanders and has a marked flood plain with rice farms along its lower course, i.e. mature-stage features. 9japastquestions' own explanation also says mature (flood plain evidence) although its recorded key marks Youthful.",
+   "number": 9,
+   "options": {
+    "A": "Youthful stage",
+    "B": "Mature stage",
+    "C": "Middle stage",
+    "D": "Initial stage"
+   },
+   "solution": "Option B: Mature stage. River Aboye meanders across a low-lying area and has a marked flood plain with rice farms along its lower course - mature-stage features. A youthful river is steep, straight and narrow with rapids or waterfalls, which the map does not show.",
+   "stem": "At what stage is River Aboye?"
+  },
+  {
+   "correct": "B",
+   "diagramNote": "ABADA DISTRICT topographic map (linear scale 0-8 km, RF 1:100,000); figure saved locally.",
+   "hasDiagram": true,
+   "id": "waec-geo-2023-010",
+   "image": "/images/waec/geography/2023/waec-2023-geo-obj-map.png",
+   "intro": "Study the map of ABADA DISTRICT and use it to answer questions 1 to 10.",
+   "note": "Area 1010 km2: map frame ~719 x 669 px at 21.9 px/km = ~32.8 x 30.5 km = ~1003 km2, closest option 1010 km2. 9japastquestions marks 900 km2.",
+   "number": 10,
+   "options": {
+    "A": "900 km²",
+    "B": "1010 km²",
+    "C": "1400 km²",
+    "D": "1950 km²"
+   },
+   "solution": "Option B: 1010 km² To find the area covered by a map, use: [ Area = length × breadth ] Using the scale on the map, the mapped area is approximately: [ 32 km × 31.5 km ] [ = 1008 km^2 ] This is closest to: [ 1010 km^2 ] So the answer is B. (1010 km^2).",
+   "stem": "The area covered by the map is approximately"
+  },
+  {
+   "correct": "A",
+   "diagramNote": "Station Z temperature/rainfall table; figure saved locally.",
+   "hasDiagram": true,
+   "id": "waec-geo-2023-011",
+   "image": "/images/waec/geography/2023/waec-2023-geo-obj-table.png",
+   "intro": "The table shows the temperature and rainfall distribution of Station Z. Study and use it to answer questions 11 to 13.",
+   "note": "Answer (A) verified against the downloaded Station Z table: highest 32 degC (Apr), lowest 22 degC (Jan); 32 - 22 = 10 degC.",
+   "number": 11,
+   "options": {
+    "A": "10°C",
+    "B": "22°C",
+    "C": "32°C",
+    "D": "54°C"
+   },
+   "solution": "Option A: 10°C Correct answer: A: (10^circC) The annual range of temperature means: [ Highest monthly temperature - Lowest monthly temperature ] From the table: Highest temperature (= 32^circC) in April Lowest temperature (= 22^circC) in January So, [ 32^circC - 22^circC = 10^circC ] Therefore, the annual range of temperature for Station Z is: 10^circC",
+   "stem": "What is the annual range of temperature for Station Z?"
+  },
+  {
+   "correct": "D",
+   "diagramNote": "Station Z temperature/rainfall table; figure saved locally.",
+   "hasDiagram": true,
+   "id": "waec-geo-2023-012",
+   "image": "/images/waec/geography/2023/waec-2023-geo-obj-table.png",
+   "intro": "The table shows the temperature and rainfall distribution of Station Z. Study and use it to answer questions 11 to 13.",
+   "note": "FIXED vs DanTops (May): the downloaded Station Z table reads Jan 22, Feb 25, Mar 29, Apr 32, May 31 degC - the highest temperature (32 degC) is in April. 9japastquestions also marks April. Myschool marks no answer.",
+   "number": 12,
+   "options": {
+    "A": "May",
+    "B": "June",
+    "C": "August",
+    "D": "April"
+   },
+   "solution": "Option D: April. From the Station Z table the monthly temperatures are Jan 22, Feb 25, Mar 29, Apr 32, May 31, Jun 28, Jul 27, Aug 26, Sep 27, Oct 27, Nov 26, Dec 23 degC. The highest, 32 degC, is in April.",
+   "stem": "Which month of the year has the highest temperature?"
+  },
+  {
+   "correct": "C",
+   "diagramNote": "Station Z temperature/rainfall table; figure saved locally.",
+   "hasDiagram": true,
+   "id": "waec-geo-2023-013",
+   "image": "/images/waec/geography/2023/waec-2023-geo-obj-table.png",
+   "intro": "The table shows the temperature and rainfall distribution of Station Z. Study and use it to answer questions 11 to 13.",
+   "note": "Answer (C) verified against the downloaded table: wettest month August, 307 mm (Jul 208, Sep 140 mm).",
+   "number": 13,
+   "options": {
+    "A": "May",
+    "B": "July",
+    "C": "August",
+    "D": "September"
+   },
+   "solution": "Option C: August Correct answer: C: August The wettest month means the month with the highest rainfall. From the table, the rainfall values include: [ May=64 mm, July=208 mm, August=307 mm, September=140 mm ] The highest rainfall is: [ 307 mm ] This occurs in August. So, the wettest month of the year is: August",
+   "stem": "The wettest month of the year is"
+  },
+  {
+   "correct": "A",
+   "id": "waec-geo-2023-014",
+   "note": "FIXED vs DanTops (B): DanTops marks B ('Revolution causes day and night while rotation causes season'), which is false - rotation causes day and night, revolution causes the seasons. The correct statement is A, as marked by qandahelp and Myschool; DanTops' own explanation describes rotation/revolution correctly while defending the wrong option. Duplicate-label note: Myschool/DanTops list the options as A, A, B, C; options recorded here by position, matching qandahelp.",
+   "number": 14,
+   "options": {
+    "A": "The earth rotates on its axis while it revolves round the sun on an elliptical orbit.",
+    "B": "Revolution causes day and night while rotation causes season.",
+    "C": "A complete revolution takes 24 hours while rotation marks a year.",
+    "D": "Rotation causes variation in the lengths of day and night while revolution causes rising and falling of tides."
+   },
+   "solution": "Option A: The earth rotates on its axis while it revolves round the sun on an elliptical orbit. Rotation (spinning on the axis, ~24 hours) causes day and night; revolution (orbiting the sun, ~365 1/4 days) causes the seasons. Option B reverses the two.",
+   "stem": "Which of the following distinguishes rotation from revolution?"
+  },
+  {
+   "correct": "B",
+   "id": "waec-geo-2023-015",
+   "number": 15,
+   "options": {
+    "A": "hydroelectric",
+    "B": "solar",
+    "C": "thermal",
+    "D": "nuclear"
+   },
+   "solution": "Option B: solar Solar energy is energy from the sun. It is considered the most environmentally friendly among the options because it does not produce smoke, harmful gases, or radioactive waste during use. Hydroelectric power is also renewable, but it can disturb rivers and aquatic life. Thermal energy usually involves burning fuels, and nuclear energy produces radioactive waste. So, solar energy is the best answer.",
+   "stem": "The type of energy that is most environmentally friendly is"
+  },
+  {
+   "correct": "A",
+   "id": "waec-geo-2023-016",
+   "number": 16,
+   "options": {
+    "A": "Weathering → Erosion → Deposition",
+    "B": "Deposition → Weathering → Erosion",
+    "C": "Erosion → Weathering → Deposition",
+    "D": "Weathering → Deposition → Erosion"
+   },
+   "solution": "Option A: Weathering → Erosion → Deposition Denudation is the wearing away of the earth’s surface. The correct order is: [ Weathering → Erosion → Deposition ] First, weathering breaks rocks into smaller pieces. Then, erosion carries the broken materials away by agents like water, wind, or ice. Finally, deposition drops the materials in another place. So, the correct sequence is Weathering → Erosion → Deposition.",
+   "stem": "Which of the following represents the correct sequence in which denudation occurs?"
+  },
+  {
+   "correct": "D",
+   "id": "waec-geo-2023-017",
+   "note": "DanTops carries this parallel-faulting question twice (Q30 and Q32) with different option sets; both mark Rift valley. Only one such question is adopted here, matching qandahelp/Myschool.",
+   "number": 17,
+   "options": {
+    "A": "Dyke",
+    "B": "Inselberg",
+    "C": "Gorge",
+    "D": "Rift valley"
+   },
+   "solution": "Option D: Rift valley A rift valley is formed when land between two nearly parallel faults sinks down. This happens because of parallel faulting, usually caused by tensional forces pulling the crust apart. A dyke is an igneous intrusion, an inselberg is an isolated hill, and a gorge is a deep narrow valley. So, the landform associated with parallel faulting is a rift valley.",
+   "stem": "Which of the following landforms is associated with parallel faulting?"
+  },
+  {
+   "correct": "A",
+   "id": "waec-geo-2023-018",
+   "number": 18,
+   "options": {
+    "A": "hygrometer",
+    "B": "barometer",
+    "C": "anemometer",
+    "D": "thermometer"
+   },
+   "solution": "Option A: hygrometer Relative humidity is the amount of water vapour in the air compared with the maximum amount the air can hold at that temperature. The instrument used to measure it is a hygrometer. A barometer measures air pressure. An anemometer measures wind speed. A thermometer measures temperature. So, the correct answer is hygrometer.",
+   "stem": "The instrument used to measure relative humidity is called"
+  },
+  {
+   "correct": "C",
+   "id": "waec-geo-2023-019",
+   "number": 19,
+   "options": {
+    "A": "March 21st",
+    "B": "September 23rd",
+    "C": "December 22nd",
+    "D": "June 21st"
+   },
+   "solution": "Option C: December 22nd The Tropic of Capricorn is located at about: [ 23.5^circ S ] The sun is vertically overhead there during the December solstice, around December 22nd. At this time, the Southern Hemisphere has longer days and experiences summer, while the Northern Hemisphere experiences winter. So, the correct date is December 22nd.",
+   "stem": "The sun is vertically overhead at the Tropic of Capricorn on"
+  },
+  {
+   "correct": "C",
+   "id": "waec-geo-2023-020",
+   "number": 20,
+   "options": {
+    "A": "Yardangs and batholiths",
+    "B": "Sandbars and tombolos",
+    "C": "Zeugens and rock pedestals",
+    "D": "Barchans and tombolos"
+   },
+   "solution": "Option C: Zeugens and rock pedestals Desert areas are shaped mainly by wind erosion and wind deposition. Zeugens and rock pedestals are common desert erosional landforms. A zeugen is formed when wind erodes softer rock layers more quickly. A rock pedestal is formed when the lower part of a rock is worn away more than the upper part by wind abrasion. Sandbars and tombolos are coastal landforms, not desert landforms. So, the correct pair is zeugens and rock pedestals.",
+   "stem": "Which of the following pairs of landforms can be found in the desert areas?"
+  },
+  {
+   "correct": "C",
+   "id": "waec-geo-2023-021",
+   "number": 21,
+   "options": {
+    "A": "sial",
+    "B": "stratosphere",
+    "C": "hydrosphere",
+    "D": "atmosphere"
+   },
+   "solution": "Option C: hydrosphere The hydrosphere refers to all the water parts of the earth. It includes oceans, seas, rivers, lakes, underground water, glaciers, and water vapour. The part of the earth’s crust covered by water bodies is therefore called the hydrosphere. Sial refers mainly to the upper continental crust, while the atmosphere and stratosphere are related to air, not water.",
+   "stem": "The part of the earth-crust covered by water bodies is known as the"
+  },
+  {
+   "correct": "B",
+   "id": "waec-geo-2023-022",
+   "note": "RECOVERED 2026-12-11: the missing 50th question, absent from Myschool and DanTops entirely; carried by qandahelp as Q22 at its paper-order position (between the hydrosphere question and the aeroplane question). Verified by arithmetic: 30 degS to 30 degN = 60 deg x 111 km = 6660 km.",
+   "number": 22,
+   "options": {
+    "A": "3330 km",
+    "B": "6660 km",
+    "C": "9000 km",
+    "D": "9770 km"
+   },
+   "solution": "Option B: 6660 km The distance between two places on different latitudes is found using the difference in latitude. Town A is at: [ 30^circ S ] Town B is at: [ 30^circ N ] Since one is in the Southern Hemisphere and the other is in the Northern Hemisphere, we add the latitudes: [ 30^circ + 30^circ = 60^circ ] In Geography, (1^circ) of latitude is approximately: [ 111 km ] So the distance is: [ 60 × 111 = 6660 km ] Therefore, the distance between the two towns is: 6660 km",
+   "stem": "The distance between town A located on latitude 30°S and town B located on latitude 30°N is"
+  },
+  {
+   "correct": "B",
+   "id": "waec-geo-2023-023",
+   "note": "FIXED vs DanTops (A, 26 degC): DanTops' own worked explanation computes 40 - 4 x 6.5 = 14 degC (option C in its order) while its recorded key marks A (26 degC, the temperature drop, not the temperature). qandahelp (B) and Myschool (c, by position) both mark 14 degC.",
+   "number": 23,
+   "options": {
+    "A": "12°C",
+    "B": "14°C",
+    "C": "26°C",
+    "D": "66°C"
+   },
+   "solution": "Option B: 14 degC. Temperature falls with altitude at the normal lapse rate of 6.5 degC per 1000 m. At 4000 m the fall is 4 x 6.5 = 26 degC, so 40 - 26 = 14 degC.",
+   "stem": "What is the temperature around an aeroplane flying at an altitude of 4000 metres if the temperature on the earth surface is 40°C?"
+  },
+  {
+   "correct": "C",
+   "id": "waec-geo-2023-024",
+   "note": "FIXED vs DanTops (C, vulcanicity): DanTops' own worked explanation states a block mountain 'forms through crustal faulting' (option C in qandahelp's order, faulting) while its recorded key marks vulcanicity. qandahelp and Myschool both mark faulting. Duplicate-label note: Myschool/DanTops list the options as A, A, B, C; options recorded here by position, matching qandahelp.",
+   "number": 24,
+   "options": {
+    "A": "differential erosion",
+    "B": "vulcanicity",
+    "C": "faulting",
+    "D": "fissure"
+   },
+   "solution": "Option C: faulting. A block mountain (horst) is an uplifted block of crust bounded by faults; faulting raises the block (or drops the land around it).",
+   "stem": "A block mountain is formed as a result of"
+  },
+  {
+   "correct": "A",
+   "id": "waec-geo-2023-025",
+   "number": 25,
+   "options": {
+    "A": "dormant",
+    "B": "active",
+    "C": "extrusive",
+    "D": "intrusive"
+   },
+   "solution": "Option A: dormant Volcanoes are commonly grouped as active, dormant, or extinct. A dormant volcano is one that has not erupted for a very long time, but it can still erupt again in the future. Think of it like a volcano that is “sleeping,” but not completely dead. So: [ Not erupted for long time + may erupt again = dormant volcano ] Therefore, the correct answer is dormant.",
+   "stem": "Volcanoes that have not erupted for a very long time but may erupt at a future time are termed as"
+  },
+  {
+   "correct": "A",
+   "id": "waec-geo-2023-026",
+   "note": "FIXED vs Myschool/DanTops ('at right angle to the prevailing wind'): barchan dunes migrate downwind, in the same direction as the prevailing wind (qandahelp A).",
+   "number": 26,
+   "options": {
+    "A": "in the same direction as the prevailing winds",
+    "B": "against the prevailing winds",
+    "C": "at right angle to the prevailing wind",
+    "D": "in a circular direction"
+   },
+   "solution": "Option A: in the same direction as the prevailing winds. A barchan is a crescent dune that migrates downwind as sand is blown up its gentle windward slope and avalanches down the steep lee face.",
+   "stem": "Barchan dunes move"
+  },
+  {
+   "correct": "D",
+   "id": "waec-geo-2023-027",
+   "number": 27,
+   "options": {
+    "A": "Metamorphic rock",
+    "B": "Sedimentary rock",
+    "C": "Extrusive rock",
+    "D": "Plutonic rock"
+   },
+   "solution": "Option D: Plutonic rock Rocks formed from cooled magma are called igneous rocks. But there are two main types: Extrusive igneous rocks form when lava cools on the earth’s surface. Plutonic rocks form when magma cools and solidifies inside the earth’s crust. The question says the rock is produced by the solidification of magma within the earth’s crust. That means it is an intrusive igneous rock, also called a plutonic rock. Therefore, the correct answer is plutonic rock.",
+   "stem": "Which of the following rocks is produced by the solidification of magma within the earth crust?"
+  },
+  {
+   "correct": "D",
+   "id": "waec-geo-2023-028",
+   "note": "Stem wording 'longitude' (qandahelp) adopted; Myschool/DanTops wrongly say 'latitude 15oE/60oE'. Answer 10.00 a.m.: 60 - 15 = 45 deg = 3 h east, 7.00 a.m. + 3 h = 10.00 a.m.",
+   "number": 28,
+   "options": {
+    "A": "4.00 p.m.",
+    "B": "4.00 a.m.",
+    "C": "10.00 p.m.",
+    "D": "10.00 a.m."
+   },
+   "solution": "Option D: 10.00 a.m. Correct answer: D: (10.00 a.m.) Town C is at longitude (15^circ E), while Town D is at longitude (60^circ E). First, find the difference in longitude: [ 60^circ E - 15^circ E = 45^circ ] The Earth rotates (15^circ) in (1) hour, so: [ 45^circ ÷ 15^circ = 3 hours ] Town D is farther east than Town C. Places to the east are ahead in time. So we add (3) hours to the time in Town C: [ 7.00 a.m. + 3 hours = 10.00 a.m. ] Therefore, the local time in Town D is (10.00 a.m.).",
+   "stem": "Town C is located on longitude 15°E while Town D is located on longitude 60°E. If the local time in Town C is 7.00 a.m., what will be the local time i"
+  },
+  {
+   "correct": "D",
+   "id": "waec-geo-2023-029",
+   "number": 29,
+   "options": {
+    "A": "hot, temperate and dry zones",
+    "B": "torrid, equatorial and tropical zones",
+    "C": "temperate, frigid and hot zones",
+    "D": "torrid, temperate and frigid zones"
+   },
+   "solution": "Option D: torrid, temperate and frigid zones Under the Greek system of climate classification, the world was divided into three broad temperature zones. These are: [ Torrid zone ] [ Temperate zone ] [ Frigid zone ] The torrid zone is the hot region around the tropics. The temperate zone has moderate temperature. The frigid zone is the cold region around the poles. Therefore, under the Greek system, the world is divided into torrid, temperate and frigid zones.",
+   "stem": "Under the Greek system of climate classification, the world is divided into"
+  },
+  {
+   "correct": "D",
+   "id": "waec-geo-2023-030",
+   "number": 30,
+   "options": {
+    "A": "cloud cover",
+    "B": "pressure",
+    "C": "rainfall",
+    "D": "temperature"
+   },
+   "solution": "Option D: temperature An isotherm is a line drawn on a map to join places with the same temperature. The word can be broken down like this: Iso means *equal* Therm refers to *heat or temperature* So, isotherm means equal temperature.",
+   "stem": "An isotherm is a line drawn on a map joining places of equal"
+  },
+  {
+   "correct": "A",
+   "id": "waec-geo-2023-031",
+   "number": 31,
+   "options": {
+    "A": "Loess",
+    "B": "Rock pedestal",
+    "C": "Deflation hollow",
+    "D": "Yardang"
+   },
+   "solution": "Option A: Loess Loess is a wind-deposited landform. Wind can carry very fine particles like dust and silt. When the wind becomes weak, it drops these materials, forming a deposit called loess. The other options — rock pedestal, deflation hollow, and yardang — are mainly formed by wind erosion, not deposition.",
+   "stem": "Which of the following is a wind deposited landform?"
+  },
+  {
+   "correct": "C",
+   "id": "waec-geo-2023-032",
+   "note": "FIXED vs Myschool (c, levee): rock debris piling at the foot of a hillslope forms screes; a levee is a river-bank feature. qandahelp (C) and DanTops (D, 'screes') agree. Duplicate-label note: Myschool lists the options as A, C, D, E; options recorded here by position, matching qandahelp.",
+   "number": 32,
+   "options": {
+    "A": "creep",
+    "B": "pebbles",
+    "C": "screes",
+    "D": "levee"
+   },
+   "solution": "Option C: screes. Rock debris weathered from a hillslope rolls and slides to the foot of the slope, where it piles up as scree (talus). A levee is a raised bank built by a river beside its channel.",
+   "stem": "When weathering occurs on hillslopes, rock debris usually pile up at the bottom of the hill slope to form"
+  },
+  {
+   "correct": "C",
+   "id": "waec-geo-2023-033",
+   "note": "qandahelp's option set adopted (four distinct options); Myschool/DanTops duplicate 'moderating influence of the sea' in both A and B and lack the 'thicker vegetation on the coast' distractor.",
+   "number": 33,
+   "options": {
+    "A": "higher insolation inland",
+    "B": "higher evaporation inland",
+    "C": "moderating influence of the sea",
+    "D": "thicker vegetation on the coast"
+   },
+   "solution": "Option C: moderating influence of the sea Coastal areas usually have a smaller range of temperature because of the moderating influence of the sea. Water heats up slowly and also cools down slowly. So, areas near the sea do not become extremely hot or extremely cold quickly. But inland areas heat up and cool down faster, so they usually have a wider temperature range.",
+   "stem": "A smaller range of temperature is recorded along the coast than the continental interior on the same latitudes because of the"
+  },
+  {
+   "correct": "D",
+   "id": "waec-geo-2023-034",
+   "number": 34,
+   "options": {
+    "A": "Tropic of Cancer",
+    "B": "Antarctic Circle",
+    "C": "Arctic Circle",
+    "D": "Prime Meridian"
+   },
+   "solution": "Option D: Prime Meridian The Prime Meridian is an important line of longitude. Lines of longitude run from the North Pole to the South Pole and help us measure positions east or west of the Prime Meridian. The Tropic of Cancer, Arctic Circle, and Antarctic Circle are lines of latitude, not longitude.",
+   "stem": "Which of the following is an important line of longitude?"
+  },
+  {
+   "correct": "A",
+   "id": "waec-geo-2023-035",
+   "number": 35,
+   "options": {
+    "A": "Waterfall",
+    "B": "Meander",
+    "C": "Delta",
+    "D": "Levee"
+   },
+   "solution": "Option A: Waterfall A waterfall is commonly associated with the upper course of a river. In the upper course, the river flows over steep slopes and has strong vertical erosion. This can create features such as: waterfalls, rapids, V-shaped valleys, and interlocking spurs. Meanders, deltas, and levées are more common in the middle or lower course of a river.",
+   "stem": "Which of the following features is associated with the upper course of a river?"
+  },
+  {
+   "correct": "D",
+   "id": "waec-geo-2023-036",
+   "number": 36,
+   "options": {
+    "A": "Carbonation",
+    "B": "Hydrolysis",
+    "C": "Oxidation",
+    "D": "Frost action"
+   },
+   "solution": "Option D: Frost action Frost action is not a chemical weathering process. It is a form of physical or mechanical weathering. It happens when water enters cracks in rocks, freezes, expands, and breaks the rock apart. But carbonation, hydrolysis, and oxidation are all chemical weathering processes because they involve chemical changes in rocks.",
+   "stem": "Which of the following is not a process of chemical weathering?"
+  },
+  {
+   "correct": "A",
+   "id": "waec-geo-2023-037",
+   "number": 37,
+   "options": {
+    "A": "Adequate publicity about natural scenery",
+    "B": "Higher dependency ratio of the population",
+    "C": "Specialization in labour force",
+    "D": "Variation in mode of transportation"
+   },
+   "solution": "Option A: Adequate publicity about natural scenery A major boost to tourism is adequate publicity about natural scenery. Tourism grows when people are informed about attractive places such as beaches, waterfalls, mountains, game reserves, and historical sites. Publicity through adverts, media, and travel campaigns helps to attract visitors.",
+   "stem": "Which of the following factors is a major boost to tourism?"
+  },
+  {
+   "correct": "D",
+   "id": "waec-geo-2023-038",
+   "note": "FIXED vs DanTops (A, Cocoa): cocoa, oil palm and rubber are plantation crops; rye is a temperate cereal, not a plantation crop. DanTops' own explanation says so ('Rye (Option D) is ... not a plantation crop') while its recorded key marks A. Myschool marks no answer.",
+   "number": 38,
+   "options": {
+    "A": "Rubber",
+    "B": "Oil palm",
+    "C": "Cocoa",
+    "D": "Rye"
+   },
+   "solution": "Option D: Rye. Cocoa, oil palm and rubber are classic tropical plantation crops grown on large estates; rye is a temperate cereal grown on arable farms, not a plantation crop.",
+   "stem": "Which of the following is not a plantation crop?"
+  },
+  {
+   "correct": "D",
+   "id": "waec-geo-2023-039",
+   "number": 39,
+   "options": {
+    "A": "inter-ethnic war",
+    "B": "Arab slave trade in the north",
+    "C": "tsetse fly infestation",
+    "D": "concentration of industries"
+   },
+   "solution": "Option D: concentration of industries The correct exception is concentration of industries. Sparse population in parts of the Middle Belt of West Africa has historically been linked to factors such as inter-ethnic wars, slave raids, and tsetse fly infestation. But concentration of industries would usually attract people and increase population, not reduce it. So it is the option that does not explain sparse population.",
+   "stem": "The sparse population in the middle belt of West Africa can be traced to all the following except"
+  },
+  {
+   "correct": "B",
+   "id": "waec-geo-2023-040",
+   "note": "FIXED typos in qandahelp options: 'labours' -> 'labour', 'od warehouses' -> 'of warehouses', as in Myschool/DanTops.",
+   "number": 40,
+   "options": {
+    "A": "a large pool of unskilled labour",
+    "B": "large urban market",
+    "C": "numerous banks",
+    "D": "a large number of warehouses"
+   },
+   "solution": "Option B: large urban market The best answer is large urban market. Manufacturing industries need people who can buy their products. Coastal cities and towns in West Africa, such as Lagos, Accra, Abidjan and Dakar, usually have large populations, better transport links and access to ports. Although labour, banks and warehouses may also be found in cities, the main reason from the options is the presence of a large urban market.",
+   "stem": "The main reason for which most manufacturing industries in West Africa are concentrated in cities and towns along the coast is that they have:"
+  },
+  {
+   "correct": "D",
+   "id": "waec-geo-2023-041",
+   "number": 41,
+   "options": {
+    "A": "urban-urban migration.",
+    "B": "rural-rural migration.",
+    "C": "urban-rural migration.",
+    "D": "rural-urban migration."
+   },
+   "solution": "Option D: rural-urban migration. The most common migration in Tropical Africa is rural-urban migration. This means people move from villages and rural areas to towns and cities. They often move because cities are believed to have more: * jobs * schools * hospitals * better roads * business opportunities So the correct answer is rural-urban migration.",
+   "stem": "The most common form of migration experienced in countries of Tropical Africa is"
+  },
+  {
+   "correct": "A",
+   "id": "waec-geo-2023-042",
+   "note": "Option wording 'Western Europe.' (qandahelp/9japastquestions) kept; Myschool/DanTops say 'West Europe'.",
+   "number": 42,
+   "options": {
+    "A": "Western Europe.",
+    "B": "North America.",
+    "C": "South America.",
+    "D": "The Far East."
+   },
+   "solution": "Option A: Western Europe. Great Britain and Germany are countries in Western Europe. West African countries have traded with European countries for a long time, especially because of colonial history and economic links. So, Great Britain and Germany are trading partners from Western Europe.",
+   "stem": "Great Britain and Germany are trading partners of West African countries from"
+  },
+  {
+   "correct": "B",
+   "id": "waec-geo-2023-043",
+   "number": 43,
+   "options": {
+    "A": "Small scale plants",
+    "B": "Capital intensive",
+    "C": "Low turn-over",
+    "D": "Consumer goods production"
+   },
+   "solution": "Option B: Capital intensive Heavy industries are usually capital intensive. This means they require a large amount of money to set up and run. They often need expensive machines, large factories, skilled workers and heavy raw materials. Examples include: * iron and steel industry * shipbuilding * cement production * automobile manufacturing So, the correct feature is capital intensive.",
+   "stem": "Which of the following is a feature of heavy industries?"
+  },
+  {
+   "correct": "C",
+   "id": "waec-geo-2023-044",
+   "number": 44,
+   "options": {
+    "A": "Age",
+    "B": "Site",
+    "C": "Function",
+    "D": "Location"
+   },
+   "solution": "Option C: Function Settlements can be classified as rural or urban mainly by their function. A rural settlement is usually linked with primary activities like: * farming * fishing * lumbering * mining An urban settlement is usually linked with secondary and tertiary activities like: * manufacturing * trade * banking * education * administration So the correct answer is function.",
+   "stem": "Which of the following criteria is used to classify settlements into rural or urban?"
+  },
+  {
+   "correct": "B",
+   "id": "waec-geo-2023-045",
+   "number": 45,
+   "options": {
+    "A": "200 persons per km²",
+    "B": "280 persons per km²",
+    "C": "350 persons per km²",
+    "D": "500 persons per km²"
+   },
+   "solution": "Option B: 280 persons per km² Population density means the number of people living in a unit area. Formula: [ Population density = (Total population/Total land area) ] Given: [ Population = 140,000,000 ] [ Land area = 500,000 km^2 ] So: [ Population density = (140,000,000/500,000) ] Cancel the zeros: [ = 280 ] Therefore, the population density is: [ 280 persons per km^2 ] So the correct answer is B.",
+   "stem": "What is the population density of a country with a total population of 140,000,000 and a total land area of 500,000 km²?"
+  },
+  {
+   "correct": "D",
+   "id": "waec-geo-2023-046",
+   "number": 46,
+   "options": {
+    "A": "Difficult terrain",
+    "B": "Inadequate capital",
+    "C": "Poor planning",
+    "D": "Climatic variation"
+   },
+   "solution": "Option D: Climatic variation The question asks for what is not a problem facing transportation development in Tropical Africa. Common problems include: * difficult terrain, such as mountains, forests and swamps * inadequate capital to build roads, railways and bridges * poor planning and poor maintenance But climatic variation is not usually listed as a major direct problem of transport development in Tropical Africa. So the correct answer is climatic variation.",
+   "stem": "Which of the following is not a problem facing transportation development in Tropical Africa?"
+  },
+  {
+   "correct": "A",
+   "id": "waec-geo-2023-047",
+   "number": 47,
+   "options": {
+    "A": "primary, secondary and tertiary.",
+    "B": "fishing, mining and food processing.",
+    "C": "primary, secondary and manufacturing.",
+    "D": "mining, furniture making and cocoa processing."
+   },
+   "solution": "Option A: primary, secondary and tertiary. Industries are broadly classified into primary, secondary and tertiary industries. Primary industries deal with extracting raw materials, such as farming, fishing and mining. Secondary industries process raw materials into finished goods, such as food processing and textile production. Tertiary industries provide services, such as banking, transport, teaching and trading. So the correct classification is primary, secondary and tertiary.",
+   "stem": "Industries are broadly classified into"
+  },
+  {
+   "correct": "D",
+   "id": "waec-geo-2023-048",
+   "number": 48,
+   "options": {
+    "A": "there are absence of waterfalls on rivers.",
+    "B": "skilled labour is scarce.",
+    "C": "there is scanty rainfall.",
+    "D": "there is an increasing demand for power."
+   },
+   "solution": "Option D: there is an increasing demand for power. More hydroelectric power projects should be constructed because there is an increasing demand for power. As population, industries and cities grow in Tropical Africa, more electricity is needed for: * homes * factories * schools * hospitals * businesses Hydroelectric power is useful where rivers, waterfalls and dams can be developed. So the correct answer is there is an increasing demand for power.",
+   "stem": "More Hydroelectric Power projects should be constructed in Tropical Africa because"
+  },
+  {
+   "correct": "B",
+   "id": "waec-geo-2023-049",
+   "number": 49,
+   "options": {
+    "A": "international trade.",
+    "B": "internal trade.",
+    "C": "barter trade.",
+    "D": "foreign trade."
+   },
+   "solution": "Option B: internal trade. Buying and selling of goods and services within a country is called internal trade. For example, if goods are bought and sold between Lagos and Abuja, or between Accra and Kumasi, that is internal trade. International or foreign trade involves buying and selling between different countries. So the correct answer is internal trade.",
+   "stem": "Buying and selling of goods and services within a country is termed as"
+  },
+  {
+   "correct": "C",
+   "id": "waec-geo-2023-050",
+   "note": "Stem wording '... rural settlement is' (Myschool/DanTops) adopted; qandahelp's stem drops the trailing 'is'.",
+   "number": 50,
+   "options": {
+    "A": "industrial.",
+    "B": "administrative.",
+    "C": "agricultural.",
+    "D": "commercial."
+   },
+   "solution": "Option C: agricultural. The major function of a rural settlement is agricultural. Rural settlements are usually villages or small communities where most people are involved in primary activities, especially: * farming * fishing * lumbering * animal rearing On the other hand, industrial, administrative, and commercial functions are more common in urban settlements like towns and cities. So, the correct answer is agricultural.",
+   "stem": "A major function performed by rural settlement is"
+  }
+ ],
+ "source": "https://www.qandahelp.com/waec-ssce-internal/geography/2023 — verified and adopted 2026-12-11",
+ "subject": "Geography",
+ "subjectSlug": "geography",
+ "totalQuestions": 50,
+ "type": "objective",
+ "year": 2023
+}

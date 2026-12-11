@@ -1,0 +1,825 @@
+{
+ "paper": "WAEC Commerce 2017 Objective",
+ "subject": "Commerce",
+ "subjectSlug": "commerce",
+ "year": 2017,
+ "type": "objective",
+ "diet": "single-paper-per-year (one paper per year; May/June and GCE not split)",
+ "source": "myschool.ng/classroom/commerce (Myschool Q1723-Q1772, 50 Qs) + examoga.com/waec/commerce?year=2017 (50 objective + 15 theory) + 9japastquestions.com/questions/waec/commerce/2017-objective (50 Qs) + qandahelp.com/waec-ssce-internal/commerce/2017 (50 Qs + 8 detail pages) + dantopsacademy.com.ng/questions/waec/commerce/2017 (Q1-Q50 + theory) — collected free with no account, verified and fixed 2026-12-11",
+ "collected": "2026-12-11",
+ "collectedBy": "Myschool + examoga + 9japastquestions + qandahelp + DanTops Academy (no account, free)",
+ "totalQuestions": 50,
+ "collectedSoFar": 50,
+ "optionsObserved": 4,
+ "purpose": "bank",
+ "note": "NO second-set conflict for 2017 (unlike Commerce 2018 and 2019): Myschool, examoga, 9japastquestions, qandahelp and DanTops all carry the SAME 50 stems in the same order (Q1 'Commercial activities received a great boost...' ... Q50 'Balance of payment deficits...'), so the adopted set is a single May/June set and nothing was left unmerged. Fixes: Q13 (9JP key D wrong - the working gives D6,000, C), Q25 (correct C -> D, proforma invoice - DanTops' own explanation and qandahelp's explanation prove D against both lineages' recorded keys), Q27 (Myschool marked no correct option - adopted A, actuary), Q41 (correct C -> A, publicity - qandahelp's explanation proves A, 9JP marks A), Q2 flagged (police direct vs indirect service - see flag). Option order follows the Myschool/examoga/DanTops transcription where it differs from 9JP/qandahelp (Q9 insufficient funds at B, Q33 a contract at B, Q47 privatization at B). Q13-Q15 share the Adama data block (opening stock D5,000, purchases D30,000, closing stock D7,000, sales D55,000), carried in Q13's stem from 9JP and qandahelp's intro - Myschool/examoga/DanTops carry the bare stems with no data. Q2 carries a fifth option (E, 'specialized service') from Myschool and examoga - kept, not invented; all other questions have the four verified options and no E option is invented anywhere. No figures: no diagram in any source (Myschool cross-check records 0 diagrams; no image in any question body on 9JP, examoga or qandahelp; DanTops pages carry no figure). Theory questions (16) excluded; examoga lists 15 theory questions for this paper.",
+ "questions": [
+  {
+   "id": "waec-com-2017-001",
+   "number": 1,
+   "stem": "Commercial activities received a great boost in West Africa due to contact with",
+   "options": {
+    "A": "Asians",
+    "B": "Europeans",
+    "C": "Americans",
+    "D": "Africans"
+   },
+   "correct": "B",
+   "solution": "Contact with Europeans - through trade and later colonisation - gave commercial activities in West Africa a great boost.",
+   "note": "FIXED 2026-12-11: stem typos 'recieved' -> 'received', 'west A frica' -> 'West Africa' (9JP/qandahelp wording). Correct answer unchanged (B)."
+  },
+  {
+   "id": "waec-com-2017-002",
+   "number": 2,
+   "stem": "The job of the police in keeping law and order in the society is a",
+   "options": {
+    "A": "a commercial service",
+    "B": "an indirect service",
+    "C": "a direct service",
+    "D": "a self-service",
+    "E": "specialized service"
+   },
+   "correct": "B",
+   "solution": "The police are paid by the government from public tax, not directly by the consumers of the service, so the work is classed as an indirect service - it supports society and commerce without being consumed directly.",
+   "note": "FLAGGED 2026-12-11: KEY DISPUTE - Myschool, examoga, 9JP and DanTops all mark B (indirect service) and DanTops' explanation defines indirect services as government-paid services not consumed directly; qandahelp marks C (direct service) with the explanation that police benefit society directly, and the O-Level Commerce study guide lists policemen among direct services. Majority key B kept, but the classification is genuinely disputed between two textbook traditions, so the question is excluded from the served set. Stem fixed ('polic' -> 'police', 'is?' -> 'is a', 9JP wording). The fifth option (E, 'specialized service') is carried by Myschool and examoga only - kept, not invented.",
+   "flag": "KEY_DISPUTE: police direct vs indirect service - Myschool/examoga/9JP/DanTops mark B (indirect service); qandahelp marks C (direct service) and the O-Level Commerce guide lists policemen among direct services, while DanTops' own class notes classify the Nigerian Police as indirect (paid by government from tax). Majority key B kept; excluded from the served set."
+  },
+  {
+   "id": "waec-com-2017-003",
+   "number": 3,
+   "stem": "A business which becomes insolvent may result in",
+   "options": {
+    "A": "continuity",
+    "B": "expansion",
+    "C": "liquidation",
+    "D": "re-incorporation"
+   },
+   "correct": "C",
+   "solution": "When a business becomes insolvent it may be liquidated - wound up by a liquidator on the order of the court."
+  },
+  {
+   "id": "waec-com-2017-004",
+   "number": 4,
+   "stem": "Which of the following activities does not belong to the extractive occupation?",
+   "options": {
+    "A": "Quarrying",
+    "B": "Carving",
+    "C": "Mining",
+    "D": "Agriculture"
+   },
+   "correct": "B",
+   "solution": "Carving shapes material into a product, so it is manufacturing, not extraction from nature like quarrying, mining and agriculture.",
+   "note": "FIXED 2026-12-11: stem 'which of the follwing does not belong to the extractive occupation?' -> 'Which of the following activities does not belong to the extractive occupation?' (9JP/qandahelp wording). Correct answer unchanged (B)."
+  },
+  {
+   "id": "waec-com-2017-005",
+   "number": 5,
+   "stem": "The major division of commerce are",
+   "options": {
+    "A": "import, export and transportation",
+    "B": "trade, communication and warehouse",
+    "C": "import, trade and production",
+    "D": "trade and auxiliaries to trade"
+   },
+   "correct": "D",
+   "solution": "Commerce is divided into trade and aids (auxiliaries) to trade."
+  },
+  {
+   "id": "waec-com-2017-006",
+   "number": 6,
+   "stem": "A memorandum of association is a document",
+   "options": {
+    "A": "defining a company's relationship with the public",
+    "B": "inviting the public to buy a company's shares",
+    "C": "governing the affairs of the partnership",
+    "D": "regulating a company's internal affairs"
+   },
+   "correct": "A",
+   "solution": "The memorandum of association defines the company's relationship with the outside public; the articles of association regulate its internal affairs."
+  },
+  {
+   "id": "waec-com-2017-007",
+   "number": 7,
+   "stem": "The main purpose of branding is to",
+   "options": {
+    "A": "increase the quantity of goods demanded",
+    "B": "increase the selling price of goods",
+    "C": "differentiate goods from other similar goods",
+    "D": "enhance turnover of goods"
+   },
+   "correct": "C",
+   "solution": "Branding differentiates a firm's goods from other similar goods in the market."
+  },
+  {
+   "id": "waec-com-2017-008",
+   "number": 8,
+   "stem": "The facility which is not provided by the port authority is",
+   "options": {
+    "A": "berth",
+    "B": "warehouse",
+    "C": "tarmac",
+    "D": "cranes"
+   },
+   "correct": "C",
+   "solution": "A port authority provides berths, warehouses and cranes; a tarmac is an airport facility.",
+   "note": "FIXED 2026-12-11: stem 'The facility which is not provide by the port authority is?' -> 'The facility which is not provided by the port authority is' (9JP wording). Correct answer unchanged (C)."
+  },
+  {
+   "id": "waec-com-2017-009",
+   "number": 9,
+   "stem": "A cheque could be dishonoured as a result of",
+   "options": {
+    "A": "same amount in words and figures",
+    "B": "insufficient funds",
+    "C": "general crossing",
+    "D": "regular signature"
+   },
+   "correct": "B",
+   "solution": "A cheque is dishonoured when the drawer's account does not hold enough money to cover it - insufficient funds.",
+   "note": "FIXED 2026-12-11: option order follows Myschool/examoga/DanTops (insufficient funds at B); 9JP/qandahelp put it at A. Option wording 'insufficient fund' -> 'insufficient funds', 'same amount in words and figure' -> 'same amount in words and figures' (9JP/qandahelp). Correct answer unchanged (insufficient funds)."
+  },
+  {
+   "id": "waec-com-2017-010",
+   "number": 10,
+   "stem": "When a company sells shares to existing shareholders at preferential rates, this is",
+   "options": {
+    "A": "rights issue",
+    "B": "bonus issue",
+    "C": "private placing",
+    "D": "issue by introduction"
+   },
+   "correct": "A",
+   "solution": "Shares offered first to existing shareholders at a preferential rate are a rights issue.",
+   "note": "FIXED 2026-12-11: option A 'a right issue' (Myschool/examoga/DanTops) -> 'rights issue' (qandahelp wording, the standard term). Stem capitalised, 'preferential rate' -> 'preferential rates' (9JP/qandahelp). Correct answer unchanged (A)."
+  },
+  {
+   "id": "waec-com-2017-011",
+   "number": 11,
+   "stem": "The conversion of raw materials into finished goods is performed by",
+   "options": {
+    "A": "extractive industry",
+    "B": "service occupation",
+    "C": "commercial occupation",
+    "D": "the manufacturing industry"
+   },
+   "correct": "D",
+   "solution": "Converting raw materials into finished goods is manufacturing; extraction only takes raw materials from nature."
+  },
+  {
+   "id": "waec-com-2017-012",
+   "number": 12,
+   "stem": "Which of the following is not a factor of production?",
+   "options": {
+    "A": "Capital",
+    "B": "Labour",
+    "C": "Exchange",
+    "D": "Entrepreneurship"
+   },
+   "correct": "C",
+   "solution": "The factors of production are land, labour, capital and entrepreneurship; exchange is not one of them.",
+   "note": "FIXED 2026-12-11: stem 'which of the following is not a factor of production' -> 'Which of the following is not a factor of production?' (qandahelp wording). Correct answer unchanged (C)."
+  },
+  {
+   "id": "waec-com-2017-013",
+   "number": 13,
+   "stem": "Use the following information to answer questions 13 - 15. Adama's opening stock is D5,000. He purchased goods worth D30,000. His closing stock was D7,000 and sales D55,000. What is the average stock?",
+   "options": {
+    "A": "D12,000",
+    "B": "D7,000",
+    "C": "D6,000",
+    "D": "D5,000"
+   },
+   "correct": "C",
+   "solution": "Average stock = (opening stock + closing stock) / 2 = (D5,000 + D7,000) / 2 = D6,000.",
+   "note": "FIXED 2026-12-11: correct D -> C. 9JP marks D (D5,000) but its own explanation computes (5,000+7,000)/2 = 6,000; qandahelp's explanation also computes D6,000, and Myschool, examoga and DanTops all mark C. Shared-stimulus intro ('Use the following information to answer questions 13 - 15...') added from 9JP's stem and qandahelp's intro - Myschool/examoga/DanTops carry the bare stem with no data, which is unanswerable without it."
+  },
+  {
+   "id": "waec-com-2017-014",
+   "number": 14,
+   "stem": "What is the cost of goods sold? (using the data in Q13)",
+   "options": {
+    "A": "D55,000",
+    "B": "D42,000",
+    "C": "D32,000",
+    "D": "D28,000"
+   },
+   "correct": "D",
+   "solution": "Cost of goods sold = opening stock + purchases - closing stock = D5,000 + D30,000 - D7,000 = D28,000.",
+   "note": "FIXED 2026-12-11: stem 'What is the cost of goods sold' -> 'What is the cost of goods sold? (using the data in Q13)' (9JP wording, pointing at the Q13 data block). Option A 'D55000' -> 'D55,000'. Correct answer unchanged (D)."
+  },
+  {
+   "id": "waec-com-2017-015",
+   "number": 15,
+   "stem": "What is the rate of stock turnover? (using the data in Q13)",
+   "options": {
+    "A": "11 times",
+    "B": "6 times",
+    "C": "4.7 times",
+    "D": "4 times"
+   },
+   "correct": "C",
+   "solution": "Rate of stock turnover = cost of goods sold / average stock = D28,000 / D6,000 = 4.67, about 4.7 times.",
+   "note": "FIXED 2026-12-11: stem 'What is the rate of stock turnover.' -> 'What is the rate of stock turnover? (using the data in Q13)' (9JP wording, pointing at the Q13 data block). Correct answer unchanged (C)."
+  },
+  {
+   "id": "waec-com-2017-016",
+   "number": 16,
+   "stem": "Which of the following is a source of short-term capital?",
+   "options": {
+    "A": "trade credit",
+    "B": "shares",
+    "C": "leasing",
+    "D": "debenture"
+   },
+   "correct": "A",
+   "solution": "Trade credit is a short-term source of capital; shares, leasing and debentures are long-term.",
+   "note": "FIXED 2026-12-11: stem 'which of the following is a source of short term capital.' -> 'Which of the following is a source of short-term capital?' (9JP wording). Correct answer unchanged (A)."
+  },
+  {
+   "id": "waec-com-2017-017",
+   "number": 17,
+   "stem": "The most suitable channel for the sale of an aircraft is",
+   "options": {
+    "A": "manufacturer-wholesaler-retailer-consumer",
+    "B": "manufacturer-wholesaler-consumer",
+    "C": "manufacturer-retailer-consumer",
+    "D": "manufacturer-consumer"
+   },
+   "correct": "D",
+   "solution": "An aircraft is a high-value, specialised product sold directly by the manufacturer to the buyer - the shortest channel.",
+   "note": "FIXED 2026-12-11: option B typo 'manufacture-wholesaler-consumer' -> 'manufacturer-wholesaler-consumer'. Correct answer unchanged (D)."
+  },
+  {
+   "id": "waec-com-2017-018",
+   "number": 18,
+   "stem": "The duty payable on goods produced locally is",
+   "options": {
+    "A": "export duty",
+    "B": "excise duty",
+    "C": "import duty",
+    "D": "advalorem duty"
+   },
+   "correct": "B",
+   "solution": "Excise duty is the duty levied on goods produced locally; import duty is on goods brought in and export duty on goods sent out.",
+   "note": "FIXED 2026-12-11: stem 'The duty payable on goods produced locally iis' -> '... is'. Correct answer unchanged (B)."
+  },
+  {
+   "id": "waec-com-2017-019",
+   "number": 19,
+   "stem": "An overdraft is granted to holders of",
+   "options": {
+    "A": "savings accounts",
+    "B": "loan accounts",
+    "C": "deposit accounts",
+    "D": "current accounts"
+   },
+   "correct": "D",
+   "solution": "An overdraft - withdrawing more than the balance - is a facility on a current account."
+  },
+  {
+   "id": "waec-com-2017-020",
+   "number": 20,
+   "stem": "The amount of capital used in the day-to-day running of a company is",
+   "options": {
+    "A": "working capital",
+    "B": "capital employed",
+    "C": "share capital",
+    "D": "fixed capital"
+   },
+   "correct": "A",
+   "solution": "Working capital is the capital used in the day-to-day running of a company; fixed capital is tied up in assets.",
+   "note": "FIXED 2026-12-11: option B typo 'capital emplyed' -> 'capital employed'. Correct answer unchanged (A)."
+  },
+  {
+   "id": "waec-com-2017-021",
+   "number": 21,
+   "stem": "An example of an invisible item of trade is",
+   "options": {
+    "A": "oil",
+    "B": "shipping",
+    "C": "machinery",
+    "D": "textile"
+   },
+   "correct": "B",
+   "solution": "Invisible trade covers services with no physical exchange - shipping is one; oil, machinery and textiles are visible goods.",
+   "note": "FIXED 2026-12-11: stem capitalised ('an example...' -> 'An example...'). Correct answer unchanged (B)."
+  },
+  {
+   "id": "waec-com-2017-022",
+   "number": 22,
+   "stem": "In a hire purchase agreement, the buyer is the",
+   "options": {
+    "A": "agent",
+    "B": "hirer",
+    "C": "lessee",
+    "D": "lessor"
+   },
+   "correct": "B",
+   "solution": "In a hire purchase agreement the buyer is the hirer; the seller keeps ownership until the instalments are complete.",
+   "note": "FIXED 2026-12-11: option C typo 'lesse' -> 'lessee'. Correct answer unchanged (B)."
+  },
+  {
+   "id": "waec-com-2017-023",
+   "number": 23,
+   "stem": "Which of the following terms is not used in price quotation for goods?",
+   "options": {
+    "A": "E. & O.E",
+    "B": "C.I.F",
+    "C": "EX works",
+    "D": "F.A.S"
+   },
+   "correct": "A",
+   "solution": "C.I.F, EX works and F.A.S are price quotation terms; E. & O.E (errors and omissions excepted) is a note on invoices, not a quotation term.",
+   "note": "FIXED 2026-12-11: stem 'which of the following terms is not used in price qoutation for goods' -> 'Which of the following terms is not used in price quotation for goods?' (9JP wording). Option C capitalisation 'EX works' per 9JP. Correct answer unchanged (A)."
+  },
+  {
+   "id": "waec-com-2017-024",
+   "number": 24,
+   "stem": "Mr. Ojo paid Noak the sum of N3,000 for a piece of land without signing a deed of sale. The element of contract which is lacking in the transaction is",
+   "options": {
+    "A": "valuable consideration",
+    "B": "formality",
+    "C": "offer and acceptance",
+    "D": "capacity"
+   },
+   "correct": "B",
+   "solution": "A contract for the sale of land must be in writing (a deed); without it the formality element of the contract is lacking.",
+   "note": "FIXED 2026-12-11: stem typos 'Mr ojo' -> 'Mr. Ojo', 'lement' -> 'element', and 9JP's '#' for naira normalised to 'N' (N3,000) per the standing convention. Correct answer unchanged (B)."
+  },
+  {
+   "id": "waec-com-2017-025",
+   "number": 25,
+   "stem": "Which of the following documents is used in home trade only?",
+   "options": {
+    "A": "bill of lading",
+    "B": "airway bill",
+    "C": "certificate of origin",
+    "D": "proforma invoice"
+   },
+   "correct": "D",
+   "solution": "Bills of lading, airway bills and certificates of origin are all foreign-trade documents; the proforma invoice is the quotation/advance invoice used in home trade.",
+   "note": "FIXED 2026-12-11: correct C -> D. Myschool, examoga and DanTops record C (certificate of origin) and 9JP records A (bill of lading), but DanTops' OWN explanation states that bills of lading, airway bills and certificates of origin are foreign/international shipping documents while the proforma invoice is the home-trade document, and qandahelp's explanation says the same - the proforma invoice is the document associated with home trade. The recorded keys are wrong on both lineages."
+  },
+  {
+   "id": "waec-com-2017-026",
+   "number": 26,
+   "stem": "The central bank carries out its monetary policy through",
+   "options": {
+    "A": "discounting bills",
+    "B": "credit ceiling",
+    "C": "replacement of worn out notes",
+    "D": "bank rates"
+   },
+   "correct": "D",
+   "solution": "The central bank carries out monetary policy through instruments including the bank rate - the rate at which it lends to commercial banks.",
+   "note": "FIXED 2026-12-11: stem capitalised; option B typo 'credit ceilling' -> 'credit ceiling'. Correct answer unchanged (D)."
+  },
+  {
+   "id": "waec-com-2017-027",
+   "number": 27,
+   "stem": "The expert responsible for the calculation of probability of risk in insurance is",
+   "options": {
+    "A": "an actuary",
+    "B": "an underwriter",
+    "C": "a broker",
+    "D": "a solicitor"
+   },
+   "correct": "A",
+   "solution": "An actuary is the insurance expert who calculates the probability of risk; an underwriter accepts the risk and a broker arranges the cover.",
+   "note": "FIXED 2026-12-11: Myschool marks NO correct option for this question ('?') - adopted A (actuary) per examoga, 9JP and DanTops, all of which mark A, and the definition. Stem typos 'reponsible' -> 'responsible', 'prabability' -> 'probability'."
+  },
+  {
+   "id": "waec-com-2017-028",
+   "number": 28,
+   "stem": "A disadvantage of rail transport is that",
+   "options": {
+    "A": "it carries bulky goods only",
+    "B": "the cost of carriage is high",
+    "C": "it is not flexible",
+    "D": "it travels on schedule"
+   },
+   "correct": "C",
+   "solution": "Rail transport is not flexible - it runs on fixed routes and fixed timetables."
+  },
+  {
+   "id": "waec-com-2017-029",
+   "number": 29,
+   "stem": "The advertising medium that makes only audio impression is",
+   "options": {
+    "A": "cinema",
+    "B": "radio",
+    "C": "television",
+    "D": "hoardings"
+   },
+   "correct": "B",
+   "solution": "Radio relies solely on sound, with no visual element; cinema and television add pictures and hoardings are visual only.",
+   "note": "FIXED 2026-12-11: stem capitalised ('the advertising medium...' -> 'The advertising medium...'). Correct answer unchanged (B)."
+  },
+  {
+   "id": "waec-com-2017-030",
+   "number": 30,
+   "stem": "A speculator in the stock exchange market who sells securities in anticipation of a fall in their prices is a",
+   "options": {
+    "A": "broker",
+    "B": "bull",
+    "C": "bear",
+    "D": "stag"
+   },
+   "correct": "C",
+   "solution": "A bear sells securities in anticipation of a fall in prices; a bull buys in anticipation of a rise.",
+   "note": "FIXED 2026-12-11: stem completed '...in anticipation of a fall in their prices' -> '...in anticipation of a fall in their prices is a' (9JP wording). Correct answer unchanged (C)."
+  },
+  {
+   "id": "waec-com-2017-031",
+   "number": 31,
+   "stem": "Which of the following activities aims at increasing sales?",
+   "options": {
+    "A": "insurance",
+    "B": "banking",
+    "C": "warehousing",
+    "D": "advertising"
+   },
+   "correct": "D",
+   "solution": "Advertising aims at increasing sales by informing, educating and persuading potential customers to buy.",
+   "note": "FIXED 2026-12-11: stem 'which of the following activities is aimed at closing sales.' -> 'Which of the following activities aims at increasing sales?' (9JP/qandahelp wording, echoed by both explanations). Correct answer unchanged (D, advertising)."
+  },
+  {
+   "id": "waec-com-2017-032",
+   "number": 32,
+   "stem": "A machine supplied by a post office to an organisation to imprint stamps on their letters is a",
+   "options": {
+    "A": "vending machine",
+    "B": "shredding machine",
+    "C": "automated teller machine",
+    "D": "franking machine"
+   },
+   "correct": "D",
+   "solution": "A franking machine is supplied by the post office to imprint stamps on an organisation's letters.",
+   "note": "FIXED 2026-12-11: stem 'a machine supplied by a post office to an organisation to imprints stamps on their letters is?' -> 'A machine supplied by a post office to an organisation to imprint stamps on their letters is a' (9JP wording); option A typo 'vending machin' -> 'vending machine'. Correct answer unchanged (D)."
+  },
+  {
+   "id": "waec-com-2017-033",
+   "number": 33,
+   "stem": "An agreement between two parties which can be enforced is a",
+   "options": {
+    "A": "a warranty",
+    "B": "a contract",
+    "C": "an offer",
+    "D": "a consideration"
+   },
+   "correct": "B",
+   "solution": "A contract is an agreement between two or more parties that is recognised and enforceable by law; an offer is only a proposal and consideration is the value exchanged.",
+   "note": "FIXED 2026-12-11: option order follows Myschool's positional recording (a contract at B); 9JP/qandahelp put it at D. examoga's and DanTops' renders DROP the 'a contract' option entirely (their duplicate-label artifact) and record A (a warranty) while their own explanations define a contract - corrupt renders, not evidence. Stem 'between two people' -> 'between two parties' (9JP/qandahelp). Correct answer is 'a contract' on every source."
+  },
+  {
+   "id": "waec-com-2017-034",
+   "number": 34,
+   "stem": "The marketing mix element which ensures that goods are available where and when needed is",
+   "options": {
+    "A": "place",
+    "B": "price",
+    "C": "product",
+    "D": "promotion"
+   },
+   "correct": "A",
+   "solution": "Place - the distribution element of the marketing mix - ensures goods are available where and when they are needed.",
+   "note": "FIXED 2026-12-11: stem capitalised. Correct answer unchanged (A)."
+  },
+  {
+   "id": "waec-com-2017-035",
+   "number": 35,
+   "stem": "An example of a computer's output device is a",
+   "options": {
+    "A": "keyboard",
+    "B": "mouse",
+    "C": "monitor",
+    "D": "scanner"
+   },
+   "correct": "C",
+   "solution": "A monitor is an output device; the keyboard, mouse and scanner are input devices.",
+   "note": "FIXED 2026-12-11: stem 'an example of a computer output device is a?' -> 'An example of a computer's output device is a' (9JP wording). Correct answer unchanged (C)."
+  },
+  {
+   "id": "waec-com-2017-036",
+   "number": 36,
+   "stem": "Ocean liners are vessels that",
+   "options": {
+    "A": "sail at scheduled times on fixed routes",
+    "B": "sail any time to any place where there is cargo",
+    "C": "carry only cargo",
+    "D": "carry only liquid"
+   },
+   "correct": "A",
+   "solution": "Ocean liners sail to a timetable on fixed routes; tramps sail any time to any place where cargo offers.",
+   "note": "FIXED 2026-12-11: option A 'sail at schedule time on fixed routes' -> 'sail at scheduled times on fixed routes' and option B 'sail anytime to anyplace where there is cargo' -> 'sail any time to any place where there is cargo' (9JP/qandahelp wording). Myschool's duplicate-label note (a, a, c, d) and the examoga/DanTops renders dropping option B are artifacts - all four option texts are verified across sources. Correct answer unchanged (A)."
+  },
+  {
+   "id": "waec-com-2017-037",
+   "number": 37,
+   "stem": "The process of placing the right people in the right position in an organisation is",
+   "options": {
+    "A": "planning",
+    "B": "motivating",
+    "C": "staffing",
+    "D": "directing"
+   },
+   "correct": "C",
+   "solution": "Placing the right people in the right positions is staffing.",
+   "note": "FIXED 2026-12-11: stem capitalised. Correct answer unchanged (C)."
+  },
+  {
+   "id": "waec-com-2017-038",
+   "number": 38,
+   "stem": "The right of an unpaid seller does not include",
+   "options": {
+    "A": "declaring the buyer bankrupt",
+    "B": "retaining the possession of the goods",
+    "C": "stopping the goods while in transit",
+    "D": "reselling the goods"
+   },
+   "correct": "A",
+   "solution": "An unpaid seller may retain possession, stop the goods in transit and resell them, but declaring the buyer bankrupt is not one of his rights.",
+   "note": "FIXED 2026-12-11: stem 'The right of an unpaid seller doesnt include?' -> 'The right of an unpaid seller does not include'. Correct answer unchanged (A)."
+  },
+  {
+   "id": "waec-com-2017-039",
+   "number": 39,
+   "stem": "The coming together of people who engage in trade and industry in a particular area is",
+   "options": {
+    "A": "an employers association",
+    "B": "a trade association",
+    "C": "a chamber of commerce",
+    "D": "a trade union"
+   },
+   "correct": "C",
+   "solution": "People engaged in trade and industry in an area come together as a chamber of commerce.",
+   "note": "FIXED 2026-12-11: stem capitalised. Correct answer unchanged (C)."
+  },
+  {
+   "id": "waec-com-2017-040",
+   "number": 40,
+   "stem": "The term which enjoins a buyer to examine goods thoroughly before making payment is",
+   "options": {
+    "A": "uberimae fidei",
+    "B": "caveat venditor",
+    "C": "consumer sovereignty",
+    "D": "caveat emptor"
+   },
+   "correct": "D",
+   "solution": "Caveat emptor - 'let the buyer beware' - enjoins the buyer to examine goods thoroughly before paying.",
+   "note": "FIXED 2026-12-11: stem capitalised. Option A kept as 'uberimae fidei' exactly as all five sources carry it (the classical spelling is 'uberrimae fidei'). Correct answer unchanged (D)."
+  },
+  {
+   "id": "waec-com-2017-041",
+   "number": 41,
+   "stem": "Which of the following is not a tool for sales promotion?",
+   "options": {
+    "A": "publicity",
+    "B": "exhibition",
+    "C": "competition",
+    "D": "free samples"
+   },
+   "correct": "A",
+   "solution": "Sales-promotion tools are short-term methods to encourage quick buying - free samples, competitions and exhibitions. Publicity is public-relations awareness through media coverage, not a sales-promotion tool.",
+   "note": "FIXED 2026-12-11: correct C -> A. Myschool, examoga and DanTops record C (competition), but competitions ARE sales-promotion tools, and qandahelp's explanation proves publicity is the answer (publicity is part of public relations, not a direct sales-promotion tool); 9JP also marks A. DanTops' explanation for this question (buy-back allowances) does not support C. Stem 'which of the following is not a tool for sale' -> 'Which of the following is not a tool for sales promotion?' (9JP wording)."
+  },
+  {
+   "id": "waec-com-2017-042",
+   "number": 42,
+   "stem": "The organisation of local and international trade fairs is the responsibility of",
+   "options": {
+    "A": "trade associations",
+    "B": "labour unions",
+    "C": "chamber of commerce",
+    "D": "custom and excise authorities"
+   },
+   "correct": "C",
+   "solution": "Chambers of commerce organise local and international trade fairs.",
+   "note": "FIXED 2026-12-11: stem 'The organisation of local and international trade fairs is the responsibilty of' -> '... is the responsibility of'; option A typo 'trade aasociations' -> 'trade associations'. Correct answer unchanged (C)."
+  },
+  {
+   "id": "waec-com-2017-043",
+   "number": 43,
+   "stem": "Under the principle of subrogation, the insurer has the right to",
+   "options": {
+    "A": "abrogate the contract",
+    "B": "re-insure the property",
+    "C": "take over any legal rights of the insured",
+    "D": "take over all the liabilities of the insured"
+   },
+   "correct": "C",
+   "solution": "Under subrogation, after paying a claim the insurer steps into the insured's legal rights against a third party.",
+   "note": "FIXED 2026-12-11: stem capitalised. Correct answer unchanged (C)."
+  },
+  {
+   "id": "waec-com-2017-044",
+   "number": 44,
+   "stem": "The law that protects a musician's work from piracy is",
+   "options": {
+    "A": "usury law",
+    "B": "copyright law",
+    "C": "trademark",
+    "D": "hire purchase"
+   },
+   "correct": "B",
+   "solution": "Copyright law protects a creator's work - including a musician's - from piracy.",
+   "note": "FIXED 2026-12-11: stem capitalised. Correct answer unchanged (B)."
+  },
+  {
+   "id": "waec-com-2017-045",
+   "number": 45,
+   "stem": "Which of the following countries is a member of the Lake Chad Basin Commission?",
+   "options": {
+    "A": "The Gambia",
+    "B": "Cameroon",
+    "C": "Ghana",
+    "D": "Guinea"
+   },
+   "correct": "B",
+   "solution": "Cameroon is a member of the Lake Chad Basin Commission.",
+   "note": "FIXED 2026-12-11: stem 'which of the following countries is a member of the lake chad basin commission' -> 'Which of the following countries is a member of the Lake Chad Basin Commission?'. Correct answer unchanged (B)."
+  },
+  {
+   "id": "waec-com-2017-046",
+   "number": 46,
+   "stem": "Which of the following is a type of marine insurance?",
+   "options": {
+    "A": "endowment",
+    "B": "hull",
+    "C": "fidelity",
+    "D": "accident"
+   },
+   "correct": "B",
+   "solution": "Hull insurance covers loss of a vessel's hull - a marine policy; endowment is life insurance and fidelity covers dishonesty.",
+   "note": "FIXED 2026-12-11: stem 'which of the following is a type of marine insurance.' -> 'Which of the following is a type of marine insurance?'. Correct answer unchanged (B)."
+  },
+  {
+   "id": "waec-com-2017-047",
+   "number": 47,
+   "stem": "The transfer of ownership of government businesses to individuals is",
+   "options": {
+    "A": "commercialization",
+    "B": "privatization",
+    "C": "deregulation",
+    "D": "nationalization"
+   },
+   "correct": "B",
+   "solution": "Transferring ownership of a government business to private individuals is privatization; commercialization only makes a public enterprise run profitably while government keeps ownership.",
+   "note": "FIXED 2026-12-11: option order follows Myschool/examoga/DanTops (privatization at B); 9JP/qandahelp put it at C. Stem 'The tranfer of government businesses to individuals is?' -> 'The transfer of ownership of government businesses to individuals is' (9JP/qandahelp wording). Correct answer is 'privatization' on every source."
+  },
+  {
+   "id": "waec-com-2017-048",
+   "number": 48,
+   "stem": "One of the aims of ECOWAS is to",
+   "options": {
+    "A": "discourage foreign investors",
+    "B": "promote privatization policy",
+    "C": "ensure production of quality goods",
+    "D": "promote trade within the region"
+   },
+   "correct": "D",
+   "solution": "ECOWAS aims to promote economic cooperation and trade within the West African region.",
+   "note": "FIXED 2026-12-11: stem capitalised. Correct answer unchanged (D)."
+  },
+  {
+   "id": "waec-com-2017-049",
+   "number": 49,
+   "stem": "Which of the following businesses relies on government subvention for its operation?",
+   "options": {
+    "A": "public corporation",
+    "B": "public limited liability company",
+    "C": "co-operative society",
+    "D": "private limited liability company"
+   },
+   "correct": "A",
+   "solution": "A public corporation is a government-owned business that relies on government subvention for its operation.",
+   "note": "FIXED 2026-12-11: stem 'which of the following bussinesses relies on government subvention for its operation?' -> 'Which of the following businesses relies on government subvention for its operation?'. Correct answer unchanged (A)."
+  },
+  {
+   "id": "waec-com-2017-050",
+   "number": 50,
+   "stem": "Balance of payment deficits may be caused by",
+   "options": {
+    "A": "revaluation of currency",
+    "B": "sales of foreign reserves",
+    "C": "unrestricted exports",
+    "D": "unrestricted imports"
+   },
+   "correct": "D",
+   "solution": "A balance of payments deficit is caused by imports exceeding exports - unrestricted imports.",
+   "note": "FIXED 2026-12-11: stem 'Balance of payment deficit may be caused by?' -> 'Balance of payment deficits may be caused by' (9JP/qandahelp wording). Correct answer unchanged (D)."
+  }
+ ],
+ "qualityFlags": {
+  "fixed": [
+   "waec-com-2017-001",
+   "waec-com-2017-004",
+   "waec-com-2017-008",
+   "waec-com-2017-009",
+   "waec-com-2017-010",
+   "waec-com-2017-012",
+   "waec-com-2017-013",
+   "waec-com-2017-014",
+   "waec-com-2017-015",
+   "waec-com-2017-016",
+   "waec-com-2017-017",
+   "waec-com-2017-018",
+   "waec-com-2017-020",
+   "waec-com-2017-021",
+   "waec-com-2017-022",
+   "waec-com-2017-023",
+   "waec-com-2017-024",
+   "waec-com-2017-025",
+   "waec-com-2017-026",
+   "waec-com-2017-027",
+   "waec-com-2017-029",
+   "waec-com-2017-030",
+   "waec-com-2017-031",
+   "waec-com-2017-032",
+   "waec-com-2017-033",
+   "waec-com-2017-034",
+   "waec-com-2017-035",
+   "waec-com-2017-036",
+   "waec-com-2017-037",
+   "waec-com-2017-038",
+   "waec-com-2017-039",
+   "waec-com-2017-040",
+   "waec-com-2017-041",
+   "waec-com-2017-042",
+   "waec-com-2017-043",
+   "waec-com-2017-044",
+   "waec-com-2017-045",
+   "waec-com-2017-046",
+   "waec-com-2017-047",
+   "waec-com-2017-048",
+   "waec-com-2017-049",
+   "waec-com-2017-050"
+  ],
+  "flagged": [
+   "waec-com-2017-002"
+  ],
+  "notes": [
+   "Q2: KEY DISPUTE - police direct vs indirect service. Myschool, examoga, 9JP and DanTops mark B (indirect service); DanTops' explanation defines indirect services as government-paid services not consumed directly by the consumer. qandahelp marks C (direct service) with the explanation that police benefit society directly, and the O-Level Commerce study guide lists policemen among direct services, while DanTops' own JAMB class notes classify the Nigerian Police as an indirect service. Majority key B kept; question flagged and excluded from the served set.",
+   "Q13: 9JP marks D (D5,000) but its own explanation computes (5,000+7,000)/2 = D6,000; qandahelp's explanation also computes D6,000 and Myschool, examoga and DanTops mark C. Corrected to C.",
+   "Q25: Myschool/examoga/DanTops record C (certificate of origin) and 9JP records A (bill of lading), but DanTops' OWN explanation states bills of lading, airway bills and certificates of origin are all foreign/international shipping documents while the proforma invoice (D) is the home-trade document, and qandahelp's explanation says the same. Corrected to D.",
+   "Q27: Myschool marks no correct option ('?'). Adopted A (actuary) - examoga, 9JP and DanTops all mark A, and the definition proves it (the actuary calculates the probability of risk in insurance).",
+   "Q41: Myschool/examoga/DanTops record C (competition); 9JP and qandahelp mark A (publicity). Competitions ARE sales-promotion tools (free samples, competitions, exhibitions), while publicity is public-relations awareness, not a sales-promotion tool - qandahelp's explanation proves A. Corrected to A.",
+   "Q33: option order follows Myschool's positional recording (a contract at B); 9JP/qandahelp put it at D. examoga's and DanTops' renders drop the 'a contract' option entirely (duplicate-label artifact in the shared dataset) and record A (a warranty) while their own explanations define a contract - corrupt renders, not evidence. Answer 'a contract' on every source.",
+   "Q9/Q47: option order follows Myschool/examoga/DanTops (insufficient funds at B; privatization at B); 9JP/qandahelp put them at A and C respectively. Answer text identical on all sources.",
+   "Q36: Myschool's duplicate-label note (a, a, c, d) and the examoga/DanTops renders dropping option B ('sail any time...') are artifacts - all four option texts are verified across sources, order A-D as adopted.",
+   "Q13-Q15 share the Adama data block (opening stock D5,000, purchases D30,000, closing stock D7,000, sales D55,000), carried in Q13's stem from 9JP's stem and qandahelp's intro ('Use the following information to answer questions 13 - 15'); Myschool, examoga and DanTops carry the bare stems with no data.",
+   "Q2 carries a fifth option (E, 'specialized service') from Myschool and examoga - kept, not invented. No other question carries a fifth option in any source; no E option invented anywhere.",
+   "No figures: no diagram in any source for this paper (Myschool cross-check records 0 diagrams; no image in any question body on 9JP, examoga or qandahelp; DanTops pages carry no figure).",
+   "No second-set conflict: all five sources carry the same 50 stems in the same order, so there is no GCE/other-sitting set to record for 2017 (contrast Commerce 2018, where Myschool/DanTops carried the GCE set, and 2019, where 9JP did).",
+   "Usable: 50 questions collected; 1 flagged (Q2), so 49 served."
+  ],
+  "diagramsSaved": [],
+  "diagramsNotDownloaded": [],
+  "excludedNonObjective": "Theory questions not collected — objective paper only; Myschool lists 16 theory questions for this paper (Q1884-Q1891, Q2168-Q2175); DanTops lists the same paper's theory as Q51-Q66; examoga lists 15 theory questions (Q51-Q65); 9JP carries the theory paper separately (16 questions).",
+  "duplicates": [],
+  "solutionsRewritten": [
+   "waec-com-2017-001",
+   "waec-com-2017-004",
+   "waec-com-2017-008",
+   "waec-com-2017-009",
+   "waec-com-2017-010",
+   "waec-com-2017-012",
+   "waec-com-2017-013",
+   "waec-com-2017-014",
+   "waec-com-2017-015",
+   "waec-com-2017-016",
+   "waec-com-2017-017",
+   "waec-com-2017-018",
+   "waec-com-2017-020",
+   "waec-com-2017-021",
+   "waec-com-2017-022",
+   "waec-com-2017-023",
+   "waec-com-2017-024",
+   "waec-com-2017-025",
+   "waec-com-2017-026",
+   "waec-com-2017-027",
+   "waec-com-2017-029",
+   "waec-com-2017-030",
+   "waec-com-2017-031",
+   "waec-com-2017-032",
+   "waec-com-2017-033",
+   "waec-com-2017-034",
+   "waec-com-2017-035",
+   "waec-com-2017-036",
+   "waec-com-2017-037",
+   "waec-com-2017-038",
+   "waec-com-2017-039",
+   "waec-com-2017-040",
+   "waec-com-2017-041",
+   "waec-com-2017-042",
+   "waec-com-2017-043",
+   "waec-com-2017-044",
+   "waec-com-2017-045",
+   "waec-com-2017-046",
+   "waec-com-2017-047",
+   "waec-com-2017-048",
+   "waec-com-2017-049",
+   "waec-com-2017-050"
+  ]
+ }
+}

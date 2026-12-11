@@ -1,0 +1,784 @@
+{
+ "paper": "WAEC Biology 2020 Objective",
+ "subject": "Biology",
+ "subjectSlug": "biology",
+ "year": 2020,
+ "type": "objective",
+ "diet": "single-paper-per-year (StudentFirst serves one paper per year; May/June and GCE not split)",
+ "source": "myschool.ng/classroom/biology?exam_type=waec (Myschool Q1982-Q2031) - verified and fixed by subagent 2026-12-10; cross-checked question by question against 9japastquestions.com, qandahelp.com, examoga.com and dantopsacademy.com, plus the printed paper (wikiquestions.org transcription of the 2020 WAEC Biology May/June paper)",
+ "collected": "2026-12-10",
+ "collectedBy": "Myschool (myschool.ng) primary, no sign-in; 9japastquestions.com, qandahelp.com, examoga.com and dantopsacademy.com cross-check, no sign-in; printed paper via wikiquestions.org",
+ "totalQuestions": 50,
+ "collectedSoFar": 50,
+ "optionsObserved": 4,
+ "purpose": "bank",
+ "note": "Adopted into the WAEC bank 2026-12-10 after question-by-question verification. Myschool shows FOUR options (A-D) while real WAEC papers have five; this paper is a 4-option version. No 2024-style mislabelling trap for 2020: the 9japastquestions 'WAEC Biology 2020' page IS the same paper as Myschool's (all 50 stems match, same order, same diagram groups), and qandahelp.com, examoga.com and dantopsacademy.com carry the same 50-question set. Two Myschool keys/options corrected from the cross-check evidence and subject knowledge: Q20 option B 'attract pollinators' replaced with 'passage for the male gamete to the ovary' (printed paper and 9JP; Myschool's whole-flower figure for Q20/Q21 is not the paper's figure — the true gynoecium figure comes from 9JP's scan of the printed page), key B unchanged; Q40 key corrected A->B (Air, not Mineral) per 9JP, qandahelp and prep50. Spelling/grammar repairs: Q2/Q3 'Arachinda'->'Arachnida', Q8 'labeled i'->'labelled I', Q12 'directly measure'->'directly measures', Q14 stem completed with 'is the', Q25 'trace elements'->'trace element'. Shared intro lines added from the printed paper for all grouped questions (Q2-3, Q6-8, Q12-13, Q20-21, Q28-30, Q31-32, Q36-37, Q46-47). Diagrams downloaded and localised in figures/ (11 figures). 50 usable; 0 flagged.",
+ "questions": [
+  {
+   "id": "waec-bio-2020-001",
+   "number": 1,
+   "myschoolQ": 1982,
+   "stem": "The cell as the basic unit of life consists of",
+   "options": {
+    "a": "cell wall and vacuole",
+    "b": "nucleus and cell wall",
+    "c": "cytoplasm and nucleus",
+    "d": "cytoplasm and vacuole"
+   },
+   "correct": "c"
+  },
+  {
+   "id": "waec-bio-2020-002",
+   "number": 2,
+   "myschoolQ": 1983,
+   "stem": "Use the following Classes of Arthropoda to answer questions 2 and 3. I. Crustacea II. Insecta III. Arachnida IV. Chilopoda Which members of the classes live mainly in an aquatic habitat?",
+   "options": {
+    "a": "I",
+    "b": "II",
+    "c": "III",
+    "d": "IV"
+   },
+   "correct": "a",
+   "note": "Shared intro line added from the printed paper (wikiquestions transcription of the 2020 WAEC Biology May/June paper); 'Arachinda' corrected to 'Arachnida' per the printed paper. Myschool/9JP/examoga/DanTops all key A (Crustacea)."
+  },
+  {
+   "id": "waec-bio-2020-003",
+   "number": 3,
+   "myschoolQ": 1984,
+   "stem": "Use the following Classes of Arthropoda to answer questions 2 and 3. I. Crustacea II. Insecta III. Arachnida IV. Chilopoda Which of the classes is characterised by the possession of two pairs of antennae?",
+   "options": {
+    "a": "I",
+    "b": "II",
+    "c": "III",
+    "d": "IV"
+   },
+   "correct": "a",
+   "note": "Shared intro line added as Q2; 'Arachinda' corrected to 'Arachnida' per the printed paper. All sources key A."
+  },
+  {
+   "id": "waec-bio-2020-004",
+   "number": 4,
+   "myschoolQ": 1985,
+   "stem": "The organism with spiral chloroplasts and nucleus suspended by cytoplasmic strands is",
+   "options": {
+    "a": "Volvox",
+    "b": "Spirogyra",
+    "c": "Paramecium",
+    "d": "Euglena"
+   },
+   "correct": "b"
+  },
+  {
+   "id": "waec-bio-2020-005",
+   "number": 5,
+   "myschoolQ": 1986,
+   "stem": "The network of double membrane that conveys materials through the cytoplasm is the",
+   "options": {
+    "a": "plasma membrane",
+    "b": "nuclear membrane",
+    "c": "mitochondrion",
+    "d": "endoplasmic reticulum"
+   },
+   "correct": "d"
+  },
+  {
+   "id": "waec-bio-2020-006",
+   "number": 6,
+   "myschoolQ": 1987,
+   "stem": "The diagram below is an illustration of the longitudinal section of a plant organ. Study it and answer questions 6 to 8. Food is stored in the part labeled",
+   "options": {
+    "a": "I",
+    "b": "II",
+    "c": "III",
+    "d": "IV"
+   },
+   "correct": "b",
+   "image": "/images/waec/biology/2020/waec-2020-bio-obj-06.jpeg",
+   "note": "Figure verified: onion bulb longitudinal section; I is the outer scale leaf, II the fleshy leaf (food store), III the stem/disc, IV adventitious roots; Myschool/examoga/9JP/DanTops all key B. Shared intro line added from the printed paper."
+  },
+  {
+   "id": "waec-bio-2020-007",
+   "number": 7,
+   "myschoolQ": 1988,
+   "stem": "The diagram below is an illustration of the longitudinal section of a plant organ. Study it and answer questions 6 to 8. The plant is a?",
+   "options": {
+    "a": "stem tuber",
+    "b": "bulb",
+    "c": "stolon",
+    "d": "runner"
+   },
+   "correct": "b",
+   "image": "/images/waec/biology/2020/waec-2020-bio-obj-07.jpeg",
+   "note": "Figure verified: same onion bulb; Myschool/examoga/9JP/DanTops all key B. Shared intro line added as Q6."
+  },
+  {
+   "id": "waec-bio-2020-008",
+   "number": 8,
+   "myschoolQ": 1989,
+   "stem": "The diagram below is an illustration of the longitudinal section of a plant organ. Study it and answer questions 6 to 8. The part labelled I is the",
+   "options": {
+    "a": "apical bud",
+    "b": "scale leaf",
+    "c": "adventitious root",
+    "d": "fleshy leaf"
+   },
+   "correct": "b",
+   "image": "/images/waec/biology/2020/waec-2020-bio-obj-08.jpeg",
+   "note": "Figure verified: same onion bulb; I is the scale leaf; Myschool/examoga/9JP/DanTops all key B. Shared intro line added as Q6; 'labeled i' corrected to 'labelled I' per the printed paper."
+  },
+  {
+   "id": "waec-bio-2020-009",
+   "number": 9,
+   "myschoolQ": 1990,
+   "stem": "Which of the following materials is not a living semi-permeable membrane?",
+   "options": {
+    "a": "pig's bladder",
+    "b": "Unripe pawpaw fruit",
+    "c": "Yam tuber",
+    "d": "Sheet of cellophane"
+   },
+   "correct": "d"
+  },
+  {
+   "id": "waec-bio-2020-010",
+   "number": 10,
+   "myschoolQ": 1991,
+   "stem": "In an experiment, mould and yeast cells were transferred into an environment with low oxygen concentration. After a few days, the mould dies while the yeast cells did not. Which of the following statements best explains the following observation.",
+   "options": {
+    "a": "The yeast cells carried out photosynthesis while the mould did not",
+    "b": "Photosynthesis does not take place in the absence of oxygen",
+    "c": "Respiration can take place in yeast cells in the absence of oxygen",
+    "d": "Respiration does not occur in the mould"
+   },
+   "correct": "c"
+  },
+  {
+   "id": "waec-bio-2020-011",
+   "number": 11,
+   "myschoolQ": 1992,
+   "stem": "Which of the following tissues does not provide support in flowering plants?",
+   "options": {
+    "a": "Collenchyma",
+    "b": "Parenchyma",
+    "c": "Xylem",
+    "d": "Phloem"
+   },
+   "correct": "d"
+  },
+  {
+   "id": "waec-bio-2020-012",
+   "number": 12,
+   "myschoolQ": 1993,
+   "stem": "The diagram below is an illustration of an experimental set-up. Study it and answer questions 12 and 13. The set-up directly measures",
+   "options": {
+    "a": "transpiration of water by the shoot",
+    "b": "evaporation of water from the leaves",
+    "c": "absorption of water by the shoot",
+    "d": "loss of mineral salts from the leaves"
+   },
+   "correct": "a",
+   "image": "/images/waec/biology/2020/waec-2020-bio-obj-12.jpeg",
+   "note": "Figure verified: potometer (shoot, syringe, capillary tubing, air bubble, water reservoir); Myschool/examoga/9JP/DanTops all key A. Shared intro line added from the printed paper; 'directly measure' corrected to 'directly measures' per the printed paper."
+  },
+  {
+   "id": "waec-bio-2020-013",
+   "number": 13,
+   "myschoolQ": 1994,
+   "stem": "The diagram below is an illustration of an experimental set-up. Study it and answer questions 12 and 13. The set-up can measure comparatively the rate of",
+   "options": {
+    "a": "evaporation from leaves on a single shoot under different experimental conditions",
+    "b": "salt uptake by shoots from different plants",
+    "c": "transpiration of a single shoot of a plant under different experimental conditions",
+    "d": "water uptake by roots of different plants"
+   },
+   "correct": "c",
+   "image": "/images/waec/biology/2020/waec-2020-bio-obj-13.jpeg",
+   "note": "Figure verified: same potometer set-up; Myschool/examoga/9JP/DanTops all key C. Shared intro line added as Q12."
+  },
+  {
+   "id": "waec-bio-2020-014",
+   "number": 14,
+   "myschoolQ": 1995,
+   "stem": "The respiratory organ of a cockroach is the",
+   "options": {
+    "a": "air sac",
+    "b": "trachea",
+    "c": "lung book",
+    "d": "lung"
+   },
+   "correct": "b",
+   "note": "Stem completed to 'The respiratory organ of a cockroach is the' per the printed paper, 9JP and qandahelp (Myschool/examoga/DanTops omit 'is the'). Key B (trachea) in all sources."
+  },
+  {
+   "id": "waec-bio-2020-015",
+   "number": 15,
+   "myschoolQ": 1996,
+   "stem": "The excretory product of some reptiles, birds and insects is",
+   "options": {
+    "a": "urea",
+    "b": "urine",
+    "c": "ammonia",
+    "d": "uric acid"
+   },
+   "correct": "d",
+   "note": "Myschool/examoga key D (uric acid) with options urea/urine/ammonia/uric acid; 9JP keys the same answer (uric acid) but reorders the options (uric acid at B) and renders option D 'phlome'. Printed-paper options match Myschool. Key D kept."
+  },
+  {
+   "id": "waec-bio-2020-016",
+   "number": 16,
+   "myschoolQ": 1997,
+   "stem": "The part of the mammalian kidney that stores urine is the",
+   "options": {
+    "a": "capsule",
+    "b": "medulla",
+    "c": "pelvis",
+    "d": "bladder"
+   },
+   "correct": "d",
+   "note": "Key D (bladder) in all sources. Strictly the bladder is not part of the kidney, but it is the WAEC-expected answer; kept as printed."
+  },
+  {
+   "id": "waec-bio-2020-017",
+   "number": 17,
+   "myschoolQ": 1998,
+   "stem": "The properties of endocrine system include the following except",
+   "options": {
+    "a": "secretion of hormones",
+    "b": "transportation by blood to target organ",
+    "c": "having specific effect",
+    "d": "release of secretion into ducts"
+   },
+   "correct": "d"
+  },
+  {
+   "id": "waec-bio-2020-018",
+   "number": 18,
+   "myschoolQ": 1999,
+   "stem": "The part of the central nervous system that controls unconscious actions in humans is the",
+   "options": {
+    "a": "cerebellum",
+    "b": "cerebrum",
+    "c": "spinal cord",
+    "d": "optic nerves"
+   },
+   "correct": "c"
+  },
+  {
+   "id": "waec-bio-2020-019",
+   "number": 19,
+   "myschoolQ": 2000,
+   "stem": "What happens when the ciliary muscles of the eye contract? The",
+   "options": {
+    "a": "lens become more concave",
+    "b": "lens become more convex",
+    "c": "lens gets a longer focal length",
+    "d": "suspensory ligament becomes tight"
+   },
+   "correct": "b",
+   "note": "9JP renders option D 'suspensory ligament becomes suspensory light' (garbled); Myschool/examoga and the printed paper give 'suspensory ligament becomes tight'. Key B either way."
+  },
+  {
+   "id": "waec-bio-2020-020",
+   "number": 20,
+   "myschoolQ": 2001,
+   "stem": "The diagram below is an illustration of a part of a flower. Study it and answer questions 20 and 21. The function of the part labelled I is",
+   "options": {
+    "a": "receiving the pollen grain",
+    "b": "passage for the male gamete to the ovary",
+    "c": "germination of the pollen grain",
+    "d": "site for double fertilization in the plant"
+   },
+   "correct": "b",
+   "image": "/images/waec/biology/2020/waec-2020-bio-obj-20.jpeg",
+   "note": "FIXED 2026-12-10: option B 'attract pollinators' replaced with 'passage for the male gamete to the ovary' per the printed paper (wikiquestions) and 9JP (whose misplaced Q22 carries exactly this option set, keyed B). The Myschool/examoga/DanTops figure for this question is a whole-flower drawing with labels I-VI (I = petal) and does not match the paper; the true figure is the gynoecium scan (I = style, II = ovary) reproduced by 9JP from the printed page ('...swer question 20 and 21.' / '20. The function of the part labelled I is'), cropped to the diagram and saved as this question's figure. I is the style, whose function is the passage for the male gamete to the ovary. Key B unchanged."
+  },
+  {
+   "id": "waec-bio-2020-021",
+   "number": 21,
+   "myschoolQ": 2002,
+   "stem": "The diagram below is an illustration of a part of a flower. Study it and answer questions 20 and 21. The part labelled II is the",
+   "options": {
+    "a": "unfused stigma",
+    "b": "fused style",
+    "c": "fused ovaries",
+    "d": "unfused anther"
+   },
+   "correct": "c",
+   "image": "/images/waec/biology/2020/waec-2020-bio-obj-21.jpeg",
+   "note": "Figure verified: the true figure is the gynoecium scan (see Q20 note), not Myschool's whole-flower drawing; II is the ovary (fused ovaries); Myschool/examoga/9JP/DanTops all key C. Shared intro line added from the printed paper."
+  },
+  {
+   "id": "waec-bio-2020-022",
+   "number": 22,
+   "myschoolQ": 2003,
+   "stem": "The reagent used in testing for carbon (IV) oxide is",
+   "options": {
+    "a": "copper sulphate solution",
+    "b": "lime water",
+    "c": "hydrochloric acid",
+    "d": "sodium hydroxide solution"
+   },
+   "correct": "b"
+  },
+  {
+   "id": "waec-bio-2020-023",
+   "number": 23,
+   "myschoolQ": 2004,
+   "stem": "Oxygen comes out of the stomata during photosynthesis through the process known as",
+   "options": {
+    "a": "diffusion",
+    "b": "transpiration pull",
+    "c": "osmosis",
+    "d": "active transport"
+   },
+   "correct": "a"
+  },
+  {
+   "id": "waec-bio-2020-024",
+   "number": 24,
+   "myschoolQ": 2005,
+   "stem": "The first stable product of photosynthesis is",
+   "options": {
+    "a": "starch",
+    "b": "fructose",
+    "c": "glucose",
+    "d": "sucrose"
+   },
+   "correct": "c",
+   "note": "Key C (glucose) in all sources — the WAEC-syllabus answer; the first stable product of C3 photosynthesis is strictly 3-phosphoglycerate. Kept as printed."
+  },
+  {
+   "id": "waec-bio-2020-025",
+   "number": 25,
+   "myschoolQ": 2006,
+   "stem": "An example of a trace element is",
+   "options": {
+    "a": "potassium",
+    "b": "calcium",
+    "c": "magnesium",
+    "d": "copper"
+   },
+   "correct": "d",
+   "note": "FIXED 2026-12-10: 'An example of a trace elements is' corrected to 'An example of a trace element is' per the printed paper and qandahelp. Key D (copper) unchanged."
+  },
+  {
+   "id": "waec-bio-2020-026",
+   "number": 26,
+   "myschoolQ": 2007,
+   "stem": "Which of the following statements about a mixture of a protein-digesting enzyme and starch solution would be correct? The protein-digesting enzyme",
+   "options": {
+    "a": "has no effect on the starch solution",
+    "b": "leads to the production of amino acids",
+    "c": "leads to the production of glucose",
+    "d": "digest the starch"
+   },
+   "correct": "a"
+  },
+  {
+   "id": "waec-bio-2020-027",
+   "number": 27,
+   "myschoolQ": 2008,
+   "stem": "The mutualism type of relationship is different from a parasitic relationship because in mutualism",
+   "options": {
+    "a": "both organisms involved benefit",
+    "b": "none of the organisms benefits or harm each other",
+    "c": "both organisms harm each other",
+    "d": "only one of the organisms is harmed"
+   },
+   "correct": "a"
+  },
+  {
+   "id": "waec-bio-2020-028",
+   "number": 28,
+   "myschoolQ": 2009,
+   "stem": "The table below shows the number of some organisms in habitats W and Y. Study it and answer questions 28 to 30. Organism | Number in the habitat; | habitat W | habitat Y; Plankton | 126 | 0; Antelope | 0 | 51; Water flea | 10 | 0; Tilapia | 23 | 0; Lion | 0 | 6; Frog | 6 | 0; Grass | 0 | 250 What type of habitat is W?",
+   "options": {
+    "a": "Rainforest",
+    "b": "Pond",
+    "c": "Desert",
+    "d": "Ocean"
+   },
+   "correct": "b",
+   "note": "Shared intro line added from the printed paper; the habitat table is kept inline as recorded by Myschool (qandahelp renders it as a diagram image instead). Myschool/9JP/DanTops all key B (pond)."
+  },
+  {
+   "id": "waec-bio-2020-029",
+   "number": 29,
+   "myschoolQ": 2010,
+   "stem": "The table below shows the number of some organisms in habitats W and Y. Study it and answer questions 28 to 30. Organism | Number in the habitat; | habitat W | habitat Y; Plankton | 126 | 0; Antelope | 0 | 51; Water flea | 10 | 0; Tilapia | 23 | 0; Lion | 0 | 6; Frog | 6 | 0; Grass | 0 | 250 Which of the following statements about habitat W is correct? The",
+   "options": {
+    "a": "absence of lions and antelopes shows that the habitat is terrestrial",
+    "b": "presence of Tilapia and planktons shows that the habitat is not aquatic",
+    "c": "type of organisms present indicate that habitat is aquatic",
+    "d": "absence of grasses indicates that the habitat is terrestrial"
+   },
+   "correct": "c",
+   "note": "Shared intro line added as Q28. Myschool/DanTops key C; 9JP omits this question from its page (it lists the habitat-W question and the lion/antelope question only). Key C kept."
+  },
+  {
+   "id": "waec-bio-2020-030",
+   "number": 30,
+   "myschoolQ": 2011,
+   "stem": "The table below shows the number of some organisms in habitats W and Y. Study it and answer questions 28 to 30. Organism | Number in the habitat; | habitat W | habitat Y; Plankton | 126 | 0; Antelope | 0 | 51; Water flea | 10 | 0; Tilapia | 23 | 0; Lion | 0 | 6; Frog | 6 | 0; Grass | 0 | 250 The number of lions and antelopes in habitat Y shows that the lion",
+   "options": {
+    "a": "is the prey while the antelope is the predator",
+    "b": "is the predator while the antelope is the prey",
+    "c": "and the antelope are preys to each other",
+    "d": "and the antelopes are predators"
+   },
+   "correct": "b",
+   "note": "Shared intro line added as Q28. Myschool/9JP/DanTops all key B."
+  },
+  {
+   "id": "waec-bio-2020-031",
+   "number": 31,
+   "myschoolQ": 2012,
+   "stem": "The diagram below is an illustration of an ecological instrument. Study it and answer questions 31 and 32. A disadvantage of the abiotic factor measured by the instrument is that it",
+   "options": {
+    "a": "is an agent of pollination",
+    "b": "is necessary for germination",
+    "c": "leads to flooding when in excess",
+    "d": "is used for irrigation"
+   },
+   "correct": "c",
+   "image": "/images/waec/biology/2020/waec-2020-bio-obj-31.jpeg",
+   "note": "Figure verified: rain gauge (funnel + measuring cylinder); Myschool/examoga/9JP/DanTops all key C. Shared intro line added from the printed paper."
+  },
+  {
+   "id": "waec-bio-2020-032",
+   "number": 32,
+   "myschoolQ": 2013,
+   "stem": "The diagram below is an illustration of an ecological instrument. Study it and answer questions 31 and 32. When the instrument is in use, it is usually?",
+   "options": {
+    "a": "placed slightly above soil level",
+    "b": "placed on a table",
+    "c": "suspended in air",
+    "d": "suspended to moving water"
+   },
+   "correct": "a",
+   "image": "/images/waec/biology/2020/waec-2020-bio-obj-32.jpeg",
+   "note": "Figure verified: same rain gauge; Myschool/examoga/9JP/DanTops all key A. Shared intro line added as Q31; Myschool's 'Study it an answer' typo removed with the intro replacement."
+  },
+  {
+   "id": "waec-bio-2020-033",
+   "number": 33,
+   "myschoolQ": 2014,
+   "stem": "Soil with the finest texture is?",
+   "options": {
+    "a": "silt",
+    "b": "clay",
+    "c": "sand",
+    "d": "gravel"
+   },
+   "correct": "b"
+  },
+  {
+   "id": "waec-bio-2020-034",
+   "number": 34,
+   "myschoolQ": 2015,
+   "stem": "The position occupied by an organism in food chain is the",
+   "options": {
+    "a": "energy level",
+    "b": "niche",
+    "c": "trophic level",
+    "d": "biomass"
+   },
+   "correct": "c"
+  },
+  {
+   "id": "waec-bio-2020-035",
+   "number": 35,
+   "myschoolQ": 2016,
+   "stem": "The depletion of the ozone layer will result in the earth surface receiving more",
+   "options": {
+    "a": "gamma rays",
+    "b": "infra-red rays",
+    "c": "ultraviolet rays",
+    "d": "X-rays"
+   },
+   "correct": "c"
+  },
+  {
+   "id": "waec-bio-2020-036",
+   "number": 36,
+   "myschoolQ": 2017,
+   "stem": "Use the list of insects below to answer questions 36 and 37. I. Cotton stainer II. Honeybee III. Termite IV. Weevil The insects whose activities are both beneficial and harmful to humans are;",
+   "options": {
+    "a": "I and II",
+    "b": "II and III",
+    "c": "II and IV",
+    "d": "III and IV"
+   },
+   "correct": "b",
+   "note": "Shared intro line added from the printed paper. Printed-paper option order is c 'III and IV', d 'II and IV'; Myschool/examoga/9JP/DanTops order (c 'II and IV', d 'III and IV') kept — key B (II and III) either way."
+  },
+  {
+   "id": "waec-bio-2020-037",
+   "number": 37,
+   "myschoolQ": 2018,
+   "stem": "Use the list of insects below to answer questions 36 and 37. I. Cotton stainer II. Honeybee III. Termite IV. Weevil Which of the insects destroys grains?",
+   "options": {
+    "a": "I",
+    "b": "II",
+    "c": "III",
+    "d": "IV"
+   },
+   "correct": "d",
+   "note": "Shared intro line added as Q36. All sources key D (weevil)."
+  },
+  {
+   "id": "waec-bio-2020-038",
+   "number": 38,
+   "myschoolQ": 2019,
+   "stem": "Conservation of natural resources does not",
+   "options": {
+    "a": "maintain a balanced ecosystem",
+    "b": "preserve the beauty of nature",
+    "c": "attract tourists",
+    "d": "threaten the survival of species"
+   },
+   "correct": "d"
+  },
+  {
+   "id": "waec-bio-2020-039",
+   "number": 39,
+   "myschoolQ": 2020,
+   "stem": "A company was prohibited from producing bags made from natural leopard skin. This is an attempt to conserve",
+   "options": {
+    "a": "land",
+    "b": "water",
+    "c": "wildlife",
+    "d": "minerals"
+   },
+   "correct": "c"
+  },
+  {
+   "id": "waec-bio-2020-040",
+   "number": 40,
+   "myschoolQ": 2021,
+   "stem": "Which of the following substances is not a conservable natural resource?",
+   "options": {
+    "a": "Mineral",
+    "b": "Air",
+    "c": "Soil",
+    "d": "Water"
+   },
+   "correct": "b",
+   "note": "FIXED 2026-12-10: key corrected A->B. Myschool/examoga/DanTops record A (Mineral), but 9JP, qandahelp and prep50 all key B (Air) and the biology proves B: minerals, soil and water are all conservable resources, while air is inexhaustible and is not conserved (only its quality is protected); DanTops' own explanation argues for B while noting its recorded key marks A."
+  },
+  {
+   "id": "waec-bio-2020-041",
+   "number": 41,
+   "myschoolQ": 2022,
+   "stem": "A child that can receive blood donation from anybody belongs to the blood group",
+   "options": {
+    "a": "O",
+    "b": "A",
+    "c": "B",
+    "d": "AB"
+   },
+   "correct": "d"
+  },
+  {
+   "id": "waec-bio-2020-042",
+   "number": 42,
+   "myschoolQ": 2023,
+   "stem": "Variation which exhibits a wide range from one extreme to the other is",
+   "options": {
+    "a": "phenotypic variation",
+    "b": "discontinuous variation",
+    "c": "continuous variation",
+    "d": "genotypic variation"
+   },
+   "correct": "c"
+  },
+  {
+   "id": "waec-bio-2020-043",
+   "number": 43,
+   "myschoolQ": 2024,
+   "stem": "Measurements of height and weight of students in a class show",
+   "options": {
+    "a": "discontinuous variation",
+    "b": "continuous variation",
+    "c": "shortness is more prevalent",
+    "d": "fatness is less prevalent"
+   },
+   "correct": "b"
+  },
+  {
+   "id": "waec-bio-2020-044",
+   "number": 44,
+   "myschoolQ": 2025,
+   "stem": "Which of the following statements about chromosomes is correct?",
+   "options": {
+    "a": "All the chromosomes of a species are the same shape",
+    "b": "The number present in a specie is constant",
+    "c": "They are neatly arranged in a cytoplasm",
+    "d": "They bear ribosomes on their outer membranes"
+   },
+   "correct": "b",
+   "note": "Myschool wording 'the same shape' kept; the printed paper reads 'the same in shape'. Key B either way."
+  },
+  {
+   "id": "waec-bio-2020-045",
+   "number": 45,
+   "myschoolQ": 2026,
+   "stem": "Which of the following diseases can be inherited?",
+   "options": {
+    "a": "Pneumonia",
+    "b": "Whooping cough",
+    "c": "Sickle cell anemia",
+    "d": "Malaria"
+   },
+   "correct": "c"
+  },
+  {
+   "id": "waec-bio-2020-046",
+   "number": 46,
+   "myschoolQ": 2027,
+   "stem": "The diagram below is an illustration of a cross between plants A and B of the same species. Study it and answer questions 46 and 47. If the F1 generation are plants with high yield and resistance, the genotype of the F1 generation plants would be",
+   "options": {
+    "a": "YYRR",
+    "b": "YyRr",
+    "c": "yyRr",
+    "d": "yyrr"
+   },
+   "correct": "b",
+   "image": "/images/waec/biology/2020/waec-2020-bio-obj-46.jpeg",
+   "note": "Figure verified: cross of plant A (YYrr, low resistance) with plant B (yyRR, low yield, high resistance); the F1 with high yield and resistance is YyRr; Myschool/examoga/9JP/DanTops all key B. Shared intro line added from the printed paper."
+  },
+  {
+   "id": "waec-bio-2020-047",
+   "number": 47,
+   "myschoolQ": 2028,
+   "stem": "The diagram below is an illustration of a cross between plants A and B of the same species. Study it and answer questions 46 and 47. The process that gave rise to the F1 generation is",
+   "options": {
+    "a": "self fertilization",
+    "b": "cross fertilization",
+    "c": "out-breeding",
+    "d": "test cross"
+   },
+   "correct": "b",
+   "image": "/images/waec/biology/2020/waec-2020-bio-obj-47.jpeg",
+   "note": "Figure verified: same cross diagram (F1 generation shown below the parents); Myschool/examoga/9JP/DanTops all key B (cross fertilization). Shared intro line added as Q46."
+  },
+  {
+   "id": "waec-bio-2020-048",
+   "number": 48,
+   "myschoolQ": 2029,
+   "stem": "Replication of DNA molecules is catalysed by an enzyme called",
+   "options": {
+    "a": "polymerase",
+    "b": "ptyalin",
+    "c": "pepsin",
+    "d": "amylase"
+   },
+   "correct": "a"
+  },
+  {
+   "id": "waec-bio-2020-049",
+   "number": 49,
+   "myschoolQ": 2030,
+   "stem": "Who proposed the theory of evolution by natural selection",
+   "options": {
+    "a": "Darwin",
+    "b": "Lamark",
+    "c": "Aristotle",
+    "d": "Linnaeus"
+   },
+   "correct": "a"
+  },
+  {
+   "id": "waec-bio-2020-050",
+   "number": 50,
+   "myschoolQ": 2031,
+   "stem": "Which of the following statements best explains the reason why termites swarm at night?",
+   "options": {
+    "a": "Light is not necessary for swarming",
+    "b": "They avoid day-flying birds",
+    "c": "Light destroys their wings",
+    "d": "They can only see in the dark"
+   },
+   "correct": "b"
+  }
+ ],
+ "qualityFlags": {
+  "fixed": [
+   "waec-bio-2020-002",
+   "waec-bio-2020-003",
+   "waec-bio-2020-008",
+   "waec-bio-2020-012",
+   "waec-bio-2020-014",
+   "waec-bio-2020-020",
+   "waec-bio-2020-025",
+   "waec-bio-2020-040"
+  ],
+  "flagged": [],
+  "notes": [
+   "waec-bio-2020-002",
+   "waec-bio-2020-003",
+   "waec-bio-2020-006",
+   "waec-bio-2020-007",
+   "waec-bio-2020-008",
+   "waec-bio-2020-012",
+   "waec-bio-2020-013",
+   "waec-bio-2020-014",
+   "waec-bio-2020-015",
+   "waec-bio-2020-016",
+   "waec-bio-2020-019",
+   "waec-bio-2020-020",
+   "waec-bio-2020-021",
+   "waec-bio-2020-024",
+   "waec-bio-2020-025",
+   "waec-bio-2020-028",
+   "waec-bio-2020-029",
+   "waec-bio-2020-030",
+   "waec-bio-2020-031",
+   "waec-bio-2020-032",
+   "waec-bio-2020-036",
+   "waec-bio-2020-037",
+   "waec-bio-2020-040",
+   "waec-bio-2020-044",
+   "waec-bio-2020-046",
+   "waec-bio-2020-047"
+  ],
+  "diagramsSaved": [
+   "/images/waec/biology/2020/waec-2020-bio-obj-06.jpeg",
+   "/images/waec/biology/2020/waec-2020-bio-obj-07.jpeg",
+   "/images/waec/biology/2020/waec-2020-bio-obj-08.jpeg",
+   "/images/waec/biology/2020/waec-2020-bio-obj-12.jpeg",
+   "/images/waec/biology/2020/waec-2020-bio-obj-13.jpeg",
+   "/images/waec/biology/2020/waec-2020-bio-obj-20.jpeg",
+   "/images/waec/biology/2020/waec-2020-bio-obj-21.jpeg",
+   "/images/waec/biology/2020/waec-2020-bio-obj-31.jpeg",
+   "/images/waec/biology/2020/waec-2020-bio-obj-32.jpeg",
+   "/images/waec/biology/2020/waec-2020-bio-obj-46.jpeg",
+   "/images/waec/biology/2020/waec-2020-bio-obj-47.jpeg"
+  ],
+  "diagramsNotDownloaded": [],
+  "excludedNonObjective": [
+   "Myschool Q2032-Q2036, Q2092, Q2094, Q2095: 8 theory/practical items in the Myschool WAEC Biology 2020 listing, not objective questions"
+  ],
+  "duplicates": [],
+  "crossSourceDifferences": [
+   "Q2/Q3: 'Arachinda' in Myschool/9JP/examoga/DanTops corrected to 'Arachnida' per the printed paper (wikiquestions)",
+   "Q8: Myschool 'labeled i' corrected to 'labelled I' per the printed paper",
+   "Q12: 'directly measure' corrected to 'directly measures' per the printed paper",
+   "Q14: stem completed with 'is the' per the printed paper, 9JP and qandahelp",
+   "Q15: 9JP reorders the options (uric acid at B) and renders option D 'phlome'; Myschool/examoga/printed-paper order kept, key D (uric acid)",
+   "Q19 option D: Myschool/examoga/printed paper 'suspensory ligament becomes tight'; 9JP 'suspensory light' (garbled) — key B either way",
+   "Q20: Myschool/examoga/DanTops option B 'attract pollinators' replaced with 'passage for the male gamete to the ovary' per the printed paper and 9JP's misplaced Q22; their whole-flower figure (labels I-VI) is not the paper's figure — the true figure is the gynoecium scan from 9JP, now saved for Q20/Q21",
+   "Q20/Q21 figure: Myschool's figure is a whole-flower drawing (labels I-VI); the printed paper's figure is the gynoecium only (labels I-II). The 9JP scan of the printed page was cropped to the diagram and saved instead",
+   "Q25: 'trace elements' corrected to 'trace element' per the printed paper and qandahelp",
+   "Q29: 9JP omits this question (its page has the habitat-W question and the lion/antelope question but not the 'statements about habitat W' question); Myschool/DanTops key C",
+   "Q30 (9JP numbering): 9JP inserts an extra flower question as its Q22 ('The part labelled II is the' with Q20's printed option set, keyed B) — that is the real Q20's option set, misplaced; the real paper has only Q20-Q21 on the flower (printed-paper intro) and Q22 is the carbon(IV) oxide reagent question",
+   "Q36 option order: printed paper c 'III and IV', d 'II and IV'; Myschool/examoga/9JP/DanTops c 'II and IV', d 'III and IV' — key B either way",
+   "Q40 key: Myschool/examoga/DanTops A (Mineral) corrected to B (Air) per 9JP, qandahelp, prep50 and subject knowledge; DanTops' own explanation argues for B while its recorded key marks A",
+   "Q44: Myschool 'the same shape'; printed paper 'the same in shape' — key B either way",
+   "examoga.com mirrors the Myschool data for this paper (same image URLs including the wrong Q20/Q21 whole-flower figure, same 'Arachinda' typo, same Q20 option B) — it confirms the set and keys but is not an independent lineage",
+   "DanTops mirrors Myschool stems/options throughout (same 'Arachinda' typo, same Q20 option B); its Q40 explanation argues for Air while its recorded key marks A",
+   "9JP's 'WAEC Biology 2020' page IS the same paper as Myschool's (all 50 stems match in the same order) — no 2024-style mislabelling trap for 2020 — but its Q20 options are blank '(see explanation)', its Q22 is the real Q20's option set misplaced, and it omits Q29",
+   "Numbering: real paper order (printed paper/qandahelp/9JP/DanTops), identical to Myschool listing order Q1982-Q2031"
+  ]
+ }
+}

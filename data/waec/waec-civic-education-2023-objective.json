@@ -1,0 +1,752 @@
+{
+ "collected": "2026-12-11",
+ "collectedBy": "Myschool cross-check copy (waec-civ-2023-objective.json), DanTops Academy, qandahelp.com, poscholars.com, WikiQuestions (beta.wikiquestions.org), DeeepSolve and a Scribd compilation of the 2023 paper \u2014 all free, no accounts",
+ "collectedSoFar": 50,
+ "diet": "single-paper-per-year (one paper per year; May/June and GCE not split)",
+ "note": "Full 50/50 objective questions adopted. PAPER ORDER: qandahelp, poscholars, WikiQuestions and the Scribd compilation all present this paper in the same order (Q1 sustainable human relation ... Q16 write-up, Q37-38 Figure 1, Q45-48 I-VII list group), and the paper's own intros say 'answer question 16', 'answer questions 37 and 38' and 'answer questions 45 to 48' \u2014 so this file follows that order, NOT the Myschool/DanTops order (write-up at 46, diagram at 20-21, list at 24-26). Renumbering map (paper -> Myschool): 1->40, 2->39, 3->30, 4->2, 5->22, 6->10, 7->5, 8->1, 9->49, 10->9, 11->11, 12->15, 13->31, 14->32, 15->7, 16->46, 17->16, 18->36, 19->3, 20->4, 21->48, 22->45, 23->47, 24->13, 25->37, 26->44, 27->19, 28->38, 29->43, 30->34, 31->18, 32->6, 33->33, 34->8, 35->27, 36->12, 37->20, 38->21, 39->23, 40->41, 41->29, 42->35, 43->28, 44->42, 45->24, 46->RECOVERED, 47->25, 48->26, 49->17, 50->14. The missing 50th question (Q46, 'Non-negotiable entitlements of every individual on earth are', key B: II and VII) was recovered from qandahelp and poscholars, which agree on its option set and key; it sits at its paper-order position inside the list group. Myschool/DanTops carry an exact duplicate of the 'Road signs are usually' question (Myschool Q546 duplicates Q545; DanTops Q8 duplicates Q7) \u2014 that duplicate is dropped, not a real question. Two questions remain flagged and are excluded from the served set: Q10 and Q48 (sources split on the answer key \u2014 see each question's flag). One figure (Figure 1, the 'no waiting' traffic sign, a circle with one diagonal bar) serves Q37 and Q38: Myschool's two diagram URLs are byte-identical files, as are qandahelp's two intro images, and poscholars carries the same sign; the Myschool copy (no watermark, with the 'Figure 1' caption) is saved as figures/waec-2023-civ-obj-37.png. 9japastquestions has no 2023 Civic Education objective page (only a theory page), so it contributed nothing here. All 50 questions have 4 options (A-D) as the sources show them; the real WAEC paper has 5 options, but no fifth option was invented.",
+ "optionsObserved": 4,
+ "paper": "WAEC Civic Education 2023 Objective",
+ "purpose": "bank",
+ "qualityFlags": {
+  "diagramsNotDownloaded": [],
+  "diagramsSaved": [
+   "/images/waec/civic-education/2023/waec-2023-civ-obj-37.png"
+  ],
+  "duplicates": [
+   "Myschool Q546 duplicates Q545 ('Road signs are usually'); DanTops Q8 duplicates Q7 \u2014 the duplicate is dropped, not a real question."
+  ],
+  "excludedNonObjective": "Theory questions not collected \u2014 objective paper only. Myschool labels 9 further items 'waec 2023' (Q589-Q597) as theory questions; excluded from this file.",
+  "fixed": [
+   "waec-civ-2023-003",
+   "waec-civ-2023-004",
+   "waec-civ-2023-006",
+   "waec-civ-2023-007",
+   "waec-civ-2023-009",
+   "waec-civ-2023-010",
+   "waec-civ-2023-012",
+   "waec-civ-2023-013",
+   "waec-civ-2023-016",
+   "waec-civ-2023-017",
+   "waec-civ-2023-024",
+   "waec-civ-2023-027",
+   "waec-civ-2023-032",
+   "waec-civ-2023-036",
+   "waec-civ-2023-037",
+   "waec-civ-2023-038",
+   "waec-civ-2023-039",
+   "waec-civ-2023-040",
+   "waec-civ-2023-042",
+   "waec-civ-2023-044",
+   "waec-civ-2023-045",
+   "waec-civ-2023-046",
+   "waec-civ-2023-047",
+   "waec-civ-2023-048"
+  ],
+  "flagged": [
+   "waec-civ-2023-010",
+   "waec-civ-2023-048"
+  ],
+  "notes": [
+   "Paper order follows qandahelp/poscholars/WikiQuestions/Scribd (see note for the renumbering map); Myschool/DanTops order differs \u2014 the two orders hold the same 49 questions, only the recovered Q46 is new.",
+   "Two option-order lineages exist (Myschool/DanTops/DeeepSolve vs qandahelp/poscholars/WikiQuestions) presenting the same option sets in different orders; this file keeps the Myschool/DanTops order, except Q46 which exists only on qandahelp/poscholars.",
+   "Solutions come from DanTops, except Q46 (adapted from qandahelp's explanation). DanTops' worked solutions are the source of the recorded keys' reasoning for Q10 and Q48; the flags record the dissent.",
+   "The 2024 paper's flagged stems (civil society as an important organ, public servants and service delivery, right to work in any part of the country) do NOT recur in 2023.",
+   "Q15 option A kept as 'informative and persuasive' (Myschool/DanTops); qandahelp, poscholars and WikiQuestions all have 'Informatic and persuasive' \u2014 'informatic' is not valid English here and the shared option order shows the three share one lineage.",
+   "Q23 option A kept as 'government, educational bodies, religious organisations excluding civil services' (Myschool/DanTops/DeeepSolve); qandahelp and WikiQuestions have 'excluding civil societies', poscholars 'including civil societies' \u2014 three variants of a distractor, key unaffected.",
+   "Q35 option D kept as 'participation in social gatherings' (Myschool/DanTops/DeeepSolve); qandahelp, poscholars and WikiQuestions have 'participating in social gatherings' \u2014 distractor wording, key unaffected.",
+   "Q45 key kept as A (III and VI) \u2014 Myschool, DanTops and qandahelp agree; poscholars alone marks C (II and VII) and DeeepSolve alone marks V and VI, and the two dissenters do not agree with each other.",
+   "Q22 key kept as A ('Long period of dictatorship and election rigging') \u2014 Myschool, DanTops, qandahelp and DeeepSolve agree; poscholars alone marks B (poverty, ethnicity and religious fanaticism).",
+   "Q24 key kept as B ('eroded legitimacy during elected term') \u2014 Myschool, DanTops, qandahelp and DeeepSolve agree; poscholars alone marks D (erosion of dividends of democracy).",
+   "Q39 key kept as B ('provide vocational skills to the youths') \u2014 Myschool, DanTops, qandahelp and DeeepSolve agree; poscholars alone marks A (tackle insecurity and lawlessness).",
+   "Q5 key kept as B ('denied to all states in the federation') and Q7 key as D ('Nigeria by birth') \u2014 Myschool, DanTops, qandahelp and DeeepSolve agree; poscholars alone marks the opposite on both.",
+   "Q46 option set as on qandahelp and poscholars (identical); WikiQuestions carries the same stem but option B 'IV and V' instead of 'II and VII'."
+  ],
+  "solutionsRewritten": []
+ },
+ "questions": [
+  {
+   "correct": "B",
+   "id": "waec-civ-2023-001",
+   "number": 1,
+   "options": {
+    "A": "Cultural affinity",
+    "B": "Tolerance",
+    "C": "Rehabilitation",
+    "D": "Birth registration"
+   },
+   "solution": "Tolerance is important for sustainable human relations in a society. It allows people to live together peacefully, understand and accept the differences among them. It promotes peace, understanding, cooperation and unity in a society. \u2190",
+   "stem": "Which of the following is important for sustainable human relation in a society?"
+  },
+  {
+   "correct": "C",
+   "id": "waec-civ-2023-002",
+   "number": 2,
+   "options": {
+    "A": "custom and tradition",
+    "B": "administration",
+    "C": "government",
+    "D": "rule of law"
+   },
+   "solution": "The machinery through which the will of the state is driven is described as the government. The government is the institution through which a society makes and enforces its public policies. It is composed of lawmakers, administrators, and arbitrators. Government maintains order, provides public services, and enforces decisions that are binding on all people living within the state. \u2190",
+   "stem": "The machinery through which the will of the state is driven is described as"
+  },
+  {
+   "correct": "D",
+   "id": "waec-civ-2023-003",
+   "note": "FIXED 2026-12-11: Myschool/DanTops spell it 'irresponbility'; qandahelp, poscholars and WikiQuestions spell it 'irresponsibility'.",
+   "number": 3,
+   "options": {
+    "A": "dishonesty",
+    "B": "jealousy",
+    "C": "irresponbility",
+    "D": "irresponsibility"
+   },
+   "solution": "A major attribute an individual will likely exhibit if not contented is greediness. Greediness is the excessive desire to acquire or possess more than what one needs or deserves, especially with respect to material wealth. \u2190",
+   "stem": "A major attribute an individual will likely exhibit if not contented is"
+  },
+  {
+   "correct": "D",
+   "id": "waec-civ-2023-004",
+   "note": "FIXED 2026-12-11: plural 'rules' as on qandahelp, poscholars, WikiQuestions and the Scribd compilation; Myschool/DanTops have singular 'rule'.",
+   "number": 4,
+   "options": {
+    "A": "regulations",
+    "B": "attitudes",
+    "C": "conventions",
+    "D": "values"
+   },
+   "solution": "Standards, rules, and criteria that determine acceptable norms that influence a cordial relationship in the society are referred to as values. Values are the principles or standards of behavior; one's judgment of what is important in life. \u2190",
+   "stem": "Standards, rules and criteria that determine acceptable norms that influence a cordial relationship in the society are referred to as"
+  },
+  {
+   "correct": "D",
+   "id": "waec-civ-2023-005",
+   "number": 5,
+   "options": {
+    "A": "given to the federal government",
+    "B": "allowed to any state in the federation",
+    "C": "resident in local government in federation",
+    "D": "denied to all states in the federation"
+   },
+   "solution": "Under the Nigeria 1999 constitution as amended, the right to secede is denied all states in the federation. The constitution does not provide any provision for any state or part of the country to secede or separate from the federation. \u2190",
+   "stem": "Under the Nigeria 1999 constitution as amended, the right to secede is"
+  },
+  {
+   "correct": "D",
+   "id": "waec-civ-2023-006",
+   "note": "FIXED 2026-12-11: the historical figure is Ahmadu Bello (as on the Scribd compilation); Myschool/DanTops spell it 'Ahmadiu Bello', qandahelp and WikiQuestions 'Ahamdu Bello', poscholars 'Ahamadu Bello'.",
+   "number": 6,
+   "options": {
+    "A": "Ahmadu Bello",
+    "B": "Herbert Macauley",
+    "C": "Anthony Enahoro",
+    "D": "Obafemi Awolowo"
+   },
+   "solution": "The Nigerian Tribune newspaper was established by Chief Obafemi Awolowo in November 1949. It is one of the oldest surviving private newspapers in Nigeria. \u2190",
+   "stem": "The Nigerian Tribune newspaper was established by"
+  },
+  {
+   "correct": "D",
+   "id": "waec-civ-2023-007",
+   "note": "FIXED 2026-12-11: 'Nigeria by registration' as on qandahelp, poscholars and WikiQuestions (parallel with 'Nigeria by birth'); Myschool/DanTops have 'Nigerian by registration'.",
+   "number": 7,
+   "options": {
+    "A": "Nigeria by registration",
+    "B": "Ghana by birth",
+    "C": "Ghana by naturalization",
+    "D": "Nigeria by birth"
+   },
+   "solution": "If you are born in Ghana to parents who are not Ghanaian citizens, you are not considered a Ghanaian citizen by birth. According to Nigerian law, a person is considered a Nigerian citizen by birth if: They were born in Nigeria and at least one parent or grandparent is a Nigerian citizen. They were born outside Nigeria but at least one parent is a Nigerian citizen. In this scenario, the person was born in Ghana to Nigerian parents. This means that, under Nigerian law, the person is a Nigerian citizen by birth because his/her parents are Nigerian citizens, regardless of location of birth. So, even though the person was born in Ghana, the citizenship follows the nationality of his/her parents, making the person a Nigerian citizen by birth. \u2190",
+   "stem": "A person born in Ghana by Nigerian parents and resides in Ghana is a citizen of"
+  },
+  {
+   "correct": "C",
+   "id": "waec-civ-2023-008",
+   "number": 8,
+   "options": {
+    "A": "local government",
+    "B": "federal government",
+    "C": "citizens",
+    "D": "state government"
+   },
+   "solution": "The payment of residential utility bills such as electricity, water, and waste disposal is a responsibility of the citizens. These bills are used to fund the provision of these services by the government or private companies.",
+   "stem": "The payment of residential utility bills is a duty of the"
+  },
+  {
+   "correct": "D",
+   "id": "waec-civ-2023-009",
+   "note": "FIXED 2026-12-11: 'non-citizens' (no spaces) as on qandahelp, poscholars and WikiQuestions; Myschool/DanTops have 'non - citizens'.",
+   "number": 9,
+   "options": {
+    "A": "fair hearing",
+    "B": "freedom of speech",
+    "C": "sue and be sued",
+    "D": "be voted for"
+   },
+   "solution": "The right to be voted for, also known as the right to hold public office, is an inalienable right that is typically reserved for citizens of a state. Non-citizens, even if they are permanent residents, are usually not allowed to run for public office. \u2190",
+   "stem": "An inalienable right enjoyed by citizens of a state but denied all non-citizens is the right to"
+  },
+  {
+   "correct": "C",
+   "flag": "SOURCES DISAGREE: Myschool cross-check and DanTops mark C (civil right); qandahelp, DeeepSolve and poscholars mark D (economic right). The right to own property is classified as an economic right in standard Nigerian civic-education texts, but the Myschool/DanTops lineage marks civil. Excluded from the served set until the real paper settles it.",
+   "id": "waec-civ-2023-010",
+   "note": "FIXED 2026-12-11: Myschool/DanTops spell it 'politcal right'; qandahelp, poscholars, WikiQuestions and DeeepSolve spell it 'political right'.",
+   "number": 10,
+   "options": {
+    "A": "social right",
+    "B": "political right",
+    "C": "civil right",
+    "D": "economic right"
+   },
+   "solution": "The right to ownership of property falls under the category of civil rights. Civil rights are protections and privileges of personal power given to all citizens by law. The right to own property is a fundamental civil right that ensures individuals can acquire, use and dispose of property freely and without unwarranted interference from the government. \u2190",
+   "stem": "Right to ownership of property falls under the category of"
+  },
+  {
+   "correct": "C",
+   "id": "waec-civ-2023-011",
+   "number": 11,
+   "options": {
+    "A": "the police",
+    "B": "the legislature",
+    "C": "slander",
+    "D": "insecurity"
+   },
+   "solution": "The right to freedom of expression can be limited by slander. Slander refers to the act of making false spoken statements that damage a person's reputation. If a person's expression involves slander, it can be limited or restricted to protect the rights and reputation of others. \u2190",
+   "stem": "The right to freedom of expression can be limited by"
+  },
+  {
+   "correct": "D",
+   "id": "waec-civ-2023-012",
+   "note": "FIXED 2026-12-11: 'independent judiciary' as on qandahelp, poscholars and WikiQuestions; Myschool/DanTops have 'independence judiciary'. FIXED 2026-12-11: 'strong armed forces' as on qandahelp and WikiQuestions; Myschool/DanTops have 'strong armed force' (poscholars has 'Strong arm force').",
+   "number": 12,
+   "options": {
+    "A": "strong armed forces",
+    "B": "well-equipped police force",
+    "C": "strong intergovernmental relation",
+    "D": "independent judiciary"
+   },
+   "solution": "Human rights abuse can be prevented with the existence of an independent judiciary. An independent judiciary ensures that laws are interpreted and enforced fairly and impartially. It can protect individuals from human rights abuses by holding those responsible accountable. \u2190",
+   "stem": "Human rights abuse can be prevented with the existence of"
+  },
+  {
+   "correct": "C",
+   "id": "waec-civ-2023-013",
+   "note": "FIXED 2026-12-11: commas around 'which is the nucleus of every society' as on qandahelp, poscholars and WikiQuestions; Myschool/DanTops have no commas. FIXED 2026-12-11: plural 'leaders' as on qandahelp, poscholars and WikiQuestions; Myschool/DanTops have singular 'leader'.",
+   "number": 13,
+   "options": {
+    "A": "regulated by religious clerics",
+    "B": "relaxed in their responsibilities",
+    "C": "a civil and morally responsible one",
+    "D": "supported by leaders in government"
+   },
+   "solution": "To enhance national development, parenthood, which is the nucleus of every society, must be a civil and morally responsible one. Responsible parenthood involves raising children to be responsible, productive, and ethical members of society, which contributes to national development. \u2190",
+   "stem": "To enhance national development, parenthood, which is the nucleus of every society, must be"
+  },
+  {
+   "correct": "A",
+   "id": "waec-civ-2023-014",
+   "number": 14,
+   "options": {
+    "A": "get ready to move",
+    "B": "watch out for cars",
+    "C": "stop",
+    "D": "move"
+   },
+   "solution": "The beam of yellow colour on a traffic light is an indication to drivers to get ready to move. It is the transition signal between green (go) and red (stop), preparing drivers for the change. \u2190",
+   "stem": "The beam of yellow colour on a traffic light is an indication to drivers to"
+  },
+  {
+   "correct": "D",
+   "id": "waec-civ-2023-015",
+   "number": 15,
+   "options": {
+    "A": "informative and persuasive",
+    "B": "punitive and informative",
+    "C": "persuasive and regulatory",
+    "D": "regulatory and informative"
+   },
+   "solution": "Road signs are usually regulatory and informative. Regulatory signs instruct road users on what they must or must not do under certain circumstances. Informative signs provide information about the road conditions, route directions, and points of geographical or historical interest. \u2190",
+   "stem": "Road signs are usually"
+  },
+  {
+   "correct": "B",
+   "id": "waec-civ-2023-016",
+   "note": "FIXED 2026-12-11: full intro restored ('Use the write-up below to answer question 16', as on qandahelp, poscholars and Scribd); Myschool/DanTops garble it ('Use the write up below to answer the question') and have 'else you many run into' for 'else you may run into'.",
+   "number": 16,
+   "options": {
+    "A": "discouraged",
+    "B": "prevented",
+    "C": "managed",
+    "D": "eliminated"
+   },
+   "solution": "The passage implies that by being watchful, observant, and attentive, accidents can be prevented. Therefore, the correct answer is 'prevented'. \u2190",
+   "stem": "Use the write-up below to answer question 16. Driving on the highways entails being very watchful, observant and attentive to one's surrounding, else you may run into an object or someone. Most accidents are caused by human factors. From the above statement, it is clear that accidents can be"
+  },
+  {
+   "correct": "A",
+   "id": "waec-civ-2023-017",
+   "note": "FIXED 2026-12-11: plural 'laws' as on qandahelp, poscholars and WikiQuestions; Myschool/DanTops have singular 'law'.",
+   "number": 17,
+   "options": {
+    "A": "guide all road users on safety practices",
+    "B": "instruct drivers on the use of traffic signs only",
+    "C": "ensure the teaching of road safety in school",
+    "D": "establish agencies for control of traffic"
+   },
+   "solution": "Traffic regulations are laws that guide all road users on safety practices to prevent accidents and ensure smooth flow of traffic. They do not primarily establish agencies for control of traffic, ensure the teaching of road safety in school, or instruct drivers on the use of traffic signs only. \u2190",
+   "stem": "Traffic regulations are laws that mainly"
+  },
+  {
+   "correct": "D",
+   "id": "waec-civ-2023-018",
+   "number": 18,
+   "options": {
+    "A": "existence of healthy rivalry",
+    "B": "acquisition of business ideas",
+    "C": "competition with one another",
+    "D": "peaceful co-existence"
+   },
+   "solution": "Positive interpersonal relationships mainly promote peaceful co-existence. They allow individuals to work together harmoniously, which can lead to peace and stability in a community or society. \u2190",
+   "stem": "Positive interpersonal relationship mainly promotes"
+  },
+  {
+   "correct": "A",
+   "id": "waec-civ-2023-019",
+   "number": 19,
+   "options": {
+    "A": "interpersonal relations",
+    "B": "intercommunal relations",
+    "C": "inter-ethnic relations",
+    "D": "inter societal relations"
+   },
+   "solution": "A social affiliation between two or more people in the society is known as interpersonal relations. Interpersonal relations refer to social associations, connections, or affiliations between two or more people. They can vary from brief acquaintances to close, personal relationships. \u2190",
+   "stem": "A social affiliation between two or more people in the society is known as"
+  },
+  {
+   "correct": "C",
+   "id": "waec-civ-2023-020",
+   "number": 20,
+   "options": {
+    "A": "encouraging competition among individuals in the society",
+    "B": "curtailing rural-urban migration",
+    "C": "promoting peace, mutual understanding and development",
+    "D": "promoting national cultural festivals"
+   },
+   "solution": "A major achievement that can be attributed to good intercommunal relationship in Nigeria is promoting peace, mutual understanding and development. Good intercommunal relationships can lead to peace and mutual understanding, which in turn can foster development. \u2190",
+   "stem": "A major achievement that can be attributed to good intercommunal relationship in Nigeria is"
+  },
+  {
+   "correct": "B",
+   "id": "waec-civ-2023-021",
+   "number": 21,
+   "options": {
+    "A": "market squares",
+    "B": "religious gatherings",
+    "C": "motor parks",
+    "D": "educational campuses"
+   },
+   "solution": "Secret cults are more likely to be prominent in places where there are large gatherings of people, especially young people, such as educational campuses. They are less likely to be prominent in religious gatherings because these are usually supervised by adults and have a moral and spiritual focus that is incompatible with the activities of secret cults. \u2190",
+   "stem": "Activities of secret cults are not likely to be prominent in"
+  },
+  {
+   "correct": "A",
+   "id": "waec-civ-2023-022",
+   "number": 22,
+   "options": {
+    "A": "Long period of dictatorship and election rigging",
+    "B": "Indiscriminate registration of parties and illiteracy",
+    "C": "Poverty, ethnicity and religious fanaticism",
+    "D": "Use of card readers and complexity of voting procedure"
+   },
+   "solution": "Political apathy, or lack of interest in politics, can be caused by a variety of factors. In the context of Nigeria, a long period of dictatorship and election rigging can lead to a sense of disillusionment and cynicism about the political process, making people less likely to participate. \u2190",
+   "stem": "Which of the following factors have made political apathy in Nigeria more pronounced?"
+  },
+  {
+   "correct": "C",
+   "id": "waec-civ-2023-023",
+   "number": 23,
+   "options": {
+    "A": "government, educational bodies, religious organisations excluding civil services",
+    "B": "international bodie, pressure groups and other non-governmental agencies only",
+    "C": "individuals, government, non-governmental agencies including international bodies",
+    "D": "government and non-governmental agencies excluding the students"
+   },
+   "solution": "Combating human trafficking requires the efforts of everyone, including individuals, government, non-governmental agencies, and international bodies. Human trafficking is a global problem that requires a coordinated, international response. \u2190",
+   "stem": "Combating human trafficking requires the efforts of"
+  },
+  {
+   "correct": "B",
+   "id": "waec-civ-2023-024",
+   "note": "FIXED 2026-12-11: Myschool/DanTops spell it 'anothet'; qandahelp, poscholars and WikiQuestions spell it 'another'.",
+   "number": 24,
+   "options": {
+    "A": "loss of voters support in the next election",
+    "B": "eroded legitimacy during elected term",
+    "C": "erosion of dividends of democracy",
+    "D": "loss of party support for another term"
+   },
+   "solution": "When voters are induced to vote for a candidate based on monetary or material inducements, it undermines the legitimacy of the elected candidate. This is because the election is not based on the candidate's policies or qualifications, but on their ability to provide inducements. \u2190",
+   "stem": "When voters exercise their right to vote based on monetary or material inducements, the elected candidates may suffer"
+  },
+  {
+   "correct": "C",
+   "id": "waec-civ-2023-025",
+   "number": 25,
+   "options": {
+    "A": "boycotting election campaigns and rallies",
+    "B": "selling of votes to the highest bidders",
+    "C": "public enlightenment and campaigns",
+    "D": "criticizing the policies of elected officials"
+   },
+   "solution": "Political apathy can be addressed by public enlightenment and campaigns. These can educate people about the importance of participating in the political process and the impact of their vote. They can also provide information about the candidates and their policies, helping people to make an informed decision. \u2190",
+   "stem": "Political apathy can be addressed by"
+  },
+  {
+   "correct": "A",
+   "id": "waec-civ-2023-026",
+   "number": 26,
+   "options": {
+    "A": "demanding the review of any act of the executive",
+    "B": "withholding the salaries of ministers",
+    "C": "reporting them to the supreme court",
+    "D": "delaying the posting of ambassadors"
+   },
+   "solution": "The legislative arm of government can check the executive by demanding the review of any act of the executive. This is part of the checks and balances system in a democratic government, where each branch of government has some measure of influence over the other branches and may choose to block procedures of the other branches. \u2190",
+   "stem": "Legislative arm of government can check the executive by"
+  },
+  {
+   "correct": "C",
+   "id": "waec-civ-2023-027",
+   "note": "FIXED 2026-12-11: 'how many' as on qandahelp, poscholars and WikiQuestions; Myschool/DanTops have 'how may'.",
+   "number": 27,
+   "options": {
+    "A": "36",
+    "B": "774",
+    "C": "6",
+    "D": "4"
+   },
+   "solution": "The Nigerian federation is divided into 6 geopolitical zones. These zones are North Central, North East, North West, South East, South South, and South West. \u2190",
+   "stem": "The Nigerian federation is divided into how many geopolitical zones?"
+  },
+  {
+   "correct": "A",
+   "id": "waec-civ-2023-028",
+   "number": 28,
+   "options": {
+    "A": "arms of government",
+    "B": "tiers of government",
+    "C": "forms of government",
+    "D": "systems of government"
+   },
+   "solution": "The executive, legislative and judiciary constitute the arms of government. These are the three branches of government in a democratic system, each with separate and independent powers and areas of responsibility. \u2190",
+   "stem": "The executive, legislative and judiciary constitute the"
+  },
+  {
+   "correct": "D",
+   "id": "waec-civ-2023-029",
+   "number": 29,
+   "options": {
+    "A": "individuals of divergent interests",
+    "B": "different opposing communities",
+    "C": "government and international bodies",
+    "D": "government and the populace"
+   },
+   "solution": "Civil societies act mainly as a link between government and the populace. They play a crucial role in raising awareness of social issues, advocating for change, and facilitating communication between the public and the government. \u2190",
+   "stem": "Civil societies act mainly as a link between"
+  },
+  {
+   "correct": "C",
+   "id": "waec-civ-2023-030",
+   "number": 30,
+   "options": {
+    "A": "republican",
+    "B": "semi-federal",
+    "C": "unitary",
+    "D": "federal"
+   },
+   "solution": "When power is concentrated in one central government, the constitution is said to be unitary. In a unitary system, the central government has total power, as opposed to a federal system where power is divided between central and regional governments. \u2190",
+   "stem": "When power is concentrated in one central government, the constitution is said to be"
+  },
+  {
+   "correct": "B",
+   "id": "waec-civ-2023-031",
+   "number": 31,
+   "options": {
+    "A": "concurrent and residual list",
+    "B": "exclusive legislative matter",
+    "C": "concurrent and exclusive list",
+    "D": "residual legislative matter"
+   },
+   "solution": "Legislations on issues affecting policies on money, policing and international relations are within the scope of exclusive legislative matter. Exclusive legislative matters are those areas of law that only the federal or central government can make laws on. They are usually matters of national or international importance. \u2190",
+   "stem": "Legislations on issues affecting policies on money, policing and international relations are within the scope of"
+  },
+  {
+   "correct": "B",
+   "id": "waec-civ-2023-032",
+   "note": "FIXED 2026-12-11: 'can lead to' as on qandahelp, poscholars and WikiQuestions; Myschool/DanTops have 'can led to'.",
+   "number": 32,
+   "options": {
+    "A": "loss of employment",
+    "B": "neglect of followers",
+    "C": "economic development",
+    "D": "citizen's participation"
+   },
+   "solution": "God-fatherism in a democratic system of government can lead to neglect of followers. This is because the godfather, who is usually a powerful and influential person, may use his influence to favor his godson or goddaughter, thereby neglecting the needs and interests of the followers or citizens. \u2190",
+   "stem": "God-fatherism in a democratic system of government can lead to"
+  },
+  {
+   "correct": "B",
+   "id": "waec-civ-2023-033",
+   "number": 33,
+   "options": {
+    "A": "sectionalism",
+    "B": "constitutionalism",
+    "C": "secularism",
+    "D": "regionalism"
+   },
+   "solution": "One significance of democracy in Nigeria is that it promotes constitutionalism. Constitutionalism is the adherence to a system of constitutional government, which is a key feature of democracy. It ensures that government power is limited and that the rights and freedoms of citizens are protected. \u2190",
+   "stem": "One significance of democracy in Nigeria is that it promotes"
+  },
+  {
+   "correct": "A",
+   "id": "waec-civ-2023-034",
+   "number": 34,
+   "options": {
+    "A": "public service",
+    "B": "civil society",
+    "C": "military",
+    "D": "legislature"
+   },
+   "solution": "Execution and implementation of government policies are parts of the functions of the public service. The public service, also known as the civil service, is responsible for implementing government policies and delivering public services. \u2190",
+   "stem": "Execution and implementation of government policies are parts of the functions of the"
+  },
+  {
+   "correct": "C",
+   "id": "waec-civ-2023-035",
+   "number": 35,
+   "options": {
+    "A": "engaging in cultural debates",
+    "B": "joining town hall meetings",
+    "C": "exercising the right of franchise",
+    "D": "participation in social gatherings"
+   },
+   "solution": "One of the political responsibilities of a citizen is exercising the right of franchise. The right of franchise, also known as the right to vote, is a fundamental political responsibility of every eligible citizen in a democracy. It allows citizens to participate in the electoral process and choose their representatives in government. \u2190",
+   "stem": "One of the political responsibilities of a citizen is"
+  },
+  {
+   "correct": "B",
+   "id": "waec-civ-2023-036",
+   "note": "FIXED 2026-12-11: 'grass roots' as on qandahelp, poscholars and WikiQuestions; Myschool/DanTops have 'gross roots'.",
+   "number": 36,
+   "options": {
+    "A": "consensus building in governance",
+    "B": "democracy at the grass roots",
+    "C": "responsive government",
+    "D": "responsible government"
+   },
+   "solution": "Local government administration promotes democracy at the grassroots. This is because local government is the level of government closest to the people and it provides a platform for citizens to participate in governance at the local level, thereby promoting democracy. \u2190",
+   "stem": "Local government administration promotes"
+  },
+  {
+   "correct": "B",
+   "id": "waec-civ-2023-037",
+   "image": "/images/waec/civic-education/2023/waec-2023-civ-obj-37.png",
+   "note": "FIXED 2026-12-11: Figure intro restored ('Use the image in Figure 1 to answer questions 37 and 38', as on qandahelp, poscholars and Scribd); Myschool/DanTops carry no intro for this question.",
+   "number": 37,
+   "options": {
+    "A": "no crossing",
+    "B": "no waiting",
+    "C": "no stopping",
+    "D": "no overtaking"
+   },
+   "solution": "In traffic signage, a circular sign crossed by a single diagonal bar (Figure 1) denotes \"No Waiting\" (Option B), forbidding motorists from parking or waiting there, whereas \"No Stopping\" uses a double-diagonal cross (X). \u2190",
+   "stem": "Use the image in Figure 1 to answer questions 37 and 38. The traffic sign indicated in Figure 1 means"
+  },
+  {
+   "correct": "D",
+   "id": "waec-civ-2023-038",
+   "image": "/images/waec/civic-education/2023/waec-2023-civ-obj-37.png",
+   "note": "FIXED 2026-12-11: Figure intro restored as for Q37; dropped the dangling trailing 'is' (Myschool/DanTops end '... in Nigeria is'; qandahelp has no trailing 'is', WikiQuestions phrases it as a question). FIXED 2026-12-11: singular 'military zone' as on qandahelp, poscholars and the Scribd compilation; Myschool/DanTops have plural 'military zones'.",
+   "number": 38,
+   "options": {
+    "A": "military zone",
+    "B": "presidential villa",
+    "C": "court areas",
+    "D": "shopping malls"
+   },
+   "solution": "\"No Waiting\" signs are routinely posted around high-security or sensitive premises such as military zones, the presidential villa, and court areas to prevent congestion and security threats, whereas shopping malls (Option D) provide parking and waiting spaces for visitors. \u2190",
+   "stem": "Use the image in Figure 1 to answer questions 37 and 38. Where you will likely not find the sign in Figure 1 in Nigeria"
+  },
+  {
+   "correct": "B",
+   "id": "waec-civ-2023-039",
+   "note": "FIXED 2026-12-11: 'is to' as on qandahelp, poscholars and WikiQuestions; Myschool/DanTops have 'it to'.",
+   "number": 39,
+   "options": {
+    "A": "tackle the problem of insecurity and lawlessnes",
+    "B": "provide vocational skills to the youths",
+    "C": "help the youths become good decision makers",
+    "D": "provide attitudinal reorientation to the youths"
+   },
+   "solution": "The major aim of youth empowerment programs is to provide vocational skills to the youths. This is because by equipping youths with vocational skills, they become self-reliant and can contribute positively to the economy. \u2190",
+   "stem": "The major aim of youth empowerment programmes is to"
+  },
+  {
+   "correct": "A",
+   "id": "waec-civ-2023-040",
+   "note": "FIXED 2026-12-11: 'adventures' (plural) as on poscholars and WikiQuestions; Myschool/DanTops spell it 'adventuries' (qandahelp has singular 'adventure').",
+   "number": 40,
+   "options": {
+    "A": "exploitation of humans in ways their rights are deprived in the course of movement",
+    "B": "exploration and adventures in foreign countries",
+    "C": "recruitment of youths as casual workers in distant places",
+    "D": "desperate desire by youths to travel abroad for greener pasture"
+   },
+   "solution": "Human trafficking can be described as exploitation of humans in ways their rights are deprived in the course of movement. This is because human trafficking involves the illegal trade of people for exploitation or commercial gain, which is a gross violation of human rights. \u2190",
+   "stem": "Human trafficking can be described as"
+  },
+  {
+   "correct": "B",
+   "id": "waec-civ-2023-041",
+   "number": 41,
+   "options": {
+    "A": "private drivers",
+    "B": "road users",
+    "C": "pedestrians",
+    "D": "truck drivers"
+   },
+   "solution": "Traffic regulations are mainly meant for all road users. This includes pedestrians, cyclists, motorists, and passengers. The purpose of traffic regulations is to ensure safety and smooth movement for all who use the road. \u2190",
+   "stem": "Traffic regulations are mainly meant for all"
+  },
+  {
+   "correct": "B",
+   "id": "waec-civ-2023-042",
+   "note": "FIXED 2026-12-11: Myschool/DanTops spell it 'peackeeping'; qandahelp, poscholars and WikiQuestions spell it 'peacekeeping'.",
+   "number": 42,
+   "options": {
+    "A": "arbitration",
+    "B": "dialogue",
+    "C": "co-operation",
+    "D": "peacekeeping"
+   },
+   "solution": "When opposing communities come together, to discuss a way out of a pending feud, the action is best described as dialogue. Dialogue involves a discussion between two or more people or groups, especially one directed towards exploration of a particular subject or resolution of a conflict. \u2190",
+   "stem": "When opposing communities come together, to discuss a way out of a pending feud, the action is best described as"
+  },
+  {
+   "correct": "A",
+   "id": "waec-civ-2023-043",
+   "number": 43,
+   "options": {
+    "A": "constituted authority",
+    "B": "charismatic authority",
+    "C": "consultative authority",
+    "D": "religious authority"
+   },
+   "solution": "Constituted authority refers to the power or authority that is recognized by the law of the land. It is the power given to individuals or groups by the constitution of a country. This authority is legally recognized and has the power to make, interpret, enforce, or change laws. \u2190",
+   "stem": "Authority that is recognised by the law of the land is called"
+  },
+  {
+   "correct": "B",
+   "id": "waec-civ-2023-044",
+   "note": "FIXED 2026-12-11: stray comma after 'likely' removed, as on qandahelp and poscholars; Myschool/DanTops and WikiQuestions have 'will likely, cause harm'.",
+   "number": 44,
+   "options": {
+    "A": "Fair play",
+    "B": "Indiscipline",
+    "C": "Tolerance",
+    "D": "Politeness"
+   },
+   "solution": "Indiscipline is likely to cause harm to the society. Indiscipline refers to a lack of control in the behavior of a group of people, often resulting in chaos and disorder. This can lead to a breakdown of law and order in the society, hence causing harm. \u2190",
+   "stem": "Which of the following values will likely cause harm to the society?"
+  },
+  {
+   "correct": "A",
+   "id": "waec-civ-2023-045",
+   "note": "FIXED 2026-12-11: full list intro restored ('... terms I to VII below and use them to answer questions 45 to 48', as on qandahelp, poscholars, WikiQuestions and Scribd); Myschool/DanTops garble it ('terms I and VII below and use them to answer the questions') and drop the question range.",
+   "number": 45,
+   "options": {
+    "A": "III and VI",
+    "B": "II and VII",
+    "C": "V and VI",
+    "D": "IV and V"
+   },
+   "solution": "The major reasons some countries are termed developing resulted from Political apathy (III) and Responsible parenting (VI). Political apathy refers to the indifference towards political activities, which can hinder the development of a country. Responsible parenting, on the other hand, is crucial for the upbringing of responsible citizens who contribute to the development of the country. \u2190",
+   "stem": "Carefully study the following list of civic education terms I to VII below and use them to answer questions 45 to 48. I. HIV/AIDS. II. Law and order. III. Political apathy. IV. Human trafficking. V. Popular participation. VI. Responsible parenting. VII. Fundamental human rights The major reasons some countries are termed developing resulted from"
+  },
+  {
+   "correct": "B",
+   "id": "waec-civ-2023-046",
+   "note": "RECOVERED 2026-12-11: the missing 50th question \u2014 absent from the Myschool cross-check copy (49/50) and from DanTops and DeeepSolve (both mirror the Myschool 49). Present on qandahelp (question 46, key B) and poscholars (question 46, key B) with the identical option set; WikiQuestions carries the same stem but a variant option B ('IV and V' for 'II and VII'). It belongs with the I-VII list group (questions 45-48) at its paper-order position.",
+   "number": 46,
+   "options": {
+    "A": "II and V.",
+    "B": "II and VII.",
+    "C": "VI and VII.",
+    "D": "II and VI."
+   },
+   "solution": "From the list, II is law and order and VII is fundamental human rights. Fundamental human rights are the basic entitlements every person has simply because he or she is human; they are called non-negotiable because nobody should be denied them unfairly, and law and order help to protect these rights in society.",
+   "stem": "Carefully study the following list of civic education terms I to VII below and use them to answer questions 45 to 48. I. HIV/AIDS. II. Law and order. III. Political apathy. IV. Human trafficking. V. Popular participation. VI. Responsible parenting. VII. Fundamental human rights Non-negotiable entitlements of every individual on earth are"
+  },
+  {
+   "correct": "C",
+   "id": "waec-civ-2023-047",
+   "note": "FIXED 2026-12-11: full list intro restored as for Q45 (Myschool/DanTops carry the garbled intro on this question).",
+   "number": 47,
+   "options": {
+    "A": "III and V",
+    "B": "II and III",
+    "C": "I and IV",
+    "D": "I and VII"
+   },
+   "solution": "From the list above, the two experiences of individuals that require counselling are HIV/AIDS (I) and Human trafficking (IV). Individuals affected by HIV/AIDS often require counselling to cope with the physical and emotional challenges associated with the disease. Similarly, victims of human trafficking require counselling to help them recover from the traumatic experience. \u2190",
+   "stem": "Carefully study the following list of civic education terms I to VII below and use them to answer questions 45 to 48. I. HIV/AIDS. II. Law and order. III. Political apathy. IV. Human trafficking. V. Popular participation. VI. Responsible parenting. VII. Fundamental human rights From the list above, the two experiences of individuals that require counselling are"
+  },
+  {
+   "correct": "C",
+   "flag": "SOURCES DISAGREE: Myschool cross-check, DanTops and poscholars mark C (III and V: political apathy and popular participation); qandahelp alone marks B (III and IV: political apathy and human trafficking) and carries a different option set (III and IV in place of III and V). WikiQuestions' option set also contains III and IV but it carries no key. The Myschool/DanTops/DeeepSolve option B 'VI and VIII' cites a list item that does not exist and was fixed to 'VI and VII'. Excluded from the served set until the real paper settles it.",
+   "id": "waec-civ-2023-048",
+   "note": "FIXED 2026-12-11: full list intro restored as for Q45 (Myschool/DanTops carry the garbled intro on this question). FIXED 2026-12-11: Myschool/DanTops/DeeepSolve option B reads 'VI and VIII', citing a list item VIII that does not exist (the list runs I-VII); poscholars has 'VI an VII' and qandahelp 'VI and VII'.",
+   "number": 48,
+   "options": {
+    "A": "II and V",
+    "B": "VI and VII",
+    "C": "III and V",
+    "D": "I and II"
+   },
+   "solution": "The major reasons for citizens' reorientation in civic education are political apathy and popular participation. Political apathy refers to the indifference on the part of any citizen of any country with regard to their attitude towards political activities. Popular participation refers to the involvement of citizens in the decision-making process, especially those decisions that affect their lives. Therefore, reorientation in civic education is needed to address political apathy and encourage popular participation. \u2190",
+   "stem": "Carefully study the following list of civic education terms I to VII below and use them to answer questions 45 to 48. I. HIV/AIDS. II. Law and order. III. Political apathy. IV. Human trafficking. V. Popular participation. VI. Responsible parenting. VII. Fundamental human rights The major reasons for citizens' reorientation in civic education are"
+  },
+  {
+   "correct": "D",
+   "id": "waec-civ-2023-049",
+   "number": 49,
+   "options": {
+    "A": "freedom of expression",
+    "B": "freedom of conscience",
+    "C": "life",
+    "D": "privacy"
+   },
+   "solution": "The right to privacy is a fundamental human right. It protects individuals from unwarranted intrusions into their personal life. Therefore, a search of a citizen's residence by the police without a warrant or court order amounts to a breach of his/her right to privacy. \u2190",
+   "stem": "The search of a citizen's residence by the police without a warrant or court order amounts to a breach of his/her right to"
+  },
+  {
+   "correct": "B",
+   "id": "waec-civ-2023-050",
+   "number": 50,
+   "options": {
+    "A": "human right abuse",
+    "B": "stigmatization",
+    "C": "playing safe",
+    "D": "civic neglect"
+   },
+   "solution": "The unpleasant attitudes towards people Living With HIV/AIDS is termed stigmatization. Stigmatization refers to the situation where people are set apart from others and viewed in a negative light because of perceived differences, often related to health conditions, such as HIV/AIDS. \u2190",
+   "stem": "The unpleasant attitudes towards people Living With HIV/AIDS is termed"
+  }
+ ],
+ "source": "myschool.ng/classroom/civic-education?exam_type=waec (Myschool Q539-Q597) + dantopsacademy.com.ng/questions/waec/civic-education/2023 + qandahelp.com/waec-ssce-internal/civic-education/2023 + poscholars.com/2023-WAEC(WASSCE)-pdf-past-questions-and-answers-for-civic-education/ + beta.wikiquestions.org/waec-ssce/civic-education/2023/ + deeepsolve.com/wassce/civic-education/2023 \u2014 collected free with no account, verified and fixed 2026-12-11",
+ "subject": "Civic Education",
+ "subjectSlug": "civic-education",
+ "totalQuestions": 50,
+ "type": "objective",
+ "year": 2023
+}

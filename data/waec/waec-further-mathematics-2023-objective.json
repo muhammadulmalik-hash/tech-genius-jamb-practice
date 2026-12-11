@@ -1,0 +1,607 @@
+{
+ "paper": "WAEC Further Mathematics 2023 Objective",
+ "subject": "Further Mathematics",
+ "subjectSlug": "further-mathematics",
+ "year": 2023,
+ "type": "objective",
+ "diet": "single-paper-per-year (one paper per year; May/June and GCE not split)",
+ "source": "https://myschool.ng/classroom/further-mathematics?exam_type=waec&exam_year=2023 (Myschool Q68814-Q69494, cross-check copy) + https://www.qandahelp.com/waec-ssce-internal/further-maths/2023 (all 40 individual question pages) + https://www.jobzilla.ng/questions/waec?subject=further-mathematics (pages 1-8) + https://www.supergb.com/cbt/assessment/take/ssce/waec/practice/7c438749-e9ff-4aa6-8c09-7e9ed078aa79 — collected free with no account, verified question by question and fixed 2026-12-11. NOTE: 9japastquestions.com's 'Further Mathematics 2023 Objective' page is a mislabelled copy of the 2024 paper (all 40 stems identical to the 2024 bank paper) and was NOT used.",
+ "collected": "2026-12-11",
+ "collectedBy": "Myschool + qandahelp.com + jobzilla.ng + supergb.com (no account, free)",
+ "totalQuestions": 40,
+ "collectedSoFar": 40,
+ "optionsObserved": 4,
+ "purpose": "bank",
+ "note": "Adopted into the WAEC bank 2026-12-11 after question-by-question verification against qandahelp (all 40 individual pages), jobzilla and supergb, with every answer recomputed by hand. The 40 stems agree across all four sources and the numbering follows Myschool (the real paper order, as proven by the 2024 paper where Myschool's order matches the adopted bank file); qandahelp, jobzilla and supergb all present the same 40 questions in different orders. 9japastquestions shows FOUR options (A-D) while real WAEC papers have five; this paper is a 4-option version. Further Mathematics Paper 1 is 40 questions, so 40/40 is complete. FIXED: Q4 options (mixed numbers 1 1/6 and 3 1/6, Myschool drops the spaces); Q12 stem (Q set and universal set completed); Q18 correct D -> B (62 N, 200 deg, not 020 deg — the Myschool lineage takes the first-quadrant angle and ignores the quadrant); Q19 stem (range 0 deg < theta < 90 deg); Q22 answer stands at 2.0 (qandahelp's flag and jobzilla's mark both contradict their own workings, which compute 2.0); Q23 options (mixed numbers 5 2/5, 4 1/5, 13 1/2, 6 3/4); Q35 stem (1/9); Q36 option D (2, -3/2). FLAGGED and excluded from the served set: Q13 (option sets disagree between the Myschool/jobzilla/supergb lineage and qandahelp). Diagrams: Q16 (marks/frequency table) downloaded as WebP from qandahelp and served; Q7's operation table is carried in the stem text — qandahelp's image of it was checked and rejected because its rows x and y differ from the text table in all three other sources and would leave the question with two left identities and no two-sided identity. The 2024 disputed stems (Q9, Q25, Q37, Q39 of the 2024 paper) do not recur in this 2023 set.",
+ "questions": [
+  {
+   "id": "waec-fma-2023-001",
+   "number": 1,
+   "stem": "Calculate, correct to one decimal place, the angle between 5i + 12j and −2i + 3j.",
+   "options": {
+    "A": "56.3°",
+    "B": "76.3°",
+    "C": "66.4°",
+    "D": "54.8°"
+   },
+   "correct": "A",
+   "solution": "cos θ = ((5)(−2) + (12)(3))/(13√13) = 26/(13√13) = 2/√13 ≈ 0.5547, so θ = arccos(0.5547) ≈ 56.3°."
+  },
+  {
+   "id": "waec-fma-2023-002",
+   "number": 2,
+   "stem": "Find the equation of the normal to the curve y = 3x² + 2 at point (1, 5).",
+   "options": {
+    "A": "6y − x − 29 = 0",
+    "B": "6y + x − 31 = 0",
+    "C": "y − 6x − 1 = 0",
+    "D": "y − 6x + 1 = 0"
+   },
+   "correct": "B",
+   "solution": "dy/dx = 6x = 6 at x = 1, so the normal gradient is −1/6. Through (1, 5): y − 5 = −1/6 (x − 1), giving 6y + x − 31 = 0."
+  },
+  {
+   "id": "waec-fma-2023-003",
+   "number": 3,
+   "stem": "The distance S metres moved by a body in t seconds is given by S = 5t³ − (19/2)t² + 6t − 4. Calculate the acceleration of the body after 2 seconds.",
+   "options": {
+    "A": "19 ms⁻²",
+    "B": "21 ms⁻²",
+    "C": "41 ms⁻²",
+    "D": "31 ms⁻²"
+   },
+   "correct": "C",
+   "solution": "v = dS/dt = 15t² − 19t + 6, so a = dv/dt = 30t − 19. At t = 2: a = 60 − 19 = 41 ms⁻²."
+  },
+  {
+   "id": "waec-fma-2023-004",
+   "number": 4,
+   "stem": "Evaluate ∫₀¹ x(x² − 2)² dx.",
+   "options": {
+    "A": "6/7",
+    "B": "1 1/6",
+    "C": "1/7",
+    "D": "3 1/6"
+   },
+   "correct": "B",
+   "solution": "Let u = x² − 2, so du = 2x dx. The integral is (1/2)∫₋₂⁻¹ u² du = (1/6)[u³]₋₂⁻¹ = (1/6)(−1 + 8) = 7/6 = 1 1/6.",
+   "note": "FIXED 2026-12-11: Myschool prints the options as 6/7, 11/6, 1/7, 31/6, dropping the spaces from the mixed numbers 1 1/6 and 3 1/6 (the same collapse as Q23). qandahelp, jobzilla and supergb all carry the set 6/7, 1 1/6, 1/7, 3 1/6 with the correct value 1 1/6."
+  },
+  {
+   "id": "waec-fma-2023-005",
+   "number": 5,
+   "stem": "Given that sin x = 4/5 and cos y = 12/13, where x is an obtuse angle and y is an acute angle, find the value of sin(x − y).",
+   "options": {
+    "A": "63/65",
+    "B": "48/65",
+    "C": "56/65",
+    "D": "16/65"
+   },
+   "correct": "A",
+   "solution": "x obtuse gives cos x = −3/5; y acute gives sin y = 5/13. sin(x − y) = sin x cos y − cos x sin y = (4/5)(12/13) − (−3/5)(5/13) = 48/65 + 15/65 = 63/65."
+  },
+  {
+   "id": "waec-fma-2023-006",
+   "number": 6,
+   "stem": "If (1/9)^(2x-1) = (1/81)^(2-3x), find the value of x.",
+   "options": {
+    "A": "−5/8",
+    "B": "−3/4",
+    "C": "3/4",
+    "D": "5/8"
+   },
+   "correct": "D",
+   "solution": "Writing both sides as powers of 3: 3^−2(2x − 1) = 3^−4(2 − 3x), so −4x + 2 = −8 + 12x, giving 16x = 10 and x = 5/8."
+  },
+  {
+   "id": "waec-fma-2023-007",
+   "number": 7,
+   "stem": "The table shows the operation * on the set {x, y, z, w}. * | x | y | z | w; x | y | z | x | w; y | z | w | y | x; z | x | y | z | w; w | w | x | w | z Find the identity element.",
+   "options": {
+    "A": "W",
+    "B": "Y",
+    "C": "Z",
+    "D": "X"
+   },
+   "correct": "C",
+   "solution": "z is the two-sided identity: z*x = x, z*y = y, z*z = z, z*w = w and x*z = x, y*z = y, z*z = z, w*z = w. No other element leaves every element unchanged.",
+   "note": "Table taken from the Myschool/jobzilla/supergb text transcription (identical in all three). qandahelp's diagram image of this table was downloaded and checked but NOT adopted: its rows x and y read (x, y, z, w) and (y, z, w, x), which would make x a second left identity and leave no two-sided identity, contradicting the text table and the marked answer z in all sources."
+  },
+  {
+   "id": "waec-fma-2023-008",
+   "number": 8,
+   "stem": "Find the radius of the circle 2x² + 2y² − 4x + 5y + 1 = 0.",
+   "options": {
+    "A": "√33/4",
+    "B": "√5/6",
+    "C": "5/6",
+    "D": "33/4"
+   },
+   "correct": "A",
+   "solution": "Dividing by 2: x² + y² − 2x + (5/2)y + 1/2 = 0. The centre is (1, −5/4) and r² = 1 + 25/16 − 1/2 = 33/16, so r = √33/4."
+  },
+  {
+   "id": "waec-fma-2023-009",
+   "number": 9,
+   "stem": "Given that M is the midpoint of T(2, 4) and Q(−8, 6), find the length of MQ.",
+   "options": {
+    "A": "√26 units",
+    "B": "√28 units",
+    "C": "√24 units",
+    "D": "√30 units"
+   },
+   "correct": "A",
+   "solution": "M = ((2 − 8)/2, (4 + 6)/2) = (−3, 5). MQ = √((−8 + 3)² + (6 − 5)²) = √(25 + 1) = √26 units."
+  },
+  {
+   "id": "waec-fma-2023-010",
+   "number": 10,
+   "stem": "A particle began to move at 27 ms⁻¹ along a straight line with constant retardation of 9 ms⁻². Calculate the time it took the particle to come to a stop.",
+   "options": {
+    "A": "3 sec",
+    "B": "2 sec",
+    "C": "4 sec",
+    "D": "1 sec"
+   },
+   "correct": "A",
+   "solution": "v = u − at gives 0 = 27 − 9t, so t = 27/9 = 3 seconds."
+  },
+  {
+   "id": "waec-fma-2023-011",
+   "number": 11,
+   "stem": "Find the fifth term in the binomial expansion of (q + x)⁷.",
+   "options": {
+    "A": "21q²x⁵",
+    "B": "21q⁴x³",
+    "C": "35q³x⁴",
+    "D": "35q⁵x²"
+   },
+   "correct": "C",
+   "solution": "The fifth term is 7C4 q⁷⁻⁴ x⁴ = 35q³x⁴."
+  },
+  {
+   "id": "waec-fma-2023-012",
+   "number": 12,
+   "stem": "Given that P = {x: 2 ≤ x ≤ 8} and Q = {x: 4 < x ≤ 12} are subsets of the universal set μ = {x: x ∈ ℝ}, find (P ∩ Q′).",
+   "options": {
+    "A": "{x : 4 < x < 8}",
+    "B": "{x : 2 < x ≤ 4}",
+    "C": "{x : 2 ≤ x ≤ 4}",
+    "D": "{x : 4 ≤ x ≤ 8}"
+   },
+   "correct": "C",
+   "solution": "Q′ = {x: x ≤ 4 or x > 12}, so P ∩ Q′ = {x: 2 ≤ x ≤ 4}.",
+   "note": "FIXED 2026-12-11: Myschool truncates the stem at 'Q = {x : 4'. The full stem (Q = {x: 4 < x ≤ 12}, μ = {x: x ∈ ℝ}) is from qandahelp, jobzilla and supergb, which agree."
+  },
+  {
+   "id": "waec-fma-2023-013",
+   "number": 13,
+   "stem": "Consider the statements: x: The school bus arrived late; y: The student walked down to school. Which of the following can be represented by y ⇒ x?",
+   "options": {
+    "A": "The school bus arrived early and Kate ran to school",
+    "B": "Mary walked to school because the school bus arrived late",
+    "C": "Either the school bus arrived late or Maryam walked to school",
+    "D": "Emmanuella did not go to school because the school bus arrived late"
+   },
+   "correct": "B",
+   "solution": "Myschool, jobzilla and supergb mark B ('Mary walked to school because the school bus arrived late') as the y ⇒ x reading; qandahelp carries a different option set and marks C ('If Mary and Emmanuella walked down to school, then the school bus arrived late').",
+   "note": "FLAGGED 2026-12-11: the two source lineages carry different option sets for this question. Myschool/jobzilla/supergb (one lineage) mark B, 'Mary walked to school because the school bus arrived late'; qandahelp marks C, 'If Mary and Emmanuella walked down to school, then the school bus arrived late'. Both wordings are offered as the y ⇒ x reading and the real paper's set cannot be settled from the sources, so the question is excluded.",
+   "flag": "OPTION_SET_DISPUTED"
+  },
+  {
+   "id": "waec-fma-2023-014",
+   "number": 14,
+   "stem": "Differentiate f(x) = 1/(1 − x²)⁵ with respect to x.",
+   "options": {
+    "A": "(−5x)/((1 − x²)⁶)",
+    "B": "(−10x)/((1 − x²)⁶)",
+    "C": "(5x)/((1 − x²)⁶)",
+    "D": "(10x)/((1 − x²)⁶)"
+   },
+   "correct": "D",
+   "solution": "f(x) = (1 − x²)^−5, so f′(x) = −5(1 − x²)^−6(−2x) = 10x/(1 − x²)⁶."
+  },
+  {
+   "id": "waec-fma-2023-015",
+   "number": 15,
+   "stem": "Express 3/(3 − √6) in the form x + m√y.",
+   "options": {
+    "A": "3 − 3√6",
+    "B": "3 + 3√6",
+    "C": "3 + √6",
+    "D": "3 − √6"
+   },
+   "correct": "C",
+   "solution": "Rationalising: 3(3 + √6)/((3 − √6)(3 + √6)) = 3(3 + √6)/(9 − 6) = 3 + √6."
+  },
+  {
+   "id": "waec-fma-2023-016",
+   "number": 16,
+   "stem": "The table shows the marks obtained by students in a test. If the mean mark is 3, find the value of k.",
+   "options": {
+    "A": "4",
+    "B": "1",
+    "C": "2",
+    "D": "3"
+   },
+   "correct": "B",
+   "solution": "Mean = (1×2 + 2k + 3×1 + 4×1 + 5×2)/(2 + k + 1 + 1 + 2) = (19 + 2k)/(6 + k) = 3, so 19 + 2k = 18 + 3k and k = 1.",
+   "hasDiagram": true,
+   "image": "/images/waec/further-mathematics/2023/waec-2023-fma-obj-16.webp",
+   "note": "Diagram downloaded and verified 2026-12-11: the table shows Marks 1 2 3 4 5 with Frequency 2 k 1 1 2, matching the text in Myschool, jobzilla and supergb."
+  },
+  {
+   "id": "waec-fma-2023-017",
+   "number": 17,
+   "stem": "Simplify: (log√27 − log√8)/(log 3 − log 2).",
+   "options": {
+    "A": "3/2",
+    "B": "−1/4",
+    "C": "−3/2",
+    "D": "1/4"
+   },
+   "correct": "A",
+   "solution": "log√27 = (3/2)log 3 and log√8 = (3/2)log 2, so the expression is (3/2)(log 3 − log 2)/(log 3 − log 2) = 3/2."
+  },
+  {
+   "id": "waec-fma-2023-018",
+   "number": 18,
+   "stem": "Given that r = (10 N, 200°) and n = (16 N, 020°), find (3r − 2n).",
+   "options": {
+    "A": "(62 N, 240°)",
+    "B": "(62 N, 200°)",
+    "C": "(62 N, 280°)",
+    "D": "(62 N, 020°)"
+   },
+   "correct": "B",
+   "solution": "3r = (−28.19, −10.26) N and 2n = (30.07, 10.94) N, so 3r − 2n = (−58.26, −21.21) N. Its magnitude is √(58.26² + 21.21²) ≈ 62 N and, both components being negative, its direction is 180° + arctan(21.21/58.26) = 180° + 20° = 200°.",
+   "note": "FIXED 2026-12-11: Myschool, jobzilla and supergb all mark D (62 N, 020°), but that is the direction of 2n − 3r, not 3r − 2n — jobzilla's own working takes θ = arctan(21.205/58.261) = 20° and ignores the quadrant. qandahelp marks A (62 N, 200°), which the recomputation confirms: the resultant lies in the third quadrant, so its polar angle is 200°."
+  },
+  {
+   "id": "waec-fma-2023-019",
+   "number": 19,
+   "stem": "Solve 6 sin 2θ tan θ = 4, where 0° < θ < 90°.",
+   "options": {
+    "A": "18.43°",
+    "B": "30.00°",
+    "C": "35.26°",
+    "D": "19.47°"
+   },
+   "correct": "C",
+   "solution": "6 sin 2θ tan θ = 6(2 sin θ cos θ)(sin θ/cos θ) = 12 sin² θ = 4, so sin² θ = 1/3 and sin θ = 1/√3, giving θ = 35.26°.",
+   "note": "FIXED 2026-12-11: Myschool truncates the stem at 'where 0º'. The range 0° < θ < 90° is from qandahelp, jobzilla and supergb, which agree."
+  },
+  {
+   "id": "waec-fma-2023-020",
+   "number": 20,
+   "stem": "An exponential sequence (G.P.) is given by 8√2, 16√2, 32√2, ... . Find the nth term of the sequence.",
+   "options": {
+    "A": "8√2^n",
+    "B": "2^(n+2)√2",
+    "C": "√2^(n+3)",
+    "D": "8n√2"
+   },
+   "correct": "B",
+   "solution": "a = 8√2 and r = 2, so Tn = 8√2 × 2^(n−1) = 2³ × √2 × 2^(n−1) = 2^(n+2)√2."
+  },
+  {
+   "id": "waec-fma-2023-021",
+   "number": 21,
+   "stem": "If f: x → 2 tan x and g: x → √(x² + 8), find (g ∘ f)(45°).",
+   "options": {
+    "A": "4",
+    "B": "2√3",
+    "C": "6",
+    "D": "3√2"
+   },
+   "correct": "B",
+   "solution": "f(45°) = 2 tan 45° = 2, so (g ∘ f)(45°) = g(2) = √(4 + 8) = √12 = 2√3."
+  },
+  {
+   "id": "waec-fma-2023-022",
+   "number": 22,
+   "stem": "A uniform beam PQ of length 80 cm and weight 60 N rests on a support at X where |PX| = 30 cm. If the body is kept in equilibrium by a mass m kg which is placed at P, calculate the value of m. [Take g = 10 ms⁻²].",
+   "options": {
+    "A": "2.0",
+    "B": "3.0",
+    "C": "2.5",
+    "D": "4.0"
+   },
+   "correct": "A",
+   "solution": "The beam's weight acts at its midpoint, 40 cm from P, i.e. 10 cm from the support X. Taking moments about X: 10m × 30 = 60 × 10, so m = 600/300 = 2.0 kg.",
+   "note": "qandahelp's data-correct flag marks C (3.0) and jobzilla marks C (2.5), but both of their own worked explanations compute m = 2.0; Myschool and supergb mark 2.0, which the moments calculation confirms."
+  },
+  {
+   "id": "waec-fma-2023-023",
+   "number": 23,
+   "stem": "An exponential sequence (G.P.) is given by 9/2, 3/4, 1/8, ... . Find its sum to infinity.",
+   "options": {
+    "A": "5 2/5",
+    "B": "4 1/5",
+    "C": "13 1/2",
+    "D": "6 3/4"
+   },
+   "correct": "A",
+   "solution": "r = (3/4)/(9/2) = 1/6, so S∞ = a/(1 − r) = (9/2)/(5/6) = 27/5 = 5 2/5.",
+   "note": "FIXED 2026-12-11: Myschool prints the options as 52/5, 41/5, 131/2, 63/4, dropping the spaces from the mixed numbers 5 2/5, 4 1/5, 13 1/2 and 6 3/4 (the same collapse as Q4). qandahelp, jobzilla and supergb all carry the mixed numbers."
+  },
+  {
+   "id": "waec-fma-2023-024",
+   "number": 24,
+   "stem": "Adu's scores in five subjects in an examination are 85, 84, 83, 86 and 87. Calculate the standard deviation.",
+   "options": {
+    "A": "2.0",
+    "B": "1.4",
+    "C": "1.8",
+    "D": "1.6"
+   },
+   "correct": "B",
+   "solution": "Mean = 85. Deviations are 0, −1, −2, 1, 2, with squares summing to 10. Variance = 10/5 = 2, so standard deviation = √2 ≈ 1.4."
+  },
+  {
+   "id": "waec-fma-2023-025",
+   "number": 25,
+   "stem": "In how many ways can a committee of 3 women and 2 men be chosen from a group of 7 men and 5 women?",
+   "options": {
+    "A": "500",
+    "B": "350",
+    "C": "720",
+    "D": "210"
+   },
+   "correct": "D",
+   "solution": "5C3 × 7C2 = 10 × 21 = 210 ways."
+  },
+  {
+   "id": "waec-fma-2023-026",
+   "number": 26,
+   "stem": "Evaluate: ∫(2x + 1)³ dx.",
+   "options": {
+    "A": "8(2x + 1)² + k",
+    "B": "6(2x + 1)² + k",
+    "C": "1/8 (2x + 1)⁴ + k",
+    "D": "1/6 (2x + 1)⁴ + k"
+   },
+   "correct": "C",
+   "solution": "∫(2x + 1)³ dx = (2x + 1)⁴/(4 × 2) + k = (1/8)(2x + 1)⁴ + k."
+  },
+  {
+   "id": "waec-fma-2023-027",
+   "number": 27,
+   "stem": "If α and β are the roots of 7x² + 12x − 4 = 0, find the value of αβ/(α + β)².",
+   "options": {
+    "A": "7/36",
+    "B": "−36/7",
+    "C": "36/7",
+    "D": "−7/36"
+   },
+   "correct": "D",
+   "solution": "α + β = −12/7 and αβ = −4/7, so αβ/(α + β)² = (−4/7)/(144/49) = −7/36."
+  },
+  {
+   "id": "waec-fma-2023-028",
+   "number": 28,
+   "stem": "If 3x² + px + 12 = 0 has equal roots, find the values of p.",
+   "options": {
+    "A": "±12",
+    "B": "±3",
+    "C": "±4",
+    "D": "±6"
+   },
+   "correct": "A",
+   "solution": "Equal roots require p² − 4(3)(12) = 0, so p² = 144 and p = ±12."
+  },
+  {
+   "id": "waec-fma-2023-029",
+   "number": 29,
+   "stem": "Given that (3x + 4)/((x − 2)(x + 3)) ≡ P/(x + 3) + Q/(x − 2), find the value of Q.",
+   "options": {
+    "A": "2",
+    "B": "−2",
+    "C": "1",
+    "D": "−1"
+   },
+   "correct": "A",
+   "solution": "3x + 4 = P(x − 2) + Q(x + 3). Putting x = 2: 10 = 5Q, so Q = 2."
+  },
+  {
+   "id": "waec-fma-2023-030",
+   "number": 30,
+   "stem": "The velocity of a body of mass 4.56 kg increases from (10 ms⁻¹, 060°) to (50 ms⁻¹, 060°) in 16 seconds. Calculate the magnitude of the force acting on it.",
+   "options": {
+    "A": "17.1 N",
+    "B": "11.4 N",
+    "C": "36.5 N",
+    "D": "5.7 N"
+   },
+   "correct": "B",
+   "solution": "The change in velocity is 40 ms⁻¹ in the same direction, so a = 40/16 = 2.5 ms⁻² and F = ma = 4.56 × 2.5 = 11.4 N."
+  },
+  {
+   "id": "waec-fma-2023-031",
+   "number": 31,
+   "stem": "A linear transformation on the oxy plane is defined by P: (x, y) → (2x + y, −2y). Find P².",
+   "options": {
+    "A": "[[4, 0], [1, 4]]",
+    "B": "[[4, 4], [0, 0]]",
+    "C": "[[4, 0], [0, 4]]",
+    "D": "[[4, 1], [0, 4]]"
+   },
+   "correct": "C",
+   "solution": "P has matrix [[2, 1], [0, −2]]. P² = [[2, 1], [0, −2]]² = [[4, 0], [0, 4]]."
+  },
+  {
+   "id": "waec-fma-2023-032",
+   "number": 32,
+   "stem": "Given that y² + xy = 5, find dy/dx.",
+   "options": {
+    "A": "y/(2y + x)",
+    "B": "√y/(2y + x)",
+    "C": "√y/(2y − x)",
+    "D": "y/(2y + x)"
+   },
+   "correct": "B",
+   "solution": "Differentiating implicitly: 2y(dy/dx) + y + x(dy/dx) = 0, so (2y + x)(dy/dx) = −y and dy/dx = −y/(2y + x).",
+   "note": "Options A and D are both 'y/(2y + x)' as printed in Myschool and jobzilla (a duplicated distractor); qandahelp prints A as '√y/(2y − y)'. The correct option B is agreed by all sources, so the question is served as printed."
+  },
+  {
+   "id": "waec-fma-2023-033",
+   "number": 33,
+   "stem": "If X and Y are two independent events such that P(X) = 1/8 and P(X ∪ Y) = 5/8, find P(Y).",
+   "options": {
+    "A": "1/6",
+    "B": "4/7",
+    "C": "4/21",
+    "D": "3/7"
+   },
+   "correct": "B",
+   "solution": "5/8 = 1/8 + P(Y) − (1/8)P(Y), so 1/2 = (7/8)P(Y) and P(Y) = 4/7."
+  },
+  {
+   "id": "waec-fma-2023-034",
+   "number": 34,
+   "stem": "A function f is defined by f: x → (x + 2)/(x − 3), x ≠ 3. Find the inverse of f.",
+   "options": {
+    "A": "(x + 3)/(x − 2), x ≠ 2",
+    "B": "(x − 3)/(x + 2), x ≠ −2",
+    "C": "(3x − 2)/(x + 1), x ≠ −1",
+    "D": "(3x + 2)/(x − 1), x ≠ 1"
+   },
+   "correct": "D",
+   "solution": "Let y = (x + 2)/(x − 3). Then yx − 3y = x + 2, so x(y − 1) = 3y + 2 and x = (3y + 2)/(y − 1). Hence f⁻¹(x) = (3x + 2)/(x − 1), x ≠ 1."
+  },
+  {
+   "id": "waec-fma-2023-035",
+   "number": 35,
+   "stem": "The probabilities that Atta and Tunde will hit a target in a shooting contest are 1/6 and 1/9 respectively. Find the probability that only one of them will hit the target.",
+   "options": {
+    "A": "1/54",
+    "B": "41/54",
+    "C": "20/27",
+    "D": "13/54"
+   },
+   "correct": "D",
+   "solution": "P(only one) = (1/6)(8/9) + (5/6)(1/9) = 8/54 + 5/54 = 13/54.",
+   "note": "FIXED 2026-12-11: Myschool prints the second probability as '{1}{9}'; it is 1/9 in qandahelp, jobzilla and supergb."
+  },
+  {
+   "id": "waec-fma-2023-036",
+   "number": 36,
+   "stem": "Given that P = [[x, 4], [3, 7]], Q = [[x, 3], [1, 2x]] and the determinant of Q is three more than that of P, find the values of x.",
+   "options": {
+    "A": "−2, 3/2",
+    "B": "2, 3/2",
+    "C": "−2, −3/2",
+    "D": "2, −3/2"
+   },
+   "correct": "B",
+   "solution": "det P = 7x − 12 and det Q = 2x² − 3. det Q = det P + 3 gives 2x² − 3 = 7x − 9, i.e. 2x² − 7x + 6 = 0, so (2x − 3)(x − 2) = 0 and x = 2 or 3/2.",
+   "note": "FIXED 2026-12-11: Myschool and jobzilla print option D as the garbled '2-,3/2'; qandahelp gives the full set cleanly, with D = 2, 3/2 and C = 2, −3/2, so the garbled option is '2, −3/2'."
+  },
+  {
+   "id": "waec-fma-2023-037",
+   "number": 37,
+   "stem": "If m and (m + 4) are the roots of 4x² − 4x − 15 = 0, find the equation whose roots are 2m and (2m + 8).",
+   "options": {
+    "A": "x² + 8x − 15 = 0",
+    "B": "x² − 2x − 15 = 0",
+    "C": "x² − 8x − 15 = 0",
+    "D": "x² + 2x + 15 = 0"
+   },
+   "correct": "B",
+   "solution": "Sum of the roots: 2m + 4 = 1, so m = −3/2 (which checks: m(m + 4) = −15/4). The new roots are 2m = −3 and 2m + 8 = 5, giving x² − (2)x − 15 = 0."
+  },
+  {
+   "id": "waec-fma-2023-038",
+   "number": 38,
+   "stem": "Find the coefficient of the 6th term in the binomial expansion of (1 − 2x/3)¹⁰ in ascending powers of x.",
+   "options": {
+    "A": "−(896x⁶)/9",
+    "B": "−(896x⁵)/9",
+    "C": "−(896x⁵)/27",
+    "D": "−(896x⁶)/27"
+   },
+   "correct": "C",
+   "solution": "The 6th term is 10C5(1)⁵(−2x/3)⁵ = 252 × (−32x⁵/243) = −896x⁵/27."
+  },
+  {
+   "id": "waec-fma-2023-039",
+   "number": 39,
+   "stem": "In how many ways can four Mathematicians be selected from six?",
+   "options": {
+    "A": "90",
+    "B": "60",
+    "C": "15",
+    "D": "360"
+   },
+   "correct": "C",
+   "solution": "6C4 = 15 ways."
+  },
+  {
+   "id": "waec-fma-2023-040",
+   "number": 40,
+   "stem": "If (x − 5) is a factor of x³ − 4x² − 11x + 30, find the remaining factors.",
+   "options": {
+    "A": "(x + 3) and (x − 2)",
+    "B": "(x − 3) and (x + 2)",
+    "C": "(x − 3) and (x − 2)",
+    "D": "(x + 3) and (x + 2)"
+   },
+   "correct": "A",
+   "solution": "x³ − 4x² − 11x + 30 = (x − 5)(x² + x − 6) = (x − 5)(x + 3)(x − 2), so the remaining factors are (x + 3) and (x − 2)."
+  }
+ ],
+ "qualityFlags": {
+  "fixed": [
+   "waec-fma-2023-004",
+   "waec-fma-2023-012",
+   "waec-fma-2023-018",
+   "waec-fma-2023-019",
+   "waec-fma-2023-023",
+   "waec-fma-2023-035",
+   "waec-fma-2023-036"
+  ],
+  "flagged": [
+   "waec-fma-2023-013"
+  ],
+  "notes": [
+   "Q4 options fixed from mixed numbers (1 1/6, 3 1/6): Myschool prints '11/6' and '31/6', dropping the spaces; qandahelp, jobzilla and supergb all carry 1 1/6 and 3 1/6 with the correct value 1 1/6.",
+   "Q7 operation table is the Myschool/jobzilla/supergb text transcription (identical in all three); qandahelp's image of the table was downloaded and rejected because its rows x and y read (x, y, z, w) and (y, z, w, x), which would make x a second left identity and leave no two-sided identity, while the text table gives the unique two-sided identity z, matching the marked answer in all sources.",
+   "Q12 stem fixed from qandahelp, jobzilla and supergb (Q = {x: 4 < x <= 12}, universal set {x: x in R}); Myschool truncates the stem at 'Q = {x : 4'.",
+   "Q13 cannot be settled: the Myschool/jobzilla/supergb lineage marks B ('Mary walked to school because the school bus arrived late') while qandahelp carries a different option set and marks C ('If Mary and Emmanuella walked down to school, then the school bus arrived late'). Both wordings are offered as the y => x reading.",
+   "Q18 correct fixed D -> B (62 N, 200 deg): the resultant 3r - 2n = (-58.26, -21.21) N lies in the third quadrant, so its polar angle is 200 deg; the Myschool lineage marks (62 N, 020 deg), the direction of 2n - 3r. qandahelp marks (62 N, 200 deg).",
+   "Q19 stem fixed to '0 deg < theta < 90 deg' from qandahelp, jobzilla and supergb; Myschool truncates at 'where 0 deg'.",
+   "Q22 answer stands at 2.0 (A): qandahelp's data-correct flag marks C (3.0) and jobzilla marks C (2.5), but both of their own worked explanations compute m = 2.0, and Myschool and supergb mark 2.0; the moments calculation (10m x 30 = 60 x 10) confirms m = 2.0.",
+   "Q23 options fixed from mixed numbers (5 2/5, 4 1/5, 13 1/2, 6 3/4): Myschool prints '52/5', '41/5', '131/2', '63/4'; qandahelp, jobzilla and supergb all carry the mixed numbers.",
+   "Q32 options A and D are both 'y/(2y + x)' as printed in Myschool and jobzilla (a duplicated distractor); qandahelp prints A as '-y/(2y - y)'. The correct option B is agreed by all sources.",
+   "Q35 stem fixed to 1/9 from qandahelp, jobzilla and supergb; Myschool prints '{1}{9}'.",
+   "Q36 option D fixed to '2, -3/2' from qandahelp's clean option set; Myschool and jobzilla print the garbled '2-,3/2'.",
+   "Q16 diagram downloaded as WebP from qandahelp and served; the table (Marks 1 2 3 4 5, Frequency 2 k 1 1 2) matches the text in Myschool, jobzilla and supergb.",
+   "9japastquestions.com's 'Further Mathematics 2023 Objective' page is a mislabelled duplicate of the 2024 paper (all 40 stems, including Q37 marked A 315 deg and Q39 marked B, are identical to the adopted 2024 bank paper) and was not used as a source for this paper.",
+   "The 2024 disputed stems (Q9 cos^2 300 deg, Q25 turning point, Q37 line angle, Q39 truth table of the 2024 paper) do not recur in this 2023 set."
+  ],
+  "diagramsSaved": [
+   "/images/waec/further-mathematics/2023/waec-2023-fma-obj-16.webp"
+  ],
+  "diagramsNotDownloaded": [
+   "waec-fma-2023-007"
+  ],
+  "excludedNonObjective": [
+   "Myschool Q69295",
+   "Myschool Q69330",
+   "Myschool Q69335",
+   "Myschool Q69336",
+   "Myschool Q69338",
+   "Myschool Q69339",
+   "Myschool Q69340",
+   "Myschool Q69341",
+   "Myschool Q69343",
+   "Myschool Q69353",
+   "Myschool Q69370",
+   "Myschool Q69388",
+   "Myschool Q69393",
+   "Myschool Q69493",
+   "Myschool Q69494"
+  ],
+  "duplicates": []
+ }
+}

@@ -1,0 +1,730 @@
+{
+ "paper": "WAEC Commerce 2018 Objective",
+ "subject": "Commerce",
+ "subjectSlug": "commerce",
+ "year": 2018,
+ "type": "objective",
+ "diet": "single-paper-per-year (one paper per year; May/June and GCE not split)",
+ "source": "9japastquestions.com/questions/waec/commerce/2018-objective (50 Qs) + qandahelp.com/waec-ssce-internal/commerce/2018 (same 50 stems, same order) + myschool.ng/classroom/commerce (Myschool Q1676-Q1725, 49 Qs after 1 duplicate removed - second set, not merged) + dantopsacademy.com.ng/questions/waec/commerce/2018 (same second set, Q1-Q50 + theory Q51-Q61) — collected free with no account, verified and fixed 2026-12-11",
+ "collected": "2026-12-11",
+ "collectedBy": "9japastquestions.com + qandahelp.com (no account, free)",
+ "totalQuestions": 50,
+ "collectedSoFar": 50,
+ "optionsObserved": 4,
+ "purpose": "bank",
+ "note": "CONFLICT (not merged): Myschool + DanTops Academy carry a DIFFERENT 50-question set for Commerce 2018 (prospectus Q1, activities Q2, liquidator Q3, construction Q4, sole proprietorship Q5 ... legal tender Q47, labour motivation Q48, minimum lending rate Q49, with the scholarship question duplicated at DanTops Q37 = Q38, leaving only 49 unique stems) - presumably the GCE 2018 set; it shares 46 stems with the adopted set but replaces the diagram questions Q5-Q7 and the e-commerce Q8. It was not merged. The adopted set is the one on which 9japastquestions and qandahelp agree (identical 50 stems in the same order, Q1 'Activities which facilitate commerce include' ... Q50 'marketing mix concept'); qandahelp labels its paper 'waec-ssce-internal' (May/June). Myschool and DanTops share one lineage (identical typos: fascilitates, of of, advertisig, promption, qouted, issueing, creat), so they count as one vote, not two. No examoga.com Commerce 2018 objective paper was found by search. Fixes: Q3 (bag of cement, not chair), Q5 (occupation, not trading), Q6 (industry, not home trade), Q7 (trade, not quarrying), Q19 (open only to entrepreneurs, not democratically administered), Q22 (consignment note, not delivery note), Q31 (speculation, not hedging), Q38 (prevention of importation of harmful goods, not provision of credit facilities); Q36/Q39 option wording, Q45 option order. 1 figure: the occupation/commerce chart for Q5-Q7 (see qualityFlags.diagramsSaved). No question flagged; 50 served.",
+ "questions": [
+  {
+   "id": "waec-com-2018-001",
+   "number": 1,
+   "stem": "Activities which facilitate commerce include",
+   "options": {
+    "A": "engaging youths in environmental sanitation",
+    "B": "funding political campaigns",
+    "C": "providing recreational facilities in communities",
+    "D": "improving road networks"
+   },
+   "correct": "D",
+   "solution": "Improving road networks directly facilitates the movement of goods and trade, aiding commerce."
+  },
+  {
+   "id": "waec-com-2018-002",
+   "number": 2,
+   "stem": "A document through which an invitation is extended to the public to subscribe to shares is",
+   "options": {
+    "A": "articles of association",
+    "B": "prospectus",
+    "C": "memorandum of association",
+    "D": "quotation"
+   },
+   "correct": "B",
+   "solution": "A prospectus is the document that invites the public to subscribe for a company's shares."
+  },
+  {
+   "id": "waec-com-2018-003",
+   "number": 3,
+   "stem": "One example of a product of the construction industry is a",
+   "options": {
+    "A": "chair",
+    "B": "bag of cement",
+    "C": "piece of cloth",
+    "D": "television"
+   },
+   "correct": "B",
+   "solution": "A bag of cement is a construction material and product of the construction industry; a chair is a product of the furniture (manufacturing) industry, a piece of cloth of textiles and a television of electronics.",
+   "note": "FIXED 2026-12-11: correct A -> B - Myschool/DanTops mark A (chair), but the same stem recurs in Commerce 2022 with B (bag of cement) verified in the adopted paper waec-commerce-2022-objective.json Q4; 9ja marks B. DanTops' explanation for A ('a chair is put together, so it is construction') is a post-hoc rationalisation, not the textbook classification."
+  },
+  {
+   "id": "waec-com-2018-004",
+   "number": 4,
+   "stem": "A person authorized to sell the property of a company in a winding up is",
+   "options": {
+    "A": "an auctioneer",
+    "B": "an agent",
+    "C": "a liquidator",
+    "D": "a bailee"
+   },
+   "correct": "C",
+   "solution": "A liquidator is the person appointed to sell off a company's assets and property when it is being wound up."
+  },
+  {
+   "id": "waec-com-2018-005",
+   "number": 5,
+   "stem": "The space marked A represents",
+   "options": {
+    "A": "trading",
+    "B": "industry",
+    "C": "occupation",
+    "D": "advertising"
+   },
+   "correct": "C",
+   "solution": "Use the diagram below to answer Questions 5 to 7. The top node A covers Industry, Commerce and Direct Services - the three divisions of occupation - so A represents occupation.",
+   "note": "FIXED 2026-12-11: correct A -> C - 9ja marks A (trading), but the diagram itself shows A as the top node over Industry, Commerce and Direct Services, and qandahelp's FAQ confirms occupation.",
+   "image": "/images/waec/commerce/2018/waec-2018-com-obj-05.png"
+  },
+  {
+   "id": "waec-com-2018-006",
+   "number": 6,
+   "stem": "The space marked X represents",
+   "options": {
+    "A": "industry",
+    "B": "foreign trade",
+    "C": "home trade",
+    "D": "production"
+   },
+   "correct": "A",
+   "solution": "Use the diagram below to answer Questions 5 to 7. A is occupation, whose branches are Industry, Commerce and Direct Services; Commerce and Direct Services are already shown, so the remaining branch X is Industry.",
+   "note": "FIXED 2026-12-11: correct C -> A - 9ja marks C (home trade), but the diagram shows X as the sibling of Commerce and Direct Services under Occupation, and qandahelp's FAQ confirms industry.",
+   "image": "/images/waec/commerce/2018/waec-2018-com-obj-05.png"
+  },
+  {
+   "id": "waec-com-2018-007",
+   "number": 7,
+   "stem": "What does the space marked M represent?",
+   "options": {
+    "A": "Quarrying",
+    "B": "Manufacturing",
+    "C": "Agriculture",
+    "D": "Trade"
+   },
+   "correct": "D",
+   "solution": "Use the diagram below to answer Questions 5 to 7. Commerce divides into Trade and Aids to Trade; Aids to Trade is already shown, so the other branch M is Trade.",
+   "note": "FIXED 2026-12-11: correct A -> D - 9ja marks A (Quarrying), but the diagram shows M as the sibling of Aids to Trade under Commerce, and qandahelp's FAQ confirms trade.",
+   "image": "/images/waec/commerce/2018/waec-2018-com-obj-05.png"
+  },
+  {
+   "id": "waec-com-2018-008",
+   "number": 8,
+   "stem": "The purchase and sale of goods over electronic systems is",
+   "options": {
+    "A": "E-payment",
+    "B": "E-commerce",
+    "C": "E-mail",
+    "D": "E-transfer"
+   },
+   "correct": "B",
+   "solution": "The buying and selling of goods over an electronic system (the internet) is defined as e-commerce."
+  },
+  {
+   "id": "waec-com-2018-009",
+   "number": 9,
+   "stem": "One disadvantage of a sole proprietorship is",
+   "options": {
+    "A": "Quick decision-making",
+    "B": "unlimited liability",
+    "C": "pride of ownership",
+    "D": "unlimited source of capital"
+   },
+   "correct": "B",
+   "solution": "A major disadvantage of sole proprietorship is unlimited liability - the owner is personally liable for all business debts."
+  },
+  {
+   "id": "waec-com-2018-010",
+   "number": 10,
+   "stem": "Which of the following is a source of short-term finance to a business?",
+   "options": {
+    "A": "Hire purchase",
+    "B": "overdraft",
+    "C": "Leases",
+    "D": "Debenture"
+   },
+   "correct": "B",
+   "solution": "A bank overdraft is a common source of short-term finance for a business."
+  },
+  {
+   "id": "waec-com-2018-011",
+   "number": 11,
+   "stem": "The portion of share capital which the company has asked shareholders to pay is",
+   "options": {
+    "A": "called-up capital",
+    "B": "authorized capital",
+    "C": "paid up capital",
+    "D": "unpaid capital"
+   },
+   "correct": "A",
+   "solution": "Called-up capital is the portion of share capital that a company has actually requested shareholders to pay."
+  },
+  {
+   "id": "waec-com-2018-012",
+   "number": 12,
+   "stem": "Multilateral trade is carried out",
+   "options": {
+    "A": "between two countries only",
+    "B": "within many countries",
+    "C": "among many countries",
+    "D": "between neighbouring countries only"
+   },
+   "correct": "C",
+   "solution": "Multilateral trade involves trade being carried out among many (more than two) countries."
+  },
+  {
+   "id": "waec-com-2018-013",
+   "number": 13,
+   "stem": "An association of businesses engaged in both trade and industry is a",
+   "options": {
+    "A": "co-operative society",
+    "B": "trade union",
+    "C": "trust fund",
+    "D": "chamber of commerce"
+   },
+   "correct": "D",
+   "solution": "A chamber of commerce is an association bringing together businesses in both trade and industry to promote commercial interests."
+  },
+  {
+   "id": "waec-com-2018-014",
+   "number": 14,
+   "stem": "Which of the following statements is true of a debenture?",
+   "options": {
+    "A": "Its holders receive interest",
+    "B": "It forms part of a company's authorized capital",
+    "C": "Its owners are co-owners of the company",
+    "D": "Its owners control the company"
+   },
+   "correct": "A",
+   "solution": "Debenture holders are creditors (lenders) of the company, and they receive interest on their loan, not dividends or ownership."
+  },
+  {
+   "id": "waec-com-2018-015",
+   "number": 15,
+   "stem": "The path through which a product moves from the manufacturer to the consumer is a",
+   "options": {
+    "A": "channel of communication",
+    "B": "line of production",
+    "C": "means of transportation",
+    "D": "channel of distribution"
+   },
+   "correct": "D",
+   "solution": "The channel of distribution is the route a product takes from manufacturer to final consumer."
+  },
+  {
+   "id": "waec-com-2018-016",
+   "number": 16,
+   "stem": "If the opening stock of Ali Ltd is N40,000, the cost of goods sold is N48,000 and the closing stock is N24,000, its rate of turnover will be",
+   "options": {
+    "A": "1.2 times",
+    "B": "1.5 times",
+    "C": "2.0 times",
+    "D": "7.5 times"
+   },
+   "correct": "B",
+   "solution": "Average stock = (40,000 + 24,000) / 2 = 32,000. Rate of turnover = cost of goods sold / average stock = 48,000 / 32,000 = 1.5 times."
+  },
+  {
+   "id": "waec-com-2018-017",
+   "number": 17,
+   "stem": "A business which requires a certificate of trading in order to commence operation is a",
+   "options": {
+    "A": "co-operative society",
+    "B": "private company",
+    "C": "sole proprietorship",
+    "D": "public company"
+   },
+   "correct": "D",
+   "solution": "A public limited company must obtain a certificate of trading (in addition to incorporation) before it can commence business."
+  },
+  {
+   "id": "waec-com-2018-018",
+   "number": 18,
+   "stem": "Exchange of goods in international market which does not involve the use of money is",
+   "options": {
+    "A": "barter trade",
+    "B": "entrepot trade",
+    "C": "counter trade",
+    "D": "bilateral trade"
+   },
+   "correct": "C",
+   "solution": "Counter trade is the international exchange of goods for other goods (a modern form of barter) without the direct use of money."
+  },
+  {
+   "id": "waec-com-2018-019",
+   "number": 19,
+   "stem": "Which of the following features is not associated with a chamber of commerce? It is",
+   "options": {
+    "A": "democratically administered",
+    "B": "an independent association",
+    "C": "open only to entrepreneurs",
+    "D": "a voluntary association"
+   },
+   "correct": "C",
+   "solution": "A chamber of commerce is democratically administered, independent and voluntary, and its membership is open to businesses generally, not only to entrepreneurs.",
+   "note": "FIXED 2026-12-11: correct A -> C - Myschool/DanTops mark A (democratically administered), but a chamber of commerce IS democratically administered (members elect its officers); 'open only to entrepreneurs' is the feature it does not have. 9ja marks C."
+  },
+  {
+   "id": "waec-com-2018-020",
+   "number": 20,
+   "stem": "The reason for sending a proforma invoice to a potential customer is that it is",
+   "options": {
+    "A": "an indication of the seller's willingness to grant credit",
+    "B": "a polite way of telling the customer to return the goods",
+    "C": "an invitation to the buyer to buy on hire purchase",
+    "D": "a polite way of refusing to sell on credit"
+   },
+   "correct": "D",
+   "solution": "A proforma invoice is often used as a polite means of requiring payment in advance, i.e. a way of declining to extend credit."
+  },
+  {
+   "id": "waec-com-2018-021",
+   "number": 21,
+   "stem": "The insurance policy taken to cover dishonesty of accounts personnel of an organization is",
+   "options": {
+    "A": "employer's liability",
+    "B": "fidelity guarantee",
+    "C": "life endowment",
+    "D": "marine insurance"
+   },
+   "correct": "B",
+   "solution": "Fidelity guarantee insurance covers an employer against losses caused by the dishonesty of employees."
+  },
+  {
+   "id": "waec-com-2018-022",
+   "number": 22,
+   "stem": "Which of the following documents is used when goods are being sent by a common carrier?",
+   "options": {
+    "A": "Delivery note",
+    "B": "consignment note",
+    "C": "advice note",
+    "D": "credit note"
+   },
+   "correct": "B",
+   "solution": "A consignment note is the document used to accompany goods sent via a common carrier; a delivery note acknowledges receipt of goods on delivery.",
+   "note": "FIXED 2026-12-11: correct A -> B - Myschool/DanTops mark A (delivery note), but the consignment note is the carrier's document; the delivery note's role (acknowledging receipt on delivery) is confirmed in the adopted Commerce 2020 paper Q23. 9ja marks B."
+  },
+  {
+   "id": "waec-com-2018-023",
+   "number": 23,
+   "stem": "A put option in the stock exchange is an option to",
+   "options": {
+    "A": "sell",
+    "B": "not to sell",
+    "C": "buy",
+    "D": "not to buy"
+   },
+   "correct": "A",
+   "solution": "A put option gives the holder the right to sell a financial asset at an agreed price."
+  },
+  {
+   "id": "waec-com-2018-024",
+   "number": 24,
+   "stem": "The functions of money do not include",
+   "options": {
+    "A": "store of value",
+    "B": "medium of exchange",
+    "C": "double coincidence of wants",
+    "D": "means of deferred payment"
+   },
+   "correct": "C",
+   "solution": "Double coincidence of wants is a problem of the barter system, not a function of money - in fact money exists to eliminate this problem."
+  },
+  {
+   "id": "waec-com-2018-025",
+   "number": 25,
+   "stem": "A document of title to goods written by the ship owner, specifying that certain goods are being conveyed in the ship is a",
+   "options": {
+    "A": "bill of sale",
+    "B": "bill of sight",
+    "C": "bill of entry",
+    "D": "bill of lading"
+   },
+   "correct": "D",
+   "solution": "A bill of lading is the document of title issued by the shipowner/carrier acknowledging receipt of goods for shipment."
+  },
+  {
+   "id": "waec-com-2018-026",
+   "number": 26,
+   "stem": "Informative advertising is aimed at",
+   "options": {
+    "A": "giving advice on the use of a product",
+    "B": "influencing customers to buy a product",
+    "C": "giving gifts to attract customers",
+    "D": "encouraging specific customers to buy a product"
+   },
+   "correct": "A",
+   "solution": "Informative advertising aims to educate customers about a product, e.g. how to use it and its features."
+  },
+  {
+   "id": "waec-com-2018-027",
+   "number": 27,
+   "stem": "A cheap means of carrying bulky goods over long distance is by",
+   "options": {
+    "A": "rail",
+    "B": "road",
+    "C": "air",
+    "D": "pipeline"
+   },
+   "correct": "A",
+   "solution": "Rail transport is generally the cheapest means of carrying bulky goods over long distances."
+  },
+  {
+   "id": "waec-com-2018-028",
+   "number": 28,
+   "stem": "A contract terminated by the occurrence of an event which makes performance impossible is discharged by",
+   "options": {
+    "A": "breach",
+    "B": "agreement",
+    "C": "frustration",
+    "D": "performance"
+   },
+   "correct": "C",
+   "solution": "A contract that becomes impossible to perform due to an unforeseen event is discharged by frustration."
+  },
+  {
+   "id": "waec-com-2018-029",
+   "number": 29,
+   "stem": "An individual employed to act on behalf of another within a specified guideline is a",
+   "options": {
+    "A": "jobber",
+    "B": "an agent",
+    "C": "a broker",
+    "D": "a distributor"
+   },
+   "correct": "B",
+   "solution": "An agent is a person employed to act on behalf of another (the principal) within an agreed/specified guideline."
+  },
+  {
+   "id": "waec-com-2018-030",
+   "number": 30,
+   "stem": "Which of the following is not a component of the marketing mix?",
+   "options": {
+    "A": "Price",
+    "B": "place",
+    "C": "population",
+    "D": "product"
+   },
+   "correct": "C",
+   "solution": "The marketing mix (4 Ps) consists of Price, Place, Product and Promotion - population is not one of them."
+  },
+  {
+   "id": "waec-com-2018-031",
+   "number": 31,
+   "stem": "A method of buying in anticipation of price fluctuation in the commodity market is",
+   "options": {
+    "A": "speculation",
+    "B": "arbitrage",
+    "C": "contango",
+    "D": "hedging"
+   },
+   "correct": "A",
+   "solution": "Speculation is the purchase of a commodity in the hope and expectation that its price will change; hedging is taking a position to offset the risk of price movements, not buying in anticipation of a change to profit from it.",
+   "note": "FIXED 2026-12-11: correct D -> A - 9ja marks D (hedging), but Myschool/DanTops mark A and DanTops' own explanation defines speculation as purchase in anticipation of price variation, matching the stem exactly."
+  },
+  {
+   "id": "waec-com-2018-032",
+   "number": 32,
+   "stem": "A shipping document detailing the charges for carrying a particular cargo for a specified voyage is a",
+   "options": {
+    "A": "dock warrant",
+    "B": "freight note",
+    "C": "bill of lading",
+    "D": "mate's receipt"
+   },
+   "correct": "B",
+   "solution": "A freight note is the shipping document that details the charges for carrying a specific cargo."
+  },
+  {
+   "id": "waec-com-2018-033",
+   "number": 33,
+   "stem": "Commercial agents who are authorized to keep goods until they are sold are",
+   "options": {
+    "A": "factors",
+    "B": "distributors",
+    "C": "brokers",
+    "D": "auctioneers"
+   },
+   "correct": "A",
+   "solution": "Factors are commercial agents entrusted with possession of goods, authorised to hold and sell them on behalf of the owner."
+  },
+  {
+   "id": "waec-com-2018-034",
+   "number": 34,
+   "stem": "An advertisement method whose objective is to convince customers to buy a product is",
+   "options": {
+    "A": "informative advertisement",
+    "B": "persuasive advertisement",
+    "C": "competitive advertisement",
+    "D": "mass advertisement"
+   },
+   "correct": "B",
+   "solution": "Persuasive advertising is specifically designed to convince/persuade customers to purchase a product."
+  },
+  {
+   "id": "waec-com-2018-035",
+   "number": 35,
+   "stem": "A government legislation which ensures that quality goods and services are available to customers is the",
+   "options": {
+    "A": "Hire Purchase Act",
+    "B": "Copyright Act",
+    "C": "Price Control Act",
+    "D": "Standard Organization Act"
+   },
+   "correct": "D",
+   "solution": "The Standard Organization (of Nigeria) Act ensures products meet quality standards before being made available to customers."
+  },
+  {
+   "id": "waec-com-2018-036",
+   "number": 36,
+   "stem": "A bank draft is a cheque drawn by a bank on",
+   "options": {
+    "A": "another bank",
+    "B": "itself",
+    "C": "creditors",
+    "D": "customers' deposits"
+   },
+   "correct": "B",
+   "solution": "A bank draft is a cheque drawn by a bank on itself (or another bank), guaranteeing payment.",
+   "note": "FIXED 2026-12-11: option wording - 9ja garbles the options (A merges 'another bank' and 'itself', D is '-'); adopted the clean Myschool/qandahelp option set (A another bank, B itself, C creditors, D customers' deposits). Correct answer unchanged (B)."
+  },
+  {
+   "id": "waec-com-2018-037",
+   "number": 37,
+   "stem": "A company is quoted on the stock exchange when its shares are",
+   "options": {
+    "A": "put under private placement",
+    "B": "not for sale to the public",
+    "C": "listed for sale on the exchange",
+    "D": "owned by the government"
+   },
+   "correct": "C",
+   "solution": "A company is 'quoted' when its shares are officially listed for trading/sale on the stock exchange."
+  },
+  {
+   "id": "waec-com-2018-038",
+   "number": 38,
+   "stem": "Which of the following functions is not performed by the export promotion council?",
+   "options": {
+    "A": "prevention of importation of harmful goods",
+    "B": "provision of credit facilities to exporters",
+    "C": "provision of technical advice to exporters",
+    "D": "creation of export free zones"
+   },
+   "correct": "A",
+   "solution": "Preventing the importation of harmful goods is a customs/regulatory function (Standards Organisation/Customs), not a role of the export promotion council, which focuses on supporting exporters.",
+   "note": "FIXED 2026-12-11: correct B -> A - Myschool/DanTops mark B (provision of credit facilities), but the NEPC's own functions (quoted in DanTops' explanation) cover technical assistance including financing, and WAEC's 2020 chief examiner's report lists 'assists businessmen to obtain export credit financing' among EPC functions, so B is performed; preventing importation of harmful goods is not an EPC function at all. 9ja marks A."
+  },
+  {
+   "id": "waec-com-2018-039",
+   "number": 39,
+   "stem": "Activities undertaken to create awareness of a product by giving out samples or gifts is",
+   "options": {
+    "A": "marketing mix",
+    "B": "marketing concepts",
+    "C": "window display",
+    "D": "sales promotion"
+   },
+   "correct": "D",
+   "solution": "Giving out free samples/gifts to create product awareness is a form of sales promotion.",
+   "note": "FIXED 2026-12-11: option wording - 9ja merges A and B into 'marketing mix concepts' and leaves D blank ('-'); adopted the clean Myschool/qandahelp option set (A marketing mix, B marketing concepts, C window display, D sales promotion). Correct answer unchanged (D)."
+  },
+  {
+   "id": "waec-com-2018-040",
+   "number": 40,
+   "stem": "An advantage of privatizing a firm is that it",
+   "options": {
+    "A": "becomes more efficient",
+    "B": "sells goods at low prices",
+    "C": "employs more workers",
+    "D": "attracts more customers"
+   },
+   "correct": "A",
+   "solution": "A key advantage of privatization is that the firm typically becomes more efficient once run for profit rather than by government."
+  },
+  {
+   "id": "waec-com-2018-041",
+   "number": 41,
+   "stem": "The transfer of authority by a superior officer to his subordinate in an organization is",
+   "options": {
+    "A": "controlling",
+    "B": "decentralization",
+    "C": "delegation",
+    "D": "directing"
+   },
+   "correct": "C",
+   "solution": "This is the definition of delegation of authority."
+  },
+  {
+   "id": "waec-com-2018-042",
+   "number": 42,
+   "stem": "The provision of scholarships by a firm to needy students is part of its",
+   "options": {
+    "A": "political responsibility",
+    "B": "economic responsibility",
+    "C": "social responsibility",
+    "D": "legal responsibility"
+   },
+   "correct": "C",
+   "solution": "Providing scholarships to needy students is an act of corporate social responsibility."
+  },
+  {
+   "id": "waec-com-2018-043",
+   "number": 43,
+   "stem": "How many countries form ECOWAS?",
+   "options": {
+    "A": "17",
+    "B": "16",
+    "C": "15",
+    "D": "14"
+   },
+   "correct": "C",
+   "solution": "ECOWAS (Economic Community of West African States) is made up of 15 member countries (as at 2018)."
+  },
+  {
+   "id": "waec-com-2018-044",
+   "number": 44,
+   "stem": "Which of the following is a modern means of communication?",
+   "options": {
+    "A": "Grapevine",
+    "B": "E-mail",
+    "C": "Whistles",
+    "D": "Town crier"
+   },
+   "correct": "B",
+   "solution": "E-mail is a modern electronic means of communication, unlike the other traditional/informal options listed."
+  },
+  {
+   "id": "waec-com-2018-045",
+   "number": 45,
+   "stem": "A system of issuing new shares to selected investors instead of the general public is a",
+   "options": {
+    "A": "public offer",
+    "B": "issue by tender",
+    "C": "offer for sale",
+    "D": "private placement"
+   },
+   "correct": "D",
+   "solution": "Private placement is the practice of issuing new shares directly to selected investors rather than to the general public.",
+   "note": "FIXED 2026-12-11: option order - 9ja lists B = offer for sale, C = offer by tender; Myschool and qandahelp list B = issue by tender, C = offer for sale. Adopted the majority order; the answer (private placement, D) is the same in all sources."
+  },
+  {
+   "id": "waec-com-2018-046",
+   "number": 46,
+   "stem": "One of the aims of the European Union is to",
+   "options": {
+    "A": "ease trade among member countries",
+    "B": "enhance better trade with Africa",
+    "C": "enhance free trade with America",
+    "D": "offer financial assistance to poor countries"
+   },
+   "correct": "A",
+   "solution": "A core aim of the European Union is to ease/facilitate trade among its member countries."
+  },
+  {
+   "id": "waec-com-2018-047",
+   "number": 47,
+   "stem": "The purpose of commercialization is to",
+   "options": {
+    "A": "encourage the participation of the private sector",
+    "B": "make state-owned firms more efficient",
+    "C": "encourage the flow of foreign capital",
+    "D": "enable state-owned firms pay tax"
+   },
+   "correct": "B",
+   "solution": "Commercialization aims to make state-owned enterprises operate more efficiently, often by requiring them to be run on a profit basis."
+  },
+  {
+   "id": "waec-com-2018-048",
+   "number": 48,
+   "stem": "The time allowed for loading and unloading a ship at the harbour is",
+   "options": {
+    "A": "Demurrage",
+    "B": "Tenure",
+    "C": "lay days",
+    "D": "dead freight"
+   },
+   "correct": "C",
+   "solution": "Lay days refer to the number of days allowed for loading/unloading a ship at the harbour without extra charge."
+  },
+  {
+   "id": "waec-com-2018-049",
+   "number": 49,
+   "stem": "Interbank indebtedness is settled at the",
+   "options": {
+    "A": "clearing house",
+    "B": "money market",
+    "C": "discount house",
+    "D": "stock exchange"
+   },
+   "correct": "A",
+   "solution": "Interbank indebtedness (arising from cheque clearing between banks) is settled at the clearing house."
+  },
+  {
+   "id": "waec-com-2018-050",
+   "number": 50,
+   "stem": "The concern of a marketing manager whose company has adopted the marketing mix concept is to",
+   "options": {
+    "A": "recruit more salesmen",
+    "B": "make maximum profit",
+    "C": "identify and satisfy customers' needs",
+    "D": "maintain the company's share of the market"
+   },
+   "correct": "C",
+   "solution": "The core focus of the marketing mix concept is identifying and satisfying customers' needs."
+  }
+ ],
+ "qualityFlags": {
+  "fixed": [
+   "waec-com-2018-003",
+   "waec-com-2018-005",
+   "waec-com-2018-006",
+   "waec-com-2018-007",
+   "waec-com-2018-019",
+   "waec-com-2018-022",
+   "waec-com-2018-031",
+   "waec-com-2018-036",
+   "waec-com-2018-038",
+   "waec-com-2018-039",
+   "waec-com-2018-045"
+  ],
+  "flagged": [],
+  "notes": [
+   "Myschool's key is wrong on 5 questions (Q3 A, Q19 A, Q22 A, Q38 B in adopted numbering, plus the diagram questions it does not carry at all) - all corrected to the answer the definitions and the diagram prove; DanTops' recorded keys repeat the same errors, but DanTops' own step-by-step explanation on Q31 states the corrected answer (speculation, defined as purchase in anticipation of price variation).",
+   "9japastquestions' keys are wrong on 4 questions (Q5 A trading, Q6 C home trade, Q7 A quarrying, Q31 D hedging) - all corrected; the diagram itself plus qandahelp's FAQ answers prove Q5-Q7 (occupation, industry, trade), and DanTops' explanation proves Q31 (speculation).",
+   "Q3: the same stem recurs in Commerce 2022 with B (bag of cement) verified in the adopted paper waec-commerce-2022-objective.json Q4.",
+   "Q36/Q39: 9ja garbles or merges options; the clean Myschool/qandahelp option sets were adopted (answers unchanged). Q45: option order differs between sources (9ja B = offer for sale, C = offer by tender; Myschool/qandahelp B = issue by tender, C = offer for sale) - majority order adopted, answer unchanged (D).",
+   "Q38: Myschool/DanTops mark B (provision of credit facilities); adopted A per 9ja and the NEPC function list - the NEPC's functions cover technical assistance including financing, and WAEC's 2020 chief examiner's report lists 'assists businessmen to obtain export credit financing' among EPC functions, so B is performed; preventing importation of harmful goods is a Customs/Standards function, not an EPC one.",
+   "Q5-Q7 share one figure: the occupation chart (A = occupation; X = industry; Commerce branches into Trade (M) and Aids to Trade; Direct Services = Teachers, Lawyers, Barbers; Aids to Trade = Transport, Advertising, Insurance). 9ja's image is a mangled redraw of this chart (DIRECT instead of DIRECT SERVICES, M floating unconnected); qandahelp's image is the correct chart but carries a qandahelp.com watermark. The served figure is a clean faithful redraw of the same WAEC chart, verified visually against both downloads; wired to all three questions.",
+   "Second set (not merged): Myschool/DanTops Commerce 2018 - 46 stems shared with the adopted set; its Q5-Q8 are sole proprietorship, short-term finance, called-up capital, multilateral trade (the adopted set's diagram Q5-Q7 + e-commerce Q8 are absent), and it ends with legal tender, labour motivation and minimum lending rate (adopted-set numbers: not present). Its scholarship question is duplicated (DanTops Q37 = Q38). Recorded here and in the adoption report; no stems merged.",
+   "Usable: 50 questions collected; 0 flagged, so 50 served."
+  ],
+  "diagramsSaved": [
+   "/images/waec/commerce/2018/waec-2018-com-obj-05.png"
+  ],
+  "diagramsNotDownloaded": [],
+  "excludedNonObjective": "Theory questions not collected — objective paper only; Myschool lists 11 theory questions for this paper (Q1876-Q1883, Q2165-Q2167); DanTops lists the same paper's theory as Q51-Q61.",
+  "duplicates": [
+   "Myschool Q1713 duplicates Q1712 (in the second set, not the adopted set) - removed in the cross-check file, leaving 49 questions there.",
+   "DanTops Q38 duplicates Q37 (both 'The provision of scholarships by a firm to needy students is part of its?') in the second set - not merged."
+  ],
+  "solutionsRewritten": [
+   "waec-com-2018-003",
+   "waec-com-2018-005",
+   "waec-com-2018-006",
+   "waec-com-2018-007",
+   "waec-com-2018-019",
+   "waec-com-2018-022",
+   "waec-com-2018-031",
+   "waec-com-2018-036",
+   "waec-com-2018-038",
+   "waec-com-2018-039",
+   "waec-com-2018-045"
+  ]
+ }
+}

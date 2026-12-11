@@ -1,722 +1,735 @@
 {
- "paper": "WAEC Physics 2019 Objective",
- "subject": "Physics",
- "subjectSlug": "physics",
- "year": 2019,
- "type": "objective",
- "diet": "single-paper-per-year (StudentFirst serves one paper per year; May/June and GCE not split)",
- "source": "myschool.ng/classroom/physics?exam_type=waec (2019 block, Myschool Q1881–Q1929) — verified and fixed 2026-12-10",
- "collected": "2026-12-10",
- "collectedBy": "Myschool bulk fetch (no account)",
- "totalQuestions": 48,
- "collectedSoFar": 48,
- "optionsObserved": 4,
- "purpose": "bank",
- "note": "Adopted into the WAEC bank 2026-12-10 after verification and fixes. Myschool shows FOUR options (A–D) while real WAEC papers have five; this paper is a 4-option version. Myschool shows the correct option letter only — no worked solutions, so questions carry no solution field except Q11 and Q13 (written during fixing). No topic is shown on Myschool, so questions carry no topic field. SHORTFALL: only 49 objective questions carry the waec 2019 label on Myschool (Myschool Q1881–Q1929); the real paper has 50, and the 1 missing question is not on Myschool. Of those 49, original Q25 (Myschool Q1905, maximum-and-minimum thermometer) is DROPPED: Myschool shows only 3 options (a, b, d — option c missing) and a 4th option cannot be invented, and the validator and the slice loader both require 4 or 5 options per question; original Q26–Q49 are renumbered Q25–Q48. This bank file therefore has 48 questions. Fixes: Q11 correct (a) -> (b) refraction laws (figure shows i1/r1/i2/r2 angle measurements, a Snell's-law set-up, not a lens experiment); Q13 correct (d) -> (c) NsIs = NpIp (100% efficiency; Myschool's (d) inverts the ratio); Q27 (original Q28) stem typo 'underbalanced' -> 'under balanced'. All 7 diagram figures downloaded and localised in figures/, and every diagram answer verified from its figure (Q11, Q15, Q22, Q27, Q37, Q39, Q48). No questions remain flagged; all 48 are usable.",
- "questions": [
-  {
-   "id": "waec-phy-2019-001",
-   "number": 1,
-   "myschoolQ": 1881,
-   "stem": "The time rate of increase in velocity is called",
-   "options": {
-    "a": "force",
-    "b": "momentum",
-    "c": "acceleration",
-    "d": "speed"
-   },
-   "correct": "c"
-  },
-  {
-   "id": "waec-phy-2019-002",
-   "number": 2,
-   "myschoolQ": 1882,
-   "stem": "Which of the following quantities is a vector?",
-   "options": {
-    "a": "Volume",
-    "b": "Momentum",
-    "c": "Energy",
-    "d": "Speed"
-   },
-   "correct": "b"
-  },
-  {
-   "id": "waec-phy-2019-003",
-   "number": 3,
-   "myschoolQ": 1883,
-   "stem": "In an elastic collision, momentum is conserved as well as well as?",
-   "options": {
-    "a": "velocity",
-    "b": "kinetic energy",
-    "c": "potential energy",
-    "d": "speed"
-   },
-   "correct": "b",
-   "note": "Stem repeats 'as well as well as' (sic); recorded verbatim."
-  },
-  {
-   "id": "waec-phy-2019-004",
-   "number": 4,
-   "myschoolQ": 1884,
-   "stem": "The induced current in a coil always flows in a direction so as to oppose the change that causes it. This statement is known as",
-   "options": {
-    "a": "Coulomb's law",
-    "b": "Lenz's law",
-    "c": "Faraday's law",
-    "d": "Ampere's law"
-   },
-   "correct": "b"
-  },
-  {
-   "id": "waec-phy-2019-005",
-   "number": 5,
-   "myschoolQ": 1885,
-   "stem": "Which of the following instruments can be used to compare the magnitudes of charges on two given bodies?",
-   "options": {
-    "a": "Electrophorus",
-    "b": "Ebonite rod",
-    "c": "Gold-leaf electroscope",
-    "d": "Proof planes"
-   },
-   "correct": "c"
-  },
-  {
-   "id": "waec-phy-2019-006",
-   "number": 6,
-   "myschoolQ": 1886,
-   "stem": "A body of mass 2 kg is released from a point 100 m above the ground. Calculate its kinetic energy 80m from the point of release.",
-   "options": {
-    "a": "1600 J",
-    "b": "900 J",
-    "c": "600 J",
-    "d": "200 J"
-   },
-   "correct": "a"
-  },
-  {
-   "id": "waec-phy-2019-007",
-   "number": 7,
-   "myschoolQ": 1887,
-   "stem": "Which of the following waves is not mechanical?",
-   "options": {
-    "a": "Waves in pipes",
-    "b": "Water waves",
-    "c": "Radio waves",
-    "d": "Sound waves"
-   },
-   "correct": "c"
-  },
-  {
-   "id": "waec-phy-2019-008",
-   "number": 8,
-   "myschoolQ": 1888,
-   "stem": "A loaded spring is set in simple harmonic motion. The force that tends to restore the load to its equilibrium position is",
-   "options": {
-    "a": "adhesive",
-    "b": "elastic",
-    "c": "frictional",
-    "d": "gravitational"
-   },
-   "correct": "b"
-  },
-  {
-   "id": "waec-phy-2019-009",
-   "number": 9,
-   "myschoolQ": 1889,
-   "stem": "Which of the following cases cannot produce total internal reflection? A light ray travelling from",
-   "options": {
-    "a": "glass to water",
-    "b": "kerosene to air",
-    "c": "air to water",
-    "d": "water to ice"
-   },
-   "correct": "c"
-  },
-  {
-   "id": "waec-phy-2019-010",
-   "number": 10,
-   "myschoolQ": 1890,
-   "stem": "The vacuum in a thermoflask reduces heat loss resulting from",
-   "options": {
-    "a": "radiation only",
-    "b": "conduction and convection only",
-    "c": "radiation and convection only",
-    "d": "conduction only"
-   },
-   "correct": "b"
-  },
-  {
-   "id": "waec-phy-2019-011",
-   "number": 11,
-   "myschoolQ": 1891,
-   "stem": "The diagram above represents an experimental set-up for verifying?",
-   "options": {
-    "a": "lens formula",
-    "b": "refraction laws",
-    "c": "reflection laws",
-    "d": "mirror formula"
-   },
-   "correct": "b",
-   "image": "/images/waec/physics/2019/waec-2019-phy-obj-11.jpeg",
-   "solution": "The figure measures angles of incidence and refraction (i1, r1 at entry, i2, r2 at exit) through a glass block — the set-up that verifies Snell's law, i.e. the laws of refraction. A lens-formula experiment measures object and image distances, not angles.",
-   "note": "FIXED 2026-12-10: correct (a) lens formula -> (b) refraction laws. The downloaded figure shows i1, r1, i2, r2 angle measurements at two refracting surfaces (Snell's-law set-up); a lens-formula experiment measures distances, not angles."
-  },
-  {
-   "id": "waec-phy-2019-012",
-   "number": 12,
-   "myschoolQ": 1892,
-   "stem": "Which of the following statements about a moving object is correct?",
-   "options": {
-    "a": "When accelerating, the resultant force acting on it must be equal to zero.",
-    "b": "There must always be a non-zero resultant force acting on it.",
-    "c": "At a steady velocity, the resultant force acting on it must be equal to zero",
-    "d": "At a steady velocity, the air resistance must be equal to zero."
-   },
-   "correct": "c"
-  },
-  {
-   "id": "waec-phy-2019-013",
-   "number": 13,
-   "myschoolQ": 1893,
-   "stem": "If the efficiency of a transformer is 100%, which of the following equations would be correct?",
-   "options": {
-    "a": "NₚEₚ = NₛEₛ",
-    "b": "NₛIₚ= NₚIₛ",
-    "c": "NₛIₛ = NₚIₚ",
-    "d": "IₚEₛ = IₛEₚ"
-   },
-   "correct": "c",
-   "solution": "At 100% efficiency power in = power out, EpIp = EsIs, and Es/Ep = Ns/Np = Ip/Is, so NsIs = NpIp (option c). Option (d) IpEs = IsEp gives Ip/Is = Ep/Es = Np/Ns, which inverts the ratio.",
-   "note": "FIXED 2026-12-10: correct (d) -> (c). At 100% efficiency EpIp = EsIs and Es/Ep = Ns/Np = Ip/Is, so NsIs = NpIp is option (c); Myschool's (d) IpEs = IsEp inverts the turns/current ratio."
-  },
-  {
-   "id": "waec-phy-2019-014",
-   "number": 14,
-   "myschoolQ": 1894,
-   "stem": "A freshly demagnetized bar magnet is placed in the East-West direction to ensure that",
-   "options": {
-    "a": "the molecular magnets remain randomly arranged.",
-    "b": "the molecular magnets are properly aligned",
-    "c": "it is affected by the earth's magnetic field",
-    "d": "the magnetic domains are within the earth's field"
-   },
-   "correct": "a"
-  },
-  {
-   "id": "waec-phy-2019-015",
-   "number": 15,
-   "myschoolQ": 1895,
-   "stem": "Which of the following graphs above of a charge Q against potential difference V across the capacitor is correct?",
-   "options": {
-    "a": "A",
-    "b": "B",
-    "c": "C",
-    "d": "D"
-   },
-   "correct": "b",
-   "image": "/images/waec/physics/2019/waec-2019-phy-obj-15.png",
-   "note": "Diagram verified 2026-12-10: figure shows four Q-V graphs; Q = CV is a straight line through the origin, graph B — marked answer (b) confirmed."
-  },
-  {
-   "id": "waec-phy-2019-016",
-   "number": 16,
-   "myschoolQ": 1896,
-   "stem": "A small amount of air is introduced into the vacuum above the mercury in a mercury barometer tube. The mercury level goes down because the air molecules",
-   "options": {
-    "a": "heat the mercury and make it expand",
-    "b": "increase the pressure above the mercury.",
-    "c": "cool the mercury and make it contract.",
-    "d": "decrease the pressure above the mercury"
-   },
-   "correct": "b"
-  },
-  {
-   "id": "waec-phy-2019-017",
-   "number": 17,
-   "myschoolQ": 1897,
-   "stem": "Calculate the quantity of heat needed to change the temperature of 60g of ice at 0 °C to 80 °C. [specific latent heat of fusion of ice= 3.36 x 10⁵ Jkg⁻¹ specific heat capacity of water 4.2 x 10³ J kg⁻¹ K⁻¹]",
-   "options": {
-    "a": "4.80 kJ",
-    "b": "20.16 kJ",
-    "c": "40.32 kJ",
-    "d": "22.17 kJ"
-   },
-   "correct": "c"
-  },
-  {
-   "id": "waec-phy-2019-018",
-   "number": 18,
-   "myschoolQ": 1898,
-   "stem": "The wire of a platinum resistance thermometer has d resistance of 3.5Ω at 0 °C and 10.52Ω at 100°C. Calculate the temperature of the wire when its resistance is 7.5Ω.",
-   "options": {
-    "a": "78 °C",
-    "b": "25 °C",
-    "c": "30°C",
-    "d": "57 °C"
-   },
-   "correct": "d"
-  },
-  {
-   "id": "waec-phy-2019-019",
-   "number": 19,
-   "myschoolQ": 1899,
-   "stem": "A transverse pulse of frequency 9 Hz traves 4.5m in 0.6 s. Calculate the wavelength of the pulse.",
-   "options": {
-    "a": "3.33 m",
-    "b": "0.30 m",
-    "c": "0.83 m",
-    "d": "1.20 m"
-   },
-   "correct": "c",
-   "note": "Stem spells 'traves' (sic); recorded verbatim."
-  },
-  {
-   "id": "waec-phy-2019-020",
-   "number": 20,
-   "myschoolQ": 1900,
-   "stem": "In which of the following media is the speed of sound the least?",
-   "options": {
-    "a": "Air",
-    "b": "Brass",
-    "c": "Water",
-    "d": "Wood"
-   },
-   "correct": "a"
-  },
-  {
-   "id": "waec-phy-2019-021",
-   "number": 21,
-   "myschoolQ": 1901,
-   "stem": "Which of the following characteristics of waves can a ripple tank be used to demonstrate? I. Reflection II. Refraction III. Diffraction",
-   "options": {
-    "a": "I, II and Ill",
-    "b": "ll and ll only",
-    "c": "l and lII only",
-    "d": "I and II only"
-   },
-   "correct": "a",
-   "note": "Options b–d render the Roman numerals with lowercase L ('ll', 'lII'); recorded verbatim."
-  },
-  {
-   "id": "waec-phy-2019-022",
-   "number": 22,
-   "myschoolQ": 1902,
-   "stem": "Which of the following graphs gives the correct relationship between energy and mass when mass is converted to energy.",
-   "options": {
-    "a": "A",
-    "b": "B",
-    "c": "C",
-    "d": "D"
-   },
-   "correct": "b",
-   "image": "/images/waec/physics/2019/waec-2019-phy-obj-22.jpeg",
-   "note": "Diagram verified 2026-12-10: figure shows four E-m graphs; E = mc^2 is a straight line through the origin, graph B — marked answer (b) confirmed."
-  },
-  {
-   "id": "waec-phy-2019-023",
-   "number": 23,
-   "myschoolQ": 1903,
-   "stem": "An 800 kg car moving at 80 km hr⁻¹ collides with a 1200 kg car moving at 40 km hr⁻¹ in the same direction. If the cars stick together, calculate their common velocity.",
-   "options": {
-    "a": "60 km hr⁻¹",
-    "b": "8 km hr⁻¹",
-    "c": "40 km hr⁻¹",
-    "d": "56 km hr⁻¹"
-   },
-   "correct": "d"
-  },
-  {
-   "id": "waec-phy-2019-024",
-   "number": 24,
-   "myschoolQ": 1904,
-   "stem": "The mass of a load is doubled while the force acting on it is halved. The resulting acceleration of the load is",
-   "options": {
-    "a": "quadrupled",
-    "b": "quartered",
-    "c": "halved",
-    "d": "doubled"
-   },
-   "correct": "b"
-  },
-  {
-   "id": "waec-phy-2019-025",
-   "number": 25,
-   "myschoolQ": 1906,
-   "stem": "An a.c. the generator can be converted to a d.c. generator by replacing the",
-   "options": {
-    "a": "commutator with an armature",
-    "b": "armature with a commutator",
-    "c": "commutator with slip rings",
-    "d": "slip rings with a commutator"
-   },
-   "correct": "d",
-   "note": "Stem reads 'An a.c. the generator can be converted...' (sic); recorded verbatim."
-  },
-  {
-   "id": "waec-phy-2019-026",
-   "number": 26,
-   "myschoolQ": 1907,
-   "stem": "Which of the following statements is the correct reason for using soft iron in making the armature or an electric bell?",
-   "options": {
-    "a": "It is a diamagnetic material",
-    "b": "It loses its magnetism readily",
-    "c": "It is not easily magnetized",
-    "d": "It retains its magnetism for a long time"
-   },
-   "correct": "b"
-  },
-  {
-   "id": "waec-phy-2019-027",
-   "number": 27,
-   "myschoolQ": 1908,
-   "stem": "The diagram above illustrates a meter bridge circuit under balanced conditions. Determine the value of x.",
-   "options": {
-    "a": "50.cm",
-    "b": "10.0 cm",
-    "c": "28.6 cm",
-    "d": "57.2 cm"
-   },
-   "correct": "a",
-   "note": "FIXED 2026-12-10: stem typo 'underbalanced' -> 'under balanced'. Diagram verified 2026-12-10: figure shows a meter bridge with two equal 2-ohm arms, so balance is at the midpoint of the 100 cm wire, x = 50 cm — marked answer (a) confirmed. Option a reads '50.cm' (sic); recorded verbatim.",
-   "image": "/images/waec/physics/2019/waec-2019-phy-obj-27.png"
-  },
-  {
-   "id": "waec-phy-2019-028",
-   "number": 28,
-   "myschoolQ": 1909,
-   "stem": "Which of the following devices is used for storing electric charges?",
-   "options": {
-    "a": "Transformer",
-    "b": "Ammeter",
-    "c": "Potentiometer",
-    "d": "Capacitor"
-   },
-   "correct": "d"
-  },
-  {
-   "id": "waec-phy-2019-029",
-   "number": 29,
-   "myschoolQ": 1910,
-   "stem": "An electron of mass 9.1 x 10⁻³¹ kg moves with a speed of 2.0 x 10⁶ ms⁻¹ round the nucleus of an atom in a Circular path of radius 6.1 x 10(¹¹ m. Determine the angular speed of the electron.",
-   "options": {
-    "a": "3.28 x 10¹⁶ rad s⁻¹",
-    "b": "8.55 x 10³ rad s⁻¹",
-    "c": "9.11 x 10¹³ rad s⁻¹",
-    "d": "5.22 x 10¹⁵ rad s⁻¹"
-   },
-   "correct": "a",
-   "note": "Stem shows '6.1 x 10(¹¹ m' (sic); recorded verbatim."
-  },
-  {
-   "id": "waec-phy-2019-030",
-   "number": 30,
-   "myschoolQ": 1911,
-   "stem": "An electron of mass 9.1 x 10⁻³¹ kg moves with a speed of 2.0 x 10⁶ ms⁻¹ round the nucleus of an atom in a Circular path of radius 6.1 x 10¹¹ m. Calculate the centripetal force acting on the electron.",
-   "options": {
-    "a": "7.7 x 10⁴⁷ N",
-    "b": "6.0 x 10⁻⁸N",
-    "c": "3.0 x 10⁻¹⁴N",
-    "d": "1.3 x 10⁻²⁶N"
-   },
-   "correct": "b"
-  },
-  {
-   "id": "waec-phy-2019-031",
-   "number": 31,
-   "myschoolQ": 1912,
-   "stem": "A device consumes 100 W of power when connected to a 120 V source. Calculate its resistance.",
-   "options": {
-    "a": "1.2Ω",
-    "b": "12,000 Ω",
-    "c": "20.0Ω",
-    "d": "144Ω"
-   },
-   "correct": "d"
-  },
-  {
-   "id": "waec-phy-2019-032",
-   "number": 32,
-   "myschoolQ": 1913,
-   "stem": "Which property of a wave remains constant when the wave travels from one medium into another?",
-   "options": {
-    "a": "Amplitude",
-    "b": "Wavelength",
-    "c": "Velocity",
-    "d": "Frequency"
-   },
-   "correct": "d"
-  },
-  {
-   "id": "waec-phy-2019-033",
-   "number": 33,
-   "myschoolQ": 1914,
-   "stem": "The anomalous expansion of water occurs in the range",
-   "options": {
-    "a": "0 °C to 100 °C",
-    "b": "0 °C to 4 °C",
-    "c": "4 °C to 100 C",
-    "d": "-4 °C to 0 °C"
-   },
-   "correct": "b"
-  },
-  {
-   "id": "waec-phy-2019-034",
-   "number": 34,
-   "myschoolQ": 1915,
-   "stem": "A ray of light traveling from a rectangular glass block of refractive index 1.5 into air strikes the block at an angle of incidence of 30. Calculate its angle of refraction.",
-   "options": {
-    "a": "48.6°",
-    "b": "19.5°",
-    "c": "20.0",
-    "d": "45.0"
-   },
-   "correct": "a"
-  },
-  {
-   "id": "waec-phy-2019-035",
-   "number": 35,
-   "myschoolQ": 1916,
-   "stem": "A rectangular piece of iron measuring 4 cm by 3 cm at 20°C is heated until its temperature increases by 100 C. Calculate the new area of the metal. [Linear expansivity of iron is 1.2x 10⁻⁵ K⁻¹]",
-   "options": {
-    "a": "12.0144 cm³",
-    "b": "12.0346 cm³",
-    "c": "12.0288 cm³",
-    "d": "12.0173 cm³"
-   },
-   "correct": "c",
-   "note": "Options give the area in cm³ (sic); recorded verbatim."
-  },
-  {
-   "id": "waec-phy-2019-036",
-   "number": 36,
-   "myschoolQ": 1917,
-   "stem": "Two bodies of masses 3.0 kg and 2.0 kg are separated by a distance of 50 cm. Calculate the force of attraction between them. [G = 6.67 x 10⁻¹¹ Nm² kg²]",
-   "options": {
-    "a": "1.6 x 10⁻⁹N",
-    "b": "1.3 x 10³N",
-    "c": "2.3 x 10³N",
-    "d": "5.0x 10³N"
-   },
-   "correct": "a"
-  },
-  {
-   "id": "waec-phy-2019-037",
-   "number": 37,
-   "myschoolQ": 1918,
-   "stem": "The diagram above illustrates an object moving in a circular path at a constant speed. Which of the arrows indicates the direction of linear velocity?",
-   "options": {
-    "a": "z",
-    "b": "X",
-    "c": "Y",
-    "d": "W"
-   },
-   "correct": "a",
-   "image": "/images/waec/physics/2019/waec-2019-phy-obj-37.jpeg",
-   "note": "Diagram verified 2026-12-10: figure shows clockwise motion (curved arrow X runs down the right side); at the object's position on the right the tangent points down, arrow Z — marked answer (a) confirmed. W points to the centre (centripetal), Y outward."
-  },
-  {
-   "id": "waec-phy-2019-038",
-   "number": 38,
-   "myschoolQ": 1919,
-   "stem": "Which of the following thermometers is used to measure the temperature of the human body?",
-   "options": {
-    "a": "Thermocouple",
-    "b": "Alcohol-in-glass thermometer",
-    "c": "Gas thermometer",
-    "d": "Platinum resistance thermometer"
-   },
-   "correct": "b"
-  },
-  {
-   "id": "waec-phy-2019-039",
-   "number": 39,
-   "myschoolQ": 1920,
-   "stem": "In the diagram above, the time taken to trace a wave between P and Q is?",
-   "options": {
-    "a": "2 periods",
-    "b": "1 period",
-    "c": "11/(2) periods",
-    "d": "11/(4) periods"
-   },
-   "correct": "c",
-   "image": "/images/waec/physics/2019/waec-2019-phy-obj-39.png",
-   "note": "Diagram verified 2026-12-10: figure shows the wave with P at the first trough (3/4 period) and Q at the third crest (9/4 periods); P to Q is 1 1/2 periods — marked answer (c) confirmed."
-  },
-  {
-   "id": "waec-phy-2019-040",
-   "number": 40,
-   "myschoolQ": 1921,
-   "stem": "Which of the following materials does not serve as a safety device in electrical circuits?",
-   "options": {
-    "a": "Connecting wires",
-    "b": "Earth wire",
-    "c": "Fuse",
-    "d": "Switch"
-   },
-   "correct": "a"
-  },
-  {
-   "id": "waec-phy-2019-041",
-   "number": 41,
-   "myschoolQ": 1922,
-   "stem": "Which of the following liquids has the highest surface tension?",
-   "options": {
-    "a": "Soapy water",
-    "b": "Cold water",
-    "c": "Hot water",
-    "d": "oily water"
-   },
-   "correct": "b"
-  },
-  {
-   "id": "waec-phy-2019-042",
-   "number": 42,
-   "myschoolQ": 1923,
-   "stem": "The nucleon and proton numbers of a neutral atom of an element are 238 and 92 respectively. Determine the number of neutrons in the atom.",
-   "options": {
-    "a": "119",
-    "b": "330",
-    "c": "165",
-    "d": "146"
-   },
-   "correct": "d"
-  },
-  {
-   "id": "waec-phy-2019-043",
-   "number": 43,
-   "myschoolQ": 1924,
-   "stem": "An instrument used to measure relative humidity is the?",
-   "options": {
-    "a": "hygrometer",
-    "b": "hydrometer",
-    "c": "pyrometer",
-    "d": "manometer"
-   },
-   "correct": "a"
-  },
-  {
-   "id": "waec-phy-2019-044",
-   "number": 44,
-   "myschoolQ": 1925,
-   "stem": "The area under a velocity-time graph represents",
-   "options": {
-    "a": "speed",
-    "b": "acceleration",
-    "c": "moment",
-    "d": "distance"
-   },
-   "correct": "d"
-  },
-  {
-   "id": "waec-phy-2019-045",
-   "number": 45,
-   "myschoolQ": 1926,
-   "stem": "Which of the following statements about a neutral atom is correct? The",
-   "options": {
-    "a": "core is composed of electrons and protons",
-    "b": "number of electrons is equal to that of neutron",
-    "c": "number of neutrons is equal to that of protons",
-    "d": "number of protons is equal to that of electrons."
-   },
-   "correct": "d"
-  },
-  {
-   "id": "waec-phy-2019-046",
-   "number": 46,
-   "myschoolQ": 1927,
-   "stem": "Which of the following properties is not exhibited by sound waves?",
-   "options": {
-    "a": "Diffraction",
-    "b": "Polarization",
-    "c": "Interference",
-    "d": "Reflection"
-   },
-   "correct": "b"
-  },
-  {
-   "id": "waec-phy-2019-047",
-   "number": 47,
-   "myschoolQ": 1928,
-   "stem": "When ultraviolet light is incident on certain metallic p articles are emitted. These particles are called",
-   "options": {
-    "a": "positrons",
-    "b": "protons",
-    "c": "photoelectrons",
-    "d": "photons"
-   },
-   "correct": "c",
-   "note": "Stem reads 'metallic p articles' (sic); recorded verbatim."
-  },
-  {
-   "id": "waec-phy-2019-048",
-   "number": 48,
-   "myschoolQ": 1929,
-   "stem": "The graph above illustrates the variation of temperature θ with time (t) for a solid that is being heated. Which processes take place at segments P and Q respectively?",
-   "options": {
-    "a": "Freezing and vaporization",
-    "b": "Evaporation and solidification",
-    "c": "Melting and boiling",
-    "d": "Condensation and evaporation"
-   },
-   "correct": "c",
-   "image": "/images/waec/physics/2019/waec-2019-phy-obj-48.jpeg",
-   "note": "Diagram verified 2026-12-10: figure shows the heating curve with P on the first flat segment and Q on the second flat segment; P is melting, Q is boiling — marked answer (c) confirmed."
+  "paper": "WAEC Physics 2019 Objective",
+  "subject": "Physics",
+  "subjectSlug": "physics",
+  "year": 2019,
+  "type": "objective",
+  "diet": "single-paper-per-year (StudentFirst serves one paper per year; May/June and GCE not split)",
+  "source": "myschool.ng/classroom/physics?exam_type=waec (2019 block, Myschool Q1881–Q1929) — verified and fixed 2026-12-10",
+  "collected": "2026-12-10",
+  "collectedBy": "Myschool bulk fetch (no account)",
+  "totalQuestions": 49,
+  "collectedSoFar": 49,
+  "optionsObserved": 4,
+  "purpose": "bank",
+  "note": "Adopted into the WAEC bank 2026-12-10 after verification and fixes. Myschool shows FOUR options (A–D) while real WAEC papers have five; this paper is a 4-option version. Myschool shows the correct option letter only — no worked solutions, so questions carry no solution field except Q11 and Q13 (written during fixing). No topic is shown on Myschool, so questions carry no topic field. SHORTFALL: only 49 objective questions carry the waec 2019 label on Myschool (Myschool Q1881–Q1929); the real paper has 50, and the 1 missing question is not on Myschool. Original Q25 (Myschool Q1905, maximum-and-minimum thermometer) was dropped at first adoption because Myschool shows only 3 options (a, b, d — option c missing); restored 2026-12-10 after qandahelp's detail page supplied the missing fourth option and confirmed the key D (see the question note). The questions after it shift by one from the first adoption (first-adoption Q25–Q48 are now Q26–Q49). This bank file therefore has 49 questions. Fixes: Q11 correct (a) -> (b) refraction laws (figure shows i1/r1/i2/r2 angle measurements, a Snell's-law set-up, not a lens experiment); Q13 correct (d) -> (c) NsIs = NpIp (100% efficiency; Myschool's (d) inverts the ratio); Q28 (Myschool order Q28; first adoption Q27) stem typo 'underbalanced' -> 'under balanced'. All 7 diagram figures downloaded and localised in figures/, and every diagram answer verified from its figure (Q11, Q15, Q22, Q28, Q38, Q40, Q49). No questions remain flagged; all 49 are usable.",
+  "questions": [
+    {
+      "id": "waec-phy-2019-001",
+      "number": 1,
+      "myschoolQ": 1881,
+      "stem": "The time rate of increase in velocity is called",
+      "options": {
+        "a": "force",
+        "b": "momentum",
+        "c": "acceleration",
+        "d": "speed"
+      },
+      "correct": "c"
+    },
+    {
+      "id": "waec-phy-2019-002",
+      "number": 2,
+      "myschoolQ": 1882,
+      "stem": "Which of the following quantities is a vector?",
+      "options": {
+        "a": "Volume",
+        "b": "Momentum",
+        "c": "Energy",
+        "d": "Speed"
+      },
+      "correct": "b"
+    },
+    {
+      "id": "waec-phy-2019-003",
+      "number": 3,
+      "myschoolQ": 1883,
+      "stem": "In an elastic collision, momentum is conserved as well as well as?",
+      "options": {
+        "a": "velocity",
+        "b": "kinetic energy",
+        "c": "potential energy",
+        "d": "speed"
+      },
+      "correct": "b",
+      "note": "Stem repeats 'as well as well as' (sic); recorded verbatim."
+    },
+    {
+      "id": "waec-phy-2019-004",
+      "number": 4,
+      "myschoolQ": 1884,
+      "stem": "The induced current in a coil always flows in a direction so as to oppose the change that causes it. This statement is known as",
+      "options": {
+        "a": "Coulomb's law",
+        "b": "Lenz's law",
+        "c": "Faraday's law",
+        "d": "Ampere's law"
+      },
+      "correct": "b"
+    },
+    {
+      "id": "waec-phy-2019-005",
+      "number": 5,
+      "myschoolQ": 1885,
+      "stem": "Which of the following instruments can be used to compare the magnitudes of charges on two given bodies?",
+      "options": {
+        "a": "Electrophorus",
+        "b": "Ebonite rod",
+        "c": "Gold-leaf electroscope",
+        "d": "Proof planes"
+      },
+      "correct": "c"
+    },
+    {
+      "id": "waec-phy-2019-006",
+      "number": 6,
+      "myschoolQ": 1886,
+      "stem": "A body of mass 2 kg is released from a point 100 m above the ground. Calculate its kinetic energy 80m from the point of release.",
+      "options": {
+        "a": "1600 J",
+        "b": "900 J",
+        "c": "600 J",
+        "d": "200 J"
+      },
+      "correct": "a"
+    },
+    {
+      "id": "waec-phy-2019-007",
+      "number": 7,
+      "myschoolQ": 1887,
+      "stem": "Which of the following waves is not mechanical?",
+      "options": {
+        "a": "Waves in pipes",
+        "b": "Water waves",
+        "c": "Radio waves",
+        "d": "Sound waves"
+      },
+      "correct": "c"
+    },
+    {
+      "id": "waec-phy-2019-008",
+      "number": 8,
+      "myschoolQ": 1888,
+      "stem": "A loaded spring is set in simple harmonic motion. The force that tends to restore the load to its equilibrium position is",
+      "options": {
+        "a": "adhesive",
+        "b": "elastic",
+        "c": "frictional",
+        "d": "gravitational"
+      },
+      "correct": "b"
+    },
+    {
+      "id": "waec-phy-2019-009",
+      "number": 9,
+      "myschoolQ": 1889,
+      "stem": "Which of the following cases cannot produce total internal reflection? A light ray travelling from",
+      "options": {
+        "a": "glass to water",
+        "b": "kerosene to air",
+        "c": "air to water",
+        "d": "water to ice"
+      },
+      "correct": "c"
+    },
+    {
+      "id": "waec-phy-2019-010",
+      "number": 10,
+      "myschoolQ": 1890,
+      "stem": "The vacuum in a thermoflask reduces heat loss resulting from",
+      "options": {
+        "a": "radiation only",
+        "b": "conduction and convection only",
+        "c": "radiation and convection only",
+        "d": "conduction only"
+      },
+      "correct": "b"
+    },
+    {
+      "id": "waec-phy-2019-011",
+      "number": 11,
+      "myschoolQ": 1891,
+      "stem": "The diagram above represents an experimental set-up for verifying?",
+      "options": {
+        "a": "lens formula",
+        "b": "refraction laws",
+        "c": "reflection laws",
+        "d": "mirror formula"
+      },
+      "correct": "b",
+      "image": "/images/waec/physics/2019/waec-2019-phy-obj-11.jpeg",
+      "solution": "The figure measures angles of incidence and refraction (i1, r1 at entry, i2, r2 at exit) through a glass block — the set-up that verifies Snell's law, i.e. the laws of refraction. A lens-formula experiment measures object and image distances, not angles.",
+      "note": "FIXED 2026-12-10: correct (a) lens formula -> (b) refraction laws. The downloaded figure shows i1, r1, i2, r2 angle measurements at two refracting surfaces (Snell's-law set-up); a lens-formula experiment measures distances, not angles."
+    },
+    {
+      "id": "waec-phy-2019-012",
+      "number": 12,
+      "myschoolQ": 1892,
+      "stem": "Which of the following statements about a moving object is correct?",
+      "options": {
+        "a": "When accelerating, the resultant force acting on it must be equal to zero.",
+        "b": "There must always be a non-zero resultant force acting on it.",
+        "c": "At a steady velocity, the resultant force acting on it must be equal to zero",
+        "d": "At a steady velocity, the air resistance must be equal to zero."
+      },
+      "correct": "c"
+    },
+    {
+      "id": "waec-phy-2019-013",
+      "number": 13,
+      "myschoolQ": 1893,
+      "stem": "If the efficiency of a transformer is 100%, which of the following equations would be correct?",
+      "options": {
+        "a": "NₚEₚ = NₛEₛ",
+        "b": "NₛIₚ= NₚIₛ",
+        "c": "NₛIₛ = NₚIₚ",
+        "d": "IₚEₛ = IₛEₚ"
+      },
+      "correct": "c",
+      "solution": "At 100% efficiency power in = power out, EpIp = EsIs, and Es/Ep = Ns/Np = Ip/Is, so NsIs = NpIp (option c). Option (d) IpEs = IsEp gives Ip/Is = Ep/Es = Np/Ns, which inverts the ratio.",
+      "note": "FIXED 2026-12-10: correct (d) -> (c). At 100% efficiency EpIp = EsIs and Es/Ep = Ns/Np = Ip/Is, so NsIs = NpIp is option (c); Myschool's (d) IpEs = IsEp inverts the turns/current ratio."
+    },
+    {
+      "id": "waec-phy-2019-014",
+      "number": 14,
+      "myschoolQ": 1894,
+      "stem": "A freshly demagnetized bar magnet is placed in the East-West direction to ensure that",
+      "options": {
+        "a": "the molecular magnets remain randomly arranged.",
+        "b": "the molecular magnets are properly aligned",
+        "c": "it is affected by the earth's magnetic field",
+        "d": "the magnetic domains are within the earth's field"
+      },
+      "correct": "a"
+    },
+    {
+      "id": "waec-phy-2019-015",
+      "number": 15,
+      "myschoolQ": 1895,
+      "stem": "Which of the following graphs above of a charge Q against potential difference V across the capacitor is correct?",
+      "options": {
+        "a": "A",
+        "b": "B",
+        "c": "C",
+        "d": "D"
+      },
+      "correct": "b",
+      "image": "/images/waec/physics/2019/waec-2019-phy-obj-15.png",
+      "note": "Diagram verified 2026-12-10: figure shows four Q-V graphs; Q = CV is a straight line through the origin, graph B — marked answer (b) confirmed."
+    },
+    {
+      "id": "waec-phy-2019-016",
+      "number": 16,
+      "myschoolQ": 1896,
+      "stem": "A small amount of air is introduced into the vacuum above the mercury in a mercury barometer tube. The mercury level goes down because the air molecules",
+      "options": {
+        "a": "heat the mercury and make it expand",
+        "b": "increase the pressure above the mercury.",
+        "c": "cool the mercury and make it contract.",
+        "d": "decrease the pressure above the mercury"
+      },
+      "correct": "b"
+    },
+    {
+      "id": "waec-phy-2019-017",
+      "number": 17,
+      "myschoolQ": 1897,
+      "stem": "Calculate the quantity of heat needed to change the temperature of 60g of ice at 0 °C to 80 °C. [specific latent heat of fusion of ice= 3.36 x 10⁵ Jkg⁻¹ specific heat capacity of water 4.2 x 10³ J kg⁻¹ K⁻¹]",
+      "options": {
+        "a": "4.80 kJ",
+        "b": "20.16 kJ",
+        "c": "40.32 kJ",
+        "d": "22.17 kJ"
+      },
+      "correct": "c"
+    },
+    {
+      "id": "waec-phy-2019-018",
+      "number": 18,
+      "myschoolQ": 1898,
+      "stem": "The wire of a platinum resistance thermometer has d resistance of 3.5Ω at 0 °C and 10.52Ω at 100°C. Calculate the temperature of the wire when its resistance is 7.5Ω.",
+      "options": {
+        "a": "78 °C",
+        "b": "25 °C",
+        "c": "30°C",
+        "d": "57 °C"
+      },
+      "correct": "d"
+    },
+    {
+      "id": "waec-phy-2019-019",
+      "number": 19,
+      "myschoolQ": 1899,
+      "stem": "A transverse pulse of frequency 9 Hz traves 4.5m in 0.6 s. Calculate the wavelength of the pulse.",
+      "options": {
+        "a": "3.33 m",
+        "b": "0.30 m",
+        "c": "0.83 m",
+        "d": "1.20 m"
+      },
+      "correct": "c",
+      "note": "Stem spells 'traves' (sic); recorded verbatim."
+    },
+    {
+      "id": "waec-phy-2019-020",
+      "number": 20,
+      "myschoolQ": 1900,
+      "stem": "In which of the following media is the speed of sound the least?",
+      "options": {
+        "a": "Air",
+        "b": "Brass",
+        "c": "Water",
+        "d": "Wood"
+      },
+      "correct": "a"
+    },
+    {
+      "id": "waec-phy-2019-021",
+      "number": 21,
+      "myschoolQ": 1901,
+      "stem": "Which of the following characteristics of waves can a ripple tank be used to demonstrate? I. Reflection II. Refraction III. Diffraction",
+      "options": {
+        "a": "I, II and Ill",
+        "b": "ll and ll only",
+        "c": "l and lII only",
+        "d": "I and II only"
+      },
+      "correct": "a",
+      "note": "Options b–d render the Roman numerals with lowercase L ('ll', 'lII'); recorded verbatim."
+    },
+    {
+      "id": "waec-phy-2019-022",
+      "number": 22,
+      "myschoolQ": 1902,
+      "stem": "Which of the following graphs gives the correct relationship between energy and mass when mass is converted to energy.",
+      "options": {
+        "a": "A",
+        "b": "B",
+        "c": "C",
+        "d": "D"
+      },
+      "correct": "b",
+      "image": "/images/waec/physics/2019/waec-2019-phy-obj-22.jpeg",
+      "note": "Diagram verified 2026-12-10: figure shows four E-m graphs; E = mc^2 is a straight line through the origin, graph B — marked answer (b) confirmed."
+    },
+    {
+      "id": "waec-phy-2019-023",
+      "number": 23,
+      "myschoolQ": 1903,
+      "stem": "An 800 kg car moving at 80 km hr⁻¹ collides with a 1200 kg car moving at 40 km hr⁻¹ in the same direction. If the cars stick together, calculate their common velocity.",
+      "options": {
+        "a": "60 km hr⁻¹",
+        "b": "8 km hr⁻¹",
+        "c": "40 km hr⁻¹",
+        "d": "56 km hr⁻¹"
+      },
+      "correct": "d"
+    },
+    {
+      "id": "waec-phy-2019-024",
+      "number": 24,
+      "myschoolQ": 1904,
+      "stem": "The mass of a load is doubled while the force acting on it is halved. The resulting acceleration of the load is",
+      "options": {
+        "a": "quadrupled",
+        "b": "quartered",
+        "c": "halved",
+        "d": "doubled"
+      },
+      "correct": "b"
+    },
+    {
+      "id": "waec-phy-2019-025",
+      "number": 25,
+      "myschoolQ": 1905,
+      "stem": "The maximum and minimum thermometer reads the",
+      "options": {
+        "a": "the maximum temperature during the day and the minimum temperature at night at all times.",
+        "b": "maximum temperature at night and minimum temperature during the day from the last reset.",
+        "c": "maximum temperature at night and minimum temperature during the day at all times.",
+        "d": "the maximum temperature during the day and minimum temperature at night from the last reset."
+      },
+      "correct": "d",
+      "note": "Restored 2026-12-10: Myschool shows only 3 options (a, b, d - option c missing) and the question was dropped at first adoption; qandahelp's detail page (waec-ssce-internal/physics/2019/47884) supplies the missing fourth option as B ('maximum temperature at night and minimum temperature during the day from the last reset') and confirms the key D, which matches Myschool's marked d and the physics (the thermometer records max/min since the last reset)."
+    },
+    {
+      "id": "waec-phy-2019-026",
+      "number": 26,
+      "myschoolQ": 1906,
+      "stem": "An a.c. the generator can be converted to a d.c. generator by replacing the",
+      "options": {
+        "a": "commutator with an armature",
+        "b": "armature with a commutator",
+        "c": "commutator with slip rings",
+        "d": "slip rings with a commutator"
+      },
+      "correct": "d",
+      "note": "Stem reads 'An a.c. the generator can be converted...' (sic); recorded verbatim."
+    },
+    {
+      "id": "waec-phy-2019-027",
+      "number": 27,
+      "myschoolQ": 1907,
+      "stem": "Which of the following statements is the correct reason for using soft iron in making the armature or an electric bell?",
+      "options": {
+        "a": "It is a diamagnetic material",
+        "b": "It loses its magnetism readily",
+        "c": "It is not easily magnetized",
+        "d": "It retains its magnetism for a long time"
+      },
+      "correct": "b"
+    },
+    {
+      "id": "waec-phy-2019-028",
+      "number": 28,
+      "myschoolQ": 1908,
+      "stem": "The diagram above illustrates a meter bridge circuit under balanced conditions. Determine the value of x.",
+      "options": {
+        "a": "50.cm",
+        "b": "10.0 cm",
+        "c": "28.6 cm",
+        "d": "57.2 cm"
+      },
+      "correct": "a",
+      "note": "FIXED 2026-12-10: stem typo 'underbalanced' -> 'under balanced'. Diagram verified 2026-12-10: figure shows a meter bridge with two equal 2-ohm arms, so balance is at the midpoint of the 100 cm wire, x = 50 cm — marked answer (a) confirmed. Option a reads '50.cm' (sic); recorded verbatim.",
+      "image": "/images/waec/physics/2019/waec-2019-phy-obj-28.png"
+    },
+    {
+      "id": "waec-phy-2019-029",
+      "number": 29,
+      "myschoolQ": 1909,
+      "stem": "Which of the following devices is used for storing electric charges?",
+      "options": {
+        "a": "Transformer",
+        "b": "Ammeter",
+        "c": "Potentiometer",
+        "d": "Capacitor"
+      },
+      "correct": "d"
+    },
+    {
+      "id": "waec-phy-2019-030",
+      "number": 30,
+      "myschoolQ": 1910,
+      "stem": "An electron of mass 9.1 x 10⁻³¹ kg moves with a speed of 2.0 x 10⁶ ms⁻¹ round the nucleus of an atom in a Circular path of radius 6.1 x 10(¹¹ m. Determine the angular speed of the electron.",
+      "options": {
+        "a": "3.28 x 10¹⁶ rad s⁻¹",
+        "b": "8.55 x 10³ rad s⁻¹",
+        "c": "9.11 x 10¹³ rad s⁻¹",
+        "d": "5.22 x 10¹⁵ rad s⁻¹"
+      },
+      "correct": "a",
+      "note": "Stem shows '6.1 x 10(¹¹ m' (sic); recorded verbatim."
+    },
+    {
+      "id": "waec-phy-2019-031",
+      "number": 31,
+      "myschoolQ": 1911,
+      "stem": "An electron of mass 9.1 x 10⁻³¹ kg moves with a speed of 2.0 x 10⁶ ms⁻¹ round the nucleus of an atom in a Circular path of radius 6.1 x 10¹¹ m. Calculate the centripetal force acting on the electron.",
+      "options": {
+        "a": "7.7 x 10⁴⁷ N",
+        "b": "6.0 x 10⁻⁸N",
+        "c": "3.0 x 10⁻¹⁴N",
+        "d": "1.3 x 10⁻²⁶N"
+      },
+      "correct": "b"
+    },
+    {
+      "id": "waec-phy-2019-032",
+      "number": 32,
+      "myschoolQ": 1912,
+      "stem": "A device consumes 100 W of power when connected to a 120 V source. Calculate its resistance.",
+      "options": {
+        "a": "1.2Ω",
+        "b": "12,000 Ω",
+        "c": "20.0Ω",
+        "d": "144Ω"
+      },
+      "correct": "d"
+    },
+    {
+      "id": "waec-phy-2019-033",
+      "number": 33,
+      "myschoolQ": 1913,
+      "stem": "Which property of a wave remains constant when the wave travels from one medium into another?",
+      "options": {
+        "a": "Amplitude",
+        "b": "Wavelength",
+        "c": "Velocity",
+        "d": "Frequency"
+      },
+      "correct": "d"
+    },
+    {
+      "id": "waec-phy-2019-034",
+      "number": 34,
+      "myschoolQ": 1914,
+      "stem": "The anomalous expansion of water occurs in the range",
+      "options": {
+        "a": "0 °C to 100 °C",
+        "b": "0 °C to 4 °C",
+        "c": "4 °C to 100 C",
+        "d": "-4 °C to 0 °C"
+      },
+      "correct": "b"
+    },
+    {
+      "id": "waec-phy-2019-035",
+      "number": 35,
+      "myschoolQ": 1915,
+      "stem": "A ray of light traveling from a rectangular glass block of refractive index 1.5 into air strikes the block at an angle of incidence of 30. Calculate its angle of refraction.",
+      "options": {
+        "a": "48.6°",
+        "b": "19.5°",
+        "c": "20.0",
+        "d": "45.0"
+      },
+      "correct": "a"
+    },
+    {
+      "id": "waec-phy-2019-036",
+      "number": 36,
+      "myschoolQ": 1916,
+      "stem": "A rectangular piece of iron measuring 4 cm by 3 cm at 20°C is heated until its temperature increases by 100 C. Calculate the new area of the metal. [Linear expansivity of iron is 1.2x 10⁻⁵ K⁻¹]",
+      "options": {
+        "a": "12.0144 cm³",
+        "b": "12.0346 cm³",
+        "c": "12.0288 cm³",
+        "d": "12.0173 cm³"
+      },
+      "correct": "c",
+      "note": "Options give the area in cm³ (sic); recorded verbatim."
+    },
+    {
+      "id": "waec-phy-2019-037",
+      "number": 37,
+      "myschoolQ": 1917,
+      "stem": "Two bodies of masses 3.0 kg and 2.0 kg are separated by a distance of 50 cm. Calculate the force of attraction between them. [G = 6.67 x 10⁻¹¹ Nm² kg²]",
+      "options": {
+        "a": "1.6 x 10⁻⁹N",
+        "b": "1.3 x 10³N",
+        "c": "2.3 x 10³N",
+        "d": "5.0x 10³N"
+      },
+      "correct": "a"
+    },
+    {
+      "id": "waec-phy-2019-038",
+      "number": 38,
+      "myschoolQ": 1918,
+      "stem": "The diagram above illustrates an object moving in a circular path at a constant speed. Which of the arrows indicates the direction of linear velocity?",
+      "options": {
+        "a": "z",
+        "b": "X",
+        "c": "Y",
+        "d": "W"
+      },
+      "correct": "a",
+      "image": "/images/waec/physics/2019/waec-2019-phy-obj-38.jpeg",
+      "note": "Diagram verified 2026-12-10: figure shows clockwise motion (curved arrow X runs down the right side); at the object's position on the right the tangent points down, arrow Z — marked answer (a) confirmed. W points to the centre (centripetal), Y outward."
+    },
+    {
+      "id": "waec-phy-2019-039",
+      "number": 39,
+      "myschoolQ": 1919,
+      "stem": "Which of the following thermometers is used to measure the temperature of the human body?",
+      "options": {
+        "a": "Thermocouple",
+        "b": "Alcohol-in-glass thermometer",
+        "c": "Gas thermometer",
+        "d": "Platinum resistance thermometer"
+      },
+      "correct": "b"
+    },
+    {
+      "id": "waec-phy-2019-040",
+      "number": 40,
+      "myschoolQ": 1920,
+      "stem": "In the diagram above, the time taken to trace a wave between P and Q is?",
+      "options": {
+        "a": "2 periods",
+        "b": "1 period",
+        "c": "11/(2) periods",
+        "d": "11/(4) periods"
+      },
+      "correct": "c",
+      "image": "/images/waec/physics/2019/waec-2019-phy-obj-40.png",
+      "note": "Diagram verified 2026-12-10: figure shows the wave with P at the first trough (3/4 period) and Q at the third crest (9/4 periods); P to Q is 1 1/2 periods — marked answer (c) confirmed."
+    },
+    {
+      "id": "waec-phy-2019-041",
+      "number": 41,
+      "myschoolQ": 1921,
+      "stem": "Which of the following materials does not serve as a safety device in electrical circuits?",
+      "options": {
+        "a": "Connecting wires",
+        "b": "Earth wire",
+        "c": "Fuse",
+        "d": "Switch"
+      },
+      "correct": "a"
+    },
+    {
+      "id": "waec-phy-2019-042",
+      "number": 42,
+      "myschoolQ": 1922,
+      "stem": "Which of the following liquids has the highest surface tension?",
+      "options": {
+        "a": "Soapy water",
+        "b": "Cold water",
+        "c": "Hot water",
+        "d": "oily water"
+      },
+      "correct": "b"
+    },
+    {
+      "id": "waec-phy-2019-043",
+      "number": 43,
+      "myschoolQ": 1923,
+      "stem": "The nucleon and proton numbers of a neutral atom of an element are 238 and 92 respectively. Determine the number of neutrons in the atom.",
+      "options": {
+        "a": "119",
+        "b": "330",
+        "c": "165",
+        "d": "146"
+      },
+      "correct": "d"
+    },
+    {
+      "id": "waec-phy-2019-044",
+      "number": 44,
+      "myschoolQ": 1924,
+      "stem": "An instrument used to measure relative humidity is the?",
+      "options": {
+        "a": "hygrometer",
+        "b": "hydrometer",
+        "c": "pyrometer",
+        "d": "manometer"
+      },
+      "correct": "a"
+    },
+    {
+      "id": "waec-phy-2019-045",
+      "number": 45,
+      "myschoolQ": 1925,
+      "stem": "The area under a velocity-time graph represents",
+      "options": {
+        "a": "speed",
+        "b": "acceleration",
+        "c": "moment",
+        "d": "distance"
+      },
+      "correct": "d"
+    },
+    {
+      "id": "waec-phy-2019-046",
+      "number": 46,
+      "myschoolQ": 1926,
+      "stem": "Which of the following statements about a neutral atom is correct? The",
+      "options": {
+        "a": "core is composed of electrons and protons",
+        "b": "number of electrons is equal to that of neutron",
+        "c": "number of neutrons is equal to that of protons",
+        "d": "number of protons is equal to that of electrons."
+      },
+      "correct": "d"
+    },
+    {
+      "id": "waec-phy-2019-047",
+      "number": 47,
+      "myschoolQ": 1927,
+      "stem": "Which of the following properties is not exhibited by sound waves?",
+      "options": {
+        "a": "Diffraction",
+        "b": "Polarization",
+        "c": "Interference",
+        "d": "Reflection"
+      },
+      "correct": "b"
+    },
+    {
+      "id": "waec-phy-2019-048",
+      "number": 48,
+      "myschoolQ": 1928,
+      "stem": "When ultraviolet light is incident on certain metallic p articles are emitted. These particles are called",
+      "options": {
+        "a": "positrons",
+        "b": "protons",
+        "c": "photoelectrons",
+        "d": "photons"
+      },
+      "correct": "c",
+      "note": "Stem reads 'metallic p articles' (sic); recorded verbatim."
+    },
+    {
+      "id": "waec-phy-2019-049",
+      "number": 49,
+      "myschoolQ": 1929,
+      "stem": "The graph above illustrates the variation of temperature θ with time (t) for a solid that is being heated. Which processes take place at segments P and Q respectively?",
+      "options": {
+        "a": "Freezing and vaporization",
+        "b": "Evaporation and solidification",
+        "c": "Melting and boiling",
+        "d": "Condensation and evaporation"
+      },
+      "correct": "c",
+      "image": "/images/waec/physics/2019/waec-2019-phy-obj-49.jpeg",
+      "note": "Diagram verified 2026-12-10: figure shows the heating curve with P on the first flat segment and Q on the second flat segment; P is melting, Q is boiling — marked answer (c) confirmed."
+    }
+  ],
+  "qualityFlags": {
+    "fixed": [
+      "waec-phy-2019-011",
+      "waec-phy-2019-013",
+      "waec-phy-2019-028"
+    ],
+    "flagged": [],
+    "notes": [
+      "waec-phy-2019-003",
+      "waec-phy-2019-011",
+      "waec-phy-2019-013",
+      "waec-phy-2019-015",
+      "waec-phy-2019-019",
+      "waec-phy-2019-021",
+      "waec-phy-2019-022",
+      "waec-phy-2019-025",
+      "waec-phy-2019-026",
+      "waec-phy-2019-028",
+      "waec-phy-2019-030",
+      "waec-phy-2019-036",
+      "waec-phy-2019-038",
+      "waec-phy-2019-040",
+      "waec-phy-2019-048",
+      "waec-phy-2019-049"
+    ],
+    "diagramsSaved": [
+      "waec-phy-2019-011",
+      "waec-phy-2019-015",
+      "waec-phy-2019-022",
+      "waec-phy-2019-028",
+      "waec-phy-2019-038",
+      "waec-phy-2019-040",
+      "waec-phy-2019-049"
+    ],
+    "diagramsNotDownloaded": [],
+    "excludedNonObjective": [
+      "Myschool Q1870",
+      "Myschool Q1871",
+      "Myschool Q1872",
+      "Myschool Q1873",
+      "Myschool Q1874",
+      "Myschool Q1875",
+      "Myschool Q1876",
+      "Myschool Q1877",
+      "Myschool Q1878",
+      "Myschool Q1879",
+      "Myschool Q1880",
+      "Myschool Q1930",
+      "Myschool Q1996",
+      "Myschool Q1997",
+      "Myschool Q1998"
+    ],
+    "duplicates": [],
+    "dropped": []
   }
- ],
- "qualityFlags": {
-  "fixed": [
-   "waec-phy-2019-011",
-   "waec-phy-2019-013",
-   "waec-phy-2019-027"
-  ],
-  "flagged": [],
-  "notes": [
-   "waec-phy-2019-003",
-   "waec-phy-2019-011",
-   "waec-phy-2019-013",
-   "waec-phy-2019-015",
-   "waec-phy-2019-019",
-   "waec-phy-2019-021",
-   "waec-phy-2019-022",
-   "waec-phy-2019-025",
-   "waec-phy-2019-027",
-   "waec-phy-2019-029",
-   "waec-phy-2019-035",
-   "waec-phy-2019-037",
-   "waec-phy-2019-039",
-   "waec-phy-2019-047",
-   "waec-phy-2019-048"
-  ],
-  "diagramsSaved": [
-   "waec-phy-2019-011",
-   "waec-phy-2019-015",
-   "waec-phy-2019-022",
-   "waec-phy-2019-027",
-   "waec-phy-2019-037",
-   "waec-phy-2019-039",
-   "waec-phy-2019-048"
-  ],
-  "diagramsNotDownloaded": [],
-  "excludedNonObjective": [
-   "Myschool Q1870",
-   "Myschool Q1871",
-   "Myschool Q1872",
-   "Myschool Q1873",
-   "Myschool Q1874",
-   "Myschool Q1875",
-   "Myschool Q1876",
-   "Myschool Q1877",
-   "Myschool Q1878",
-   "Myschool Q1879",
-   "Myschool Q1880",
-   "Myschool Q1930",
-   "Myschool Q1996",
-   "Myschool Q1997",
-   "Myschool Q1998"
-  ],
-  "duplicates": [],
-  "dropped": [
-   "original Q25 (Myschool Q1905, maximum-and-minimum thermometer): Myschool shows only 3 options (a, b, d — option c missing); a 4th option cannot be invented; dropped and original Q26–Q49 renumbered Q25–Q48"
-  ]
- }
 }
