@@ -1,0 +1,793 @@
+{
+ "paper": "WAEC Civic Education 2016 Objective",
+ "subject": "Civic Education",
+ "subjectSlug": "civic-education",
+ "year": 2016,
+ "type": "objective",
+ "diet": "single-paper-per-year (one paper per year; May/June and GCE not split)",
+ "source": "myschool.ng/classroom/civic-education?exam_type=waec (Myschool Q99-Q147 objective, 49 of 50; Q264-Q272 theory excluded) + dantopsacademy.com.ng/questions/waec/civic-education/2016 (listing of 58 = 49 objective in Myschool order + 9 theory; per-question pages 4, 17, 23 spot-checked) + 9japastquestions.com/questions/waec/civic-education/2016-objective (all 50) + qandahelp.com/waec-ssce-internal/civic-education/2016 (listing + FAQ pages for Q2, Q5, Q9, Q16, Q23, Q24, Q31, Q32, Q43, Q46) + beta.wikiquestions.org/waec-ssce/civic-education/2016/ — collected free with no account, verified and fixed 2026-12-11",
+ "collected": "2026-12-11",
+ "collectedBy": "Myschool cross-check copy (waec-civ-2016-objective.json), DanTops Academy, 9japastquestions.com, qandahelp.com and WikiQuestions — all free, no accounts",
+ "totalQuestions": 50,
+ "collectedSoFar": 50,
+ "optionsObserved": 4,
+ "purpose": "bank",
+ "note": "Full 50/50 objective questions adopted. Myschool holds only 49 of the 50; the missing question was recovered in paper order from 9japastquestions, WikiQuestions and qandahelp: Q24 (major factor responsible for human trafficking, key D joblessness). PAPER ORDER: 9japastquestions, WikiQuestions and qandahelp agree exactly, and it DIFFERS from Myschool order: the road-sign question is paper Q2 (Myschool Q17), the dialogue cartoon is Q16-18, and Myschool swaps several adjacent pairs (trafficking-effect/cultism-attitude Q21-22, HIV-means/youth-empowerment Q28-29, rule-of-law/HIV-prevention Q32-33, leaders/political-participation Q34-35, public-service complaints/improvement Q38-39). Renumbering map paper->Myschool: 1=MS1; 2=MS17; 3-15=MS2-14; 16=MS15; 17=MS16; 18-20=MS18-20; 21=MS22; 22=MS21; 23=MS23; 24 recovered; 25=MS24; 26=MS25; 27=MS26; 28=MS28; 29=MS27; 30=MS29; 31=MS30; 32=MS32; 33=MS31; 34=MS34; 35=MS33; 36=MS35; 37=MS36; 38=MS37; 39=MS39; 40=MS38; 41-50=MS40-49. DanTops holds the same 49 objective questions as Myschool in Myschool order (listing stems identical; spot-checked keys on its Q4/Q17/Q23 match Myschool — one lineage, one vote) plus 9 theory questions. Stimulus texts restored: the monologue (Q41-43) and the Dr. Fajir story (Q46-48) in each stem; the Q16-18 stimulus is a cartoon image, wired in as a figure, as is the Q2 road sign. Ten key disputes settled by independent-source agreement plus subject/figure evidence (Q2, Q5, Q9, Q16, Q23, Q24, Q31, Q32, Q43, Q46 — see per-question notes); no question flagged. Myschool shows FOUR options (A-D) while real WAEC papers have five; this paper is a 4-option version. No 5th option was invented. WikiQuestions labels the paper May/June (School Candidates); no second 2016 sitting was found on any source, so the single-paper-per-year treatment stands.",
+ "questions": [
+  {
+   "id": "waec-civ-2016-001",
+   "number": 1,
+   "stem": "Orderliness can be defined as",
+   "options": {
+    "A": "being punctual at work",
+    "B": "studying diligently in school",
+    "C": "doing things in a proper way",
+    "D": "learning the western way of life"
+   },
+   "correct": "C",
+   "solution": "Orderliness has to do with doing things in a proper way and keeping them organized accordingly.",
+   "note": "FIXED 2026-12-11: option A 'at work' (9japastquestions/WikiQuestions; Myschool/qandahelp 'to work'), D 'learning the western way of life' (WikiQuestions/Myschool; 9japastquestions drops 'learning')."
+  },
+  {
+   "id": "waec-civ-2016-002",
+   "number": 2,
+   "stem": "The road sign above means",
+   "options": {
+    "A": "no entry",
+    "B": "maximum speed limit",
+    "C": "no stopping",
+    "D": "no parking"
+   },
+   "correct": "C",
+   "solution": "The circular sign with a large X-shaped cross means vehicles must not stop at that location, even temporarily; a no-parking sign has only one diagonal line.",
+   "image": "/images/waec/civic-education/2016/waec-2016-civ-obj-02.jpeg",
+   "note": "FIXED 2026-12-11: key C (no stopping) — Myschool/DanTops + qandahelp, confirmed by the figure (circle with an X cross, viewed); 9japastquestions marks D (no parking), which is the single-diagonal sign. Road-sign figure wired in (Myschool scan; qandahelp redrawn copy agrees). Paper Q2; Myschool lists it at Q17."
+  },
+  {
+   "id": "waec-civ-2016-003",
+   "number": 3,
+   "stem": "The traffic in persons prohibition and administration act was passed in Nigeria in",
+   "options": {
+    "A": "December 2001",
+    "B": "October 2002",
+    "C": "August 2003",
+    "D": "April 2004"
+   },
+   "correct": "C",
+   "solution": "The Traffic in Persons (Prohibition) Law Enforcement and Administration Act was passed in 2003, establishing NAPTIP.",
+   "note": "FIXED 2026-12-11: full act name and option C 'August 2003' (9japastquestions/WikiQuestions/qandahelp; Myschool 'traffic in person prohibition Act' and 'July 2003' — key C either way)."
+  },
+  {
+   "id": "waec-civ-2016-004",
+   "number": 4,
+   "stem": "The process of enabling someone to perform an action which adds value to his/her life is known as",
+   "options": {
+    "A": "employment",
+    "B": "recruitment",
+    "C": "socialization",
+    "D": "empowerment"
+   },
+   "correct": "D",
+   "solution": "Empowerment is the process of making people independent, given the ability and authority to implement changes in their own lives."
+  },
+  {
+   "id": "waec-civ-2016-005",
+   "number": 5,
+   "stem": "Rates are collected in Nigeria by",
+   "options": {
+    "A": "Federal Inland Revenue Service",
+    "B": "State Ministry of Finance",
+    "C": "Local Government Councils",
+    "D": "Council of Traditional Rulers"
+   },
+   "correct": "C",
+   "solution": "Rates (tenement, market, motor park and shop/kiosk rates) are collected mainly by local government councils; federal and state authorities collect other categories of taxes.",
+   "note": "FIXED 2026-12-11: key C (Local Government Councils) — 9japastquestions + qandahelp + subject knowledge; Myschool/DanTops mark A (DanTops' own explanation describes federal taxes, not rates). Option A 'Federal Inland Revenue Service' (paper-order sources; Myschool 'federal inland revenue councils')."
+  },
+  {
+   "id": "waec-civ-2016-006",
+   "number": 6,
+   "stem": "The fourth schedule of the 1999 constitution of Nigeria outlines the functions of",
+   "options": {
+    "A": "federal government",
+    "B": "local government",
+    "C": "national government",
+    "D": "state government"
+   },
+   "correct": "B",
+   "solution": "The Fourth Schedule of the 1999 constitution outlines the functions of local government.",
+   "note": "FIXED 2026-12-11: option order C national / D state (paper-order sources; Myschool swaps C and D). Key B unchanged."
+  },
+  {
+   "id": "waec-civ-2016-007",
+   "number": 7,
+   "stem": "Lack of interest in politics by citizens in the country is referred to as political",
+   "options": {
+    "A": "ignorance",
+    "B": "apathy",
+    "C": "participation",
+    "D": "socialization"
+   },
+   "correct": "B",
+   "solution": "Political apathy is the indifference or lack of interest on the part of citizens towards political activities in a country.",
+   "note": "FIXED 2026-12-11: stem ends 'as political' (9japastquestions/WikiQuestions); option D 'socialization' (Myschool 'socilization')."
+  },
+  {
+   "id": "waec-civ-2016-008",
+   "number": 8,
+   "stem": "Which of the following instruments is not used by a civil society group?",
+   "options": {
+    "A": "propaganda",
+    "B": "boycott",
+    "C": "protest",
+    "D": "violence"
+   },
+   "correct": "D",
+   "solution": "Civil society groups use propaganda, boycott and protest; violence is not an instrument of civil society."
+  },
+  {
+   "id": "waec-civ-2016-009",
+   "number": 9,
+   "stem": "The administrative class in the public service is to",
+   "options": {
+    "A": "implement policies",
+    "B": "formulate policies",
+    "C": "veto policies",
+    "D": "oversee policies"
+   },
+   "correct": "B",
+   "solution": "The administrative class consists of senior public servants who assist political leaders in formulating policies, providing expert advice and preparing policy proposals; implementation is mainly for executive officers.",
+   "note": "FIXED 2026-12-11: key B (formulate policies) — 9japastquestions + qandahelp + subject knowledge; Myschool/DanTops mark A (implement policies)."
+  },
+  {
+   "id": "waec-civ-2016-010",
+   "number": 10,
+   "stem": "\"We the people of the Federal Republic of Nigeria\" is usually the opening phrase of the preamble to",
+   "options": {
+    "A": "coup announcement",
+    "B": "government gazettes",
+    "C": "constitution",
+    "D": "hazard"
+   },
+   "correct": "C",
+   "solution": "The preamble is the introductory note of a constitution, beginning with the phrase 'We the people of the Federal Republic of Nigeria'.",
+   "note": "FIXED 2026-12-11: stem capitalisation/quotation and 'preamble to' (WikiQuestions/qandahelp/Myschool; 9japastquestions drops 'preamble to')."
+  },
+  {
+   "id": "waec-civ-2016-011",
+   "number": 11,
+   "stem": "One of the responsibilities of a good citizen is to",
+   "options": {
+    "A": "possess an international passport",
+    "B": "enjoy all amenities provided by government",
+    "C": "serve the country when required",
+    "D": "develop his potentialities to the fullest"
+   },
+   "correct": "C",
+   "solution": "A good citizen must always be ready to serve his or her country whenever the need arises.",
+   "note": "FIXED 2026-12-11: option A 'possess' (Myschool 'posses')."
+  },
+  {
+   "id": "waec-civ-2016-012",
+   "number": 12,
+   "stem": "Naturalized citizens cannot be denied their legal status as members of a country unless they",
+   "options": {
+    "A": "are jailed for one year within seven years of acquiring citizenship",
+    "B": "are found guilty to be spies or secret agents for another country",
+    "C": "refuse to represent the country in an international sporting event",
+    "D": "give adequate information to the host country"
+   },
+   "correct": "B",
+   "solution": "Citizenship by naturalization can be withdrawn if the person is found to be a spy or secret agent for another country.",
+   "note": "FIXED 2026-12-11: stem 'denied ... unless they' (qandahelp/Myschool 'denied ... unless in they'; 9japastquestions/WikiQuestions garble 'defined ... unless if they')."
+  },
+  {
+   "id": "waec-civ-2016-013",
+   "number": 13,
+   "stem": "Citizenship education influences an individual to be",
+   "options": {
+    "A": "patriotic",
+    "B": "educated",
+    "C": "complacent",
+    "D": "competent"
+   },
+   "correct": "A",
+   "solution": "Citizenship education makes an individual patriotic — owing allegiance to the country.",
+   "note": "FIXED 2026-12-11: option C 'complacent' (Myschool/qandahelp; 9japastquestions 'complement')."
+  },
+  {
+   "id": "waec-civ-2016-014",
+   "number": 14,
+   "stem": "Which of the following is not an example of orderliness?",
+   "options": {
+    "A": "listening skill",
+    "B": "driving skill",
+    "C": "decorum",
+    "D": "deviance"
+   },
+   "correct": "D",
+   "solution": "Deviance is disobedience to accepted norms, so it is not an example of orderliness."
+  },
+  {
+   "id": "waec-civ-2016-015",
+   "number": 15,
+   "stem": "Which of the following statements is not correct?",
+   "options": {
+    "A": "Valid driver's licence must be obtained before attempting to drive",
+    "B": "flowing garment can be worn on a motorcycle or bicycle",
+    "C": "headlights should be used during unfavourable weather",
+    "D": "drivers must not engage in distractive activities while driving"
+   },
+   "correct": "B",
+   "solution": "Flowing garments can cause accidents on a motorcycle or bicycle, so statement B is not correct; the other statements are right.",
+   "note": "FIXED 2026-12-11: option A 'Valid driver's licence' (qandahelp), C 'should be used during unfavourable weather' (Myschool; 9japastquestions/WikiQuestions OCR 'sued ... unfavorable'). Myschool duplicate-label flag on its Q23 is a different question; this one is clean."
+  },
+  {
+   "id": "waec-civ-2016-016",
+   "number": 16,
+   "stem": "Use the dialogue below to answer questions 16 to 18.\nWhich of the following is a consequence of lack of understanding between the Iwuya and Ipaja?",
+   "options": {
+    "A": "intra-communal conflict",
+    "B": "economic dislocation",
+    "C": "inter-communal feud",
+    "D": "interpersonal violence"
+   },
+   "correct": "C",
+   "solution": "Iwuya and Ipaja are two different communities, so the conflict between them is an inter-communal feud; intra-communal conflict occurs within the same community.",
+   "image": "/images/waec/civic-education/2016/waec-2016-civ-obj-16.jpeg",
+   "note": "FIXED 2026-12-11: key C (inter-communal feud) — Myschool/DanTops + qandahelp + the cartoon (two peoples, Ipaja and Iwuya); 9japastquestions marks A (intra-communal) with an explanation that contradicts the two-community setting. Dialogue cartoon wired in (Myschool scan, Femi Ademiluyi 'The New Man'; identical file on Myschool Q15/Q16/Q18)."
+  },
+  {
+   "id": "waec-civ-2016-017",
+   "number": 17,
+   "stem": "Use the dialogue below to answer questions 16 to 18.\nThe remarks of Ayo in the above dialogue portray the importance of",
+   "options": {
+    "A": "struggle against British imperialists",
+    "B": "museum for keeping old weapons of war",
+    "C": "modern methods of conflict resolution",
+    "D": "peace for societal progress and development"
+   },
+   "correct": "D",
+   "solution": "Ayo wants the hatchets of yesterday's wars buried or left in the museums — peace for societal progress and development.",
+   "image": "/images/waec/civic-education/2016/waec-2016-civ-obj-16.jpeg",
+   "note": "FIXED 2026-12-11: stem 'portray' (paper-order sources; Myschool 'portrays'), option C 'modern methods' (9japastquestions). Myschool's duplicate option labels (a, a, c, d) resolved by position against the paper-order sources — no option text lost. Dialogue cartoon wired in."
+  },
+  {
+   "id": "waec-civ-2016-018",
+   "number": 18,
+   "stem": "Use the dialogue below to answer questions 16 to 18.\nFrom the above dialogue, the headmaster could be described as a",
+   "options": {
+    "A": "conciliator that delights in the peace of the community",
+    "B": "dogged fighter with sound martial skills",
+    "C": "good Samaritan who values peace",
+    "D": "fellow who prefers social unrest to harmonious co-existence"
+   },
+   "correct": "D",
+   "solution": "The headmaster rejects coming together with the Iwuya ('With Iwuya? Never!'), so he prefers social unrest to harmonious co-existence.",
+   "image": "/images/waec/civic-education/2016/waec-2016-civ-obj-16.jpeg",
+   "note": "FIXED 2026-12-11: option A 'peace of the community' (Myschool; 9japastquestions/WikiQuestions OCR 'ape of the communities'), C 'values peace' (WikiQuestions 'pace'). 'Headmaster' kept (Myschool scan labels him THE HEADMASTER; qandahelp's redrawn cartoon relabels him THE ENGINEER and its stem follows the redraw). Dialogue cartoon wired in."
+  },
+  {
+   "id": "waec-civ-2016-019",
+   "number": 19,
+   "stem": "Cultism can best be discouraged through",
+   "options": {
+    "A": "mentoring of cultists by the rich",
+    "B": "provision of jobs for cultists",
+    "C": "sensitization on the dangers of cultism",
+    "D": "establishment of cultists support groups"
+   },
+   "correct": "C",
+   "solution": "Sensitization is public enlightenment on the evils caused by cultism.",
+   "note": "FIXED 2026-12-11: stem 'discouraged' (Myschool 'discourage'), options 'cultists' plurals (paper-order sources), D 'cultists support groups' (WikiQuestions/Myschool; 9japastquestions drops 'cultists')."
+  },
+  {
+   "id": "waec-civ-2016-020",
+   "number": 20,
+   "stem": "Which of the following is a consequence of drug abuse?",
+   "options": {
+    "A": "depression",
+    "B": "victimization",
+    "C": "inefficiency",
+    "D": "cowardice"
+   },
+   "correct": "A",
+   "solution": "Drug abuse leads to depression, among other negative consequences.",
+   "note": "FIXED 2026-12-11: option order B victimization / C inefficiency / D cowardice (paper-order sources; Myschool rotates B-D). Key A unchanged."
+  },
+  {
+   "id": "waec-civ-2016-021",
+   "number": 21,
+   "stem": "The effect of human trafficking on the victims is",
+   "options": {
+    "A": "illiteracy",
+    "B": "affluence",
+    "C": "exposure",
+    "D": "exploitation"
+   },
+   "correct": "D",
+   "solution": "Human trafficking exploits its victims — a form of modern slavery — while the traffickers profit.",
+   "note": "FIXED 2026-12-11: stem 'victims' (9japastquestions; Myschool 'victim'). Paper Q21; Myschool swaps it with the cultism-attitude question."
+  },
+  {
+   "id": "waec-civ-2016-022",
+   "number": 22,
+   "stem": "The general attitude of government and society towards cultism is that of",
+   "options": {
+    "A": "affection",
+    "B": "sympathy",
+    "C": "abhorrence",
+    "D": "support"
+   },
+   "correct": "C",
+   "solution": "Abhorrence means detestation or hatred — the attitude of government and society towards cultism.",
+   "note": "FIXED 2026-12-11: stem 'government and society' (9japastquestions; Myschool 'government and the society'). Paper Q22; Myschool swaps it with the trafficking-effect question."
+  },
+  {
+   "id": "waec-civ-2016-023",
+   "number": 23,
+   "stem": "Drug abuse can be prevented by",
+   "options": {
+    "A": "fighting drug addicts",
+    "B": "poverty reduction",
+    "C": "reducing drugs in circulation",
+    "D": "legal sanction"
+   },
+   "correct": "D",
+   "solution": "Legal sanctions — strict laws and punishments against unlawful possession, sale and use of drugs — discourage drug abuse and trafficking.",
+   "note": "FIXED 2026-12-11: key D (legal sanction) — Myschool/DanTops + qandahelp; 9japastquestions marks B (poverty reduction). Option A 'fighting drug addicts' (Myschool/qandahelp; 9japastquestions 'fitting'). Myschool's duplicate option labels (b, b, c, d) resolved by position against the paper-order sources."
+  },
+  {
+   "id": "waec-civ-2016-024",
+   "number": 24,
+   "stem": "A major factor responsible for human trafficking is",
+   "options": {
+    "A": "hunger",
+    "B": "illiteracy",
+    "C": "greed",
+    "D": "joblessness"
+   },
+   "correct": "D",
+   "solution": "Joblessness is a major factor responsible for human trafficking: people without employment may become desperate and be deceived by traffickers promising attractive jobs.",
+   "note": "FIXED 2026-12-11: RECOVERED question — absent from Myschool (and DanTops); present in paper order on 9japastquestions (key D), WikiQuestions and qandahelp (FAQ key D). Stem 'responsible for' (qandahelp; 9japastquestions/WikiQuestions 'responsible from')."
+  },
+  {
+   "id": "waec-civ-2016-025",
+   "number": 25,
+   "stem": "People living with HIV/AIDS (PLWHA) can be supported by",
+   "options": {
+    "A": "billing them for antiretroviral therapy",
+    "B": "providing drugs for them at subsidized rates",
+    "C": "providing special attires for them",
+    "D": "providing accommodation for them in designated locations"
+   },
+   "correct": "B",
+   "solution": "Provision of drugs at subsidized rates makes them affordable for people living with HIV/AIDS."
+  },
+  {
+   "id": "waec-civ-2016-026",
+   "number": 26,
+   "stem": "Cult members are particularly hostile to",
+   "options": {
+    "A": "lecturers",
+    "B": "perceived enemies",
+    "C": "their group members",
+    "D": "all students"
+   },
+   "correct": "B",
+   "solution": "Cult members are particularly hostile to their perceived enemies, especially rival cult groups.",
+   "note": "FIXED 2026-12-11: stem 'are particularly' (Myschool/qandahelp; 9japastquestions/WikiQuestions 'rate'), option A 'lecturers' (9japastquestions/WikiQuestions; Myschool 'lectures'). 9japastquestions' explanation here belongs to Q27 and was not used."
+  },
+  {
+   "id": "waec-civ-2016-027",
+   "number": 27,
+   "stem": "Drug law enforcement agencies in Nigeria are not empowered to",
+   "options": {
+    "A": "execute drug suspects",
+    "B": "arrest drug barons",
+    "C": "prosecute drug traffickers",
+    "D": "rehabilitate drug addicts"
+   },
+   "correct": "A",
+   "solution": "Execution of drug suspects is not a duty of drug law enforcement agencies in Nigeria; they arrest, prosecute and rehabilitate.",
+   "note": "FIXED 2026-12-11: stem 'in Nigeria' and option A 'suspects' plural (9japastquestions). Paper Q27; Myschool swaps it with youth empowerment."
+  },
+  {
+   "id": "waec-civ-2016-028",
+   "number": 28,
+   "stem": "Which of the following is not a means of reducing the incidence of HIV/AIDS in our society?",
+   "options": {
+    "A": "education and enlightenment programme",
+    "B": "the use of specially designed cutlery by victims",
+    "C": "avoiding premarital and extra-marital sex",
+    "D": "upholding the value of chastity"
+   },
+   "correct": "B",
+   "solution": "Specially designed cutlery for victims does not reduce HIV/AIDS incidence, since the virus is not spread by sharing cutlery; education, avoiding premarital/extra-marital sex and chastity do.",
+   "note": "FIXED 2026-12-11: options C/D restored from Myschool (9japastquestions corrupts them with Q29's options 'pursuit of higher education' / 'foreign scholarship'); B 'cutlery' (paper-order sources; Myschool 'cutleries'). Paper Q28; Myschool swaps it with youth empowerment."
+  },
+  {
+   "id": "waec-civ-2016-029",
+   "number": 29,
+   "stem": "Youth empowerment promotes",
+   "options": {
+    "A": "self-reliance",
+    "B": "youthful exuberance",
+    "C": "pursuit of higher education",
+    "D": "foreign scholarship"
+   },
+   "correct": "A",
+   "solution": "Youth empowerment promotes self-reliance — independence from other people, organizations or government.",
+   "note": "FIXED 2026-12-11: option A 'self-reliance' hyphenated, B 'youthful exuberance' (paper-order sources; Myschool 'youth exuberance'). Paper Q29; Myschool swaps it with the HIV/AIDS question."
+  },
+  {
+   "id": "waec-civ-2016-030",
+   "number": 30,
+   "stem": "The Supreme Court of Nigeria helps in law",
+   "options": {
+    "A": "drafting",
+    "B": "application",
+    "C": "interpretation",
+    "D": "enforcement"
+   },
+   "correct": "C",
+   "solution": "Interpretation of laws is the primary function of the judiciary, headed by the Supreme Court.",
+   "note": "FIXED 2026-12-11: option order A drafting / B application / C interpretation / D enforcement (paper-order sources; Myschool rotates the set). Key content (interpretation) unanimous; letter C under paper order."
+  },
+  {
+   "id": "waec-civ-2016-031",
+   "number": 31,
+   "stem": "Democracy thrives most where there is",
+   "options": {
+    "A": "non-partisan judiciary",
+    "B": "freedom of speech and association",
+    "C": "absence of universal suffrage",
+    "D": "one-party system"
+   },
+   "correct": "B",
+   "solution": "Democracy thrives where there is freedom of speech and association — citizens free to express opinions, form parties and join lawful groups.",
+   "note": "FIXED 2026-12-11: key B (freedom of speech and association) — 9japastquestions + qandahelp; Myschool/DanTops mark A (non-partisan judiciary). Stem 'thrives most' (9japastquestions; Myschool 'more'), options hyphenated."
+  },
+  {
+   "id": "waec-civ-2016-032",
+   "number": 32,
+   "stem": "Rule of law is limited by the following except",
+   "options": {
+    "A": "state of emergency",
+    "B": "habeas corpus",
+    "C": "illiteracy",
+    "D": "immunity"
+   },
+   "correct": "B",
+   "solution": "Habeas corpus does not limit the rule of law; it protects it by requiring a detained person to be brought before a court.",
+   "note": "FIXED 2026-12-11: key B (habeas corpus) — Myschool/DanTops + qandahelp; 9japastquestions marks A (state of emergency), but its own explanation calls a state of emergency a limitation, contradicting the 'except' stem. Paper Q32; Myschool swaps it with HIV/AIDS prevention."
+  },
+  {
+   "id": "waec-civ-2016-033",
+   "number": 33,
+   "stem": "Preventive measures of HIV/AIDS do not include",
+   "options": {
+    "A": "abstinence",
+    "B": "screening of blood before transfusion",
+    "C": "use of barrier methods",
+    "D": "stigmatization of victims"
+   },
+   "correct": "D",
+   "solution": "Stigmatization is discrimination against victims; it can never be a preventive measure.",
+   "note": "FIXED 2026-12-11: option B 'transfusion' (Myschool 'transfussion'), C 'barrier methods' (9japastquestions; Myschool 'barriers methods'). Paper Q33; Myschool swaps it with rule of law."
+  },
+  {
+   "id": "waec-civ-2016-034",
+   "number": 34,
+   "stem": "One of the reasons leaders fail to protect the interest of their followers is",
+   "options": {
+    "A": "selfishness",
+    "B": "inadequate finance",
+    "C": "ignorance",
+    "D": "rigid policies"
+   },
+   "correct": "A",
+   "solution": "Selfishness and greed on the part of leaders are major reasons they fail to protect the interests of their followers."
+  },
+  {
+   "id": "waec-civ-2016-035",
+   "number": 35,
+   "stem": "Which of the following is not a form of political participation?",
+   "options": {
+    "A": "taking part in voters' registration exercise",
+    "B": "voting during elections",
+    "C": "joining political party",
+    "D": "ballot box stuffing during elections"
+   },
+   "correct": "D",
+   "solution": "Ballot box stuffing is electoral malpractice, not a form of political participation.",
+   "note": "FIXED 2026-12-11: options A/B/D fuller wordings (paper-order sources; Myschool 'excersice', 'voting during election', 'ballot box stuffing'). Paper Q35; Myschool swaps it with the leaders question."
+  },
+  {
+   "id": "waec-civ-2016-036",
+   "number": 36,
+   "stem": "Civil society groups perform the following roles during general elections except",
+   "options": {
+    "A": "educating the voters",
+    "B": "serving as watchdog",
+    "C": "counting votes",
+    "D": "stimulating participation"
+   },
+   "correct": "C",
+   "solution": "Counting of votes is the function of the electoral body, not of civil society groups.",
+   "note": "FIXED 2026-12-11: option B 'serving as watchdog' (9japastquestions; Myschool 'serving as watch dogs')."
+  },
+  {
+   "id": "waec-civ-2016-037",
+   "number": 37,
+   "stem": "Which of the following is not an example of civil society groups?",
+   "options": {
+    "A": "United Action for Democracy",
+    "B": "United Nations Organization",
+    "C": "Transition Monitoring Group",
+    "D": "Amnesty International"
+   },
+   "correct": "B",
+   "solution": "The United Nations Organization is an intergovernmental body, not a civil society group.",
+   "note": "FIXED 2026-12-11: stem 'civil society groups', option B 'United Nations Organization' (paper-order sources; Myschool 'civil society' / 'United Nation Organisation')."
+  },
+  {
+   "id": "waec-civ-2016-038",
+   "number": 38,
+   "stem": "One of the major complaints against public service is",
+   "options": {
+    "A": "inefficiency",
+    "B": "understaffing",
+    "C": "victimization",
+    "D": "discrimination"
+   },
+   "correct": "A",
+   "solution": "Inefficiency — discharging duties below expectations — is a major complaint against the public service.",
+   "note": "FIXED 2026-12-11: stem 'complaints' plural (9japastquestions), option B 'understaffing' (qandahelp/Myschool; 9japastquestions garbles 'understanding'). Paper Q38; Myschool swaps it with improving public service."
+  },
+  {
+   "id": "waec-civ-2016-039",
+   "number": 39,
+   "stem": "Which of the following is not a way of improving public service?",
+   "options": {
+    "A": "politicization",
+    "B": "refresher course",
+    "C": "the use of code of conduct bureau",
+    "D": "reformation"
+   },
+   "correct": "A",
+   "solution": "Politicization worsens the condition of the public service rather than improving it.",
+   "note": "FIXED 2026-12-11: option B 'refresher course' (9japastquestions; Myschool 'freshers course', qandahelp 'refresher courses'). Paper Q39; Myschool swaps it with the complaints question."
+  },
+  {
+   "id": "waec-civ-2016-040",
+   "number": 40,
+   "stem": "Children that are not cared for are mostly prone to",
+   "options": {
+    "A": "criminal attitudes",
+    "B": "terminal diseases",
+    "C": "examination failure",
+    "D": "forced migration"
+   },
+   "correct": "A",
+   "solution": "Children who are not cared for are mostly prone to criminal attitudes.",
+   "note": "FIXED 2026-12-11: stem 'mostly prone' and plural options (paper-order sources; Myschool 'more prone', singular options). Paper Q40; Myschool lists it before Q39."
+  },
+  {
+   "id": "waec-civ-2016-041",
+   "number": 41,
+   "stem": "Use the monologue below to answer questions 41 to 43.\nOh Motherland, you were a precious country, a beacon of hope and aspiration as well as toga of pride of your citizens at independence. However, today you are bedeviled with evil, engulfed in darkness and to say the obvious, at the edge of total moral collapse. Corruption, fraud, deception and dishonesty are prevalent; drug peddlers are having a field day. In schools and colleges, radicalism, prostitution, cultism, examination malpractice among other social vices are order of the day.\nThe motherland in the monologue could best be described as",
+   "options": {
+    "A": "a nation in transition",
+    "B": "a morally upgrading country",
+    "C": "a socially viable nation",
+    "D": "an ethically bankrupt country"
+   },
+   "correct": "D",
+   "solution": "Corruption, fraud, deception and other social vices show the motherland as an ethically bankrupt country.",
+   "note": "FIXED 2026-12-11: monologue restored in full (9japastquestions; missing from Myschool); stem 'monologue' (Myschool 'monoloque'), option A 'a nation in transition' (9japastquestions/Myschool; WikiQuestions drops 'a')."
+  },
+  {
+   "id": "waec-civ-2016-042",
+   "number": 42,
+   "stem": "Use the monologue below to answer questions 41 to 43.\nOh Motherland, you were a precious country, a beacon of hope and aspiration as well as toga of pride of your citizens at independence. However, today you are bedeviled with evil, engulfed in darkness and to say the obvious, at the edge of total moral collapse. Corruption, fraud, deception and dishonesty are prevalent; drug peddlers are having a field day. In schools and colleges, radicalism, prostitution, cultism, examination malpractice among other social vices are order of the day.\nIn spite of the state of affairs reflected in the above monologue, the citizens can make the country better by being committed to",
+   "options": {
+    "A": "promoting inter-communal relations",
+    "B": "strengthening capacity building",
+    "C": "championing moral values",
+    "D": "encouraging inter-personal relations"
+   },
+   "correct": "C",
+   "solution": "Citizens can make the country better by championing moral values against corruption, fraud and deception.",
+   "note": "FIXED 2026-12-11: monologue restored in full; stem 'In spite' (Myschool 'Inspite'), option C 'championing moral values' (qandahelp/Myschool; 9japastquestions 'changing', WikiQuestions 'champing'), D hyphenated."
+  },
+  {
+   "id": "waec-civ-2016-043",
+   "number": 43,
+   "stem": "Use the monologue below to answer questions 41 to 43.\nOh Motherland, you were a precious country, a beacon of hope and aspiration as well as toga of pride of your citizens at independence. However, today you are bedeviled with evil, engulfed in darkness and to say the obvious, at the edge of total moral collapse. Corruption, fraud, deception and dishonesty are prevalent; drug peddlers are having a field day. In schools and colleges, radicalism, prostitution, cultism, examination malpractice among other social vices are order of the day.\nBased on the monologue above, the best approach to curb moral decadence in the motherland is by",
+   "options": {
+    "A": "value re-orientation",
+    "B": "introducing war against corruption",
+    "C": "legalizing capital punishment",
+    "D": "sending corrupt officials on exile"
+   },
+   "correct": "A",
+   "solution": "Value re-orientation changes negative attitudes and restores acceptable moral values, addressing the behaviour behind corruption and other social vices.",
+   "note": "FIXED 2026-12-11: monologue restored in full; key A (value re-orientation) — 9japastquestions + qandahelp; Myschool/DanTops mark B (war against corruption). Stem 'curb moral decadence' (qandahelp/Myschool; 9japastquestions 'rub'), option D 'officials' plural."
+  },
+  {
+   "id": "waec-civ-2016-044",
+   "number": 44,
+   "stem": "The most important contribution of responsible parenthood to national development is that it",
+   "options": {
+    "A": "increases youthful population",
+    "B": "fosters national integration",
+    "C": "augments the nation's workforce",
+    "D": "breeds dependable citizenry"
+   },
+   "correct": "D",
+   "solution": "Responsible parenthood breeds a dependable citizenry, its most important contribution to national development.",
+   "note": "FIXED 2026-12-11: options A/B verb forms 'increases'/'fosters' (paper-order sources; Myschool 'increase'/'foster'), C \"nation's workforce\" (sources 'nation workforce')."
+  },
+  {
+   "id": "waec-civ-2016-045",
+   "number": 45,
+   "stem": "Which of the following cannot be easily abused?",
+   "options": {
+    "A": "cosmetics",
+    "B": "stimulant",
+    "C": "tobacco",
+    "D": "narcotics"
+   },
+   "correct": "A",
+   "solution": "Cosmetics cannot be easily abused, unlike stimulants, tobacco and narcotics."
+  },
+  {
+   "id": "waec-civ-2016-046",
+   "number": 46,
+   "stem": "Use the story below to answer questions 46 to 48.\nDr. Fajir was the Minister of Works and Urban Development in the Ganiba Republic. As such, he was entrusted with the public fund so that his ministry could construct new roads and rehabilitate the existing ones. Unfortunately, Dr. Fajir embezzled the money entrusted in his care and siphoned same to his foreign accounts. This led to the deplorable conditions of roads in the Republic. The Crime Commission arrested and prosecuted him accordingly. Subsequently, he was given the opportunity to be defended by lawyers of his choice in a Court of Law. However, he was found guilty and sentenced to 15 years imprisonment with hard labour without the option of a fine. In addition, he forfeited all his ill-gotten wealth to the Republic.\nDr. Fajir cannot exercise some basic rights because he",
+   "options": {
+    "A": "was a suspect in a criminal case",
+    "B": "was found guilty of a criminal offence",
+    "C": "failed to comply with court order",
+    "D": "embezzled public fund"
+   },
+   "correct": "B",
+   "solution": "Dr. Fajir was found guilty of a criminal offence and imprisoned; restrictions on some rights follow lawful conviction, while a mere suspect keeps the presumption of innocence.",
+   "note": "FIXED 2026-12-11: story restored in full (WikiQuestions/9japastquestions; missing from Myschool; 'Dr. Fakir'/'Wealth' typos corrected); key B (found guilty) — Myschool/DanTops + qandahelp; 9japastquestions marks D (embezzled public fund), but its own explanation ends at being found guilty."
+  },
+  {
+   "id": "waec-civ-2016-047",
+   "number": 47,
+   "stem": "Use the story below to answer questions 46 to 48.\nDr. Fajir was the Minister of Works and Urban Development in the Ganiba Republic. As such, he was entrusted with the public fund so that his ministry could construct new roads and rehabilitate the existing ones. Unfortunately, Dr. Fajir embezzled the money entrusted in his care and siphoned same to his foreign accounts. This led to the deplorable conditions of roads in the Republic. The Crime Commission arrested and prosecuted him accordingly. Subsequently, he was given the opportunity to be defended by lawyers of his choice in a Court of Law. However, he was found guilty and sentenced to 15 years imprisonment with hard labour without the option of a fine. In addition, he forfeited all his ill-gotten wealth to the Republic.\nAccording to the above story, the open trial of Dr. Fajir and his representation by lawyer of his choice in a court of competent jurisdiction is an indication of",
+   "options": {
+    "A": "respect for habeas corpus",
+    "B": "freedom of expression",
+    "C": "respect for human rights",
+    "D": "freedom of legal representation"
+   },
+   "correct": "D",
+   "solution": "Being defended by a lawyer of his choice in open court shows freedom of legal representation.",
+   "note": "FIXED 2026-12-11: story restored in full; option order C respect for human rights / D freedom of legal representation (paper-order sources; Myschool swaps C and D). Key content unanimous; letter D under paper order."
+  },
+  {
+   "id": "waec-civ-2016-048",
+   "number": 48,
+   "stem": "Use the story below to answer questions 46 to 48.\nDr. Fajir was the Minister of Works and Urban Development in the Ganiba Republic. As such, he was entrusted with the public fund so that his ministry could construct new roads and rehabilitate the existing ones. Unfortunately, Dr. Fajir embezzled the money entrusted in his care and siphoned same to his foreign accounts. This led to the deplorable conditions of roads in the Republic. The Crime Commission arrested and prosecuted him accordingly. Subsequently, he was given the opportunity to be defended by lawyers of his choice in a Court of Law. However, he was found guilty and sentenced to 15 years imprisonment with hard labour without the option of a fine. In addition, he forfeited all his ill-gotten wealth to the Republic.\nBased on the above story, which of the following would Dr. Fajir not be allowed to do while in prison?",
+   "options": {
+    "A": "voting during elections",
+    "B": "engaging in hard labour",
+    "C": "participating in prison fellowship",
+    "D": "writing examination"
+   },
+   "correct": "A",
+   "solution": "A prisoner cannot exercise his political right to vote in person while serving his sentence.",
+   "note": "FIXED 2026-12-11: story restored in full; option order A voting / B hard labour (paper-order sources; Myschool swaps A and B, 'engage in'/'participation in'). Key content unanimous; letter A under paper order."
+  },
+  {
+   "id": "waec-civ-2016-049",
+   "number": 49,
+   "stem": "The most important place for building good values is the",
+   "options": {
+    "A": "social welfare centre",
+    "B": "workplace",
+    "C": "family",
+    "D": "media houses"
+   },
+   "correct": "C",
+   "solution": "The family is the first agent of socialization, where values are first taught.",
+   "note": "FIXED 2026-12-11: option A 'social welfare centre' (9japastquestions/qandahelp; Myschool 'society'), D 'media houses' (9japastquestions; Myschool 'media house'). Key C unchanged."
+  },
+  {
+   "id": "waec-civ-2016-050",
+   "number": 50,
+   "stem": "Citizen's compliance with tenets of the Nigerian National Pledge will enable the country to",
+   "options": {
+    "A": "receive reciprocal assistance",
+    "B": "witness value clarification",
+    "C": "get international aid",
+    "D": "experience development"
+   },
+   "correct": "B",
+   "solution": "The tenets of the Nigerian National Pledge — faithfulness, loyalty and honesty — are values, so compliance enables the country to witness value clarification.",
+   "note": "FIXED 2026-12-11: stem \"Citizen's compliance ... enable the country to\" (paper-order sources; Myschool drops the apostrophe and 'to')."
+  }
+ ],
+ "qualityFlags": {
+  "fixed": [
+   "waec-civ-2016-001",
+   "waec-civ-2016-002",
+   "waec-civ-2016-003",
+   "waec-civ-2016-005",
+   "waec-civ-2016-006",
+   "waec-civ-2016-007",
+   "waec-civ-2016-009",
+   "waec-civ-2016-010",
+   "waec-civ-2016-011",
+   "waec-civ-2016-012",
+   "waec-civ-2016-013",
+   "waec-civ-2016-015",
+   "waec-civ-2016-016",
+   "waec-civ-2016-017",
+   "waec-civ-2016-018",
+   "waec-civ-2016-019",
+   "waec-civ-2016-020",
+   "waec-civ-2016-021",
+   "waec-civ-2016-022",
+   "waec-civ-2016-023",
+   "waec-civ-2016-024",
+   "waec-civ-2016-026",
+   "waec-civ-2016-027",
+   "waec-civ-2016-028",
+   "waec-civ-2016-029",
+   "waec-civ-2016-030",
+   "waec-civ-2016-031",
+   "waec-civ-2016-032",
+   "waec-civ-2016-033",
+   "waec-civ-2016-035",
+   "waec-civ-2016-036",
+   "waec-civ-2016-037",
+   "waec-civ-2016-038",
+   "waec-civ-2016-039",
+   "waec-civ-2016-040",
+   "waec-civ-2016-041",
+   "waec-civ-2016-042",
+   "waec-civ-2016-043",
+   "waec-civ-2016-044",
+   "waec-civ-2016-046",
+   "waec-civ-2016-047",
+   "waec-civ-2016-048",
+   "waec-civ-2016-049",
+   "waec-civ-2016-050"
+  ],
+  "flagged": [],
+  "notes": [
+   "Paper order is 9japastquestions/WikiQuestions/qandahelp order, NOT Myschool order (road sign Q2, not Q17; adjacent-pair swaps listed in the paper note).",
+   "Q24 recovered from 9japastquestions/WikiQuestions/qandahelp; absent from Myschool and DanTops.",
+   "Myschool and DanTops are one lineage (identical listing stems/order; spot-checked keys match) — counted as one vote in key disputes.",
+   "Myschool duplicate option labels on its Q16 (a,a,c,d) and Q23 (b,b,c,d) resolved by position against paper-order sources; no option text lost.",
+   "Q3 option C 'August 2003' adopted (three paper-order sources) over Myschool 'July 2003'; key C either way.",
+   "Q18 'headmaster' kept from the original cartoon scan; qandahelp's redrawn cartoon relabels him 'THE ENGINEER'.",
+   "Solutions: qandahelp FAQ explanations for Q2, Q5, Q9, Q16, Q23, Q24, Q31, Q32, Q43, Q46; 9japastquestions explanations (cleaned) for most others; rewritten where 9japastquestions' explanation was garbled, misplaced (Q26) or missing (Q40, Q45). DanTops explanations not used (they defend the lineage key even where it is wrong, e.g. rates).",
+   "Genuineness: 0 exact normalised-stem overlaps with the adopted Civic Education 2017, 2018 and 2019 bank papers — a distinct year's paper.",
+   "No second 2016 sitting found on any source; WikiQuestions labels it May/June (School Candidates)."
+  ],
+  "diagramsSaved": [
+   "/images/waec/civic-education/2016/waec-2016-civ-obj-02.jpeg",
+   "/images/waec/civic-education/2016/waec-2016-civ-obj-16.jpeg"
+  ],
+  "diagramsNotDownloaded": [],
+  "excludedNonObjective": [
+   "Myschool Q264",
+   "Myschool Q265",
+   "Myschool Q266",
+   "Myschool Q267",
+   "Myschool Q268",
+   "Myschool Q269",
+   "Myschool Q270",
+   "Myschool Q271",
+   "Myschool Q272"
+  ],
+  "duplicates": []
+ }
+}

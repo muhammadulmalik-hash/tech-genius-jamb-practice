@@ -1,0 +1,755 @@
+{
+ "collected": "2026-12-11",
+ "collectedBy": "Myschool cross-check copy + qandahelp.com + prep50.ng (no accounts, free)",
+ "collectedSoFar": 50,
+ "diet": "single-paper-per-year (one paper per year; May/June and GCE not split)",
+ "note": "Full 50/50 questions collected — no shortfall, no flags, 50 served. Base transcription is the Myschool cross-check copy (50 questions, Myschool Q282-Q332; Q286 was a verbatim duplicate of Q285 and was already removed by the bulk collector), verified stem-by-stem, option-by-option and key-by-key against qandahelp (50 questions, full options and marked keys). NO second-set divergence: qandahelp carries the same 50 stems in the same order (unlike 2023, where the sources agreed on only 35/50) — no Myschool-only block exists to treat as a second sitting, and qandahelp's apparent Q23/Q24 disagreement is just those two questions swapped on qandahelp. 9japastquestions has NO 2018 Computer Studies paper (404; its listing shows 2021/2024/2025 only), poscholars has NO 2018 paper (404), studilink has NO 2018 page (404), examoga 404s on Computer Studies. All 50 questions have 4 options (A-D); the real paper as printed carries four options per question (the 2023 booklet itself says \"Each question is followed by four options lettered A to D\").",
+ "optionsObserved": 4,
+ "paper": "WAEC Computer Studies 2018 Objective",
+ "purpose": "bank",
+ "qualityFlags": {
+  "diagramsNotDownloaded": [],
+  "diagramsSaved": [
+   "waec-2018-csc-obj-17.jpg",
+   "waec-2018-csc-obj-18.jpg",
+   "waec-2018-csc-obj-39.jpg"
+  ],
+  "duplicates": [
+   "Myschool Q286 duplicate of Myschool Q285 (already removed by the bulk collector; paper Q5 is Myschool Q287)"
+  ],
+  "excludedNonObjective": "Theory questions not collected — objective paper only. The separate 2018 Theory paper (Paper 2) and Practical paper (Paper 3) were not collected. (Myschool's cross-check file separately excludes 8 theory/practical questions, Myschool Q333-Q340.)",
+  "fixed": [
+   "waec-csc-2018-001",
+   "waec-csc-2018-002",
+   "waec-csc-2018-003",
+   "waec-csc-2018-004",
+   "waec-csc-2018-005",
+   "waec-csc-2018-006",
+   "waec-csc-2018-007",
+   "waec-csc-2018-008",
+   "waec-csc-2018-009",
+   "waec-csc-2018-010",
+   "waec-csc-2018-011",
+   "waec-csc-2018-012",
+   "waec-csc-2018-013",
+   "waec-csc-2018-014",
+   "waec-csc-2018-015",
+   "waec-csc-2018-016",
+   "waec-csc-2018-017",
+   "waec-csc-2018-018",
+   "waec-csc-2018-019",
+   "waec-csc-2018-020",
+   "waec-csc-2018-021",
+   "waec-csc-2018-022",
+   "waec-csc-2018-023",
+   "waec-csc-2018-024",
+   "waec-csc-2018-025",
+   "waec-csc-2018-026",
+   "waec-csc-2018-027",
+   "waec-csc-2018-028",
+   "waec-csc-2018-029",
+   "waec-csc-2018-030",
+   "waec-csc-2018-031",
+   "waec-csc-2018-032",
+   "waec-csc-2018-033",
+   "waec-csc-2018-034",
+   "waec-csc-2018-035",
+   "waec-csc-2018-036",
+   "waec-csc-2018-039",
+   "waec-csc-2018-040",
+   "waec-csc-2018-041",
+   "waec-csc-2018-042",
+   "waec-csc-2018-043",
+   "waec-csc-2018-045",
+   "waec-csc-2018-046",
+   "waec-csc-2018-047",
+   "waec-csc-2018-048",
+   "waec-csc-2018-049",
+   "waec-csc-2018-050"
+  ],
+  "flagged": [],
+  "notes": [
+   "Q33: key C adopted on the MS-DOS prompt evidence (C:\\>); Myschool and prep50.ng mark B, qandahelp marks A — recorded as a dissent, not a flag (see the Q33 note).",
+   "Q23/Q24: qandahelp swaps these two questions; both sources agree once the swap is accounted for (Q23 B, Q24 D).",
+   "Q47: option D follows qandahelp ('1000 × 1000 × 1000 bytes.'); Myschool has '1000 X 1000 bytes'. Key (B) unaffected.",
+   "Q36: stem and options use subscript notation (28₁₀, 1001₂ ...) from qandahelp, as in the 2019 paper; Q32 option D keeps the macron (X̅ = A + B) from qandahelp.",
+   "Figures are qandahelp clean redraws (faint 'qandahelp.com' watermark baked in). Figure 1 (OR gate, P/Q/R) and Figure 3 (truth table) match the Myschool stem text exactly; Figure 2 (AND gate, X/Y/Z) settles Q18 against Myschool's key.",
+   "Myschool's Q17 flag (duplicate option labels) and Q39 flag (diagram missing) are both resolved in this file: the options are four distinct gate names and all three figures are downloaded and wired."
+  ]
+ },
+ "questions": [
+  {
+   "correct": "A",
+   "id": "waec-csc-2018-001",
+   "number": 1,
+   "options": {
+    "A": "raw facts.",
+    "B": "mixed facts.",
+    "C": "facts on prints.",
+    "D": "processed facts."
+   },
+   "solution": "Data are raw, unprocessed facts.",
+   "stem": "Data can be defined as?"
+  },
+  {
+   "correct": "C",
+   "id": "waec-csc-2018-002",
+   "number": 2,
+   "options": {
+    "A": "Monitor",
+    "B": "Plotter",
+    "C": "Printer",
+    "D": "Speaker"
+   },
+   "solution": "Babbage's 19th-century Difference Engine was designed with a mechanically driven printer as its output device.",
+   "stem": "Which of the following output devices was common among the computing devices of the 19th century?",
+   "note": "FIXED 2026-12-11: answer changed B -> C. Myschool marks B (Plotter); qandahelp marks C (Printer) and prep50.ng marks C ('Printer', shortAnswer C). Charles Babbage's Difference Engine, designed in the 19th century, had a mechanically driven printer as its output device; the plotter is a 20th-century device."
+  },
+  {
+   "correct": "A",
+   "id": "waec-csc-2018-003",
+   "number": 3,
+   "options": {
+    "A": "Abacus.",
+    "B": "Napier's bone.",
+    "C": "Leibnitz multiplier.",
+    "D": "Burrough's counting device."
+   },
+   "solution": "The abacus uses beads on rods in a frame.",
+   "stem": "The pre-computing age device which made use of beads and frames is?"
+  },
+  {
+   "correct": "A",
+   "id": "waec-csc-2018-004",
+   "number": 4,
+   "options": {
+    "A": "plotter.",
+    "B": "motherboard.",
+    "C": "floppy disk.",
+    "D": "central processing unit."
+   },
+   "solution": "The plotter is a peripheral, not a component housed in the system unit.",
+   "stem": "The system unit houses the following components except?"
+  },
+  {
+   "correct": "B",
+   "id": "waec-csc-2018-005",
+   "number": 5,
+   "options": {
+    "A": "arithmetic logic.",
+    "B": "control unit.",
+    "C": "memory unit.",
+    "D": "registers unit."
+   },
+   "solution": "The control unit interprets (decodes) each instruction during execution.",
+   "stem": "During program execution in the central processing unit, the instruction is interpreted by the?"
+  },
+  {
+   "correct": "C",
+   "id": "waec-csc-2018-006",
+   "number": 6,
+   "options": {
+    "A": "control programs.",
+    "B": "language translator.",
+    "C": "operating system.",
+    "D": "utility programs."
+   },
+   "solution": "The operating system manages the hardware and all other software.",
+   "stem": "The most important system software in a computer system is the?"
+  },
+  {
+   "correct": "A",
+   "id": "waec-csc-2018-007",
+   "number": 7,
+   "options": {
+    "A": "FIND.",
+    "B": "LET.",
+    "C": "REM.",
+    "D": "STOP."
+   },
+   "solution": "FIND is not a QBASIC keyword; LET, REM and STOP are.",
+   "stem": "QBASIC keywords do not include?"
+  },
+  {
+   "correct": "A",
+   "id": "waec-csc-2018-008",
+   "number": 8,
+   "options": {
+    "A": "hyperlink.",
+    "B": "domain name.",
+    "C": "web browser.",
+    "D": "web server."
+   },
+   "solution": "A hyperlink connects one document or webpage to another file or object.",
+   "stem": "An icon, a graphic or a text in a document or a webpage that connects to another file or object is called a?"
+  },
+  {
+   "correct": "C",
+   "id": "waec-csc-2018-009",
+   "number": 9,
+   "options": {
+    "A": "cell.",
+    "B": "range.",
+    "C": "workbook.",
+    "D": "worksheet."
+   },
+   "solution": "A workbook is the largest unit: it holds worksheets, which hold ranges of cells.",
+   "stem": "The largest component in a spreadsheet is?"
+  },
+  {
+   "correct": "D",
+   "id": "waec-csc-2018-010",
+   "number": 10,
+   "options": {
+    "A": "debugging.",
+    "B": "handshake.",
+    "C": "hard boot.",
+    "D": "soft boot."
+   },
+   "solution": "A warm boot and a soft boot are both a restart without switching the power off.",
+   "stem": "Warm boot in computing is the same as?"
+  },
+  {
+   "correct": "A",
+   "id": "waec-csc-2018-011",
+   "number": 11,
+   "options": {
+    "A": "Access.",
+    "B": "Input.",
+    "C": "Output.",
+    "D": "Process."
+   },
+   "solution": "Input, process and output are the basic computer operations; access is not one of them.",
+   "stem": "The basic computer operation involves the following except?"
+  },
+  {
+   "correct": "B",
+   "id": "waec-csc-2018-012",
+   "number": 12,
+   "options": {
+    "A": "data file.",
+    "B": "master file.",
+    "C": "reference file.",
+    "D": "transaction file."
+   },
+   "solution": "The master file holds the permanent, historical records of an organisation.",
+   "stem": "The file that contains historical record is called a?"
+  },
+  {
+   "correct": "A",
+   "id": "waec-csc-2018-013",
+   "number": 13,
+   "options": {
+    "A": "direct file organization.",
+    "B": "indexed file organization.",
+    "C": "serial file organization.",
+    "D": "sequential file organization."
+   },
+   "solution": "In random (direct) file organisation, records are reached directly by their address.",
+   "stem": "Random file organization is also known as?"
+  },
+  {
+   "correct": "D",
+   "id": "waec-csc-2018-014",
+   "number": 14,
+   "options": {
+    "A": "Alphabetic data",
+    "B": "Alphanumeric data",
+    "C": "Numeric data.",
+    "D": "Valid data"
+   },
+   "solution": "Valid data is not a data type; alphabetic, alphanumeric and numeric data are.",
+   "stem": "Which of the following options is not a data type?"
+  },
+  {
+   "correct": "C",
+   "id": "waec-csc-2018-015",
+   "number": 15,
+   "options": {
+    "A": "firmware and humanware.",
+    "B": "hardware and firmware.",
+    "C": "hardware and software.",
+    "D": "software and firmware."
+   },
+   "solution": "A computer system is made up of hardware and software.",
+   "stem": "The major components of a computer system are?"
+  },
+  {
+   "correct": "D",
+   "id": "waec-csc-2018-016",
+   "number": 16,
+   "options": {
+    "A": "laptop computer.",
+    "B": "mainframe computer.",
+    "C": "minicomputer.",
+    "D": "super computer."
+   },
+   "solution": "The supercomputer is the largest and most powerful class of computer.",
+   "stem": "The largest computer system in terms of processing power is a?"
+  },
+  {
+   "correct": "D",
+   "id": "waec-csc-2018-017",
+   "number": 17,
+   "options": {
+    "A": "AND gate.",
+    "B": "NAND gate.",
+    "C": "NOR gate.",
+    "D": "OR gate."
+   },
+   "solution": "Figure 1 has the curved input and pointed output of an OR gate.",
+   "stem": "Figure 1 is a logic gate. Use it to answer question 17. The logic gate represented in Figure 1 is called",
+   "image": "/images/waec/computer-studies/2018/waec-2018-csc-obj-17.jpg",
+   "note": "FIXED 2026-12-11: Myschool's cross-check file flags this question (DUPLICATE OPTION LABEL: source tags a, a, c, d). The adopted options are the four distinct gate names A-D in source order (AND, NAND, NOR, OR); Figure 1 is wired and shows an OR gate, confirming key D. Flag resolved."
+  },
+  {
+   "correct": "A",
+   "id": "waec-csc-2018-018",
+   "number": 18,
+   "options": {
+    "A": "AND gate",
+    "B": "NAND gate",
+    "C": "NOR gate",
+    "D": "OR gate"
+   },
+   "solution": "Figure 2 has the flat input and rounded output of an AND gate, with no inversion bubble.",
+   "stem": "Identify the logic gate in Figure 2",
+   "image": "/images/waec/computer-studies/2018/waec-2018-csc-obj-18.jpg",
+   "note": "FIXED 2026-12-11: answer changed B -> A. Myschool marks B (NAND); qandahelp marks A (AND). Figure 2 is wired and shows an AND gate (flat input, rounded output, no inversion bubble), confirming A."
+  },
+  {
+   "correct": "D",
+   "id": "waec-csc-2018-019",
+   "number": 19,
+   "options": {
+    "A": "CorelDraw.",
+    "B": "Microsoft Access",
+    "C": "Microsoft Word",
+    "D": "Payroll System"
+   },
+   "solution": "A payroll system is written for one specific task; Word, Access and CorelDraw are general-purpose.",
+   "stem": "Which of the following programs is an application specific?",
+   "note": "FIXED 2026-12-11: answer changed C -> D. Myschool marks C (Word); qandahelp marks D (Payroll system). A payroll system is application-specific software written for one task, while Word is general-purpose; prep50.ng's own question 'An example of a specific purpose application package is the payroll program' corroborates."
+  },
+  {
+   "correct": "B",
+   "id": "waec-csc-2018-020",
+   "number": 20,
+   "options": {
+    "A": "CorelDraw.",
+    "B": "Editor.",
+    "C": "MS Access.",
+    "D": "MS Word."
+   },
+   "solution": "CorelDraw, MS Access and MS Word are general-purpose packages; an editor is a programming tool, not a general-purpose application package.",
+   "stem": "The following programs are general-purpose application software except?"
+  },
+  {
+   "correct": "C",
+   "id": "waec-csc-2018-021",
+   "number": 21,
+   "options": {
+    "A": "<",
+    "B": ">",
+    "C": "#",
+    "D": "="
+   },
+   "solution": "In QBASIC, =, < and > are relational operators; # is not a relational operator.",
+   "stem": "The following are relational operators in QBASIC programming except?",
+   "note": "FIXED 2026-12-11: answer changed D -> C and stem fixed. Myschool drops 'except' from the stem; qandahelp's stem reads '...relational operators in QBASIC programming except' and marks C (#). In QBASIC, =, < and > are relational operators; # is not."
+  },
+  {
+   "correct": "C",
+   "id": "waec-csc-2018-022",
+   "number": 22,
+   "options": {
+    "A": "assembly language, low level language and high level language.",
+    "B": "java, C language and pascal.",
+    "C": "machine language, low level language and high level language.",
+    "D": "machine language, machine code and assembly language."
+   },
+   "solution": "The three levels are machine language, low-level (assembly) language and high-level language.",
+   "stem": "The three levels of programming languages are?"
+  },
+  {
+   "correct": "B",
+   "id": "waec-csc-2018-023",
+   "number": 23,
+   "options": {
+    "A": "Coaxial",
+    "B": "Fibre optic",
+    "C": "Telephone line",
+    "D": "Twisted pair"
+   },
+   "solution": "Fibre optic cable carries data as light and offers the highest transmission speed.",
+   "stem": "which of the following network cables offers highest data transmission?",
+   "note": "NOTE: qandahelp lists this question's stem and options under its Q24 and this paper's Q24 under its Q23 (the two questions are swapped on qandahelp). Once the swap is accounted for, both sources agree: Q23 key B (Fibre optic) and Q24 key D (webcam). No change made."
+  },
+  {
+   "correct": "D",
+   "id": "waec-csc-2018-024",
+   "number": 24,
+   "options": {
+    "A": "hub.",
+    "B": "modem.",
+    "C": "router.",
+    "D": "webcam."
+   },
+   "solution": "A webcam is a peripheral, not a device that interconnects networks.",
+   "stem": "The following components are network interconnecting devices EXCEPT?",
+   "note": "NOTE: see Q23 note — qandahelp swaps Q23/Q24. Both sources agree once the swap is accounted for: Q24 key D (webcam, not a network interconnecting device). No change made."
+  },
+  {
+   "correct": "D",
+   "id": "waec-csc-2018-025",
+   "number": 25,
+   "options": {
+    "A": "It requires less cable length",
+    "B": "It ensures easy broadcasting",
+    "C": "Additional nodes can be connected easily",
+    "D": "Terminators are required at both ends of the cable"
+   },
+   "solution": "Needing terminators at both ends is a drawback of the bus, not an advantage.",
+   "stem": "Which of the following options is not an advantage of linear bus topology?"
+  },
+  {
+   "correct": "C",
+   "id": "waec-csc-2018-026",
+   "number": 26,
+   "options": {
+    "A": "I and II only",
+    "B": "I and III only",
+    "C": "II and III only",
+    "D": "I, II and III"
+   },
+   "solution": "A hub and a modem are data communication equipment; a scanner is an input device.",
+   "stem": "Which of the following components are data communication equipment? I. Scanner II. Hub III. Modem"
+  },
+  {
+   "correct": "B",
+   "id": "waec-csc-2018-027",
+   "number": 27,
+   "options": {
+    "A": "protocol and bus speed.",
+    "B": "bus speed and bus width.",
+    "C": "bus width and storage media.",
+    "D": "bus speed and storage media."
+   },
+   "solution": "Data transfer speed on a bus depends on the bus speed and the bus width.",
+   "stem": "The speed of data transfer in the computer can be determined in terms of?",
+   "note": "FIXED 2026-12-11: answer changed D -> B. Myschool marks D (bus speed and storage media); qandahelp marks B (bus speed and bus width). The speed of data transfer on a bus is set by the bus speed (clock) and the bus width (bits per transfer)."
+  },
+  {
+   "correct": "D",
+   "id": "waec-csc-2018-028",
+   "number": 28,
+   "options": {
+    "A": "cold booting.",
+    "B": "hard booting.",
+    "C": "hot booting.",
+    "D": "warm booting."
+   },
+   "solution": "Restarting the computer is warm booting (also called hot booting).",
+   "stem": "The process of restarting the computer system is known as?"
+  },
+  {
+   "correct": "C",
+   "id": "waec-csc-2018-029",
+   "number": 29,
+   "options": {
+    "A": "0 to 124.",
+    "B": "0 to 125.",
+    "C": "0 to 127.",
+    "D": "0 to 128."
+   },
+   "solution": "The ASCII set uses numeric codes 0 to 127.",
+   "stem": "The ASCII character set represents alphabetical and control characters using numeric codes ranging from?"
+  },
+  {
+   "correct": "D",
+   "id": "waec-csc-2018-030",
+   "number": 30,
+   "options": {
+    "A": "attribute.",
+    "B": "data item.",
+    "C": "field.",
+    "D": "record."
+   },
+   "solution": "A row in a database table is a record.",
+   "stem": "A row in a database table is referred to as?"
+  },
+  {
+   "correct": "B",
+   "id": "waec-csc-2018-031",
+   "number": 31,
+   "options": {
+    "A": "authentication.",
+    "B": "encryption.",
+    "C": "encoding.",
+    "D": "decryption."
+   },
+   "solution": "Encryption converts readable data into unreadable code to prevent unauthorised access.",
+   "stem": "The conversion of readable data to unreadable codes in order to prevent unauthorized access is known as?"
+  },
+  {
+   "correct": "A",
+   "id": "waec-csc-2018-032",
+   "number": 32,
+   "options": {
+    "A": "X = A.B.",
+    "B": "X = A + B.",
+    "C": "X = A - B.",
+    "D": "X̅ = A + B."
+   },
+   "solution": "The AND gate output is X = A.B (A AND B).",
+   "stem": "The algebraic equation for the AND gate with input variables A and B is?"
+  },
+  {
+   "correct": "C",
+   "id": "waec-csc-2018-033",
+   "number": 33,
+   "options": {
+    "A": "C:>",
+    "B": "C:\\",
+    "C": "C:\\>",
+    "D": "C\\:>"
+   },
+   "solution": "The MS-DOS command prompt is shown as the drive letter, a backslash and >, i.e. C:\\>.",
+   "stem": "The command line prompt of MS-DOS operating system is represented as?",
+   "note": "FIXED 2026-12-11: answer changed B -> C. The MS-DOS command prompt is the drive letter, a backslash and >, i.e. C:\\> (ahuka DOS lessons: 'The prompt usually looks something like this: C:\\>'; askfilo: 'e.g., C:\\>'). Myschool's option C is exactly C:\\>. DISSENT recorded: Myschool marks B (C:\\) and prep50.ng marks B (C:\\) with an AI explanation describing the prompt as 'a drive letter followed by a backslash'; qandahelp marks A (C:>) and its option set does not contain C:\\> at all. The backslash is mangled differently in every source's transcription; the adopted key is the factually correct prompt."
+  },
+  {
+   "correct": "B",
+   "id": "waec-csc-2018-034",
+   "number": 34,
+   "options": {
+    "A": "algorithm.",
+    "B": "desk checking.",
+    "C": "flowcharting.",
+    "D": "table checking."
+   },
+   "solution": "Desk checking is testing the logic of a program by hand before running it.",
+   "stem": "The process of testing the logic of programs to ensure they give correct result is known as?",
+   "note": "FIXED 2026-12-11: answer changed C -> B. Myschool marks C (flowcharting); qandahelp marks B (desk checking). Desk checking is the manual testing of a program's logic; flowcharting draws the logic, it does not test it."
+  },
+  {
+   "correct": "B",
+   "id": "waec-csc-2018-035",
+   "number": 35,
+   "options": {
+    "A": "Alt + F4.",
+    "B": "Ctrl + Alt + Del.",
+    "C": "Ctrl + Esc.",
+    "D": "Ctrl + Shift + Del."
+   },
+   "solution": "Ctrl + Alt + Del restarts (warm boots) the computer in MS-Windows.",
+   "stem": "The MS-Windows shortcut keys to initiate warm booting is?"
+  },
+  {
+   "correct": "D",
+   "id": "waec-csc-2018-036",
+   "number": 36,
+   "options": {
+    "A": "1001₂.",
+    "B": "11001₂.",
+    "C": "110011₂.",
+    "D": "11100₂."
+   },
+   "solution": "28 in decimal is 16 + 8 + 4, i.e. 11100 in binary.",
+   "stem": "The number 28₁₀ in binary is?"
+  },
+  {
+   "correct": "D",
+   "id": "waec-csc-2018-037",
+   "number": 37,
+   "options": {
+    "A": "Gender",
+    "B": "Password",
+    "C": "Date of birth",
+    "D": "Pattern of eye iris"
+   },
+   "solution": "The pattern of the eye iris is a biometric characteristic; gender, password and date of birth are not.",
+   "stem": "Which of the following options is a biometric data?"
+  },
+  {
+   "correct": "C",
+   "id": "waec-csc-2018-038",
+   "number": 38,
+   "options": {
+    "A": "Size, cost and battery life",
+    "B": "Cost, size and convenience",
+    "C": "Size, convenience and battery life",
+    "D": "Cost, convenience and battery life"
+   },
+   "solution": "A notebook is chosen over a desktop for its size, convenience and battery life.",
+   "stem": "A site engineer intends to acquire a computer system. What factors Will he consider if he must choose a notebook computer over a desktop computer?"
+  },
+  {
+   "correct": "D",
+   "id": "waec-csc-2018-039",
+   "number": 39,
+   "options": {
+    "A": "XOR gate.",
+    "B": "EX OR gate.",
+    "C": "NOR gate.",
+    "D": "NAND gate."
+   },
+   "solution": "The truth table gives output 0 only when both inputs are 1, which is the NAND gate.",
+   "stem": "Use the logic truth table in Figure 3 to answer question 39. Given that X and Y are input variables while Z is the output. The truth table in Figure 3 represents?",
+   "image": "/images/waec/computer-studies/2018/waec-2018-csc-obj-39.jpg",
+   "note": "FIXED 2026-12-11: answer changed C -> D. Myschool marks C (NOR) and flags the question DIAGRAM_MISSING; qandahelp marks D (NAND) and carries the Figure 3 image. The truth table (X Y Z: 0 0 1; 0 1 1; 1 0 1; 1 1 0) gives output 0 only when both inputs are 1, which is NAND; Figure 3 is now downloaded, viewed and wired, so the flag is resolved. Options A (XOR) and B (EX OR) are the same gate in the printed paper; kept as printed."
+  },
+  {
+   "correct": "C",
+   "id": "waec-csc-2018-040",
+   "number": 40,
+   "options": {
+    "A": "3.",
+    "B": "4.",
+    "C": "8.",
+    "D": "12."
+   },
+   "solution": "Three input variables give 2 x 2 x 2 = 8 possible combinations.",
+   "stem": "A logic gate contains three input variables. The total possible combination of the input variables is?"
+  },
+  {
+   "correct": "C",
+   "id": "waec-csc-2018-041",
+   "number": 41,
+   "options": {
+    "A": "must have a logical start and finish.",
+    "B": "should be clear, neat and easy to follow.",
+    "C": "should follow a direction of right to left or bottom to top.",
+    "D": "should follow a direction of left to right or top to bottom."
+   },
+   "solution": "Flowcharts are drawn top to bottom or left to right, not right to left or bottom to top.",
+   "stem": "The following are the guidelines for drawing flowcharts except that it?"
+  },
+  {
+   "correct": "A",
+   "id": "waec-csc-2018-042",
+   "number": 42,
+   "options": {
+    "A": "Automate the system",
+    "B": "Close down the school",
+    "C": "Increase the number of staff",
+    "D": "Buy more calculators for the staff"
+   },
+   "solution": "Automating the manual result system is what fixes the time and accuracy problems.",
+   "stem": "Use the information below to answer questions 42 and 43. As a computer professional, you have just been contracted by a school to help them solve the problem they are facing in computing students' results. The school currently runs a manual system. Time and accuracy of the result are the major concerns. What would you advise the school to do?"
+  },
+  {
+   "correct": "C",
+   "id": "waec-csc-2018-043",
+   "number": 43,
+   "options": {
+    "A": "Analyse the results",
+    "B": "Design a software",
+    "C": "Investigate the problem",
+    "D": "Maintain the staff"
+   },
+   "solution": "The first step of a systems project is to investigate the problem.",
+   "stem": "If you are given the contract, what would be your first step of action?"
+  },
+  {
+   "correct": "C",
+   "id": "waec-csc-2018-044",
+   "number": 44,
+   "options": {
+    "A": "Bar chart",
+    "B": "Bubble chart",
+    "C": "Doughnut chart",
+    "D": "X, Y graph"
+   },
+   "solution": "A doughnut chart has no X or Y axes; bar, bubble and X-Y charts do.",
+   "stem": "Which of the following charts does not display the X and Y axes?"
+  },
+  {
+   "correct": "D",
+   "id": "waec-csc-2018-045",
+   "number": 45,
+   "options": {
+    "A": "II and IV only",
+    "B": "III and IV only",
+    "C": "I, II, and III only",
+    "D": "II, III and IV only"
+   },
+   "solution": "Spreadsheets do sensitivity analysis, reports and profit forecasts, but not logos; so II, III and IV only.",
+   "stem": "The uses of spreadsheet packages include: I. Preparing organization's logo; II. Performing sensitivity analysis; III. Preparing reports for senior management; IV. Preparation of profit forecasts. Which of the following options is true?"
+  },
+  {
+   "correct": "B",
+   "id": "waec-csc-2018-046",
+   "number": 46,
+   "options": {
+    "A": "I, II and III only",
+    "B": "I, III and IV only",
+    "C": "II, III and IV only",
+    "D": "I, II, III and IV"
+   },
+   "solution": "Formulas and functions are entered with = or +, work with cell addresses and display results; only functions have a fixed format.",
+   "stem": "The common features of formula and function in spreadsheet are: I. Entry is preceded by = or + symbol II. They have fixed formats III. They operate with cell addresses IV. Their results are displayed. Which of the following options is/are true?",
+   "note": "FIXED 2026-12-11: answer changed A -> B. Myschool marks A (I, II, III); qandahelp marks B (I, III, IV). Both formulas and functions are entered with = or + (I), operate with cell addresses (III) and display their results (IV); only functions have a fixed format, so II is not a common feature."
+  },
+  {
+   "correct": "B",
+   "id": "waec-csc-2018-047",
+   "number": 47,
+   "options": {
+    "A": "1000 × 1024 bytes.",
+    "B": "1024 × 1024 bytes.",
+    "C": "1024 × 1048 bytes.",
+    "D": "1000 × 1000 × 1000 bytes."
+   },
+   "solution": "One megabyte is 1024 x 1024 bytes.",
+   "stem": "One megabyte is equivalent to?"
+  },
+  {
+   "correct": "A",
+   "id": "waec-csc-2018-048",
+   "number": 48,
+   "options": {
+    "A": "III, I, IV and II",
+    "B": "III, IV, II and I",
+    "C": "II, III, IV and I",
+    "D": "IV, I, III and II"
+   },
+   "solution": "By size: workbook, then worksheet, then range, then cell — III, I, IV, II.",
+   "stem": "Arrange the following spreadsheet window parts in a hierarchical order by size: I. Worksheet II. Cell III. Workbook IV. Range",
+   "note": "FIXED 2026-12-11: answer changed D -> A. Myschool marks D with a garbled option D ('II, IV, I and II'); qandahelp marks A (III, I, IV and II) and its option D reads 'IV, I, III and II'. By size: workbook > worksheet > range > cell, i.e. III, I, IV, II."
+  },
+  {
+   "correct": "A",
+   "id": "waec-csc-2018-049",
+   "number": 49,
+   "options": {
+    "A": "APPEND.",
+    "B": "CLOSE.",
+    "C": "INPUT.",
+    "D": "OUTPUT."
+   },
+   "solution": "APPEND adds data to the end of an existing sequential file in QBASIC.",
+   "stem": "The statement in QBASIC that is used to add data at the end of existing sequential file is?"
+  },
+  {
+   "correct": "D",
+   "id": "waec-csc-2018-050",
+   "number": 50,
+   "options": {
+    "A": "Data",
+    "B": "Program",
+    "C": "Reference",
+    "D": "Transaction"
+   },
+   "solution": "The transaction file carries the changes used to update the master file.",
+   "stem": "Which of the following computer files can be used for updating the master file?",
+   "note": "FIXED 2026-12-11: answer changed C -> D. Myschool marks C (reference); qandahelp marks D (transaction). The transaction file carries the day-to-day changes used to update the master file. Option A 'date' corrected to 'Data' (qandahelp)."
+  }
+ ],
+ "source": "myschool.ng/classroom/computer-studies?exam_type=waec (Myschool Q282-Q332) as the base transcription, verified and fixed 2026-12-11; cross-checked stem-by-stem, option-by-option and key-by-key against qandahelp.com/waec-ssce-internal/computer-studies/2018 (50 questions, full options + marked keys); Q2/Q19/Q33 corroborated by prep50.ng WAEC explanations; Q33 settled by the MS-DOS prompt references (ahuka DOS lessons, askfilo)",
+ "subject": "Computer Studies",
+ "subjectSlug": "computer-studies",
+ "totalQuestions": 50,
+ "type": "objective",
+ "year": 2018
+}

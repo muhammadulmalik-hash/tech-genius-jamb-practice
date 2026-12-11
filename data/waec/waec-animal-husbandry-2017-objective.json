@@ -1,0 +1,660 @@
+{
+ "collected": "2026-12-11",
+ "collectedBy": "Myschool cross-check copy + Skolra + prep50 + Hausa WAEC dataset (no account, free) + subject-knowledge checks",
+ "collectedSoFar": 40,
+ "diet": "single-paper-per-year (one paper per year; May/June and GCE not split)",
+ "note": "Adopted into the WAEC bank 2026-12-11 after question-by-question verification. PAPER LENGTH 40 (complete, not SHORT 10): WAEC syllabus Paper 1 is forty multiple-choice objective questions in 40 minutes for 40 marks (as settled for 2018-2023); Myschool holds the same 40 objective + 10 theory. Myschool shows FOUR options (A-D) and the real Animal Husbandry paper also uses four options A-D — no fifth option was invented. KEY FIXES (4): Q7 B->C (tick larva, not egg, first attaches), Q11 B->A (poultry identification is banding, not branding), Q16 D->A (figure III is the shell gland — egg-shell formation, not food storage; Myschool had marked two options), Q19 B->A (albumen, not chalazae, feeds and protects the embryo). Text fixes: Q6 Carmel->Camel and option C gains 'only', Q15 infandibulum->infundibulum, Q17 'used of'->'used for', Q19 fertilizated->fertilized, Q21 Blacklets->Blackleg, Q25 oout->out, Q35 healthly->healthy, Q37 Puereria->Pueraria and Pennistetum->Pennisetum. FLAGGED (1): Q21 stem truncated ('is transmitted' with no qualifier) — excluded from serving. Q27 kept A (Calcium) on the unanimous key with a recorded caution (hoof horn is mostly keratin protein). KEY RELIABILITY: circulating key (Myschool = Hausa dataset on all 40, one lineage; prep50 agrees where it overlaps except Q19) was wrong on Q7, Q11, Q16, Q19. SECOND SITTING: solvedpasco.com carries a different 50-question 'WASSCE Animal Husbandry 2017 - Paper 1' (Q1 young female pig, leg diagram at Q17-19, reproductive diagram at Q35-37) — recorded, NOT merged. No stem overlap with Animal Husbandry 2018/2019 bank papers (normalised-stem check).",
+ "optionsObserved": 4,
+ "paper": "WAEC Animal Husbandry 2017 Objective",
+ "purpose": "bank",
+ "qualityFlags": {
+  "diagramsNotDownloaded": [],
+  "diagramsSaved": [
+   "/images/waec/animal-husbandry/2017/waec-2017-anh-obj-14.png",
+   "/images/waec/animal-husbandry/2017/waec-2017-anh-obj-15.png",
+   "/images/waec/animal-husbandry/2017/waec-2017-anh-obj-16.png",
+   "/images/waec/animal-husbandry/2017/waec-2017-anh-obj-26.png",
+   "/images/waec/animal-husbandry/2017/waec-2017-anh-obj-27.png",
+   "/images/waec/animal-husbandry/2017/waec-2017-anh-obj-28.png"
+  ],
+  "duplicates": [],
+  "excludedNonObjective": [
+   "Myschool Q52655",
+   "Myschool Q52656",
+   "Myschool Q52658",
+   "Myschool Q52659",
+   "Myschool Q52661",
+   "Myschool Q52663",
+   "Myschool Q59761",
+   "Myschool Q59775",
+   "Myschool Q59777",
+   "Myschool Q59781"
+  ],
+  "fixed": [
+   "waec-anh-2017-006",
+   "waec-anh-2017-007",
+   "waec-anh-2017-011",
+   "waec-anh-2017-015",
+   "waec-anh-2017-016",
+   "waec-anh-2017-017",
+   "waec-anh-2017-019",
+   "waec-anh-2017-021",
+   "waec-anh-2017-025",
+   "waec-anh-2017-035",
+   "waec-anh-2017-037"
+  ],
+  "flagged": [
+   "waec-anh-2017-021"
+  ],
+  "notes": [
+   "PAPER LENGTH 40 (complete, not SHORT 10): WAEC syllabus Paper 1 = forty multiple-choice objective questions in 40 minutes for 40 marks; Myschool holds 40 objective + 10 theory for 2017. The cross-check copy's 'SHORT 10 / real paper is 50' note is wrong for Animal Husbandry (as settled 2018-2023).",
+   "Q21 FLAGGED: stem truncated in every source ('Which of the following diseases of sheep is transmitted' — qualifier missing, presumably 'by ticks'). Heartwater is the tick-borne option, but foot-and-mouth disease and tuberculosis are also transmissible as written, so the question is excluded from serving rather than guessing the missing words.",
+   "Q27 CAUTION: kept A (Calcium) on the unanimous circulating key; calcium is essential for hoof keratinisation, but hoof horn is mostly keratin (protein), so C is also defensible. First question to re-check if the official booklet is found.",
+   "Q20: Keteku is a stabilised zebu x taurine cross that may be slightly humped; N'Dama is the clear humpless example and every key agrees on C.",
+   "Circulating key wrong on 4 of 40 (Q7, Q11, Q16, Q19), all fixed on decisive subject knowledge / the figure; Myschool and the Hausa WAEC dataset agree on all 40 (shared lineage, one vote), prep50 agrees on its overlap except Q19 (D, also wrong).",
+   "SECOND SITTING: solvedpasco.com 'WASSCE Animal Husbandry 2017 - Paper 1' is a different 50-question paper (Q1 gilt, Q17-19 leg diagram, Q35-37 reproductive diagram — the same two diagrams reused at different numbers). Recorded, NOT merged.",
+   "Option count 4, not 5: the real Animal Husbandry paper uses FOUR options A-D (official 2022 booklet) — no fifth option invented (optionsObserved: 4).",
+   "Sources absent for 2017 (checked): 9japastquestions.com (404 for animal-husbandry/2017-objective), qandahelp.com/waec-ssce-internal/animal-husbandry/2017 (404), examoga.com and DanTops Academy (no Animal Husbandry 2017 paper found in search). StudentFirst not used."
+  ]
+ },
+ "questions": [
+  {
+   "correct": "B",
+   "id": "waec-anh-2017-001",
+   "myschoolQ": 49654,
+   "number": 1,
+   "options": {
+    "A": "two",
+    "B": "four",
+    "C": "six",
+    "D": "eight"
+   },
+   "solution": "A cow's udder has four quarters, each with one teat.",
+   "stem": "The number of teats in a cow is"
+  },
+  {
+   "correct": "A",
+   "id": "waec-anh-2017-002",
+   "myschoolQ": 49656,
+   "number": 2,
+   "options": {
+    "A": "absorption",
+    "B": "digestion",
+    "C": "egestion",
+    "D": "ingestion"
+   },
+   "solution": "Absorption is the passage of digested nutrients into the bloodstream.",
+   "stem": "The movement of digested feed into the bloodstream is known as"
+  },
+  {
+   "correct": "D",
+   "id": "waec-anh-2017-003",
+   "myschoolQ": 49657,
+   "number": 3,
+   "options": {
+    "A": "mass selection",
+    "B": "family selection",
+    "C": "progeny selection",
+    "D": "pedigree selection"
+   },
+   "solution": "Pedigree selection judges an animal by the performance of its ancestors.",
+   "stem": "Selection of animals based on performance of ancestors is called"
+  },
+  {
+   "correct": "B",
+   "id": "waec-anh-2017-004",
+   "myschoolQ": 49659,
+   "number": 4,
+   "options": {
+    "A": "17 days",
+    "B": "21 days",
+    "C": "28 days",
+    "D": "30 days"
+   },
+   "solution": "Chicken eggs hatch after about 21 days of incubation.",
+   "stem": "The incubation period of chicken egg is"
+  },
+  {
+   "correct": "B",
+   "id": "waec-anh-2017-005",
+   "myschoolQ": 49660,
+   "number": 5,
+   "options": {
+    "A": "Circulatory",
+    "B": "Digestive",
+    "C": "Excretory",
+    "D": "Reproductive"
+   },
+   "solution": "The digestive system (ruminant vs monogastric) determines the type of feed given.",
+   "stem": "Which of the following body systems determines the type of feed given to an animal?"
+  },
+  {
+   "correct": "C",
+   "id": "waec-anh-2017-006",
+   "myschoolQ": 49663,
+   "note": "FIXED 2026-12-11: 'Carmel' -> 'Camel'; option C 'II and III' -> 'II and III only' (prep50's copy carries 'only'; the camel is a pseudo-ruminant, donkey and horse are monogastric hindgut fermenters).",
+   "number": 6,
+   "options": {
+    "A": "I and II only",
+    "B": "I and III only",
+    "C": "II and III only",
+    "D": "I, II and III only"
+   },
+   "solution": "Donkey and horse are monogastric; the camel is a pseudo-ruminant.",
+   "stem": "Which of the following farm animals are monogastrics? I. Camel II. Donkey III. Horse"
+  },
+  {
+   "correct": "C",
+   "id": "waec-anh-2017-007",
+   "myschoolQ": 49665,
+   "note": "FIXED 2026-12-11: key B (egg) -> C (larva). Tick eggs are laid on the ground; the six-legged larva hatches, quests on grass and is the first stage to attach to a grazing animal. Circulating key (Myschool + Hausa WAEC dataset, one lineage) is wrong.",
+   "number": 7,
+   "options": {
+    "A": "adult",
+    "B": "egg",
+    "C": "larva",
+    "D": "nymph"
+   },
+   "solution": "The tick larva hatches from the egg and is the first stage to attach to a host.",
+   "stem": "The first stage at which the tick attaches itself to the body of the grazing farm animal is"
+  },
+  {
+   "correct": "D",
+   "id": "waec-anh-2017-008",
+   "myschoolQ": 49667,
+   "number": 8,
+   "options": {
+    "A": "Kidney",
+    "B": "Lung",
+    "C": "Testis",
+    "D": "Udder"
+   },
+   "solution": "Oxytocin causes milk let-down from the udder.",
+   "stem": "Which of the following organs is influenced by oxytocin"
+  },
+  {
+   "correct": "B",
+   "id": "waec-anh-2017-009",
+   "myschoolQ": 49668,
+   "number": 9,
+   "options": {
+    "A": "I and II only",
+    "B": "I and III only",
+    "C": "II and III only",
+    "D": "I, II and III"
+   },
+   "solution": "Introduction and selection are methods of animal improvement.",
+   "stem": "Which of the following methods are used in animal improvement? I . introduction II . Isolation III. Selection"
+  },
+  {
+   "correct": "C",
+   "id": "waec-anh-2017-010",
+   "myschoolQ": 49669,
+   "number": 10,
+   "options": {
+    "A": "roundworm",
+    "B": "tapeworm",
+    "C": "tsetse fly",
+    "D": "white fly"
+   },
+   "solution": "The tsetse fly transmits trypanosomiasis (nagana).",
+   "stem": "The vector that transmits trypanosomiasis is"
+  },
+  {
+   "correct": "A",
+   "id": "waec-anh-2017-011",
+   "myschoolQ": 49671,
+   "note": "FIXED 2026-12-11: key B (Branding) -> A (Banding). Poultry are identified by wing/leg banding; branding, notching and tattooing are for larger livestock. Skolra's 2017 page answers the same point 'wing tagging (wing banding)'. Circulating key (Myschool, Hausa dataset, prep50) is wrong.",
+   "number": 11,
+   "options": {
+    "A": "Banding",
+    "B": "Branding",
+    "C": "Notching",
+    "D": "Tattooing"
+   },
+   "solution": "Poultry are identified by banding (wing/leg bands).",
+   "stem": "Which of the following identification methods could be used in poultry production?"
+  },
+  {
+   "correct": "B",
+   "id": "waec-anh-2017-012",
+   "myschoolQ": 49676,
+   "number": 12,
+   "options": {
+    "A": "cattle",
+    "B": "horse",
+    "C": "pig",
+    "D": "sheep"
+   },
+   "solution": "The horse is a non-ruminant (hindgut-fermenting) herbivore.",
+   "stem": "An example of a non ruminant herbivore is"
+  },
+  {
+   "correct": "D",
+   "id": "waec-anh-2017-013",
+   "myschoolQ": 49677,
+   "number": 13,
+   "options": {
+    "A": "catalytic",
+    "B": "enzymatic",
+    "C": "hormonal",
+    "D": "microbial"
+   },
+   "solution": "Digestion in the rumen is mainly microbial fermentation.",
+   "stem": "Digestion in the rumen is mainly"
+  },
+  {
+   "correct": "C",
+   "diagramNote": "Diagram (shared Q14-Q16): reproductive system of a hen. I = infundibulum (funnel below the ovary with its follicles), II = magnum, III = uterus/shell gland. Figure saved locally; read from the figure.",
+   "hasDiagram": true,
+   "id": "waec-anh-2017-014",
+   "image": "/images/waec/animal-husbandry/2017/waec-2017-anh-obj-14.png",
+   "myschoolQ": 49685,
+   "number": 14,
+   "options": {
+    "A": "cattle",
+    "B": "pig",
+    "C": "poultry",
+    "D": "rabbit"
+   },
+   "solution": "The diagram is the reproductive system of a hen (poultry).",
+   "stem": "The structure illustrated in the diagram is found in"
+  },
+  {
+   "correct": "D",
+   "diagramNote": "Diagram (shared Q14-Q16): hen reproductive tract; I leader ends at the infundibulum funnel, II at the long coiled magnum. Figure saved locally; read from the figure.",
+   "hasDiagram": true,
+   "id": "waec-anh-2017-015",
+   "image": "/images/waec/animal-husbandry/2017/waec-2017-anh-obj-15.png",
+   "myschoolQ": 49688,
+   "note": "FIXED 2026-12-11: option D 'infandibulum' -> 'infundibulum'.",
+   "number": 15,
+   "options": {
+    "A": "oesophagus and crop",
+    "B": "rumen and reticulum",
+    "C": "ovary and oviduct",
+    "D": "infundibulum and magnum"
+   },
+   "solution": "I is the infundibulum and II is the magnum of the hen's oviduct.",
+   "stem": "The part labeled I and II are"
+  },
+  {
+   "correct": "A",
+   "diagramNote": "Diagram (shared Q14-Q16): III is the large sac at the lower end of the hen's oviduct — the uterus/shell gland. Figure saved locally; read from the figure.",
+   "hasDiagram": true,
+   "id": "waec-anh-2017-016",
+   "image": "/images/waec/animal-husbandry/2017/waec-2017-anh-obj-16.png",
+   "myschoolQ": 49689,
+   "note": "FIXED 2026-12-11: key D (temporary storage of food) -> A (formation of egg shell). Myschool marked two options correct (flagged in cross-check copy); prep50/Hausa dataset say D. The figure decides it: III is the uterus/shell gland, where the shell is formed; temporary food storage is the crop, which is not in this diagram.",
+   "number": 16,
+   "options": {
+    "A": "formation of egg shell",
+    "B": "secretion of digestive enzymes",
+    "C": "implantation of foetus",
+    "D": "temporary storage of food"
+   },
+   "solution": "III is the uterus/shell gland, where the egg shell is formed.",
+   "stem": "The main function of the part labeled III is"
+  },
+  {
+   "correct": "A",
+   "id": "waec-anh-2017-017",
+   "myschoolQ": 49691,
+   "note": "FIXED 2026-12-11: 'used of breeding' -> 'used for breeding'. A buck is an intact male (goat/rabbit); bullock, hog and wether are castrates.",
+   "number": 17,
+   "options": {
+    "A": "Buck",
+    "B": "Bullock",
+    "C": "Hog",
+    "D": "Wether"
+   },
+   "solution": "A buck is an intact breeding male; the others are castrates.",
+   "stem": "Which of the following farm animals could be used for breeding purposes?"
+  },
+  {
+   "correct": "D",
+   "id": "waec-anh-2017-018",
+   "myschoolQ": 49692,
+   "number": 18,
+   "options": {
+    "A": "sulphur deficiency",
+    "B": "magnesium deficiency",
+    "C": "iodine deficiency",
+    "D": "iron deficiency"
+   },
+   "solution": "Iron deficiency causes anaemia (iron is needed for haemoglobin).",
+   "stem": "Anaemia in farm animals is caused by"
+  },
+  {
+   "correct": "A",
+   "id": "waec-anh-2017-019",
+   "myschoolQ": 49702,
+   "note": "FIXED 2026-12-11: 'fertilizated' -> 'fertilized'; key B (chalazae) -> A (albumen). Albumen supplies protein and water and cushions the embryo; chalazae only anchor the yolk centrally. Circulating keys split (Myschool/Hausa B, prep50 D shell membrane — protection only, no food); both wrong.",
+   "number": 19,
+   "options": {
+    "A": "albumen",
+    "B": "chalazae",
+    "C": "egg shell",
+    "D": "shell membrane"
+   },
+   "solution": "The albumen provides food (protein and water) and cushioning protection to the embryo.",
+   "stem": "During the incubation of fertilized poultry egg, food and protection to the embryo are provided by the"
+  },
+  {
+   "correct": "C",
+   "id": "waec-anh-2017-020",
+   "myschoolQ": 49703,
+   "note": "Keteku is a stabilised White Fulani x Muturu/N'Dama cross and may be slightly humped; N'Dama is the clear humpless example. Skolra's rewritten set answers Muturu/N'Dama for the same point.",
+   "number": 20,
+   "options": {
+    "A": "White Fulani",
+    "B": "Red Bororo",
+    "C": "N'Dama",
+    "D": "Keteku"
+   },
+   "solution": "N'Dama is a humpless taurine breed; White Fulani and Red Bororo are humped zebu.",
+   "stem": "An example of a humpless cattle is"
+  },
+  {
+   "correct": "C",
+   "flag": "STEM_TRUNCATED: stem as transcribed ('Which of the following diseases of sheep is transmitted') lacks its qualifier — presumably 'by ticks', which would make Heartwater (tick-borne) the answer; as written, foot-and-mouth disease and tuberculosis are also transmissible. Flagged rather than guessing the missing words; key C kept as transcribed.",
+   "id": "waec-anh-2017-021",
+   "myschoolQ": 49707,
+   "note": "FIXED 2026-12-11: option A 'Blacklets' -> 'Blackleg' (the sheep/cattle disease; no disease 'blacklets' exists). Flagged for the truncated stem — see flag.",
+   "number": 21,
+   "options": {
+    "A": "Blackleg",
+    "B": "Foot and mouth",
+    "C": "Heartwater",
+    "D": "Tuberculosis"
+   },
+   "solution": "Heartwater is transmitted by Amblyomma ticks (stem truncated — flagged).",
+   "stem": "Which of the following diseases of sheep is transmitted"
+  },
+  {
+   "correct": "B",
+   "id": "waec-anh-2017-022",
+   "myschoolQ": 49709,
+   "number": 22,
+   "options": {
+    "A": "anaemia",
+    "B": "Bloat",
+    "C": "Ketosis",
+    "D": "tetany"
+   },
+   "solution": "Wilting lush green forage prevents bloat in ruminants.",
+   "stem": "Lush green forage is wilted before feeding to ruminants to prevent"
+  },
+  {
+   "correct": "D",
+   "id": "waec-anh-2017-023",
+   "myschoolQ": 49711,
+   "number": 23,
+   "options": {
+    "A": "pen mating",
+    "B": "flock mating",
+    "C": "line breeding",
+    "D": "artificial insemination"
+   },
+   "solution": "Artificial insemination allows reproduction without natural mating acceptance.",
+   "stem": "Female animals that are not accepted by their male counterparts could reproduce through"
+  },
+  {
+   "correct": "C",
+   "id": "waec-anh-2017-024",
+   "myschoolQ": 49714,
+   "number": 24,
+   "options": {
+    "A": "7 - 11 days",
+    "B": "12 - 16 days",
+    "C": "17 - 21 days",
+    "D": "22 - 26 days"
+   },
+   "solution": "The ewe's oestrus cycle is about 17 days, within 17-21 days.",
+   "stem": "Oestrus cycle in the ewe occurs every"
+  },
+  {
+   "correct": "A",
+   "id": "waec-anh-2017-025",
+   "myschoolQ": 49715,
+   "note": "FIXED 2026-12-11: 'oout' -> 'out'.",
+   "number": 25,
+   "options": {
+    "A": "Deworming",
+    "B": "Docking",
+    "C": "Disbudding",
+    "D": "Weaning"
+   },
+   "solution": "Deworming is carried out in poultry; docking, disbudding and weaning are not.",
+   "stem": "Which of the following management practices is carried out in poultry farming?"
+  },
+  {
+   "correct": "B",
+   "diagramNote": "Diagram (shared Q26-Q28): leg of a farm animal; label I leader ends at the hoof. Figure saved locally; read from the figure.",
+   "hasDiagram": true,
+   "id": "waec-anh-2017-026",
+   "image": "/images/waec/animal-husbandry/2017/waec-2017-anh-obj-26.png",
+   "myschoolQ": 49718,
+   "number": 26,
+   "options": {
+    "A": "hock",
+    "B": "hoof",
+    "C": "pastern",
+    "D": "thigh"
+   },
+   "solution": "Label I is the hoof.",
+   "stem": "The part labeled I is the"
+  },
+  {
+   "correct": "A",
+   "diagramNote": "Diagram (shared Q26-Q28): label I is the hoof. Figure saved locally; read from the figure.",
+   "hasDiagram": true,
+   "id": "waec-anh-2017-027",
+   "image": "/images/waec/animal-husbandry/2017/waec-2017-anh-obj-27.png",
+   "myschoolQ": 49720,
+   "note": "Kept A (Calcium) on the unanimous circulating key: calcium is essential for keratinisation/cross-linking of hoof horn. Caution: hoof horn is mostly keratin (protein), so protein is also defensible — first question to re-check if the official booklet is found.",
+   "number": 27,
+   "options": {
+    "A": "Calcium",
+    "B": "Fat",
+    "C": "Protein",
+    "D": "Vitamin D"
+   },
+   "solution": "Calcium is required for healthy hoof development (keratinisation).",
+   "stem": "Which of the following nutrients is required most for the healthy development of the part labeled I ?"
+  },
+  {
+   "correct": "D",
+   "diagramNote": "Diagram (shared Q26-Q28): label I is the hoof, which is trimmed. Figure saved locally; read from the figure.",
+   "hasDiagram": true,
+   "id": "waec-anh-2017-028",
+   "image": "/images/waec/animal-husbandry/2017/waec-2017-anh-obj-28.png",
+   "myschoolQ": 49721,
+   "number": 28,
+   "options": {
+    "A": "Disbudding",
+    "B": "Docking",
+    "C": "Fumigation",
+    "D": "Trimming"
+   },
+   "solution": "Hooves are trimmed as a management operation.",
+   "stem": "Which of the following operations may be carried out on the part labeled I ?"
+  },
+  {
+   "correct": "B",
+   "id": "waec-anh-2017-029",
+   "myschoolQ": 49723,
+   "number": 29,
+   "options": {
+    "A": "Glue",
+    "B": "Pillow",
+    "C": "Sweater",
+    "D": "Leather"
+   },
+   "solution": "Feathers from poultry by-products are used for pillows.",
+   "stem": "Which of the following products could be obtained from poultry by-products?"
+  },
+  {
+   "correct": "A",
+   "id": "waec-anh-2017-030",
+   "myschoolQ": 49725,
+   "number": 30,
+   "options": {
+    "A": "Branding",
+    "B": "Docking",
+    "C": "Dehorning",
+    "D": "Shearing"
+   },
+   "solution": "Branding is used to identify livestock.",
+   "stem": "Which of the following management practices is used in the identification of livestock?"
+  },
+  {
+   "correct": "B",
+   "id": "waec-anh-2017-031",
+   "myschoolQ": 49727,
+   "number": 31,
+   "options": {
+    "A": "anaplasmosis",
+    "B": "aspergillosis",
+    "C": "babesiosis",
+    "D": "theileriosis"
+   },
+   "solution": "Mouldy feed can cause aspergillosis (fungal infection).",
+   "stem": "A disease that could result from giving animals mouldy food is?"
+  },
+  {
+   "correct": "C",
+   "id": "waec-anh-2017-032",
+   "myschoolQ": 49729,
+   "number": 32,
+   "options": {
+    "A": "higher productivity of the pasture",
+    "B": "suppression of weeds",
+    "C": "decreased soil fertility",
+    "D": "prevention of soil erosion"
+   },
+   "solution": "Grass-legume mixtures improve, not decrease, soil fertility.",
+   "stem": "The benefits of planting grass-legume mixture does not include"
+  },
+  {
+   "correct": "C",
+   "id": "waec-anh-2017-033",
+   "myschoolQ": 49736,
+   "number": 33,
+   "options": {
+    "A": "ammonia",
+    "B": "chlorine",
+    "C": "nitrogen",
+    "D": "oxygen"
+   },
+   "solution": "Semen for artificial insemination is stored in liquid nitrogen.",
+   "stem": "In artificial insemination, semen collected is stored in liquid"
+  },
+  {
+   "correct": "B",
+   "id": "waec-anh-2017-034",
+   "myschoolQ": 49737,
+   "number": 34,
+   "options": {
+    "A": "feeding",
+    "B": "fostering",
+    "C": "rearing",
+    "D": "weaning"
+   },
+   "solution": "Fostering is raising a lamb on another ewe.",
+   "stem": "The system in which a lamb is raised by another ewe is known as"
+  },
+  {
+   "correct": "A",
+   "id": "waec-anh-2017-035",
+   "myschoolQ": 49739,
+   "note": "FIXED 2026-12-11: 'healthly' -> 'healthy'.",
+   "number": 35,
+   "options": {
+    "A": "Kidney",
+    "B": "Liver",
+    "C": "Lung",
+    "D": "Skin"
+   },
+   "solution": "The kidney regulates body fluid balance.",
+   "stem": "Which of the following excretory organs maintains a healthy balance of body fluids in farm animals?"
+  },
+  {
+   "correct": "A",
+   "id": "waec-anh-2017-036",
+   "myschoolQ": 49740,
+   "number": 36,
+   "options": {
+    "A": "anthrax",
+    "B": "aspergillosis",
+    "C": "brucellosis",
+    "D": "rinderpest"
+   },
+   "solution": "Bacillus anthracis causes anthrax.",
+   "stem": "The disease caused by the bacterium Bacillus anthracis in pigs is"
+  },
+  {
+   "correct": "B",
+   "id": "waec-anh-2017-037",
+   "myschoolQ": 49744,
+   "note": "FIXED 2026-12-11: 'Puereria' -> 'Pueraria', 'Pennistetum' -> 'Pennisetum' (correct scientific names; Pueraria is the legume, the rest are grasses).",
+   "number": 37,
+   "options": {
+    "A": "Panicum maximum",
+    "B": "Pueraria phaseoloides",
+    "C": "Andropogon gayanus",
+    "D": "Pennisetum purpureum"
+   },
+   "solution": "Pueraria phaseoloides is a pasture legume; the others are grasses.",
+   "stem": "Which of the following plants is a pasture legume?"
+  },
+  {
+   "correct": "C",
+   "id": "waec-anh-2017-038",
+   "myschoolQ": 49749,
+   "number": 38,
+   "options": {
+    "A": "muscle fatigue",
+    "B": "tendering",
+    "C": "rigor mortis",
+    "D": "rough muscles"
+   },
+   "solution": "Post-mortem muscle stiffening is rigor mortis.",
+   "stem": "Muscle rigidity and non-responsiveness to stimulus in dead farm animals is known as?"
+  },
+  {
+   "correct": "A",
+   "id": "waec-anh-2017-039",
+   "myschoolQ": 49750,
+   "number": 39,
+   "options": {
+    "A": "ration",
+    "B": "diet",
+    "C": "supplement",
+    "D": "meal"
+   },
+   "solution": "The daily amount of feed given to an animal is its ration.",
+   "stem": "The amount of feed given to a farm animal daily is known as?"
+  },
+  {
+   "correct": "D",
+   "id": "waec-anh-2017-040",
+   "myschoolQ": 49752,
+   "number": 40,
+   "options": {
+    "A": "bacterium",
+    "B": "fungus",
+    "C": "protozoan",
+    "D": "virus"
+   },
+   "solution": "Foot-and-mouth disease is caused by a virus.",
+   "stem": "Foot and mouth disease in sheep is caused by a"
+  }
+ ],
+ "source": "Myschool cross-check copy papers/myschool-crosscheck/waec-anh-2017-objective.json (Myschool Q49654-Q59781, 40 objective + 10 theory excluded), verified question by question 2026-12-11 against Skolra's 2017 page (33 held, 10 shown), prep50's Livestock Production key (73 WAEC questions), the Hausa WAEC dataset (honourjesus/hausa-pq-speech-validated, all 40 stems matched), the two figures themselves and subject knowledge. 9japastquestions and qandahelp have no Animal Husbandry 2017 paper (404 checked); examoga and DanTops have no Animal Husbandry 2017 paper (searched).",
+ "subject": "Animal Husbandry",
+ "subjectSlug": "animal-husbandry",
+ "totalQuestions": 40,
+ "type": "objective",
+ "year": 2017
+}

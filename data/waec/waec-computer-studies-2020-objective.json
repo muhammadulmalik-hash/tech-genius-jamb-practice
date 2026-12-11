@@ -1,0 +1,748 @@
+{
+ "collected": "2026-12-11",
+ "collectedBy": "Myschool cross-check copy + qandahelp.com + studilink.site (no accounts, free)",
+ "collectedSoFar": 50,
+ "diet": "single-paper-per-year (one paper per year; May/June and GCE not split)",
+ "note": "Full 50/50 questions collected — no shortfall, no flags, 50 served. Base transcription is the Myschool cross-check copy (50 questions, Myschool Q399-Q455), verified stem-by-stem, option-by-option and key-by-key against qandahelp (50 questions, full options and marked keys) and studilink.site (50 questions, same stems in the same order, no marked keys). NO second-set divergence: all three sources carry the same 50 stems in the same order (unlike 2023, where they agreed on only 35/50) — no Myschool-only block exists to treat as a second sitting. 9japastquestions has NO 2020 Computer Studies paper (its listing shows 2021/2024/2025 only) and poscholars' 2020 URL pattern returns 404. All 50 questions have 4 options (A-D); the real paper as printed carries four options per question (the 2023 booklet itself says 'Each question is followed by four options lettered A to D'). Key changes from Myschool: Q7 D->A (chronology), Q8 D->C (OCR), Q20 D->A (grammar error), Q22 D->B (BASIC ^N, studilink photo of the printed options), Q29 C->D (telephone line), Q33 C->B (format operation), Q35 D->A (average formula), Q36 C->A (Merge & Center), Q46 C->D (syllabus criteria). Q25 key (C) kept against qandahelp's B dissent: the PRINT statement is printed with its closing quote (Myschool, studilink, gauthmath). Figures: 3 downloaded and verified by viewing (Q10 Figure 1 NAND gate, Q13 Table 1, Q30 Figure 2 hybrid topology) — qandahelp clean redraws, verified against the Myschool scans and studilink photos, which all agree.",
+ "optionsObserved": 4,
+ "paper": "WAEC Computer Studies 2020 Objective",
+ "purpose": "bank",
+ "qualityFlags": {
+  "diagramsNotDownloaded": [],
+  "diagramsSaved": [
+   "waec-2020-csc-obj-10.jpg",
+   "waec-2020-csc-obj-13.jpg",
+   "waec-2020-csc-obj-30.jpg"
+  ],
+  "duplicates": [],
+  "excludedNonObjective": "Theory questions not collected — objective paper only. The separate 2020 Theory paper (Paper 2) and Practical paper (Paper 3) were not collected. (Myschool's cross-check file separately excludes 5 theory/practical questions, Myschool Q451-Q455; its Q409/Q426 duplicates of Q408/Q425 were already removed in the cross-check file.)",
+  "fixed": [
+   "waec-csc-2020-004",
+   "waec-csc-2020-005",
+   "waec-csc-2020-007",
+   "waec-csc-2020-008",
+   "waec-csc-2020-010",
+   "waec-csc-2020-012",
+   "waec-csc-2020-013",
+   "waec-csc-2020-014",
+   "waec-csc-2020-016",
+   "waec-csc-2020-020",
+   "waec-csc-2020-022",
+   "waec-csc-2020-023",
+   "waec-csc-2020-024",
+   "waec-csc-2020-025",
+   "waec-csc-2020-029",
+   "waec-csc-2020-030",
+   "waec-csc-2020-031",
+   "waec-csc-2020-032",
+   "waec-csc-2020-033",
+   "waec-csc-2020-035",
+   "waec-csc-2020-036",
+   "waec-csc-2020-038",
+   "waec-csc-2020-042",
+   "waec-csc-2020-044",
+   "waec-csc-2020-045",
+   "waec-csc-2020-046",
+   "waec-csc-2020-047",
+   "waec-csc-2020-050"
+  ],
+  "flagged": [],
+  "notes": [
+   "Q4/Q5: qandahelp rendering artefacts (truncated/bleed-through option D) — Myschool texts adopted.",
+   "Q14: Myschool's DUPLICATE OPTION LABEL flag was a tagging artefact; not carried over.",
+   "Q22: Myschool's B drops the caret and its D reads '^N'; the studilink photo of the printed options and qandahelp agree B is 'P*(1 + R/100)^N' and D ends 'x N'.",
+   "Q25: key C kept 3-1 against qandahelp's B (unclosed-quote reading); see question note.",
+   "Q36: Myschool/studilink option set has no correct option; qandahelp's set (Merge & Center as A) adopted — Myschool's own discussion page for this question confirms Merge and Center is the answer.",
+   "Figures are qandahelp clean redraws (faint 'qandahelp.com' watermark baked in), verified faithful against the Myschool booklet scans and studilink photos; Myschool's scans are 187x120 / 202x150 px and barely legible, so the redraws are the legible copies."
+  ]
+ },
+ "questions": [
+  {
+   "correct": "D",
+   "id": "waec-csc-2020-001",
+   "number": 1,
+   "options": {
+    "A": "Input",
+    "B": "Output",
+    "C": "Process",
+    "D": "Transfer"
+   },
+   "solution": "The steps in data conversion are input, process and output; transfer is not one of them.",
+   "stem": "Which of the following is not a step involved in data conversion?"
+  },
+  {
+   "correct": "B",
+   "id": "waec-csc-2020-002",
+   "number": 2,
+   "options": {
+    "A": "information processing.",
+    "B": "information transmission.",
+    "C": "telecasting.",
+    "D": "webcasting."
+   },
+   "solution": "Passing knowledge, concepts and ideas from one person to another is information transmission.",
+   "stem": "The communication of knowledge, concepts and ideas is referred to as?"
+  },
+  {
+   "correct": "D",
+   "id": "waec-csc-2020-003",
+   "number": 3,
+   "options": {
+    "A": "1021.",
+    "B": "1201.",
+    "C": "1211.",
+    "D": "1121."
+   },
+   "solution": "89 = 1x64 + 1x16 + 2x4 + 1, so 89 in base 4 is 1121.",
+   "stem": "The equivalent of the decimal number 89 in base 4 is?"
+  },
+  {
+   "correct": "B",
+   "id": "waec-csc-2020-004",
+   "note": "FIXED 2026-12-11: qandahelp truncates option D ('Most micros use rigid disk storage devices rather.') and its Q5 option D bleeds in Q4's tail ('supercomputers and mini-computers than floppy disk drives.') — both are qandahelp rendering artefacts; the Myschool option texts are complete and are adopted. Key (B) agreed by both sources.",
+   "number": 4,
+   "options": {
+    "A": "A microcomputer can be placed on a single silicon chip.",
+    "B": "A microcomputer can have more processing capability than a mainframe model.",
+    "C": "ROM chips may be used in micros to permanently store program instruction.",
+    "D": "Most micros use rigid disk storage devices rather than floppy disk drives."
+   },
+   "solution": "A microcomputer cannot have more processing capability than a mainframe model; the other three statements are true.",
+   "stem": "Choose the incorrect statement about microcomputers?"
+  },
+  {
+   "correct": "A",
+   "id": "waec-csc-2020-005",
+   "note": "FIXED 2026-12-11: see Q4 note — qandahelp's option D for Q5 carries Q4's tail; the Myschool option D ('supercomputers and mini-computers.') is adopted. Key (A) agreed by both sources.",
+   "number": 5,
+   "options": {
+    "A": "analogue, digital and hybrid.",
+    "B": "hybrid, mainframes and analogue.",
+    "C": "mini- computers, digital and supercomputers.",
+    "D": "supercomputers and mini-computers."
+   },
+   "solution": "By data representation, computers are analogue, digital and hybrid.",
+   "stem": "Under classification by data representation. computers can be?"
+  },
+  {
+   "correct": "A",
+   "id": "waec-csc-2020-006",
+   "number": 6,
+   "options": {
+    "A": "addition and subtraction only.",
+    "B": "division only.",
+    "C": "multiplication and division only.",
+    "D": "multiplication only."
+   },
+   "solution": "The Pascaline could only add and subtract.",
+   "stem": "Pascal's calculating machine was useful in?"
+  },
+  {
+   "correct": "A",
+   "id": "waec-csc-2020-007",
+   "note": "FIXED 2026-12-11: answer changed D -> A. Myschool marks D (I, II, III and IV), but the Analytical Engine (1837) came after the Difference Engine (1822), so the chronological order is I, II, IV and III. qandahelp marks A and its explanation gives the same dates. Option texts normalised from qandahelp (Myschool prints 'll'/'llI' for II/III).",
+   "number": 7,
+   "options": {
+    "A": "I, II, IV and III",
+    "B": "I, IV, III and II",
+    "C": "III, IV, II and I",
+    "D": "I, II, III and IV"
+   },
+   "solution": "Slide Rule (1620s), Pascaline (1642), Difference Engine (1822), Analytical Engine (1837): I, II, IV and III.",
+   "stem": "Arrange the following inventions in chronological order. I. Slide Rule II. Pascaline III. Analytical Engine IV. Difference Engine"
+  },
+  {
+   "correct": "C",
+   "id": "waec-csc-2020-008",
+   "note": "FIXED 2026-12-11: answer changed D -> C. Myschool marks D (Optical Mark Reader); qandahelp marks C (Optical Character Recognition) and its explanation is the textbook distinction. Stem capitalisation normalised from qandahelp ('characters').",
+   "number": 8,
+   "options": {
+    "A": "Barcode Reader.",
+    "B": "Magnetic Ink Character Recognition.",
+    "C": "Optical Character Recognition.",
+    "D": "Optical Mark Reader."
+   },
+   "solution": "Optical Character Recognition reads printed and handwritten characters into the computer; an Optical Mark Reader reads shaded marks, not letters.",
+   "stem": "Handwritten letters, typeset documents or printout characters can be read into the computer by"
+  },
+  {
+   "correct": "D",
+   "id": "waec-csc-2020-009",
+   "number": 9,
+   "options": {
+    "A": "AND",
+    "B": "NOR",
+    "C": "NOT",
+    "D": "OR"
+   },
+   "solution": "OR selects a record when at least one condition is satisfied; AND needs all conditions.",
+   "stem": "which of the following logic operations would select a record when at least one condition is satisfied?"
+  },
+  {
+   "correct": "B",
+   "id": "waec-csc-2020-010",
+   "image": "/images/waec/computer-studies/2020/waec-2020-csc-obj-10.jpg",
+   "note": "FIXED 2026-12-11: stem 'Figure I' on qandahelp is a rendering artefact; the figure is captioned 'Figure 1' (Myschool scan, qandahelp redraw, studilink photo all agree). Key (B) agreed by both sources.",
+   "number": 10,
+   "options": {
+    "A": "0.",
+    "B": "1.",
+    "C": "10.",
+    "D": "11."
+   },
+   "solution": "Figure 1 is a NAND gate: X=1, Y=0 gives AND 0, inverted to Z=1.",
+   "stem": "In Figure 1, the value of Z when X = 1 and Y=0 is?"
+  },
+  {
+   "correct": "C",
+   "id": "waec-csc-2020-011",
+   "number": 11,
+   "options": {
+    "A": "a 16-bit data bus.",
+    "B": "a 32-bit data bus.",
+    "C": "a 64-bit data bus.",
+    "D": "an 8- bit data bus."
+   },
+   "solution": "8 bytes is 8 x 8 = 64 bits, so it is a 64-bit data bus.",
+   "stem": "A data bus that is capable of transferring 8 bytes of data at once can be rated as?"
+  },
+  {
+   "correct": "A",
+   "id": "waec-csc-2020-012",
+   "note": "FIXED 2026-12-11: stem and option numerals normalised (Myschool prints 'll'/'lll' for II/III; qandahelp's stem is garbled at the end, 'IV DRAW', and studilink prints the clean 'I. PROM II. SRAM III. EEPROM IV. DRAM'). Option contents from qandahelp ('I and III only' etc.). Key (A) agreed by both sources.",
+   "number": 12,
+   "options": {
+    "A": "I and III only",
+    "B": "I and IV only",
+    "C": "II and III only",
+    "D": "III and IV only"
+   },
+   "solution": "PROM and EEPROM keep their contents without power; SRAM and DRAM are volatile.",
+   "stem": "Which of the following memory types are nonvolatile? I. PROM II. SRAM III. EEPROM IV. DRAM"
+  },
+  {
+   "correct": "D",
+   "id": "waec-csc-2020-013",
+   "image": "/images/waec/computer-studies/2020/waec-2020-csc-obj-13.jpg",
+   "note": "FIXED 2026-12-11: the Table 1 values are kept inline in the stem as Myschool transcribes them and are also wired as the figure (qandahelp's clean redraw of Table 1, verified against the studilink photo of the table — same four rows). Key (D) agreed by both sources.",
+   "number": 13,
+   "options": {
+    "A": "P",
+    "B": "Q",
+    "C": "R",
+    "D": "S"
+   },
+   "solution": "Graphic design needs the highest-capacity module: S, a DIMM with 168 pins.",
+   "stem": "A company known as CIBITO has the following memory modules in four of its computers as shown in Table 1. Which memory module will be appropriate for graphic design? Table 1 Memory Module Memory Type Number of Pins P SIMM 30 Q SIMM 72 R SO DIMM 72 S DIMM 168"
+  },
+  {
+   "correct": "C",
+   "id": "waec-csc-2020-014",
+   "note": "FIXED 2026-12-11: Myschool's DUPLICATE OPTION LABEL flag is a tagging artefact — the four option texts are distinct ('can be modified.', 'is volatile.', 'stores the BIOS.', 'stores the POST.') — so no flag is carried over (same as 2021 Q4). Key (C) agreed by both sources.",
+   "number": 14,
+   "options": {
+    "A": "can be modified.",
+    "B": "is volatile.",
+    "C": "stores the BIOS.",
+    "D": "stores the POST."
+   },
+   "solution": "ROM is non-volatile firmware storage: it stores the BIOS and cannot be modified in normal use.",
+   "stem": "One attribute of the Read Only Memory is that it?"
+  },
+  {
+   "correct": "D",
+   "id": "waec-csc-2020-015",
+   "number": 15,
+   "options": {
+    "A": "application software.",
+    "B": "hardware",
+    "C": "liveware.",
+    "D": "system software"
+   },
+   "solution": "System software controls the computer and the peripherals attached to it.",
+   "stem": "The operation of a computer and peripherals attached to it is controlled by?"
+  },
+  {
+   "correct": "D",
+   "id": "waec-csc-2020-016",
+   "note": "FIXED 2026-12-11: stem 'Antivinıs' on qandahelp is an OCR artefact (dotless i); 'Antivirus' adopted from Myschool. Key (D) agreed by both sources.",
+   "number": 16,
+   "options": {
+    "A": "application software.",
+    "B": "operating system",
+    "C": "system software.",
+    "D": "utility software."
+   },
+   "solution": "Antivirus software is utility software: it maintains and protects the system.",
+   "stem": "Antivirus software is an example of?"
+  },
+  {
+   "correct": "A",
+   "id": "waec-csc-2020-017",
+   "number": 17,
+   "options": {
+    "A": "Analogue camera",
+    "B": "MICR",
+    "C": "Mobile phones",
+    "D": "OCR"
+   },
+   "solution": "An analogue camera works standalone; MICR, mobile phones and OCR all need system software to operate.",
+   "stem": "Which of the following devices will not require the use of system software to operate?"
+  },
+  {
+   "correct": "D",
+   "id": "waec-csc-2020-018",
+   "number": 18,
+   "options": {
+    "A": "Photoshop",
+    "B": "MS Publisher",
+    "C": "Macromedia Flash",
+    "D": "Fox Pro"
+   },
+   "solution": "FoxPro is a database management package; Photoshop, MS Publisher and Macromedia Flash are not.",
+   "stem": "Which of the following application packages is most suitable for database management?"
+  },
+  {
+   "correct": "B",
+   "id": "waec-csc-2020-019",
+   "number": 19,
+   "options": {
+    "A": "interpreter files.",
+    "B": "executable files",
+    "C": "batch files",
+    "D": "source files."
+   },
+   "solution": "Files of machine-language instructions are executable files.",
+   "stem": "Files that contain machine language instructions are called?"
+  },
+  {
+   "correct": "A",
+   "id": "waec-csc-2020-020",
+   "note": "FIXED 2026-12-11: answer changed D -> A. Myschool marks D (arithmetic error), but an arithmetic error (e.g. division by zero) is a recognised runtime error. qandahelp marks A, and DeeepSolve's WAEC 2020 Computer Studies key for this same question also marks A (grammar error).",
+   "number": 20,
+   "options": {
+    "A": "grammar error.",
+    "B": "syntax error.",
+    "C": "logic error.",
+    "D": "arithmetic error."
+   },
+   "solution": "Syntax, logic and arithmetic (runtime) errors are programming errors; 'grammar error' is not a programming term — a language's grammar rules are its syntax.",
+   "stem": "The following are types of errors in programming except?"
+  },
+  {
+   "correct": "B",
+   "id": "waec-csc-2020-021",
+   "number": 21,
+   "options": {
+    "A": "analysis.",
+    "B": "conversion.",
+    "C": "design.",
+    "D": "maintenance."
+   },
+   "solution": "Software development runs through analysis, design, coding, testing and maintenance; conversion is not a stage.",
+   "stem": "The stages of software development do not include?"
+  },
+  {
+   "correct": "B",
+   "id": "waec-csc-2020-022",
+   "note": "FIXED 2026-12-11: answer changed D -> B. Myschool's B drops the caret ('P * (1 + R/100)ᴺ') and its D reads '^N', but the studilink photo of the printed options shows B as 'P* (1 + R/100)^N' with an explicit caret, and qandahelp marks B; qandahelp and studilink agree D ends 'x N' ('* N'), not '^N'. Options A and C are Myschool's (A keeps the typeset superscript N, C the caret with x and ÷).",
+   "number": 22,
+   "options": {
+    "A": "P x (1 + R ÷ 100)ᴺ",
+    "B": "P*(1 + R/100)^N",
+    "C": "P x (1 + R ÷ 100)^N",
+    "D": "P*(1 + R ÷ 100) * N"
+   },
+   "solution": "BASIC uses * for multiply, / for divide and ^ for power, so the expression is P*(1 + R/100)^N.",
+   "stem": "Express P(1 + R/100)ᴺ as a BASIC programming notation."
+  },
+  {
+   "correct": "D",
+   "id": "waec-csc-2020-023",
+   "note": "FIXED 2026-12-11: option B 'the required to be processed.' -> 'the required data to be processed.' (qandahelp; also in ExamPadi's free sample). Key (D) agreed by both sources.",
+   "number": 23,
+   "options": {
+    "A": "the output of the instruction to computer.",
+    "B": "the required data to be processed.",
+    "C": "problem definition.",
+    "D": "a sequence of instructions for solving a problem."
+   },
+   "solution": "An algorithm is a sequence of instructions for solving a problem.",
+   "stem": "An algorithm can be described as?"
+  },
+  {
+   "correct": "D",
+   "id": "waec-csc-2020-024",
+   "note": "FIXED 2026-12-11: option A 'a high level languages' -> 'high level languages' (qandahelp); stem capitalisation normalised from qandahelp ('is that'). Key (D) agreed by both sources.",
+   "number": 24,
+   "options": {
+    "A": "low level languages need an interpreter while high level languages need a compiler.",
+    "B": "high level languages will not need a translator but low level languages do.",
+    "C": "low level languages need a compiler while high level languages need an interpreter.",
+    "D": "low level languages do not need translators while high level languages do."
+   },
+   "solution": "Machine language needs no translator, while high-level languages need a compiler or interpreter.",
+   "stem": "The major difference between low level programming language and high level programming language is that?"
+  },
+  {
+   "correct": "C",
+   "id": "waec-csc-2020-025",
+   "note": "FIXED 2026-12-11: option C typo 'Afrikon' -> 'Afrikom' (qandahelp, studilink); option A wording from qandahelp ('A blank on-screen message.'); the trailing ' A .' in Myschool's stem is option-A label bleed and is dropped. KEY DISPUTE recorded: qandahelp marks B (error), reading the statement as PRINT\"Afrikom Computer School with an unclosed quote — but Myschool, studilink and a gauthmath rendering all print the statement WITH the closing quote, so the closed-quote reading and key (C) are adopted 3-1.",
+   "number": 25,
+   "options": {
+    "A": "A blank on-screen message.",
+    "B": "An error indicating on the screen.",
+    "C": "Afrikom Computer School displayed on the screen.",
+    "D": "Afrikom Computer School printed on paper."
+   },
+   "solution": "PRINT with a quoted string displays the string on the screen.",
+   "stem": "What will the following BASIC statement produce? PRINT \"Afrikom Computer School\""
+  },
+  {
+   "correct": "A",
+   "id": "waec-csc-2020-026",
+   "number": 26,
+   "options": {
+    "A": "barcode.",
+    "B": "decoder.",
+    "C": "mnemonics.",
+    "D": "pseudocode."
+   },
+   "solution": "Black lines and white spaces read optically are a barcode.",
+   "stem": "A rectangular image consisting of black lines and white spaces representing data which can be optically read is called?"
+  },
+  {
+   "correct": "A",
+   "id": "waec-csc-2020-027",
+   "number": 27,
+   "options": {
+    "A": "MAC.",
+    "B": "MAN.",
+    "C": "PAN.",
+    "D": "WAN."
+   },
+   "solution": "MAN, PAN and WAN are network types; MAC (Media Access Control) is not.",
+   "stem": "The following are types of data network except?"
+  },
+  {
+   "correct": "D",
+   "id": "waec-csc-2020-028",
+   "number": 28,
+   "options": {
+    "A": "thirty.",
+    "B": "twenty.",
+    "C": "ten.",
+    "D": "two."
+   },
+   "solution": "A network needs at least two computers.",
+   "stem": "The minimum number of computers that can constitute a network is?"
+  },
+  {
+   "correct": "D",
+   "id": "waec-csc-2020-029",
+   "note": "FIXED 2026-12-11: answer changed C -> D. Myschool marks C and truncates D ('modem, communication software and telephone'); qandahelp marks D with the complete text and studilink agrees on D's full text ('modem, communication software and telephone line.').",
+   "number": 29,
+   "options": {
+    "A": "modem, telephone line and decoder.",
+    "B": "teleprinter, telephone line and facsimile.",
+    "C": "communication software, telephone line and decoder.",
+    "D": "modem, communication software and telephone line."
+   },
+   "solution": "Remote access needs a modem, communication software and a telephone line; no decoder is required.",
+   "stem": "If a computer user wants to access the national database from a remote location, the user will require a?"
+  },
+  {
+   "correct": "A",
+   "id": "waec-csc-2020-030",
+   "image": "/images/waec/computer-studies/2020/waec-2020-csc-obj-30.jpg",
+   "note": "FIXED 2026-12-11: stem 'Figure 2 above' kept from Myschool (qandahelp prints 'Figure 2' without 'above'). Key (A) agreed by both sources; the figure decides it (bus at top right, star at bottom left, ring loop at bottom right).",
+   "number": 30,
+   "options": {
+    "A": "Hybrid topology",
+    "B": "Mesh topology",
+    "C": "Ring topology",
+    "D": "Star topology"
+   },
+   "solution": "Figure 2 joins a bus, a star and a ring layout together, which is a hybrid topology.",
+   "stem": "Which type of network topology is represented in Figure 2 above?"
+  },
+  {
+   "correct": "C",
+   "id": "waec-csc-2020-031",
+   "note": "FIXED 2026-12-11: option D 'types of nodes' -> 'type of nodes' (qandahelp). Key (C) agreed by both sources.",
+   "number": 31,
+   "options": {
+    "A": "class of IP address used in the network",
+    "B": "number of interconnected computers in the network",
+    "C": "transmission capacity of a communication channel.",
+    "D": "type of nodes in a communication channel"
+   },
+   "solution": "Bandwidth is the transmission capacity of a communication channel.",
+   "stem": "In networking, bandwidth means?"
+  },
+  {
+   "correct": "D",
+   "id": "waec-csc-2020-032",
+   "note": "FIXED 2026-12-11: stem from qandahelp ('A predesigned document that already has coordinating fonts, a layout and a background is known as.') — cleaner than Myschool's 'A pre-designed document coordinating fonts, a layout and a background is also known as?'. Key (D) agreed by both sources.",
+   "number": 32,
+   "options": {
+    "A": "guide.",
+    "B": "model.",
+    "C": "ruler.",
+    "D": "template."
+   },
+   "solution": "A pre-designed document with fonts, layout and background already set is a template.",
+   "stem": "A predesigned document that already has coordinating fonts, a layout and a background is known as."
+  },
+  {
+   "correct": "B",
+   "id": "waec-csc-2020-033",
+   "note": "FIXED 2026-12-11: answer changed C -> B. Myschool marks C (rule enforcement), but rule enforcement (integrity rules) is a DBMS function; 'format operation' is not. qandahelp marks B and studilink agrees on the B/D option texts ('format operation.', 'security of data.').",
+   "number": 33,
+   "options": {
+    "A": "backup and replication.",
+    "B": "format operation.",
+    "C": "rule enforcement.",
+    "D": "security of data."
+   },
+   "solution": "Backup and replication, rule enforcement and security are DBMS functions; format operation is not.",
+   "stem": "The following are functions of database management system except?"
+  },
+  {
+   "correct": "C",
+   "id": "waec-csc-2020-034",
+   "number": 34,
+   "options": {
+    "A": "use the slide layout option.",
+    "B": "use outline view",
+    "C": "use a presentation design template.",
+    "D": "add a slide option."
+   },
+   "solution": "A presentation design template gives every slide the same look.",
+   "stem": "To make the entire slides in a presentation to have the same \"look\" in MS PowerPoint, a user should?"
+  },
+  {
+   "correct": "A",
+   "id": "waec-csc-2020-035",
+   "note": "FIXED 2026-12-11: answer changed D -> A. Myschool's A drops the opening parenthesis ('= B1 + B2 ... B10)/10') and marks D, but D (=B1+B2+...+B10/10) divides only B10 by 10. qandahelp marks A with the correct parenthesised formula. Option C from qandahelp ('#SUM(B1:B10).' — Myschool appends '/10,'). Stem 'give' -> 'given' (qandahelp).",
+   "number": 35,
+   "options": {
+    "A": "=(B1+B2+...+B10)/10",
+    "B": "@SUM(B1:B10).",
+    "C": "#SUM(B1:B10).",
+    "D": "=B1+B2+...+B10/10."
+   },
+   "solution": "The average is the sum of B1 to B10 divided by 10: =(B1+B2+...+B10)/10. D is wrong because only B10 is divided by 10.",
+   "stem": "In MS Excel, the average of 10 numbers given as B1, B2,...,B10 is?"
+  },
+  {
+   "correct": "A",
+   "id": "waec-csc-2020-036",
+   "note": "FIXED 2026-12-11: answer changed C -> A, with the stem and option A taken from qandahelp. Myschool (and studilink) carry a different option A ('widen the rows to centre the titles across the range of cells.') and mark C, but none of those four options is correct — the fill handle copies cells, it does not centre text — and Myschool's own discussion page for this question (myschool.ng/classroom/computer-studies/62761) states the correct option is not listed and the answer is 'Merge and Center'. qandahelp's option set supplies that answer as A, with B/C/D matching Myschool's B/C/D, so it is adopted.",
+   "number": 36,
+   "options": {
+    "A": "select the range of cells and click Merge & Center.",
+    "B": "widen the columns to centre the titles across range of cells.",
+    "C": "select the cells containing the title text and use the fill handle to centre the text across the range of cells.",
+    "D": "select any cell containing the title text and use the fill handle to centre the text across a range of cells."
+   },
+   "solution": "A title is centred across a range by selecting the range and clicking Merge & Center.",
+   "stem": "To merge a range of cells and centre a worksheet title in MS Excel, the user must"
+  },
+  {
+   "correct": "B",
+   "id": "waec-csc-2020-037",
+   "number": 37,
+   "options": {
+    "A": "a little bit above a normal line of text",
+    "B": "a little bit below a normal line of text.",
+    "C": "at the end of a line of text.",
+    "D": "at the front of a line of text"
+   },
+   "solution": "Subscript text sits a little below the normal line of text.",
+   "stem": "In graphics, a subscript text refers to a text that is positioned?"
+  },
+  {
+   "correct": "A",
+   "id": "waec-csc-2020-038",
+   "note": "FIXED 2026-12-11: option D 'datatype' -> 'data type' (qandahelp). Key (A) agreed by both sources.",
+   "number": 38,
+   "options": {
+    "A": "maximum number of characters the field can accommodate.",
+    "B": "maximum number of operations that can be performed on the field.",
+    "C": "level of security of the database.",
+    "D": "maximum number of data type the field can contain."
+   },
+   "solution": "Field length is the maximum number of characters the field can hold.",
+   "stem": "In database application, the field length determines the?"
+  },
+  {
+   "correct": "D",
+   "id": "waec-csc-2020-039",
+   "number": 39,
+   "options": {
+    "A": "deleting.",
+    "B": "archiving.",
+    "C": "disabling.",
+    "D": "uninstalling."
+   },
+   "solution": "A program is properly removed by uninstalling it, not by deleting its files.",
+   "stem": "Removing a program on a computer properly requires?"
+  },
+  {
+   "correct": "D",
+   "id": "waec-csc-2020-040",
+   "number": 40,
+   "options": {
+    "A": "icon.",
+    "B": "menu bar.",
+    "C": "ribbon.",
+    "D": "task bar."
+   },
+   "solution": "The task bar shows the currently active applications.",
+   "stem": "A feature on the computer desktop that indicates the current active applications is called?"
+  },
+  {
+   "correct": "C",
+   "id": "waec-csc-2020-041",
+   "number": 41,
+   "options": {
+    "A": "deleted from the screen.",
+    "B": "duplicated.",
+    "C": "moved to a new location.",
+    "D": "renamed."
+   },
+   "solution": "Dragging and dropping an item moves it to the new location.",
+   "stem": "In a Windows operation involving dragging and dropping an item on the desktop, the item will be?"
+  },
+  {
+   "correct": "D",
+   "id": "waec-csc-2020-042",
+   "note": "FIXED 2026-12-11: stem and options from qandahelp (proper Roman numerals I/II/III; Myschool prints 'l'/'ll'/'lIl'). Key (D) agreed by both sources.",
+   "number": 42,
+   "options": {
+    "A": "I and II only.",
+    "B": "I and III only.",
+    "C": "II and III only.",
+    "D": "I, II and III."
+   },
+   "solution": "Digital signals use two states, represented as binary codes, 0 and 1, and High and Low — all three.",
+   "stem": "Digital signals can be represented by: I. Binary Codes II. 0 and 1 III. High and Low. Which of the following options is correct?"
+  },
+  {
+   "correct": "C",
+   "id": "waec-csc-2020-043",
+   "number": 43,
+   "options": {
+    "A": "one bit.",
+    "B": "two bits.",
+    "C": "four bits",
+    "D": "eight bits."
+   },
+   "solution": "One hexadecimal digit holds 4 bits.",
+   "stem": "A single hexadecimal digit is represented by?"
+  },
+  {
+   "correct": "C",
+   "id": "waec-csc-2020-044",
+   "note": "FIXED 2026-12-11: option D 'O.1001.' (letter O) -> '0.1001.' (qandahelp). Key (C) agreed by both sources.",
+   "number": 44,
+   "options": {
+    "A": "0.0111.",
+    "B": "0.1011.",
+    "C": "0.1111.",
+    "D": "0.1001."
+   },
+   "solution": "0.9375 x 2 gives 1, 1, 1, 1 in turn, so 0.9375 is 0.1111 in binary.",
+   "stem": "The decimal fraction 0.9375 converts to binary?"
+  },
+  {
+   "correct": "A",
+   "id": "waec-csc-2020-045",
+   "note": "FIXED 2026-12-11: stem 'developed on?' -> 'developed for use on' (qandahelp); option C 'Dell mainframe computer' -> 'Dell mainframe computers.' (qandahelp). Key (A) agreed by both sources.",
+   "number": 45,
+   "options": {
+    "A": "IBM mainframe computers.",
+    "B": "HP mainframe and minicomputers.",
+    "C": "Dell mainframe computers.",
+    "D": "Apple mainframe computers."
+   },
+   "solution": "EBCDIC was developed by IBM for its mainframe computers.",
+   "stem": "The EBCDIC coding system was developed for use on"
+  },
+  {
+   "correct": "D",
+   "id": "waec-csc-2020-046",
+   "note": "FIXED 2026-12-11: answer changed C -> D. Myschool marks C (storage medium), but the WAEC Computer Studies syllabus (and classnotes/headteacher lesson notes) list storage medium as a criterion and 'type of data' is not listed. qandahelp marks D. Stem from qandahelp ('criterion for classifying files'; Myschool's 'not a criterion files?' is garbled — also in ExamPadi's free sample).",
+   "number": 46,
+   "options": {
+    "A": "Nature of content.",
+    "B": "Organizational method.",
+    "C": "Storage medium.",
+    "D": "Type of data."
+   },
+   "solution": "The WAEC syllabus lists exactly three criteria for classifying files — nature of content, organization method and storage medium. Type of data is not one.",
+   "stem": "Which of the following is not a criterion for classifying files?"
+  },
+  {
+   "correct": "C",
+   "id": "waec-csc-2020-047",
+   "note": "FIXED 2026-12-11: stem numerals normalised (Myschool prints 'I File ll. Field III. Character IV, Record'); option texts from Myschool with numerals normalised (qandahelp's C drops a comma, 'III,II IV and I'). Key (C) agreed by both sources.",
+   "number": 47,
+   "options": {
+    "A": "III, II, I and IV",
+    "B": "II, III, I and IV",
+    "C": "III, II, IV and I",
+    "D": "II, III, IV and I"
+   },
+   "solution": "Smallest to largest: Character, then Field, then Record, then File — III, II, IV and I.",
+   "stem": "Which of the following options best shows the arrangement of file structure? I. File II. Field III. Character IV. Record"
+  },
+  {
+   "correct": "C",
+   "id": "waec-csc-2020-048",
+   "number": 48,
+   "options": {
+    "A": "Records are arranged in no particular order.",
+    "B": "Records are directly addressed to the key value.",
+    "C": "Records are sorted according to a key field.",
+    "D": "Records are used as index to access the database."
+   },
+   "solution": "In sequential file organization records are sorted according to a key field.",
+   "stem": "Which of the following statements best describes sequential file organization?"
+  },
+  {
+   "correct": "B",
+   "id": "waec-csc-2020-049",
+   "number": 49,
+   "options": {
+    "A": "application software",
+    "B": "malicious software.",
+    "C": "robust software.",
+    "D": "system software"
+   },
+   "solution": "Viruses, worms and trojan horses are all malicious software (malware).",
+   "stem": "Viruses, worms and trojan horses are all?"
+  },
+  {
+   "correct": "A",
+   "id": "waec-csc-2020-050",
+   "note": "FIXED 2026-12-11: option D 'cyber crime' -> 'cybercrime' (qandahelp). Key (A) agreed by both sources.",
+   "number": 50,
+   "options": {
+    "A": "configure firewall.",
+    "B": "encourage piracy.",
+    "C": "install cracked software.",
+    "D": "promote cybercrime."
+   },
+   "solution": "Configuring a firewall blocks unauthorised access and reduces damage from security breaches.",
+   "stem": "In order to avoid damages caused by security breaches, the user must?"
+  }
+ ],
+ "source": "myschool.ng/classroom/computer-studies?exam_type=waec (Myschool Q399-Q455) as the base transcription, verified and fixed 2026-12-11; cross-checked stem-by-stem, option-by-option and key-by-key against qandahelp.com/waec-ssce-internal/computer-studies/2020 (50 questions, full options + marked keys) and studilink.site/w-computer-20 (50 questions, same order, figures photographed from the printed paper); ExamPadi's 8 free 2020 samples corroborate Myschool stems for Q5/Q23/Q24/Q26/Q32/Q44/Q46/Q48",
+ "subject": "Computer Studies",
+ "subjectSlug": "computer-studies",
+ "totalQuestions": 50,
+ "type": "objective",
+ "year": 2020
+}

@@ -1,0 +1,641 @@
+{
+ "collected": "2026-12-11",
+ "collectedBy": "Myschool cross-check copy + Skolra + studilink + Green Bridge (supergb) + prep50 + Hausa WAEC dataset (no account, free) + subject-knowledge checks",
+ "collectedSoFar": 40,
+ "diet": "single-paper-per-year (one paper per year; May/June and GCE not split)",
+ "note": "Adopted into the WAEC bank 2026-12-11 after question-by-question verification against the Myschool cross-check copy (40 Qs, Myschool Q49803-Q59730), Skolra's 2018 page (30 questions held, 10 shown with explanations), studilink.site's 2018 quiz (same 40 stems/options, shuffled order, no key exposed), Green Bridge's 2018 objective page (same 40 stems/options with a full key, shuffled order), prep50's Livestock Production key (73 WAEC questions, green-highlighted answers) and the human-validated Hausa WAEC dataset (honourjesus/hausa-pq-speech-validated, 1,361 questions, matched all 40 stems). PAPER LENGTH 40 (complete, not SHORT 10): WAEC syllabus Paper 1 is 'forty multiple-choice objective questions' in 40 minutes for 40 marks, and Myschool (40 objective + 10 theory), Skolra (30 held of 40), studilink (40), Green Bridge (40) and the Hausa WAEC dataset (40) all hold the same 40-question paper. FIXED: Q21 key D->B (cattle digest by ingestion + regurgitation; coprophagy is not a cattle habit), Q35 key A->C (enzymes are secreted in the proventriculus II and small intestine IV, not the crop I). Text fixes: Q2 'diesease'->'disease', Q3 'inseminaton'->'insemination', Q5 'whether'->'wether', Q8 'Ostemalacia'->'Osteomalacia', Q12 'followig'->'following', Q13 'Imperata cylindrical'->'Imperata cylindrica' and 'Axonopus compresus'->'Axonopus compressus', Q15 'Pennisetum Purpureum'->'Pennisetum purpureum', Q16 'followng'->'following', Q19 'farage'->'forage' and 'converse'->'conserve', Q20 spacing 'question 20 .'->'question 20.', Q25 'perfomance'->'performance', Q26 'II .'->'II.', 'III .'->'III.' and 'Over population'->'Overpopulation', Q28 'fro mating'->'for mating', Q29 'mutiple'->'multiple', Q30 'concieved'->'conceived', Q31 'apread'->'spread', Q36 'arge'->'large', Q37 'rectum an cloaca'->'rectum and cloaca'. KEY RELIABILITY: the circulating key (Myschool, Green Bridge and the Hausa WAEC dataset agree on 39 of 40) proved wrong on 2 of 40 (Q21 and Q35, both overturned by prep50's key plus decisive subject knowledge / the figure itself); Green Bridge disagrees with Myschool on Q21 only (A vs D \u2014 both wrong). prep50's key is itself wrong on 3 of the questions it covers (Q29 steam up, Q30 7 October, Q32 II+III), so no single key was taken on trust. Every key is corroborated by Skolra, Green Bridge, prep50, the Hausa WAEC dataset, the diagrams themselves, the same sitting's Paper 2/Paper 3 marking schemes, or decisive subject knowledge. SECOND SITTING: solvedpasco.com carries a different 50-question 'WASSCE Animal Husbandry 2018 - Paper 1' (Q1 is hay, Q14 a castrated pig, Q32-35 an instrument figure; no stem overlap with this paper) \u2014 recorded, NOT merged.",
+ "optionsObserved": 4,
+ "paper": "WAEC Animal Husbandry 2018 Objective",
+ "purpose": "bank",
+ "qualityFlags": {
+  "diagramsNotDownloaded": [],
+  "diagramsSaved": [
+   "/images/waec/animal-husbandry/2018/waec-2018-anh-obj-04.png",
+   "/images/waec/animal-husbandry/2018/waec-2018-anh-obj-09.png",
+   "/images/waec/animal-husbandry/2018/waec-2018-anh-obj-20.png",
+   "/images/waec/animal-husbandry/2018/waec-2018-anh-obj-27.png",
+   "/images/waec/animal-husbandry/2018/waec-2018-anh-obj-28.png",
+   "/images/waec/animal-husbandry/2018/waec-2018-anh-obj-33.png",
+   "/images/waec/animal-husbandry/2018/waec-2018-anh-obj-34.png",
+   "/images/waec/animal-husbandry/2018/waec-2018-anh-obj-35.png"
+  ],
+  "duplicates": [],
+  "excludedNonObjective": [
+   "Myschool Q52704",
+   "Myschool Q52705",
+   "Myschool Q52706",
+   "Myschool Q52708",
+   "Myschool Q52710",
+   "Myschool Q52722",
+   "Myschool Q59727",
+   "Myschool Q59728",
+   "Myschool Q59729",
+   "Myschool Q59730"
+  ],
+  "fixed": [
+   "waec-anh-2018-002",
+   "waec-anh-2018-003",
+   "waec-anh-2018-005",
+   "waec-anh-2018-008",
+   "waec-anh-2018-012",
+   "waec-anh-2018-013",
+   "waec-anh-2018-014",
+   "waec-anh-2018-015",
+   "waec-anh-2018-016",
+   "waec-anh-2018-019",
+   "waec-anh-2018-020",
+   "waec-anh-2018-021",
+   "waec-anh-2018-025",
+   "waec-anh-2018-026",
+   "waec-anh-2018-027",
+   "waec-anh-2018-028",
+   "waec-anh-2018-029",
+   "waec-anh-2018-030",
+   "waec-anh-2018-031",
+   "waec-anh-2018-032",
+   "waec-anh-2018-035",
+   "waec-anh-2018-036",
+   "waec-anh-2018-037"
+  ],
+  "flagged": [],
+  "notes": [
+   "PAPER LENGTH 40 (complete, not SHORT 10): WAEC syllabus Paper 1 = forty multiple-choice objective questions in 40 minutes for 40 marks; Myschool (40 objective + 10 theory), Skolra (30 held of 40), studilink (40), Green Bridge (40) and the Hausa WAEC dataset (40) all hold the same 40-question paper. The bulk index's 50 assumption is wrong for Animal Husbandry (as for Marketing).",
+   "Q27 CAUTION: the figure's label I sits inside the box drawn over the cow's mid-body (the barrel), with the shoulder box beside it unlabeled \u2014 the figure alone would read 'barrel'. All four keys agree on B (shoulder): Myschool, Green Bridge, prep50 and the human-validated Hausa WAEC dataset. B is kept, but Q27 is the first question to re-check if the official booklet is ever found.",
+   "Q21/Q35 keys rest on prep50's key plus decisive subject knowledge (Q21) and the figure trace (Q35). The circulating key is split on Q21 (Myschool D, Green Bridge/Hausa dataset A \u2014 both wrong) and unanimous-but-wrong on Q35 (A). The fixes are documented in the adoption report \u2014 but if the coordinator later finds the official booklet, Q21 and Q35 are the questions to re-check next, after Q27.",
+   "prep50's key is wrong on Q29 (steam up instead of flush), Q30 (7 October instead of 31 October) and Q32 (II and III only instead of I and III only); those three keys were NOT adopted \u2014 Myschool, Green Bridge, the Hausa WAEC dataset (and Skolra for Q32) agree on the kept answers.",
+   "SECOND SITTING: solvedpasco.com carries a different 50-question 'WASSCE Animal Husbandry 2018 - Paper 1' (Q1 hay, Q14 castrated pig, Q32-35 an instrument figure; no stem overlap with this paper). It is a different sitting, recorded here and NOT merged.",
+   "Q33-Q35 stems: Green Bridge carries the booklet intro 'The diagram below illustrates a portion [of] the digestive system. Study it carefully and use it to answer questions 33 to 35.' (its text reads 'a portion is the digestive system'); Myschool and studilink carry no intro, so the stems are kept as transcribed and the shared diagram is recorded in each question's diagramNote.",
+   "Q27-Q28 stems: Green Bridge groups them under 'Study the diagram below and use it to answer questions 27 and 28'; Myschool and studilink carry the intro per question, so the stems are kept as transcribed and the shared diagram is recorded in each question's diagramNote.",
+   "No question flagged: every key is corroborated by Skolra, Green Bridge, prep50, the Hausa WAEC dataset, the diagrams themselves, the same sitting's Paper 2/Paper 3 marking schemes, or decisive subject knowledge.",
+   "Option count 4, not 5. The real paper uses FOUR options A-D per the official 2022 WASSCE booklet ('Each question is followed by four options lettered A to D') \u2014 no fifth option was invented. Recorded in the file note (optionsObserved: 4)."
+  ]
+ },
+ "questions": [
+  {
+   "correct": "D",
+   "id": "waec-anh-2018-001",
+   "number": 1,
+   "options": {
+    "A": "fructose",
+    "B": "galactose",
+    "C": "glucose",
+    "D": "lactose"
+   },
+   "solution": "Lactose (milk sugar) is the carbohydrate in milk.",
+   "stem": "The carbohydrate in milk is called"
+  },
+  {
+   "correct": "B",
+   "id": "waec-anh-2018-002",
+   "number": 2,
+   "options": {
+    "A": "parasites",
+    "B": "pathogens",
+    "C": "pests",
+    "D": "vectors"
+   },
+   "solution": "Micro-organisms that cause disease in farm animals are called pathogens.",
+   "stem": "Micro-organisms which cause disease in farm animals are called"
+  },
+  {
+   "correct": "A",
+   "id": "waec-anh-2018-003",
+   "note": "Key kept A (Burdizzo): the Burdizzo is a castrating instrument, not used in artificial insemination; Skolra's substance answer agrees (a castrating knife is not used in AI). Text fix: stem 'inseminaton' -> 'insemination'.",
+   "number": 3,
+   "options": {
+    "A": "Burdizzo",
+    "B": "Diluents",
+    "C": "Glycine",
+    "D": "Liquid Nitrogen"
+   },
+   "solution": "The Burdizzo is a castrating instrument, not used in artificial insemination; diluents, glycine and liquid nitrogen (for semen storage) are all used in the process.",
+   "stem": "Which of the following materials is not used in the process of artificial insemination?"
+  },
+  {
+   "correct": "A",
+   "diagramNote": "Diagram: a sickle \u2014 a curved blade with a handle \u2014 the tool used to harvest forage. Figure saved locally.",
+   "hasDiagram": true,
+   "id": "waec-anh-2018-004",
+   "image": "/images/waec/animal-husbandry/2018/waec-2018-anh-obj-04.png",
+   "number": 4,
+   "options": {
+    "A": "forage",
+    "B": "legumes",
+    "C": "tubers",
+    "D": "vegetables"
+   },
+   "solution": "The tool is a sickle, used to cut and harvest forage.",
+   "stem": "Study the diagram and use it to answer question 4 The tool illustrated is used mainly to harvest"
+  },
+  {
+   "correct": "B",
+   "id": "waec-anh-2018-005",
+   "note": "Text fix: option D 'whether' -> 'wether' (a castrated male sheep). Key kept B (bullock).",
+   "number": 5,
+   "options": {
+    "A": "barrow",
+    "B": "bullock",
+    "C": "capon",
+    "D": "wether"
+   },
+   "solution": "A castrated male cattle is called a bullock (a barrow is a castrated pig, a capon a castrated cock, a wether a castrated sheep).",
+   "stem": "A castrated male cattle is called a"
+  },
+  {
+   "correct": "C",
+   "id": "waec-anh-2018-006",
+   "number": 6,
+   "options": {
+    "A": "it is less expensive than natural mating",
+    "B": "it helps to eliminate the wastage of semen",
+    "C": "it requires high technical know-how",
+    "D": "the cost of maintaining male animal is eliminated"
+   },
+   "solution": "Artificial insemination requires trained personnel and high technical know-how.",
+   "stem": "One of the disadvantages of artificial insemination is that"
+  },
+  {
+   "correct": "C",
+   "id": "waec-anh-2018-007",
+   "number": 7,
+   "options": {
+    "A": "Production of hormones",
+    "B": "building up of flesh",
+    "C": "supply of energy",
+    "D": "repair of worn-out tissue"
+   },
+   "solution": "Carbohydrate supplies energy; protein builds flesh and repairs tissue, and hormones are not a carbohydrate function.",
+   "stem": "A function of carbohydrate in animal nutrition is"
+  },
+  {
+   "correct": "C",
+   "id": "waec-anh-2018-008",
+   "note": "Key kept C (mastitis): bloat, ketosis and osteomalacia are metabolic/nutritional disorders \u2014 WAEC's own Paper 2 2018 marking scheme lists bloat, ketosis and osteomalacia among nutritional disorders \u2014 while mastitis is an infection of the udder. Skolra's substance answer (Newcastle disease among its rewritten options) agrees in principle. Text fix: option D 'Ostemalacia' -> 'Osteomalacia'.",
+   "number": 8,
+   "options": {
+    "A": "Bloat",
+    "B": "Ketosis",
+    "C": "Mastitis",
+    "D": "Osteomalacia"
+   },
+   "solution": "Mastitis is an infection of the udder, caused by a pathogen; bloat, ketosis and osteomalacia are metabolic or nutritional disorders.",
+   "stem": "Which of the following diseases is caused by a pathogen?"
+  },
+  {
+   "correct": "D",
+   "diagramNote": "Diagram: a rabbit in side view; label I points to the whiskers (muzzle), label II to the ear and label III to the rump. Figure saved locally.",
+   "hasDiagram": true,
+   "id": "waec-anh-2018-009",
+   "image": "/images/waec/animal-husbandry/2018/waec-2018-anh-obj-09.png",
+   "number": 9,
+   "options": {
+    "A": "whiskers, rump and ear",
+    "B": "rump, whiskers and ear",
+    "C": "rump, ear and whiskers",
+    "D": "whiskers, ear and rump"
+   },
+   "solution": "Label I points to the whiskers (muzzle), label II to the ear and label III to the rump of the rabbit.",
+   "stem": "Study the diagram and use it to answer question 9 The parts labeled I, II, and III are known respectively as"
+  },
+  {
+   "correct": "C",
+   "id": "waec-anh-2018-010",
+   "number": 10,
+   "options": {
+    "A": "hydrochloric acid",
+    "B": "hydrocyanic acid",
+    "C": "gossypol",
+    "D": "theobromine"
+   },
+   "solution": "Gossypol, present in cottonseed, is toxic to swine.",
+   "stem": "A substance present in cotton seed which is toxic to swine is"
+  },
+  {
+   "correct": "B",
+   "id": "waec-anh-2018-011",
+   "number": 11,
+   "options": {
+    "A": "cross bred",
+    "B": "introduced",
+    "C": "inbred",
+    "D": "selected"
+   },
+   "solution": "An animal brought from another country to be reared is said to have been introduced.",
+   "stem": "If an animal from Kenya is reared in Nigeria, the animal is said to have been"
+  },
+  {
+   "correct": "A",
+   "id": "waec-anh-2018-012",
+   "number": 12,
+   "options": {
+    "A": "Artificial insemination",
+    "B": "Pen mating",
+    "C": "Selection",
+    "D": "Introduction"
+   },
+   "solution": "A lame bull cannot mount a cow, so artificial insemination lets him reproduce without mounting.",
+   "stem": "Which of the following methods enables a lame bull to reproduce?"
+  },
+  {
+   "correct": "D",
+   "id": "waec-anh-2018-013",
+   "note": "Key kept D (Calopogonium mucunoides): it is the only legume among the WAEC options. Skolra's substance answer is Centrosema, which is the only legume in ITS rewritten option set, so there is no contradiction. Text fixes: option B 'Imperata cylindrical' -> 'Imperata cylindrica', option C 'Axonopus compresus' -> 'Axonopus compressus' (correct scientific names).",
+   "number": 13,
+   "options": {
+    "A": "Panicum maximum",
+    "B": "Imperata cylindrica",
+    "C": "Axonopus compressus",
+    "D": "Calopogonium mucunoides"
+   },
+   "solution": "Calopogonium mucunoides is a legume; its root nodules fix nitrogen and replenish nutrients in the rangeland.",
+   "stem": "Which of the following forage crops is used to replenish nutrients in a rangeland?"
+  },
+  {
+   "correct": "C",
+   "id": "waec-anh-2018-014",
+   "note": "Key kept C (compatibility of species): Myschool, Green Bridge and the human-validated Hausa WAEC dataset (honourjesus/hausa-pq-speech-validated, 1,361 questions) all say C.",
+   "number": 14,
+   "options": {
+    "A": "Adaptation of species",
+    "B": "Palatability of species",
+    "C": "Compatibility of species",
+    "D": "Life cycle of the species"
+   },
+   "solution": "WAEC's key is compatibility of species: adaptation, palatability and life cycle are the factors usually considered in establishing a pasture.",
+   "stem": "Which of the following factors is not usually considered in establishing a pasture?"
+  },
+  {
+   "correct": "A",
+   "id": "waec-anh-2018-015",
+   "note": "Text fix: option A 'Pennisetum Purpureum' -> 'Pennisetum purpureum' (lowercase species epithet). Key kept A, corroborated by Skolra (Napier grass).",
+   "number": 15,
+   "options": {
+    "A": "Pennisetum purpureum",
+    "B": "Axonopus compressus",
+    "C": "Panicum maximum",
+    "D": "Cynodon dactylon"
+   },
+   "solution": "Napier (elephant) grass, Pennisetum purpureum, is a tall perennial with cane-like stems and dull green or purple leaf blades.",
+   "stem": "A perennial grass with cane-like stems and dull green or purple leaf blade is"
+  },
+  {
+   "correct": "B",
+   "id": "waec-anh-2018-016",
+   "number": 16,
+   "options": {
+    "A": "irrigation",
+    "B": "Overgrazing",
+    "C": "Regular weeding",
+    "D": "fertiliser application"
+   },
+   "solution": "Overgrazing inhibits the productivity of pastures; irrigation, regular weeding and fertiliser application improve it.",
+   "stem": "Which of the following practices inhibits the productivity of pastures?"
+  },
+  {
+   "correct": "A",
+   "id": "waec-anh-2018-017",
+   "number": 17,
+   "options": {
+    "A": "Type of animal",
+    "B": "Soil type",
+    "C": "Climate",
+    "D": "Topography"
+   },
+   "solution": "The type of animal kept does not influence where pastures grow; soil type, climate and topography do.",
+   "stem": "Which of the following factors does not influence the distribution of pastures?"
+  },
+  {
+   "correct": "C",
+   "id": "waec-anh-2018-018",
+   "number": 18,
+   "options": {
+    "A": "lameness",
+    "B": "excessive salivation",
+    "C": "difficult breathing",
+    "D": "inflammation of udder"
+   },
+   "solution": "Difficult breathing is a symptom of Contagious Bovine Pleuro-pneumonia, a respiratory disease of cattle.",
+   "stem": "One of the symptoms of Contagious Bovine Pleuro-pneumonia is"
+  },
+  {
+   "correct": "B",
+   "id": "waec-anh-2018-019",
+   "note": "Text fixes: stem 'farage' -> 'forage', 'converse' -> 'conserve'. Key kept B (Centrosema pubescens).",
+   "number": 19,
+   "options": {
+    "A": "Pennisetum purpureum",
+    "B": "Centrosema pubescens",
+    "C": "Panicum maximum",
+    "D": "Boerhavia diffusia"
+   },
+   "solution": "Centrosema pubescens, a legume cover crop, conserves soil moisture.",
+   "stem": "Which of the following forage crops helps to conserve soil moisture?"
+  },
+  {
+   "correct": "D",
+   "diagramNote": "Diagram: two stages in the life cycle of the tapeworm; stage I is the bladder worm (cysticercus) and stage II is the adult with its scolex. Figure saved locally.",
+   "hasDiagram": true,
+   "id": "waec-anh-2018-020",
+   "image": "/images/waec/animal-husbandry/2018/waec-2018-anh-obj-20.png",
+   "note": "Key kept D (pig, human): the figure shows stage I as the bladder worm (cysticercus) in pig muscle and stage II as the adult tapeworm in man. Text fix: spacing 'question 20 .' -> 'question 20.'.",
+   "number": 20,
+   "options": {
+    "A": "Snail, pig",
+    "B": "Human, snail",
+    "C": "Human, pig",
+    "D": "Pig, Human"
+   },
+   "solution": "Stage I is the bladder worm (cysticercus) in the pig and stage II is the adult tapeworm in man.",
+   "stem": "The diagram below shows stages in the life cycle of a parasite. Study it and answer question 20. Which of the following organisms serves as host to the parasite at the stage labelled I and II respectively?"
+  },
+  {
+   "correct": "B",
+   "id": "waec-anh-2018-021",
+   "note": "Key fixed D->B: ingestion and regurgitation (rumination) are associated with digestion in cattle; coprophagy (eating faeces) is not \u2014 it is a rabbit/rodent habit, and WAEC's own Paper 2 2018 marking scheme treats rumination and coprophagy as separate terms. prep50's key is B. Myschool says D (I, II and III) and Green Bridge and the Hausa WAEC dataset say A (I and II only, which wrongly excludes regurgitation); both circulating variants are wrong. See the adoption report.",
+   "number": 21,
+   "options": {
+    "A": "I and II only",
+    "B": "I and III only",
+    "C": "II and III only",
+    "D": "I, II and III"
+   },
+   "solution": "Ingestion and regurgitation (rumination) are associated with digestion in cattle; coprophagy (eating faeces) is a rabbit and rodent habit, not a cattle one.",
+   "stem": "Which of the following processes are associated with digestion in cattle? I. Ingestion II. Coprophagy III. Regurgitation"
+  },
+  {
+   "correct": "C",
+   "id": "waec-anh-2018-022",
+   "number": 22,
+   "options": {
+    "A": "drain stagnant water",
+    "B": "eliminate water snails",
+    "C": "properly cook meat before eating",
+    "D": "desist from the consumption of pork"
+   },
+   "solution": "Tapeworm is controlled by properly cooking meat before eating, which kills the bladder worm (cysticercus) in the flesh.",
+   "stem": "One of the best ways of controlling tapeworm is to"
+  },
+  {
+   "correct": "A",
+   "id": "waec-anh-2018-023",
+   "number": 23,
+   "options": {
+    "A": "Diarrhoea",
+    "B": "Feather pecking",
+    "C": "Egg eating",
+    "D": "Rickets"
+   },
+   "solution": "Diarrhoea is a symptom of pathogenic (infectious) disease in poultry; feather pecking, egg eating and rickets are behavioural or nutritional.",
+   "stem": "Which of the following symptoms is associated with pathogenic diseases in poultry?"
+  },
+  {
+   "correct": "D",
+   "id": "waec-anh-2018-024",
+   "number": 24,
+   "options": {
+    "A": "there is an increase in feed intake",
+    "B": "the comb and wattle are bright",
+    "C": "the bird increases its intake of water",
+    "D": "the bird isolates itself from others"
+   },
+   "solution": "A sick bird isolates itself from the rest of the flock.",
+   "stem": "One of the ways of identifying a sick bird in a flock is when"
+  },
+  {
+   "correct": "C",
+   "id": "waec-anh-2018-025",
+   "number": 25,
+   "options": {
+    "A": "family",
+    "B": "parents",
+    "C": "offspring",
+    "D": "siblings"
+   },
+   "solution": "Progeny selection is based on the performance of the offspring.",
+   "stem": "Progeny selection in farm animals is based on the performance of"
+  },
+  {
+   "correct": "A",
+   "id": "waec-anh-2018-026",
+   "number": 26,
+   "options": {
+    "A": "I and II only",
+    "B": "I and III only",
+    "C": "II and III only",
+    "D": "I, II and III"
+   },
+   "solution": "High pest infestation and a poor land tenure system are associated with animal husbandry in West Africa; overpopulation of farmers is not a listed factor.",
+   "stem": "Which of the following problems is associated with animal husbandry in West Africa? I. High pest infestation II. Poor land tenure system III. Overpopulation of farmers"
+  },
+  {
+   "correct": "B",
+   "diagramNote": "Diagram: a cow in side view; label I is in the box drawn over the trunk and label II points to the horn. Use it to answer questions 27 and 28. Figure saved locally.",
+   "hasDiagram": true,
+   "id": "waec-anh-2018-027",
+   "image": "/images/waec/animal-husbandry/2018/waec-2018-anh-obj-27.png",
+   "note": "Key kept B (shoulder): Myschool, Green Bridge, prep50 and the human-validated Hausa WAEC dataset all say B. CAUTION: the figure's label I sits inside the box drawn over the cow's mid-body (the barrel), with the shoulder box beside it unlabeled \u2014 the figure alone would read 'barrel'. All four keys agree on shoulder, so B is kept, but this is the first question to re-check if the official booklet is ever found. See the adoption report.",
+   "number": 27,
+   "options": {
+    "A": "barrel",
+    "B": "shoulder",
+    "C": "lump",
+    "D": "muzzle"
+   },
+   "solution": "Label I is the shoulder of the cow (the WAEC key, agreed by Myschool, Green Bridge, prep50 and the human-validated Hausa WAEC dataset).",
+   "stem": "The part labeled I is called"
+  },
+  {
+   "correct": "A",
+   "diagramNote": "Diagram: a cow in side view; label I is in the box drawn over the trunk and label II points to the horn. Use it to answer questions 27 and 28. Figure saved locally.",
+   "hasDiagram": true,
+   "id": "waec-anh-2018-028",
+   "image": "/images/waec/animal-husbandry/2018/waec-2018-anh-obj-28.png",
+   "note": "Key kept A (economises the space of keeping the animal), corroborated by prep50. Text fix: option C 'fro mating' -> 'for mating'.",
+   "number": 28,
+   "options": {
+    "A": "economises the space of keeping the animal",
+    "B": "Increase the growth rate of the animal",
+    "C": "makes the animal attractive for mating",
+    "D": "reduces the spread of venereal disease"
+   },
+   "solution": "Removing the horn (dehorning) economises the space needed to keep the animal.",
+   "stem": "A major advantage of removing the part labeled II is that"
+  },
+  {
+   "correct": "C",
+   "id": "waec-anh-2018-029",
+   "note": "Key kept C (flush): Myschool, Green Bridge and the Hausa WAEC dataset agree. prep50's A (steam up) is wrong \u2014 steaming-up is extra feeding in late pregnancy to raise milk yield, while flushing before mating raises ovulation and multiple births. Text fix: stem 'mutiple' -> 'multiple'.",
+   "number": 29,
+   "options": {
+    "A": "steam up farm animals",
+    "B": "creep feed farm animals",
+    "C": "flush farm animals",
+    "D": "castrate farm animals"
+   },
+   "solution": "Flushing (extra feeding before mating) raises ovulation and increases the chance of multiple births.",
+   "stem": "To increase the chance of the multiple birth, a farmer should"
+  },
+  {
+   "correct": "C",
+   "id": "waec-anh-2018-030",
+   "note": "Key kept C (31 October 2012): Myschool, Green Bridge and the Hausa WAEC dataset agree. prep50's A (7 October) is wrong \u2014 a sow's gestation is 114 days (3 months, 3 weeks, 3 days), so 7 July + 3 months + 3 weeks + 3 days = 31 October. Text fix: stem 'concieved' -> 'conceived'.",
+   "number": 30,
+   "options": {
+    "A": "7th October, 2012",
+    "B": "10th October, 2012",
+    "C": "31st October, 2012",
+    "D": "27th April, 2013"
+   },
+   "solution": "A sow's gestation is 114 days (3 months, 3 weeks, 3 days); 7 July 2012 + 3 months + 3 weeks + 3 days = 31 October 2012.",
+   "stem": "A sow was served on the 7th July, 2012 and it conceived on the same day. What was the expected farrowing date of the sow?"
+  },
+  {
+   "correct": "A",
+   "id": "waec-anh-2018-031",
+   "number": 31,
+   "options": {
+    "A": "Isolate sick animals",
+    "B": "vaccinate sick animals",
+    "C": "introduce sick animals",
+    "D": "quarantine sick animals"
+   },
+   "solution": "Isolating sick animals controls the spread of diseases on a farm.",
+   "stem": "To control the spread of diseases on a farm, the farmer needs to"
+  },
+  {
+   "correct": "B",
+   "id": "waec-anh-2018-032",
+   "note": "Key kept B (I and III only): Myschool, Green Bridge, the Hausa WAEC dataset and Skolra's substance answer all agree. prep50's C (II and III only) is wrong \u2014 feeding is routine and slaughtering is a terminal activity, not a routine practice; WAEC's Paper 3 2018 marking scheme lists feeding among the management practices carried out during rearing.",
+   "number": 32,
+   "options": {
+    "A": "I and II only",
+    "B": "I and III only",
+    "C": "II and III only",
+    "D": "I, II, and III"
+   },
+   "solution": "Feeding and vaccination are routine management practices; slaughtering is a terminal activity, not a routine one.",
+   "stem": "Which of the following activities are routine management practices in animal husbandry? I Feeding II . Slaughtering III . Vaccination"
+  },
+  {
+   "correct": "A",
+   "diagramNote": "Diagram: the digestive system of a fowl; label I is the crop, label II the proventriculus, label III the gizzard and label IV the small intestine. Use it to answer questions 33, 34 and 35. Figure saved locally.",
+   "hasDiagram": true,
+   "id": "waec-anh-2018-033",
+   "image": "/images/waec/animal-husbandry/2018/waec-2018-anh-obj-33.png",
+   "number": 33,
+   "options": {
+    "A": "I",
+    "B": "II",
+    "C": "III",
+    "D": "IV"
+   },
+   "solution": "The crop (I) is the pouch that temporarily stores food in the fowl.",
+   "stem": "The part which functions as temporary storage for food is labeled as"
+  },
+  {
+   "correct": "B",
+   "diagramNote": "Diagram: the digestive system of a fowl; label I is the crop, label II the proventriculus, label III the gizzard and label IV the small intestine. Use it to answer questions 33, 34 and 35. Figure saved locally.",
+   "hasDiagram": true,
+   "id": "waec-anh-2018-034",
+   "image": "/images/waec/animal-husbandry/2018/waec-2018-anh-obj-34.png",
+   "number": 34,
+   "options": {
+    "A": "ingesting food",
+    "B": "grinding food particles",
+    "C": "storing food materials",
+    "D": "absorbing food nutrients"
+   },
+   "solution": "The gizzard (III) grinds food particles.",
+   "stem": "The part labeled III is used for"
+  },
+  {
+   "correct": "C",
+   "diagramNote": "Diagram: the digestive system of a fowl; label I is the crop, label II the proventriculus, label III the gizzard and label IV the small intestine. Use it to answer questions 33, 34 and 35. Figure saved locally.",
+   "hasDiagram": true,
+   "id": "waec-anh-2018-035",
+   "image": "/images/waec/animal-husbandry/2018/waec-2018-anh-obj-35.png",
+   "note": "Key fixed A->C: the figure shows I = crop (temporary storage only, no enzyme secretion), II = proventriculus (secretes hydrochloric acid and pepsin), III = gizzard (grinding only) and IV = small intestine (secretes intestinal juice and enzymes). prep50's key is C. Myschool, Green Bridge and the Hausa WAEC dataset say A (I and II only) \u2014 the shared circulating key, one vote, wrong: the crop secretes no digestive enzymes. See the adoption report.",
+   "number": 35,
+   "options": {
+    "A": "I and II only",
+    "B": "II and III only",
+    "C": "II and IV only",
+    "D": "I, II and IV only"
+   },
+   "solution": "Digestive enzymes are secreted in the proventriculus (II) and the small intestine (IV); the crop only stores food and the gizzard only grinds it.",
+   "stem": "Digestive enzymes are secreted in the parts labeled"
+  },
+  {
+   "correct": "A",
+   "id": "waec-anh-2018-036",
+   "number": 36,
+   "options": {
+    "A": "catheter",
+    "B": "ejaculator",
+    "C": "insemination machine",
+    "D": "speculum"
+   },
+   "solution": "The catheter is the tube used to introduce semen into the vagina during artificial insemination.",
+   "stem": "During artificial insemination, the large rubber tube used in introducing semen into the vagina of the female is called"
+  },
+  {
+   "correct": "D",
+   "id": "waec-anh-2018-037",
+   "note": "Text fix: option A 'rectum an cloaca' -> 'rectum and cloaca'. Key kept D (cloaca and rectum), corroborated by Skolra (cloaca and anus) and prep50.",
+   "number": 37,
+   "options": {
+    "A": "rectum and cloaca",
+    "B": "caeca and cloaca",
+    "C": "colon and rectum",
+    "D": "cloaca and rectum"
+   },
+   "solution": "The alimentary canal of the fowl ends in the cloaca and that of the pig in the rectum.",
+   "stem": "The alimentary canals of fowl and pig end respectively as"
+  },
+  {
+   "correct": "D",
+   "id": "waec-anh-2018-038",
+   "number": 38,
+   "options": {
+    "A": "anthrax",
+    "B": "brucellosis",
+    "C": "erysipelas",
+    "D": "ketosis"
+   },
+   "solution": "Ketosis is a metabolic disorder that results from malnutrition (negative energy balance).",
+   "stem": "Malnutrition in animals could result in"
+  },
+  {
+   "correct": "D",
+   "id": "waec-anh-2018-039",
+   "number": 39,
+   "options": {
+    "A": "conception",
+    "B": "ill-health",
+    "C": "ovulation",
+    "D": "parturition"
+   },
+   "solution": "Nesting is a sign that the doe is approaching parturition (kindling).",
+   "stem": "In rabbit production, nesting is a sign that the animal is approaching"
+  },
+  {
+   "correct": "D",
+   "id": "waec-anh-2018-040",
+   "number": 40,
+   "options": {
+    "A": "consumer",
+    "B": "producer",
+    "C": "retailer",
+    "D": "wholesaler"
+   },
+   "solution": "The wholesaler sells animal products in large quantities.",
+   "stem": "Which of the following agents usually sells animal products in large quantity"
+  }
+ ],
+ "source": "myschool.ng/classroom/animal-husbandry?exam_type=waec&exam_year=2018 (Myschool Q49803-Q59730) - verified and adopted 2026-12-11 against skolra.ng/waec-past-questions/animal-husbandry/2018, studilink.site/w-animal-husbandry-18, supergb.com (Green Bridge) WAEC SSCE Animal Husbandry 2018 Objective, explanation.prep50.ng/subjects/animal-husbandry/585-livestock-production, huggingface.co/datasets/honourjesus/hausa-pq-speech-validated, solvedpasco.com/wassce-animal-husbandry-2018-paper-1/ (different sitting, not merged), the WAEC chief examiner's reports for Animal Husbandry Paper 2 and Paper 3 May-June 2018 (waeconline.org.ng), and subject-knowledge checks",
+ "subject": "Animal Husbandry",
+ "subjectSlug": "animal-husbandry",
+ "totalQuestions": 40,
+ "type": "objective",
+ "year": 2018
+}

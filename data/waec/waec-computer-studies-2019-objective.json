@@ -1,0 +1,748 @@
+{
+ "collected": "2026-12-11",
+ "collectedBy": "Myschool cross-check copy + qandahelp.com + prep50.ng (no accounts, free)",
+ "collectedSoFar": 50,
+ "diet": "single-paper-per-year (one paper per year; May/June and GCE not split)",
+ "note": "Full 50/50 questions collected — no shortfall, no flags, 50 served. Base transcription is the Myschool cross-check copy (50 questions, Myschool Q341-Q390), verified stem-by-stem, option-by-option and key-by-key against qandahelp (50 questions, full options and marked keys). NO second-set divergence: qandahelp carries the same 50 stems in the same order (unlike 2023, where the sources agreed on only 35/50) — no Myschool-only block exists to treat as a second sitting. 9japastquestions has NO 2019 Computer Studies paper (404; its listing shows 2021/2024/2025 only), poscholars has NO 2019 paper (404), studilink has NO 2019 page (404). All 50 questions have 4 options (A-D); the real paper as printed carries four options per question (the 2023 booklet itself says \"Each question is followed by four options lettered A to D\"). Key changes from Myschool: Q9 B->C (laser printer), Q10 A->C (NAND), Q11 A->C (notebook SO DIMM), Q12 A->C (smallest module), Q18 C->B (platforms), Q31 A->C (free software), Q36 A->B (comment), Q46 A->C (piracy, per the WAEC syllabus), Q50 A->B (reset disk once only). Q13 key D kept against qandahelp's C (DIMM is the largest module). Figures: 3 downloaded and verified by viewing (Table 1, Figure 1 bus topology, Figure 2 MAN) — qandahelp clean redraws, verified against the Myschool booklet scans, which all agree; the Table 1 figure is wired to Q11, Q12 and Q13, the three questions that use it.",
+ "optionsObserved": 4,
+ "paper": "WAEC Computer Studies 2019 Objective",
+ "purpose": "bank",
+ "qualityFlags": {
+  "diagramsNotDownloaded": [],
+  "diagramsSaved": [
+   "waec-2019-csc-obj-11.jpg",
+   "waec-2019-csc-obj-28.jpg",
+   "waec-2019-csc-obj-30.jpg"
+  ],
+  "duplicates": [],
+  "excludedNonObjective": "Theory questions not collected — objective paper only. The separate 2019 Theory paper (Paper 2) and Practical paper (Paper 3) were not collected. (Myschool's cross-check file separately excludes 8 theory/practical questions, Myschool Q391-Q398; the 2019 Paper 2 questions are on the official WAEC e-learning site, waeconline.org.ng.)",
+  "fixed": [
+   "waec-csc-2019-001",
+   "waec-csc-2019-002",
+   "waec-csc-2019-003",
+   "waec-csc-2019-004",
+   "waec-csc-2019-006",
+   "waec-csc-2019-007",
+   "waec-csc-2019-009",
+   "waec-csc-2019-010",
+   "waec-csc-2019-011",
+   "waec-csc-2019-012",
+   "waec-csc-2019-013",
+   "waec-csc-2019-015",
+   "waec-csc-2019-016",
+   "waec-csc-2019-017",
+   "waec-csc-2019-018",
+   "waec-csc-2019-021",
+   "waec-csc-2019-022",
+   "waec-csc-2019-026",
+   "waec-csc-2019-028",
+   "waec-csc-2019-030",
+   "waec-csc-2019-031",
+   "waec-csc-2019-033",
+   "waec-csc-2019-035",
+   "waec-csc-2019-036",
+   "waec-csc-2019-037",
+   "waec-csc-2019-038",
+   "waec-csc-2019-041",
+   "waec-csc-2019-042",
+   "waec-csc-2019-043",
+   "waec-csc-2019-045",
+   "waec-csc-2019-046",
+   "waec-csc-2019-047",
+   "waec-csc-2019-050"
+  ],
+  "flagged": [],
+  "notes": [
+   "Q13: key D kept against qandahelp's C (DIMM 168-pin is the largest module; qandahelp's C contradicts its own Q11/Q12 answers).",
+   "Q46: key C adopted on the WAEC syllabus + 2016 Paper 2 chief examiner evidence; prep50.ng marks A (its AI explanation argues carelessness is not a \"direct\" source) — recorded as a dissent, not a flag.",
+   "Q27: option B kept as Myschool's \"fibre cable.\" (ExamPadi's free sample agrees) against qandahelp's \"fibre optics.\"; key unaffected.",
+   "Q33: option B \"headings formatting.\" is qandahelp's reading of a garbled distractor; key (D) unaffected.",
+   "Q36: option C kept as Myschool's (\"for the text\") — qandahelp's \"or text\" is an OCR slip; key unaffected.",
+   "Table 1 figure is wired to Q11, Q12 and Q13 (all three use it); the table values are also kept inline in the Q11 stem, as in the 2020 paper.",
+   "Figures are qandahelp clean redraws (faint 'qandahelp.com' watermark baked in), verified faithful against the Myschool booklet scans; Myschool's scans are 400x204 / 348x218 / 235x200 px, so the redraws are the legible copies."
+  ]
+ },
+ "questions": [
+  {
+   "correct": "B",
+   "id": "waec-csc-2019-001",
+   "number": 1,
+   "options": {
+    "A": "software.",
+    "B": "liveware.",
+    "C": "hardware.",
+    "D": "firmware."
+   },
+   "solution": "The people who operate and manage computers are called liveware.",
+   "stem": "The personnel who deals with the computer and its management is called?"
+  },
+  {
+   "correct": "D",
+   "id": "waec-csc-2019-002",
+   "number": 2,
+   "options": {
+    "A": "alphabetic data.",
+    "B": "audio data.",
+    "C": "biometric data.",
+    "D": "graphic data."
+   },
+   "solution": "A map is a drawing, so it is graphic data.",
+   "stem": "The map of Nigeria is an example of ?"
+  },
+  {
+   "correct": "A",
+   "id": "waec-csc-2019-003",
+   "number": 3,
+   "options": {
+    "A": "00010011.",
+    "B": "00101100.",
+    "C": "00010110.",
+    "D": "00100100."
+   },
+   "solution": "Hex 13 is 1x16 + 3 = 19 in decimal, and 19 is 10011 in binary, written 00010011.",
+   "stem": "The hexadecimal number 13, expressed as a binary number is?",
+   "note": "FIXED 2026-12-11: stem 'expressed as a binary here is?' -> 'expressed as a binary number is?' (qandahelp); option C '0010110.' (7 digits) -> '00010110.' (qandahelp, proper 8-bit form). Key (A) agreed by both sources; hex 13 = 19 = 10011."
+  },
+  {
+   "correct": "C",
+   "id": "waec-csc-2019-004",
+   "number": 4,
+   "options": {
+    "A": "I, II and III only",
+    "B": "I, II and IV only",
+    "C": "I, III and IV only",
+    "D": "II, III and IV only"
+   },
+   "solution": "A computer is built from electronic components and stores data and programs with input and output; it cannot regenerate itself, so I, III and IV are true.",
+   "stem": "Which of the following statements are true about computer? I. It is constructed from electronic components. II. It has self regeneration capability. III. It has facility for storage of data and programs. IV. It has provision for input and output of data.",
+   "note": "FIXED 2026-12-11: stem and option numerals normalised from qandahelp (Myschool prints 'll'/'llI' for II/III and drops 'only' from option C; qandahelp's I-II-III-IV list is in its intro). Key (C) agreed by both sources."
+  },
+  {
+   "correct": "A",
+   "id": "waec-csc-2019-005",
+   "number": 5,
+   "options": {
+    "A": "cost and portability.",
+    "B": "data representation and purpose.",
+    "C": "size and speed.",
+    "D": "speed and storage."
+   },
+   "solution": "Computers are classified by size, speed, purpose, data representation and storage; cost and portability is not a classification criterion.",
+   "stem": "Computers are classified using the following criteria except?"
+  },
+  {
+   "correct": "B",
+   "id": "waec-csc-2019-006",
+   "number": 6,
+   "options": {
+    "A": "1–2 decimal places.",
+    "B": "3–4 decimal places.",
+    "C": "5 decimal places.",
+    "D": "6 decimal places."
+   },
+   "solution": "A slide rule is accurate to about 3-4 decimal places.",
+   "stem": "The Slide Rule is accurate to?"
+  },
+  {
+   "correct": "B",
+   "id": "waec-csc-2019-007",
+   "number": 7,
+   "options": {
+    "A": "faster and larger.",
+    "B": "faster and smaller.",
+    "C": "larger and stronger.",
+    "D": "less reliable."
+   },
+   "solution": "Modern computers use tiny integrated circuits, so they are faster and smaller than the earlier valve-based machines.",
+   "stem": "Modern computers compared to earlier computers are?"
+  },
+  {
+   "correct": "A",
+   "id": "waec-csc-2019-008",
+   "number": 8,
+   "options": {
+    "A": "Optical Character Reader.",
+    "B": "Optical Code Reader.",
+    "C": "Optical Display Reader.",
+    "D": "Optical Mark Reader."
+   },
+   "solution": "An Optical Character Reader converts printed or handwritten images into text.",
+   "stem": "An input device that converts an image into text is known as?"
+  },
+  {
+   "correct": "C",
+   "id": "waec-csc-2019-009",
+   "number": 9,
+   "options": {
+    "A": "Dot Matrix Printer.",
+    "B": "Ink Jet Printer.",
+    "C": "Laser Jet Printer.",
+    "D": "Thermal Printer."
+   },
+   "solution": "A laser printer uses the same electrophotographic (xerographic) process as a photocopier.",
+   "stem": "The type of printer which works on the same principle as a photocopier is?",
+   "note": "FIXED 2026-12-11: answer changed B -> C. Myschool marks B (Ink Jet); a laser printer uses the same electrophotographic process as a photocopier. qandahelp marks C. Option B typo 'Ink. Jet Printer.' -> 'Ink Jet Printer.' and option C 'Laser jet Printer.' -> 'Laser Jet Printer.' (qandahelp)."
+  },
+  {
+   "correct": "C",
+   "id": "waec-csc-2019-010",
+   "number": 10,
+   "options": {
+    "A": "all inputs are 0.",
+    "B": "all inputs are 1.",
+    "C": "any of the input is 0.",
+    "D": "any of the input is 1."
+   },
+   "solution": "A NAND gate gives 0 only when all inputs are 1, so its output is 1 whenever any input is 0.",
+   "stem": "The output of a NAND gate is 1 when?",
+   "note": "FIXED 2026-12-11: answer changed A -> C. Myschool marks A (all inputs are 0), which is only a subset of the cases where a NAND output is 1; the output is 1 whenever any input is 0. qandahelp marks C."
+  },
+  {
+   "correct": "C",
+   "id": "waec-csc-2019-011",
+   "number": 11,
+   "options": {
+    "A": "P",
+    "B": "Q",
+    "C": "R",
+    "D": "S"
+   },
+   "solution": "Notebook computers use the small SO DIMM module, R.",
+   "stem": "A company known as CIBITO has the following memory modules in four of its computers as shown in Table 1. Use the information in Table 1 to answer questions 11 to 13. Table 1 Memory Module Memory Type Number of Pins P SIMM 30 Q SIMM 72 R SODIMM 72 S DIMM 168 Which of the memory modules is appropriate for a notebook computer?",
+   "image": "/images/waec/computer-studies/2019/waec-2019-csc-obj-11.jpg",
+   "note": "FIXED 2026-12-11: answer changed A -> C. Myschool marks A (P, a 30-pin SIMM); notebook computers use the small SO DIMM module, R. qandahelp marks C. Stem rebuilt from qandahelp's intro with the Table 1 values kept inline (as in the 2020 paper) and the figure wired."
+  },
+  {
+   "correct": "C",
+   "id": "waec-csc-2019-012",
+   "number": 12,
+   "options": {
+    "A": "P.",
+    "B": "Q.",
+    "C": "R.",
+    "D": "S."
+   },
+   "solution": "The SO DIMM (R) is the smallest module in the table, smaller than either SIMM or the DIMM.",
+   "stem": "Use Table 1 to answer this question. The memory module with the smallest physical size is?",
+   "image": "/images/waec/computer-studies/2019/waec-2019-csc-obj-11.jpg",
+   "note": "FIXED 2026-12-11: answer changed A -> C. Myschool marks A (P, 30-pin SIMM); the SO DIMM (R) is physically the smallest module in the table (a 72-pin SO DIMM is about 60 mm long, shorter than a 30-pin SIMM). qandahelp marks C. The Table 1 figure is wired here (it is the same figure as Q11/Q13)."
+  },
+  {
+   "correct": "D",
+   "id": "waec-csc-2019-013",
+   "number": 13,
+   "options": {
+    "A": "P",
+    "B": "Q",
+    "C": "R",
+    "D": "S"
+   },
+   "solution": "The DIMM (S, 168 pins) is the largest module in the table.",
+   "stem": "Use Table 1 to answer this question. Identify the memory module with the largest physical size?",
+   "image": "/images/waec/computer-studies/2019/waec-2019-csc-obj-11.jpg",
+   "note": "FIXED 2026-12-11: key D KEPT against qandahelp's C. Myschool marks D (S, 168-pin DIMM), the largest module in the table; qandahelp marks C (R, SO DIMM), which contradicts its own Q11/Q12 answers — the SO DIMM is the smallest, not the largest. The Table 1 figure is wired here."
+  },
+  {
+   "correct": "D",
+   "id": "waec-csc-2019-014",
+   "number": 14,
+   "options": {
+    "A": "both input devices.",
+    "B": "both output devices.",
+    "C": "input and output devices respectively.",
+    "D": "input and storage devices respectively."
+   },
+   "solution": "A scanner takes data in and a floppy disk stores data, so they are input and storage devices respectively.",
+   "stem": "The scanner and the floppy disk are?"
+  },
+  {
+   "correct": "B",
+   "id": "waec-csc-2019-015",
+   "number": 15,
+   "options": {
+    "A": "operating system.",
+    "B": "application software.",
+    "C": "system software.",
+    "D": "utility software."
+   },
+   "solution": "Programs written to solve a specific user task are application software.",
+   "stem": "The set of instructions written by computer experts to solve specific task of the user is called?"
+  },
+  {
+   "correct": "C",
+   "id": "waec-csc-2019-016",
+   "number": 16,
+   "options": {
+    "A": "general-purpose software.",
+    "B": "utility software.",
+    "C": "operating system.",
+    "D": "specific software."
+   },
+   "solution": "The software that allows the computer itself to operate is the operating system.",
+   "stem": "A Collection of software that allows the computer to operate is called?"
+  },
+  {
+   "correct": "D",
+   "id": "waec-csc-2019-017",
+   "number": 17,
+   "options": {
+    "A": "application software.",
+    "B": "management system.",
+    "C": "software package.",
+    "D": "system software."
+   },
+   "solution": "The suite that controls and manages the basic operation of a computer is system software.",
+   "stem": "A suite of software that controls and manages the basic operation of a computer is?"
+  },
+  {
+   "correct": "B",
+   "id": "waec-csc-2019-018",
+   "number": 18,
+   "options": {
+    "A": "input devices.",
+    "B": "platforms.",
+    "C": "programs.",
+    "D": "storage devices."
+   },
+   "solution": "Windows PC and Apple Macintosh are different computing platforms.",
+   "stem": "The Windows PC and the Apple Macintosh are examples of two different?",
+   "note": "FIXED 2026-12-11: answer changed C -> B. Myschool marks C (programs); Windows PC and Apple Macintosh are two different platforms. qandahelp marks B."
+  },
+  {
+   "correct": "A",
+   "id": "waec-csc-2019-019",
+   "number": 19,
+   "options": {
+    "A": "binary.",
+    "B": "decimal.",
+    "C": "hexadecimal.",
+    "D": "octal."
+   },
+   "solution": "Machine language instructions are written in binary, 0s and 1s.",
+   "stem": "Machine Language instructions are expressed in?"
+  },
+  {
+   "correct": "D",
+   "id": "waec-csc-2019-020",
+   "number": 20,
+   "options": {
+    "A": "terminal symbol.",
+    "B": "process symbol.",
+    "C": "input/output symbol.",
+    "D": "close symbol."
+   },
+   "solution": "Terminal, process and input/output symbols are standard flowchart symbols; there is no close symbol.",
+   "stem": "The following symbols are used in flowcharting except the?"
+  },
+  {
+   "correct": "B",
+   "id": "waec-csc-2019-021",
+   "number": 21,
+   "options": {
+    "A": "assembler, compiler and editor.",
+    "B": "assembler, compiler and interpreter.",
+    "C": "compiler, debugger and editor.",
+    "D": "debugger, assembler and interpreter."
+   },
+   "solution": "The three language translators are the assembler, compiler and interpreter.",
+   "stem": "Three major types of language translators are?"
+  },
+  {
+   "correct": "B",
+   "id": "waec-csc-2019-022",
+   "number": 22,
+   "options": {
+    "A": "2 * m * 2 + 3 * n - 9",
+    "B": "2 * m ^ 2 + 3 * n - 9",
+    "C": "2 * 2 * m + 3 * n - 9",
+    "D": "2 * m * m * n + 3 - 9"
+   },
+   "solution": "BASIC uses * for multiply and ^ for power, so the expression is 2 * m ^ 2 + 3 * n - 9.",
+   "stem": "Translate 2m² + 3n - 9 as a BASIC arithmetic expression.",
+   "note": "FIXED 2026-12-11: stem leading '.' dropped (Myschool transcription artefact); option spacing normalised from qandahelp ('2 * m ^ 2 + 3 * n - 9'). Key (B) agreed by both sources."
+  },
+  {
+   "correct": "D",
+   "id": "waec-csc-2019-023",
+   "number": 23,
+   "options": {
+    "A": "key punch operator of the computer.",
+    "B": "person who compiles source programs.",
+    "C": "person who writes the computer programming codes.",
+    "D": "program which translates source program into object program."
+   },
+   "solution": "A compiler translates a source program into an object program.",
+   "stem": "The term compiler in computer programming refers to a?"
+  },
+  {
+   "correct": "D",
+   "id": "waec-csc-2019-024",
+   "number": 24,
+   "options": {
+    "A": "a transfer of control.",
+    "B": "used to redirect a statement.",
+    "C": "used to eliminate the need for prompting each INPUT statement.",
+    "D": "a conditional branch statement."
+   },
+   "solution": "IF...THEN transfers control only when its condition is true, so it is a conditional branch statement.",
+   "stem": "The IF...THEN statement in BASIC programming is?"
+  },
+  {
+   "correct": "A",
+   "id": "waec-csc-2019-025",
+   "number": 25,
+   "options": {
+    "A": "handling of any change(s) without having to rewrite the entire program.",
+    "B": "the length of processing time and memory to process the instruction.",
+    "C": "the program has to be broken down into a number of sub-tasks.",
+    "D": "the program should work for two similar tasks in the same domain."
+   },
+   "solution": "A flexible program can be changed without rewriting the whole program.",
+   "stem": "Flexibility of a good program means?"
+  },
+  {
+   "correct": "C",
+   "id": "waec-csc-2019-026",
+   "number": 26,
+   "options": {
+    "A": "sound.",
+    "B": "electricity.",
+    "C": "light.",
+    "D": "microwave."
+   },
+   "solution": "Fibre optic cable carries signals as pulses of light.",
+   "stem": "Fibre Optic cable transmits signal in the form of?",
+   "note": "FIXED 2026-12-11: stem typo 'fom' -> 'form' (qandahelp); option C 'Light.' -> 'light.' (qandahelp). Key (C) agreed by both sources."
+  },
+  {
+   "correct": "C",
+   "id": "waec-csc-2019-027",
+   "number": 27,
+   "options": {
+    "A": "coaxial cable.",
+    "B": "fibre cable.",
+    "C": "trunking pipe.",
+    "D": "twisted pair cable."
+   },
+   "solution": "Coaxial, fibre and twisted-pair cables are transmission media; a trunking pipe is only a conduit that holds cables.",
+   "stem": "Data transfer can be initiated through the following media except?",
+   "note": "FIXED 2026-12-11: option B kept as Myschool's 'fibre cable.' (ExamPadi's free sample agrees) against qandahelp's 'fibre optics.'. Key (C) agreed by both sources; a trunking pipe is a conduit, not a transmission medium."
+  },
+  {
+   "correct": "A",
+   "id": "waec-csc-2019-028",
+   "number": 28,
+   "options": {
+    "A": "bus topology.",
+    "B": "mesh topology.",
+    "C": "ring topology.",
+    "D": "star topology."
+   },
+   "solution": "Figure 1 shows nodes hanging off a single shared line, which is a bus topology.",
+   "stem": "The topology represented in Figure 1 is?",
+   "image": "/images/waec/computer-studies/2019/waec-2019-csc-obj-28.jpg",
+   "note": "FIXED 2026-12-11: stem 'figure 1' -> 'Figure 1'. Key (A) agreed by both sources and confirmed by the downloaded Figure 1 (bus with nodes A-D)."
+  },
+  {
+   "correct": "A",
+   "id": "waec-csc-2019-029",
+   "number": 29,
+   "options": {
+    "A": "Attachment.",
+    "B": "Draft.",
+    "C": "Reply.",
+    "D": "Chat."
+   },
+   "solution": "A document sent by email is added as an attachment.",
+   "stem": "To send a created MS PowerPoint document using email to a user, the document can be added as?"
+  },
+  {
+   "correct": "B",
+   "id": "waec-csc-2019-030",
+   "number": 30,
+   "options": {
+    "A": "Local Area Network",
+    "B": "Metropolitan Area Network",
+    "C": "Personal Area Network",
+    "D": "Wide Area Network"
+   },
+   "solution": "Figure 2 joins several LANs across a city, which is a Metropolitan Area Network.",
+   "stem": "What type of network is represented in Figure 2?",
+   "image": "/images/waec/computer-studies/2019/waec-2019-csc-obj-30.jpg"
+  },
+  {
+   "correct": "C",
+   "id": "waec-csc-2019-031",
+   "number": 31,
+   "options": {
+    "A": "free and contains unlimited components.",
+    "B": "licensed and available always.",
+    "C": "licensed and can be copied by anyone.",
+    "D": "superior in quality but not robust."
+   },
+   "solution": "Free software is licensed software that anyone may copy, share and modify.",
+   "stem": "The major advantage of free software is that it is?",
+   "note": "FIXED 2026-12-11: answer changed A -> C. Myschool marks A ('free and contains unlimited components'); free software is licensed software that anyone may copy, share and modify — qandahelp marks C and prep50.ng's WAEC 2019 explanation for this same question says the same ('licensing, which allows users to run, modify, and distribute... anyone can copy and share')."
+  },
+  {
+   "correct": "A",
+   "id": "waec-csc-2019-032",
+   "number": 32,
+   "options": {
+    "A": "active cell.",
+    "B": "current cell.",
+    "C": "default cell.",
+    "D": "passive cell."
+   },
+   "solution": "The cell holding the pointer or cursor in a worksheet is the active cell.",
+   "stem": "In MS Excel, the cell that contains the pointer or cursor is called?"
+  },
+  {
+   "correct": "D",
+   "id": "waec-csc-2019-033",
+   "number": 33,
+   "options": {
+    "A": "arrangement of columns.",
+    "B": "headings formatting.",
+    "C": "arrangement of rows.",
+    "D": "speed of processing."
+   },
+   "solution": "Paper and electronic spreadsheets both arrange rows and columns, but the electronic one processes far faster.",
+   "stem": "One major difference between paper spreadsheet and electronic spreadsheet is?",
+   "note": "FIXED 2026-12-11: options A/B/C/D from qandahelp ('arrangement of columns.', 'headings formatting.', 'arrangement of rows.', 'speed of processing.'); Myschool's A ('a management of columns.') is ungrammatical and its C carries a stray '. .'. Key (D) agreed by both sources."
+  },
+  {
+   "correct": "A",
+   "id": "waec-csc-2019-034",
+   "number": 34,
+   "options": {
+    "A": "freeze panes command on the windows menu.",
+    "B": "hold titles command on the edit menu.",
+    "C": "split command on the windows menu.",
+    "D": "show grid command on the windows menu."
+   },
+   "solution": "Freeze Panes on the Window menu holds row and column titles in place while scrolling.",
+   "stem": "To hold row and column titles in places so that they do not scroll when the user scrolls a worksheet, click the?"
+  },
+  {
+   "correct": "A",
+   "id": "waec-csc-2019-035",
+   "number": 35,
+   "options": {
+    "A": ".wav files and .mid files.",
+    "B": ".wav files and .gif files.",
+    "C": ".wav files and .jpg files.",
+    "D": ".jpg files and .gif files."
+   },
+   "solution": "PowerPoint can add .wav and .mid sound files to a presentation.",
+   "stem": "In Microsoft PowerPoint, two kinds of sound effect files that can be added to a presentation are?"
+  },
+  {
+   "correct": "B",
+   "id": "waec-csc-2019-036",
+   "number": 36,
+   "options": {
+    "A": "an error in the cell.",
+    "B": "a comment associated with the cell.",
+    "C": "that the font colour for the text in the cell is red.",
+    "D": "that a formula cannot be entered into the cell."
+   },
+   "solution": "A red triangle in the top-right corner of a cell marks a comment attached to that cell.",
+   "stem": "A cell with a red triangle in the top-right corner in a spreadsheet application signifies?",
+   "note": "FIXED 2026-12-11: answer changed A -> B. Myschool marks A (an error in the cell); a red triangle in a cell's top-right corner marks a comment attached to the cell. qandahelp marks B. Stem typo 'comer' -> 'corner' (qandahelp). Option C kept as Myschool's ('that the font colour for the text in the cell is red.') — qandahelp's 'or text' is an OCR slip."
+  },
+  {
+   "correct": "C",
+   "id": "waec-csc-2019-037",
+   "number": 37,
+   "options": {
+    "A": "database and painting.",
+    "B": "drawing and painting.",
+    "C": "budgeting and inventory.",
+    "D": "word processing and drawing."
+   },
+   "solution": "Spreadsheets are used for budgeting, inventory and other calculations with rows and columns.",
+   "stem": "Spreadsheet packages can be used for? ."
+  },
+  {
+   "correct": "D",
+   "id": "waec-csc-2019-038",
+   "number": 38,
+   "options": {
+    "A": "The Word document cannot be edited.",
+    "B": "must contain a hyperlink.",
+    "C": "contains a copy of the actual data.",
+    "D": "contains a reference to the original source application."
+   },
+   "solution": "A linked Word document holds a reference to the Excel source, not a copy of the data.",
+   "stem": "Which of the following is true when data maintained in MS Excel workbook is linked to a word document?",
+   "note": "FIXED 2026-12-11: stem trailing 'The word document' dropped (option-A label bleed in Myschool); option A from qandahelp ('The Word document cannot be edited.'). Key (D) agreed by both sources."
+  },
+  {
+   "correct": "A",
+   "id": "waec-csc-2019-039",
+   "number": 39,
+   "options": {
+    "A": "clipboard.",
+    "B": "driver.",
+    "C": "prompt.",
+    "D": "terminal."
+   },
+   "solution": "Data copied from an application is held in the clipboard until it is pasted.",
+   "stem": "Data that is copied from an application is stored in the?"
+  },
+  {
+   "correct": "C",
+   "id": "waec-csc-2019-040",
+   "number": 40,
+   "options": {
+    "A": "utilization.",
+    "B": "protection.",
+    "C": "fragmentation.",
+    "D": "backing up."
+   },
+   "solution": "Scattered unusable gaps left after repeated saving and deleting are fragmentation.",
+   "stem": "After several 'save' and 'delete' operations, there remain many scattered areas of data too small to be used productively. This describes?"
+  },
+  {
+   "correct": "B",
+   "id": "waec-csc-2019-041",
+   "number": 41,
+   "options": {
+    "A": "A, B and C.",
+    "B": "C, D and E.",
+    "C": "B, C and D.",
+    "D": "F, G and H."
+   },
+   "solution": "DOS reserves A and B for floppy drives, so three hard drives are labelled C, D and E.",
+   "stem": "The disk operating system will label three hard drives as?"
+  },
+  {
+   "correct": "A",
+   "id": "waec-csc-2019-042",
+   "number": 42,
+   "options": {
+    "A": "I and II only",
+    "B": "I and III only",
+    "C": "II and IV only",
+    "D": "III and IV only"
+   },
+   "solution": "Booting runs the Power On Self Test and then loads the operating system.",
+   "stem": "Which of the options labelled I to IV give the two stages involved in booting? I. Power On Self Test II. Loading of Operating System III. Loading of email IV. Power On Safe Mode",
+   "note": "FIXED 2026-12-11: stem and option numerals normalised from qandahelp (Myschool prints 'll'/'lll' for II/III and drops 'only' from option D; qandahelp's I-II-III-IV list is in its intro). Key (A) agreed by both sources."
+  },
+  {
+   "correct": "C",
+   "id": "waec-csc-2019-043",
+   "number": 43,
+   "options": {
+    "A": "a decimal digit.",
+    "B": "an octal digit.",
+    "C": "a binary digit.",
+    "D": "a hexadecimal digit."
+   },
+   "solution": "A bit is a single binary digit, 0 or 1.",
+   "stem": "A bit as used in computing in digital communication is?"
+  },
+  {
+   "correct": "D",
+   "id": "waec-csc-2019-044",
+   "number": 44,
+   "options": {
+    "A": "1001₂",
+    "B": "1011₂",
+    "C": "1110₂",
+    "D": "1111₂"
+   },
+   "solution": "101 in binary is 5 and 11 is 3, so 5 x 3 = 15, which is 1111 in binary.",
+   "stem": "Multiply 101₂ by 11₂"
+  },
+  {
+   "correct": "C",
+   "id": "waec-csc-2019-045",
+   "number": 45,
+   "options": {
+    "A": "01100101.",
+    "B": "01010110.",
+    "C": "00100101.",
+    "D": "01010010."
+   },
+   "solution": "In BCD each decimal digit is four bits, so 25 is 0010 0101.",
+   "stem": "In BCD encoding system, 25₁₀ will be represented as?",
+   "note": "FIXED 2026-12-11: stem '25,' -> '25₁₀' (qandahelp); option D '0101001.' (7 digits) -> '01010010.' (qandahelp). Key (C) agreed by both sources; BCD 25 = 0010 0101."
+  },
+  {
+   "correct": "C",
+   "id": "waec-csc-2019-046",
+   "number": 46,
+   "options": {
+    "A": "carelessness.",
+    "B": "hackers' threat.",
+    "C": "piracy.",
+    "D": "viruses."
+   },
+   "solution": "The WAEC syllabus lists carelessness, hackers and viruses as sources of security breaches; piracy is a copyright offence, not a listed source of breaches.",
+   "stem": "The following actions are sources of security breaches in computing except?",
+   "note": "FIXED 2026-12-11: answer changed A -> C. Myschool marks A (carelessness) and prep50.ng's AI explanation agrees with A, but the WAEC syllabus's own 'Sources of security breaches' list names carelessness, hackers/spammers and viruses — and the 2016 Paper 2 chief examiner's expected answers list the same — while piracy is a copyright offence, not a listed source of breaches. qandahelp marks C. Stem from qandahelp ('sources of security breaches'). DISSENT recorded: prep50.ng marks A."
+  },
+  {
+   "correct": "C",
+   "id": "waec-csc-2019-047",
+   "number": 47,
+   "options": {
+    "A": "virus infection.",
+    "B": "file corruption.",
+    "C": "encrypted data.",
+    "D": "data loss."
+   },
+   "solution": "Virus infection, file corruption and data loss all follow from file insecurity; encrypted data is a protection, not an effect.",
+   "stem": "Effects of file insecurity include the following except?"
+  },
+  {
+   "correct": "B",
+   "id": "waec-csc-2019-048",
+   "number": 48,
+   "options": {
+    "A": "Direct files",
+    "B": "Indexed sequential files",
+    "C": "Random files",
+    "D": "Sequential files"
+   },
+   "solution": "Indexed sequential files can be read in key order and also reached directly by index, so both random and sequential access work.",
+   "stem": "Which of the file organization methods can be accessed both randomly and sequentially?"
+  },
+  {
+   "correct": "D",
+   "id": "waec-csc-2019-049",
+   "number": 49,
+   "options": {
+    "A": "Adware.",
+    "B": "Time Bomb.",
+    "C": "Malware.",
+    "D": "Spyware."
+   },
+   "solution": "Spyware gathers information about a person or organisation without their knowledge or consent.",
+   "stem": "A computer program that gathers information about a person or organization without their knowledge or consent is known as?"
+  },
+  {
+   "correct": "B",
+   "id": "waec-csc-2019-050",
+   "number": 50,
+   "options": {
+    "A": "every time the user changes password.",
+    "B": "once only.",
+    "C": "only when the user forgets the password.",
+    "D": "twice only."
+   },
+   "solution": "A password reset disk is created once for a local account; Microsoft states it stays valid even after the password is changed.",
+   "stem": "Password reset disk should be created?",
+   "note": "FIXED 2026-12-11: answer changed A -> B. Myschool marks A (every time the user changes password); a password reset disk is created once for a local account and stays valid after password changes — Microsoft Support ('you don't have to create a new disk when you change your password'), corroborated by Dell, NinjaOne and HelpDeskGeek. qandahelp marks B."
+  }
+ ],
+ "source": "myschool.ng/classroom/computer-studies?exam_type=waec (Myschool Q341-Q390) as the base transcription, verified and fixed 2026-12-11; cross-checked stem-by-stem, option-by-option and key-by-key against qandahelp.com/waec-ssce-internal/computer-studies/2019 (50 questions, full options + marked keys); Q31/Q46 corroborated by prep50.ng WAEC 2019 explanations; Q27 option B corroborated by ExamPadi free samples; Q46 settled by the WAEC syllabus and the 2016 Paper 2 chief examiner's expected answers; Q50 settled by Microsoft Support",
+ "subject": "Computer Studies",
+ "subjectSlug": "computer-studies",
+ "totalQuestions": 50,
+ "type": "objective",
+ "year": 2019
+}

@@ -1,0 +1,689 @@
+{
+ "collected": "2026-12-11",
+ "collectedBy": "Scribd compilation of WASSCE June 2017 Data Processing Paper 1 (no account, free); cross-checked question by question against Myschool (no account, free), ulearngo.com, skolra.ng and prep50 (explanation.prep50.ng)",
+ "collectedSoFar": 40,
+ "diet": "single-paper-per-year (one paper per year; May/June and GCE not split)",
+ "note": "FULL PAPER: 40 of 40 questions. WAEC Data Processing Paper 1 (Objective) is a 40-question paper (1 hour, 40 marks). ORDER: unlike 2018, Myschool's order for 2017 IS the paper order - the Scribd compilation headed 'WASSCE JUNE 2017 DATA PROCESSING 1 OBJECTIVE TEST' lists the same 40 stems in exactly Myschool's sequence (Myschool Q93-Q132 = Q1-Q40), and ulearngo lists the same stem set in reverse order (it mirrors Myschool). KEYS: Myschool's keys are adopted for 39 of 40; Q38 is flagged (Myschool D vs the Scribd compilation's printed key C, both defensible - see flag). The Scribd compilation's printed answer key is an unreliable expo-style key: it disagrees with Myschool on Q15, Q17, Q21, Q35, Q37, Q38 and Q39, and on Q15 (bcc = blind carbon copy), Q21 (space in a defined name), Q35 (select the relationship line and press Delete), Q37 (sequential access) and Q39 (data integrity) it is provably wrong by subject knowledge, so it was never used as a tiebreaker. OPTIONS: 4 (A-D) throughout, as printed in both sources; no 5th option invented. FIGURES: the objective section contains no diagram figure and no table (Myschool cross-check records 0 diagrams; the Scribd compilation shows no figure reference in Q1-Q40; Fig. 1 belongs to Paper 2, excluded).",
+ "optionsObserved": 4,
+ "paper": "WAEC Data Processing 2017 Objective",
+ "purpose": "bank",
+ "qualityFlags": {
+  "diagramsNotDownloaded": [],
+  "diagramsSaved": [],
+  "duplicates": [],
+  "excludedNonObjective": "Theory questions not collected - objective paper only; Myschool lists 6 theory/practical items (Myschool Q133-Q138) under 'waec 2017' which were excluded (Paper 2: computer ethics/laboratory rules, ICT impact, Mr Okafor network case, software maintenance, MS Word/PowerPoint practical, Fig. 1 database table). The Scribd compilation's Paper 2 theory questions were not collected either.",
+  "fixed": [
+   "waec-dpr-2017-004",
+   "waec-dpr-2017-006",
+   "waec-dpr-2017-007",
+   "waec-dpr-2017-008",
+   "waec-dpr-2017-012",
+   "waec-dpr-2017-014",
+   "waec-dpr-2017-016",
+   "waec-dpr-2017-017",
+   "waec-dpr-2017-018",
+   "waec-dpr-2017-019",
+   "waec-dpr-2017-020",
+   "waec-dpr-2017-021",
+   "waec-dpr-2017-022",
+   "waec-dpr-2017-025",
+   "waec-dpr-2017-027",
+   "waec-dpr-2017-028",
+   "waec-dpr-2017-030",
+   "waec-dpr-2017-031",
+   "waec-dpr-2017-032",
+   "waec-dpr-2017-035",
+   "waec-dpr-2017-036",
+   "waec-dpr-2017-038",
+   "waec-dpr-2017-039",
+   "waec-dpr-2017-040"
+  ],
+  "flagged": [
+   "waec-dpr-2017-038"
+  ],
+  "notes": [
+   "Q10: 'organization' adopted as marked by both Myschool and the Scribd compilation key; Skolra's rewritten version answers the same stem with 'sorting', which is not among the printed options, so the printed key stands.",
+   "Q17: option A 'ZENITH' as printed in Myschool, the Scribd compilation and prep50 is not a recognised operating system (possibly a misprint for Zenix); Myschool and prep50 both key D (DBMS), adopted. The Scribd compilation's printed key (A) is not used as a tiebreaker.",
+   "Q21: option D divisor differs between sources (Myschool /8, Scribd compilation /3); /3 adopted, key unaffected.",
+   "Q36: 'distorts the computer screen' adopted as marked by both keys, though a virus can affect display output; the other three options are the textbook effects.",
+   "Q38: FLAGGED, key disputed (Myschool D vs Scribd compilation printed key C); option B read as 'Fast data retrieval' (Myschool 'Postal', Scribd OCR 'Post').",
+   "Q40: D adopted as marked by both Myschool and the Scribd compilation key.",
+   "No second sitting detected: Scribd compilation, Myschool, ulearngo and Skolra all carry the same 40 stems for 2017; normalised-stem overlap against the adopted 2018 and 2019 Data Processing papers is 0. qandahelp.com/waec-ssce-internal/data-processing/2017 and 9japastquestions.com/questions/waec/data-processing/2017-objective both return 404 (checked 2026-12-11); DanTops Academy carries no Data Processing paper (standing finding)."
+  ],
+  "solutionsRewritten": [
+   "waec-dpr-2017-001",
+   "waec-dpr-2017-002",
+   "waec-dpr-2017-003",
+   "waec-dpr-2017-004",
+   "waec-dpr-2017-005",
+   "waec-dpr-2017-006",
+   "waec-dpr-2017-007",
+   "waec-dpr-2017-008",
+   "waec-dpr-2017-009",
+   "waec-dpr-2017-010",
+   "waec-dpr-2017-011",
+   "waec-dpr-2017-012",
+   "waec-dpr-2017-013",
+   "waec-dpr-2017-014",
+   "waec-dpr-2017-015",
+   "waec-dpr-2017-016",
+   "waec-dpr-2017-017",
+   "waec-dpr-2017-018",
+   "waec-dpr-2017-019",
+   "waec-dpr-2017-020",
+   "waec-dpr-2017-021",
+   "waec-dpr-2017-022",
+   "waec-dpr-2017-023",
+   "waec-dpr-2017-024",
+   "waec-dpr-2017-025",
+   "waec-dpr-2017-026",
+   "waec-dpr-2017-027",
+   "waec-dpr-2017-028",
+   "waec-dpr-2017-029",
+   "waec-dpr-2017-030",
+   "waec-dpr-2017-031",
+   "waec-dpr-2017-032",
+   "waec-dpr-2017-033",
+   "waec-dpr-2017-034",
+   "waec-dpr-2017-035",
+   "waec-dpr-2017-036",
+   "waec-dpr-2017-037",
+   "waec-dpr-2017-038",
+   "waec-dpr-2017-039",
+   "waec-dpr-2017-040"
+  ]
+ },
+ "questions": [
+  {
+   "correct": "B",
+   "id": "waec-dpr-2017-001",
+   "myschoolQ": 93,
+   "number": 1,
+   "options": {
+    "A": "vacuum tubes",
+    "B": "transistors",
+    "C": "micro-chips",
+    "D": "integrated circuit"
+   },
+   "solution": "Second-generation computers replaced vacuum tubes with transistors. Integrated circuits belong to the third generation and micro-chips/microprocessors to later generations.",
+   "stem": "One characteristic feature of the second generation computers is the presence of"
+  },
+  {
+   "correct": "C",
+   "id": "waec-dpr-2017-002",
+   "myschoolQ": 94,
+   "number": 2,
+   "options": {
+    "A": "10",
+    "B": "11",
+    "C": "100",
+    "D": "110"
+   },
+   "solution": "4 in base ten is 1×2² + 0×2¹ + 0×2⁰, which is 100 in base two.",
+   "stem": "Convert 4₁₀ to a number in base two."
+  },
+  {
+   "correct": "D",
+   "id": "waec-dpr-2017-003",
+   "myschoolQ": 95,
+   "number": 3,
+   "options": {
+    "A": "unique data",
+    "B": "raw data",
+    "C": "knowledge",
+    "D": "information"
+   },
+   "solution": "Raw data becomes information once it has been processed into a useful, meaningful form.",
+   "stem": "Data processed into its useful form is referred to as"
+  },
+  {
+   "correct": "A",
+   "id": "waec-dpr-2017-004",
+   "myschoolQ": 96,
+   "note": "FIXED 2026-12-11: option D 'Show size' (Myschool) -> 'Shoe size' (Scribd compilation).",
+   "number": 4,
+   "options": {
+    "A": "Colour",
+    "B": "Height",
+    "C": "Length",
+    "D": "Shoe size"
+   },
+   "solution": "Colour is descriptive and non-numeric, so it is qualitative data. Height, length and shoe size are measured numerically and are quantitative.",
+   "stem": "Which of the following is an example of qualitative data?"
+  },
+  {
+   "correct": "B",
+   "id": "waec-dpr-2017-005",
+   "myschoolQ": 97,
+   "number": 5,
+   "options": {
+    "A": "Automation",
+    "B": "Complex",
+    "C": "Digital",
+    "D": "High speed"
+   },
+   "solution": "A personal computer is characterised by automation, digital operation and high speed; 'complex' is not listed as a characteristic of the personal computer.",
+   "stem": "Which of the following is not a characteristic of a personal computer?"
+  },
+  {
+   "correct": "B",
+   "id": "waec-dpr-2017-006",
+   "myschoolQ": 98,
+   "note": "FIXED 2026-12-11: stem 'degital' (Myschool) -> 'digital', and \"it's\" -> 'its' (Scribd compilation).",
+   "number": 6,
+   "options": {
+    "A": "separation",
+    "B": "divide",
+    "C": "deprivation",
+    "D": "annihilation"
+   },
+   "solution": "The gap between those who have access to computers and their benefits and those who do not is the digital divide.",
+   "stem": "The gap between ownership, access and benefits from computer and its application is termed digital"
+  },
+  {
+   "correct": "D",
+   "id": "waec-dpr-2017-007",
+   "myschoolQ": 99,
+   "note": "FIXED 2026-12-11: options pluralised per Scribd compilation ('postal orders', 'bank tellers').",
+   "number": 7,
+   "options": {
+    "A": "postal orders",
+    "B": "multiple choice examination answer sheets",
+    "C": "bank tellers",
+    "D": "bank cheques"
+   },
+   "solution": "MICR reads the magnetic-ink characters printed on bank cheques. Multiple-choice answer sheets are read by optical mark recognition (OMR).",
+   "stem": "Magnetic Ink Character Recognition (MICR) are used to read codes on"
+  },
+  {
+   "correct": "B",
+   "id": "waec-dpr-2017-008",
+   "myschoolQ": 100,
+   "note": "FIXED 2026-12-11: stem capitalised; option C 'output devices' (Myschool) -> 'output device' (Scribd compilation).",
+   "number": 8,
+   "options": {
+    "A": "bus",
+    "B": "input device",
+    "C": "output device",
+    "D": "processor"
+   },
+   "solution": "An input device sends data and instructions into the computer, to the CPU for processing. An output device receives results from the CPU.",
+   "stem": "The device that sends information to the CPU is the"
+  },
+  {
+   "correct": "A",
+   "id": "waec-dpr-2017-009",
+   "myschoolQ": 101,
+   "number": 9,
+   "options": {
+    "A": "Segregation",
+    "B": "Organization",
+    "C": "Interpretation",
+    "D": "Collation"
+   },
+   "solution": "Information processing procedures include organization, collation and interpretation of data. Segregation is not one of the procedures.",
+   "stem": "Which of the following is not a procedure for information processing?"
+  },
+  {
+   "correct": "C",
+   "id": "waec-dpr-2017-010",
+   "myschoolQ": 102,
+   "number": 10,
+   "options": {
+    "A": "collation",
+    "B": "interpretation",
+    "C": "organization",
+    "D": "summarization"
+   },
+   "solution": "Assembling data according to a predetermined order is organization of data, as marked by both Myschool and the Scribd compilation key. (Skolra's rewritten version calls the same idea sorting, which is not among the options.)",
+   "stem": "The assembling of data according to a predetermined order is known as"
+  },
+  {
+   "correct": "A",
+   "id": "waec-dpr-2017-011",
+   "myschoolQ": 103,
+   "number": 11,
+   "options": {
+    "A": "wireless transmission",
+    "B": "wired transmission",
+    "C": "cabled transmission",
+    "D": "asynchronous transmission"
+   },
+   "solution": "Transmission through space, without a physical cable between the two locations, is wireless transmission.",
+   "stem": "Information transmission medium from location P to location Q in space is called"
+  },
+  {
+   "correct": "B",
+   "id": "waec-dpr-2017-012",
+   "myschoolQ": 104,
+   "note": "FIXED 2026-12-11: option B 'Fiire optics' (Myschool) -> 'Fibre optic' (Scribd compilation; Skolra likewise keys fibre optic cable as the wired medium).",
+   "number": 12,
+   "options": {
+    "A": "Bluetooth",
+    "B": "Fibre optic",
+    "C": "Infrared",
+    "D": "WiFi"
+   },
+   "solution": "Bluetooth, infrared and WiFi transmit through the air. Fibre optic cable is a wired (cabled) transmission medium.",
+   "stem": "Which of the following is not a type of wireless transmission?"
+  },
+  {
+   "correct": "B",
+   "id": "waec-dpr-2017-013",
+   "myschoolQ": 105,
+   "number": 13,
+   "options": {
+    "A": "psychological consideration",
+    "B": "geographical scope",
+    "C": "equipment availability",
+    "D": "economic reason"
+   },
+   "solution": "Networks are classified mainly by geographical scope: LAN (small area), MAN (city) and WAN (wide area).",
+   "stem": "The basic criterion for classifying a network is"
+  },
+  {
+   "correct": "D",
+   "id": "waec-dpr-2017-014",
+   "myschoolQ": 106,
+   "note": "FIXED 2026-12-11: option C gains 'only' per Scribd compilation.",
+   "number": 14,
+   "options": {
+    "A": "II only",
+    "B": "III only",
+    "C": "II and III only",
+    "D": "I, II and III"
+   },
+   "solution": "Passwords, encryption and PINs are all measures used to secure data online, so I, II and III are all correct.",
+   "stem": "Which of the following measures are used to secure data on-line? I. Password II. Encryption III. Personal Identification Number (PIN)"
+  },
+  {
+   "correct": "C",
+   "id": "waec-dpr-2017-015",
+   "myschoolQ": 107,
+   "number": 15,
+   "options": {
+    "A": "backup carbon copy",
+    "B": "blank carbon copy",
+    "C": "blind carbon copy",
+    "D": "bulk carbon copy"
+   },
+   "solution": "Bcc means blind carbon copy: the bcc recipients receive the mail without the other recipients seeing their addresses. (The Scribd compilation's printed key gives D here; that key is an unreliable expo-style key and is wrong on this question.)",
+   "stem": "In e-mail context, bcc stands for"
+  },
+  {
+   "correct": "B",
+   "id": "waec-dpr-2017-016",
+   "myschoolQ": 108,
+   "note": "FIXED 2026-12-11: option A 'voice messaging' -> 'voice messaging system', option B 'voice conferencing system' (Myschool) -> 'video conferencing system', option C gains 'system' (Scribd compilation and prep50 both read 'video conferencing system').",
+   "number": 16,
+   "options": {
+    "A": "voice messaging system",
+    "B": "video conferencing system",
+    "C": "on-line mailing system",
+    "D": "fax system"
+   },
+   "solution": "Video conferencing lets people in different locations see and hear one another in a meeting over the internet.",
+   "stem": "An internet-based system that allows people of different geographical locations to have in-person meeting is known as"
+  },
+  {
+   "correct": "D",
+   "id": "waec-dpr-2017-017",
+   "myschoolQ": 109,
+   "note": "FIXED 2026-12-11: stem 'coordinates ... progra, programs' (Myschool) -> 'coordinate ... programs'; option D 'DBSM' (Myschool) -> 'DBMS' (Scribd compilation and prep50). Note: ZENITH as printed in both sources is not a recognised operating system either (possibly a misprint for Zenix, a Unix-like OS); Myschool and prep50 both key D, and the Scribd compilation's expo-style key (A) is not used as a tiebreaker.",
+   "number": 17,
+   "options": {
+    "A": "ZENITH",
+    "B": "UNIX",
+    "C": "DOS",
+    "D": "DBMS"
+   },
+   "solution": "UNIX and DOS are operating systems, the software that coordinates and controls programs, hardware and users' actions. A DBMS manages databases; it does not control the whole computer system. Prep50's explanation of this question agrees.",
+   "stem": "The following software programs coordinate and control all other computer programs, hardware and users' actions except"
+  },
+  {
+   "correct": "C",
+   "id": "waec-dpr-2017-018",
+   "myschoolQ": 110,
+   "note": "FIXED 2026-12-11: option C 'formatting bar' (Myschool) -> 'formatting toolbar' (Scribd compilation).",
+   "number": 18,
+   "options": {
+    "A": "standard toolbar",
+    "B": "menu bar",
+    "C": "formatting toolbar",
+    "D": "drawing toolbar"
+   },
+   "solution": "The Bold (B), Italic (I) and Underline (U) buttons are text-formatting buttons, found on the formatting toolbar.",
+   "stem": "In word processing applications, the symbols B, I and U are commonly used buttons found on the"
+  },
+  {
+   "correct": "D",
+   "id": "waec-dpr-2017-019",
+   "myschoolQ": 111,
+   "note": "FIXED 2026-12-11: stem 'synonyms' -> 'synonym', option C 'Grammar check' -> 'Grammar checker' (Scribd compilation).",
+   "number": 19,
+   "options": {
+    "A": "Assistant",
+    "B": "Change case",
+    "C": "Grammar checker",
+    "D": "Thesaurus"
+   },
+   "solution": "A thesaurus gives synonyms (words of similar meaning) for a selected word.",
+   "stem": "Bola intends to evoke the synonym of a certain word during Word processing. What is the most appropriate tool to use?"
+  },
+  {
+   "correct": "B",
+   "id": "waec-dpr-2017-020",
+   "myschoolQ": 112,
+   "note": "FIXED 2026-12-11: option C 'holding than the Alt key' (Myschool) -> 'Holding down the Alt key'; option capitalisation normalised (Scribd compilation).",
+   "number": 20,
+   "options": {
+    "A": "Holding down the Shift key",
+    "B": "Holding down the Ctrl key",
+    "C": "Holding down the Alt key",
+    "D": "Holding down the Ctrl+Shift key"
+   },
+   "solution": "Holding down Ctrl while clicking selects separate, non-contiguous cells. Shift-click selects a contiguous range.",
+   "stem": "In a worksheet, which of the following actions would select non-contiguous cells?"
+  },
+  {
+   "correct": "D",
+   "id": "waec-dpr-2017-021",
+   "myschoolQ": 113,
+   "note": "FIXED 2026-12-11: option D divisor '/8' (Myschool) -> '/3' (Scribd compilation); the key is unaffected either way, since the space in 'exam score' is what makes the formula invalid. The Scribd compilation's printed key gives B here and is wrong.",
+   "number": 21,
+   "options": {
+    "A": "=SUM(examscore)",
+    "B": "=SUM(examscore)-12",
+    "C": "=SUM(exam_score)*8",
+    "D": "=SUM(exam score)/3"
+   },
+   "solution": "Defined names in Excel cannot contain a space, so 'exam score' is not a valid name and =SUM(exam score)/3 will not execute. The other formulas use valid single-word or underscore names.",
+   "stem": "Which of these formulas will not be executed in MS Excel?"
+  },
+  {
+   "correct": "A",
+   "id": "waec-dpr-2017-022",
+   "myschoolQ": 114,
+   "note": "FIXED 2026-12-11: stem gains 'is' ('MS Access is an example of a'); option D 'file model' (Myschool) -> 'flat file model' (Scribd compilation).",
+   "number": 22,
+   "options": {
+    "A": "relational model",
+    "B": "network model",
+    "C": "hierarchical model",
+    "D": "flat file model"
+   },
+   "solution": "MS Access stores data in related tables joined by common fields, so it follows the relational model.",
+   "stem": "MS Access is an example of a"
+  },
+  {
+   "correct": "C",
+   "id": "waec-dpr-2017-023",
+   "myschoolQ": 115,
+   "number": 23,
+   "options": {
+    "A": "I, II, III",
+    "B": "II, I, III",
+    "C": "III, II, I",
+    "D": "I, III, II"
+   },
+   "solution": "ARIES restart recovery runs Analysis first (to find active transactions and dirty pages), then Redo (re-apply changes), then Undo (roll back uncommitted transactions): III, II, I. Prep50's explanation agrees.",
+   "stem": "When a database recovery manager is invoked after a crash, restart proceeds in the following three phases: I. Undo II. Redo III. Analysis. Arrange these phases in the right order."
+  },
+  {
+   "correct": "C",
+   "id": "waec-dpr-2017-024",
+   "myschoolQ": 116,
+   "number": 24,
+   "options": {
+    "A": "right-click",
+    "B": "mouse drag",
+    "C": "mouse click",
+    "D": "double-click"
+   },
+   "solution": "In a presentation set to advance on click, a mouse click activates the slide transition to the next slide.",
+   "stem": "During presentation, slide transition can be activated by"
+  },
+  {
+   "correct": "B",
+   "id": "waec-dpr-2017-025",
+   "myschoolQ": 117,
+   "note": "FIXED 2026-12-11: stem 'website' (Myschool) -> 'websites' (Scribd compilation).",
+   "number": 25,
+   "options": {
+    "A": "analysis",
+    "B": "design",
+    "C": "maintenance",
+    "D": "publishing"
+   },
+   "solution": "Planning and creating websites is web design. Publishing is putting the finished site online; maintenance is keeping it up to date afterwards.",
+   "stem": "Planning and creating of websites is called web"
+  },
+  {
+   "correct": "B",
+   "id": "waec-dpr-2017-026",
+   "myschoolQ": 118,
+   "number": 26,
+   "options": {
+    "A": "data processing software",
+    "B": "graphics software",
+    "C": "presentation software",
+    "D": "web authoring software"
+   },
+   "solution": "Magazines and brochures are produced with graphics/desktop-publishing software such as CorelDraw.",
+   "stem": "Magazines and brochures can be produced using a"
+  },
+  {
+   "correct": "A",
+   "id": "waec-dpr-2017-027",
+   "myschoolQ": 119,
+   "note": "FIXED 2026-12-11: option B 'Calipper' (Myschool) -> 'Caliper' (Scribd compilation). 'Kerosine' is as printed in both sources.",
+   "number": 27,
+   "options": {
+    "A": "Blower",
+    "B": "Caliper",
+    "C": "Cotton wool",
+    "D": "Kerosine"
+   },
+   "solution": "A blower is used to blow dust out of the system unit and keyboard during computer maintenance.",
+   "stem": "Which of the following is one of the tools used to maintain the computer?"
+  },
+  {
+   "correct": "C",
+   "id": "waec-dpr-2017-028",
+   "myschoolQ": 120,
+   "note": "FIXED 2026-12-11: option C 'with a wet cloth' (Myschool) -> 'with wet cloth' (Scribd compilation).",
+   "number": 28,
+   "options": {
+    "A": "Blowing the system unit with a blower",
+    "B": "Blowing the keyboard with a blower",
+    "C": "Cleaning the screen with wet cloth",
+    "D": "Cleaning the CD-ROM drive with lens cleaner"
+   },
+   "solution": "Cleaning the screen with a wet cloth risks liquid entering the monitor and damaging it; a dry or slightly damp soft cloth is used instead. The other three are proper maintenance practices.",
+   "stem": "Which of the following is not a good computer maintenance practice?"
+  },
+  {
+   "correct": "D",
+   "id": "waec-dpr-2017-029",
+   "myschoolQ": 121,
+   "number": 29,
+   "options": {
+    "A": "Conventions",
+    "B": "Habits",
+    "C": "Laws",
+    "D": "Standards"
+   },
+   "solution": "Commonly accepted practices, rules or methods in computing are standards.",
+   "stem": "Commonly accepted practices, rules or methods in computing are called"
+  },
+  {
+   "correct": "B",
+   "id": "waec-dpr-2017-030",
+   "myschoolQ": 122,
+   "note": "FIXED 2026-12-11: option C 'Opening the monitor' (Myschool) -> 'Opening up the monitor' (Scribd compilation).",
+   "number": 30,
+   "options": {
+    "A": "Eating in the computer laboratory",
+    "B": "Illumination in the computer laboratory",
+    "C": "Opening up the monitor by unauthorized persons",
+    "D": "Poor ventilation in the computer laboratory"
+   },
+   "solution": "Proper illumination (lighting) in the computer laboratory is a safety measure. Eating in the lab, opening monitors and poor ventilation are unsafe.",
+   "stem": "Which of the following is a safety measure in the computer laboratory?"
+  },
+  {
+   "correct": "D",
+   "id": "waec-dpr-2017-031",
+   "myschoolQ": 123,
+   "note": "FIXED 2026-12-11: option D 'computer rooms' (Myschool) -> 'computer room' (Scribd compilation and prep50).",
+   "number": 31,
+   "options": {
+    "A": "use of anti-glare protector",
+    "B": "sitting posture",
+    "C": "maintaining a dust-free environment",
+    "D": "dropping liquids in the computer room"
+   },
+   "solution": "Anti-glare protectors, correct sitting posture and a dust-free environment are safety measures. Dropping liquids in the computer room is dangerous, not a safety measure. Prep50's explanation agrees.",
+   "stem": "Safety measures to be observed when using the computer include all of the following except"
+  },
+  {
+   "correct": "D",
+   "id": "waec-dpr-2017-032",
+   "myschoolQ": 124,
+   "note": "FIXED 2026-12-11: stem drops the trailing '?' (Scribd compilation); option C 'data-base administrator' -> 'database administrator'.",
+   "number": 32,
+   "options": {
+    "A": "computer engineer",
+    "B": "computer programmer",
+    "C": "database administrator",
+    "D": "system analyst"
+   },
+   "solution": "A system analyst studies an existing system and designs a computer-based system to replace or improve it.",
+   "stem": "A computer professional who studies an existing system with a view to evolving a computer-based system from it is called"
+  },
+  {
+   "correct": "C",
+   "id": "waec-dpr-2017-033",
+   "myschoolQ": 125,
+   "number": 33,
+   "options": {
+    "A": "Avast",
+    "B": "AVG",
+    "C": "Compaq",
+    "D": "Norton"
+   },
+   "solution": "Avast, AVG and Norton are antivirus programs. Compaq was a computer manufacturer, not an antivirus.",
+   "stem": "Which of the following is not an anti-virus?"
+  },
+  {
+   "correct": "B",
+   "id": "waec-dpr-2017-034",
+   "myschoolQ": 126,
+   "number": 34,
+   "options": {
+    "A": "Index",
+    "B": "Query",
+    "C": "Report",
+    "D": "Table"
+   },
+   "solution": "A query retrieves specific information from database tables by specifying selection criteria.",
+   "stem": "Which of the following is used to retrieve specific information from database tables?"
+  },
+  {
+   "correct": "B",
+   "id": "waec-dpr-2017-035",
+   "myschoolQ": 127,
+   "note": "FIXED 2026-12-11: option D 'file drop menu' (Myschool) -> 'file drop down menu' (Scribd compilation).",
+   "number": 35,
+   "options": {
+    "A": "Selecting Delete relationship from the Edit menu dialog box",
+    "B": "Selecting the relationship line and pressing Delete key",
+    "C": "Selecting Delete from the relationship menu",
+    "D": "Selecting Delete relationship from the file drop down menu"
+   },
+   "solution": "In the Relationships window, a relationship is deleted by selecting the relationship line joining the tables and pressing the Delete key. Skolra's rewritten version of this question keys the same method. (The Scribd compilation's printed key gives A and is wrong.)",
+   "stem": "Which of these methods would delete a relationship defined between two tables in MS Access?"
+  },
+  {
+   "correct": "A",
+   "id": "waec-dpr-2017-036",
+   "myschoolQ": 128,
+   "note": "FIXED 2026-12-11: options B-D gain the leading 'It' so all four options match the stem's grammar (Scribd compilation prints 'It' before option A).",
+   "number": 36,
+   "options": {
+    "A": "It distorts the computer screen",
+    "B": "It interferes with computer operation",
+    "C": "It damages the computer",
+    "D": "It corrupts the computer"
+   },
+   "solution": "A virus interferes with computer operation, damages files and corrupts the computer; distorting the computer screen is not listed as an effect of a virus, as marked by both Myschool and the Scribd compilation key.",
+   "stem": "Which of the following is not an effect of computer virus?"
+  },
+  {
+   "correct": "D",
+   "id": "waec-dpr-2017-037",
+   "myschoolQ": 129,
+   "number": 37,
+   "options": {
+    "A": "Direct-access file",
+    "B": "Index sequential file",
+    "C": "Random access file",
+    "D": "Sequential access file"
+   },
+   "solution": "In sequential access file organization, records are read and written one after another in order, so the first five records must be passed before the sixth is reached. Direct/random access goes straight to a record. (The Scribd compilation's printed key gives C and is wrong.)",
+   "stem": "What file organization would require that all the five (5) records be read before the 6th record is written?"
+  },
+  {
+   "correct": "D",
+   "flag": "KEY_DISPUTED: Myschool marks D (safety of data and information in a storage medium) as the option that is not an advantage of file organization, while the Scribd compilation's printed key marks C (prevention of data failure and data loss). Both are defensible: preventing data failure/loss is the work of backup and recovery rather than file organization, while safety of stored data is likewise not guaranteed by organization alone. No independent keyed source settles it (qandahelp and 9japastquestions have no 2017 Data Processing paper; Skolra does not show this question), so the question is flagged and excluded from serving rather than guessed.",
+   "id": "waec-dpr-2017-038",
+   "myschoolQ": 130,
+   "note": "FIXED 2026-12-11: option B 'Postal data retrieval' (Myschool) is a garble; the Scribd compilation OCR reads 'Post data retrieval', read here as 'Fast data retrieval', the standard advantage paired with faster processing. Key disputed - see flag.",
+   "number": 38,
+   "options": {
+    "A": "Faster processing of data input",
+    "B": "Fast data retrieval",
+    "C": "Prevention of data failure and data loss",
+    "D": "Safety of data and information in a storage medium"
+   },
+   "solution": "FLAGGED - see flag field.",
+   "stem": "Which of the following is not an advantage of file organization?"
+  },
+  {
+   "correct": "B",
+   "id": "waec-dpr-2017-039",
+   "myschoolQ": 131,
+   "note": "FIXED 2026-12-11: stem 'value nd content' (Myschool) -> 'value and content' (Scribd compilation).",
+   "number": 39,
+   "options": {
+    "A": "coding",
+    "B": "integrity",
+    "C": "secrecy",
+    "D": "security"
+   },
+   "solution": "Data integrity is maintaining the value, content, accuracy and consistency of data so it is not altered or corrupted. (The Scribd compilation's printed key gives D 'security' and is wrong: security is protection against unauthorised access.)",
+   "stem": "Maintaining the value and content of data is part of data"
+  },
+  {
+   "correct": "D",
+   "id": "waec-dpr-2017-040",
+   "myschoolQ": 132,
+   "note": "FIXED 2026-12-11: option D drops the trailing full stop (Myschool).",
+   "number": 40,
+   "options": {
+    "A": "Building indexes",
+    "B": "Deleting unwanted data",
+    "C": "Evaluating queries",
+    "D": "Storing data across several sites"
+   },
+   "solution": "As marked by both Myschool and the Scribd compilation key: building indexes, deleting unwanted data and evaluating (optimising) queries improve performance, while merely storing data across several sites, without proper partitioning, does not by itself improve a parallel database system.",
+   "stem": "Which of these operations would not improve the performance of a parallel database system?"
+  }
+ ],
+ "source": "https://www.scribd.com/document/725003211/Data-Processing-SSS30001-and-JSS3 (compilation containing 'WASSCE JUNE 2017 DATA PROCESSING 1 OBJECTIVE TEST' - stems, options and order; its printed answer key is unreliable and was not used as a tiebreaker) - collected free with no account, verified and fixed 2026-12-11; keys from https://myschool.ng/classroom/data-processing?exam_type=waec (Myschool Q93-Q138, via the read-only cross-check copy papers/myschool-crosscheck/waec-dap-2017-objective.json); cross-checked against https://app.ulearngo.com/past-questions/data-processing/waec?year=2017 (same stem set, reverse order, stems only), https://skolra.ng/waec-past-questions/data-processing/2017 (10 shown, options software-rewritten) and explanation.prep50.ng (Q16, Q17, Q23, Q31)",
+ "subject": "Data Processing",
+ "subjectSlug": "data-processing",
+ "totalQuestions": 40,
+ "type": "objective",
+ "year": 2017
+}

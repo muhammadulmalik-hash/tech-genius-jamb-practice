@@ -1,0 +1,738 @@
+{
+ "paper": "WAEC Civic Education 2019 Objective",
+ "subject": "Civic Education",
+ "subjectSlug": "civic-education",
+ "year": 2019,
+ "type": "objective",
+ "diet": "single-paper-per-year (one paper per year; May/June and GCE not split)",
+ "source": "myschool.ng/classroom/civic-education?exam_type=waec (Myschool Q302-Q411) + dantopsacademy.com.ng/questions/waec/civic-education/2019 (all 59 pages) + qandahelp.com/waec-ssce-internal/civic-education/2019 (listing + 8 FAQ pages) + beta.wikiquestions.org/waec-ssce/civic-education/2019/ + deeepsolve.com/wassce/civic-education/2019 — collected free with no account, verified and fixed 2026-12-11",
+ "collected": "2026-12-11",
+ "collectedBy": "Myschool cross-check copy (waec-civ-2019-objective.json), DanTops Academy, qandahelp.com, WikiQuestions and DeeepSolve — all free, no accounts",
+ "totalQuestions": 50,
+ "collectedSoFar": 50,
+ "optionsObserved": 4,
+ "purpose": "bank",
+ "note": "Full 50/50 objective questions adopted. PAPER ORDER: qandahelp and WikiQuestions agree exactly on the paper order, which DIFFERS from Myschool order: the two diagram questions sit at paper Q24 (road sign, Figure 1) and paper Q42 (mace diagram, Figure 2), not at the end as Myschool lists them (Myschool Q410/Q411). Renumbering map paper->Myschool: 1-23 same; 24=MS50; 25-28=MS24-27; 29-41=MS28-40; 42=MS49; 43-50=MS41-48. Confirmed by the paper's own intros ('answer questions 11 to 13', 'answer questions 30 and 31', 'answer questions 44 to 46') and by the figure numbering (Figure 1 at Q24, Figure 2 at Q42). DanTops holds the same 50 objective questions but in Myschool order, with the two diagram questions at the very end of its 59-page set (its Q58/Q59, after the theory questions) -- its keys/options confirm the adopted keys. One question flagged: Q3 (honest vs tolerant -- Myschool+DanTops mark C, qandahelp's FAQ explanation argues B; DeeepSolve's B is disregarded because its 2019 data pairs stems with other questions' options/keys). The Myschool duplicate-label flag on the Ate/Ube question (paper Q31) is SETTLED, not flagged: the qandahelp/WikiQuestions option order (A promotion, B unification, C Stunted development, D Achievement of goals) gives the full four-option set with key C. Two figures, each confirmed in two byte-identical copies (Myschool download == DanTops base64 embed): Fig. 1, the diamond advance-warning road sign with an up arrow over an octagon (Q24: stop ahead); Fig. 2, the ceremonial mace bearing Nigeria's Coat of Arms (Q42: authority). All 50 questions have 4 options (A-D) as the sources show them; the real WAEC paper has 5 options, but no fifth option was invented. Answer key (Q1-Q50): BDCAADABCCDCCBBADADBDDCBCAADDDCCBBACDABAABDAAACBDB.",
+ "qualityFlags": {
+  "flagged": [
+   "waec-civ-2019-003"
+  ],
+  "fixed": [
+   "waec-civ-2019-003",
+   "waec-civ-2019-005",
+   "waec-civ-2019-008",
+   "waec-civ-2019-011",
+   "waec-civ-2019-012",
+   "waec-civ-2019-013",
+   "waec-civ-2019-015",
+   "waec-civ-2019-020",
+   "waec-civ-2019-024",
+   "waec-civ-2019-028",
+   "waec-civ-2019-030",
+   "waec-civ-2019-031",
+   "waec-civ-2019-033",
+   "waec-civ-2019-042",
+   "waec-civ-2019-044",
+   "waec-civ-2019-045",
+   "waec-civ-2019-046",
+   "waec-civ-2019-050"
+  ],
+  "notes": [
+   "Paper order is qandahelp/WikiQuestions order, NOT Myschool order -- the two diagram questions sit at paper Q24 and Q42 (see note for the renumbering map). DanTops follows Myschool order with the diagram questions last (its Q58/Q59).",
+   "Key dispute flagged, not settled: Q3 C honest (Myschool + DanTops) vs B tolerant (qandahelp FAQ explanation). DeeepSolve's B is disregarded: its 2019 JSON-LD is scrambled -- e.g. its entry for the Imaseun stem carries the transparency-in-governance options, and its entry for the road-sign stem carries the citizenship-education options -- so its keys cannot be trusted for 2019 (its option texts do match Myschool). All other DeeepSolve key dissents (Q11, Q12, Q13, Q24, Q42, Q46) are artefacts of the same scrambling; qandahelp's FAQ explanations independently confirm the adopted keys on Q11, Q12, Q13, Q24, Q42 and Q46.",
+   "Q35 stem keeps 'is not needed' (Myschool, DanTops, DeeepSolve); qandahelp and WikiQuestions both drop 'not' -- a shared-lineage error counted as one vote. Key A (cross-curricular skills) is agreed by Myschool, DanTops and DeeepSolve.",
+   "Q20 stem 'Membership of an organisation' (qandahelp, WikiQuestions) adopted over Myschool/DanTops 'Membership clan organisation'. Q32 option B kept as 'children with influential parents' (Myschool, DanTops); qandahelp/WikiQuestions alone have 'Students with influential parents'.",
+   "Q5 option A kept as 'Society' (Myschool, DanTops, qandahelp); WikiQuestions alone has 'Societal'. Q6 option B kept as 'queuing culture' (Myschool, DanTops, qandahelp); WikiQuestions' 'Opening culture' is an OCR error. Q1 option D kept as 'an educated elite'; WikiQuestions duplicates option B there.",
+   "Stimulus texts restored from qandahelp's FAQ pages (Myschool carries none of them): the Imaseun story (Q11-13), the Ate/Ube passage (Q30-31) and the Okiti write-up (Q44-46). DanTops' per-question explanations corroborate the adopted keys on the story/passage questions.",
+   "Solutions are DanTops' worked explanations (all 50), except Q24, rewritten because DanTops wrongly says the sign is 'inscribed with STOP' -- the figure is an advance-warning sign (arrow over an octagon).",
+   "No duplicate stems: the 50 questions are all distinct (checked by normalised stem).",
+   "9japastquestions.com has no 2019 Civic Education page (https://www.9japastquestions.com/questions/waec/civic-education/2019-objective returns 'Page not found', verified 2026-12-11) -- not used for this year, as for 2020. Skolra used only as a weak cross-check per brief (not consulted; keys untrustworthy). ExamHall/PrepPlug Pro/SmarTest/PastQ Master/ALOC closed per brief; StudentFirst not used (forbidden by brief).",
+   "No second sitting: DanTops, qandahelp, WikiQuestions and DeeepSolve all carry this same single 2019 paper (same Q1, same 50 stems in the same paper order, plus the same 9 theory questions)."
+  ],
+  "duplicates": [
+   "Myschool Q30 (paper Q31) tags its options a, a, b, c -- resolved by the qandahelp/WikiQuestions order; no option text lost"
+  ],
+  "excludedNonObjective": "Theory questions not collected -- objective paper only. Myschool labels 9 further items 'waec 2019' (Q350-Q358) as theory questions; excluded from this file.",
+  "diagramsSaved": [
+   "/images/waec/civic-education/2019/waec-2019-civ-obj-24.jpg",
+   "/images/waec/civic-education/2019/waec-2019-civ-obj-42.jpg"
+  ],
+  "diagramsNotDownloaded": [],
+  "solutionsRewritten": [
+   "waec-civ-2019-024"
+  ]
+ },
+ "questions": [
+  {
+   "id": "waec-civ-2019-001",
+   "number": 1,
+   "stem": "Fundamental rights are literally the rights that one can enjoy because one is",
+   "options": {
+    "A": "an individual",
+    "B": "a human being",
+    "C": "a Citizen",
+    "D": "an educated elite"
+   },
+   "correct": "B",
+   "solution": "Fundamental rights are inherent to all individuals by virtue of being human and are not dependent on citizenship, education or any other status."
+  },
+  {
+   "id": "waec-civ-2019-002",
+   "number": 2,
+   "stem": "Which of the following nationalists is associated with democratic socialism?",
+   "options": {
+    "A": "Ahmadu Bello",
+    "B": "Tafawa Balewa",
+    "C": "Anthony Enahoro",
+    "D": "Obafemi Awolowo"
+   },
+   "correct": "D",
+   "solution": "Obafemi Awolowo was a Nigerian nationalist and statesman who is closely associated with the ideology of democratic socialism. Democratic socialism is a political ideology that supports establishing a democratically run and decentralized form of socialist economy. He advocated for social justice and the implementation of welfare policies. Awolowo's political and economic views emphasised the role of the state in providing essential services and promoting economic development to benefit all citizens."
+  },
+  {
+   "id": "waec-civ-2019-003",
+   "number": 3,
+   "stem": "When a person is being fair, impartial and reasonable in dealing with others, such person is said to be",
+   "options": {
+    "A": "responsible",
+    "B": "tolerant",
+    "C": "honest",
+    "D": "humble"
+   },
+   "correct": "C",
+   "solution": "Honesty (being honest, Option C) entails truthfulness, fairness, impartiality, and moral uprightness in one's dealings with other people without deceit or bias.",
+   "note": "FLAGGED 2026-12-11: key kept at C (honest) -- Myschool + DanTops; qandahelp's FAQ explanation argues B (tolerant). DeeepSolve also marks B but its 2019 data pairs stems with other questions' options/keys, so its key is disregarded. See adoption report.",
+   "flag": "KEY DISPUTE: Myschool and DanTops mark C (honest) and DanTops' explanation defines honesty as entailing fairness and impartiality; qandahelp's FAQ explanation argues B (tolerant) and DeeepSolve's key B is disregarded (its 2019 JSON-LD pairs stems with other questions' options/keys -- see report). Key kept at C (majority-bloc key); flagged and excluded from the served set."
+  },
+  {
+   "id": "waec-civ-2019-004",
+   "number": 4,
+   "stem": "A limitation to the exercise of human right is",
+   "options": {
+    "A": "war",
+    "B": "deportation",
+    "C": "migration",
+    "D": "HIV/AIDS"
+   },
+   "correct": "A",
+   "solution": "During wartime (Option A) or declared states of emergency, governments may lawfully suspend or restrict certain civil rights (such as movement, assembly, and curfew rules) to preserve national security."
+  },
+  {
+   "id": "waec-civ-2019-005",
+   "number": 5,
+   "stem": "Which of the following is not among the sources of authority?",
+   "options": {
+    "A": "Society",
+    "B": "Traditional",
+    "C": "Rational legal",
+    "D": "Charismatic"
+   },
+   "correct": "A",
+   "solution": "Max Weber classified legitimate political authority into three classic sources: Traditional, Rational-Legal, and Charismatic; 'Society' (Option A) is not one of the three Weberian sources of authority.",
+   "note": "FIXED 2026-12-11: 'Which of the following' as on qandahelp and WikiQuestions; Myschool/DanTops have 'Which ofthe following'."
+  },
+  {
+   "id": "waec-civ-2019-006",
+   "number": 6,
+   "stem": "Orderliness can be exhibited in the following ways except",
+   "options": {
+    "A": "observing the traffic lights",
+    "B": "queuing culture",
+    "C": "decorum behaviour",
+    "D": "interrupting an individual"
+   },
+   "correct": "D",
+   "solution": "Orderliness is shown through obeying traffic signals, maintaining orderly queues, and polite decorum; interrupting an individual (Option D) while they speak is rude and disorderly."
+  },
+  {
+   "id": "waec-civ-2019-007",
+   "number": 7,
+   "stem": "Which of the following is a way of achieving responsible parenthood?",
+   "options": {
+    "A": "Commitment",
+    "B": "Patriotism",
+    "C": "Favouritism",
+    "D": "Goodness"
+   },
+   "correct": "A",
+   "solution": "The way to achieve responsible parenthood is through commitment. Commitment involves dedicating time, effort and resources to the upbringing and welfare of one's children. It includes being actively involved in their lives, providing for their needs and guiding them towards becoming responsible and well-adjusted adults."
+  },
+  {
+   "id": "waec-civ-2019-008",
+   "number": 8,
+   "stem": "A citizen is someone who",
+   "options": {
+    "A": "holds a chieftaincy title in the country",
+    "B": "is a legal member of the country",
+    "C": "has lived in the country for a long time",
+    "D": "is a staunch supporter of the country's development"
+   },
+   "correct": "B",
+   "solution": "A citizen (Option B) is a person recognized under the constitution and laws as a legal member of a sovereign state, entitled to full civil/political rights and owing allegiance.",
+   "note": "FIXED 2026-12-11: 'lived in the country' as on qandahelp and WikiQuestions; Myschool/DanTops have 'lived n the country'."
+  },
+  {
+   "id": "waec-civ-2019-009",
+   "number": 9,
+   "stem": "Incidences of broken home and irresponsible parenthood are the major causes of the following except",
+   "options": {
+    "A": "unhealthy growth",
+    "B": "armed robbery",
+    "C": "migration",
+    "D": "cultism"
+   },
+   "correct": "C",
+   "solution": "Broken homes and poor parental supervision frequently contribute to unhealthy child development, delinquency, armed robbery, and cultism, whereas voluntary/economic migration (Option C) is not inherently caused by irresponsible parenthood in this list."
+  },
+  {
+   "id": "waec-civ-2019-010",
+   "number": 10,
+   "stem": "Citizenship education will not help to achieve which of the following?",
+   "options": {
+    "A": "National unity",
+    "B": "Education of the youth",
+    "C": "Moral decadence",
+    "D": "Promoting democracy"
+   },
+   "correct": "C",
+   "solution": "Citizenship education fosters national unity, youth civic enlightenment, and democratic participation; it actively combats rather than promotes moral decadence (Option C)."
+  },
+  {
+   "id": "waec-civ-2019-011",
+   "number": 11,
+   "stem": "Use the story below to answer questions 11 to 13. One fateful morning, Imaseun was going to school. A few distance away from the school gate, he saw an accident victim writhing in severe pain by the road side. The accident victim was hit by a motorcycle rider and left half-dead. Although Imaseun was already late for school, he decided to convey the victim to a nearby hospital before reporting the matter to a nearby police station. From the story above, it could be said that Imaseun have demonstrated",
+   "options": {
+    "A": "honesty",
+    "B": "fair play",
+    "C": "tolerance",
+    "D": "selflessness"
+   },
+   "correct": "D",
+   "solution": "By stepping in to help another road user/community member at personal inconvenience or sacrifice in the story, Imaseun demonstrated selflessness (Option D).",
+   "note": "FIXED 2026-12-11: full story restored ('Use the story below to answer questions 11 to 13', as on qandahelp's FAQ page); Myschool carries no story text and has 'lmaseun' (lowercase L). 'have demonstrated' kept as printed on all sources."
+  },
+  {
+   "id": "waec-civ-2019-012",
+   "number": 12,
+   "stem": "Use the story below to answer questions 11 to 13. One fateful morning, Imaseun was going to school. A few distance away from the school gate, he saw an accident victim writhing in severe pain by the road side. The accident victim was hit by a motorcycle rider and left half-dead. Although Imaseun was already late for school, he decided to convey the victim to a nearby hospital before reporting the matter to a nearby police station. The behaviour of the motorcycle rider in the above story depicts",
+   "options": {
+    "A": "arrogance",
+    "B": "unruly attitude",
+    "C": "cruelty",
+    "D": "aggressive behaviour"
+   },
+   "correct": "C",
+   "solution": "The motorcycle rider's callous disregard for another person's pain and safety in the story depicts cruelty (Option C).",
+   "note": "FIXED 2026-12-11: story restored as for Q11; Myschool carries no story text."
+  },
+  {
+   "id": "waec-civ-2019-013",
+   "number": 13,
+   "stem": "Use the story below to answer questions 11 to 13. One fateful morning, Imaseun was going to school. A few distance away from the school gate, he saw an accident victim writhing in severe pain by the road side. The accident victim was hit by a motorcycle rider and left half-dead. Although Imaseun was already late for school, he decided to convey the victim to a nearby hospital before reporting the matter to a nearby police station. The behaviour of Imaseun in the story above can help promote all the following except",
+   "options": {
+    "A": "orderliness",
+    "B": "peaceful coexistence",
+    "C": "punctuality",
+    "D": "stability"
+   },
+   "correct": "C",
+   "solution": "Compassionate civic conduct like Imaseun's strengthens social orderliness, peaceful coexistence, and societal stability; it does not specifically instill timekeeping/punctuality (Option C).",
+   "note": "FIXED 2026-12-11: story restored as for Q11; 'Imaseun' (Myschool 'lmaseun') and 'following' (Myschool 'foliowing')."
+  },
+  {
+   "id": "waec-civ-2019-014",
+   "number": 14,
+   "stem": "Nationalism is a product of all the following features except",
+   "options": {
+    "A": "cultural similarity",
+    "B": "social complexity",
+    "C": "shared interest",
+    "D": "historical association"
+   },
+   "correct": "B",
+   "solution": "Nationalism grows out of shared cultural ties, common political/economic interests, and shared historical experiences; mere social complexity (Option B) does not by itself generate nationalist unity."
+  },
+  {
+   "id": "waec-civ-2019-015",
+   "number": 15,
+   "stem": "Trafficked individuals are likely to have been",
+   "options": {
+    "A": "corrupt and greedy",
+    "B": "traumatised and stigmatised",
+    "C": "dangerous and heartless",
+    "D": "hardworking and courageous"
+   },
+   "correct": "B",
+   "solution": "Victims of human trafficking endure abuse, coercion, and social rejection, leaving them psychologically traumatized and socially stigmatized (Option B).",
+   "note": "FIXED 2026-12-11: 'dangerous and heartless' as on qandahelp and WikiQuestions; Myschool/DanTops have 'dangerous sand heartless'."
+  },
+  {
+   "id": "waec-civ-2019-016",
+   "number": 16,
+   "stem": "The drug usually referred to as marijuana is",
+   "options": {
+    "A": "cannabis",
+    "B": "cocaine",
+    "C": "caffeine",
+    "D": "heroin"
+   },
+   "correct": "A",
+   "solution": "Marijuana consists of the dried leaves and flowering tops of the hemp plant Cannabis sativa—commonly referred to pharmacologically as cannabis (Option A)."
+  },
+  {
+   "id": "waec-civ-2019-017",
+   "number": 17,
+   "stem": "The process of acquisition of necessary skills by young people for national development is known as",
+   "options": {
+    "A": "sponsorship",
+    "B": "encouragement",
+    "C": "motivation",
+    "D": "empowerment"
+   },
+   "correct": "D",
+   "solution": "Youth empowerment (Option D) equips young people with vocational, entrepreneurial, and civic skills so they can become self-reliant contributors to national development."
+  },
+  {
+   "id": "waec-civ-2019-018",
+   "number": 18,
+   "stem": "The Federal Road Safety Corps (FRSC) carries out all these functions except",
+   "options": {
+    "A": "construction of motorable roads",
+    "B": "effective patrol operation",
+    "C": "inspection of vehicles",
+    "D": "prompt rescue mission"
+   },
+   "correct": "A",
+   "solution": "The Federal Road Safety Corps (FRSC) conducts highway patrols, inspects vehicles for roadworthiness, and rescues crash victims, whereas building and rehabilitating motorable roads (Option A) is the duty of the Ministry of Works / FERMA, not FRSC."
+  },
+  {
+   "id": "waec-civ-2019-019",
+   "number": 19,
+   "stem": "The inalienable entitlements of an individual in a society are known as",
+   "options": {
+    "A": "basic necessities",
+    "B": "natural justice",
+    "C": "fundamental freedom",
+    "D": "human rights"
+   },
+   "correct": "D",
+   "solution": "Human rights (Option D) are the inherent, inalienable entitlements belonging to every human being by virtue of humanity, regardless of race, gender, or status."
+  },
+  {
+   "id": "waec-civ-2019-020",
+   "number": 20,
+   "stem": "Membership of an organisation that is characterised by secrecy of operations is associated with",
+   "options": {
+    "A": "activism",
+    "B": "cultism",
+    "C": "radicalism",
+    "D": "spiritism"
+   },
+   "correct": "B",
+   "solution": "Clandestine campus or societal groups bound by secret oaths, initiation rituals, and covert violence are characteristic of cultism (Option B).",
+   "note": "FIXED 2026-12-11: 'Membership of an organisation' as on qandahelp and WikiQuestions; Myschool/DanTops have the ungrammatical 'Membership clan organisation'."
+  },
+  {
+   "id": "waec-civ-2019-021",
+   "number": 21,
+   "stem": "The inability of citizens of a country to freely elect their leaders is a threat to",
+   "options": {
+    "A": "federalism",
+    "B": "totalitarianism",
+    "C": "oligarchy",
+    "D": "democracy"
+   },
+   "correct": "D",
+   "solution": "The inability of citizens to freely elect their leaders undermines the principles of democracy, which is based on the people's right to choose their representatives through free and fair elections."
+  },
+  {
+   "id": "waec-civ-2019-022",
+   "number": 22,
+   "stem": "Being faithful in marriage can greatly assist to prevent",
+   "options": {
+    "A": "unhealthy growth",
+    "B": "extravagancy",
+    "C": "hatred",
+    "D": "HIV infection"
+   },
+   "correct": "D",
+   "solution": "Mutual sexual faithfulness within marriage eliminates risky multiple-partner transmission routes and therefore greatly helps prevent HIV infection (Option D)."
+  },
+  {
+   "id": "waec-civ-2019-023",
+   "number": 23,
+   "stem": "Which of the following is a punitive measure against cultism ?",
+   "options": {
+    "A": "Counselling and enlightenment in school",
+    "B": "A true and sincere religious inculcation",
+    "C": "Arrest and prosecution of suspects",
+    "D": "Good parental responsibility and care"
+   },
+   "correct": "C",
+   "solution": "While counselling, religious teaching, and parental care are preventive measures against cultism, arresting and prosecuting suspects in court (Option C) applies legal sanctions and is therefore a punitive measure."
+  },
+  {
+   "id": "waec-civ-2019-024",
+   "number": 24,
+   "stem": "The road sign indicates",
+   "options": {
+    "A": "Move ahead",
+    "B": "stop ahead",
+    "C": "speed limit",
+    "D": "wait a bit"
+   },
+   "correct": "B",
+   "image": "/images/waec/civic-education/2019/waec-2019-civ-obj-24.jpg",
+   "solution": "The diamond-shaped advance-warning sign shows an upward arrow above an octagon -- the shape of a stop sign -- warning drivers that a stop sign lies ahead, so they must prepare to stop (Option B, 'stop ahead').",
+   "note": "FIXED 2026-12-11: Figure 1 wired in (Myschool copy, byte-identical to DanTops' embed). SOLUTION REWRITTEN: DanTops' explanation wrongly says the sign is 'inscribed with STOP'; the figure is an advance-warning sign (arrow over an octagon), i.e. stop ahead."
+  },
+  {
+   "id": "waec-civ-2019-025",
+   "number": 25,
+   "stem": "Authorised road users include the following except",
+   "options": {
+    "A": "pedestrians",
+    "B": "bicycle riders",
+    "C": "roller skaters",
+    "D": "tricycle riders"
+   },
+   "correct": "C",
+   "solution": "Public highways and streets are legally designated for motorists, tricyclists, cyclists, and pedestrian walkways, whereas recreational roller skaters (Option C) are not authorized highway road users."
+  },
+  {
+   "id": "waec-civ-2019-026",
+   "number": 26,
+   "stem": "Which of the following is not a function of the judicial arm of government?",
+   "options": {
+    "A": "Implementation of the law",
+    "B": "Pronouncement of punishment",
+    "C": "Adjudication of cases",
+    "D": "Interpretation of the law"
+   },
+   "correct": "A",
+   "solution": "The judiciary adjudicates disputes, interprets statutes, and imposes lawful sentences/punishments; day-to-day implementation/execution of laws (Option A) belongs to the executive arm, not the judiciary."
+  },
+  {
+   "id": "waec-civ-2019-027",
+   "number": 27,
+   "stem": "Trafficked children are likely to experience all the following except",
+   "options": {
+    "A": "empowerment",
+    "B": "prostitution",
+    "C": "forced labour",
+    "D": "unwanted pregnancy"
+   },
+   "correct": "A",
+   "solution": "Children subjected to trafficking frequently suffer forced labour, sexual exploitation/prostitution, and unwanted pregnancy—never genuine socio-economic empowerment (Option A)."
+  },
+  {
+   "id": "waec-civ-2019-028",
+   "number": 28,
+   "stem": "Which of the following is not a way of promoting national consciousness?",
+   "options": {
+    "A": "Inter-school debate",
+    "B": "Multicultural education",
+    "C": "Sporting festivals",
+    "D": "Compensatory mechanism"
+   },
+   "correct": "D",
+   "solution": "Inter-school debates, multicultural education, and national sports festivals foster unity across diverse groups, whereas a compensatory mechanism (Option D, e.g., corrective economic adjustment) is not a standard civic measure for promoting national consciousness.",
+   "note": "FIXED 2026-12-11: 'Inter-school debate' as on qandahelp and WikiQuestions; Myschool/DanTops carry the stray label 'A. Inter-school debate'."
+  },
+  {
+   "id": "waec-civ-2019-029",
+   "number": 29,
+   "stem": "The totality of legislative, executive, and judicial powers constitutes",
+   "options": {
+    "A": "sovereignty",
+    "B": "authority",
+    "C": "state",
+    "D": "government"
+   },
+   "correct": "D",
+   "solution": "Government (Option D) is the institutional machinery of the state through which all three powers—legislative (lawmaking), executive (implementation), and judicial (interpretation)—are exercised."
+  },
+  {
+   "id": "waec-civ-2019-030",
+   "number": 30,
+   "stem": "Use the passage below to answer questions 30 and 31. Ate and Ube are two towns that have lived peacefully in the past years. Last year, they met and decided to build a hospital and raised fund towards the project. Everyone played his/her part to see that the completion of the project becomes a reality. The project was completed within six months. What existed between Ate and Ube towns can best be termed",
+   "options": {
+    "A": "boldness",
+    "B": "commitment",
+    "C": "courage",
+    "D": "cooperation"
+   },
+   "correct": "D",
+   "solution": "In the passage describing Ate and Ube towns working harmoniously together on shared community initiatives, their constructive relationship exemplifies inter-communal cooperation (Option D).",
+   "note": "FIXED 2026-12-11: full passage restored ('Use the passage below to answer questions 30 and 31', as on qandahelp's FAQ page); Myschool carries no passage text."
+  },
+  {
+   "id": "waec-civ-2019-031",
+   "number": 31,
+   "stem": "Use the passage below to answer questions 30 and 31. Ate and Ube are two towns that have lived peacefully in the past years. Last year, they met and decided to build a hospital and raised fund towards the project. Everyone played his/her part to see that the completion of the project becomes a reality. The project was completed within six months. The relationship that existed between Ate and Ube towns will lead to all the following except",
+   "options": {
+    "A": "promotion of harmony",
+    "B": "unification",
+    "C": "Stunted development",
+    "D": "Achievement of goals"
+   },
+   "correct": "C",
+   "solution": "Peaceful inter-communal cooperation between Ate and Ube promotes harmony, unity, and progress—never stunted development (Option C).",
+   "note": "FIXED 2026-12-11: passage restored as for Q30. Options reordered to the qandahelp/WikiQuestions order (A promotion, B unification, C Stunted development, D Achievement of goals); Myschool tags its options a, a, b, c, so its key D is the same content ('Stunted development') now at C. This resolves the cross-check copy's duplicate-label flag on this question -- settled, not flagged."
+  },
+  {
+   "id": "waec-civ-2019-032",
+   "number": 32,
+   "stem": "Which of the following categories of students will not likely be a major target of campus cult membership recruitment",
+   "options": {
+    "A": "Proud children from wealthy homes",
+    "B": "children with influential parents",
+    "C": "bold and morally upright children",
+    "D": "wayward and fun loving students"
+   },
+   "correct": "C",
+   "solution": "Cult groups typically target insecure, arrogant, wealthy, or wayward students; disciplined, bold, and morally upright students (Option C) uphold strong personal values and are least likely to succumb to recruitment."
+  },
+  {
+   "id": "waec-civ-2019-033",
+   "number": 33,
+   "stem": "What do human traffickers use to instill fear into their victims?",
+   "options": {
+    "A": "Confrontation",
+    "B": "Intimidation",
+    "C": "elimination",
+    "D": "exploitation"
+   },
+   "correct": "B",
+   "solution": "Human traffickers rely on threats of violence, debt bondage, and psychological intimidation (Option B) to instill fear and prevent victims from escaping or seeking help.",
+   "note": "FIXED 2026-12-11: 'instill fear into their victims' as on qandahelp and WikiQuestions; Myschool/DanTops have 'instill fear in their victims'."
+  },
+  {
+   "id": "waec-civ-2019-034",
+   "number": 34,
+   "stem": "The origin of democracy is traced to the",
+   "options": {
+    "A": "Romans",
+    "B": "Greeks",
+    "C": "Egyptians",
+    "D": "British"
+   },
+   "correct": "B",
+   "solution": "Democracy originated in ancient Greece (specifically classical Athens around the 5th century BCE, from 'demos' = people and 'kratos' = rule), making the Greeks (Option B) its pioneers."
+  },
+  {
+   "id": "waec-civ-2019-035",
+   "number": 35,
+   "stem": "Which of the following skills is not needed for youth empowerment?",
+   "options": {
+    "A": "cross-curricular skills",
+    "B": "non-cognitive skills",
+    "C": "manipulative skills",
+    "D": "transversal skills"
+   },
+   "correct": "A",
+   "solution": "Youth empowerment focuses on providing young people with the skills, values and opportunities to become confident, responsible and productive members of society. These include:"
+  },
+  {
+   "id": "waec-civ-2019-036",
+   "number": 36,
+   "stem": "Which of the following is not a feature of federal constitution?",
+   "options": {
+    "A": "division of power",
+    "B": "supremacy of the constitution",
+    "C": "flexibility of the constitution",
+    "D": "written constitution"
+   },
+   "correct": "C",
+   "solution": "A federal constitution divides powers between tiers of government, proclaims constitutional supremacy, and must be written and rigid so neither tier alters the compact unilaterally; hence flexibility (Option C) is not a feature of federalism."
+  },
+  {
+   "id": "waec-civ-2019-037",
+   "number": 37,
+   "stem": "Which of the following is not a consequence of human trafficking?",
+   "options": {
+    "A": "Relative deprivation",
+    "B": "Violation of rights",
+    "C": "Discontentment of individuals",
+    "D": "Family bonding and reunion"
+   },
+   "correct": "D",
+   "solution": "Human trafficking causes severe rights violations, psychological trauma, deprivation, and family separation—never positive family bonding and reunion (Option D)."
+  },
+  {
+   "id": "waec-civ-2019-038",
+   "number": 38,
+   "stem": "The principle of rule of law is upheld in the society in order to",
+   "options": {
+    "A": "protect the citizens from arbitrary rule",
+    "B": "accord immunity to the president",
+    "C": "preserve customs and tradition of the society",
+    "D": "encourage mass literacy and prosperity"
+   },
+   "correct": "A",
+   "solution": "Upholding the Rule of Law subjects rulers and citizens equally to established law, specifically to protect citizens from arbitrary rule and tyranny (Option A)."
+  },
+  {
+   "id": "waec-civ-2019-039",
+   "number": 39,
+   "stem": "Constitutional democracy is also known as",
+   "options": {
+    "A": "communalism",
+    "B": "limited government",
+    "C": "communism",
+    "D": "autocratic government"
+   },
+   "correct": "B",
+   "solution": "Constitutional democracy is also known as limited government. A constitutional democracy operates under a system where the powers of the government are limited by a constitution. This ensures that the government is not above the law and that individual rights and freedoms are protected. The Constitution provides a framework that delineates the structure and function of government, establishing checks and balances to prevent the abuse of power."
+  },
+  {
+   "id": "waec-civ-2019-040",
+   "number": 40,
+   "stem": "Human rights are the cornerstones of",
+   "options": {
+    "A": "democracy",
+    "B": "plutocracy",
+    "C": "aristocracy",
+    "D": "theocracy"
+   },
+   "correct": "A",
+   "solution": "Protection of fundamental human rights, civil liberties, and equality before the law are the indispensable cornerstones of a genuine democracy (Option A)."
+  },
+  {
+   "id": "waec-civ-2019-041",
+   "number": 41,
+   "stem": "In order to guarantee transparency and accountability in governance, leaders should ensure that",
+   "options": {
+    "A": "constitutionalism thrives",
+    "B": "the judiciary is supervised",
+    "C": "immunity covers government officials",
+    "D": "trials should be held in secret"
+   },
+   "correct": "A",
+   "solution": "Transparency and accountability thrive only when constitutionalism prevails (Option A)—meaning leaders strictly obey constitutional checks, judicial independence, and due process rather than ruling secretly or above the law."
+  },
+  {
+   "id": "waec-civ-2019-042",
+   "number": 42,
+   "stem": "The diagram symbolises",
+   "options": {
+    "A": "Strength",
+    "B": "Authority",
+    "C": "Status",
+    "D": "Power"
+   },
+   "correct": "B",
+   "image": "/images/waec/civic-education/2019/waec-2019-civ-obj-42.jpg",
+   "solution": "In Nigerian civic symbolism (such as the mace in the National Assembly or Coat of Arms emblem depicted in the diagram), the diagram represents lawful constituted authority (Option B).",
+   "note": "FIXED 2026-12-11: Figure 2 wired in (Myschool copy, byte-identical to DanTops' embed): the ceremonial mace bearing Nigeria's Coat of Arms, symbol of legislative authority."
+  },
+  {
+   "id": "waec-civ-2019-043",
+   "number": 43,
+   "stem": "Political apathy can be discouraged through",
+   "options": {
+    "A": "voter's registration",
+    "B": "registration of more political parties",
+    "C": "support of government policies",
+    "D": "free and fair elections"
+   },
+   "correct": "D",
+   "solution": "Citizens gain confidence to participate in politics when they trust that their votes genuinely count, so conducting free, fair, and credible elections (Option D) is the most effective antidote to political apathy."
+  },
+  {
+   "id": "waec-civ-2019-044",
+   "number": 44,
+   "stem": "Use the write-up below to answer questions 44 to 46. Seven months ago, the people of Okiti town were seen in large numbers staging a peaceful protest against the nonchalant attitude of the provincial government concerning the provision of social amenities in the area, some government officials came around and listened to their grievances. Today, things have changed for the better in Okiti town. There is a great improvement in infrastructural development and the people of the area now feel the presence of government in their town. Which of the following is the consequence of the government's initial attitude towards the Okiti community?",
+   "options": {
+    "A": "Under-development",
+    "B": "Corruption",
+    "C": "Ignorance",
+    "D": "Illiteracy"
+   },
+   "correct": "A",
+   "solution": "As shown in the passage, the government's earlier neglect and unresponsiveness left the Okiti community suffering from infrastructural neglect and under-development (Option A).",
+   "note": "FIXED 2026-12-11: full write-up restored ('Use the write-up below to answer questions 44 to 46', as on qandahelp's FAQ page); Myschool carries no write-up text. 'area, some government officials' (qandahelp has ', Some')."
+  },
+  {
+   "id": "waec-civ-2019-045",
+   "number": 45,
+   "stem": "Use the write-up below to answer questions 44 to 46. Seven months ago, the people of Okiti town were seen in large numbers staging a peaceful protest against the nonchalant attitude of the provincial government concerning the provision of social amenities in the area, some government officials came around and listened to their grievances. Today, things have changed for the better in Okiti town. There is a great improvement in infrastructural development and the people of the area now feel the presence of government in their town. Which of the following is not portrayed in the write-up above?",
+   "options": {
+    "A": "The importance of decentralisation",
+    "B": "Government responsiveness",
+    "C": "Intra-government relations",
+    "D": "Freedom of expression"
+   },
+   "correct": "A",
+   "solution": "The Okiti passage illustrates citizens exercising freedom of expression, intergovernmental action, and eventual government responsiveness; it does not focus on the importance of decentralization (Option A).",
+   "note": "FIXED 2026-12-11: write-up restored as for Q44."
+  },
+  {
+   "id": "waec-civ-2019-046",
+   "number": 46,
+   "stem": "Use the write-up below to answer questions 44 to 46. Seven months ago, the people of Okiti town were seen in large numbers staging a peaceful protest against the nonchalant attitude of the provincial government concerning the provision of social amenities in the area, some government officials came around and listened to their grievances. Today, things have changed for the better in Okiti town. There is a great improvement in infrastructural development and the people of the area now feel the presence of government in their town. From the above write-up, the action of Okiti people received prompt government attention because of the",
+   "options": {
+    "A": "existence of democratic governance",
+    "B": "need to support minority groups",
+    "C": "need to reward patriotic citizens",
+    "D": "election that was fast approaching"
+   },
+   "correct": "A",
+   "solution": "In a democratic system, public officials are accountable to voters and respond promptly to organized civic demands; thus the existence of democratic governance (Option A) enabled Okiti residents to secure swift action.",
+   "note": "FIXED 2026-12-11: write-up restored as for Q44. Option C completed to 'need to reward patriotic citizens' (qandahelp, WikiQuestions); Myschool/DanTops truncate it to 'need to reward patriotic'. Option D de-duplicated ('election that was fast approaching', qandahelp/WikiQuestions; Myschool/DanTops repeat 'election')."
+  },
+  {
+   "id": "waec-civ-2019-047",
+   "number": 47,
+   "stem": "Democracy could be described as a form of government in which people",
+   "options": {
+    "A": "develop interest in good governance",
+    "B": "produce sound political manifesto for national development.",
+    "C": "participate in the decision making process",
+    "D": "contribute to political liberation"
+   },
+   "correct": "C",
+   "solution": "Democracy is a form of government in which people participate in the decision-making process. In a democratic system, citizens have the right and opportunity to participate in the decision-making process, typically through voting, engaging in public debate and holding their elected representatives accountable. This participation ensures that the government reflects the will of the people. While the other options are related to aspects that can be encouraged or facilitated by a democratic system, they do not define democracy itself."
+  },
+  {
+   "id": "waec-civ-2019-048",
+   "number": 48,
+   "stem": "Which of the following is a focus of the activities of civil society?",
+   "options": {
+    "A": "Anonymity",
+    "B": "Equity",
+    "C": "Position seeking",
+    "D": "Policy implementation"
+   },
+   "correct": "B",
+   "solution": "Civil society organizations often focus on promoting equity, which ensures fair treatment, opportunities, and advancement for all individuals."
+  },
+  {
+   "id": "waec-civ-2019-049",
+   "number": 49,
+   "stem": "Which of the following principle prohibits public servants from being seen or heard in public",
+   "options": {
+    "A": "Permanence",
+    "B": "Impartiality",
+    "C": "Meritocracy",
+    "D": "Anonymity"
+   },
+   "correct": "D",
+   "solution": "Anonymity (Option D) requires career civil servants to work behind the scenes advising ministers without taking personal public credit or blame, leaving political responsibility to elected ministers."
+  },
+  {
+   "id": "waec-civ-2019-050",
+   "number": 50,
+   "stem": "Which of the following is the consequence of political apathy?",
+   "options": {
+    "A": "Unrest and secession in the country",
+    "B": "Emergence of incompetent leaders",
+    "C": "Lack of foreign direct investment",
+    "D": "Frequent military intervention"
+   },
+   "correct": "B",
+   "solution": "Political apathy, where citizens are disengaged and do not participate in the political process, can lead to the emergence of incompetent leaders. When people do not vote or engage in political activities, it reduces the chances of electing qualified and capable leaders, as the decision-making is left to a smaller, possibly less informed or motivated group. This can result in leaders being chosen who do not represent the best interests of the public.",
+   "note": "FIXED 2026-12-11: 'Unrest and secession in the country' as on qandahelp; Myschool/DanTops have the garbled 'Unrest and secession in Impartiality'. WikiQuestions' 'recession' is an OCR error for 'secession'."
+  }
+ ]
+}

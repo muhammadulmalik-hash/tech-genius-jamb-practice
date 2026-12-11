@@ -1,0 +1,660 @@
+{
+ "collected": "2026-12-11",
+ "collectedBy": "Scribd compilation of WASSCE June 2016 Data Processing Paper 1 (no account, free); cross-checked question by question against Myschool (no account, free), ulearngo.com, skolra.ng and prep50 (explanation.prep50.ng)",
+ "collectedSoFar": 40,
+ "diet": "single-paper-per-year (one paper per year; May/June and GCE not split)",
+ "note": "FULL PAPER: 40 of 40 questions. WAEC Data Processing Paper 1 (Objective) is a 40-question paper (1 hour, 40 marks). ORDER: Myschool's order for 2016 IS the paper order - the Scribd compilation headed 'WASSCE JUNE 2016 DATA PROCESSING 1 OBJECTIVE TEST QUESTIONS' lists the same 40 stems in exactly Myschool's sequence (Myschool Q47-Q86 = Q1-Q40, verified stem by stem; the compilation's OCR numbering drifts after Q28 but the sequence is unambiguous), and ulearngo lists the same stem set in reverse order (it mirrors Myschool, typos included). KEYS: Myschool's keys are adopted for 37 of 40; Q9, Q38 and Q40 are flagged (see flags). The Scribd compilation's printed answer key is an unreliable expo-style key: it disagrees with Myschool on 12 questions (Q1, Q2, Q3, Q9, Q10, Q16, Q18, Q20, Q34, Q35, Q37, Q40; its Q4 entry is OCR-garbled) and is provably wrong by subject knowledge on Q1 (Mauchly and Eckert), Q2 (third generation), Q3 (Bed), Q10 (two times), Q16 (Refresh), Q18 (CorelDraw), Q20 (C3), Q35 (tuple is a row), Q37 (files) and Q40 (heterogeneous cannot mean same DBMS), so it was never used as a tiebreaker. OPTIONS: 4 (A-D) throughout, as printed in both sources; Myschool shows FOUR options (A-D) while real WAEC papers have five in some subjects - this paper is a 4-option version and no 5th option was invented. FIGURES: no diagram figure; Q20-Q21 share a spreadsheet table, rendered as text in both stems (2018 precedent). No figure was missing, so none needed generating.",
+ "optionsObserved": 4,
+ "paper": "WAEC Data Processing 2016 Objective",
+ "purpose": "bank",
+ "qualityFlags": {
+  "diagramsNotDownloaded": [],
+  "diagramsSaved": [],
+  "duplicates": [],
+  "excludedNonObjective": "Theory questions not collected - objective paper only; Myschool lists 6 theory/practical items (Myschool Q87-Q92) under 'waec 2016' which were excluded (Paper 2). The Scribd compilation's Paper 2 theory questions were not collected either.",
+  "fixed": [
+   "waec-dpr-2016-002",
+   "waec-dpr-2016-003",
+   "waec-dpr-2016-004",
+   "waec-dpr-2016-008",
+   "waec-dpr-2016-010",
+   "waec-dpr-2016-011",
+   "waec-dpr-2016-014",
+   "waec-dpr-2016-015",
+   "waec-dpr-2016-017",
+   "waec-dpr-2016-018",
+   "waec-dpr-2016-019",
+   "waec-dpr-2016-020",
+   "waec-dpr-2016-021",
+   "waec-dpr-2016-024",
+   "waec-dpr-2016-025",
+   "waec-dpr-2016-026",
+   "waec-dpr-2016-027",
+   "waec-dpr-2016-028",
+   "waec-dpr-2016-029",
+   "waec-dpr-2016-030",
+   "waec-dpr-2016-031",
+   "waec-dpr-2016-032",
+   "waec-dpr-2016-033",
+   "waec-dpr-2016-035",
+   "waec-dpr-2016-036",
+   "waec-dpr-2016-038",
+   "waec-dpr-2016-040"
+  ],
+  "flagged": [
+   "waec-dpr-2016-009",
+   "waec-dpr-2016-038",
+   "waec-dpr-2016-040"
+  ],
+  "notes": [
+   "Q1: 'electrical' as printed in Myschool and the Scribd compilation (one web copy reads 'electronic'); Mauchly and Eckert (ENIAC) is the intended answer among the printed options - Skolra's rewritten version substitutes Konrad Zuse, who is not a printed option, so it does not arbitrate.",
+   "Q9: FLAGGED, key disputed (Myschool B voting process vs D calculating process by subject knowledge; Skolra's rewrite keys computation).",
+   "Q34: firewall adopted by elimination - spyware/malware are malicious programs themselves and a passcode is not a program; the stem most exactly describes an antivirus program, which is not printed (Skolra's rewrite keys antivirus at D, the same letter).",
+   "Q38: FLAGGED, key disputed (Myschool/Scribd printed key B Indexed vs A Direct; the stem does not distinguish them).",
+   "Q39: security adopted as marked by both Myschool and the Scribd printed key; integrity alone covers corruption, but the stem also names unauthorized access.",
+   "Q40: FLAGGED, key disputed (Myschool C vs D by definition; prep50's explanation describes D, some textbook banks key C).",
+   "Genuineness: normalised-stem overlap against adopted 2017/2019 papers is 0 and against 2018 is 1 (Q5, classifying computers, a repeated WAEC stem) - a genuine distinct 2016 set, no second-sitting merge. Myschool and ulearngo mirror each other and count as one vote."
+  ],
+  "optionSetsDiffer": [],
+  "replacedFromMyschool": [],
+  "solutionsRewritten": []
+ },
+ "questions": [
+  {
+   "correct": "C",
+   "id": "waec-dpr-2016-001",
+   "myschoolQ": 47,
+   "number": 1,
+   "options": {
+    "A": "Blaise Pascal",
+    "B": "Joseph Jacquard",
+    "C": "Mauchly and Eckert",
+    "D": "Von Leibniz"
+   },
+   "solution": "Mauchly and Eckert built ENIAC, the first general-purpose electronic digital computer; Pascal and Leibniz built mechanical calculators and Jacquard a punched-card loom.",
+   "stem": "Who developed the first digital electrical computer?"
+  },
+  {
+   "correct": "B",
+   "id": "waec-dpr-2016-002",
+   "myschoolQ": 48,
+   "note": "FIXED 2026-12-11: stem 'intergrated circuit' (Myschool) -> 'integrated circuits' (Scribd compilation).",
+   "number": 2,
+   "options": {
+    "A": "Fourth",
+    "B": "Third",
+    "C": "Second",
+    "D": "First"
+   },
+   "solution": "Integrated circuits define the third generation; vacuum tubes (first), transistors (second) and microprocessors (fourth) belong to the other generations.",
+   "stem": "Which generation of computers made use of integrated circuits?"
+  },
+  {
+   "correct": "A",
+   "id": "waec-dpr-2016-003",
+   "myschoolQ": 49,
+   "note": "FIXED 2026-12-11: stem 'alphebetical' -> 'alphabetic' (Scribd compilation).",
+   "number": 3,
+   "options": {
+    "A": "Bed",
+    "B": "Ax44jj",
+    "C": "AB+CD",
+    "D": "%"
+   },
+   "solution": "'Bed' contains letters only; Ax44jj mixes letters and digits, AB+CD contains a symbol, and % is a symbol.",
+   "stem": "Which of the following is an alphabetic data?"
+  },
+  {
+   "correct": "B",
+   "id": "waec-dpr-2016-004",
+   "myschoolQ": 50,
+   "note": "FIXED 2026-12-11: stem 'consist' -> 'consists' and 'video' restored to the list (Scribd compilation; Myschool omits video).",
+   "number": 4,
+   "options": {
+    "A": "data set",
+    "B": "multimedia data",
+    "C": "multi-purpose data",
+    "D": "multi-variable data"
+   },
+   "solution": "Data combining text, number, audio, video, graphic and animation is multimedia data.",
+   "stem": "The type of data which consists of text, number, audio, video, graphic and animation is called"
+  },
+  {
+   "correct": "A",
+   "id": "waec-dpr-2016-005",
+   "myschoolQ": 51,
+   "number": 5,
+   "options": {
+    "A": "Location",
+    "B": "Size",
+    "C": "Type",
+    "D": "Purpose"
+   },
+   "solution": "Computers are classified by size, type and purpose, not by location.",
+   "stem": "Which of the following factors is not considered when classifying computers?"
+  },
+  {
+   "correct": "D",
+   "id": "waec-dpr-2016-006",
+   "myschoolQ": 52,
+   "number": 6,
+   "options": {
+    "A": "MasterCard",
+    "B": "Credit card",
+    "C": "Verve card",
+    "D": "Sim card"
+   },
+   "solution": "MasterCard, credit card and Verve card are payment cards used for online shopping; a SIM card is not.",
+   "stem": "Which of the following is not used for online shopping?"
+  },
+  {
+   "correct": "A",
+   "id": "waec-dpr-2016-007",
+   "myschoolQ": 53,
+   "number": 7,
+   "options": {
+    "A": "Plagiarism",
+    "B": "E-Library",
+    "C": "Distance Learning",
+    "D": "Computer-based test"
+   },
+   "solution": "Plagiarism is a negative impact of ICT in education; e-library, distance learning and computer-based test are benefits.",
+   "stem": "Which of the following is a negative impact of ICT in education?"
+  },
+  {
+   "correct": "B",
+   "id": "waec-dpr-2016-008",
+   "myschoolQ": 54,
+   "note": "FIXED 2026-12-11: option C 'application' -> 'applications' (Scribd compilation).",
+   "number": 8,
+   "options": {
+    "A": "CPU and main memory",
+    "B": "Control unit and ALU",
+    "C": "Operating system and applications",
+    "D": "Main memory and storage"
+   },
+   "solution": "A processor (CPU) consists of the control unit and the arithmetic and logic unit (ALU).",
+   "stem": "Which of the following are parts of a computer processor?"
+  },
+  {
+   "correct": "B",
+   "flag": "KEY_DISPUTED: Myschool marks B (voting process) as the means data gathering does not involve, but voting gathers election data, while calculating is a processing stage that follows gathering - so D (calculating process) is at least as defensible, and Skolra's rewritten version of this stem keys 'computation' as the exception. The Scribd compilation's printed key marks C (measuring process), which is plainly a gathering means, confirming that key is unreliable and cannot arbitrate. No independent keyed source settles B vs D (9japastquestions and qandahelp have no 2016 Data Processing paper - both 404), so the question is flagged and excluded from serving rather than guessed.",
+   "id": "waec-dpr-2016-009",
+   "myschoolQ": 55,
+   "number": 9,
+   "options": {
+    "A": "counting process",
+    "B": "voting process",
+    "C": "measuring process",
+    "D": "calculating process"
+   },
+   "solution": "FLAGGED - see flag field.",
+   "stem": "Data gathering involves the following means except"
+  },
+  {
+   "correct": "C",
+   "id": "waec-dpr-2016-010",
+   "myschoolQ": 56,
+   "note": "FIXED 2026-12-11: stem '16bits'/'statement' -> '16 bits'/'statements'; trailing full stops dropped from options B-D (Scribd compilation).",
+   "number": 10,
+   "options": {
+    "A": "X can process half as much data as Y at the same time",
+    "B": "X can process the same amount of data as Y at the same time",
+    "C": "X can process two times as much data as Y at the same time",
+    "D": "X can process four times as much data as Y at the same time"
+   },
+   "solution": "A 32-bit word holds twice as many bits as a 16-bit word, so X can process two times as much data as Y at the same time.",
+   "stem": "Two computers, X and Y are such that the processor in X has a word size of 32 bits while that of Y is 16 bits. Which of the following statements is true?"
+  },
+  {
+   "correct": "D",
+   "id": "waec-dpr-2016-011",
+   "myschoolQ": 57,
+   "note": "FIXED 2026-12-11: stem 'deisplays' -> 'displays'; option B 'visual signal' -> 'visual signals' (Scribd compilation).",
+   "number": 11,
+   "options": {
+    "A": "antenna signals",
+    "B": "visual signals",
+    "C": "audio signals",
+    "D": "audio-visual signals"
+   },
+   "solution": "A television set displays information as audio-visual signals (sound and picture together).",
+   "stem": "The television set displays information as"
+  },
+  {
+   "correct": "C",
+   "id": "waec-dpr-2016-012",
+   "myschoolQ": 58,
+   "number": 12,
+   "options": {
+    "A": "Fire lighting",
+    "B": "Beating of drums",
+    "C": "Telephone",
+    "D": "Whistling"
+   },
+   "solution": "Fire lighting, beating of drums and whistling are ancient media; the telephone is a modern medium.",
+   "stem": "Which of the following is not an ancient medium for transmitting information?"
+  },
+  {
+   "correct": "A",
+   "id": "waec-dpr-2016-013",
+   "myschoolQ": 59,
+   "number": 13,
+   "options": {
+    "A": "Clients",
+    "B": "Peers",
+    "C": "routers",
+    "D": "switches"
+   },
+   "solution": "A server provides services to other computers called clients.",
+   "stem": "A server is a computer that provides services to other computers called"
+  },
+  {
+   "correct": "C",
+   "id": "waec-dpr-2016-014",
+   "myschoolQ": 60,
+   "note": "FIXED 2026-12-11: option C 'protocol' -> 'protocols' (Scribd compilation).",
+   "number": 14,
+   "options": {
+    "A": "transmission rules",
+    "B": "transfer rules",
+    "C": "protocols",
+    "D": "configurations"
+   },
+   "solution": "The rules for exchanging data on a network are known as protocols.",
+   "stem": "The rules for exchanging data on a network are known as"
+  },
+  {
+   "correct": "D",
+   "id": "waec-dpr-2016-015",
+   "myschoolQ": 61,
+   "note": "FIXED 2026-12-11: stem trailing '?' dropped; option A 'A program' -> 'program', option C 'hardware components' -> 'hardware component' (Scribd compilation).",
+   "number": 15,
+   "options": {
+    "A": "program that searches engines",
+    "B": "Computer engine that searches a database",
+    "C": "hardware component of a computer",
+    "D": "tool that searches the web"
+   },
+   "solution": "A search engine is a tool that searches the web.",
+   "stem": "A search engine is a"
+  },
+  {
+   "correct": "A",
+   "id": "waec-dpr-2016-016",
+   "myschoolQ": 62,
+   "number": 16,
+   "options": {
+    "A": "Refresh",
+    "B": "Forward",
+    "C": "Backward",
+    "D": "Redirect"
+   },
+   "solution": "Refresh reloads the latest copy of a web page; Forward and Backward move through browsing history.",
+   "stem": "The feature in a browser which enables users to open the latest copy of a webpage is"
+  },
+  {
+   "correct": "D",
+   "id": "waec-dpr-2016-017",
+   "myschoolQ": 63,
+   "note": "FIXED 2026-12-11: stem gains 'functions'; option A 'files and folder arrangement' -> 'files and folders management', option B 'storage location' -> 'storage locations management' (Scribd compilation; prep50 agrees).",
+   "number": 17,
+   "options": {
+    "A": "files and folders management",
+    "B": "storage locations management",
+    "C": "user profile creation",
+    "D": "protection from surge"
+   },
+   "solution": "An operating system manages files and folders, storage locations and user profiles; protection from surge is done by hardware, not the operating system.",
+   "stem": "An operating system will perform the following functions except"
+  },
+  {
+   "correct": "C",
+   "id": "waec-dpr-2016-018",
+   "myschoolQ": 64,
+   "note": "FIXED 2026-12-11: stem 'suites include' -> 'suite includes' (Scribd compilation).",
+   "number": 18,
+   "options": {
+    "A": "Word",
+    "B": "Access",
+    "C": "CorelDraw",
+    "D": "PowerPoint"
+   },
+   "solution": "Word, Access and PowerPoint are Microsoft Office applications; CorelDraw is not.",
+   "stem": "A Microsoft Office application suite includes all the following except"
+  },
+  {
+   "correct": "C",
+   "id": "waec-dpr-2016-019",
+   "myschoolQ": 65,
+   "note": "FIXED 2026-12-11: stem 'of the drawing tool bar' -> 'on the drawing tool bar' (Scribd compilation).",
+   "number": 19,
+   "options": {
+    "A": "Oval shape",
+    "B": "Line",
+    "C": "Drop Cap",
+    "D": "Arc"
+   },
+   "solution": "Oval shape, Line and Arc are drawing toolbar features; Drop Cap is a text-formatting feature.",
+   "stem": "Which of the following is not a feature on the drawing tool bar?"
+  },
+  {
+   "correct": "C",
+   "id": "waec-dpr-2016-020",
+   "myschoolQ": 66,
+   "note": "FIXED 2026-12-11: shared spreadsheet table rendered as text in the stem (2018 precedent), with the printed 'Use it to answer questions 20 and 21' line; first identification number read LP/P/1202 (Skolra table; Myschool LP/p/1202).",
+   "number": 20,
+   "options": {
+    "A": "A1",
+    "B": "A2",
+    "C": "C3",
+    "D": "E1"
+   },
+   "solution": "C3 holds 35000, a number. A1 and E1 hold headings and A2 holds the identification number LP/P/1202, which is not numeric data.",
+   "stem": "The MS Excel worksheet below shows the salary distribution for four staff of a company. The net salary is paid after deductions have been made. Use it to answer questions 20 and 21. S/N | A | B | C | D | E; 1 | IDENTIFICATION NUMBER | BASIC SALARY (N) | TOTAL ALLOWANCE (N) | TOTAL DEDUCTION (N) | NET SALARY (N); 2 | LP/P/1202 | 22000 | 29000 | 7000 | 44000; 3 | L/P/1250 | 26000 | 35000 | 9000 | 52000; 4 | L/P/3205 | 15000 | 21000 | 6000 | 30000; 5 | L/P/3215 | 33000 | 41000 | 8000 | 66000. Which of the following cells contain numeric data?"
+  },
+  {
+   "correct": "A",
+   "id": "waec-dpr-2016-021",
+   "myschoolQ": 67,
+   "note": "FIXED 2026-12-11: shared spreadsheet table rendered as text in the stem (2018 precedent); stem 'for mulas' -> 'formulas'.",
+   "number": 21,
+   "options": {
+    "A": "= B2 + C2 - D2",
+    "B": "= B2 + C2 + D2",
+    "C": "= (B2 + C2 + D2)/3",
+    "D": "= C2 - D2"
+   },
+   "solution": "Net salary = basic salary + total allowance - total deduction, so E2 = B2 + C2 - D2 (22000 + 29000 - 7000 = 44000).",
+   "stem": "The MS Excel worksheet below shows the salary distribution for four staff of a company. The net salary is paid after deductions have been made. Use it to answer questions 20 and 21. S/N | A | B | C | D | E; 1 | IDENTIFICATION NUMBER | BASIC SALARY (N) | TOTAL ALLOWANCE (N) | TOTAL DEDUCTION (N) | NET SALARY (N); 2 | LP/P/1202 | 22000 | 29000 | 7000 | 44000; 3 | L/P/1250 | 26000 | 35000 | 9000 | 52000; 4 | L/P/3205 | 15000 | 21000 | 6000 | 30000; 5 | L/P/3215 | 33000 | 41000 | 8000 | 66000. Which of the following formulas would be used to obtain the value in cell E2?"
+  },
+  {
+   "correct": "C",
+   "id": "waec-dpr-2016-022",
+   "myschoolQ": 68,
+   "number": 22,
+   "options": {
+    "A": "Attributes",
+    "B": "Objects",
+    "C": "Relationships",
+    "D": "Relations"
+   },
+   "solution": "In a DBMS, linking entities is used to represent relationships between them.",
+   "stem": "In Database Management System (DBMS), linking entities is used to represent?"
+  },
+  {
+   "correct": "D",
+   "id": "waec-dpr-2016-023",
+   "myschoolQ": 69,
+   "number": 23,
+   "options": {
+    "A": "Attribute key",
+    "B": "determinant",
+    "C": "entity key",
+    "D": "primary key"
+   },
+   "solution": "A primary key uniquely identifies one record from the others in a table.",
+   "stem": "A data element that uniquely identifies one record from the other in a table is the"
+  },
+  {
+   "correct": "D",
+   "id": "waec-dpr-2016-024",
+   "myschoolQ": 70,
+   "note": "FIXED 2026-12-11: option C 'ClipArt' -> 'Clip Art' (Scribd compilation).",
+   "number": 24,
+   "options": {
+    "A": "Transition",
+    "B": "Media",
+    "C": "Clip Art",
+    "D": "Animation"
+   },
+   "solution": "Animation controls the order in which objects enter a slide and their manner of appearance; a transition applies to the slide change itself.",
+   "stem": "In MS PowerPoint presentation, the special effects that control the order in which objects enter a slide and their manner of appearance is"
+  },
+  {
+   "correct": "A",
+   "id": "waec-dpr-2016-025",
+   "myschoolQ": 71,
+   "note": "FIXED 2026-12-11: stem 'a school' -> 'his school' with question mark; option B 'Pagemaker' -> 'PageMaker', option D 'word Perfect' -> 'WordPerfect' (Scribd compilation).",
+   "number": 25,
+   "options": {
+    "A": "Front Page",
+    "B": "PageMaker",
+    "C": "PowerPoint",
+    "D": "WordPerfect"
+   },
+   "solution": "Front Page (Microsoft FrontPage) is a web-design package; PageMaker is desktop publishing, PowerPoint presentation and WordPerfect word processing.",
+   "stem": "Which of these packages could be used by a Data Processing teacher to design a website for his school?"
+  },
+  {
+   "correct": "D",
+   "id": "waec-dpr-2016-026",
+   "myschoolQ": 72,
+   "note": "FIXED 2026-12-11: stem 'unwanted part' -> 'an unwanted part' (Scribd compilation; prep50 agrees).",
+   "number": 26,
+   "options": {
+    "A": "Shaping",
+    "B": "resizing",
+    "C": "editing",
+    "D": "cropping"
+   },
+   "solution": "Removing an unwanted part of an image is cropping.",
+   "stem": "In graphic packages, the process of removing an unwanted part of an image is known as"
+  },
+  {
+   "correct": "C",
+   "id": "waec-dpr-2016-027",
+   "myschoolQ": 73,
+   "note": "FIXED 2026-12-11: stem 'continuous' -> 'continued'; option A 'servicing' -> 'services' (Scribd compilation).",
+   "number": 27,
+   "options": {
+    "A": "services",
+    "B": "repairs",
+    "C": "maintenance",
+    "D": "installation"
+   },
+   "solution": "Routine check operations to ensure continued functioning are computer maintenance.",
+   "stem": "Routine checks operations on computers in order to ensure its continued functioning is known as computer"
+  },
+  {
+   "correct": "D",
+   "id": "waec-dpr-2016-028",
+   "myschoolQ": 74,
+   "note": "FIXED 2026-12-11: stem 'perfomance' -> 'performance'; option A 'using large monitors' -> 'using a larger monitor' (Scribd compilation).",
+   "number": 28,
+   "options": {
+    "A": "using a larger monitor",
+    "B": "using faster printer",
+    "C": "installing a scanner",
+    "D": "increasing the memory size"
+   },
+   "solution": "Increasing the memory size enhances performance; a larger monitor, faster printer or scanner does not.",
+   "stem": "The performance of the computer can be enhanced by"
+  },
+  {
+   "correct": "A",
+   "id": "waec-dpr-2016-029",
+   "myschoolQ": 75,
+   "note": "FIXED 2026-12-11: stem 'regulates' -> 'regulate' and trailing 'computer' restored (Scribd compilation; Myschool omits it, leaving 'called' dangling).",
+   "number": 29,
+   "options": {
+    "A": "ethics",
+    "B": "conduct",
+    "C": "attitude",
+    "D": "appreciation"
+   },
+   "solution": "The moral principles regulating computer use are computer ethics.",
+   "stem": "The moral principles that regulate the use of computers, its accessories and environment are called computer"
+  },
+  {
+   "correct": "A",
+   "id": "waec-dpr-2016-030",
+   "myschoolQ": 76,
+   "note": "FIXED 2026-12-11: stem 'itself'/'electronic discharge' -> 'himself'/'electrostatic discharge' (Scribd compilation).",
+   "number": 30,
+   "options": {
+    "A": "wrist strap",
+    "B": "voltmeter",
+    "C": "screw driver",
+    "D": "magnet"
+   },
+   "solution": "An anti-static wrist strap protects against electrostatic discharge.",
+   "stem": "A technician can protect himself from electrostatic discharge by using"
+  },
+  {
+   "correct": "A",
+   "id": "waec-dpr-2016-031",
+   "myschoolQ": 77,
+   "note": "FIXED 2026-12-11: stem 'prevent' -> 'prevents'; option B 'File conversation' -> 'File conversion' (Scribd compilation).",
+   "number": 31,
+   "options": {
+    "A": "File backup",
+    "B": "File conversion",
+    "C": "File maintenance",
+    "D": "File sorting"
+   },
+   "solution": "File backup prevents file loss by keeping a copy that can be restored.",
+   "stem": "Which of the following operations prevents file loss?"
+  },
+  {
+   "correct": "A",
+   "id": "waec-dpr-2016-032",
+   "myschoolQ": 78,
+   "note": "FIXED 2026-12-11: stem 'Acomputer pofessional' -> 'A computer professional'; 'computer based' -> 'computer-based' (Scribd compilation).",
+   "number": 32,
+   "options": {
+    "A": "system analyst",
+    "B": "system administrator",
+    "C": "computer programmer",
+    "D": "computer engineer"
+   },
+   "solution": "A system analyst studies an existing system with a view to evolving a computer-based system from it.",
+   "stem": "A computer professional who studies an existing system with a view to evolving a computer-based system from it is"
+  },
+  {
+   "correct": "D",
+   "id": "waec-dpr-2016-033",
+   "myschoolQ": 79,
+   "note": "FIXED 2026-12-11: option D 'typing of keyboard' -> 'typing on keyboard' (Scribd compilation).",
+   "number": 33,
+   "options": {
+    "A": "downloading files",
+    "B": "e-mail attachment",
+    "C": "pen drives",
+    "D": "typing on keyboard"
+   },
+   "solution": "Viruses spread through downloaded files, e-mail attachments and pen drives, not by typing on a keyboard.",
+   "stem": "Computer virus cannot be transmitted by"
+  },
+  {
+   "correct": "D",
+   "id": "waec-dpr-2016-034",
+   "myschoolQ": 80,
+   "number": 34,
+   "options": {
+    "A": "spyware",
+    "B": "passcode",
+    "C": "malware",
+    "D": "firewall"
+   },
+   "solution": "By elimination: spyware and malware are themselves malicious programs and a passcode is not a program, so the firewall is the intended answer (an antivirus program, which the stem describes most exactly, is not among the printed options).",
+   "stem": "A program designed to detect and prevent malicious programs from a computer system is"
+  },
+  {
+   "correct": "C",
+   "id": "waec-dpr-2016-035",
+   "myschoolQ": 81,
+   "note": "FIXED 2026-12-11: stem trailing '?' dropped; option A 'A column of table' -> 'column of a table' (Scribd compilation).",
+   "number": 35,
+   "options": {
+    "A": "column of a table",
+    "B": "key of a table",
+    "C": "row of a table",
+    "D": "two-dimensional table"
+   },
+   "solution": "In the relational model a tuple is a row of a table; a column is an attribute.",
+   "stem": "In relational model, a tuple is a"
+  },
+  {
+   "correct": "A",
+   "id": "waec-dpr-2016-036",
+   "myschoolQ": 82,
+   "note": "FIXED 2026-12-11: stem 'Relationship ... are' -> 'Relationships ... are'; option D 'candidates keys' -> 'candidate keys' (Scribd compilation).",
+   "number": 36,
+   "options": {
+    "A": "foreign keys",
+    "B": "determinants",
+    "C": "composite keys",
+    "D": "candidate keys"
+   },
+   "solution": "Relationships between tables in a relational model are created by foreign keys.",
+   "stem": "Relationships between tables in a relational model are created by"
+  },
+  {
+   "correct": "B",
+   "id": "waec-dpr-2016-037",
+   "myschoolQ": 83,
+   "number": 37,
+   "options": {
+    "A": "folders",
+    "B": "files",
+    "C": "documents",
+    "D": "directories"
+   },
+   "solution": "Computers store data as files; folders and directories organise files.",
+   "stem": "Computers store data as"
+  },
+  {
+   "correct": "B",
+   "flag": "KEY_DISPUTED: Myschool and the Scribd compilation's printed key both mark B (Indexed), but the stem - records kept in order of arrival, latest record retrieved first - does not pick out indexed access over direct access: either lets the latest record be reached without scanning from the first, while sequential access would retrieve the earliest first and batch is a processing mode, not an access method for this. No independent keyed source settles B vs A (9japastquestions and qandahelp 404 for 2016; Skolra does not show this question; ulearngo answers are behind sign-in), and the Scribd printed key is provably wrong on many other questions, so the question is flagged and excluded from serving rather than guessed.",
+   "id": "waec-dpr-2016-038",
+   "myschoolQ": 84,
+   "note": "FIXED 2026-12-11: stem 'files access method' -> 'file access method'; option D capitalised. Key disputed - see flag.",
+   "number": 38,
+   "options": {
+    "A": "Direct",
+    "B": "Indexed",
+    "C": "Batch",
+    "D": "Sequential"
+   },
+   "solution": "FLAGGED - see flag field.",
+   "stem": "The records of students in a school are kept in order of their arrival. What file access method would be used to access a student's record if the latest record would first be retrieved?"
+  },
+  {
+   "correct": "A",
+   "id": "waec-dpr-2016-039",
+   "myschoolQ": 85,
+   "number": 39,
+   "options": {
+    "A": "security",
+    "B": "secrecy",
+    "C": "intergrity",
+    "D": "coding"
+   },
+   "solution": "Prevention of data from corruption and unauthorized access is a function of data security (integrity covers corruption/accuracy alone; the unauthorized-access half of the stem points to security).",
+   "stem": "The prevention of data from corruption and unauthorized access is a function of data"
+  },
+  {
+   "correct": "C",
+   "flag": "KEY_DISPUTED: Myschool marks C (different DBMS at each location, data not distributed across all nodes), and some textbook MCQ banks key the same option, but a distributed database by definition has its data distributed across nodes, which points to D (different DBMS, data distributed across all nodes); prep50's explanation describes D and other banks key D. The Scribd compilation's printed key marks A (same DBMS), which contradicts 'heterogeneous' outright and confirms that key cannot arbitrate. With credible sources on both C and D and no marking scheme available, the question is flagged and excluded from serving rather than guessed.",
+   "id": "waec-dpr-2016-040",
+   "myschoolQ": 86,
+   "note": "FIXED 2026-12-11: options B-D 'DBSM' -> 'DBMS' (Scribd compilation). Key disputed - see flag.",
+   "number": 40,
+   "options": {
+    "A": "Same DBMS is used at each location but data are not distributed across all nodes.",
+    "B": "Same DBMS is used at each location with data distributed across all nodes.",
+    "C": "Different DBMS is used at each location and data are not distributed across all nodes.",
+    "D": "Different DBMS is used at each location and data are distributed across all nodes."
+   },
+   "solution": "FLAGGED - see flag field.",
+   "stem": "Which of the following defines heterogeneous distributed database?"
+  }
+ ],
+ "source": "https://www.scribd.com/document/725003211/Data-Processing-SSS30001-and-JSS3 (compilation containing 'WASSCE JUNE 2016 DATA PROCESSING 1 OBJECTIVE TEST QUESTIONS' - stems, options and order; its printed answer key is unreliable and was not used as a tiebreaker) - collected free with no account, verified and fixed 2026-12-11; keys from https://myschool.ng/classroom/data-processing?exam_type=waec (Myschool Q47-Q92, via the read-only cross-check copy papers/myschool-crosscheck/waec-dap-2016-objective.json); cross-checked against https://app.ulearngo.com/past-questions/data-processing/waec?year=2016 (same stem set, reverse order, stems only), https://skolra.ng/waec-past-questions/data-processing/2016 (holds 40, shows 10, options software-rewritten; its Q4 table confirms LP/P/1202) and explanation.prep50.ng (Q10, Q14, Q17, Q26, Q40). 9japastquestions.com/questions/waec/data-processing/2016-objective and qandahelp.com/waec-ssce-internal/data-processing/2016 both return 404 (checked 2026-12-11); DanTops Academy carries no Data Processing paper.",
+ "subject": "Data Processing",
+ "subjectSlug": "data-processing",
+ "totalQuestions": 40,
+ "type": "objective",
+ "year": 2016
+}
