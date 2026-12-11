@@ -5,8 +5,10 @@ import { loadQuestionBank } from "@/lib/questions";
 const mocks = vi.hoisted(() => ({
   getCurrentUser: vi.fn(),
   getPinnedQuestion: vi.fn(),
+  getPinnedQuestions: vi.fn(),
   recordQuestionView: vi.fn(),
   checkQuestionView: vi.fn(),
+  checkQuestionRun: vi.fn(),
   hasActiveSubscription: vi.fn(),
 }));
 
@@ -20,8 +22,10 @@ vi.mock("@/lib/auth", () => ({
 
 vi.mock("@/lib/examSession", () => ({
   getPinnedQuestion: mocks.getPinnedQuestion,
+  getPinnedQuestions: mocks.getPinnedQuestions,
   recordQuestionView: mocks.recordQuestionView,
   checkQuestionView: mocks.checkQuestionView,
+  checkQuestionRun: mocks.checkQuestionRun,
   FREE_VIEW_LIMIT: 10,
 }));
 
@@ -36,19 +40,30 @@ function getRequest(sessionKey: string, index: string, extra = ""): Request {
   );
 }
 
+function runRequest(sessionKey: string, indices: string, extra = ""): Request {
+  return new Request(
+    `http://localhost/api/exam-questions?sessionKey=${encodeURIComponent(sessionKey)}&indices=${indices}${extra}`,
+    { method: "GET" },
+  );
+}
+
 beforeEach(() => {
   mocks.getCurrentUser.mockClear();
   mocks.getPinnedQuestion.mockClear();
+  mocks.getPinnedQuestions.mockClear();
   mocks.recordQuestionView.mockClear();
   mocks.checkQuestionView.mockClear();
+  mocks.checkQuestionRun.mockClear();
   mocks.hasActiveSubscription.mockClear();
   mocks.getCurrentUser.mockResolvedValue({ id: "user-1" });
   mocks.getPinnedQuestion.mockResolvedValue(null);
+  mocks.getPinnedQuestions.mockResolvedValue(null);
   // A subscriber by default, so the existing serve tests run
   // uncapped; the budget tests below switch this off.
   mocks.hasActiveSubscription.mockResolvedValue(true);
   mocks.recordQuestionView.mockResolvedValue({ allowed: true, alreadyViewed: false });
   mocks.checkQuestionView.mockResolvedValue({ allowed: true, alreadyViewed: false });
+  mocks.checkQuestionRun.mockResolvedValue([]);
 });
 
 describe("GET /api/exam-questions", () => {
@@ -324,5 +339,121 @@ describe("GET /api/exam-questions", () => {
     expect(res.status).toBe(404);
     expect(mocks.checkQuestionView).not.toHaveBeenCalled();
     expect(mocks.recordQuestionView).not.toHaveBeenCalled();
+  });
+});
+
+describe("GET /api/exam-questions — a run of questions in one request", () => {
+  /** A pinned run over the physics bank, as getPinnedQuestions resolves it. */
+  async function pinRun(indices: number[]) {
+    const bank = await loadQuestionBank("physics", 1);
+    mocks.getPinnedQuestions.mockResolvedValue({
+      batch: 1,
+      mode: "practice",
+      title: "Physics Practice",
+      durationMin: null,
+      questions: indices.map((index) => ({
+        index,
+        id: bank[index].id,
+        subject: "physics",
+      })),
+    });
+    return bank;
+  }
+
+  it("serves a run of pinned stems in one response — stems only, never answers", async () => {
+    const bank = await pinRun([0, 1, 2]);
+    const res = await GET(runRequest("k", "0,1,2"));
+    expect(res.status).toBe(200);
+    expect(res.headers.get("Cache-Control")).toContain("no-store");
+    const data = (await res.json()) as {
+      questions: { index: number; question: { id: string; question: string; answer?: number; explanation?: string } }[];
+    };
+    expect(data.questions.map((q) => q.index)).toEqual([0, 1, 2]);
+    expect(data.questions.map((q) => q.question.id)).toEqual([
+      bank[0].id,
+      bank[1].id,
+      bank[2].id,
+    ]);
+    for (const entry of data.questions) {
+      expect(entry.question).not.toHaveProperty("answer");
+      expect(entry.question).not.toHaveProperty("explanation");
+    }
+    expect(mocks.getPinnedQuestions).toHaveBeenCalledWith("user-1", "k", [0, 1, 2]);
+    // A subscriber's run is never budget-checked, and a run
+    // records no views for anyone.
+    expect(mocks.checkQuestionRun).not.toHaveBeenCalled();
+    expect(mocks.recordQuestionView).not.toHaveBeenCalled();
+  });
+
+  it("a free user's run withholds every stem past the budget — refused entries, no stems", async () => {
+    const bank = await pinRun([8, 9, 10, 11]);
+    mocks.hasActiveSubscription.mockResolvedValue(false);
+    // Eight viewed, two of budget left: the run's first two
+    // stems are served, the rest withheld.
+    mocks.checkQuestionRun.mockResolvedValue([
+      { index: 8, allowed: true, alreadyViewed: false },
+      { index: 9, allowed: true, alreadyViewed: false },
+      { index: 10, allowed: false, alreadyViewed: false },
+      { index: 11, allowed: false, alreadyViewed: false },
+    ]);
+    const res = await GET(runRequest("k", "8,9,10,11"));
+    expect(res.status).toBe(200);
+    const data = (await res.json()) as {
+      questions: { index: number; question?: { id: string }; refused?: boolean }[];
+    };
+    expect(data.questions[0].question?.id).toBe(bank[8].id);
+    expect(data.questions[1].question?.id).toBe(bank[9].id);
+    expect(data.questions[2]).toEqual({ index: 10, refused: true });
+    expect(data.questions[3]).toEqual({ index: 11, refused: true });
+    // The withheld stems are nowhere in the response.
+    const json = JSON.stringify(data);
+    expect(json).not.toContain(bank[10].question);
+    expect(json).not.toContain(bank[11].question);
+    expect(mocks.checkQuestionRun).toHaveBeenCalledWith("user-1", "k", [8, 9, 10, 11]);
+    // A run records no views: each stem's view is recorded by
+    // the display fetch when the student opens it.
+    expect(mocks.recordQuestionView).not.toHaveBeenCalled();
+  });
+
+  it("a free user's run of already-viewed questions is served whole", async () => {
+    await pinRun([0, 1]);
+    mocks.hasActiveSubscription.mockResolvedValue(false);
+    mocks.checkQuestionRun.mockResolvedValue([
+      { index: 0, allowed: true, alreadyViewed: true },
+      { index: 1, allowed: true, alreadyViewed: true },
+    ]);
+    const res = await GET(runRequest("k", "0,1"));
+    expect(res.status).toBe(200);
+    const data = (await res.json()) as { questions: { question?: unknown }[] };
+    expect(data.questions.every((q) => q.question)).toBe(true);
+    expect(mocks.recordQuestionView).not.toHaveBeenCalled();
+  });
+
+  it("returns 404 when there is no pin, or an index is outside the pinned exam", async () => {
+    const res = await GET(runRequest("k", "0,1,2"));
+    expect(res.status).toBe(404);
+    expect((await res.json()) as { error: string }).toEqual({
+      error: "That question is not part of this test.",
+    });
+    expect(mocks.checkQuestionRun).not.toHaveBeenCalled();
+  });
+
+  it("rejects a malformed run — empty, non-integer, negative, over-long, or mixed with index", async () => {
+    for (const indices of ["", "1,,2", "1.5,2", "-1,2", "abc", Array.from({ length: 21 }, (_, i) => i).join(",")]) {
+      const res = await GET(runRequest("k", indices));
+      expect(res.status).toBe(400);
+    }
+    const both = await GET(runRequest("k", "0,1", "&index=0"));
+    expect(both.status).toBe(400);
+    const byId = await GET(runRequest("k", "0,1", "&id=phy-1"));
+    expect(byId.status).toBe(400);
+    expect(mocks.getPinnedQuestions).not.toHaveBeenCalled();
+  });
+
+  it("refuses a run without sign-in", async () => {
+    mocks.getCurrentUser.mockResolvedValue(null);
+    const res = await GET(runRequest("k", "0,1"));
+    expect(res.status).toBe(401);
+    expect(mocks.getPinnedQuestions).not.toHaveBeenCalled();
   });
 });

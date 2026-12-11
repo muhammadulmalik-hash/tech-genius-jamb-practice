@@ -146,6 +146,77 @@ export async function checkQuestionView(
 }
 
 /**
+ * The budget decision for a RUN of questions — the stems the
+ * exam room fetches in one request so moving through them
+ * never waits on the network (see the run fetch on
+ * GET /api/exam-questions). Pure — no database. The decisions
+ * are made in request order, exactly as if the student opened
+ * the questions one by one in that order: a question already
+ * viewed is always allowed and costs nothing; a new question
+ * is allowed only while the budget still has room for it,
+ * counting the new stems already allowed earlier in this same
+ * run. So a run response can never carry a stem beyond the
+ * remaining budget — the stems past it are withheld, and the
+ * paywall still meets the student on the 11th distinct
+ * question they actually open. A repeated index in one run is
+ * decided once: the second occurrence is the same stem, never
+ * a second charge against the budget.
+ */
+export function checkRunBudget(
+  viewed: number[],
+  indices: number[],
+): { index: number; allowed: boolean; alreadyViewed: boolean }[] {
+  const viewedSet = new Set(viewed);
+  const allowedNew = new Set<number>();
+  return indices.map((index) => {
+    const alreadyViewed = viewedSet.has(index);
+    if (alreadyViewed || allowedNew.has(index)) {
+      return { index, allowed: true, alreadyViewed };
+    }
+    if (viewed.length + allowedNew.size < FREE_VIEW_LIMIT) {
+      allowedNew.add(index);
+      return { index, allowed: true, alreadyViewed: false };
+    }
+    return { index, allowed: false, alreadyViewed: false };
+  });
+}
+
+/**
+ * The budget decisions for a run of questions, WITHOUT
+ * recording anything — for a run fetch (see
+ * GET /api/exam-questions with indices=...). Fetching a run
+ * records no views, exactly like a prefetch: the budget
+ * counts questions actually opened, so the run only checks
+ * which of its stems the student may be sent. Each stem's
+ * view is recorded by the display fetch when the student
+ * opens that question. Returns null when there is no pin for
+ * this test. Read-only: the row is never written, so a run
+ * can never spend a view on a question the student never
+ * opens — and the stems past the budget are withheld from
+ * the response, so a free user can never see an 11th stem by
+ * way of a run.
+ */
+export async function checkQuestionRun(
+  userId: string,
+  sessionKey: string,
+  indices: number[],
+): Promise<{ index: number; allowed: boolean; alreadyViewed: boolean }[] | null> {
+  if (!prisma) return null;
+  if (indices.some((index) => !Number.isInteger(index) || index < 0)) return null;
+  const db = prisma;
+  // One retry when the connection died (see ./dbRetry), exactly
+  // like the single-question check above.
+  return withDbRetry(async () => {
+    const row = await db.examSession.findUnique({
+      where: { userId_sessionKey: { userId, sessionKey } },
+      select: { viewedIndices: true },
+    });
+    if (!row) return null;
+    return checkRunBudget(parseViewedIndices(row.viewedIndices), indices);
+  });
+}
+
+/**
  * Record that this student opened one question of this test,
  * and say whether the view budget allows it — for a student
  * WITHOUT an active subscription (subscribers never call this:
@@ -432,4 +503,64 @@ export async function getPinnedQuestion(
     start += section.questionIds.length;
   }
   return null;
+}
+
+/**
+ * The questions at a run of indices of this student's pinned
+ * exam — the run fetch (see GET /api/exam-questions with
+ * indices=...), resolved against the pin in one read. Each
+ * entry names the question id and subject at that index, in
+ * request order, with the batch they came from; the caller
+ * looks the stems up by id in the pinned batch's banks. Null
+ * when there is no pin, the pin has expired, or ANY index is
+ * outside the exam: a run is served whole or not at all, and
+ * the response never says which index was wrong — the same
+ * one-message rule as the single-question fetch above. The
+ * indices are the only thing the browser sends, so no
+ * question outside the pinned exam can be asked for, in a run
+ * any more than one at a time.
+ */
+export async function getPinnedQuestions(
+  userId: string,
+  sessionKey: string,
+  indices: number[],
+  now = new Date(),
+): Promise<{
+  batch: number;
+  mode: "mock" | "practice";
+  title: string;
+  durationMin: number | null;
+  questions: { index: number; id: string; subject: SubjectSlug }[];
+} | null> {
+  if (indices.some((index) => !Number.isInteger(index) || index < 0)) return null;
+  const pin = await getExamPin(userId, sessionKey, now);
+  if (!pin) return null;
+  const total = shellTotalQuestions(pinToShell(pin));
+  if (indices.some((index) => index >= total)) return null;
+  // Section start offsets, so each index resolves to its
+  // section and its place inside it.
+  const starts: number[] = [];
+  let start = 0;
+  for (const section of pin.sections) {
+    starts.push(start);
+    start += section.questionIds.length;
+  }
+  const questions = indices.map((index) => {
+    const sectionIndex = starts.findIndex(
+      (s, i) => index >= s && index < s + pin.sections[i].questionIds.length,
+    );
+    const section = pin.sections[sectionIndex];
+    return {
+      index,
+      id: section.questionIds[index - starts[sectionIndex]],
+      subject: section.subject,
+    };
+  });
+  return {
+    batch: pin.batch,
+    mode: pin.mode,
+    title: pin.title,
+    durationMin: pin.durationMin,
+    questions,
+  };
 }

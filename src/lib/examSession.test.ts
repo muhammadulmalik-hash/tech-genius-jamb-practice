@@ -1,12 +1,15 @@
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import {
   addViewedIndex,
+  checkQuestionRun,
   checkQuestionView,
+  checkRunBudget,
   checkViewBudget,
   FREE_VIEW_LIMIT,
   getExamPin,
   getOrCreateExamPin,
   getPinnedQuestion,
+  getPinnedQuestions,
   parseViewedIndices,
   pinFromExam,
   pinFromRow,
@@ -464,5 +467,115 @@ describe("checkQuestionView — the prefetch check: read-only, never a view", ()
     expect(await checkQuestionView("user-1", "k", -1)).toBeNull();
     expect(await checkQuestionView("user-1", "k", 1.5)).toBeNull();
     expect(mocks.update).not.toHaveBeenCalled();
+  });
+});
+
+describe("checkRunBudget — a run never carries a stem past the budget", () => {
+  it("allows a whole run while the budget covers it", () => {
+    expect(checkRunBudget([], [0, 1, 2, 3])).toEqual([
+      { index: 0, allowed: true, alreadyViewed: false },
+      { index: 1, allowed: true, alreadyViewed: false },
+      { index: 2, allowed: true, alreadyViewed: false },
+      { index: 3, allowed: true, alreadyViewed: false },
+    ]);
+  });
+
+  it("withholds the stems past the remaining budget, in request order", () => {
+    // Eight viewed, two of budget left: the run's first two
+    // new stems are allowed, the rest are refused — the run
+    // response never carries an 11th stem.
+    const decisions = checkRunBudget([0, 1, 2, 3, 4, 5, 6, 7], [8, 9, 10, 11]);
+    expect(decisions).toEqual([
+      { index: 8, allowed: true, alreadyViewed: false },
+      { index: 9, allowed: true, alreadyViewed: false },
+      { index: 10, allowed: false, alreadyViewed: false },
+      { index: 11, allowed: false, alreadyViewed: false },
+    ]);
+  });
+
+  it("already-viewed stems in a run cost nothing, however full the budget is", () => {
+    const ten = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9];
+    expect(checkRunBudget(ten, [9, 10, 0])).toEqual([
+      { index: 9, allowed: true, alreadyViewed: true },
+      { index: 10, allowed: false, alreadyViewed: false },
+      { index: 0, allowed: true, alreadyViewed: true },
+    ]);
+  });
+
+  it("a repeated index in one run is charged once, never twice", () => {
+    // Nine viewed, one of budget left: the same new index
+    // twice in the run is allowed both times on the one
+    // charge, and the next new index is refused.
+    expect(checkRunBudget([0, 1, 2, 3, 4, 5, 6, 7, 8], [20, 20, 21])).toEqual([
+      { index: 20, allowed: true, alreadyViewed: false },
+      { index: 20, allowed: true, alreadyViewed: false },
+      { index: 21, allowed: false, alreadyViewed: false },
+    ]);
+  });
+});
+
+describe("checkQuestionRun — the run check: read-only, never a view", () => {
+  function storedRow(viewedIndices: unknown) {
+    return { viewedIndices };
+  }
+
+  it("decides the whole run in one read and writes nothing", async () => {
+    mocks.findUnique.mockResolvedValue(storedRow([0, 1, 2, 3, 4, 5, 6, 7]));
+    const decisions = await checkQuestionRun("user-1", "k", [8, 9, 10]);
+    expect(decisions).toEqual([
+      { index: 8, allowed: true, alreadyViewed: false },
+      { index: 9, allowed: true, alreadyViewed: false },
+      { index: 10, allowed: false, alreadyViewed: false },
+    ]);
+    expect(mocks.findUnique).toHaveBeenCalledTimes(1);
+    expect(mocks.findUnique).toHaveBeenCalledWith({
+      where: { userId_sessionKey: { userId: "user-1", sessionKey: "k" } },
+      select: { viewedIndices: true },
+    });
+    expect(mocks.update).not.toHaveBeenCalled();
+  });
+
+  it("returns null when there is no pin for the test", async () => {
+    mocks.findUnique.mockResolvedValue(null);
+    expect(await checkQuestionRun("user-1", "k", [0, 1])).toBeNull();
+    expect(mocks.update).not.toHaveBeenCalled();
+  });
+
+  it("returns null for a bad index and never writes", async () => {
+    mocks.findUnique.mockResolvedValue(storedRow([]));
+    expect(await checkQuestionRun("user-1", "k", [0, -1])).toBeNull();
+    expect(await checkQuestionRun("user-1", "k", [1.5])).toBeNull();
+    expect(mocks.update).not.toHaveBeenCalled();
+  });
+});
+
+describe("getPinnedQuestions — a run resolved against the pin", () => {
+  it("resolves every index of the run, across sections, in request order", async () => {
+    const pin = pinFromExam("user-1", "k", makeExam(), 1, NOW);
+    mocks.findUnique.mockResolvedValue(rowFromPin(pin));
+    const run = await getPinnedQuestions("user-1", "k", [2, 0, 1], NOW);
+    expect(run).toEqual({
+      batch: 1,
+      mode: "mock",
+      title: "JAMB Mock Exam",
+      durationMin: 120,
+      questions: [
+        { index: 2, id: "phy-1", subject: "physics" },
+        { index: 0, id: "eng-1", subject: "english" },
+        { index: 1, id: "eng-2", subject: "english" },
+      ],
+    });
+  });
+
+  it("returns null when any index is outside the pinned exam — the run is whole or nothing", async () => {
+    const pin = pinFromExam("user-1", "k", makeExam(), 1, NOW);
+    mocks.findUnique.mockResolvedValue(rowFromPin(pin));
+    expect(await getPinnedQuestions("user-1", "k", [0, 3], NOW)).toBeNull();
+    expect(await getPinnedQuestions("user-1", "k", [-1], NOW)).toBeNull();
+  });
+
+  it("returns null when there is no pin at all", async () => {
+    mocks.findUnique.mockResolvedValue(null);
+    expect(await getPinnedQuestions("user-1", "k", [0, 1], NOW)).toBeNull();
   });
 });
