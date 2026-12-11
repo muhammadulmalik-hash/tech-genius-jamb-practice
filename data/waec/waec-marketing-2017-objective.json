@@ -1,0 +1,633 @@
+{
+ "collected": "2026-12-11",
+ "collectedBy": "qandahelp.com (no account, free)",
+ "collectedSoFar": 40,
+ "diet": "single-paper-per-year (one paper per year; May/June and GCE not split)",
+ "note": "Adopted into the WAEC bank 2026-12-11 after question-by-question verification against qandahelp.com (primary: full stems + 4 options + keys + explanations, 40 questions, pages /2270-/2309) and the Myschool cross-check copy (40 Qs, Myschool Q61326-Q61371 objective, 6 theory excluded), with Skolra's 2017 page (10 shown questions; holds all 40) as a content vote. PAPER LENGTH 40 (complete, not SHORT 10): the WAEC Marketing syllabus states Paper 1 is 'forty multiple-choice objective questions' in 50 minutes for 40 marks; qandahelp numbers its 2017 Marketing questions 1-40; Myschool holds exactly 40 objective questions; Skolra holds 40 from this paper. The Myschool cross-check file's note claiming 'real WAEC Marketing Paper 1 is 50' is wrong and is NOT carried into the bank file. QUESTION ORDER: qandahelp and Myschool carry the same 40 stems in the same order. Genuineness: 0 exact normalised-stem overlap with the bank's Marketing 2018/2019 papers and the Myschool Marketing 2016 copy; no second/GCE set found. 9japastquestions has NO 2017 Marketing paper (its Marketing listing shows 2022-2025 only); examoga has no Marketing section (404); DanTops Academy carries no Marketing. FIXED: Q3 key, Q4 stem, Q5 key + solution rewritten, Q6 stem, Q9 stem casing, Q11 key, Q13 stem/options, Q14 stem + option order, Q15 option, Q16 option, Q17 stem, Q19 key, Q20 option, Q24 key, Q25 stem, Q26 stem, Q28 key + stem, Q29 stem, Q30 stem, Q31 stem/option, Q32 key, Q33 key + solution LaTeX, Q34 option, Q35 option, Q37 key, Q38 key. No question flagged: the 10 key disagreements (Q3, Q5, Q11, Q19, Q24, Q28, Q32, Q33, Q37, Q38) were resolved on multi-source votes plus textbook grounds, with dissent recorded in per-question notes (2018/2020 precedent); 9 adopt qandahelp, Q5 adopts Myschool/Skolra (Four). The Myschool Q32 duplicate-label flag is resolved — the adopted version has clean labels. DIAGRAMS: none — no 2017 objective question refers to a figure, qandahelp records has_image false for all 40 questions, and the Myschool copy records 0 diagrams. qandahelp shows FOUR options (A-D) while real WAEC papers have five; this paper is a 4-option version. Solutions are qandahelp's explanations with the closing 'Therefore...' sentence removed and LaTeX fragments cleaned, except Q5 which is rewritten (see solutionsRewritten).",
+ "optionsObserved": 4,
+ "paper": "WAEC Marketing 2017 Objective",
+ "purpose": "bank",
+ "qualityFlags": {
+  "diagramsNotDownloaded": [],
+  "diagramsSaved": [],
+  "duplicates": [],
+  "excludedNonObjective": [
+   "Myschool Q61442",
+   "Myschool Q61443",
+   "Myschool Q61444",
+   "Myschool Q61445",
+   "Myschool Q61446",
+   "Myschool Q61447"
+  ],
+  "fixed": [
+   "waec-mkt-2017-003",
+   "waec-mkt-2017-004",
+   "waec-mkt-2017-005",
+   "waec-mkt-2017-006",
+   "waec-mkt-2017-009",
+   "waec-mkt-2017-011",
+   "waec-mkt-2017-013",
+   "waec-mkt-2017-014",
+   "waec-mkt-2017-015",
+   "waec-mkt-2017-016",
+   "waec-mkt-2017-017",
+   "waec-mkt-2017-019",
+   "waec-mkt-2017-020",
+   "waec-mkt-2017-024",
+   "waec-mkt-2017-025",
+   "waec-mkt-2017-026",
+   "waec-mkt-2017-028",
+   "waec-mkt-2017-029",
+   "waec-mkt-2017-030",
+   "waec-mkt-2017-031",
+   "waec-mkt-2017-032",
+   "waec-mkt-2017-033",
+   "waec-mkt-2017-034",
+   "waec-mkt-2017-035",
+   "waec-mkt-2017-037",
+   "waec-mkt-2017-038"
+  ],
+  "flagged": [],
+  "notes": [
+   "PAPER LENGTH 40 (complete, not SHORT 10): WAEC syllabus Paper 1 = forty multiple-choice objective questions in 50 minutes; qandahelp numbers its 2017 questions 1-40; Myschool holds exactly 40; Skolra holds 40 from this paper. The bulk index's 50 assumption is wrong for Marketing.",
+   "Question order: qandahelp and Myschool carry the same 40 stems in the same order. Genuineness: 0 exact normalised-stem overlap vs Marketing 2018/2019 bank papers and Myschool 2016 copy; no second/GCE set found.",
+   "Key agreement: 30/40. The 10 disagreements (Q3, Q5, Q11, Q19, Q24, Q28, Q32, Q33, Q37, Q38) were resolved on votes + textbook grounds; 9 adopt qandahelp, Q5 adopts Myschool/Skolra.",
+   "Q5: adopted B (Four — producers, resellers, government, institutions; Myschool + Skolra content vote); qandahelp A (Three, government and institutions combined, hedged explanation). Solution rewritten.",
+   "Q11: qandahelp D (market union); Myschool B (trade union); Skolra content vote 'trade association' is not among the real options.",
+   "Q38: qandahelp A (waybill — company's own vehicle); Myschool C (invoice); consignment note (B) dissent noted.",
+   "Q14: qandahelp option keys arrived B,C,D,A — reordered to canonical A,B,C,D, key letter unchanged.",
+   "9japastquestions: no 2017 Marketing (2022-2025 only). examoga: no Marketing section (404). DanTops: no Marketing."
+  ]
+ },
+ "questions": [
+  {
+   "correct": "C",
+   "id": "waec-mkt-2017-001",
+   "note": "Key C (licensing) agrees on qandahelp + Myschool.",
+   "number": 1,
+   "options": {
+    "A": "consortium",
+    "B": "importing",
+    "C": "licensing",
+    "D": "exporting"
+   },
+   "solution": "Licensing is a method of international marketing whereby a company gives another company permission to use its patent, trademark, technology or brand name in exchange for a fee or royalty. For example, a Nigerian company may obtain a licence to manufacture and sell products using a foreign company's trademark.",
+   "stem": "A method of engaging in international marketing by which a company gives another the right to use its patent and trademark for a fee is"
+  },
+  {
+   "correct": "D",
+   "id": "waec-mkt-2017-002",
+   "note": "Key D (unsought goods) agrees; Skolra content vote unsought goods. Option B casing normalised.",
+   "number": 2,
+   "options": {
+    "A": "convenience goods",
+    "B": "industrial goods",
+    "C": "specialty goods",
+    "D": "unsought goods"
+   },
+   "solution": "The selling concept assumes that consumers will not purchase enough products unless businesses make aggressive selling and promotional efforts. This approach is commonly used for unsought goods. Unsought goods are products that consumers do not normally think about buying or may not know they need. Examples include life insurance policies and funeral plans. Such products require aggressive advertising and personal selling to persuade consumers to purchase them.",
+   "stem": "The selling concept is practiced aggressively with"
+  },
+  {
+   "correct": "D",
+   "id": "waec-mkt-2017-003",
+   "note": "FIXED 2026-12-11: key D (implementation of findings); Myschool marks A (definition of the problem), which IS the first step of the research process. The steps end at presenting findings; implementing them is management action, not a research step.",
+   "number": 3,
+   "options": {
+    "A": "Definition of the problem and objective",
+    "B": "Development of the research plan",
+    "C": "Collection of information",
+    "D": "Implementation of findings"
+   },
+   "solution": "The marketing research process involves systematic steps used to gather and analyse information about marketing problems. The major steps include: 1. Defining the problem and research objectives. 2. Developing the research plan. 3. Collecting relevant information. 4. Analysing the information. 5. Presenting the findings. Implementation of findings involves applying the research results to business decisions. It is generally treated as an activity following the research process rather than a core research step.",
+   "stem": "Which of the following is not a step of marketing research process?"
+  },
+  {
+   "correct": "B",
+   "id": "waec-mkt-2017-004",
+   "note": "FIXED 2026-12-11: stem comma removed ('production of goods'; both sources print 'production, of'). Key B (industrial goods) agrees; Skolra content vote industrial goods.",
+   "number": 4,
+   "options": {
+    "A": "specialty goods",
+    "B": "industrial goods",
+    "C": "consumer goods",
+    "D": "unsought goods"
+   },
+   "solution": "Industrial goods are products purchased by businesses for use in producing other goods or providing services. Examples include machinery, raw materials, factory equipment and manufacturing tools. For instance, flour purchased by a bakery to produce bread for sale is an industrial good. Unlike consumer goods, which are bought for personal use, industrial goods are purchased mainly for business or production purposes.",
+   "stem": "Products that are purchased for use in the production of goods for resale are"
+  },
+  {
+   "correct": "B",
+   "id": "waec-mkt-2017-005",
+   "note": "FIXED 2026-12-11: key B (Four) from Myschool; qandahelp marks A (Three) with a hedged explanation (manufacturers/resellers/government, noting modern classifications differ). Skolra's content vote is four groups — producers, resellers, government and institutions — which is the standard four-group classification, so Four is adopted and the solution rewritten. Dissent recorded: some Nigerian texts combine government and institutional buyers into one group, giving three organisational buyer groups.",
+   "number": 5,
+   "options": {
+    "A": "Three",
+    "B": "Four",
+    "C": "Five",
+    "D": "Six"
+   },
+   "solution": "The industrial (organisational) market is made up of four groups of buyers: producers, who buy materials and equipment to make other goods; resellers, who buy finished goods to sell again at a profit; government buyers, who purchase for public services and administration; and institutions such as hospitals, schools and non-profit organisations, who buy to support their operations.",
+   "stem": "How many groups of buyer make an industrial market?"
+  },
+  {
+   "correct": "D",
+   "id": "waec-mkt-2017-006",
+   "note": "FIXED 2026-12-11: stem grammar ('the label of a product'; both sources print 'label of product'). Key D (inform consumers) agrees; Skolra content vote inform and protect the consumer.",
+   "number": 6,
+   "options": {
+    "A": "persuade consumers",
+    "B": "impress consumers",
+    "C": "attract consumers",
+    "D": "inform consumers"
+   },
+   "solution": "A product label provides essential information about a product. This information may include its ingredients, uses, manufacturing date, expiry date and instructions for safe use. For example, the label on a medicine tells consumers its ingredients and how it should be used. The main purpose is to inform consumers, helping them make safe and appropriate purchasing decisions.",
+   "stem": "The reason the label of a product must contain ingredients and uses of the product is to"
+  },
+  {
+   "correct": "C",
+   "id": "waec-mkt-2017-007",
+   "note": "Key C (problem definition) agrees; Skolra content vote defining the problem.",
+   "number": 7,
+   "options": {
+    "A": "field work",
+    "B": "situation analysis",
+    "C": "problem definition",
+    "D": "questionnaire construction"
+   },
+   "solution": "The first step in marketing research is problem definition. This involves identifying and clearly stating the problem that the research is intended to solve. For example, if a company's sales are declining, it must first determine what problem needs investigation before collecting information. Once the problem is defined, the researcher can develop a suitable research plan.",
+   "stem": "The first step in the marketing research process is"
+  },
+  {
+   "correct": "B",
+   "id": "waec-mkt-2017-008",
+   "note": "Key B (advertising) agrees; Skolra content vote advertising.",
+   "number": 8,
+   "options": {
+    "A": "sales promotion",
+    "B": "advertising",
+    "C": "personal selling",
+    "D": "exhibition"
+   },
+   "solution": "Advertising is any paid form of non-personal presentation and promotion of goods, services or ideas by an identified sponsor. It is called non-personal because the advertiser communicates with a large audience rather than speaking individually to each customer. Examples include television commercials, radio advertisements, newspaper advertisements and online advertisements. Unlike personal selling, advertising does not require direct face-to-face interaction between the seller and buyer.",
+   "stem": "A paid form of non-personal presentation and promotion of products is"
+  },
+  {
+   "correct": "B",
+   "id": "waec-mkt-2017-009",
+   "note": "FIXED 2026-12-11: stem casing ('promotional'; qandahelp prints 'Promotional'). Key B (home sampling) agrees; Skolra content vote free sampling.",
+   "number": 9,
+   "options": {
+    "A": "rebate",
+    "B": "home sampling",
+    "C": "coupon",
+    "D": "free premium"
+   },
+   "solution": "Home sampling is a sales promotional technique in which free samples of products are delivered directly to selected households. Its purpose is to encourage consumers to try a product before deciding whether to purchase it. For example, a detergent manufacturer may distribute small packets of detergent to households to encourage trial. This differs from a coupon, which usually provides a discount, and a rebate, which returns part of the purchase price to the buyer.",
+   "stem": "The promotional method that involves delivering free products to pre-selected households is"
+  },
+  {
+   "correct": "C",
+   "id": "waec-mkt-2017-010",
+   "note": "Key C (marketing) agrees on qandahelp + Myschool.",
+   "number": 10,
+   "options": {
+    "A": "mail",
+    "B": "purchasing",
+    "C": "marketing",
+    "D": "commerce"
+   },
+   "solution": "Electronic marketing (e-marketing) involves promoting, advertising and offering products or services for sale through electronic channels, especially the internet. Examples include social media advertising, email marketing and website promotions. Electronic commerce (e-commerce) focuses more broadly on buying and selling goods and services electronically. Since the question emphasises promoting and offering products for sale online, the correct answer is electronic marketing.",
+   "stem": "Promoting and offering of company's products and services for sale over the internet is electronic"
+  },
+  {
+   "correct": "D",
+   "id": "waec-mkt-2017-011",
+   "note": "FIXED 2026-12-11: key D (market union); Myschool marks B (trade union — an employees' association). A market union is traders selling similar commodities in a market protecting their interests (WAEC 2018 examiner report definition). Skolra's content vote is 'trade association', which is not among the real options; of the four, market union is the term WAEC uses.",
+   "number": 11,
+   "options": {
+    "A": "buyers' union",
+    "B": "trade union",
+    "C": "credit union",
+    "D": "market union"
+   },
+   "solution": "A market union is an association formed by traders operating within a market or dealing in particular categories of goods. For example, traders selling food items in a market may form a union to protect their interests and address common challenges. Such unions may help with market sanitation, security, dispute resolution and communication with market authorities.",
+   "stem": "An association of traders of food items is an example of"
+  },
+  {
+   "correct": "D",
+   "id": "waec-mkt-2017-012",
+   "note": "Key D (perishable) agrees on qandahelp + Myschool.",
+   "number": 12,
+   "options": {
+    "A": "bulky",
+    "B": "durable",
+    "C": "fragile",
+    "D": "perishable"
+   },
+   "solution": "Perishable goods are products that can spoil or deteriorate quickly if they are not delivered or stored properly. Examples include fresh fish, vegetables, fruits and milk. Because these products have a limited shelf life, speed of transportation is very important. Fast transportation reduces spoilage and helps ensure that products reach consumers while still fresh.",
+   "stem": "Speed is an important consideration in choosing a means of transportation where the goods are"
+  },
+  {
+   "correct": "C",
+   "id": "waec-mkt-2017-013",
+   "note": "FIXED 2026-12-11: British 'behaviour' and plural options 'preferences'/'company's values' from Myschool; qandahelp prints 'behavior'/'preference'/'company's value'. Key C (company's policy) agrees.",
+   "number": 13,
+   "options": {
+    "A": "taste",
+    "B": "preferences",
+    "C": "company's policy",
+    "D": "company's values"
+   },
+   "solution": "Organisational buying behaviour refers to how businesses and institutions make purchasing decisions. One important factor influencing these decisions is the company's policy. A company's purchasing policy may specify approved suppliers, spending limits, product quality requirements and procedures for authorising purchases. For example, a company may require management approval before purchasing expensive equipment. Although taste and preference may influence individual consumers, organisational purchases are often guided by formal company policies.",
+   "stem": "One of the influencing factors in an organization buying behaviour is"
+  },
+  {
+   "correct": "C",
+   "id": "waec-mkt-2017-014",
+   "note": "FIXED 2026-12-11: stem 'inexpensive' from Myschool; qandahelp prints 'in expensive'. qandahelp's option keys arrived out of order (B,C,D,A) — reordered to canonical A,B,C,D, key letter unchanged (C, production concept, agrees).",
+   "number": 14,
+   "options": {
+    "A": "product concept",
+    "B": "selling concept",
+    "C": "production concept",
+    "D": "marketing concept"
+   },
+   "solution": "The production concept assumes that consumers prefer products that are widely available and inexpensive. Businesses following this concept concentrate on increasing production efficiency, reducing costs and making products easily accessible. For example, a manufacturer may produce large quantities of affordable household goods to reach more customers. The production concept differs from the product concept, which emphasises product quality, features and performance.",
+   "stem": "An orientation that assumes that consumers will prefer products that are widely available and inexpensive is"
+  },
+  {
+   "correct": "C",
+   "id": "waec-mkt-2017-015",
+   "note": "FIXED 2026-12-11: option A 'sale of shares' from Myschool; qandahelp prints 'sales of shares'. Key C (loan from banks) agrees — a private company cannot offer shares to the public.",
+   "number": 15,
+   "options": {
+    "A": "sale of shares",
+    "B": "transfer of shares",
+    "C": "loan from banks",
+    "D": "government grants"
+   },
+   "solution": "A private limited liability company can obtain finance through loans from banks. A bank loan provides money that the company agrees to repay, usually with interest, over a specified period. Although private limited companies can also raise funds by issuing shares privately to permitted investors, they cannot offer shares to the general public in the same way as public limited companies. Among the options, bank loans provide the clearest generally applicable source of external finance.",
+   "stem": "A private limited liability company can source funds through"
+  },
+  {
+   "correct": "D",
+   "id": "waec-mkt-2017-016",
+   "note": "FIXED 2026-12-11: option B completed as 'consumers' income' from qandahelp ('Consumers income'); Myschool truncates it to \"consumer's\". Option casing normalised. Key D (political stability — a political, not economic, factor) agrees.",
+   "number": 16,
+   "options": {
+    "A": "inflation",
+    "B": "consumers' income",
+    "C": "currency exchange rates",
+    "D": "political stability"
+   },
+   "solution": "Economic factors are conditions that affect the financial and commercial activities of businesses. Examples include: - Inflation: A general increase in the prices of goods and services. - Consumer income: The amount of money consumers have available for spending. - Currency exchange rates: The values of different currencies relative to one another. Political stability, however, is primarily a political factor. It concerns the stability of a country's government and political environment.",
+   "stem": "Which of the following is not an economic influencing factor in international marketing?"
+  },
+  {
+   "correct": "C",
+   "id": "waec-mkt-2017-017",
+   "note": "FIXED 2026-12-11: stem stray 'o' removed (Myschool prints 'carried out o in'); qandahelp stem adopted. Key C (display of products) agrees.",
+   "number": 17,
+   "options": {
+    "A": "Packaging of goods",
+    "B": "Grading of goods",
+    "C": "Display of products",
+    "D": "Inventory record keeping"
+   },
+   "solution": "A warehouse is a facility used for storing and managing goods before they are distributed or sold. Activities commonly carried out in warehouses include packaging, grading, stocktaking and inventory record keeping. Display of products is mainly a merchandising activity performed in shops, supermarkets and showrooms to attract customers.",
+   "stem": "Which of the following is not an activity carried out in a warehouse?"
+  },
+  {
+   "correct": "A",
+   "id": "waec-mkt-2017-018",
+   "note": "Key A (nature of products) agrees on qandahelp + Myschool.",
+   "number": 18,
+   "options": {
+    "A": "Nature of products",
+    "B": "Competition",
+    "C": "Negotiation",
+    "D": "Government policies"
+   },
+   "solution": "The nature of a product is an important factor in selecting a suitable channel of distribution. Different products require different distribution methods. For example: - Perishable goods may require short distribution channels to prevent spoilage. - Bulky goods may require direct delivery to reduce handling costs. - Convenience goods often require many retail outlets to make them easily available. Although competition and government policies may also influence distribution decisions, the nature of the product is the most direct answer.",
+   "stem": "Which of the following factors would influence the type of channel of distribution to be used by a company?"
+  },
+  {
+   "correct": "C",
+   "id": "waec-mkt-2017-019",
+   "note": "FIXED 2026-12-11: key C (merchandising); Myschool marks A (packaging). The physical presentation/display of a product to attract buyers is merchandising; packaging is the container (see Q22). Option casing normalised.",
+   "number": 19,
+   "options": {
+    "A": "packaging",
+    "B": "branding",
+    "C": "merchandising",
+    "D": "stocking"
+   },
+   "solution": "Merchandising involves presenting and displaying products attractively to encourage customers to buy them. It includes arranging goods on shelves, creating attractive displays and positioning products where buyers can easily notice them. For example, a supermarket may display chocolates near the checkout counter to encourage impulse purchases. Packaging concerns the container or wrapping of a product, while merchandising focuses on its presentation to customers.",
+   "stem": "The physical presentation of a product to attract buyers is"
+  },
+  {
+   "correct": "B",
+   "id": "waec-mkt-2017-020",
+   "note": "FIXED 2026-12-11: option D 'radio' from qandahelp; Myschool prints the typo 'redio'. Option casing normalised. Key B (internet) agrees; Skolra content vote the internet.",
+   "number": 20,
+   "options": {
+    "A": "magazine",
+    "B": "internet",
+    "C": "television",
+    "D": "radio"
+   },
+   "solution": "The internet is an interactive advertising medium because it allows communication between advertisers and consumers. Consumers can click advertisements, ask questions, leave comments and sometimes make purchases directly. For example, a customer who sees an advertisement on a website can click it to obtain more information about the product. Traditional magazines, radio and television generally provide less direct interaction.",
+   "stem": "Which of the following advertising media is interactive?"
+  },
+  {
+   "correct": "C",
+   "id": "waec-mkt-2017-021",
+   "note": "Key C (research) agrees on qandahelp + Myschool.",
+   "number": 21,
+   "options": {
+    "A": "insight",
+    "B": "planning",
+    "C": "research",
+    "D": "intelligence"
+   },
+   "solution": "Marketing research is the systematic process of designing, collecting, analysing and interpreting data relating to marketing problems. It helps businesses understand customer needs, market trends, competition and product performance. For example, a beverage company may conduct research to discover which drink flavours consumers prefer. The information gathered helps management make better marketing decisions.",
+   "stem": "The systematic design, collection and analysis of data about problems relating to the marketing of goods and services is marketing"
+  },
+  {
+   "correct": "B",
+   "id": "waec-mkt-2017-022",
+   "note": "Key B (packaging) agrees on qandahelp + Myschool.",
+   "number": 22,
+   "options": {
+    "A": "branding",
+    "B": "packaging",
+    "C": "merchandising",
+    "D": "promotion"
+   },
+   "solution": "Packaging involves designing, producing and preparing the container or wrapping used for a product. Packaging helps protect products, makes them easier to handle and can attract customers. For example, designing and producing the plastic bottle used for a soft drink is part of packaging. Branding, on the other hand, involves giving a product a distinctive name, symbol or identity.",
+   "stem": "All activities involved in planning, designing and producing the container of a product is"
+  },
+  {
+   "correct": "D",
+   "id": "waec-mkt-2017-023",
+   "note": "Key D (promotion) agrees on qandahelp + Myschool.",
+   "number": 23,
+   "options": {
+    "A": "price",
+    "B": "place",
+    "C": "product",
+    "D": "promotion"
+   },
+   "solution": "Promotion is the element of the marketing mix concerned with creating awareness and encouraging customers to buy products. The traditional marketing mix consists of the 4 Ps: 1. Product: What is offered to customers. 2. Price: The amount customers pay. 3. Place: How products reach customers. 4. Promotion: How customers are informed and persuaded. Examples of promotional activities include advertising, personal selling, publicity and sales promotion.",
+   "stem": "The element of marketing mix that involves creating awareness for goods is"
+  },
+  {
+   "correct": "C",
+   "id": "waec-mkt-2017-024",
+   "note": "FIXED 2026-12-11: key C (reseller market); Myschool marks B (industrial market). Goods bought to sell on to consumers are the reseller market; industrial buyers buy for production/use.",
+   "number": 24,
+   "options": {
+    "A": "institutional market",
+    "B": "industrial market",
+    "C": "reseller market",
+    "D": "government market"
+   },
+   "solution": "A reseller market consists of individuals and organisations that purchase goods mainly to sell them again at a profit. Examples include wholesalers, retailers and distributors. For instance, a supermarket purchases cartons of beverages from a distributor and resells them to consumers. Unlike industrial buyers, who may purchase goods for production purposes, resellers mainly purchase finished goods for resale.",
+   "stem": "The market where goods are purchased for the purpose of selling it to consumers is"
+  },
+  {
+   "correct": "C",
+   "id": "waec-mkt-2017-025",
+   "note": "FIXED 2026-12-11: stem 'between the seller' from Myschool; qandahelp drops 'the'. Key C (haggling pricing) agrees.",
+   "number": 25,
+   "options": {
+    "A": "target pricing",
+    "B": "cost-plus pricing",
+    "C": "haggling pricing",
+    "D": "dynamic pricing"
+   },
+   "solution": "Haggling pricing is a pricing method in which the seller and buyer negotiate until they agree on an acceptable price. For example, a trader may initially offer a bag for ₦8,000, while a buyer offers ₦6,000. After negotiation, both parties may agree on ₦7,000. The final price is therefore determined through bargaining between the buyer and seller. This differs from cost-plus pricing, where a markup is added to the cost of production.",
+   "stem": "A pricing method which involves negotiation between the seller and potential buyer in determining the price for a product is"
+  },
+  {
+   "correct": "B",
+   "id": "waec-mkt-2017-026",
+   "note": "FIXED 2026-12-11: stem 'promotion and place' from qandahelp; Myschool drops 'and'. Key B (marketing mix) agrees.",
+   "number": 26,
+   "options": {
+    "A": "marketing research",
+    "B": "marketing mix",
+    "C": "uncontrollable variables",
+    "D": "product mix"
+   },
+   "solution": "The marketing mix is the combination of marketing tools a business uses to satisfy its target customers and achieve its marketing objectives. The traditional marketing mix consists of: 1. Product: The goods or services offered. 2. Price: The amount charged. 3. Promotion: Activities used to inform and persuade customers. 4. Place: The channels used to distribute products. These elements are collectively known as the 4 Ps of marketing.",
+   "stem": "The combination of product, price, promotion and place utilized by a marketer to address a target market is"
+  },
+  {
+   "correct": "D",
+   "id": "waec-mkt-2017-027",
+   "note": "Key D (demand) agrees on qandahelp + Myschool.",
+   "number": 27,
+   "options": {
+    "A": "need",
+    "B": "exchange",
+    "C": "transaction",
+    "D": "demand"
+   },
+   "solution": "In marketing, demand refers to the desire for a particular product supported by the willingness and ability to pay for it. It is important to distinguish between needs, wants and demands. A need is something essential, such as food. A want is the desire for a specific product, such as a particular brand of rice. A demand exists when the consumer wants that product and has enough money to purchase it.",
+   "stem": "The desire for specific products which are backed by the ability to pay is"
+  },
+  {
+   "correct": "D",
+   "id": "waec-mkt-2017-028",
+   "note": "FIXED 2026-12-11: key D (sales contests); Myschool marks B (sampling). Coupon, sampling and premium offers are consumer promotions; dealer/sales contests are the trade (middleman) promotion. Stem 'middlemen' from qandahelp; option casing normalised.",
+   "number": 28,
+   "options": {
+    "A": "coupon",
+    "B": "sampling",
+    "C": "premium offers",
+    "D": "sales contests"
+   },
+   "solution": "Sales contests are promotional activities designed to motivate salespeople, retailers or other intermediaries to increase sales. Participants may receive prizes, bonuses or rewards for achieving specified sales targets. For example, a manufacturer may reward the retailer that sells the highest number of its products during a promotional period. Coupons and sampling are usually directed at final consumers.",
+   "stem": "Which of the following sales promotional tools is aimed at the middlemen?"
+  },
+  {
+   "correct": "A",
+   "id": "waec-mkt-2017-029",
+   "note": "FIXED 2026-12-11: stem quote marks fixed ('Place'); Myschool prints \"Place'\". Key A (distribution) agrees.",
+   "number": 29,
+   "options": {
+    "A": "distribution",
+    "B": "product pricing",
+    "C": "advertising",
+    "D": "product design"
+   },
+   "solution": "In the marketing mix, place refers to the activities and channels through which products move from producers to consumers. It is also called distribution. Distribution involves transportation, warehousing, wholesaling, retailing and channel management. For example, a beverage manufacturer may distribute drinks through wholesalers and retailers.",
+   "stem": "'Place' as an element of the marketing mix can also be referred to as"
+  },
+  {
+   "correct": "A",
+   "id": "waec-mkt-2017-030",
+   "note": "FIXED 2026-12-11: stem 'is required' from qandahelp; Myschool prints 'iS is required'. Option casing normalised. Key A (internet connection) agrees.",
+   "number": 30,
+   "options": {
+    "A": "internet connection",
+    "B": "warehousing facilities",
+    "C": "transportation facilities",
+    "D": "promotional tools"
+   },
+   "solution": "Electronic marketing involves using digital technologies, particularly the internet, to promote products and communicate with customers. An internet connection is essential for carrying out online marketing activities such as website advertising, email campaigns and social media marketing. Warehousing and transportation may support the delivery of physical products, but they are not necessary for every electronic marketing activity.",
+   "stem": "Which of the following is required for electronic marketing operations?"
+  },
+  {
+   "correct": "D",
+   "id": "waec-mkt-2017-031",
+   "note": "FIXED 2026-12-11: stem from Myschool (plural 'terms', question mark); option D 'merchandisers' from Myschool — qandahelp prints 'Merchandising', which breaks the parallel person-nouns. Option casing normalised. Key D agrees.",
+   "number": 31,
+   "options": {
+    "A": "channel members",
+    "B": "marketing intermediaries",
+    "C": "resellers",
+    "D": "merchandisers"
+   },
+   "solution": "Middlemen are individuals or organisations that help move goods from producers to final consumers. They may also be called: - Channel members - Marketing intermediaries - Resellers Examples include wholesalers and retailers. Merchandising, however, is an activity involving the presentation and promotion of goods to encourage sales. It is not another name for middlemen.",
+   "stem": "Which of the following terms is not an alternative name of middlemen?"
+  },
+  {
+   "correct": "A",
+   "id": "waec-mkt-2017-032",
+   "note": "FIXED 2026-12-11: key A (premium offer); Myschool marks C (loyalty scheme) and repeats option label c (a,b,c,c) — the adopted version has clean labels, so no flag is carried. A free extra item attached to a purchase is a premium offer.",
+   "number": 32,
+   "options": {
+    "A": "premium offer",
+    "B": "price off",
+    "C": "loyalty scheme",
+    "D": "merchandising incentive"
+   },
+   "solution": "A premium offer is a sales promotional technique in which customers receive an additional product or gift when they purchase a particular item. For example, a toothbrush attached to a tube of toothpaste encourages customers to purchase the toothpaste because they receive an extra item. The toothbrush serves as the premium. This differs from a price-off promotion, where the customer receives a reduction in the selling price.",
+   "stem": "A toothbrush attached to a toothpaste is an example of"
+  },
+  {
+   "correct": "A",
+   "id": "waec-mkt-2017-033",
+   "note": "FIXED 2026-12-11: key A (cost-plus); Myschool marks C (target pricing). Production cost plus mark-up is cost-plus pricing by definition; Skolra content vote cost-plus pricing. Solution LaTeX formula cleaned to plain text.",
+   "number": 33,
+   "options": {
+    "A": "cost-plus",
+    "B": "loss-leader",
+    "C": "target pricing",
+    "D": "imitational pricing"
+   },
+   "solution": "Cost-plus pricing is a pricing method in which a business adds a specified markup to the cost of producing or purchasing a product. The formula is: Selling Price = Cost + Markup. For example, suppose a trader purchases a product for ₦2,000 and adds a markup of ₦500. Then: Selling Price = ₦2,000 + ₦500 = ₦2,500. This method ensures that the price includes the product's cost and an intended profit margin.",
+   "stem": "The pricing method that consists of production cost and mark-up is"
+  },
+  {
+   "correct": "B",
+   "id": "waec-mkt-2017-034",
+   "note": "FIXED 2026-12-11: option B 'consumer behaviour' (British) from Myschool; qandahelp prints 'consumer behavior'. Key B agrees.",
+   "number": 34,
+   "options": {
+    "A": "consumerism",
+    "B": "consumer behaviour",
+    "C": "consumption management",
+    "D": "group behaviour"
+   },
+   "solution": "Consumer behaviour is the study of how individuals, groups and organisations select, purchase, use and dispose of products to satisfy their needs and wants. It examines factors that influence purchasing decisions, such as income, lifestyle, culture, perception and personal preferences. For example, studying why students prefer one brand of notebook to another is an aspect of consumer behaviour.",
+   "stem": "The study of how individuals and organizations select and buy products to satisfy their needs is"
+  },
+  {
+   "correct": "D",
+   "id": "waec-mkt-2017-035",
+   "note": "FIXED 2026-12-11: option C 'debenture shares' from Myschool; qandahelp prints 'debenture share'. Key D (personal savings) agrees; Skolra content vote personal savings.",
+   "number": 35,
+   "options": {
+    "A": "bank overdraft",
+    "B": "equipment leasing",
+    "C": "debenture shares",
+    "D": "personal savings"
+   },
+   "solution": "Personal savings are funds that an individual has accumulated from income, gifts or other legitimate sources. They are a suitable source of finance for a young school leaver who wants to start a small retail business. Personal savings do not require interest payments or the provision of collateral. Bank overdrafts generally require an existing banking relationship and approval, while debentures are normally issued by established companies.",
+   "stem": "The source of finance available to a young school leaver who wants to start a small retail outlet is"
+  },
+  {
+   "correct": "D",
+   "id": "waec-mkt-2017-036",
+   "note": "Key D (access wider market) agrees on qandahelp + Myschool.",
+   "number": 36,
+   "options": {
+    "A": "increase standard of living",
+    "B": "create employment opportunities",
+    "C": "access varieties of goods",
+    "D": "access wider market"
+   },
+   "solution": "One major reason companies engage in international marketing is to gain access to a wider market. Selling internationally allows businesses to reach customers beyond their home countries. For example, a Nigerian beverage manufacturer may export drinks to Ghana, Benin or other countries to increase sales. Access to a wider market may help a company increase revenue, expand production and improve profitability.",
+   "stem": "The reason a producer of beverages would sell internationally is to"
+  },
+  {
+   "correct": "A",
+   "id": "waec-mkt-2017-037",
+   "note": "FIXED 2026-12-11: key A (grading of goods); Myschool marks C (merchandising of goods). Grading/sorting is a warehouse function; merchandising is retail display (cf. Q17/Q19).",
+   "number": 37,
+   "options": {
+    "A": "grading of goods",
+    "B": "buying of goods",
+    "C": "merchandising of goods",
+    "D": "advertising of goods"
+   },
+   "solution": "A warehouse performs several functions in storing and preparing goods for distribution. One of these functions is grading of goods. Grading involves sorting and classifying products according to their quality, size, weight or other characteristics. For example, agricultural products may be graded according to quality before distribution. Buying, merchandising and advertising are mainly purchasing or marketing activities rather than core warehousing functions.",
+   "stem": "One of the functions of a warehouse is"
+  },
+  {
+   "correct": "A",
+   "id": "waec-mkt-2017-038",
+   "note": "FIXED 2026-12-11: key A (waybill); Myschool marks C (invoice). The document accompanying goods delivered by the company's own vehicle is the waybill; an invoice is the bill for payment and a bill of lading is for sea carriage. Dissent noted: a consignment note (option B) also accompanies goods sent through a carrier.",
+   "number": 38,
+   "options": {
+    "A": "waybill",
+    "B": "consignment note",
+    "C": "invoice",
+    "D": "bill of lading"
+   },
+   "solution": "A waybill is a document that accompanies goods being transported from one location to another. It usually contains information such as the sender's name, destination, description of goods and quantity delivered. For example, when a company's delivery van transports goods to a retailer, a waybill may accompany the goods. An invoice states the amount payable for goods, while a bill of lading is commonly used in shipping.",
+   "stem": "The document used when a company's vehicle delivers her goods to buyers is"
+  },
+  {
+   "correct": "C",
+   "id": "waec-mkt-2017-039",
+   "note": "Key C (bank) agrees on qandahelp + Myschool. Option casing normalised.",
+   "number": 39,
+   "options": {
+    "A": "retailer",
+    "B": "wholesaler",
+    "C": "bank",
+    "D": "producer"
+   },
+   "solution": "A market facilitator is an organisation that provides services supporting buying, selling and distribution without necessarily taking ownership of the goods. Examples include banks, insurance companies, advertising agencies and transport companies. A bank facilitates marketing activities by providing payment services, business loans and other financial services. Retailers and wholesalers are primarily marketing intermediaries, while producers manufacture or supply goods.",
+   "stem": "Which of the following entities is a market facilitator"
+  },
+  {
+   "correct": "A",
+   "id": "waec-mkt-2017-040",
+   "note": "Key A (provide information about the product) agrees on qandahelp + Myschool.",
+   "number": 40,
+   "options": {
+    "A": "provide information about the product",
+    "B": "persuade customers to buy the product",
+    "C": "preserve the content of the product",
+    "D": "provide protection for the product"
+   },
+   "solution": "A product label provides important information that helps consumers identify, understand and use a product properly. Such information may include the product name, ingredients, expiry date, manufacturer's details, instructions for use and safety warnings. For example, the label on a packaged food product may show its nutritional contents and expiry date. Packaging mainly protects and contains the product, while labelling communicates information about it.",
+   "stem": "The function of a label on goods is to"
+  }
+ ],
+ "solutionsRewritten": [
+  "waec-mkt-2017-005"
+ ],
+ "source": "https://qandahelp.com/waec-ssce-internal/marketing/2017 — verified and adopted 2026-12-11",
+ "subject": "Marketing",
+ "subjectSlug": "marketing",
+ "totalQuestions": 40,
+ "type": "objective",
+ "year": 2017
+}
