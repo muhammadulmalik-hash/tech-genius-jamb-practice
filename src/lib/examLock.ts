@@ -1,7 +1,7 @@
 /**
  * Exam-active signal: while a student is taking a test, the test page
  * marks the document with a `data-exam-active` attribute holding which
- * kind of test it is ("mock", "practice" or "waec"), and the site header and
+ * kind of test it is ("mock" or "practice"), and the site header and
  * footer navigation watch it and hide themselves entirely (see
  * SiteHeader, FooterNav and LockedLink) — the links are gone until
  * the test is submitted, so the student cannot tap away from it.

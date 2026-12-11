@@ -10,9 +10,8 @@ const linkClass =
   "rounded-full px-3.5 py-2 text-sm font-semibold text-tg-blue-deep transition-colors hover:bg-tg-mist";
 
 /**
- * Site header. While a student is taking a test — a mock exam, a
- * practice session or a WAEC test — the exam room sets the
- * exam-active flag (see
+ * Site header. While a student is taking a test — a mock exam or a
+ * practice session — the exam room sets the exam-active flag (see
  * examLock), and this header hides its navigation entirely: the
  * page links are not rendered at all, so a student mid-test cannot
  * tap away from it. The logo stays as plain text (not a link) and a
@@ -68,11 +67,7 @@ export default function SiteHeader({ signedIn }: { signedIn: boolean }) {
         )}
         {locked ? (
           <span className="rounded-full bg-amber-50 px-3.5 py-2 text-xs font-bold text-amber-900 ring-1 ring-amber-200">
-            {kind === "practice"
-              ? "Practice in progress"
-              : kind === "waec"
-                ? "WAEC test in progress"
-                : "Mock exam in progress"}
+            {kind === "practice" ? "Practice in progress" : kind === "waec" ? "WAEC test in progress" : "Mock exam in progress"}
           </span>
         ) : (
           <nav className="flex flex-wrap items-center gap-1 text-sm font-medium" aria-label="Site navigation">
