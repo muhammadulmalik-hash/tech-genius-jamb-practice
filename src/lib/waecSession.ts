@@ -36,6 +36,7 @@
  */
 
 import type { Prisma } from "@prisma/client";
+import * as Sentry from "@sentry/nextjs";
 import { prisma } from "./prisma";
 import { withDbRetry } from "./dbRetry";
 import type { WaecSubmittedAnswer } from "./waec";
@@ -568,6 +569,20 @@ export function waecPinFromRow(
   };
 }
 
+/** The stored row for this student and paper, valid or not. */
+async function readWaecSessionRow(userId: string, sessionKey: string) {
+  if (!prisma) return null;
+  const db = prisma;
+  // One retry when the connection died (see ./dbRetry): the pin
+  // read is the first database call of every question fetch, so
+  // it is the one a flaky free-tier connection most often kills.
+  return withDbRetry(() =>
+    db.waecSession.findUnique({
+      where: { userId_sessionKey: { userId, sessionKey } },
+    }),
+  );
+}
+
 /** The live pin for this student and paper, or null when there
  * is none (first visit) or it has expired. Without a database
  * there is nowhere to pin to, so the answer is always null. */
@@ -576,18 +591,34 @@ export async function getWaecSession(
   sessionKey: string,
   now = new Date(),
 ): Promise<WaecPin | null> {
-  if (!prisma) return null;
-  const db = prisma;
-  // One retry when the connection died (see ./dbRetry): the pin
-  // read is the first database call of every question fetch, so
-  // it is the one a flaky free-tier connection most often kills.
-  const row = await withDbRetry(() =>
-    db.waecSession.findUnique({
-      where: { userId_sessionKey: { userId, sessionKey } },
-    }),
-  );
+  const row = await readWaecSessionRow(userId, sessionKey);
   if (!row) return null;
   return waecPinFromRow(row, now);
+}
+
+/**
+ * Report a stored pin row that had to be replaced because it
+ * was expired or did not hold a usable pin — the WAEC twin of
+ * the ExamSession capture (see src/lib/examSession): the
+ * question endpoint's deliberate 404 never alerts anyone, so
+ * this capture is what makes a stuck account visible.
+ */
+function reportReplacedWaecPin(
+  sessionKey: string,
+  row: { expiresAt: unknown },
+  now: Date,
+): void {
+  Sentry.captureMessage(
+    "WaecSession pin row was expired or invalid and has been replaced",
+    {
+      level: "warning",
+      extra: {
+        sessionKey,
+        expired:
+          row.expiresAt instanceof Date && row.expiresAt.getTime() <= now.getTime(),
+      },
+    },
+  );
 }
 
 /**
@@ -600,7 +631,10 @@ export async function getWaecSession(
  * change mid-test. Two visits racing to pin the same test both
  * get the one row that lands first (the unique key rejects the
  * second write, and the stored pin is read back instead) —
- * never two different tests for one paper. The row records
+ * never two different tests for one paper. A stored row that
+ * has expired or no longer holds a usable pin is REPLACED in
+ * place (and reported to Sentry), exactly as the JAMB pin is
+ * (see getOrCreateExamPin). The row records
  * whether the start was free (see freeStart in the schema): a
  * test started while subscribed is not a free start and never
  * counts towards the WAEC free-test limit (see
@@ -620,8 +654,6 @@ export async function getOrCreateWaecSession(
   now = new Date(),
   subscribed = false,
 ): Promise<WaecPin> {
-  const existing = await getWaecSession(userId, sessionKey, now);
-  if (existing) return existing;
   const pin = waecPinFromTest(
     userId,
     sessionKey,
@@ -633,29 +665,59 @@ export async function getOrCreateWaecSession(
     now,
   );
   if (!prisma) return pin;
+  const db = prisma;
+  const data = {
+    userId: pin.userId,
+    sessionKey: pin.sessionKey,
+    subjectSlug: pin.subjectSlug,
+    year: pin.year,
+    questionIds: pin.questionIds as unknown as Prisma.InputJsonValue,
+    viewedIndices: [] as unknown as Prisma.InputJsonValue,
+    answers: [] as unknown as Prisma.InputJsonValue,
+    timed: pin.timed,
+    deadline: pin.deadline,
+    durationMin: pin.durationMin,
+    expiresAt: pin.expiresAt,
+    freeStart: !subscribed,
+  };
+  // A stored row that waecPinFromRow rejects — expired, or not
+  // a usable pin — still holds the unique key, so creating a
+  // fresh pin beside it can only fail, and returning the
+  // in-memory pin would serve a test whose stems the question
+  // endpoint can never find (every fetch 404s, instantly, for
+  // that account and paper only). Replace the row in place
+  // instead, exactly as the JAMB pin does (see
+  // getOrCreateExamPin): the viewed indices and saved answers
+  // reset with the pin — it is a new test.
+  const replaceRow = async (row: { expiresAt: unknown }): Promise<WaecPin> => {
+    reportReplacedWaecPin(sessionKey, row, now);
+    const updated = await withDbRetry(() =>
+      db.waecSession.update({
+        where: { userId_sessionKey: { userId, sessionKey } },
+        data,
+      }),
+    );
+    return waecPinFromRow(updated, now) ?? pin;
+  };
+  const row = await readWaecSessionRow(userId, sessionKey);
+  if (row) {
+    const existing = waecPinFromRow(row, now);
+    if (existing) return existing;
+    return replaceRow(row);
+  }
   try {
-    await prisma.waecSession.create({
-      data: {
-        userId: pin.userId,
-        sessionKey: pin.sessionKey,
-        subjectSlug: pin.subjectSlug,
-        year: pin.year,
-        questionIds: pin.questionIds as unknown as Prisma.InputJsonValue,
-        viewedIndices: [] as unknown as Prisma.InputJsonValue,
-        timed: pin.timed,
-        deadline: pin.deadline,
-        durationMin: pin.durationMin,
-        expiresAt: pin.expiresAt,
-        freeStart: !subscribed,
-      },
-    });
+    await db.waecSession.create({ data });
   } catch (err) {
     // The unique key fired: another visit pinned this test
     // first. The stored pin is the test for this paper — read
-    // it back instead of failing, or the in-memory pin when
-    // even the read misses (it cannot differ: the row is there).
+    // it back instead of failing. If even that row is expired
+    // or invalid, replace it as above rather than returning a
+    // pin that was never stored.
     if ((err as { code?: string })?.code === "P2002") {
-      return (await getWaecSession(userId, sessionKey, now)) ?? pin;
+      const raced = await readWaecSessionRow(userId, sessionKey);
+      if (!raced) return pin;
+      const existing = waecPinFromRow(raced, now);
+      return existing ?? replaceRow(raced);
     }
     throw err;
   }

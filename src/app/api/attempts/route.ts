@@ -1,4 +1,5 @@
 import { NextResponse } from "next/server";
+import * as Sentry from "@sentry/nextjs";
 import type { Prisma } from "@prisma/client";
 import { prisma } from "@/lib/prisma";
 import { getCurrentUser } from "@/lib/auth";
@@ -15,6 +16,7 @@ import {
 } from "@/lib/rateLimit";
 import { scoreSubmission, ScoringError } from "@/lib/scoring";
 import { hasActiveSubscription } from "@/lib/subscription";
+import { withDbRetry } from "@/lib/dbRetry";
 
 function unavailable() {
   return NextResponse.json(
@@ -174,6 +176,7 @@ export async function POST(request: Request) {
   const maySave =
     submission.save !== false && (answeredCount <= FREE_ANSWERS || subscribed);
   let attemptId: string | null = null;
+  const db = prisma;
   if (maySave) {
     const correct = result.subjects.reduce((sum, s) => sum + s.correct, 0);
     const total = result.subjects.reduce((sum, s) => sum + s.total, 0);
@@ -199,46 +202,72 @@ export async function POST(request: Request) {
       startedAt:
         submission.startedAt !== undefined ? new Date(submission.startedAt) : null,
     };
-    if (submission.sessionKey && submission.startedAt !== undefined) {
-      // One saved attempt per sitting of a test: the leave
-      // auto-submit (closing, minimising or refreshing a timed
-      // mock) and the final submit of the same sitting carry
-      // the same session key and the same start time, so the
-      // final submit replaces the auto-submit's row instead of
-      // adding a second attempt for one test — the mock group,
-      // which counts saved mock attempts, advances exactly
-      // once. The session key alone names the test, never one
-      // sitting (the mock group cycles 1..7, a practice subject
-      // keeps its settings), so the start time is part of the
-      // identity: a later sitting of the same test starts at a
-      // different time and is its own attempt and its own row.
-      const where = {
-        userId_sessionKey_startedAt: {
-          userId: user.id,
-          sessionKey: submission.sessionKey,
-          startedAt: new Date(submission.startedAt),
-        },
-      };
-      const existing = await prisma.attempt.findUnique({ where });
-      if (existing && !existing.autoSubmitted && submission.autoSubmitted === true) {
-        // An auto-submit must never overwrite a final attempt:
-        // this sitting was already finished by the student (or
-        // by the timer), so the leave submit that raced in
-        // after it changes nothing — the saved attempt stands.
-        attemptId = existing.id;
-      } else {
-        const attempt = await prisma.attempt.upsert({
-          where,
-          update: attemptData,
-          create: attemptData,
+    try {
+      if (submission.sessionKey && submission.startedAt !== undefined) {
+        // One saved attempt per sitting of a test: the leave
+        // auto-submit (closing, minimising or refreshing a timed
+        // mock) and the final submit of the same sitting carry
+        // the same session key and the same start time, so the
+        // final submit replaces the auto-submit's row instead of
+        // adding a second attempt for one test — the mock group,
+        // which counts saved mock attempts, advances exactly
+        // once. The session key alone names the test, never one
+        // sitting (the mock group cycles 1..7, a practice subject
+        // keeps its settings), so the start time is part of the
+        // identity: a later sitting of the same test starts at a
+        // different time and is its own attempt and its own row.
+        const where = {
+          userId_sessionKey_startedAt: {
+            userId: user.id,
+            sessionKey: submission.sessionKey,
+            startedAt: new Date(submission.startedAt),
+          },
+        };
+        // The whole read-then-upsert retries once on a dead
+        // connection (see ./dbRetry): it is idempotent, because
+        // a retry after a write that landed re-reads the same
+        // row and upserts the same values into it.
+        attemptId = await withDbRetry(async () => {
+          const existing = await db.attempt.findUnique({ where });
+          if (existing && !existing.autoSubmitted && submission.autoSubmitted === true) {
+            // An auto-submit must never overwrite a final attempt:
+            // this sitting was already finished by the student (or
+            // by the timer), so the leave submit that raced in
+            // after it changes nothing — the saved attempt stands.
+            return existing.id;
+          }
+          const attempt = await db.attempt.upsert({
+            where,
+            update: attemptData,
+            create: attemptData,
+          });
+          return attempt.id;
         });
+      } else {
+        // No sitting identity (a client from before this shipped):
+        // save as before, a row of its own. No retry here: a
+        // create that landed but whose response was lost would
+        // be doubled by a second attempt.
+        const attempt = await db.attempt.create({ data: attemptData });
         attemptId = attempt.id;
       }
-    } else {
-      // No sitting identity (a client from before this shipped):
-      // save as before, a row of its own.
-      const attempt = await prisma.attempt.create({ data: attemptData });
-      attemptId = attempt.id;
+    } catch (err) {
+      // The score is still the student's to see — only the save
+      // failed, and savedToAccount below says so truthfully.
+      // Capture it: the leave auto-submit never reads this
+      // response, so without the capture a save failure is
+      // invisible to everyone but the student reading the
+      // results page.
+      Sentry.captureException(err, {
+        extra: {
+          mode: submission.mode,
+          autoSubmitted: submission.autoSubmitted === true,
+          hasSittingIdentity:
+            submission.sessionKey !== undefined &&
+            submission.startedAt !== undefined,
+        },
+      });
+      attemptId = null;
     }
   }
   return NextResponse.json({

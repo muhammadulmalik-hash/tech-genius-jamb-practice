@@ -1194,7 +1194,7 @@ describe("ExamRoom refresh resume", () => {
     ] as PerformanceEntryList);
   }
 
-  async function renderMockRoom() {
+  async function renderMockRoom(sessionKey: string = MOCK_KEY) {
     await act(async () => {
       root.render(
         <ExamRoom
@@ -1203,7 +1203,7 @@ describe("ExamRoom refresh resume", () => {
           autoSubmitOnLeave
           persist
           subscribed
-          sessionKey={MOCK_KEY}
+          sessionKey={sessionKey}
           priceNgn={3000}
         />,
       );
@@ -1400,6 +1400,87 @@ describe("ExamRoom refresh resume", () => {
     await renderMockRoom();
     expect(container.textContent).toContain("Start mock exam");
     expect(savedSession(MOCK_KEY)).toBeNull();
+  });
+
+  it("a second refresh still resumes — even when the leave-submit advanced the group between reloads", async () => {
+    // The double-refresh bug: the refresh's leave auto-submit
+    // saves an attempt, the mock group counts saved attempts,
+    // so the reloaded page is served under the NEXT group's
+    // key — and this sitting's save, under the old key, was
+    // invisible, so the mock restarted. (The first refresh
+    // resumed only when the save had not landed in time.)
+    const NEXT_GROUP_KEY = "mock:english:shuffle=0:batch=1:group=2";
+    await renderMockRoom();
+    await click(buttonWith("Start mock exam"));
+    const radio = container.querySelector(
+      'input[type="radio"]',
+    ) as HTMLInputElement;
+    await click(radio);
+    await click(buttonWith("Next"));
+    expect(container.textContent).toContain("Question 2 of 3");
+    const startedAt = savedSession(MOCK_KEY)!.startedAt;
+
+    // Refresh: leave handlers fire and the sitting is
+    // auto-submitted (that save is what advances the group).
+    await act(async () => {
+      window.dispatchEvent(new Event("pagehide"));
+    });
+    await act(async () => {});
+    expect(submittedAttempts()).toHaveLength(1);
+
+    // The reloaded page is served group 2's key, but it is a
+    // reload, so the room adopts the group-1 sitting: same
+    // question, answers kept, no restart.
+    await refresh(() => renderMockRoom(NEXT_GROUP_KEY));
+    expect(container.textContent).not.toContain("Start mock exam");
+    expect(container.textContent).toContain("Question 2 of 3");
+    expect(container.textContent).toContain("1 of 3 answered");
+
+    // Refresh again: the leave submit still names the adopted
+    // sitting (same key, same start — one saved attempt, so
+    // the group does not advance again), and the reload
+    // resumes it again.
+    await act(async () => {
+      window.dispatchEvent(new Event("pagehide"));
+    });
+    await act(async () => {});
+    const submits = submittedAttempts();
+    expect(submits).toHaveLength(2);
+    expect(submits[1].body.sessionKey).toBe(MOCK_KEY);
+    expect(submits[1].body.startedAt).toBe(startedAt);
+    await refresh(() => renderMockRoom(NEXT_GROUP_KEY));
+    expect(container.textContent).not.toContain("Start mock exam");
+    expect(container.textContent).toContain("Question 2 of 3");
+    expect(container.textContent).toContain("1 of 3 answered");
+  });
+
+  it("a fresh visit served the next group starts that group — adoption is reload-only", async () => {
+    // After minimising (submitted, marker left), coming back
+    // for another mock is a fresh visit served the next
+    // group: it must start that group, never adopt and resume
+    // the submitted sitting.
+    const NEXT_GROUP_KEY = "mock:english:shuffle=0:batch=1:group=2";
+    const startedAt = Date.now();
+    sessionStorage.setItem(
+      `tg-jamb-in-progress:${MOCK_KEY}`,
+      JSON.stringify({
+        shell: makeMockShell(),
+        answers: [0, null, null],
+        order: [0, 1, 2],
+        current: 1,
+        startedAt,
+        finishedSections: [],
+        activeSection: 0,
+      }),
+    );
+    sessionStorage.setItem(
+      `tg-jamb-leave-submitted:${MOCK_KEY}`,
+      JSON.stringify({ startedAt }),
+    );
+    stubNavigationType("navigate");
+    await renderMockRoom(NEXT_GROUP_KEY);
+    expect(container.textContent).toContain("Start mock exam");
+    expect(container.textContent).not.toContain("Question 2 of 3");
   });
 
   it("a marker for a different sitting never blocks this sitting's resume", async () => {

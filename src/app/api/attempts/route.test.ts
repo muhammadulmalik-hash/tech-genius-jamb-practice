@@ -10,6 +10,11 @@ const mocks = vi.hoisted(() => ({
   deleteMany: vi.fn().mockResolvedValue({ count: 3 }),
   getCurrentUser: vi.fn(),
   hasActiveSubscription: vi.fn(),
+  captureException: vi.fn(),
+}));
+
+vi.mock("@sentry/nextjs", () => ({
+  captureException: mocks.captureException,
 }));
 
 const rateLimitMocks = vi.hoisted(() => ({
@@ -58,6 +63,7 @@ beforeEach(() => {
   mocks.create.mockClear();
   mocks.findUnique.mockClear();
   mocks.upsert.mockClear();
+  mocks.captureException.mockClear();
   rateLimitMocks.isBlocked.mockClear();
   rateLimitMocks.recordHit.mockClear();
   rateLimitMocks.clientIp.mockClear();
@@ -451,6 +457,68 @@ describe("POST /api/attempts", () => {
     expect(data.savedToAccount).toBe(true);
     expect(mocks.upsert).not.toHaveBeenCalled();
     expect(mocks.create).not.toHaveBeenCalled();
+  });
+
+  it("the results-page recovery re-save reports saved truthfully — same row, no false warning", async () => {
+    mocks.getCurrentUser.mockResolvedValue({ id: "user-1" });
+    mocks.hasActiveSubscription.mockResolvedValue(true);
+    const sessionKey = "mock:mathematics,physics,chemistry:shuffle=1:batch=1:group=1";
+    const startedAt = 1700000000000;
+    const body = {
+      ...(await physicsSubmission(3, (q) => q.answer)),
+      sessionKey,
+      startedAt,
+      autoSubmitted: true,
+      save: true,
+    };
+    // The minimise leave-submit saves the sitting.
+    mocks.findUnique.mockResolvedValue(null);
+    mocks.upsert.mockResolvedValue({ id: "attempt-1" });
+    const leaveRes = await POST(postRequest(body));
+    expect((await leaveRes.json()).savedToAccount).toBe(true);
+    // The results page then re-scores the pending submission
+    // WITH saving (it used to force save off, so every
+    // minimise reported "could not be saved" even though the
+    // row was there). The upsert is keyed on the sitting, so
+    // this replaces the same row and reports the truth.
+    mocks.findUnique.mockResolvedValue({ id: "attempt-1", autoSubmitted: true });
+    const recoverRes = await POST(postRequest(body));
+    const recovered = await recoverRes.json();
+    expect(recovered.id).toBe("attempt-1");
+    expect(recovered.savedToAccount).toBe(true);
+    expect(mocks.upsert).toHaveBeenCalledTimes(2);
+    expect(mocks.upsert.mock.calls[1][0].where).toEqual(
+      mocks.upsert.mock.calls[0][0].where,
+    );
+    expect(mocks.create).not.toHaveBeenCalled();
+    expect(mocks.captureException).not.toHaveBeenCalled();
+  });
+
+  it("a genuine save failure still returns the score, reports not saved, and is captured", async () => {
+    mocks.getCurrentUser.mockResolvedValue({ id: "user-1" });
+    mocks.hasActiveSubscription.mockResolvedValue(true);
+    const sessionKey = "mock:mathematics,physics,chemistry:shuffle=1:batch=1:group=1";
+    const body = {
+      ...(await physicsSubmission(3, (q) => q.answer)),
+      sessionKey,
+      startedAt: 1700000000000,
+      autoSubmitted: true,
+      save: true,
+    };
+    mocks.findUnique.mockResolvedValue(null);
+    mocks.upsert.mockRejectedValue(new Error("database is down"));
+    const res = await POST(postRequest(body));
+    expect(res.status).toBe(200);
+    const data = await res.json();
+    expect(data.savedToAccount).toBe(false);
+    expect(data.id).toBeNull();
+    expect(data.result.totalScore).toBe(100);
+    expect(mocks.captureException).toHaveBeenCalledTimes(1);
+    expect(mocks.captureException.mock.calls[0][1].extra).toEqual({
+      mode: "practice",
+      autoSubmitted: true,
+      hasSittingIdentity: true,
+    });
   });
 
   it("without a sitting identity it saves as before, a row of its own", async () => {

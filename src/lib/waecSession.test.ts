@@ -34,6 +34,11 @@ const mocks = vi.hoisted(() => ({
   update: vi.fn(),
   updateMany: vi.fn(),
   count: vi.fn(),
+  captureMessage: vi.fn(),
+}));
+
+vi.mock("@sentry/nextjs", () => ({
+  captureMessage: mocks.captureMessage,
 }));
 
 vi.mock("@/lib/prisma", () => ({
@@ -91,6 +96,7 @@ beforeEach(() => {
   mocks.update.mockReset();
   mocks.updateMany.mockReset();
   mocks.count.mockReset();
+  mocks.captureMessage.mockReset();
 });
 
 describe("waecSessionKey", () => {
@@ -290,6 +296,39 @@ describe("getOrCreateWaecSession", () => {
         data: expect.objectContaining({ freeStart: false, timed: true }),
       }),
     );
+  });
+
+  it("replaces an expired pin row in place and reports it — never an unstored pin", async () => {
+    const expired = makePin({ expiresAt: new Date(NOW.getTime() - 1000) });
+    mocks.findUnique.mockResolvedValue(rowFromPin(expired));
+    mocks.update.mockResolvedValue(rowFromPin(makePin()));
+    const pin = await getOrCreateWaecSession(
+      "user-1",
+      "waec:mathematics:2024",
+      "mathematics",
+      2024,
+      makePin().questionIds,
+      false,
+      33,
+      NOW,
+      false,
+    );
+    expect(mocks.create).not.toHaveBeenCalled();
+    expect(mocks.update).toHaveBeenCalledTimes(1);
+    const update = mocks.update.mock.calls[0][0];
+    expect(update.data.viewedIndices).toEqual([]);
+    expect(update.data.answers).toEqual([]);
+    expect(pin).toEqual(makePin());
+    expect(mocks.captureMessage).toHaveBeenCalledTimes(1);
+    expect(mocks.captureMessage.mock.calls[0][1].extra).toEqual({
+      sessionKey: "waec:mathematics:2024",
+      expired: true,
+    });
+    // And the question fetch now finds the pin.
+    mocks.findUnique.mockResolvedValue(rowFromPin(makePin()));
+    expect(
+      await getWaecPinnedQuestion("user-1", "waec:mathematics:2024", 0, NOW),
+    ).toMatchObject({ id: "waec-mat-2024-001" });
   });
 
   it("reads back the stored pin when another visit pinned first (unique-key race)", async () => {
