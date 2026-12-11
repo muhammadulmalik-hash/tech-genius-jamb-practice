@@ -19,47 +19,23 @@ describe("WaecPicker", () => {
     container.remove();
   });
 
-  it("shows subjects first, years only after picking a subject", async () => {
+  it("links each subject to its own year page, with no paper count", async () => {
     await act(async () => {
       root.render(
         <WaecPicker
           subjects={[
-            {
-              slug: "english",
-              name: "English Language",
-              papers: [
-                { year: 2025, totalQuestions: 79 },
-                { year: 2024, totalQuestions: 80 },
-              ],
-            },
-            {
-              slug: "mathematics",
-              name: "Mathematics",
-              papers: [{ year: 2025, totalQuestions: 50 }],
-            },
+            { slug: "english", name: "English Language" },
+            { slug: "mathematics", name: "Mathematics" },
           ]}
         />,
       );
     });
-    // No year links until a subject is picked.
-    expect(container.querySelector('a[href^="/waec/"]')).toBeNull();
-    expect(container.textContent).toContain("English Language");
-    const english = [...container.querySelectorAll("button")].find((b) =>
-      b.textContent?.includes("English Language"),
-    )!;
-    await act(async () => english.click());
     const links = [...container.querySelectorAll('a[href^="/waec/"]')].map((a) =>
       a.getAttribute("href"),
     );
-    expect(links).toEqual(["/waec/english/2025", "/waec/english/2024"]);
-    expect(container.textContent).toContain("Timed or Untimed");
-    // Switching subject swaps the years.
-    const maths = [...container.querySelectorAll("button")].find((b) =>
-      b.textContent?.includes("Mathematics"),
-    )!;
-    await act(async () => maths.click());
-    expect(
-      [...container.querySelectorAll('a[href^="/waec/"]')].map((a) => a.getAttribute("href")),
-    ).toEqual(["/waec/mathematics/2025"]);
+    // Subject pages only — years live on the subject's own page.
+    expect(links).toEqual(["/waec/english", "/waec/mathematics"]);
+    expect(container.textContent).toContain("English Language");
+    expect(container.textContent).not.toMatch(/\d+ papers?/);
   });
 });
