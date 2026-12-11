@@ -84,13 +84,14 @@ describe("subject pages in the sitemap", () => {
       expect(paths).toContain(`/subjects/${subject.slug}`);
     }
     expect(paths).not.toContain("/subjects/wounds-to-wings");
-    // 3 existing pages + index + 26 subjects.
-    expect(PUBLIC_PAGES).toHaveLength(30);
+    // 3 existing pages + index + WAEC landing + 26 subjects.
+    expect(PUBLIC_PAGES).toHaveLength(31);
+    expect(paths).toContain("/waec-past-questions");
   });
 
-  it("renders the same 30 URLs in sitemap.xml, on the custom domain", () => {
+  it("renders the same 31 URLs in sitemap.xml, on the custom domain", () => {
     const entries = sitemap();
-    expect(entries).toHaveLength(30);
+    expect(entries).toHaveLength(31);
     const urls = entries.map((entry) => entry.url);
     expect(urls).toContain(`${SITE_URL}/subjects`);
     for (const subject of SUBJECTS) {
