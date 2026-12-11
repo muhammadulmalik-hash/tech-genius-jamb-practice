@@ -88,6 +88,9 @@ export default function SiteHeader({ signedIn }: { signedIn: boolean }) {
             <Link href="/practice" className={linkClass}>
               Practise by subject
             </Link>
+            <Link href="/waec" className={linkClass}>
+              WAEC/GCE
+            </Link>
             {signedIn ? (
               <Link href="/account" className="btn btn-primary btn-sm ml-1">
                 My account

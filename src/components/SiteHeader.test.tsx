@@ -58,6 +58,17 @@ describe("SiteHeader", () => {
     await render();
     expect(container.querySelector('a[href="/mock"]')).not.toBeNull();
     expect(container.querySelector('a[href="/practice"]')).not.toBeNull();
+    const waec = container.querySelector('a[href="/waec"]');
+    expect(waec).not.toBeNull();
+    expect(waec?.textContent).toContain("WAEC/GCE");
+  });
+
+  it("shows the WAEC/GCE link signed out too", async () => {
+    await act(async () => {
+      root.render(<SiteHeader signedIn={false} />);
+    });
+    expect(container.querySelector('a[href="/waec"]')).not.toBeNull();
+    expect(container.querySelector('a[href="/signin"]')).not.toBeNull();
   });
 
   it("brings the links back when the test ends", async () => {
