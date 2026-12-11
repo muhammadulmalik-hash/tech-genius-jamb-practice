@@ -1,0 +1,619 @@
+{
+ "collected": "2026-12-11",
+ "collectedBy": "Myschool (no account, free); cross-checked against ulearngo.com, prep50 (explanation.prep50.ng), jobzilla.ng and skolra.ng",
+ "collectedSoFar": 40,
+ "diet": "single-paper-per-year (one paper per year; May/June and GCE not split)",
+ "note": "WAEC Data Processing Paper 1 (Objective) is a 40-question paper, not 50: the WAEC syllabus examination scheme says Paper 1 is forty multiple-choice objective questions for 1 hour and 40 marks; Myschool lists 40 objective questions for this paper and ulearngo lists the same 40. No questions were invented. ORDER: the adopted order is Myschool's - the paper's own figure cross-references prove it is the paper order (Figure 1 is used at question 16 and Figure 2 at question 19, exactly as the stems say, and the figures run 1-2-3-4 at questions 16, 19, 20 and 26), unlike 2022/2023 where Myschool's order was scrambled; ulearngo lists the same 40 stems in exact reverse Myschool order, and prep50 carries no paper order (its numbers are topic-list positions). Keys: Myschool's keys are adopted for all 40; prep50's 2021 explanations corroborate Q9, Q12, Q16, Q21, Q24, Q25, Q33, Q34 and Q38, Skolra corroborates 8 of the 10 questions it shows, and jobzilla keys Q20 D. No qandahelp, 9japastquestions or poscholars paper exists for Data Processing 2021 (all three verified: qandahelp and 9japastquestions carry 2023-2025 only; poscholars carries 2022-2023 only), so Myschool is the primary source and ulearngo/prep50/jobzilla/Skolra the cross-checks. No second sitting detected: all sources carry the same 40 stems; the 2024 foreign-set trap does not apply. Figures verified by viewing: Figure 1 browser interface (Q16 - II is the back arrow), Figure 2 Save As dialog (Q19 - Ctrl+S displays it), Figure 4 CorelDraw toolbar (Q26 - I is the arrow/Pick tool). Q16's figure is prep50's cleaner PNG; Q19/Q26 use the Myschool scans (ulearngo's copies are byte-identical). Figure 3 (Q20) is a table carried as text in the stem - no image file exists for it on any source. Adopted into the WAEC bank 2026-12-11 after verification.",
+ "optionsObserved": 4,
+ "paper": "WAEC Data Processing 2021 Objective",
+ "purpose": "bank",
+ "qualityFlags": {
+  "diagramsNotDownloaded": [],
+  "diagramsSaved": [
+   "waec-2021-dpr-obj-16.png",
+   "waec-2021-dpr-obj-19.jpg",
+   "waec-2021-dpr-obj-26.jpg"
+  ],
+  "duplicates": [],
+  "excludedNonObjective": "Theory questions not collected - objective paper only; Myschool lists 5 theory/practical items (Myschool Q316-Q320) under 'waec 2021' which were excluded.",
+  "fixed": [
+   "waec-dpr-2021-003",
+   "waec-dpr-2021-016",
+   "waec-dpr-2021-017",
+   "waec-dpr-2021-019",
+   "waec-dpr-2021-020",
+   "waec-dpr-2021-021",
+   "waec-dpr-2021-026"
+  ],
+  "flagged": [
+   "waec-dpr-2021-020"
+  ],
+  "notes": [
+   "Q20: options B and C are both printed as 'B4' on Myschool and jobzilla (same lineage); Skolra rewrites the options as E2/G2/D2/F2 and keys E2, but its options are software-written, not the paper's, so the duplicate cannot be repaired from the evidence. Key D (E2) is proven by the table (Joy's highest sale 500 is in column E) and by all three sources. FLAGGED and excluded from the served set.",
+   "Q12: Myschool A (Indexed file organization) adopted against Skolra A (Random/direct) - prep50's 2021 explanation agrees with Indexed (the index is built on the primary key), and the textbook position is that indexed organization is the one built on the key. Skolra's keys are untrustworthy by rule.",
+   "Q10: Myschool D (Uploading data) adopted; prep50's explanation names C (Reading from CD/DVD) but contradicts itself - it first says uploading data spreads viruses, then concludes reading from CD/DVD is not a source. Uploading sends data out and cannot infect the uploading machine, while reading an infected CD/DVD can (autorun/infected files).",
+   "Q24: Myschool D (Menu bar) adopted, corroborated by prep50's 2021 page (same option order and answer). In PowerPoint 2007 the Slide Show tab sits on the ribbon, but the paper's intended answer is the menu bar.",
+   "Q25: Myschool D (Adobe PageMaker) adopted against Skolra D (Microsoft Excel) - Skolra rewrote the whole option set (Flash, Excel); the paper's options per Myschool and prep50's 2021 page are Dreamweaver, iWeb, Front Page, PageMaker, and PageMaker (desktop publishing) is the correct 'except' answer.",
+   "Q3: stem '1011001012' (Myschool) written as 101100101₂ (subscript base), as in the 2024 paper; value 357 verified by hand.",
+   "Q21: option texts cleaned per prep50's 2021 page (=AVERAGE(B2+D4) etc.); Myschool prints stray spaces ('= AVERAGE (B2+D4)'). Key B in both.",
+   "Q17: stem 'operating systemthat' (Myschool missing space) fixed to 'operating system that'. Q19: stem 'dialog bax' fixed to 'dialog box' and 'in Figure' fixed to 'in Figure 2' (the stem's own reference). Q16: stem given a full stop after 'question 16'.",
+   "Unanimity: Myschool and prep50 agree on the key (allowing for option-order differences) for every 2021 question prep50 carries an explanation for, except Q10 (see note); Skolra agrees on 8 of the 10 it shows (Q12 and Q25 differ, see notes).",
+   "No second sitting detected: Myschool, ulearngo, prep50, jobzilla and Skolra all carry the same 40 stems; no GCE/second-set merge. The 2024 foreign-set trap does not apply to 2021.",
+   "Figures: Q16 uses prep50's PNG (767x441, cleaner than the 400x225 Myschool JPEG); Q19/Q26 use the Myschool scans (ulearngo's copies are byte-identical, md5-verified). Figure 3 (Q20) is a table, carried as text in the stem; no figure image exists for it on any source, so no diagram was generated."
+  ],
+  "solutionsRewritten": [
+   "waec-dpr-2021-001",
+   "waec-dpr-2021-002",
+   "waec-dpr-2021-003",
+   "waec-dpr-2021-004",
+   "waec-dpr-2021-005",
+   "waec-dpr-2021-006",
+   "waec-dpr-2021-007",
+   "waec-dpr-2021-008",
+   "waec-dpr-2021-009",
+   "waec-dpr-2021-010",
+   "waec-dpr-2021-011",
+   "waec-dpr-2021-012",
+   "waec-dpr-2021-013",
+   "waec-dpr-2021-014",
+   "waec-dpr-2021-015",
+   "waec-dpr-2021-016",
+   "waec-dpr-2021-017",
+   "waec-dpr-2021-018",
+   "waec-dpr-2021-019",
+   "waec-dpr-2021-020",
+   "waec-dpr-2021-021",
+   "waec-dpr-2021-022",
+   "waec-dpr-2021-023",
+   "waec-dpr-2021-024",
+   "waec-dpr-2021-025",
+   "waec-dpr-2021-026",
+   "waec-dpr-2021-027",
+   "waec-dpr-2021-028",
+   "waec-dpr-2021-029",
+   "waec-dpr-2021-030",
+   "waec-dpr-2021-031",
+   "waec-dpr-2021-032",
+   "waec-dpr-2021-033",
+   "waec-dpr-2021-034",
+   "waec-dpr-2021-035",
+   "waec-dpr-2021-036",
+   "waec-dpr-2021-037",
+   "waec-dpr-2021-038",
+   "waec-dpr-2021-039",
+   "waec-dpr-2021-040"
+  ]
+ },
+ "questions": [
+  {
+   "correct": "D",
+   "id": "waec-dpr-2021-001",
+   "number": 1,
+   "options": {
+    "A": "microchip",
+    "B": "transistor",
+    "C": "integrated circuit",
+    "D": "electronic valve"
+   },
+   "solution": "First-generation computers used electronic valves (vacuum tubes) as their main component; transistors came with the second generation and integrated circuits with the third.",
+   "stem": "The main component of the first generation computer was"
+  },
+  {
+   "correct": "D",
+   "id": "waec-dpr-2021-002",
+   "number": 2,
+   "options": {
+    "A": "storage",
+    "B": "speed",
+    "C": "power",
+    "D": "accuracy"
+   },
+   "solution": "Garbage-In-Garbage-Out means the accuracy of the output depends on the accuracy of the input: wrong data in gives wrong results out.",
+   "stem": "The term Garbage-In-Garbage-Out is used to explain the characteristics of the computer in terms of"
+  },
+  {
+   "correct": "C",
+   "id": "waec-dpr-2021-003",
+   "number": 3,
+   "options": {
+    "A": "753",
+    "B": "653",
+    "C": "357",
+    "D": "356"
+   },
+   "solution": "101100101₂ = 256 + 64 + 32 + 4 + 1 = 357 in denary.",
+   "stem": "The number 101100101₂ in denary is"
+  },
+  {
+   "correct": "A",
+   "id": "waec-dpr-2021-004",
+   "number": 4,
+   "options": {
+    "A": "Data leads to information and information leads to knowledge",
+    "B": "Data leads to knowledge and knowledge leads to information",
+    "C": "Information leads to data and data leads to knowledge",
+    "D": "Knowledge leads to information and information leads to data"
+   },
+   "solution": "Raw data is processed into information, and information organised and understood becomes knowledge.",
+   "stem": "Which of the following statements is true?"
+  },
+  {
+   "correct": "B",
+   "id": "waec-dpr-2021-005",
+   "number": 5,
+   "options": {
+    "A": "analog computer",
+    "B": "digital computer",
+    "C": "hybrid computer",
+    "D": "mainframe computer"
+   },
+   "solution": "A digital computer counts in discrete form (digits); an analogue computer measures continuous values.",
+   "stem": "The type of computer that counts in discrete form only is referred to as"
+  },
+  {
+   "correct": "C",
+   "id": "waec-dpr-2021-006",
+   "number": 6,
+   "options": {
+    "A": "Radio",
+    "B": "Satellite",
+    "C": "Telephone",
+    "D": "Television"
+   },
+   "solution": "A telephone links two points directly, so it is point-to-point; radio and television broadcast to many receivers.",
+   "stem": "Which of the following media involves point-to-point communication?"
+  },
+  {
+   "correct": "A",
+   "id": "waec-dpr-2021-007",
+   "number": 7,
+   "options": {
+    "A": "digging of drainages",
+    "B": "drainage channel design",
+    "C": "management of recreational facilities",
+    "D": "payroll management"
+   },
+   "solution": "A computer can design a drainage channel, manage recreational facilities and run payroll, but it cannot physically dig a drainage.",
+   "stem": "Fourth generation computer application can execute the following operations except"
+  },
+  {
+   "correct": "B",
+   "id": "waec-dpr-2021-008",
+   "number": 8,
+   "options": {
+    "A": "clicking the links on web pages",
+    "B": "drawing and playing computer games",
+    "C": "erasing of unwanted graphics",
+    "D": "typing of document in a word processor"
+   },
+   "solution": "A joystick is mainly used for drawing and playing computer games; it is a pointing device for games and graphics.",
+   "stem": "The joystick is mainly used for"
+  },
+  {
+   "correct": "D",
+   "id": "waec-dpr-2021-009",
+   "number": 9,
+   "options": {
+    "A": "data collation",
+    "B": "data manipulation",
+    "C": "information manipulation",
+    "D": "information processing"
+   },
+   "solution": "Manipulating digitalized information by computer or other electronic equipment is information processing.",
+   "stem": "The manipulation of digitalized information by computer or other electronic equipment is known as"
+  },
+  {
+   "correct": "D",
+   "id": "waec-dpr-2021-010",
+   "number": 10,
+   "options": {
+    "A": "Checking of e-mail",
+    "B": "Downloading programs",
+    "C": "Reading from CD/DVD",
+    "D": "Uploading data"
+   },
+   "solution": "Checking e-mail, downloading programs and reading from a CD/DVD can all bring a virus into a computer; uploading data sends data out and does not infect the uploading machine.",
+   "stem": "Which of the following actions is not a source of computer virus?"
+  },
+  {
+   "correct": "C",
+   "id": "waec-dpr-2021-011",
+   "number": 11,
+   "options": {
+    "A": "retrieval",
+    "B": "translation",
+    "C": "transmission",
+    "D": "transportation"
+   },
+   "solution": "Moving information from one place to another is information transmission.",
+   "stem": "When information is conveyed from one space to another, it is referred to as information"
+  },
+  {
+   "correct": "A",
+   "id": "waec-dpr-2021-012",
+   "number": 12,
+   "options": {
+    "A": "Indexed file organization",
+    "B": "Random file organization",
+    "C": "Serial file organization",
+    "D": "Sequential file organization"
+   },
+   "solution": "Indexed file organization builds an index on the primary key, so it requires a primary key; serial and sequential files do not.",
+   "stem": "Which of the following file organizations requires primary key?"
+  },
+  {
+   "correct": "C",
+   "id": "waec-dpr-2021-013",
+   "number": 13,
+   "options": {
+    "A": "SNMP",
+    "B": "SMTP",
+    "C": "FTP",
+    "D": "FAT"
+   },
+   "solution": "FTP (File Transfer Protocol) transfers files from one machine to another; SMTP sends mail, SNMP manages networks and FAT is a file system.",
+   "stem": "The protocol for transferring file(s) from one machine to another is"
+  },
+  {
+   "correct": "A",
+   "id": "waec-dpr-2021-014",
+   "number": 14,
+   "options": {
+    "A": "LAN",
+    "B": "MAN",
+    "C": "PAN",
+    "D": "WAN"
+   },
+   "solution": "Computers in one office complex cover a small area, so a Local Area Network (LAN) is suitable.",
+   "stem": "Mr Francis has an office complex with 20 rooms. What type of network is suitable for connecting all the computers in their various rooms into a single network?"
+  },
+  {
+   "correct": "C",
+   "id": "waec-dpr-2021-015",
+   "number": 15,
+   "options": {
+    "A": "Firefox",
+    "B": "Google Chrome",
+    "C": "Linux",
+    "D": "Opera"
+   },
+   "solution": "Firefox, Google Chrome and Opera are web browsers; Linux is an operating system.",
+   "stem": "The following software are web browsers except"
+  },
+  {
+   "correct": "B",
+   "id": "waec-dpr-2021-016",
+   "number": 16,
+   "options": {
+    "A": "I",
+    "B": "II",
+    "C": "III",
+    "D": "IV"
+   },
+   "solution": "In Figure 1, II points at the back arrow, which returns the browser to the previous page.",
+   "stem": "Use Figure 1 to answer question 16. To visit the previous page using the interface in Figure 1, the user will click on the part labelled",
+   "image": "/images/waec/data-processing/2021/waec-2021-dpr-obj-16.png"
+  },
+  {
+   "correct": "B",
+   "id": "waec-dpr-2021-017",
+   "number": 17,
+   "options": {
+    "A": "multi-tasking OS",
+    "B": "multi-user OS",
+    "C": "single user OS",
+    "D": "virtual memory OS"
+   },
+   "solution": "A multi-user operating system lets more than one user access the same data at the same time.",
+   "stem": "An operating system that enables more than one user to access the same data is called"
+  },
+  {
+   "correct": "C",
+   "id": "waec-dpr-2021-018",
+   "number": 18,
+   "options": {
+    "A": "menu bar",
+    "B": "scroll bar",
+    "C": "status bar",
+    "D": "title bar"
+   },
+   "solution": "The status bar at the bottom of a Word window shows the page number, word count and proofing errors.",
+   "stem": "The feature of a word document that shows the page, number of words and errors found in a document is the"
+  },
+  {
+   "correct": "B",
+   "id": "waec-dpr-2021-019",
+   "number": 19,
+   "options": {
+    "A": "Ctrl + O",
+    "B": "Ctrl + S",
+    "C": "Ctrl + Y",
+    "D": "Ctrl + Z"
+   },
+   "solution": "Figure 2 is the Save As dialog box; Ctrl + S displays it (for a new document it opens Save As). Ctrl + O opens a file, Ctrl + Z undoes and Ctrl + Y redoes.",
+   "stem": "Figure 2 shows a dialog box from Microsoft Word application. Use it to answer question 19. Which of the following command shortcuts can be used to display the dialog box in Figure 2 when the application is running?",
+   "image": "/images/waec/data-processing/2021/waec-2021-dpr-obj-19.jpg"
+  },
+  {
+   "correct": "D",
+   "id": "waec-dpr-2021-020",
+   "number": 20,
+   "options": {
+    "A": "F1",
+    "B": "B4",
+    "C": "B4",
+    "D": "E2"
+   },
+   "solution": "Joy's row (row 2) has sales of 208, 300, 500, 400, 300 and 158 in columns C to H; the highest value, 500, is in column E, so the highest sale is in cell E2. (Options B and C are both printed as 'B4' in the sources, so this question is flagged and excluded from the served set.)",
+   "stem": "S/N | A | B | C | D | E | F | G | H; 1 | STAFF | DAYS | ITEMS SALES (N) | ITEMS SALES (N) | ITEMS SALES (N) | ITEMS SALES (N) | ITEMS SALES (N) | ITEMS SALES (N); 2 | JOY | MON | 208 | 300 | 500 | 400 | 300 | 158; 3 | AKIN | TUE | 300 | 200 | 500 | 400 | 200 | 200; 4 | KEN | WED | 400 | 300 | 400 | 500 | 100 | 300. Figure 3. The highest sale by Joy is recorded in cell",
+   "flag": "DUPLICATE OPTIONS: options B and C are both printed as 'B4' on Myschool and jobzilla (same lineage); no source carries a distinct fourth option, so the option set cannot be repaired from the evidence. Key D (E2) is proven: Joy's sales in row 2 are 208, 300, 500, 400, 300, 158 and the highest, 500, is in column E; Skolra and jobzilla also key E2. Excluded from the served set."
+  },
+  {
+   "correct": "B",
+   "id": "waec-dpr-2021-021",
+   "number": 21,
+   "options": {
+    "A": "=AVERAGE(B2+D4)",
+    "B": "=AVERAGE(B2:D4)",
+    "C": "=AVERAGE(B2,D4)",
+    "D": "=AVERAGE(B2;D4)"
+   },
+   "solution": "The range from cell B2 to cell D4 is written B2:D4, so the average is =AVERAGE(B2:D4). B2+D4 adds two cells, B2,D4 lists two cells, and the semicolon form is not Excel syntax.",
+   "stem": "The formula to calculate the average of a given range of data from cell B2 to cell D4 in a Microsoft Excel worksheet is"
+  },
+  {
+   "correct": "D",
+   "id": "waec-dpr-2021-022",
+   "number": 22,
+   "options": {
+    "A": "composite key",
+    "B": "foreign key",
+    "C": "local key",
+    "D": "primary key"
+   },
+   "solution": "A primary key is the field that uniquely identifies each record in a database table.",
+   "stem": "The field in a database which uniquely identifies each record is called a"
+  },
+  {
+   "correct": "A",
+   "id": "waec-dpr-2021-023",
+   "number": 23,
+   "options": {
+    "A": "click on the Office button --> click New --> choose a database of your choice",
+    "B": "click New --> click on Office button --> choose a database of your choice",
+    "C": "click on database of your choice --> click New --> click on Office button",
+    "D": "click New --> choose database of your choice --> click on Office button"
+   },
+   "solution": "In Access 2007, click the Office button first, then New, then choose the database of your choice.",
+   "stem": "The correct order of the steps taken in creating a database from the database template in MS Access 2007 is"
+  },
+  {
+   "correct": "D",
+   "id": "waec-dpr-2021-024",
+   "number": 24,
+   "options": {
+    "A": "design tab",
+    "B": "home tab",
+    "C": "title bar",
+    "D": "menu bar"
+   },
+   "solution": "In PowerPoint 2007 the Slide Show command is reached from the menu bar (the paper's answer); selecting it displays the whole presentation.",
+   "stem": "To show the whole presentation in Microsoft PowerPoint 2007, select slide show from the"
+  },
+  {
+   "correct": "D",
+   "id": "waec-dpr-2021-025",
+   "number": 25,
+   "options": {
+    "A": "Macromedia Dreamweaver",
+    "B": "iWeb",
+    "C": "Front Page",
+    "D": "Adobe PageMaker"
+   },
+   "solution": "Dreamweaver, iWeb and FrontPage are web design packages; Adobe PageMaker is a desktop publishing package for printed materials, not web design.",
+   "stem": "Web design packages includes the following except"
+  },
+  {
+   "correct": "B",
+   "id": "waec-dpr-2021-026",
+   "number": 26,
+   "options": {
+    "A": "shape objects",
+    "B": "select objects",
+    "C": "draw lines and curves",
+    "D": "create texts"
+   },
+   "solution": "In Figure 4, I points at the arrow (Pick) tool at the top of the CorelDraw toolbox, which is used to select objects.",
+   "stem": "Figure 4 shows CorelDraw tool bar. The part labelled I is used to",
+   "image": "/images/waec/data-processing/2021/waec-2021-dpr-obj-26.jpg"
+  },
+  {
+   "correct": "C",
+   "id": "waec-dpr-2021-027",
+   "number": 27,
+   "options": {
+    "A": "plugging of power supply cable",
+    "B": "spraying a windows cleaner on the monitor",
+    "C": "unplugging the power supply cable",
+    "D": "using a vacuum cleaner to clean the monitor casing"
+   },
+   "solution": "Unplug the power supply cable before cleaning a monitor; spraying cleaner on it or cleaning it while plugged in is unsafe.",
+   "stem": "One precautionary measure taken when cleaning a monitor is"
+  },
+  {
+   "correct": "B",
+   "id": "waec-dpr-2021-028",
+   "number": 28,
+   "options": {
+    "A": "damaged driver",
+    "B": "dirty mouse ball",
+    "C": "improper connection of mouse cable",
+    "D": "outdated driver"
+   },
+   "solution": "A dirty mouse ball makes the pointer move erratically; a damaged or outdated driver or a loose cable gives different symptoms.",
+   "stem": "The erratic movement of the mouse pointer is usually caused by"
+  },
+  {
+   "correct": "A",
+   "id": "waec-dpr-2021-029",
+   "number": 29,
+   "options": {
+    "A": "cyber crime",
+    "B": "packet sniffing",
+    "C": "phishing",
+    "D": "spamming"
+   },
+   "solution": "Using the internet to perform illegal activities is cyber crime.",
+   "stem": "The use of the internet to perform illegal activities is generally called"
+  },
+  {
+   "correct": "D",
+   "id": "waec-dpr-2021-030",
+   "number": 30,
+   "options": {
+    "A": "arranging the chairs in the room together",
+    "B": "keeping liquid within the room",
+    "C": "closing the door always",
+    "D": "maintaining a dust-free environment"
+   },
+   "solution": "Maintaining a dust-free environment protects the computer and the user; keeping liquid in the room is unsafe.",
+   "stem": "One safety measure to consider in a computer room is"
+  },
+  {
+   "correct": "D",
+   "id": "waec-dpr-2021-031",
+   "number": 31,
+   "options": {
+    "A": "antivirus",
+    "B": "encryption",
+    "C": "firewall",
+    "D": "firmware"
+   },
+   "solution": "Antivirus software, encryption and a firewall all help prevent security breaches; firmware is the low-level software built into hardware and is not a breach-prevention measure.",
+   "stem": "Security breaches in computing cannot be prevented through the use of"
+  },
+  {
+   "correct": "B",
+   "id": "waec-dpr-2021-032",
+   "number": 32,
+   "options": {
+    "A": "designs flowchart",
+    "B": "designs and implements new solutions",
+    "C": "trains computer users",
+    "D": "writes complex computer programs"
+   },
+   "solution": "A system analyst studies an existing system and designs and implements a new or improved solution; programmers write the code and trainers teach users.",
+   "stem": "A system analyst is a person who"
+  },
+  {
+   "correct": "B",
+   "id": "waec-dpr-2021-033",
+   "number": 33,
+   "options": {
+    "A": "directory virus",
+    "B": "logic bomb",
+    "C": "polymorphic virus",
+    "D": "root kit virus"
+   },
+   "solution": "A logic bomb is malware programmed to run when a specific date is reached or a specific event occurs.",
+   "stem": "The malware which is programmed to initiate at a specific date or when a specific event occurs is called"
+  },
+  {
+   "correct": "C",
+   "id": "waec-dpr-2021-034",
+   "number": 34,
+   "options": {
+    "A": "face-to-face interaction among staff may be reduced",
+    "B": "initial investment cost can be high",
+    "C": "running cost becomes lower in the long term",
+    "D": "It encourages the training/retraining of staff"
+   },
+   "solution": "Computerised information processing lowers running costs in the long term; the high initial cost and staff retraining are disadvantages.",
+   "stem": "One advantage of information processing is that"
+  },
+  {
+   "correct": "A",
+   "id": "waec-dpr-2021-035",
+   "number": 35,
+   "options": {
+    "A": "retrieves the listed fields from student table",
+    "B": "highlight the listed fields from student table",
+    "C": "hides the selected fields from student table",
+    "D": "deletes the listed fields from students table"
+   },
+   "solution": "SELECT ... FROM Student retrieves only the listed fields (Student ID, Surname, House Name) from the Student table.",
+   "stem": "The function of the SQL statement SELECT Student ID, Surname, House Name FROM Student, is that it"
+  },
+  {
+   "correct": "B",
+   "id": "waec-dpr-2021-036",
+   "number": 36,
+   "options": {
+    "A": "character, field, record, table, database, file",
+    "B": "character, field, record, table, file, database",
+    "C": "record, file, field, table, character, database",
+    "D": "table, file, record, field, character, database"
+   },
+   "solution": "From smallest to largest: character, field, record, table, file, database.",
+   "stem": "The best arrangement that gives the correct order of magnitude of the database element is"
+  },
+  {
+   "correct": "B",
+   "id": "waec-dpr-2021-037",
+   "number": 37,
+   "options": {
+    "A": "direct access",
+    "B": "indexed access",
+    "C": "random access",
+    "D": "sequential access"
+   },
+   "solution": "Indexed access (indexed file organization) uses a reference number (the key/index) to locate a record.",
+   "stem": "A file organization that contains a reference number is called"
+  },
+  {
+   "correct": "A",
+   "id": "waec-dpr-2021-038",
+   "number": 38,
+   "options": {
+    "A": "diary",
+    "B": "magazine",
+    "C": "radio",
+    "D": "television"
+   },
+   "solution": "Magazines, radio and television transmit information to an audience; a diary is a personal record, not a transmission medium.",
+   "stem": "The following media are used for information transmission except"
+  },
+  {
+   "correct": "D",
+   "id": "waec-dpr-2021-039",
+   "number": 39,
+   "options": {
+    "A": "access",
+    "B": "maintenance",
+    "C": "checks",
+    "D": "backup"
+   },
+   "solution": "Backing up files keeps copies that can be restored, so it prevents the loss of data.",
+   "stem": "To prevent the loss of data in the computer, it is better to implement file"
+  },
+  {
+   "correct": "D",
+   "id": "waec-dpr-2021-040",
+   "number": 40,
+   "options": {
+    "A": "Fragmentation",
+    "B": "Multiple storage",
+    "C": "Replication",
+    "D": "Single server"
+   },
+   "solution": "Fragmentation, multiple storage and replication are features of a distributed database; a single server is the opposite of distributed.",
+   "stem": "Which of the following terms is not a feature of distributed database?"
+  }
+ ],
+ "source": "https://myschool.ng/classroom/data-processing?exam_type=waec (Myschool Q276-Q320, stems + keys) - collected free with no account, verified and fixed 2026-12-11; cross-checked question by question against the ulearngo.com 2021 listing (same 40 stems, reverse order), prep50 (explanation.prep50.ng) 2021 question pages, jobzilla.ng and skolra.ng/waec-past-questions/data-processing/2021",
+ "subject": "Data Processing",
+ "subjectSlug": "data-processing",
+ "totalQuestions": 40,
+ "type": "objective",
+ "year": 2021
+}
