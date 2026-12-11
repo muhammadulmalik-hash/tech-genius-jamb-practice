@@ -1,0 +1,775 @@
+{
+ "paper": "WAEC Principles of Accounts 2017 Objective",
+ "subject": "Principles of Accounts",
+ "subjectSlug": "principles-of-accounts",
+ "year": 2017,
+ "type": "objective",
+ "diet": "single-paper-per-year (one paper per year; May/June and GCE not split)",
+ "source": "9japastquestions.com/questions/waec/accounting/2017-objective (full 50-question paper) — collected free with no account, verified and fixed 2026-12-11; second sources DanTops Academy worked solutions (dantopsacademy.com.ng/questions/waec/principles-of-accounts/2017, Q12–Q61 = 50 objective questions) + Myschool cross-check copy (50 questions, 4 options)",
+ "collected": "2026-12-11",
+ "collectedBy": "9japastquestions.com (no account, free)",
+ "totalQuestions": 50,
+ "collectedSoFar": 50,
+ "optionsObserved": 4,
+ "purpose": "bank",
+ "note": "Full 50-question paper adopted 2026-12-11 from 9japastquestions.com (WAEC Accounting 2017 Objective, free, no account). Second-source check: DanTops Academy worked solutions (all 50 objective questions) and the Myschool cross-check copy (50 questions). Fixes: Q6 key C->B, Q13 option set repaired from 9JP, Q20 key A->C, Q21 key D->C, Q23 key C->D, Q27 key A->C, Q30 key B->D, Q34 key B->D, Q39 stem closing stock 3,000->3,600, Q41 key B->D, Q42 key A->B, Q43 key C->A (option set from Myschool/DanTops), Q44 key A->C, Q45 key B->A, Q46 key B->A, Q48 key D->B. No question flagged: every adopted question has a correct option derivable from the printed data. 50 usable.",
+ "questions": [
+  {
+   "id": "waec-acc-2017-001",
+   "number": 1,
+   "stem": "Customers use the financial statement of a company to",
+   "options": {
+    "A": "assess the financial position of the business",
+    "B": "regulate their activities",
+    "C": "ascertain the taxable profit of the business",
+    "D": "be sure of the extent of job security"
+   },
+   "correct": "A",
+   "solution": "Customers are outsiders to the company, so they use the financial statements to assess how well placed the company is financially.",
+   "note": "Stem variant: Myschool prints 'Customers use the financial position of a company to'. 9JP wording adopted. Key A in both."
+  },
+  {
+   "id": "waec-acc-2017-002",
+   "number": 2,
+   "stem": "The claim on the assets of a business by outsiders is",
+   "options": {
+    "A": "capital",
+    "B": "liabilities",
+    "C": "reserves",
+    "D": "provisions"
+   },
+   "correct": "B",
+   "solution": "Liabilities are the claims outsiders have against the assets of the business; capital is the owner's claim."
+  },
+  {
+   "id": "waec-acc-2017-003",
+   "number": 3,
+   "stem": "A document sent by a bank to its current account customers detailing their transactions over a given period is",
+   "options": {
+    "A": "bank reconciliation statement",
+    "B": "bank statement",
+    "C": "credit transfer",
+    "D": "banker's advice"
+   },
+   "correct": "B",
+   "solution": "A bank statement is the periodic statement a bank sends to current account holders showing the transactions on their account."
+  },
+  {
+   "id": "waec-acc-2017-004",
+   "number": 4,
+   "stem": "Which of the following items will not be entered in the adjusted cash book?",
+   "options": {
+    "A": "Dishonoured cheques",
+    "B": "Direct payments to bank",
+    "C": "Uncredited cheques",
+    "D": "standing order payments"
+   },
+   "correct": "C",
+   "solution": "Uncredited cheques (deposits not yet credited by the bank) are timing differences shown only in the bank reconciliation statement, not in the adjusted cash book."
+  },
+  {
+   "id": "waec-acc-2017-005",
+   "number": 5,
+   "stem": "If a petty cashier has a cash float of Le39,000 and Le37,500 is spent, he will be reimbursed with",
+   "options": {
+    "A": "Le40,500",
+    "B": "Le39,500",
+    "C": "Le37,500",
+    "D": "Le1,500"
+   },
+   "correct": "C",
+   "solution": "Under the imprest system the petty cashier is reimbursed with exactly the amount spent (Le37,500), restoring the float to Le39,000.",
+   "note": "Option B variant: 9JP prints 'Le39,500'; Myschool prints 'Le39,000'. Key C in both."
+  },
+  {
+   "id": "waec-acc-2017-006",
+   "number": 6,
+   "stem": "A suspense account is used in the",
+   "options": {
+    "A": "prevention of errors",
+    "B": "correction of errors",
+    "C": "detection of errors",
+    "D": "creation of errors"
+   },
+   "correct": "B",
+   "solution": "A suspense account temporarily holds the difference when a trial balance fails to agree, and is cleared through correcting journal entries once the errors are traced — it is used in the correction of errors.",
+   "note": "FIXED 2026-12-11: key C -> B. 9JP records C (detection of errors); Myschool records B and DanTops' worked solution concludes B (correction). Detection is done by the trial balance itself; the suspense account is the vehicle for correcting the errors."
+  },
+  {
+   "id": "waec-acc-2017-007",
+   "number": 7,
+   "stem": "A credit purchase of GH¢200 from P. Osae was posted to the account of P. Osei. This is an error of",
+   "options": {
+    "A": "principle",
+    "B": "commission",
+    "C": "omission",
+    "D": "original entry"
+   },
+   "correct": "B",
+   "solution": "Posting an amount to the wrong personal account of the same class is an error of commission.",
+   "note": "Currency variant: 9JP prints GH¢200; Myschool and DanTops print N200. Key B in all three."
+  },
+  {
+   "id": "waec-acc-2017-008",
+   "number": 8,
+   "stem": "Discount allowed on goods invoiced at GH¢100,000 was calculated at the rate of 20% instead of 10%. The error is corrected by debiting",
+   "options": {
+    "A": "customer account with GH¢20,000; crediting discount allowed with GH¢20,000",
+    "B": "discount allowed with GH¢10,000; crediting customer's account with GH¢10,000",
+    "C": "customer's account with GH¢10,000; crediting discount allowed with GH¢10,000",
+    "D": "discount allowed with GH¢20,000; crediting cash with GH¢10,000"
+   },
+   "correct": "C",
+   "solution": "Discount allowed was overstated by 10% of GH¢100,000 = GH¢10,000 (20% charged instead of 10%). The excess must be reversed: debit the customer's account with GH¢10,000 and credit discount allowed with GH¢10,000.",
+   "note": "Currency variant: 9JP prints GH¢; Myschool prints N throughout. 9JP's option D reads 'crediting cash with GH¢10,000'; Myschool's reads 'crediting cash with N20,000'. Key C in both."
+  },
+  {
+   "id": "waec-acc-2017-009",
+   "number": 9,
+   "stem": "The balance sheet equation shows",
+   "options": {
+    "A": "current assets minus current liabilities",
+    "B": "the difference between fixed assets and current liabilities",
+    "C": "assets and sources of financing them",
+    "D": "sources of funding owner's equity"
+   },
+   "correct": "C",
+   "solution": "The balance sheet equation (Assets = Capital + Liabilities) shows the assets of the business and the sources from which they were financed."
+  },
+  {
+   "id": "waec-acc-2017-010",
+   "number": 10,
+   "stem": "The effect on profit when the closing stock is understated is",
+   "options": {
+    "A": "increase in profit",
+    "B": "decrease in profit",
+    "C": "no change in profit",
+    "D": "appropriation of profit"
+   },
+   "correct": "B",
+   "solution": "An understated closing stock overstates the cost of goods sold, which reduces gross profit and therefore profit."
+  },
+  {
+   "id": "waec-acc-2017-011",
+   "number": 11,
+   "stem": "Which of the following describes a trial balance?",
+   "options": {
+    "A": "it shows all the entries in the books",
+    "B": "It reveals the financial position of a business",
+    "C": "It is a list of accounting balances on the books",
+    "D": "it is a special account"
+   },
+   "correct": "C",
+   "solution": "A trial balance is a list of the debit and credit balances extracted from the ledger accounts at a given date."
+  },
+  {
+   "id": "waec-acc-2017-012",
+   "number": 12,
+   "stem": "The accounts of Jute Enterprise in the books of a supplier will be a",
+   "options": {
+    "A": "nominal account in the general ledger",
+    "B": "personal account in the sales ledger",
+    "C": "personal account in the purchases ledger",
+    "D": "real account in the general ledger"
+   },
+   "correct": "B",
+   "solution": "In a supplier's books, a customer (Jute Enterprise) is a debtor, so its account is a personal account kept in the sales ledger.",
+   "note": "9JP misprints option C as 'personal account in the purchase's ledger'; rendered here as 'purchases ledger' per Myschool. Key B in both."
+  },
+  {
+   "id": "waec-acc-2017-013",
+   "number": 13,
+   "stem": "Which of the following accounts are found in the nominal ledger? I. Advertising II. Motor repairs III. Additions to the motor vehicle",
+   "options": {
+    "A": "I and II only",
+    "B": "I and III only",
+    "C": "II and III only",
+    "D": "I, II and III"
+   },
+   "correct": "A",
+   "solution": "Advertising (I) and motor repairs (II) are recurring operating expenses recorded in nominal accounts; additions to the motor vehicle (III) are capital expenditure posted to a real fixed-asset account.",
+   "note": "FIXED 2026-12-11: option set repaired from 9JP. Myschool's and DanTops' option sets for this question are the Q14 options ('materiality / periodicity / objectivity / conservatism') copied by mistake; DanTops' own worked solution notes the duplication and concludes the answer is 'I and II only'. 9JP's option set is clean and is used; key A."
+  },
+  {
+   "id": "waec-acc-2017-014",
+   "number": 14,
+   "stem": "Accounts payable is classified as a",
+   "options": {
+    "A": "prepayment",
+    "B": "provision",
+    "C": "current liability",
+    "D": "long-term liability"
+   },
+   "correct": "C",
+   "solution": "Accounts payable are amounts owed to suppliers, normally due within one year, so they are current liabilities.",
+   "note": "Option A variant: Myschool and DanTops print 'prepayment'; 9JP prints 'repayment'. Key C in all three."
+  },
+  {
+   "id": "waec-acc-2017-015",
+   "number": 15,
+   "stem": "The accounting concept that provides that accounting statements should not be influenced by personal opinion is",
+   "options": {
+    "A": "materiality",
+    "B": "periodicity",
+    "C": "objectivity",
+    "D": "conservatism"
+   },
+   "correct": "C",
+   "solution": "The objectivity concept requires financial statements to be grounded in verifiable documentary evidence rather than personal opinion."
+  },
+  {
+   "id": "waec-acc-2017-016",
+   "number": 16,
+   "stem": "The prudence concept demands that",
+   "options": {
+    "A": "care is exercised in recognition of profit",
+    "B": "loss should be anticipated",
+    "C": "profit should be reported",
+    "D": "income should be recognized and disclosed"
+   },
+   "correct": "A",
+   "solution": "Prudence requires care in recognising profit — profit is not anticipated, while losses are provided for as soon as they are foreseen.",
+   "note": "Option B/C wording follows Myschool and DanTops ('loss should be anticipated'; 'profit should be reported'); 9JP prints 'loss should not be anticipated' and 'profit should be reported at the earliest'. The Myschool/DanTops wording is the standard textbook phrasing of prudence. Key A in all three."
+  },
+  {
+   "id": "waec-acc-2017-017",
+   "number": 17,
+   "stem": "Carriage outward expenses of a business are treated in the",
+   "options": {
+    "A": "balance sheet",
+    "B": "Income Surplus Account",
+    "C": "profit and loss account",
+    "D": "trading account"
+   },
+   "correct": "C",
+   "solution": "Carriage outward is an expense incurred on selling goods, so it is charged to the profit and loss account.",
+   "note": "Myschool misprints option B as 'income sur plus account'; 9JP's 'Income Surplus Account' adopted. Key C in both."
+  },
+  {
+   "id": "waec-acc-2017-018",
+   "number": 18,
+   "stem": "The cost of transporting purchased goods to the warehouse is charged to the",
+   "options": {
+    "A": "profit and loss account",
+    "B": "appropriation account",
+    "C": "trading account",
+    "D": "income surplus account"
+   },
+   "correct": "C",
+   "solution": "The cost of transporting purchased goods to the warehouse is carriage inwards, which is added to purchases in the trading account.",
+   "note": "Myschool misprints the stem as 'transporting purchased goods t0 the warehouse'; 9JP's 'to' adopted. Key C in both."
+  },
+  {
+   "id": "waec-acc-2017-019",
+   "number": 19,
+   "stem": "An organization purchased a piece of equipment for GH¢112,000. It is expected to be used for 6 years then sold for GH¢16,000. What is the annual amount of depreciation, if the straight-line method is used?",
+   "options": {
+    "A": "GH¢16,000",
+    "B": "GH¢15,000",
+    "C": "GH¢12,800",
+    "D": "GH¢12,000"
+   },
+   "correct": "A",
+   "solution": "Straight-line depreciation = (Cost − Residual value) / Useful life = (GH¢112,000 − GH¢16,000) / 6 = GH¢96,000 / 6 = GH¢16,000 per year.",
+   "note": "Currency variant: 9JP prints GH¢; Myschool and DanTops print N. Key A in all three."
+  },
+  {
+   "id": "waec-acc-2017-020",
+   "number": 20,
+   "stem": "Use the following information to answer questions 20 and 21. Sales ledger balances: 01/06/12 — D9,000; 30/06/12 — D30,000. Total for the month: Cash sales — D10,000; Returns inwards — D3,000; Cheque dishonoured — D4,000. The credit sales for the month is",
+   "options": {
+    "A": "D36,000",
+    "B": "D31,000",
+    "C": "D20,000",
+    "D": "D10,000"
+   },
+   "correct": "C",
+   "solution": "From the sales ledger control account: Opening debtors D9,000 + Dishonoured cheque D4,000 + Credit sales = Returns inwards D3,000 + Closing debtors D30,000, so Credit sales = 30,000 + 3,000 − 9,000 − 4,000 = D20,000.",
+   "note": "FIXED 2026-12-11: key A -> C. 9JP records A (D36,000) although its own explanation computes D20,000; Myschool records C and DanTops' worked solution computes D20,000. 9JP and Myschool swap the order of this pair (9JP asks credit sales first, Myschool asks total sales first); 9JP order adopted."
+  },
+  {
+   "id": "waec-acc-2017-021",
+   "number": 21,
+   "stem": "Use the following information to answer questions 20 and 21. Sales ledger balances: 01/06/12 — D9,000; 30/06/12 — D30,000. Total for the month: Cash sales — D10,000; Returns inwards — D3,000; Cheque dishonoured — D4,000. The total sales for the month is",
+   "options": {
+    "A": "D36,000",
+    "B": "D31,000",
+    "C": "D30,000",
+    "D": "D20,000"
+   },
+   "correct": "C",
+   "solution": "Total sales = Credit sales + Cash sales = D20,000 (see Q20) + D10,000 = D30,000.",
+   "note": "FIXED 2026-12-11: key D -> C. 9JP records D (D20,000, the credit sales figure alone) although its own explanation computes D30,000; Myschool records C and DanTops' worked solution computes D30,000."
+  },
+  {
+   "id": "waec-acc-2017-022",
+   "number": 22,
+   "stem": "The excess of the market value of goods produced over the cost of production is",
+   "options": {
+    "A": "profit on manufacturing",
+    "B": "net profit",
+    "C": "goodwill",
+    "D": "gross profit"
+   },
+   "correct": "A",
+   "solution": "Manufacturing profit = Market value of goods produced − Cost of goods produced."
+  },
+  {
+   "id": "waec-acc-2017-023",
+   "number": 23,
+   "stem": "Factory wages form part of",
+   "options": {
+    "A": "administration cost",
+    "B": "selling and distribution cost",
+    "C": "overhead cost",
+    "D": "prime cost"
+   },
+   "correct": "D",
+   "solution": "Factory wages paid to production workers are a direct cost; direct costs (direct materials, direct labour, direct expenses) form the prime cost. Only indirect factory wages belong to factory overhead.",
+   "note": "FIXED 2026-12-11: key C -> D. Myschool records C (overhead cost) and DanTops' recorded key also marks C, but DanTops' worked solution concludes D (prime cost) and 9JP records D. DanTops misprints the stem as 'Factory wages from part of'; 9JP's 'form' adopted."
+  },
+  {
+   "id": "waec-acc-2017-024",
+   "number": 24,
+   "stem": "The production cost of a manufacturing firm is made up of",
+   "options": {
+    "A": "indirect materials and prime cost",
+    "B": "factory overheads and prime cost",
+    "C": "direct materials and wages",
+    "D": "factory overheads and direct materials"
+   },
+   "correct": "B",
+   "solution": "Production cost (cost of goods produced) = Prime cost + Factory overheads.",
+   "note": "Option A variant: 9JP prints 'indirect materials and prime cost'; Myschool prints the bare 'indirect materials'. Key B in both."
+  },
+  {
+   "id": "waec-acc-2017-025",
+   "number": 25,
+   "stem": "In a manufacturing enterprise depreciation of plant is treated in the",
+   "options": {
+    "A": "trading account",
+    "B": "profit and loss account",
+    "C": "manufacturing account",
+    "D": "appropriation account"
+   },
+   "correct": "C",
+   "solution": "Plant is equipment used in the factory, so depreciation on it is a factory cost charged to the manufacturing account.",
+   "note": "9JP and DanTops both misprint option B as 'profit be and loss account'; rendered here as 'profit and loss account' per Myschool. Key C in all three."
+  },
+  {
+   "id": "waec-acc-2017-026",
+   "number": 26,
+   "stem": "The purpose of keeping Sales and Purchases Ledger Control Account is to",
+   "options": {
+    "A": "match credit sales and credit purchases",
+    "B": "equate debtors balance to creditors balance",
+    "C": "verify total debtors and total creditors balances",
+    "D": "determine cash sales and cash purchases"
+   },
+   "correct": "C",
+   "solution": "Control accounts provide a check on the accuracy of the ledger by verifying the total debtors and total creditors balances.",
+   "note": "Option A variant: 9JP prints 'match credit sales and credit purchases'; Myschool garbles it as 'match credit ids Sales and credit purchases'. Key C in both."
+  },
+  {
+   "id": "waec-acc-2017-027",
+   "number": 27,
+   "stem": "Which of the following items will appear in the Total Creditors Account?",
+   "options": {
+    "A": "Discount allowed",
+    "B": "credit sales",
+    "C": "Discount received",
+    "D": "cash purchases"
+   },
+   "correct": "C",
+   "solution": "The Total Creditors (Purchases Ledger Control) Account records credit purchases on the credit side and cash paid, returns outwards and discount received on the debit side. Discount allowed and credit sales belong to the Total Debtors Account; cash purchases bypass creditors altogether.",
+   "note": "FIXED 2026-12-11: key A -> C. Myschool records A (discount allowed) and DanTops' recorded key also marks A, but DanTops' worked solution concludes C (discount received) and 9JP records C."
+  },
+  {
+   "id": "waec-acc-2017-028",
+   "number": 28,
+   "stem": "A disadvantage of single entry system of book-keeping is that",
+   "options": {
+    "A": "the profit for the period is reduced",
+    "B": "it is difficult to determine profit for the period",
+    "C": "total sales for the period is reduced",
+    "D": "the owner of the firm withdraws money from the enterprise"
+   },
+   "correct": "B",
+   "solution": "Under single entry, profit cannot be determined accurately because there is no complete double-entry record to prepare a profit and loss account from."
+  },
+  {
+   "id": "waec-acc-2017-029",
+   "number": 29,
+   "stem": "Which of the following accounts or statements is used to determine credit purchase figures in incomplete records?",
+   "options": {
+    "A": "Bank Account",
+    "B": "Control Account",
+    "C": "Profit and Loss Account",
+    "D": "Statement of Affairs"
+   },
+   "correct": "B",
+   "solution": "The total creditors (control) account is used to derive the credit purchases figure when records are incomplete."
+  },
+  {
+   "id": "waec-acc-2017-030",
+   "number": 30,
+   "stem": "A trader sells goods at an average margin of 20%. His cost of sales for the month amounted to N720,000. What is his profit figure?",
+   "options": {
+    "A": "N900,000",
+    "B": "N864,000",
+    "C": "N840,000",
+    "D": "N180,000"
+   },
+   "correct": "D",
+   "solution": "Margin = 20% of sales, so cost of sales = 80% of sales. Sales = N720,000 / 0.80 = N900,000. Profit = Sales − Cost of sales = N900,000 − N720,000 = N180,000. (Equivalently, mark-up on cost = 20/80 = 25%, and 25% × N720,000 = N180,000.)",
+   "note": "FIXED 2026-12-11: key B -> D. Myschool records B (N864,000) and DanTops' recorded key also marks B, but DanTops' worked solution computes N180,000 (option D) and 9JP records D. N864,000 is N720,000 × 1.20, which wrongly applies the 20% margin as a mark-up on cost."
+  },
+  {
+   "id": "waec-acc-2017-031",
+   "number": 31,
+   "stem": "Donations to a club are",
+   "options": {
+    "A": "credited to the Income and Expenditure Account",
+    "B": "credited to the Receipts and Payments Account",
+    "C": "debited to the Income and Expenditure Account",
+    "D": "debited to Donations Account"
+   },
+   "correct": "A",
+   "solution": "Donations are income to the club: debit the Receipts and Payments Account, credit the Income and Expenditure Account.",
+   "note": "Option B variant: 9JP prints 'credited to the Receipts and Payments Account'; Myschool and DanTops print 'credit to the Receipts and Payments Account'. Option D variant: 9JP prints 'debited to Donations Account'; Myschool and DanTops print 'debited to Donation Accounts'. Key A in all three."
+  },
+  {
+   "id": "waec-acc-2017-032",
+   "number": 32,
+   "stem": "A statement of affairs shows",
+   "options": {
+    "A": "receipt and payments",
+    "B": "revenue and expenditure",
+    "C": "financial position",
+    "D": "profit or loss"
+   },
+   "correct": "C",
+   "solution": "A statement of affairs is the equivalent of a balance sheet for a business with incomplete records, so it shows the financial position."
+  },
+  {
+   "id": "waec-acc-2017-033",
+   "number": 33,
+   "stem": "In a not-for-profit making organization, the Receipts and Payments Accounts is the equivalent of",
+   "options": {
+    "A": "Profit and Loss Accounts",
+    "B": "Income and expenditure Accounts",
+    "C": "Cash Book",
+    "D": "Balance Sheet"
+   },
+   "correct": "C",
+   "solution": "The receipts and payments account is a summarised cash book for a not-for-profit organisation."
+  },
+  {
+   "id": "waec-acc-2017-034",
+   "number": 34,
+   "stem": "Where there is no agreement between the partners, the Partnership Act states that",
+   "options": {
+    "A": "5% interest is to be paid on capital",
+    "B": "profit and losses are to be shared in proportion to their capital",
+    "C": "50% interest is to be charged on drawings",
+    "D": "no salary is to be paid to partners"
+   },
+   "correct": "D",
+   "solution": "Under the Partnership Act 1890 (no partnership deed): no salary is paid to any partner, profits and losses are shared equally (not in proportion to capital), no interest is paid on capital or charged on drawings, and 5% interest applies only to partners' loans above capital.",
+   "note": "FIXED 2026-12-11: key B -> D. Myschool records B (shared in proportion to capital) and DanTops' recorded key also marks B, but DanTops' worked solution concludes D (no salary) and 9JP records D."
+  },
+  {
+   "id": "waec-acc-2017-035",
+   "number": 35,
+   "stem": "Interest on partners drawings are debited in the",
+   "options": {
+    "A": "partners current accounts and credited to the appropriation account",
+    "B": "drawings account and credited to the profit and loss account",
+    "C": "profit and loss account and credited to the partners current account",
+    "D": "profit and loss account and credited to the partners' drawings account"
+   },
+   "correct": "A",
+   "solution": "Interest on drawings is income to the partnership: debit the partners' current accounts, credit the profit and loss appropriation account."
+  },
+  {
+   "id": "waec-acc-2017-036",
+   "number": 36,
+   "stem": "Goodwill may be brought into the books when",
+   "options": {
+    "A": "no partner retires",
+    "B": "assets are more than liabilities",
+    "C": "profit for the period is high",
+    "D": "a new partner is admitted"
+   },
+   "correct": "D",
+   "solution": "Goodwill is normally brought into the books when a new partner is admitted (and the assets are revalued).",
+   "note": "Stem/option wording follows Myschool ('when a new partner is admitted' as option D); 9JP splits the phrase across stem and option ('when a new partner' / 'is admitted'). Key D in both."
+  },
+  {
+   "id": "waec-acc-2017-037",
+   "number": 37,
+   "stem": "Working capital is the excess of",
+   "options": {
+    "A": "current assets over fixed assets",
+    "B": "current liabilities over current assets",
+    "C": "fixed assets over currents liabilities",
+    "D": "current assets over current liabilities"
+   },
+   "correct": "D",
+   "solution": "Working capital = Current assets − Current liabilities.",
+   "note": "Option D full text from 9JP; Myschool truncates it as 'current assests over current' (misspelt and cut off). Key D in both."
+  },
+  {
+   "id": "waec-acc-2017-038",
+   "number": 38,
+   "stem": "Share premium is classified in the balance sheet as",
+   "options": {
+    "A": "fixed capital",
+    "B": "capital reserve",
+    "C": "revenue reserve",
+    "D": "short-term capital"
+   },
+   "correct": "B",
+   "solution": "The excess received over the nominal value of shares goes to the share premium account, a capital reserve whose distribution is legally restricted.",
+   "note": "Option C variant: Myschool and DanTops print 'revenue reserve'; 9JP prints the bare 'revenue'. Key B in all three."
+  },
+  {
+   "id": "waec-acc-2017-039",
+   "number": 39,
+   "stem": "Use the following information to answer questions 39 and 40. Opening stock — N2,300; Purchases — N11,874; Sales — N18,600; Closing stock — N3,600; Cost of goods sold — N11,500. The percentage of gross profit to sales is",
+   "options": {
+    "A": "61.82%",
+    "B": "38.17%",
+    "C": "28.49%",
+    "D": "14.25%"
+   },
+   "correct": "B",
+   "solution": "Gross profit = Sales − Cost of goods sold = N18,600 − N11,500 = N7,100. Percentage to sales = (N7,100 / N18,600) × 100 = 38.17%.",
+   "note": "FIXED 2026-12-11: stem closing stock 3,000 -> 3,600. 9JP's Q39 stem prints closing stock N3,000, but Myschool and DanTops print N3,600, and 9JP's own Q40 explanation uses (2,300 + 3,600) / 2 = 2,950 for average stock. The 3,600 figure is adopted in the shared data block. (Note the printed cost of goods sold, N11,500, does not equal opening stock + purchases − closing stock under either figure; the given COGS is used, as all three sources do.) Key B in all three."
+  },
+  {
+   "id": "waec-acc-2017-040",
+   "number": 40,
+   "stem": "Use the following information to answer questions 39 and 40. Opening stock — N2,300; Purchases — N11,874; Sales — N18,600; Closing stock — N3,600; Cost of goods sold — N11,500. What is the rate of stock turnover?",
+   "options": {
+    "A": "7 times",
+    "B": "6 times",
+    "C": "5 times",
+    "D": "4 times"
+   },
+   "correct": "D",
+   "solution": "Average stock = (Opening stock + Closing stock) / 2 = (N2,300 + N3,600) / 2 = N2,950. Rate of stock turnover = Cost of goods sold / Average stock = N11,500 / N2,950 = 3.90 ≈ 4 times.",
+   "note": "Myschool and DanTops repeat the data block verbatim at the head of Q40 ('Use the following information to answer the question below' twice in Myschool); the shared block is stated once. Key D in all three."
+  },
+  {
+   "id": "waec-acc-2017-041",
+   "number": 41,
+   "stem": "When allotment of shares is made applicants for shares of a company become",
+   "options": {
+    "A": "promoters",
+    "B": "creditors",
+    "C": "debtors",
+    "D": "shareholders"
+   },
+   "correct": "D",
+   "solution": "Once shares are allotted, the applicants become registered members and equity owners — shareholders — of the company, not creditors.",
+   "note": "FIXED 2026-12-11: key B -> D. Myschool records B (creditors) and DanTops' recorded key also marks B, but DanTops' worked solution concludes D (shareholders) and 9JP records D."
+  },
+  {
+   "id": "waec-acc-2017-042",
+   "number": 42,
+   "stem": "The objective of a departmental accounts is to ascertain the",
+   "options": {
+    "A": "number of staff in the department",
+    "B": "departmental performance",
+    "C": "stock held by the department",
+    "D": "departmental labour turnover"
+   },
+   "correct": "B",
+   "solution": "Departmental accounts separate sales, cost of sales and expenses across segments to determine the profit or loss — the performance — of each department.",
+   "note": "FIXED 2026-12-11: key A -> B. Myschool records A (number of staff) and DanTops' recorded key also marks A, but DanTops' worked solution concludes B (departmental performance) and 9JP records B. Option D variant: 9JP prints 'departmental labour turnover'; Myschool and DanTops print 'departmental labour'."
+  },
+  {
+   "id": "waec-acc-2017-043",
+   "number": 43,
+   "stem": "In departmental accounting, when goods are sent from one department to another for sale the transaction is treated as",
+   "options": {
+    "A": "interdepartmental transfer",
+    "B": "inter-departmental sales",
+    "C": "intra-departmental purchases",
+    "D": "intra-department sales"
+   },
+   "correct": "A",
+   "solution": "Goods moving from one department to another within the same enterprise are recorded as an inter-departmental transfer ('inter-' = between different departments; 'intra-' would mean within a single department). The receiving department records the transfer in as a purchase and the sending department records it as a sale.",
+   "note": "FIXED 2026-12-11: key C -> A, option set from Myschool/DanTops. Myschool records C (intra-departmental purchases) and DanTops' recorded key also marks C, but DanTops' worked solution concludes A (interdepartmental transfer). 9JP keys B ('inter departmental purchases') with a different option set and an explanation that only restates its key; the standard textbook term for goods sent between departments is the inter-departmental transfer, so A is adopted. If the real paper's marking scheme ever verifies B, the key should move to B."
+  },
+  {
+   "id": "waec-acc-2017-044",
+   "number": 44,
+   "stem": "A branch that keeps its own records prepares the records of transactions with the head office in the",
+   "options": {
+    "A": "Branch Current Account",
+    "B": "Branch Stock Account",
+    "C": "Head Office Current Account",
+    "D": "Profit and Loss Account"
+   },
+   "correct": "C",
+   "solution": "An autonomous branch keeping its own complete set of books records all transactions with head office in the Head Office Current Account; head office uses the Branch Current Account in its own ledger.",
+   "note": "FIXED 2026-12-11: key A -> C. Myschool records A (Branch Current Account) and DanTops' recorded key also marks A, but DanTops' worked solution concludes C and 9JP records C."
+  },
+  {
+   "id": "waec-acc-2017-045",
+   "number": 45,
+   "stem": "The accounting entries when goods are sold on credit at the branch are debit",
+   "options": {
+    "A": "Branch Debtors Account; credit Sales Accounts",
+    "B": "Branch Current Account; credit Head Office Current Account",
+    "C": "Branch Debtors Account; credit Head Office Current Account",
+    "D": "Head Office Current Account; credit Sales Accounts"
+   },
+   "correct": "A",
+   "solution": "When a branch sells goods on credit to external customers, receivables increase and sales revenue increases: debit Branch Debtors Account, credit Sales Account.",
+   "note": "FIXED 2026-12-11: key B -> A. Myschool records B and DanTops' recorded key also marks B, but DanTops' worked solution concludes A (debit Branch Debtors, credit Sales) and 9JP records A. Option set from Myschool/DanTops: 9JP's option B is 'Debit Branch Current Account; Credit Sales Account'; the Myschool/DanTops option B is used."
+  },
+  {
+   "id": "waec-acc-2017-046",
+   "number": 46,
+   "stem": "Which of the following is not a method of charging goods to the branch by its head office?",
+   "options": {
+    "A": "Net realizable value",
+    "B": "Cost price",
+    "C": "Cost-plus profit",
+    "D": "Selling price"
+   },
+   "correct": "A",
+   "solution": "Head offices customarily invoice goods sent to branches at cost price, cost-plus (loaded) price or selling price. Net realizable value is an inventory valuation ceiling, not a branch invoicing method.",
+   "note": "FIXED 2026-12-11: key B -> A. Myschool records B (cost price) and DanTops' recorded key also marks B, but DanTops' worked solution concludes A (net realizable value) and 9JP records A. Option C variant: 9JP prints 'Cost plus profit'; Myschool prints 'Cost-plus profit'."
+  },
+  {
+   "id": "waec-acc-2017-047",
+   "number": 47,
+   "stem": "Use the following information to answer questions 47 and 48. Nzemaman Local Government incurred the following expenditure in the year 2015: Construction of market stalls — D120,000; Staff salaries — D40,000; Purchase of stationery — D9,000; Sinking of boreholes — D200,000; Building of classrooms — D90,000; Maintenance of vehicles — D35,000; Purchase of equipment — D28,000. Recurrent expenditure for the year is",
+   "options": {
+    "A": "D112,000",
+    "B": "D84,000",
+    "C": "D77,000",
+    "D": "D49,000"
+   },
+   "correct": "B",
+   "solution": "Recurrent expenditure covers day-to-day operational costs consumed within the year: staff salaries D40,000 + purchase of stationery D9,000 + maintenance of vehicles D35,000 = D84,000. Construction of market stalls, sinking of boreholes, building of classrooms and purchase of equipment are capital expenditure.",
+   "note": "Data block completed from 9JP. Myschool's and DanTops' printed data omit the figures for sinking of boreholes, building of classrooms, maintenance of vehicles and purchase of equipment (DanTops' worked solution notes the omission and supplies maintenance of vehicles as D35,000 from the complete paper). Key B in all three."
+  },
+  {
+   "id": "waec-acc-2017-048",
+   "number": 48,
+   "stem": "Use the following information to answer questions 47 and 48. Nzemaman Local Government incurred the following expenditure in the year 2015: Construction of market stalls — D120,000; Staff salaries — D40,000; Purchase of stationery — D9,000; Sinking of boreholes — D200,000; Building of classrooms — D90,000; Maintenance of vehicles — D35,000; Purchase of equipment — D28,000. Capital expenditure for the local government is",
+   "options": {
+    "A": "D473,000",
+    "B": "D438,000",
+    "C": "D422,000",
+    "D": "D410,000"
+   },
+   "correct": "B",
+   "solution": "Capital expenditure covers long-term asset creation: construction of market stalls D120,000 + sinking of boreholes D200,000 + building of classrooms D90,000 + purchase of equipment D28,000 = D438,000. Staff salaries, stationery and maintenance of vehicles are recurrent expenditure.",
+   "note": "FIXED 2026-12-11: key D -> B. 9JP records D (D410,000) although its own explanation computes D438,000; Myschool records B and DanTops' worked solution computes D438,000. Data block as Q47."
+  },
+  {
+   "id": "waec-acc-2017-049",
+   "number": 49,
+   "stem": "A reserve is an amount",
+   "options": {
+    "A": "set aside from profit for an unknown liability",
+    "B": "of loss from trading activities",
+    "C": "of profit from trading activities",
+    "D": "set aside from profit for a specific purpose"
+   },
+   "correct": "D",
+   "solution": "A reserve is an amount set aside from profit for a specific purpose (e.g. a general reserve to strengthen the financial position). An amount set aside for an uncertain expense is a provision (see Q50).",
+   "note": "Option D wording follows Myschool ('for a specific purpose'); 9JP prints 'for specific purpose'. Key D in both."
+  },
+  {
+   "id": "waec-acc-2017-050",
+   "number": 50,
+   "stem": "An amount set aside to meet expenses whose value is not certain is a",
+   "options": {
+    "A": "reserve",
+    "B": "liability",
+    "C": "provision",
+    "D": "prepayment"
+   },
+   "correct": "C",
+   "solution": "A provision is an amount set aside to meet an expense or liability whose value is not certain (e.g. provision for doubtful debts)."
+  }
+ ],
+ "qualityFlags": {
+  "fixed": [
+   "waec-acc-2017-006",
+   "waec-acc-2017-013",
+   "waec-acc-2017-020",
+   "waec-acc-2017-021",
+   "waec-acc-2017-023",
+   "waec-acc-2017-027",
+   "waec-acc-2017-030",
+   "waec-acc-2017-034",
+   "waec-acc-2017-039",
+   "waec-acc-2017-041",
+   "waec-acc-2017-042",
+   "waec-acc-2017-043",
+   "waec-acc-2017-044",
+   "waec-acc-2017-045",
+   "waec-acc-2017-046",
+   "waec-acc-2017-048"
+  ],
+  "flagged": [],
+  "notes": [
+   "Q1: stem variant — 9JP prints 'Customers use the financial statement of a company to'; Myschool prints '...the financial position...'. Key A in both.",
+   "Q5: option B variant — 9JP prints 'Le39,500'; Myschool prints 'Le39,000'. Key C in both.",
+   "Q6: key corrected C -> B (see the fix note on the question); 9JP records C (detection of errors). Myschool records B and DanTops' worked solution concludes B.",
+   "Q7: currency variant — 9JP prints GH¢200; Myschool and DanTops print N200. Key B in all three.",
+   "Q8: currency variant — 9JP prints GH¢; Myschool prints N. 9JP's option D reads 'crediting cash with GH¢10,000'; Myschool's reads 'crediting cash with N20,000'. Key C in both.",
+   "Q12: 9JP misprints option C as 'personal account in the purchase's ledger'; rendered as 'purchases ledger' per Myschool. Key B in both.",
+   "Q13: option set repaired from 9JP (see the fix note on the question); Myschool's and DanTops' option sets are the Q14 options copied by mistake, and DanTops' worked solution notes the duplication and concludes 'I and II only'. Key A. (In the adopted numbering this is 9JP's Q13; Myschool numbers this question Q15.)",
+   "Q14: option A variant — Myschool and DanTops print 'prepayment'; 9JP prints 'repayment'. Key C in all three. (In the adopted numbering this is 9JP's Q14; Myschool numbers it Q13.)",
+   "Q15: objectivity, key C in all three. (In the adopted numbering this is 9JP's Q15; Myschool numbers it Q14.)",
+   "Q16: option B/C wording follows Myschool and DanTops ('loss should be anticipated'; 'profit should be reported'); 9JP prints 'loss should not be anticipated' and 'profit should be reported at the earliest'. The Myschool/DanTops wording is the standard textbook phrasing of prudence. Key A in all three.",
+   "Q17: Myschool misprints option B as 'income sur plus account'; 9JP's 'Income Surplus Account' adopted. Key C in both.",
+   "Q18: Myschool misprints the stem as 'transporting purchased goods t0 the warehouse'; 9JP's 'to' adopted. Key C in both.",
+   "Q19: currency variant — 9JP prints GH¢; Myschool and DanTops print N. Key A in all three.",
+   "Q20: key corrected A -> C (see the fix note on the question); 9JP records A although its own explanation computes D20,000. Myschool records C and DanTops' worked solution computes D20,000. 9JP and Myschool swap the order of this pair; 9JP order adopted.",
+   "Q21: key corrected D -> C (see the fix note on the question); 9JP records D although its own explanation computes D30,000. Myschool records C and DanTops' worked solution computes D30,000.",
+   "Q23: key corrected C -> D (see the fix note on the question); Myschool records C and DanTops' recorded key also marks C, but DanTops' worked solution concludes D and 9JP records D.",
+   "Q24: option A variant — 9JP prints 'indirect materials and prime cost'; Myschool prints the bare 'indirect materials'. Key B in both.",
+   "Q25: 9JP and DanTops both misprint option B as 'profit be and loss account'; rendered as 'profit and loss account' per Myschool. Key C in all three.",
+   "Q26: option A variant — 9JP prints 'match credit sales and credit purchases'; Myschool garbles it as 'match credit ids Sales and credit purchases'. Key C in both.",
+   "Q27: key corrected A -> C (see the fix note on the question); Myschool records A and DanTops' recorded key also marks A, but DanTops' worked solution concludes C and 9JP records C.",
+   "Q30: key corrected B -> D (see the fix note on the question); Myschool records B and DanTops' recorded key also marks B, but DanTops' worked solution computes N180,000 (option D) and 9JP records D.",
+   "Q31: option B variant — 9JP prints 'credited to the Receipts and Payments Account'; Myschool and DanTops print 'credit to the Receipts and Payments Account'. Option D variant: 9JP prints 'debited to Donations Account'; Myschool and DanTops print 'debited to Donation Accounts'. Key A in all three.",
+   "Q34: key corrected B -> D (see the fix note on the question); Myschool records B and DanTops' recorded key also marks B, but DanTops' worked solution concludes D (no salary) and 9JP records D.",
+   "Q36: stem/option wording follows Myschool ('when a new partner is admitted' as option D); 9JP splits the phrase across stem and option. Key D in both.",
+   "Q37: option D full text from 9JP; Myschool truncates it as 'current assests over current'. Key D in both.",
+   "Q38: option C variant — Myschool and DanTops print 'revenue reserve'; 9JP prints the bare 'revenue'. Key B in all three.",
+   "Q39: stem closing stock corrected 3,000 -> 3,600 (see the fix note on the question); 9JP's Q39 stem misprints 3,000 while Myschool, DanTops and 9JP's own Q40 working use 3,600. Key B in all three.",
+   "Q40: Myschool and DanTops repeat the data block verbatim at the head of Q40; the shared block is stated once. Key D in all three.",
+   "Q41: key corrected B -> D (see the fix note on the question); Myschool records B and DanTops' recorded key also marks B, but DanTops' worked solution concludes D and 9JP records D.",
+   "Q42: key corrected A -> B (see the fix note on the question); Myschool records A and DanTops' recorded key also marks A, but DanTops' worked solution concludes B and 9JP records B. Option D variant: 9JP prints 'departmental labour turnover'; Myschool and DanTops print 'departmental labour'.",
+   "Q43: key corrected C -> A with the option set from Myschool/DanTops (see the fix note on the question); Myschool records C and DanTops' recorded key also marks C, but DanTops' worked solution concludes A, and 9JP keys B ('inter departmental purchases') with a different option set. The standard textbook term is the inter-departmental transfer, so A is adopted; if the real paper's marking scheme ever verifies B, the key should move to B.",
+   "Q44: key corrected A -> C (see the fix note on the question); Myschool records A and DanTops' recorded key also marks A, but DanTops' worked solution concludes C and 9JP records C.",
+   "Q45: key corrected B -> A (see the fix note on the question); Myschool records B and DanTops' recorded key also marks B, but DanTops' worked solution concludes A and 9JP records A. Option set from Myschool/DanTops (9JP's option B differs).",
+   "Q46: key corrected B -> A (see the fix note on the question); Myschool records B and DanTops' recorded key also marks B, but DanTops' worked solution concludes A and 9JP records A. Option C variant: 9JP prints 'Cost plus profit'; Myschool prints 'Cost-plus profit'.",
+   "Q47: data block completed from 9JP (see the fix note on the question); Myschool's and DanTops' printed data omit four figures. Key B in all three.",
+   "Q48: key corrected D -> B (see the fix note on the question); 9JP records D although its own explanation computes D438,000. Myschool records B and DanTops' worked solution computes D438,000.",
+   "Q49: option D wording follows Myschool ('for a specific purpose'); 9JP prints 'for specific purpose'. Key D in both.",
+   "DanTops' recorded key matches Myschool's recorded key on every question checked — the two are not independent votes; DanTops' worked explanations, however, correct its own recorded key on Q6 (agrees with Myschool), Q23, Q27, Q30, Q34, Q41, Q42, Q43, Q44, Q45 and Q46 (agreeing with 9JP as fixed in each case except Q43, where the worked solution endorses A against 9JP's B), and on Q13 and Q26 it flags its own option-set duplication.",
+   "Myschool's recorded key is wrong on Q23, Q27, Q30, Q34, Q41, Q42, Q43, Q44, Q45 and Q46 (on Q6 it is Myschool that is right and 9JP that is wrong); its option sets are garbled on Q13/Q15 (Q14's options copied in), Q37 (option D truncated) and Q40 (data block repeated). It was used only as a cross-check data point, never as the primary source. Myschool's key can change between reads — every key above was corroborated by recomputation or a second source.",
+   "No figures for this paper: the 9JP 2017 page contains no question figures (only the site logo); neither the Myschool cross-check copy nor DanTops shows any diagram for this paper. All shared data tables (Q20–Q21, Q39–Q40, Q47–Q48) are printed as text and are embedded verbatim in the stems, so no question is left dependent on a missing figure.",
+   "qandahelp has no Principles of Accounts / Financial Accounting 2017 paper (no result in search; same as 2018–2025, where it carries only Book Keeping); examoga has no 2017 Accounts paper indexed (no result in search; consistent with 2018/2019/2024/2025, where its year filter returned 0 questions); StudentFirst not used.",
+   "No GCE/May-June split issue found: no source presented a competing Accounts 2017 objective set — 9JP, DanTops and Myschool all carry the same 50-question set (DanTops holds 50 objective questions, Q12–Q61, plus 11 theory questions; Myschool holds the same 50 objective plus 11 theory), so the single paper per year was adopted per the diet rule. WAEC's own e-learning chief examiners' report (waeconline.org.ng) carries only the 2017 Financial Accounting theory paper for the May/June (SC) diet and no objective set, and no second objective set was found on any free source checked."
+  ],
+  "diagramsSaved": [],
+  "diagramsNotDownloaded": [],
+  "excludedNonObjective": [
+   "11 theory questions (DanTops Q1–Q11: trade discount, cash discount, bad debts and provision for doubtful debts; suspense account and provisions/reserves, expenses/revenue, capital/revenue reserves; accounting ratios; not-for-profit terms and shares vs debentures; source documents and subsidiary books; bank reconciliation statement, unpresented cheques, standing order and credit transfer; not-for-profit terms (accumulated fund, subscription in arrears, receipts and payments, income and expenditure, entrance fees) and shares vs debentures; the four main groups of accounting ratios; the Deba Duwa Enterprise suspense-account and journal question; Idayah Limited manufacturing balances; Dauda the retailer with incomplete records) — objective paper only; not collected. Myschool's cross-check copy likewise excludes 11 theory questions (Myschool Q1378–Q1381, Q1489–Q1495)."
+  ],
+  "duplicates": []
+ }
+}

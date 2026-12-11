@@ -1,0 +1,803 @@
+{
+ "paper": "WAEC Economics 2019 Objective",
+ "subject": "Economics",
+ "subjectSlug": "economics",
+ "year": 2019,
+ "type": "objective",
+ "diet": "single-paper-per-year (one paper per year; May/June and GCE not split)",
+ "source": "https://www.9japastquestions.com/questions/waec/economics/2019-objective — collected free with no account, verified and fixed 2026-12-10; cross-checked question by question against the WikiQuestions 2019 Economics WAEC SSCE (School Candidates) May/June paper text, https://www.examoga.com/waec/economics?year=2019, https://dantopsacademy.com.ng/questions/waec/economics/2019, https://www.deeepsolve.com/wassce/economics/2019, Academial/qandahelp/Green Bridge CBT (Q48), and the Myschool cross-check copy (papers/myschool-crosscheck/waec-eco-2019-objective.json, Myschool Q1724–Q1773)",
+ "collected": "2026-12-10",
+ "collectedBy": "9japastquestions.com (no account, free), cross-checked against WikiQuestions, examoga.com, DanTops Academy, DeeepSolve, Academial/qandahelp/Green Bridge CBT and Myschool",
+ "totalQuestions": 50,
+ "collectedSoFar": 50,
+ "optionsObserved": 4,
+ "purpose": "bank",
+ "note": "Adopted into the WAEC bank 2026-12-10 after question-by-question verification against WikiQuestions (May/June paper text), examoga.com, DanTops Academy, DeeepSolve, Academial/qandahelp/Green Bridge CBT and the Myschool cross-check copy. Full 50/50 objective questions -- no shortfall (the Myschool variant also holds all 50 this year; there is no 49-question variant for 2019, unlike 2020). 9japastquestions shows FOUR options (A–D) while real WAEC papers have five; this paper is a 4-option version. Question order follows 9japastquestions/WikiQuestions (= May/June order); Myschool/DanTops scramble Q4/Q5, Q8, Q29/Q30, Q32/Q33, Q37/Q39, Q40/Q42, Q44/Q45 and Q46/Q48. Fixes (13 marked-answer decisions: 8 changed and 5 kept against the shared-lineage key; 12 solutions rewritten; text cleanups Q7, Q11, Q15, Q20, Q31): Q11 kept A (fish/meat substitutes; shared key D is wrong; option C de-duplicated), Q14 kept A (joint supply = by-product; shared key B is wrong), Q28 kept C (infrastructure; shared key D labour-intensive is wrong), Q33 D->C (specialization does not underestimate NI; 9JP's own explanation and DanTops' working both argue C), Q37 C->D (mobilizing savings; 9JP's own explanation argues D), Q39 B->D (canon of certainty; 9JP's own explanation argues D), Q40 kept B (deficit budget; shared key C balanced is wrong), Q42 C->B (primary-export dependence; 9JP keys C but explains D), Q43 kept A (balance of trade = goods only; shared key C is wrong), Q45 B->A (Marshall-Lerner, perfectly inelastic), Q48 C->B (UNCTAD, not ECA/AfDB), Q49 A->B (forests not renewed), Q50 C->B (agricultural sector, not traditional sector). No questions flagged; 50 of 50 usable. Diagrams: Q15 Table 1 utility table and Q20 Table II short-run cost table, both downloaded from 9japastquestions and verified visually; the tables are also written into the stems in text so the questions are self-contained. Set identity: May/June 2019 paper (9JP + WikiQuestions agree on all 50 stems in the same order). No second set found: examoga lists 51 questions (first 10 in Myschool order; the extra item is theory mixed into its listing) and DanTops lists 70 (50 objective in Myschool order + 20 theory, incl. 5 duplicates of Section A/B theory). qandahelp has no 2019 Economics paper (its year index jumps from 2020 to 2016), so it could not be used for this year; WikiQuestions and DeeepSolve served as the additional independent sources.",
+ "questions": [
+  {
+   "id": "waec-eco-2019-001",
+   "number": 1,
+   "myschoolQ": 1724,
+   "stem": "The fundamental economic problem in every society is",
+   "options": {
+    "A": "the large number of the unemployed",
+    "B": "inadequate supply of money",
+    "C": "corruption and mismanagement",
+    "D": "limited supply of productive resources"
+   },
+   "correct": "D",
+   "solution": "Scarcity -- limited productive resources against unlimited wants -- is the fundamental economic problem faced by every society."
+  },
+  {
+   "id": "waec-eco-2019-002",
+   "number": 2,
+   "myschoolQ": 1725,
+   "stem": "A point X inside a production possibility curve indicates that",
+   "options": {
+    "A": "resources are fully utilized",
+    "B": "the country is poor",
+    "C": "some resources are idle",
+    "D": "resources are not available"
+   },
+   "correct": "C",
+   "solution": "A point inside the PPC always indicates underutilization (idle/unemployed resources), while a point on the curve indicates optimal, fully efficient utilization of resources."
+  },
+  {
+   "id": "waec-eco-2019-003",
+   "number": 3,
+   "myschoolQ": 1726,
+   "stem": "The major employer of labour in developing countries is the",
+   "options": {
+    "A": "tertiary sector",
+    "B": "secondary sector",
+    "C": "primary sector",
+    "D": "industrial sector"
+   },
+   "correct": "C",
+   "solution": "The primary sector (farming, hunting, fishing, etc.) is the major employer of labour in developing economies."
+  },
+  {
+   "id": "waec-eco-2019-004",
+   "number": 4,
+   "myschoolQ": 1728,
+   "stem": "The desire for profit is a major feature of",
+   "options": {
+    "A": "a traditional economy",
+    "B": "a mixed economy",
+    "C": "a market economy",
+    "D": "a command economy"
+   },
+   "correct": "C",
+   "solution": "In a market (capitalist) economy, private individuals and firms own resources and decide what to produce; the profit motive is the main driving force of production.",
+   "note": "Question order follows 9japastquestions/WikiQuestions (Q4 here); Myschool/DanTops place this stem at Q5 (wages/mean at Q4)."
+  },
+  {
+   "id": "waec-eco-2019-005",
+   "number": 5,
+   "myschoolQ": 1727,
+   "stem": "The wages of a group of workers in dollars are stated below: 40, 30, 70, 20, 60, 10, 10, 80, 30 and 10. What is the mean wage?",
+   "options": {
+    "A": "$35",
+    "B": "$36",
+    "C": "$37",
+    "D": "$38"
+   },
+   "correct": "B",
+   "solution": "Mean = (40+30+70+20+60+10+10+80+30+10)/10 = 360/10 = $36.",
+   "note": "Question order follows 9japastquestions/WikiQuestions (Q5 here); Myschool/DanTops place this stem at Q4."
+  },
+  {
+   "id": "waec-eco-2019-006",
+   "number": 6,
+   "myschoolQ": 1729,
+   "stem": "If the coefficient of price elasticity of demand of a product is zero, then its demand curve will be",
+   "options": {
+    "A": "parallel to the quantity axis",
+    "B": "parallel to the price axis",
+    "C": "negatively sloped",
+    "D": "positively sloped"
+   },
+   "correct": "B",
+   "solution": "A zero coefficient of price elasticity means the product is perfectly inelastic -- quantity demanded does not change however price changes -- giving a demand curve that runs parallel (vertical) to the price axis."
+  },
+  {
+   "id": "waec-eco-2019-007",
+   "number": 7,
+   "myschoolQ": 1730,
+   "stem": "If the demand function is Qd = -0.5p + 20, calculate the quantity demanded when price is $15.00.",
+   "options": {
+    "A": "–$27.50",
+    "B": "–$12.50",
+    "C": "$12.50",
+    "D": "$27.50"
+   },
+   "correct": "C",
+   "solution": "Qd = -0.5(15) + 20 = -7.5 + 20 = 12.5.",
+   "note": "FIXED 2026-12-10: stem normalized to 'Qd = -0.5p + 20' (9japastquestions renders 'Qd = – 0.5p + 20'; Myschool drops the 'p' and garbles option A as '-%27.50'). Key (C) unchanged."
+  },
+  {
+   "id": "waec-eco-2019-008",
+   "number": 8,
+   "myschoolQ": 1750,
+   "stem": "The interest rate to control the money supply is a",
+   "options": {
+    "A": "control policy",
+    "B": "monetary policy",
+    "C": "developmental policy",
+    "D": "fiscal policy"
+   },
+   "correct": "B",
+   "solution": "Using interest rates to regulate the money supply is a classic tool of monetary policy, typically implemented by the central bank.",
+   "note": "Question order follows 9japastquestions/WikiQuestions (Q8 here); Myschool/DanTops place this stem at Q27, worded 'The use of interest rates to control the money supply is a'."
+  },
+  {
+   "id": "waec-eco-2019-009",
+   "number": 9,
+   "myschoolQ": 1731,
+   "stem": "If less of a good is bought as one's income increases, such good is",
+   "options": {
+    "A": "a normal good",
+    "B": "a luxury",
+    "C": "a necessity",
+    "D": "an inferior good"
+   },
+   "correct": "D",
+   "solution": "An inferior good has a negative relationship with consumer income -- as income rises, quantity demanded of the good falls, and vice versa."
+  },
+  {
+   "id": "waec-eco-2019-010",
+   "number": 10,
+   "myschoolQ": 1732,
+   "stem": "The demand for coffee and tea is",
+   "options": {
+    "A": "joint",
+    "B": "competitive",
+    "C": "composite",
+    "D": "derived"
+   },
+   "correct": "B",
+   "solution": "Coffee and tea are competitive (substitute) goods: if the price of one rises, the quantity purchased of that good falls while the quantity purchased of the other rises."
+  },
+  {
+   "id": "waec-eco-2019-011",
+   "number": 11,
+   "myschoolQ": 1733,
+   "stem": "What effect will an increase in the supply of fish have on the meat market?",
+   "options": {
+    "A": "a fall in equilibrium price and quantity",
+    "B": "An increase in equilibrium price and quantity",
+    "C": "an increase in equilibrium price and a fall in quantity",
+    "D": "Both equilibrium price and quantity remain unchanged"
+   },
+   "correct": "A",
+   "solution": "Fish and meat are competitive (substitute) goods. If the supply of fish rises, its price falls, causing consumers to switch from meat to fish; demand for meat falls, so the equilibrium price and quantity of meat both fall.",
+   "note": "FIXED 2026-12-10: marked answer kept at A (9japastquestions/DeeepSolve) against the Myschool/examoga/DanTops shared key D ('both equilibrium price and quantity remain unchanged') -- DanTops' own explanation wrongly treats fish and meat as unrelated goods; Skolra also keys the fall. Option C corrected from 9japastquestions' duplicate of B ('An increase in equilibrium price and quantity') to 'an increase in equilibrium price and a fall in quantity' (Myschool/DanTops/WikiQuestions/DeeepSolve)."
+  },
+  {
+   "id": "waec-eco-2019-012",
+   "number": 12,
+   "myschoolQ": 1734,
+   "stem": "Which of the following factors is not a condition for a change in supply of a commodity?",
+   "options": {
+    "A": "improved technology",
+    "B": "cost of production",
+    "C": "the price of the commodity",
+    "D": "Government tax policies"
+   },
+   "correct": "C",
+   "solution": "A change in the price of the commodity itself causes a movement along the supply curve (change in quantity supplied), not a shift of the whole supply curve (change in supply), which is instead caused by technology, cost, or government policy."
+  },
+  {
+   "id": "waec-eco-2019-013",
+   "number": 13,
+   "myschoolQ": 1735,
+   "stem": "Supply of agricultural product is likely to be elastic in the",
+   "options": {
+    "A": "intermediate period",
+    "B": "long run",
+    "C": "market period",
+    "D": "short-run"
+   },
+   "correct": "B",
+   "solution": "In the long run, there are many farmers/producers able to adjust output significantly, so the supply of agricultural produce tends to be elastic."
+  },
+  {
+   "id": "waec-eco-2019-014",
+   "number": 14,
+   "myschoolQ": 1736,
+   "stem": "Two commodities X and Y are in joint supply when",
+   "options": {
+    "A": "X is a by-product of Y",
+    "B": "X and Y are produced by the same firm",
+    "C": "increase in quantity of X leads to decrease in Y",
+    "D": "X and Y cannot be produced in the same process"
+   },
+   "correct": "A",
+   "solution": "Joint supply is when two products come out of one production process, one as a by-product of the other (e.g. beef and hides from cattle). Being produced by the same firm is not enough -- a firm can make unrelated goods separately, and those are not jointly supplied.",
+   "note": "FIXED 2026-12-10: marked answer kept at A (9japastquestions/DeeepSolve/Skolra) against the Myschool/examoga/DanTops shared key B ('X and Y are produced by the same firm') -- DanTops' own explanation describes a single process, not merely a shared firm. Solution rewritten."
+  },
+  {
+   "id": "waec-eco-2019-015",
+   "number": 15,
+   "myschoolQ": 1737,
+   "stem": "The table below shows the total utility and marginal utility of a consumer at different levels of consumption. Units of quantity consumed: 0, 1, 2, 3, 4, 5; Total utility: -, 10, 15, 17, 18, 18; Marginal utility: -, 10, 5, 2, 1, 0. The table above illustrates the law of",
+   "options": {
+    "A": "diminishing returns",
+    "B": "diminishing marginal productivity",
+    "C": "diminishing marginal utility",
+    "D": "variable proportion"
+   },
+   "correct": "C",
+   "solution": "As units consumed increase, marginal utility continually falls (10→5→2→1→0), illustrating the law of diminishing marginal utility.",
+   "image": "/images/waec/economics/2019/waec-2019-eco-obj-15.webp",
+   "hasDiagram": true,
+   "diagramNote": "Table 1: Units of quantity consumed 0-5, Total utility -, 10, 15, 17, 18, 18; Marginal utility -, 10, 5, 2, 1, 0; figure downloaded from 9japastquestions and verified visually.",
+   "note": "FIXED 2026-12-10: stem completed with the Table 1 figures in text (Myschool/WikiQuestions wording) so the question is self-contained -- 9japastquestions truncates the stem to '(See Table 1: Units of quantity consumed 0–5, Total utility –,10,15,17,18,18, Marginal Utility –,10,5,2,1,0)'. Key (C) unchanged."
+  },
+  {
+   "id": "waec-eco-2019-016",
+   "number": 16,
+   "myschoolQ": 1738,
+   "stem": "When the price of a good is above the equilibrium, there will be",
+   "options": {
+    "A": "a shortage",
+    "B": "a surplus",
+    "C": "unemployment",
+    "D": "inflation"
+   },
+   "correct": "B",
+   "solution": "When price is above equilibrium, suppliers are willing to supply more while consumers are willing to buy less, creating excess supply (a surplus) in the market."
+  },
+  {
+   "id": "waec-eco-2019-017",
+   "number": 17,
+   "myschoolQ": 1739,
+   "stem": "What happens when a minimum price is imposed in a market?",
+   "options": {
+    "A": "A shortage occurs",
+    "B": "surplus occurs",
+    "C": "the market maintains its equilibrium",
+    "D": "Many firms will close down"
+   },
+   "correct": "B",
+   "solution": "A minimum price is normally set above the equilibrium price, which results in a surplus, since suppliers are willing to sell more than consumers are willing to buy at that higher price."
+  },
+  {
+   "id": "waec-eco-2019-018",
+   "number": 18,
+   "myschoolQ": 1740,
+   "stem": "When an increase in inputs leads to more than a proportionate increase in output, there is",
+   "options": {
+    "A": "decreasing returns to scale",
+    "B": "increase in marginal product",
+    "C": "increasing returns to scale",
+    "D": "constant returns to scale"
+   },
+   "correct": "C",
+   "solution": "When output increases at a larger proportion than the increase in inputs, the firm is experiencing increasing returns to scale."
+  },
+  {
+   "id": "waec-eco-2019-019",
+   "number": 19,
+   "myschoolQ": 1741,
+   "stem": "The short-run in production is the time period when",
+   "options": {
+    "A": "techniques of production can easily be changed",
+    "B": "all factors of production are variable",
+    "C": "at least a factor is fixed while others are variable",
+    "D": "variable factors cannot be changed"
+   },
+   "correct": "C",
+   "solution": "The short-run is defined as a period of time in which at least one factor of production is fixed while other factors are variable."
+  },
+  {
+   "id": "waec-eco-2019-020",
+   "number": 20,
+   "myschoolQ": 1742,
+   "stem": "Table II below shows the short-run cost of a firm. Quantity (kg): 1, 2, 3; Fixed costs ($): 750, 750, 750; Variable cost ($): 200, 560, 900; Total cost ($): 950, 1310, P; Marginal cost ($): -, 360, Q; Average cost ($): 950, 655, 550. Calculate the value of Q.",
+   "options": {
+    "A": "$350",
+    "B": "$340",
+    "C": "$360",
+    "D": "$370"
+   },
+   "correct": "B",
+   "solution": "Total cost at quantity 3 (P) = Fixed cost + Variable cost = 750+900 = $1650. Marginal cost (Q) = Total cost at Q3 − Total cost at Q2 = 1650 − 1310 = $340.",
+   "image": "/images/waec/economics/2019/waec-2019-eco-obj-20.webp",
+   "hasDiagram": true,
+   "diagramNote": "Table II: short-run cost of a firm -- Quantity (kg) 1, 2, 3; Fixed costs ($) 750, 750, 750; Variable cost ($) 200, 560, 900; Total cost ($) 950, 1310, P; Marginal cost ($) -, 360, Q; Average cost ($) 950, 655, 550; figure downloaded from 9japastquestions and verified visually.",
+   "note": "FIXED 2026-12-10: stem completed with the Table II figures in text (Myschool/WikiQuestions wording) so the question is self-contained -- 9japastquestions truncates the stem to '(See Table II: short-run cost of a firm ...)'. Key (B) unchanged."
+  },
+  {
+   "id": "waec-eco-2019-021",
+   "number": 21,
+   "myschoolQ": 1743,
+   "stem": "A cost of production that is positively related to output is the",
+   "options": {
+    "A": "total fixed cost",
+    "B": "average fixed cost",
+    "C": "variable cost",
+    "D": "social cost"
+   },
+   "correct": "C",
+   "solution": "Variable cost is directly related to the level of output: the higher the output produced, the higher the variable cost (and hence total cost) of production."
+  },
+  {
+   "id": "waec-eco-2019-022",
+   "number": 22,
+   "myschoolQ": 1744,
+   "stem": "In perfect competition, the average revenue curve of a firm is",
+   "options": {
+    "A": "below the marginal revenue curve",
+    "B": "downward sloping",
+    "C": "the marginal revenue curve",
+    "D": "convex to the origin"
+   },
+   "correct": "C",
+   "solution": "In perfect competition, price is fixed for the firm (a price taker), so the average revenue (AR) curve and marginal revenue (MR) curve coincide -- AR is the same as the MR curve."
+  },
+  {
+   "id": "waec-eco-2019-023",
+   "number": 23,
+   "myschoolQ": 1745,
+   "stem": "Which of the following means of funding a business is a very reliable and cheap?",
+   "options": {
+    "A": "Bank loans",
+    "B": "Loans from friends",
+    "C": "Plough back profits",
+    "D": "Debentures"
+   },
+   "correct": "C",
+   "solution": "Ploughing back profits (retained earnings) is the most reliable means of funding a business, since no external cost (interest) is involved."
+  },
+  {
+   "id": "waec-eco-2019-024",
+   "number": 24,
+   "myschoolQ": 1746,
+   "stem": "Government in most cases influences location of a firm to",
+   "options": {
+    "A": "discourage private investors",
+    "B": "ensure equitable distribution",
+    "C": "reduce cost of production",
+    "D": "make the firms enjoy economies of scale"
+   },
+   "correct": "B",
+   "solution": "Government often influences where firms locate in order to ensure a more equitable distribution of industry and economic activity/benefits among its citizens."
+  },
+  {
+   "id": "waec-eco-2019-025",
+   "number": 25,
+   "myschoolQ": 1747,
+   "stem": "Middlemen are made up of",
+   "options": {
+    "A": "manufacturers, wholesalers and consumer",
+    "B": "manufacturers, wholesalers and retailers",
+    "C": "wholesalers, retailers and hawkers",
+    "D": "wholesalers, retailers and consumers"
+   },
+   "correct": "C",
+   "solution": "Producers and final consumers themselves are never the middlemen. Middlemen are those who join the producers and consumers in the distribution chain -- wholesalers, retailers and hawkers."
+  },
+  {
+   "id": "waec-eco-2019-026",
+   "number": 26,
+   "myschoolQ": 1748,
+   "stem": "The Malthusian theory of population was proved wrong because",
+   "options": {
+    "A": "the practice of subsistence farming was encouraged",
+    "B": "developing countries adopted birth control method",
+    "C": "new lands and new methods of production were discovered",
+    "D": "Malthus' view was seen as an exaggeration"
+   },
+   "correct": "C",
+   "solution": "The Malthusian theory is considered myopic because it failed to forecast the advancement in technology and the discovery of new lands/methods of production, which have allowed food supply to keep pace with population growth."
+  },
+  {
+   "id": "waec-eco-2019-027",
+   "number": 27,
+   "myschoolQ": 1749,
+   "stem": "Human development can be improved if",
+   "options": {
+    "A": "banks give more loans to businessmen",
+    "B": "large family sizes are encouraged",
+    "C": "general education and training is encouraged",
+    "D": "it is handled by the private sector only"
+   },
+   "correct": "C",
+   "solution": "Human development is fundamentally about improving people's skills and abilities. Promoting general education and training directly improves human development."
+  },
+  {
+   "id": "waec-eco-2019-028",
+   "number": 28,
+   "myschoolQ": 1751,
+   "stem": "Agricultural productivity may be increased if",
+   "options": {
+    "A": "educational institutions are established in rural areas",
+    "B": "commercial banks are established in rural areas",
+    "C": "more infrastructural facilities are provided in rural areas",
+    "D": "labour intensive method of agriculture is encouraged"
+   },
+   "correct": "C",
+   "solution": "Providing more infrastructural facilities (roads, electricity, irrigation, storage) in rural areas lets farmers produce and market more efficiently, raising output per unit of input. Labour-intensive methods using simple tools keep output per worker low -- capital-intensive or mechanized methods raise productivity, not labour-intensive ones.",
+   "note": "FIXED 2026-12-10: marked answer kept at C (9japastquestions/DeeepSolve) against the Myschool/examoga/DanTops shared key D ('labour intensive method of agriculture is encouraged') -- DanTops' own explanation is about 'intensive agriculture' generally, not labour-intensive methods. Option D wording follows 9japastquestions/Myschool/DanTops ('labour intensive method'); WikiQuestions shortens it to 'intensive method of agriculture'. Solution rewritten."
+  },
+  {
+   "id": "waec-eco-2019-029",
+   "number": 29,
+   "myschoolQ": 1753,
+   "stem": "A country is described as industrialized if",
+   "options": {
+    "A": "the contributions of industries to national income is high",
+    "B": "traditional and modern sectors coexist",
+    "C": "the country adopts import promotion strategy",
+    "D": "primary industries dominate the economy"
+   },
+   "correct": "A",
+   "solution": "A country is industrialized when its industries make a significant/high contribution to national income (GDP), reflecting a shift away from dependence on primary production alone.",
+   "note": "Question order follows 9japastquestions/WikiQuestions (Q29 here); Myschool/DanTops place this stem at Q30 (tomato-processing factory at Q29)."
+  },
+  {
+   "id": "waec-eco-2019-030",
+   "number": 30,
+   "myschoolQ": 1752,
+   "stem": "Which of the following is a major advantage of establishing a tomato-processing factory in a country?",
+   "options": {
+    "A": "local consumption will decrease",
+    "B": "more unskilled labour will be employed",
+    "C": "foreign exchange will be conserved",
+    "D": "it will attract more tourists"
+   },
+   "correct": "C",
+   "solution": "When a local industry produces what would otherwise be imported, foreign exchange is conserved since the country relies less on foreign sources for that product.",
+   "note": "Question order follows 9japastquestions/WikiQuestions (Q30 here); Myschool/DanTops place this stem at Q29."
+  },
+  {
+   "id": "waec-eco-2019-031",
+   "number": 31,
+   "myschoolQ": 1754,
+   "stem": "The total value of goods and services produced within the borders of a country is",
+   "options": {
+    "A": "net national product",
+    "B": "net domestic product",
+    "C": "gross domestic product",
+    "D": "gross national product"
+   },
+   "correct": "C",
+   "solution": "Gross Domestic Product (GDP) is the total value of all goods and services produced within a country's geographical/domestic territory.",
+   "note": "FIXED 2026-12-10: stem grammar corrected to 'goods and services produced within the borders' (Myschool wording) -- 9japastquestions reads 'goods and services are produced within the borders' and WikiQuestions 'goods and services are within the borders'. Key (C) unchanged."
+  },
+  {
+   "id": "waec-eco-2019-032",
+   "number": 32,
+   "myschoolQ": 1755,
+   "stem": "Which of the following items is not considered as a transfer payment?",
+   "options": {
+    "A": "pension pay",
+    "B": "Government subsidy",
+    "C": "students grants",
+    "D": "Doctor's salary"
+   },
+   "correct": "D",
+   "solution": "A transfer payment is income received without a corresponding good or service being provided in return (e.g. pensions, subsidies, grants). A doctor's salary, by contrast, is income that is earned through work.",
+   "note": "Question order follows 9japastquestions/WikiQuestions (Q32 here); Myschool/DanTops place this stem at Q33 (national income at Q32)."
+  },
+  {
+   "id": "waec-eco-2019-033",
+   "number": 33,
+   "myschoolQ": 1756,
+   "stem": "Which of the following factors will not underestimate the national income?",
+   "options": {
+    "A": "rapid decrease in prices",
+    "B": "increased subsistence production",
+    "C": "practice of specialization of labour",
+    "D": "increase in value of services not paid for"
+   },
+   "correct": "C",
+   "solution": "National income is underestimated when real economic activity is not recorded: subsistence production is consumed, not sold, and unpaid services (housework, voluntary work) are left out of the accounts, so both cause underestimation; falling prices also lower the money value of output. Specialization moves production into market transactions that are sold and recorded, so it does not cause underestimation -- it improves measurement and raises output.",
+   "note": "FIXED 2026-12-10: marked answer corrected D->C -- 9japastquestions keys D but its own explanation admits 'increases in unpaid services worsen underestimation of national income'; DanTops' own explanation argues C ('greater specialization moves production into recorded market transactions, raising rather than underestimating national income') while its recorded key repeats D ('note: recorded key indicates Option D'); DeeepSolve also keys C with the same option-by-option reasoning. Solution rewritten."
+  },
+  {
+   "id": "waec-eco-2019-034",
+   "number": 34,
+   "myschoolQ": 1757,
+   "stem": "Which of the following is true of the value of money? It",
+   "options": {
+    "A": "is positively related to the price level",
+    "B": "depends on the value people attach to it",
+    "C": "is determined by the government",
+    "D": "is inversely related to the price level"
+   },
+   "correct": "D",
+   "solution": "The value of money and the general price level move in opposite directions -- as prices rise, the purchasing power (value) of money falls, and vice versa."
+  },
+  {
+   "id": "waec-eco-2019-035",
+   "number": 35,
+   "myschoolQ": 1758,
+   "stem": "The motive for holding money to meet unforeseen events is termed",
+   "options": {
+    "A": "precautionary demand",
+    "B": "transactions demand",
+    "C": "liquidity demand",
+    "D": "speculative demand"
+   },
+   "correct": "A",
+   "solution": "The precautionary motive for holding money is the desire to keep money on hand to meet unforeseen contingencies such as sickness, accidents, or emergencies."
+  },
+  {
+   "id": "waec-eco-2019-036",
+   "number": 36,
+   "myschoolQ": 1759,
+   "stem": "An increase in the prices of factor inputs may result in",
+   "options": {
+    "A": "demand-pull inflation",
+    "B": "stagflation",
+    "C": "open inflation",
+    "D": "cost-push inflation"
+   },
+   "correct": "D",
+   "solution": "When the prices of inputs (factors of production) rise, producers pass on the higher cost to the price of output -- this is cost-push inflation."
+  },
+  {
+   "id": "waec-eco-2019-037",
+   "number": 37,
+   "myschoolQ": 1762,
+   "stem": "Insurance companies are similar to commercial banks in that they",
+   "options": {
+    "A": "compensate their customers for losses",
+    "B": "act as lender of last resort",
+    "C": "help in maintaining monetary stability in a nation",
+    "D": "help in mobilizing savings for investment"
+   },
+   "correct": "D",
+   "solution": "Both insurance companies and commercial banks are financial intermediaries that gather funds from the public -- deposits for banks, premiums for insurers -- and channel them into productive investment.",
+   "note": "FIXED 2026-12-10: marked answer corrected C->D -- 9japastquestions keys C ('help in maintaining monetary stability') but its own explanation argues D ('Both insurance companies and commercial banks are financial institutions that help mobilize and channel savings into productive investment'); Myschool/DanTops/DeeepSolve all key D. Solution rewritten. Question order follows 9japastquestions/WikiQuestions (Q37 here); Myschool/DanTops place this stem at Q39 (canon at Q37)."
+  },
+  {
+   "id": "waec-eco-2019-038",
+   "number": 38,
+   "myschoolQ": 1761,
+   "stem": "What happens when the central bank increases the bank rate?",
+   "options": {
+    "A": "Amount of borrowing increases",
+    "B": "Amount of borrowing decreases",
+    "C": "supply of money increases",
+    "D": "commercial banks are not affected"
+   },
+   "correct": "B",
+   "solution": "The bank rate is the rate the central bank charges commercial banks for loans. When it is increased, commercial banks reduce their borrowing (and pass on higher rates to the public), decreasing the overall amount of borrowing.",
+   "note": "Question order follows 9japastquestions/WikiQuestions (Q38 here); Myschool/DanTops place this stem at Q38 as well -- no scramble on this one."
+  },
+  {
+   "id": "waec-eco-2019-039",
+   "number": 39,
+   "myschoolQ": 1760,
+   "stem": "Citizens are protected from government's arbitrariness in taxation by the canon of",
+   "options": {
+    "A": "elasticity",
+    "B": "flexibility",
+    "C": "economy",
+    "D": "certainty"
+   },
+   "correct": "D",
+   "solution": "Adam Smith's canon of certainty requires the tax each person must pay to be certain -- how much, when and how to pay, known in advance -- and not arbitrary; that is what protects citizens from arbitrary taxation. The canon of economy concerns keeping the cost of collection low, and flexibility concerns varying revenue with need.",
+   "note": "FIXED 2026-12-10: marked answer corrected B->D -- 9japastquestions keys B ('flexibility') but its own explanation states 'The canon of certainty ensures a taxpayer knows exactly what they are due to pay and when, protecting citizens from arbitrary/unpredictable taxation'; DeeepSolve also keys D with the same canon-by-canon reasoning. Myschool/DanTops key C ('economy') with a weak rationalization (collection cost does not address arbitrariness). Three-way split recorded. Solution rewritten. Question order follows 9japastquestions/WikiQuestions (Q39 here); Myschool/DanTops place this stem at Q37."
+  },
+  {
+   "id": "waec-eco-2019-040",
+   "number": 40,
+   "myschoolQ": 1765,
+   "stem": "In a period of unemployment and falling prices, governments should adopt a",
+   "options": {
+    "A": "zero-based budget",
+    "B": "budget deficit",
+    "C": "balanced budget",
+    "D": "surplus budget"
+   },
+   "correct": "B",
+   "solution": "Unemployment and falling prices indicate deflation. To revive the economy, government must pump more money in by spending more than it earns -- i.e. running a deficit budget.",
+   "note": "FIXED 2026-12-10: marked answer kept at B (9japastquestions/DanTops/DeeepSolve) against the Myschool shared key C ('balanced budget') -- a balanced budget is neutral and cannot revive a deflationary economy; an expansionary deficit budget is the textbook response. Solution kept. Question order follows 9japastquestions/WikiQuestions (Q40 here); Myschool/DanTops place this stem at Q42 (development plans at Q41)."
+  },
+  {
+   "id": "waec-eco-2019-041",
+   "number": 41,
+   "myschoolQ": 1763,
+   "stem": "In most developing countries, a large percentage of the labour force is engaged in",
+   "options": {
+    "A": "trading",
+    "B": "mining",
+    "C": "agriculture",
+    "D": "manufacturing"
+   },
+   "correct": "C",
+   "solution": "Agriculture remains the single biggest employer of labour in most developing economies.",
+   "note": "Question order follows 9japastquestions/WikiQuestions (Q41 here); Myschool/DanTops place this stem at Q40."
+  },
+  {
+   "id": "waec-eco-2019-042",
+   "number": 42,
+   "myschoolQ": 1764,
+   "stem": "In most underdeveloped countries, development plans do not achieve their objective due to",
+   "options": {
+    "A": "poor coordination between local and national governments",
+    "B": "exportation of more primary products",
+    "C": "lack of educational institutions in those countries",
+    "D": "Urban-rural migration of citizens"
+   },
+   "correct": "B",
+   "solution": "Underdeveloped economies depend heavily on exporting primary products. The low and volatile earnings from primary exports are spent on manufactured imports, leaving too little to finance development plans and stifling industrialization -- a structural drag on plan achievement.",
+   "note": "FIXED 2026-12-10: marked answer corrected C->B -- Myschool/DanTops key B and DanTops' and Prep50's explanations argue B coherently (primary-export dependence, volatile earnings, imports of manufactures); 9japastquestions keys C but its own explanation argues D (rural-urban migration); DeeepSolve keys A (poor coordination). Four-way split recorded; B has the recorded-key lineage plus two coherent worked explanations behind it. Solution rewritten. Question order follows 9japastquestions/WikiQuestions (Q42 here); Myschool/DanTops place this stem at Q41."
+  },
+  {
+   "id": "waec-eco-2019-043",
+   "number": 43,
+   "myschoolQ": 1766,
+   "stem": "Balance of trade involves exchange of",
+   "options": {
+    "A": "goods only",
+    "B": "services only",
+    "C": "goods and services",
+    "D": "goods and capital"
+   },
+   "correct": "A",
+   "solution": "Balance of trade specifically measures the difference between a country's receipts from and payments for tangible goods (visible trade) only -- not services. Services (invisibles) and capital belong to the balance of payments.",
+   "note": "FIXED 2026-12-10: marked answer kept at A (9japastquestions/DeeepSolve) against the Myschool/examoga/DanTops shared key C ('goods and services') -- DeeepSolve notes explicitly that the standard WASSCE definition of balance of trade is visible trade (goods) only. Solution rewritten."
+  },
+  {
+   "id": "waec-eco-2019-044",
+   "number": 44,
+   "myschoolQ": 1768,
+   "stem": "An improvement in a country's term of trade means that",
+   "options": {
+    "A": "the nation can export more services",
+    "B": "nation's receipts on export is equal to payments on imports",
+    "C": "value of her imports is lower than her exports",
+    "D": "visible exports is less than visible imports"
+   },
+   "correct": "C",
+   "solution": "Terms of trade measures the rate at which a country's exports pay for its imports. An improvement means the country's exports have become more valuable relative to its imports, so the value of her imports is lower than her exports.",
+   "note": "Unanimous recorded key (9japastquestions, Myschool, DanTops, DeeepSolve). The option set is loose -- the textbook definition (export prices rising relative to import prices) is not among the options, and C (a trade surplus in value terms) is the closest; kept as the unanimous key."
+  },
+  {
+   "id": "waec-eco-2019-045",
+   "number": 45,
+   "myschoolQ": 1767,
+   "stem": "Devaluation of currency may not correct a balance of payments deficit if the demand for export is",
+   "options": {
+    "A": "perfectly inelastic",
+    "B": "perfectly elastic",
+    "C": "fairly elastic",
+    "D": "unitary elastic"
+   },
+   "correct": "A",
+   "solution": "By the Marshall-Lerner condition, devaluation improves the balance of payments only if export (and import) demand responds to price. If export demand is perfectly inelastic, cheaper exports sell no more abroad, foreign-currency export earnings fall, and the deficit is not corrected.",
+   "note": "FIXED 2026-12-10: marked answer corrected B->A -- Myschool/DanTops/DeeepSolve key A with Marshall-Lerner reasoning; 9japastquestions keys B with a muddled explanation (with perfectly elastic export demand, devaluation raises export earnings sharply, so it works). Solution rewritten. Question order follows 9japastquestions/WikiQuestions (Q45 here); Myschool/DanTops place this stem at Q44 (terms of trade at Q45)."
+  },
+  {
+   "id": "waec-eco-2019-046",
+   "number": 46,
+   "myschoolQ": 1771,
+   "stem": "One measure for financing a country's balance of payments deficit is through",
+   "options": {
+    "A": "export diversification",
+    "B": "import substitution",
+    "C": "short term borrowing from IMF",
+    "D": "internal borrowing from commercial banks"
+   },
+   "correct": "C",
+   "solution": "Short-term borrowing from the IMF acts like an inflow of income that can be used directly to finance/correct a balance of payments deficit.",
+   "note": "Question order follows 9japastquestions/WikiQuestions (Q46 here); Myschool/DanTops place this stem at Q48 (institutions at Q46)."
+  },
+  {
+   "id": "waec-eco-2019-047",
+   "number": 47,
+   "myschoolQ": 1770,
+   "stem": "The major achievement of the Economic Community of West African States (ECOWAS) is that it has",
+   "options": {
+    "A": "made capital more mobile",
+    "B": "made possible the use of common currency",
+    "C": "increased members allegiance to former colonial masters",
+    "D": "widened the market for goods produced"
+   },
+   "correct": "D",
+   "solution": "ECOWAS has widened the market for African (member states') products by promoting regional trade integration since its formation.",
+   "note": "Question order follows 9japastquestions/WikiQuestions (Q47 here); Myschool/DanTops place this stem at Q47 as well -- no scramble on this one."
+  },
+  {
+   "id": "waec-eco-2019-048",
+   "number": 48,
+   "myschoolQ": 1769,
+   "stem": "Which of the following institutions is concerned with expanding developing countries' commodity trade?",
+   "options": {
+    "A": "World Trade Organization (WTO)",
+    "B": "United Nations Conference on Trade and Development (UNCTAD)",
+    "C": "Economic Commission for Africa (ECA)",
+    "D": "African Development Bank (AFDB)"
+   },
+   "correct": "B",
+   "solution": "UNCTAD was created in 1964 specifically to help developing countries benefit from international trade -- expanding their commodity trade, improving their terms of trade and market access for primary products. The WTO sets general trade rules, the ECA is a regional development commission, and the AfDB is a development finance bank.",
+   "note": "FIXED 2026-12-10: marked answer corrected C->B -- 9japastquestions keys C (ECA) and Myschool/DanTops key D (AfDB), both with generic explanations that do not address commodity trade; Academial (same question verbatim, JAMB 2025), qandahelp (JAMB 2006), Green Bridge CBT and DeeepSolve all key UNCTAD with the mandate reasoning. Solution rewritten. Question order follows 9japastquestions/WikiQuestions (Q48 here); Myschool/DanTops place this stem at Q46."
+  },
+  {
+   "id": "waec-eco-2019-049",
+   "number": 49,
+   "myschoolQ": 1772,
+   "stem": "Exploitation of forest resources becomes a major problem where",
+   "options": {
+    "A": "communities fight over ownership",
+    "B": "they are not renewed",
+    "C": "they are neglected",
+    "D": "the supply is fixed in the long-run"
+   },
+   "correct": "B",
+   "solution": "Forests are renewable resources; exploitation becomes a major problem when trees are felled faster than they are renewed (no replanting or regeneration), causing deforestation, soil erosion and desertification.",
+   "note": "FIXED 2026-12-10: marked answer corrected A->B -- DanTops, DeeepSolve and Skolra key B with the conservation reasoning (use exceeding replacement); 9japastquestions keys A (communities fight over ownership) and Myschool keys C (neglected). Three-way split recorded. Solution rewritten."
+  },
+  {
+   "id": "waec-eco-2019-050",
+   "number": 50,
+   "myschoolQ": 1773,
+   "stem": "Natural resources that are renewable are found in the",
+   "options": {
+    "A": "mining sector",
+    "B": "agricultural sector",
+    "C": "traditional sector",
+    "D": "secondary sector"
+   },
+   "correct": "B",
+   "solution": "Renewable natural resources -- crops, forests, fish, livestock -- regenerate naturally and are found in the agricultural sector (farming, forestry, fishing). The mining sector holds exhaustible non-renewable minerals, and the traditional sector is a mode of production, not a resource location.",
+   "note": "FIXED 2026-12-10: marked answer corrected C->B in 9japastquestions' option order (A mining, B agricultural, C traditional, D secondary) -- 9japastquestions keys C ('traditional sector') with a hedging explanation ('Per the WAEC answer key ...'); Myschool/DanTops/DeeepSolve all key the agricultural sector. Solution rewritten."
+  }
+ ],
+ "qualityFlags": {
+  "fixed": [
+   "waec-eco-2019-007",
+   "waec-eco-2019-011",
+   "waec-eco-2019-014",
+   "waec-eco-2019-015",
+   "waec-eco-2019-020",
+   "waec-eco-2019-028",
+   "waec-eco-2019-031",
+   "waec-eco-2019-033",
+   "waec-eco-2019-037",
+   "waec-eco-2019-039",
+   "waec-eco-2019-040",
+   "waec-eco-2019-042",
+   "waec-eco-2019-043",
+   "waec-eco-2019-045",
+   "waec-eco-2019-048",
+   "waec-eco-2019-049",
+   "waec-eco-2019-050"
+  ],
+  "flagged": [],
+  "notes": [
+   "Adopted set is the May/June 2019 paper (9japastquestions + WikiQuestions agree on all 50 stems in the same order). The Myschool/examoga/DanTops variant holds the same 50 stems scrambled (Q4/Q5, Q8, Q29/Q30, Q32/Q33, Q37/Q39, Q40/Q42, Q44/Q45, Q46/Q48) -- recorded, not a second set; examoga's 51st item and DanTops' extra 20 are theory questions.",
+   "Myschool, examoga and DanTops share one data lineage (same order, same typos); their agreement counts as one vote. Their shared keys are wrong on Q11, Q14, Q28, Q40 and Q43; 9japastquestions is wrong on Q33, Q37, Q39, Q42, Q45, Q48, Q49 and Q50. DanTops' worked explanation contradicts its own recorded key on Q33 (argues C, records D) -- the working was trusted. 9japastquestions' own explanations contradict its keys on Q33, Q37, Q39 and Q42 -- the working was trusted.",
+   "Q39 (canon of taxation) is a three-way split: 9JP keys B with an explanation arguing D, Myschool/DanTops key C, DeeepSolve keys D; D (certainty) adopted on Adam Smith's canon definition. Q42 (development plans) is a four-way split: 9JP keys C but explains D, Myschool/DanTops key B, DeeepSolve keys A; B adopted (recorded-key lineage plus DanTops' and Prep50's coherent explanations). Q49 (forest) is a three-way split: 9JP keys A, Myschool keys C, DanTops/DeeepSolve/Skolra key B; B adopted on the conservation reasoning.",
+   "Q44 (terms of trade) is a unanimous recorded key (C) but the option set is loose -- the textbook definition (export prices rising relative to import prices) is not among the options, and C is the closest; kept as the unanimous key.",
+   "qandahelp has no 2019 Economics paper (year index jumps 2020 -> 2016); WikiQuestions (full paper text) and DeeepSolve (all 50 with worked reasoning) served as the additional independent sources for this year.",
+   "No questions flagged; 50 of 50 questions usable."
+  ],
+  "diagramsSaved": [
+   "/images/waec/economics/2019/waec-2019-eco-obj-15.webp",
+   "/images/waec/economics/2019/waec-2019-eco-obj-20.webp"
+  ],
+  "diagramsNotDownloaded": [],
+  "excludedNonObjective": "Theory questions not collected — objective paper only. Myschool Q1701–Q1715 and Q1774–Q1781 are theory (23 questions); DanTops Q1–Q15 and Q66–Q70 are theory (20 questions, incl. Section A firm-equilibrium diagram and balance-of-payments extract, and Section B distribution/industry/joint-venture questions); WikiQuestions Sections A/B list the same theory questions.",
+  "duplicates": [],
+  "solutionsRewritten": [
+   "waec-eco-2019-014",
+   "waec-eco-2019-028",
+   "waec-eco-2019-033",
+   "waec-eco-2019-037",
+   "waec-eco-2019-039",
+   "waec-eco-2019-040",
+   "waec-eco-2019-042",
+   "waec-eco-2019-043",
+   "waec-eco-2019-045",
+   "waec-eco-2019-048",
+   "waec-eco-2019-049",
+   "waec-eco-2019-050"
+  ]
+ }
+}
