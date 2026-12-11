@@ -134,10 +134,30 @@ model Attempt {
   /// The questions as taken.
   questions     Json
   autoSubmitted Boolean  @default(false)
+  /// The test this attempt came from — the session key (subjects,
+  /// timing, shuffle, set, group; see ScoreSubmission). The same
+  /// key comes round again for a later sitting of the same test
+  /// (the mock group cycles 1..7, a practice subject keeps its
+  /// settings), so the key alone never names one attempt.
+  /// `startedAt` below is what tells sittings apart. Null on
+  /// rows saved before these were recorded.
+  sessionKey    String?
+  /// When this sitting of the test started, from the browser's
+  /// in-progress save. The leave auto-submit and the final
+  /// submit of the SAME sitting carry the same value, so the
+  /// final submit replaces the auto-submit's row instead of
+  /// adding a second attempt for one test — the mock group,
+  /// which counts saved mock attempts, advances exactly once.
+  /// A new sitting starts at a different time, so it is a
+  /// different attempt and a different row. Null on rows saved
+  /// before this was recorded (the unique index below never
+  /// ties those rows together: nulls are distinct in it).
+  startedAt     DateTime?
   createdAt     DateTime @default(now())
 
   user User @relation(fields: [userId], references: [id], onDelete: Cascade)
 
+  @@unique([userId, sessionKey, startedAt])
   @@index([userId, createdAt])
 }
 

@@ -204,6 +204,26 @@ export function shouldAutoSubmitOnLeave(
 }
 
 /**
+ * Whether this page load is a refresh (reload) of the same
+ * page, from the browser's navigation timing entries
+ * (`performance.getEntriesByType("navigation")`). The old page
+ * cannot tell a refresh from a close while it unloads — both
+ * fire the leave handlers — but the new page can: a refresh
+ * comes back as a "reload" navigation, so the exam room
+ * resumes the saved session then, while a fresh visit (a link,
+ * the back button, typing the address) is "navigate" or
+ * "back_forward" and the saved session is checked against
+ * whether the test was already submitted. Anything unreadable
+ * (no entries, an old browser) counts as not a reload — the
+ * saved session is then checked the careful way.
+ */
+export function isReloadNavigation(
+  entries: readonly { readonly type: string }[] | null | undefined,
+): boolean {
+  return entries?.[0]?.type === "reload";
+}
+
+/**
  * One practice question, exactly as stored in
  * data/questions/<subject>.json:
  *
@@ -364,8 +384,28 @@ export interface ScoreSubmission {
   order?: number[] | null;
   /** True when the attempt ended by auto-submit. */
   autoSubmitted?: boolean;
-  /** The session this result came from. */
+  /**
+   * The session this result came from — the test's identity
+   * (subjects, timing, shuffle, set, group). The same session
+   * key comes round again for a later test with the same
+   * identity (the mock group cycles 1..7, a practice subject
+   * keeps its settings), so it names the test, never one
+   * sitting of it. `startedAt` below is what tells sittings
+   * apart.
+   */
   sessionKey?: string;
+  /**
+   * When this sitting of the test started (ms since epoch),
+   * fixed when the student taps Start and kept in the
+   * in-progress save, so the leave auto-submit and the final
+   * submit of the SAME sitting carry the same value — the
+   * server replaces the auto-submit's saved attempt with the
+   * final one instead of keeping both (see POST
+   * /api/attempts). A new sitting of the same test starts at a
+   * different time, so it is a different attempt and a
+   * different saved row.
+   */
+  startedAt?: number;
   /** False means "score it, but do not save it to the account". */
   save?: boolean;
 }

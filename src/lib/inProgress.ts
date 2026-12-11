@@ -181,3 +181,81 @@ export function clearInProgress(storage: Storage, sessionKey: string): void {
     // Nothing to clear, or the store is unavailable.
   }
 }
+
+/**
+ * The leave auto-submit marker: closing, minimising or leaving
+ * a timed mock submits the answers given so far, but the saved
+ * session above is NOT dropped then — a refresh fires the same
+ * leave handlers as a close, and the refresh must come back to
+ * the same test, same place, answers kept. So the leave submit
+ * leaves this marker behind instead, naming the sitting it
+ * submitted (its start time — the same value the saved session
+ * carries, and the same value the final submit sends the
+ * server, so the two submits are one saved attempt, never
+ * two). On the next visit the room reads it: a refresh resumes
+ * the saved session regardless, but a fresh visit back to this
+ * test (the back button from the results, a link) with a
+ * marker for the saved sitting means that sitting was already
+ * submitted — the save is dropped and the student starts
+ * again, never continuing a submitted test. A marker for a
+ * different sitting (the same test taken again later starts at
+ * a different time) never blocks the new sitting's resume, and
+ * finishing a test clears the marker with the save.
+ */
+export function leaveSubmittedKey(sessionKey: string): string {
+  return `tg-jamb-leave-submitted:${sessionKey}`;
+}
+
+/**
+ * Record that this sitting of the test was auto-submitted on
+ * leaving. Never throws: a full or unavailable store just
+ * means the next visit decides from the saved session alone.
+ */
+export function markLeaveSubmitted(
+  storage: Storage,
+  sessionKey: string,
+  startedAt: number,
+): void {
+  try {
+    storage.setItem(leaveSubmittedKey(sessionKey), JSON.stringify({ startedAt }));
+  } catch {
+    // sessionStorage full or unavailable — nothing to record.
+  }
+}
+
+/**
+ * The start time of the sitting the leave auto-submit last
+ * submitted for this test, or null when there is no marker or
+ * it is not readable.
+ */
+export function loadLeaveSubmitted(
+  storage: Storage,
+  sessionKey: string,
+): number | null {
+  let raw: string | null;
+  try {
+    raw = storage.getItem(leaveSubmittedKey(sessionKey));
+  } catch {
+    return null;
+  }
+  if (!raw) return null;
+  try {
+    const data = JSON.parse(raw) as unknown;
+    if (!data || typeof data !== "object") return null;
+    const startedAt = (data as { startedAt?: unknown }).startedAt;
+    return typeof startedAt === "number" && Number.isFinite(startedAt)
+      ? startedAt
+      : null;
+  } catch {
+    return null;
+  }
+}
+
+/** Drop the leave auto-submit marker — the test is finished, or a new sitting has taken its place. */
+export function clearLeaveSubmitted(storage: Storage, sessionKey: string): void {
+  try {
+    storage.removeItem(leaveSubmittedKey(sessionKey));
+  } catch {
+    // Nothing to clear, or the store is unavailable.
+  }
+}
