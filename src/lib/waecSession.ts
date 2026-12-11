@@ -1,0 +1,486 @@
+/**
+ * The pinned WAEC test — server only.
+ *
+ * When a WAEC paper first starts, the test page shuffles the
+ * paper's usable question ids once (see shuffleWaecQuestionIds)
+ * and PINS them: the shuffled ids, the paper, and the timed /
+ * untimed choice are written to one WaecSession row for this
+ * student and this paper. Every later visit to the same paper
+ * — a refresh, or the return from paying — reads the pin back
+ * instead of shuffling again, so the student always gets the
+ * same shuffled order and the same timed mode: the pin records
+ * what the first visit produced, it never re-runs it.
+ *
+ * The exam room then fetches each question's stem from
+ * GET /api/waec/questions by its index into the pin. The fetch
+ * can only ever serve a question from this student's own pinned
+ * test, at an index inside it — there is no way to ask for a
+ * question by id, so the endpoint cannot be used to enumerate
+ * the bank, and a question from another paper is never served.
+ *
+ * This is the WAEC counterpart of src/lib/examSession, on its
+ * OWN table (WaecSession) on purpose: the WAEC free-test limit
+ * counts WaecSession rows, the JAMB limit counts ExamSession
+ * rows, so a WAEC start can never change the JAMB free-start
+ * count and a JAMB start can never change the WAEC one. The
+ * two trial budgets are separate by construction, not by a
+ * filter a later edit could drop. Nothing here reads or writes
+ * ExamSession, and nothing in the JAMB code reads or writes
+ * WaecSession.
+ *
+ * Pins live 30 days (one subscription month, one sign-in
+ * session). An expired pin is treated as no pin: the next visit
+ * pins a fresh test, exactly as a first visit does.
+ */
+
+import type { Prisma } from "@prisma/client";
+import { prisma } from "./prisma";
+import { withDbRetry } from "./dbRetry";
+
+/** A pinned WAEC test lives 30 days from when the test starts. */
+export const WAEC_SESSION_TTL_MS = 30 * 24 * 60 * 60 * 1000;
+
+/**
+ * How many distinct questions a student WITHOUT an active
+ * subscription may open in one WAEC test. The budget is counted
+ * in DISPLAY-order indices — the indices the exam room actually
+ * fetches, into the pinned test — never in paper-order numbers:
+ * the test shows questions in shuffled order, so paper number 1
+ * is almost never the first question shown, and a cap on paper
+ * numbers 1–10 would block the very first question a free user
+ * opens. A subscriber has no budget at all. Re-opening a
+ * question already viewed costs nothing. The budget is separate
+ * from the 5-free-STARTS limit (see WAEC_FREE_TEST_LIMIT):
+ * the start limit stops a free user starting a sixth test, the
+ * view budget stops them opening an 11th distinct question
+ * inside a test they did start.
+ */
+export const WAEC_FREE_VIEW_LIMIT = 10;
+
+/** How many WAEC tests a student WITHOUT an active subscription
+ * may start, in total — the WAEC counterpart of FREE_TEST_LIMIT
+ * in ./freeTestLimit, counted from WaecSession rows only (see
+ * countWaecFreeTestStarts). Subscribers are never capped. */
+export const WAEC_FREE_TEST_LIMIT = 5;
+
+/** The session key for one paper: `waec:<subject-slug>:<year>`. */
+export function waecSessionKey(subjectSlug: string, year: number): string {
+  return `waec:${subjectSlug}:${year}`;
+}
+
+/**
+ * Shuffle question ids once, for one test — Fisher-Yates, in
+ * place on a copy, so the paper itself is never reordered.
+ * Pure: `random` is Math.random in production and a fixed
+ * sequence in tests. Every id comes back exactly once, in a
+ * new order; scoring and the review map by id, so the shuffle
+ * can never break them.
+ */
+export function shuffleWaecQuestionIds(
+  ids: string[],
+  random: () => number = Math.random,
+): string[] {
+  const shuffled = [...ids];
+  for (let i = shuffled.length - 1; i > 0; i--) {
+    const j = Math.floor(random() * (i + 1));
+    [shuffled[i], shuffled[j]] = [shuffled[j], shuffled[i]];
+  }
+  return shuffled;
+}
+
+/** What the view budget says about opening one question. */
+export interface WaecViewBudgetDecision {
+  /** False only when this is a new question and the budget is spent. */
+  allowed: boolean;
+  /** True when this question was already opened in this test. */
+  alreadyViewed: boolean;
+}
+
+/**
+ * Read the stored viewed indices back into shape. Pure: a
+ * stored value that is not a list of non-negative integers is
+ * treated as no views yet, and duplicates are dropped — the
+ * stored list is never trusted blindly, exactly like a stored
+ * pin. Sorted ascending, so the stored list is canonical.
+ */
+export function parseWaecViewedIndices(value: unknown): number[] {
+  if (!Array.isArray(value)) return [];
+  const seen = new Set<number>();
+  for (const item of value) {
+    if (typeof item === "number" && Number.isInteger(item) && item >= 0) {
+      seen.add(item);
+    }
+  }
+  return [...seen].sort((a, b) => a - b);
+}
+
+/**
+ * The budget decision for opening one question, from the
+ * indices already viewed in this test. Pure — no database.
+ * A question already viewed is always allowed, however full
+ * the budget is; a new question is allowed only while fewer
+ * than WAEC_FREE_VIEW_LIMIT distinct questions have been viewed.
+ */
+export function checkWaecViewBudget(
+  viewed: number[],
+  index: number,
+): WaecViewBudgetDecision {
+  const alreadyViewed = viewed.includes(index);
+  return {
+    allowed: alreadyViewed || viewed.length < WAEC_FREE_VIEW_LIMIT,
+    alreadyViewed,
+  };
+}
+
+/** The viewed list with one more index recorded. Pure: a
+ * re-open changes nothing, a new view is added (sorted). */
+export function addWaecViewedIndex(viewed: number[], index: number): number[] {
+  if (viewed.includes(index)) return [...viewed];
+  return [...viewed, index].sort((a, b) => a - b);
+}
+
+/**
+ * The budget decision for opening one question, WITHOUT
+ * recording anything — the read-only check a PREFETCH makes
+ * (mirroring checkQuestionView from PR #62 on the JAMB side).
+ * A prefetch only checks the budget, it never records a view,
+ * so a prefetched question the student never opens costs
+ * nothing: the view is recorded by the display fetch when the
+ * student opens it. Returns null when there is no pin for this
+ * test — the caller has already checked the pin, so that means
+ * the row vanished between the two reads.
+ */
+export async function checkWaecQuestionView(
+  userId: string,
+  sessionKey: string,
+  index: number,
+): Promise<WaecViewBudgetDecision | null> {
+  if (!prisma) return null;
+  if (!Number.isInteger(index) || index < 0) return null;
+  const db = prisma;
+  // One retry when the connection died (see ./dbRetry), exactly
+  // like the JAMB prefetch check: a prefetch is the read a flaky
+  // free-tier connection most often kills, and a failed prefetch
+  // only falls back to fetching on display.
+  return withDbRetry(async () => {
+    const row = await db.waecSession.findUnique({
+      where: { userId_sessionKey: { userId, sessionKey } },
+      select: { viewedIndices: true },
+    });
+    if (!row) return null;
+    return checkWaecViewBudget(parseWaecViewedIndices(row.viewedIndices), index);
+  });
+}
+
+/**
+ * Record that this student opened one question of this test,
+ * and say whether the view budget allows it — for a student
+ * WITHOUT an active subscription (subscribers never call this:
+ * the budget does not apply to them, and nothing is recorded).
+ *
+ * The viewed indices live on the WaecSession row, so the budget
+ * survives a reload and the return from paying: a free user who
+ * opened 10 questions, paid, and comes back is a subscriber by
+ * then and is uncapped; one who opened 10 and has NOT paid
+ * still cannot open an 11th. Returns null when there is no pin
+ * for this test — the caller has already checked the pin, so
+ * that means the row vanished between the two reads.
+ *
+ * Two fetches for two different questions racing each other
+ * could each read the same list and both land, spending one
+ * view too many; the exam room fetches one question at a time,
+ * in sequence, so that race does not happen in practice, and
+ * the overspend would be one extra stem, not the whole paper.
+ */
+export async function recordWaecQuestionView(
+  userId: string,
+  sessionKey: string,
+  index: number,
+): Promise<WaecViewBudgetDecision | null> {
+  if (!prisma) return null;
+  if (!Number.isInteger(index) || index < 0) return null;
+  const db = prisma;
+  // One retry when the connection died (see ./dbRetry). The
+  // whole read-then-write is retried as one unit, which is safe
+  // because the write is idempotent: re-recording an index that
+  // is already recorded writes the same list again, and when the
+  // write landed but its response was lost, the retry's re-read
+  // sees the index already there and returns alreadyViewed
+  // without writing at all.
+  return withDbRetry(async () => {
+    const row = await db.waecSession.findUnique({
+      where: { userId_sessionKey: { userId, sessionKey } },
+      select: { viewedIndices: true },
+    });
+    if (!row) return null;
+    const viewed = parseWaecViewedIndices(row.viewedIndices);
+    const decision = checkWaecViewBudget(viewed, index);
+    if (!decision.allowed || decision.alreadyViewed) return decision;
+    await db.waecSession.update({
+      where: { userId_sessionKey: { userId, sessionKey } },
+      data: { viewedIndices: addWaecViewedIndex(viewed, index) },
+    });
+    return decision;
+  });
+}
+
+/** The pinned WAEC test, as the server holds it. */
+export interface WaecPin {
+  userId: string;
+  sessionKey: string;
+  subjectSlug: string;
+  year: number;
+  /** The usable question ids, in the shuffled order this
+   * student was given when the test started. */
+  questionIds: string[];
+  /** Timed or untimed, chosen before the test started. */
+  timed: boolean;
+  /** When a timed test ends (start + the paper's duration).
+   * Null for an untimed test. */
+  deadline: Date | null;
+  /** The paper's timed-test length in minutes. */
+  durationMin: number;
+  expiresAt: Date;
+}
+
+/**
+ * The pin for a WAEC test. Pure — no database, no re-shuffle:
+ * it only records the shuffled ids the caller produced, the
+ * timed choice, and the deadline for a timed test (start +
+ * duration, so a slow tab or a refresh cannot stretch the
+ * time). An untimed test has no deadline.
+ */
+export function waecPinFromTest(
+  userId: string,
+  sessionKey: string,
+  subjectSlug: string,
+  year: number,
+  questionIds: string[],
+  timed: boolean,
+  durationMin: number,
+  now = new Date(),
+): WaecPin {
+  return {
+    userId,
+    sessionKey,
+    subjectSlug,
+    year,
+    questionIds: [...questionIds],
+    timed,
+    deadline: timed ? new Date(now.getTime() + durationMin * 60 * 1000) : null,
+    durationMin,
+    expiresAt: new Date(now.getTime() + WAEC_SESSION_TTL_MS),
+  };
+}
+
+/**
+ * Read a stored pin back into shape, or null when the row is
+ * missing, expired, or does not hold a usable pin. A stored pin
+ * is never trusted blindly: the question ids must be a
+ * non-empty list of distinct strings, the timed flag a boolean,
+ * and a timed pin must carry a deadline — otherwise the row is
+ * treated as no pin at all.
+ */
+export function waecPinFromRow(
+  row: {
+    userId: unknown;
+    sessionKey: unknown;
+    subjectSlug: unknown;
+    year: unknown;
+    questionIds: unknown;
+    timed: unknown;
+    deadline: unknown;
+    durationMin: unknown;
+    expiresAt: unknown;
+  },
+  now = new Date(),
+): WaecPin | null {
+  if (typeof row.userId !== "string" || !row.userId) return null;
+  if (typeof row.sessionKey !== "string" || !row.sessionKey) return null;
+  if (typeof row.subjectSlug !== "string" || !row.subjectSlug) return null;
+  if (typeof row.year !== "number" || !Number.isInteger(row.year)) return null;
+  if (!(row.expiresAt instanceof Date) || row.expiresAt.getTime() <= now.getTime()) return null;
+  if (!Array.isArray(row.questionIds) || row.questionIds.length === 0) return null;
+  const seen = new Set<string>();
+  for (const id of row.questionIds) {
+    if (typeof id !== "string" || !id.trim() || seen.has(id)) return null;
+    seen.add(id);
+  }
+  if (typeof row.timed !== "boolean") return null;
+  if (row.timed) {
+    if (!(row.deadline instanceof Date)) return null;
+  } else if (row.deadline !== null && row.deadline !== undefined) {
+    return null;
+  }
+  if (
+    typeof row.durationMin !== "number" ||
+    !Number.isInteger(row.durationMin) ||
+    row.durationMin < 1
+  ) {
+    return null;
+  }
+  return {
+    userId: row.userId,
+    sessionKey: row.sessionKey,
+    subjectSlug: row.subjectSlug,
+    year: row.year,
+    questionIds: row.questionIds as string[],
+    timed: row.timed,
+    deadline: (row.deadline as Date | null) ?? null,
+    durationMin: row.durationMin,
+    expiresAt: row.expiresAt,
+  };
+}
+
+/** The live pin for this student and paper, or null when there
+ * is none (first visit) or it has expired. Without a database
+ * there is nowhere to pin to, so the answer is always null. */
+export async function getWaecSession(
+  userId: string,
+  sessionKey: string,
+  now = new Date(),
+): Promise<WaecPin | null> {
+  if (!prisma) return null;
+  const db = prisma;
+  // One retry when the connection died (see ./dbRetry): the pin
+  // read is the first database call of every question fetch, so
+  // it is the one a flaky free-tier connection most often kills.
+  const row = await withDbRetry(() =>
+    db.waecSession.findUnique({
+      where: { userId_sessionKey: { userId, sessionKey } },
+    }),
+  );
+  if (!row) return null;
+  return waecPinFromRow(row, now);
+}
+
+/**
+ * The pin for this test: the stored one when there is one,
+ * otherwise a new pin from the shuffled ids just produced —
+ * written first, then returned. The shuffle happens once, by
+ * the caller, before this is called; this only records it. A
+ * second visit pins nothing new: the stored pin wins, so the
+ * shuffled order, the timed choice and the deadline never
+ * change mid-test. Two visits racing to pin the same test both
+ * get the one row that lands first (the unique key rejects the
+ * second write, and the stored pin is read back instead) —
+ * never two different tests for one paper. The row records
+ * whether the start was free (see freeStart in the schema): a
+ * test started while subscribed is not a free start and never
+ * counts towards the WAEC free-test limit (see
+ * WAEC_FREE_TEST_LIMIT). Without a database the pin cannot be
+ * stored, so the in-memory pin is returned and the question
+ * fetches will report the test as unavailable (see
+ * GET /api/waec/questions).
+ */
+export async function getOrCreateWaecSession(
+  userId: string,
+  sessionKey: string,
+  subjectSlug: string,
+  year: number,
+  questionIds: string[],
+  timed: boolean,
+  durationMin: number,
+  now = new Date(),
+  subscribed = false,
+): Promise<WaecPin> {
+  const existing = await getWaecSession(userId, sessionKey, now);
+  if (existing) return existing;
+  const pin = waecPinFromTest(
+    userId,
+    sessionKey,
+    subjectSlug,
+    year,
+    questionIds,
+    timed,
+    durationMin,
+    now,
+  );
+  if (!prisma) return pin;
+  try {
+    await prisma.waecSession.create({
+      data: {
+        userId: pin.userId,
+        sessionKey: pin.sessionKey,
+        subjectSlug: pin.subjectSlug,
+        year: pin.year,
+        questionIds: pin.questionIds as unknown as Prisma.InputJsonValue,
+        viewedIndices: [] as unknown as Prisma.InputJsonValue,
+        timed: pin.timed,
+        deadline: pin.deadline,
+        durationMin: pin.durationMin,
+        expiresAt: pin.expiresAt,
+        freeStart: !subscribed,
+      },
+    });
+  } catch (err) {
+    // The unique key fired: another visit pinned this test
+    // first. The stored pin is the test for this paper — read
+    // it back instead of failing, or the in-memory pin when
+    // even the read misses (it cannot differ: the row is there).
+    if ((err as { code?: string })?.code === "P2002") {
+      return (await getWaecSession(userId, sessionKey, now)) ?? pin;
+    }
+    throw err;
+  }
+  return pin;
+}
+
+/**
+ * The question at one index of this student's pinned WAEC test,
+ * or null when there is no pin, the pin has expired, or the
+ * index is outside it. The caller looks the stem up by this id
+ * in the bank — the index is the only thing the browser ever
+ * sends, so no question outside the pinned test can be asked for.
+ */
+export async function getWaecPinnedQuestion(
+  userId: string,
+  sessionKey: string,
+  index: number,
+  now = new Date(),
+): Promise<{
+  id: string;
+  subjectSlug: string;
+  year: number;
+} | null> {
+  if (!Number.isInteger(index) || index < 0) return null;
+  const pin = await getWaecSession(userId, sessionKey, now);
+  if (!pin) return null;
+  if (index >= pin.questionIds.length) return null;
+  return {
+    id: pin.questionIds[index],
+    subjectSlug: pin.subjectSlug,
+    year: pin.year,
+  };
+}
+
+/**
+ * How many free WAEC tests this student has started: their
+ * WaecSession rows flagged freeStart — and ONLY WaecSession
+ * rows. A JAMB ExamSession row is never counted here, and a
+ * WaecSession row is never counted by the JAMB limit (see
+ * countFreeTestStarts in ./freeTestLimit). Without a database
+ * there is nowhere to count, so 0.
+ */
+export async function countWaecFreeTestStarts(userId: string): Promise<number> {
+  if (!prisma) return 0;
+  return prisma.waecSession.count({ where: { userId, freeStart: true } });
+}
+
+/**
+ * Whether this student has used up their free WAEC tests: only
+ * an unpaid account can be limited — a subscriber is never
+ * refused — and only once they have already started
+ * WAEC_FREE_TEST_LIMIT free WAEC tests. The caller passes the
+ * subscription the page already looked up, so no second
+ * subscription read is needed. Two new tests started at the
+ * same instant could both pass while the count sits at 4 — the
+ * overspend is one extra test, and the next start is refused.
+ */
+export async function waecFreeTestLimitReached(
+  userId: string,
+  subscribed: boolean,
+): Promise<boolean> {
+  if (subscribed) return false;
+  return (await countWaecFreeTestStarts(userId)) >= WAEC_FREE_TEST_LIMIT;
+}

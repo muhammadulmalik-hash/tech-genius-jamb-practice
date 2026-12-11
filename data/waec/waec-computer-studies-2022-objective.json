@@ -1,0 +1,777 @@
+{
+ "collected": "2026-12-11",
+ "collectedBy": "poscholars.com (no account, free)",
+ "collectedSoFar": 50,
+ "diet": "single-paper-per-year (one paper per year; May/June and GCE not split)",
+ "note": "Full 50/50 questions collected — no shortfall. Primary source poscholars.com (questions 1-50 in paper order, free, no account), cross-checked stem-by-stem against the Myschool cross-check copy (51 questions) and DeeepSolve (51 questions). OVER-COUNT RESOLVED: Myschool holds 51 questions; the extra is Myschool Q51 'The number of entries in the figure above is?', a verbatim duplicate of Myschool Q31 (same stem, same four options, same key A = 3, and a visually identical figure — the Customers/Orders/Products ER diagram, re-encoded). Poscholars carries the question once (its Q33). Myschool Q51 is therefore EXCLUDED and is not in this file. This corrects the 2023 adoption report's control-test reading, which named Myschool Q50 as the extra: poscholars' Q50 carries Myschool Q50's exact options and key (shutdown properly / hack / intrude / copy software) under a wrong pasted stem ('Viruses, worm and Trojan horses are regarded as' — the 2023 Q50 stem, already adopted as 2023 Q50 with software-type options), so Myschool Q50 is genuine. The two sources agree on the whole paper (50/51; the 2022 divergence does NOT look like the 2023 pattern, where they agreed on only 35/50 with a probable second sitting on the Myschool side). All 50 questions have 4 options (A-D); the real paper as printed carries four options per question (the 2023 booklet itself says 'Each question is followed by four options lettered A to D'). Fixes: Q3 (typos), Q4 ('Plane' not 'plain'), Q5 (stem 'Modern' not 'Modem'), Q8 (key C -> B, multitasking), Q9 (options and key from Myschool/DeeepSolve; poscholars mangled), Q10 (key D -> C, printer; stem reconstructed), Q12 (option D from Myschool), Q13 (figure is Myschool's Figure 2 block diagram), Q16 (option C 'MS Access'), Q17 (typo 'end users'), Q18 (option wording from Myschool/DeeepSolve), Q22 (option C 'Labels'), Q23 (program carried in the stem; option C 'Labels'), Q26 (key D -> C, cyberspace), Q27 (option A 'HTTP'), Q28 (typo 'modem'), Q30 (key C -> A, waec.org.ng), Q34 (key C -> B, Ctrl + F12; no figure), Q35 (key B -> C, zoom out, from the figure), Q36 (key -> C, choosing the Slide Show tab; both primary sources wrong), Q37 (key B -> D, 1963), Q41 (option D 'Save all active files'), Q42 (list is I-IV only), Q43 (poscholars' key line garbled; key A), Q44 (key D -> C, 631 hex), Q45 (option D '101110'), Q47 (key B -> A, hashed access, from the figure), Q48 (key A -> C, stored as they come), Q49 (key A -> D, unethical), Q50 (stem/options from Myschool; poscholars' stem is the 2023 question). Two questions remain flagged and are excluded from the served set: Q14 (the Figure 3 circuit gives NOT((A.B) AND (NOT C)), which is not among the options) and Q38 (three correct options as printed). Usable: 50 collected; 2 flagged, so 48 served. Figures: 10 downloaded and verified by viewing (Q11/Q12 share Figure 1; Q13 uses Myschool's Figure 2; Q34 has no figure — Myschool's attachment for it is byte-identical to its Q35 figure and belongs to Q35). qandahelp and 9japastquestions carry NO 2022 Computer Studies paper (verified 2026-12-11: qandahelp lists 2014-2021, 2024, 2025; 9japastquestions lists 2021, 2024, 2025). ExamPadi carries the same 51-question Myschool lineage (no keys visible without the app).",
+ "optionsObserved": 4,
+ "paper": "WAEC Computer Studies 2022 Objective",
+ "purpose": "bank",
+ "qualityFlags": {
+  "diagramsNotDownloaded": [],
+  "diagramsSaved": [
+   "waec-2022-csc-obj-11.jpg",
+   "waec-2022-csc-obj-13.jpg",
+   "waec-2022-csc-obj-14.jpg",
+   "waec-2022-csc-obj-25.jpg",
+   "waec-2022-csc-obj-28.jpg",
+   "waec-2022-csc-obj-29.jpg",
+   "waec-2022-csc-obj-31.jpg",
+   "waec-2022-csc-obj-33.jpg",
+   "waec-2022-csc-obj-35.jpg",
+   "waec-2022-csc-obj-47.jpg"
+  ],
+  "duplicates": [
+   "Myschool Q51 'The number of entries in the figure above is?' — verbatim duplicate of Myschool Q31 (same stem, same four options 3/4/5/12, same key A = 3, visually identical Customers/Orders/Products figure); excluded as the over-count extra, not adopted."
+  ],
+  "excludedNonObjective": "Theory questions not collected — objective paper only. The separate 2022 Theory paper (Paper 2, essay: output devices, logic gates, file confidentiality, charts) and Practical paper (Paper 3, PowerPoint 'Computer Systems') exist on poscholars and on the WAEC e-learning site (waeconline.org.ng) and were not collected. (Myschool's cross-check file separately excludes 8 theory/practical questions, Myschool Q506–Q513.)",
+  "fixed": [
+   "waec-csc-2022-003",
+   "waec-csc-2022-004",
+   "waec-csc-2022-005",
+   "waec-csc-2022-008",
+   "waec-csc-2022-009",
+   "waec-csc-2022-010",
+   "waec-csc-2022-012",
+   "waec-csc-2022-013",
+   "waec-csc-2022-016",
+   "waec-csc-2022-017",
+   "waec-csc-2022-018",
+   "waec-csc-2022-023",
+   "waec-csc-2022-026",
+   "waec-csc-2022-027",
+   "waec-csc-2022-028",
+   "waec-csc-2022-030",
+   "waec-csc-2022-034",
+   "waec-csc-2022-035",
+   "waec-csc-2022-036",
+   "waec-csc-2022-037",
+   "waec-csc-2022-041",
+   "waec-csc-2022-042",
+   "waec-csc-2022-043",
+   "waec-csc-2022-044",
+   "waec-csc-2022-045",
+   "waec-csc-2022-047",
+   "waec-csc-2022-048",
+   "waec-csc-2022-049",
+   "waec-csc-2022-050"
+  ],
+  "flagged": [
+   "waec-csc-2022-014",
+   "waec-csc-2022-038"
+  ],
+  "notes": [
+   "Q8: multiprogramming (poscholars) vs multitasking (Myschool, DeeepSolve) — the two terms are close textbook neighbours for 'running more than one program concurrently'; adopted B on the 2-1 vote and DeeepSolve's WASSCE-level reasoning. The dissent is recorded in the adoption report.",
+   "Q12: options A and C are identical ('Z=A+B') in both sources as printed; both are wrong distractors and the key (B, Z=A.B) is unique, so the question is not flagged.",
+   "Q14: options A and C are identical ('Z=A+B+C') in both sources as printed; the flag is for the figure contradicting the key, not the duplication.",
+   "Q23: the QBASIC program is carried in the stem (it is needed to answer the question); poscholars prints it as a block before the question, Myschool inline.",
+   "Q34: no figure — Myschool's diagram attachment for this question is byte-identical (md5 d7a4dcafb67edc23976b782b1309211e4) to its Q35 attachment and is the CorelDraw figure, which belongs to Q35.",
+   "Q38: poscholars' options B and C and Myschool's options A, B and D are all the same correct formula text; DeeepSolve's 'answer D' is meaningless among identical texts.",
+   "Q50: the 'Viruses, worm and Trojan horses are regarded as' stem on poscholars' 2022 Q50 is the 2023 Q50 stem pasted into the 2022 page; the 2022 Q50 is the ethical-practice question (Myschool Q50, options and key confirmed by poscholars' own Q50 options).",
+   "All solutions are original one-line justifications written from subject knowledge; poscholars carries no explanations and Myschool carries no solutions.",
+   "Arithmetic verified: Q9 10 MB = 10 x 1024 x 1024 x 8 bits; Q22 2*6 + 2/4*2*4^2 = 28; Q37 YEAR(NOW()) = 1960, +3 = 1963; Q44 127 hex + 50A hex = 631 hex (295 + 1290 = 1585); Q45 0.65 octal = 0.110101 binary."
+  ]
+ },
+ "questions": [
+  {
+   "correct": "B",
+   "id": "waec-csc-2022-001",
+   "number": 1,
+   "options": {
+    "A": "Nanosecond",
+    "B": "Microsecond",
+    "C": "Millisecond",
+    "D": "Picosecond"
+   },
+   "solution": "One-millionth is 10⁻⁶, the micro prefix; a nanosecond is 10⁻⁹.",
+   "stem": "One millionth of a second is also referred to as"
+  },
+  {
+   "correct": "A",
+   "id": "waec-csc-2022-002",
+   "number": 2,
+   "options": {
+    "A": "Continuous and discrete",
+    "B": "Local and foreign",
+    "C": "Nominal and ordinal",
+    "D": "Primary and secondary"
+   },
+   "solution": "Quantitative data is measured in numbers, so it is continuous or discrete; nominal and ordinal are qualitative.",
+   "stem": "Examples of quantitative data types are"
+  },
+  {
+   "correct": "B",
+   "id": "waec-csc-2022-003",
+   "note": "FIXED 2026-12-11: typos 'an figures' -> 'and figures' and 'informaion' -> 'information' (poscholars). Key (B) agreed by poscholars, Myschool and DeeepSolve.",
+   "number": 3,
+   "options": {
+    "A": "Data is meaningful while information is not meaningful",
+    "B": "Data are raw facts and figures while information is computed data",
+    "C": "Information is independent of data while data is dependent on information",
+    "D": "Information is the raw material while data is the end product of information"
+   },
+   "solution": "Data are raw, unprocessed facts; information is data that has been processed into a meaningful form.",
+   "stem": "One difference between data and information is that"
+  },
+  {
+   "correct": "D",
+   "id": "waec-csc-2022-004",
+   "note": "FIXED 2026-12-11: option D is 'Plane shape of a rectangle' (poscholars); Myschool reads 'plain shape'. Key (D) agreed by all three sources.",
+   "number": 4,
+   "options": {
+    "A": "Area of a circle",
+    "B": "Circumference of a circle",
+    "C": "Perimeter of a rectangle",
+    "D": "Plane shape of a rectangle"
+   },
+   "solution": "Area, circumference and perimeter are computed values (information); a plane shape is not a computed value.",
+   "stem": "The following options are examples of information except"
+  },
+  {
+   "correct": "D",
+   "id": "waec-csc-2022-005",
+   "note": "FIXED 2026-12-11: stem 'Modem computers' (Myschool) -> 'Modern computers' (poscholars). Key (D) agreed by all three sources.",
+   "number": 5,
+   "options": {
+    "A": "Less reliable",
+    "B": "Faster and larger",
+    "C": "Larger and stronger",
+    "D": "Faster and smaller"
+   },
+   "solution": "Modern computers are faster and smaller than earlier ones.",
+   "stem": "Modern computers compared to earlier computers are"
+  },
+  {
+   "correct": "B",
+   "id": "waec-csc-2022-006",
+   "number": 6,
+   "options": {
+    "A": "Desktop computer",
+    "B": "Laptop computer",
+    "C": "Mainframe computer",
+    "D": "Mini computer"
+   },
+   "solution": "A laptop runs on its rechargeable battery and is portable, so it suits a place without constant electricity.",
+   "stem": "What type of computer would be most suitable for a student who lives in a remote village without constant electricity"
+  },
+  {
+   "correct": "D",
+   "id": "waec-csc-2022-007",
+   "number": 7,
+   "options": {
+    "A": "Circuit switching",
+    "B": "Packet routing",
+    "C": "Packet switching",
+    "D": "Stored program"
+   },
+   "solution": "EDSAC was an early stored-program computer.",
+   "stem": "EDSAC was produced using a concept known as"
+  },
+  {
+   "correct": "B",
+   "id": "waec-csc-2022-008",
+   "note": "FIXED 2026-12-11: answer changed C -> B. Poscholars marks C (multiprogramming); Myschool marks B (multitasking) and DeeepSolve's worked answer is B ('the common WASSCE-level definition of running more than one program at the same time is multitasking'). Multiprogramming (several programs held in memory so the CPU always has work) is the close textbook neighbour and the dissent is recorded in the adoption report.",
+   "number": 8,
+   "options": {
+    "A": "Multithreading",
+    "B": "Multitasking",
+    "C": "Multiprogramming",
+    "D": "Multipurpose"
+   },
+   "solution": "Multitasking is the operating system running more than one program concurrently by switching between them.",
+   "stem": "The process of running more than one program concurrently is known as"
+  },
+  {
+   "correct": "D",
+   "id": "waec-csc-2022-009",
+   "note": "FIXED 2026-12-11: options and key taken from Myschool (key D) and DeeepSolve (D, worked). Poscholars' options are mangled ('2202^20220 bits / 2202^20220 bytes') and its key (B, '1024 bytes' — the 2023 Q9 answer) is wrong.",
+   "number": 9,
+   "options": {
+    "A": "10x 1024",
+    "B": "10x 1024 x8",
+    "C": "10 x 1024 x 1024",
+    "D": "10 x 1024 x 1024 x 8"
+   },
+   "solution": "10 MB = 10 × 1024 × 1024 bytes, and each byte is 8 bits, giving 10 × 1024 × 1024 × 8 binary digits.",
+   "stem": "How many binary digits are contained in 10MB of a memory stick?"
+  },
+  {
+   "correct": "C",
+   "id": "waec-csc-2022-010",
+   "note": "FIXED 2026-12-11: answer changed D -> C. Poscholars marks D (webcam); Myschool marks C (printer) and DeeepSolve's worked answer is C. Stem reconstructed from the two sources: poscholars prints 'to fill an online application' (no 'form', no 'except'), Myschool prints 'to online application form except?' (no 'fill'); the 'except' is required for the question to make sense.",
+   "number": 10,
+   "options": {
+    "A": "Keyboard",
+    "B": "Mouse",
+    "C": "Printer",
+    "D": "Webcam"
+   },
+   "solution": "Keyboard and mouse are needed to enter and submit the form, and a webcam may be used for verification; a printer is only needed afterwards for a printout.",
+   "stem": "A student would require the following devices to fill an online application form except"
+  },
+  {
+   "correct": "A",
+   "id": "waec-csc-2022-011",
+   "image": "/images/waec/computer-studies/2022/waec-2022-csc-obj-11.jpg",
+   "number": 11,
+   "options": {
+    "A": "AND gate",
+    "B": "NAND gate",
+    "C": "NOR gate",
+    "D": "OR gate"
+   },
+   "solution": "Figure 1 shows the D-shaped AND symbol with inputs A and B and output Z.",
+   "stem": "The logic gate in the figure above is called"
+  },
+  {
+   "correct": "B",
+   "id": "waec-csc-2022-012",
+   "image": "/images/waec/computer-studies/2022/waec-2022-csc-obj-11.jpg",
+   "note": "FIXED 2026-12-11: option D is 'Z=A.B.C' (Myschool); poscholars prints D as 'Z=A.B', duplicating the correct option B. Options A and C are identical ('Z=A+B') in both sources as printed; both are wrong distractors, so the key (B) is unique.",
+   "number": 12,
+   "options": {
+    "A": "Z=A+B",
+    "B": "Z=A.B",
+    "C": "Z=A+B",
+    "D": "Z=A.B.C"
+   },
+   "solution": "For the AND gate in Figure 1, the output is the AND of the inputs: Z = A.B.",
+   "stem": "The logic equation for the logic gate in the figure above is"
+  },
+  {
+   "correct": "B",
+   "id": "waec-csc-2022-013",
+   "image": "/images/waec/computer-studies/2022/waec-2022-csc-obj-13.jpg",
+   "note": "FIXED 2026-12-11: the figure is Myschool's Figure 2 block diagram (INPUT UNIT -> CPU -> X). Poscholars attaches the Q14 logic-circuit image to this question; that is the wrong figure for Q13.",
+   "number": 13,
+   "options": {
+    "A": "Auxiliary memory",
+    "B": "Output unit",
+    "C": "Secondary memory",
+    "D": "Storage unit"
+   },
+   "solution": "In Figure 2 the CPU feeds the box labelled X, which is the output unit.",
+   "stem": "The part labelled X in the figure above is called"
+  },
+  {
+   "correct": "B",
+   "flag": "FIGURE_CONTRADICTS_KEY: Figure 3 shows (A AND B) and (NOT C) feeding a NAND gate (D-shaped gate with a clear output bubble, confirmed on a 3x zoom of the poscholars render and on Myschool's Figure 3), so the circuit gives Z = NOT((A.B) AND (NOT C)), which is none of the four options. The closest option B (Z=A.B+C) ignores both the NOT on C and the output inversion. Both sources mark B; kept as the key. Options A and C are identical ('Z=A+B+C') in both sources as printed. Excluded from the served set.",
+   "id": "waec-csc-2022-014",
+   "image": "/images/waec/computer-studies/2022/waec-2022-csc-obj-14.jpg",
+   "note": "FLAGGED 2026-12-11: see flag. Myschool also flags this question in its cross-check file (for the identical A/C options).",
+   "number": 14,
+   "options": {
+    "A": "Z=A+B+C",
+    "B": "Z=A.B+C",
+    "C": "Z=A+B+C",
+    "D": "Z=A.B.C"
+   },
+   "solution": "As printed, the circuit gives Z = NOT((A.B) AND (NOT C)), which is not among the options; B is the key both sources carry but it is not derivable from the figure.",
+   "stem": "The logic equation for the logic circuit in the figure above is"
+  },
+  {
+   "correct": "A",
+   "id": "waec-csc-2022-015",
+   "number": 15,
+   "options": {
+    "A": "Firmware",
+    "B": "Liveware",
+    "C": "Software",
+    "D": "Utility"
+   },
+   "solution": "A program permanently stored in ROM hardware is firmware.",
+   "stem": "The program that is loaded into a special area on a microprocessor or ROM on a one-time basis and becomes part of the hardware is called"
+  },
+  {
+   "correct": "B",
+   "id": "waec-csc-2022-016",
+   "note": "FIXED 2026-12-11: option C is 'MS Access' (poscholars); Myschool reads 'Ms software'. Key (B) agreed by all three sources.",
+   "number": 16,
+   "options": {
+    "A": "CorelDraw",
+    "B": "Payroll system",
+    "C": "MS Access",
+    "D": "MS Word"
+   },
+   "solution": "CorelDraw, MS Access and MS Word are general-purpose packages; a payroll system is written for one specific task.",
+   "stem": "The following programs are general purpose application software except"
+  },
+  {
+   "correct": "D",
+   "id": "waec-csc-2022-017",
+   "note": "FIXED 2026-12-11: option D typo 'ene-users' (poscholars) -> 'end users' (Myschool). Key (D) agreed by all three sources.",
+   "number": 17,
+   "options": {
+    "A": "Both available off the shelf",
+    "B": "Highly standardised",
+    "C": "Both written by computer users",
+    "D": "Meant to be used by computer end users"
+   },
+   "solution": "Both bespoke software and application packages are written to be used by computer end users.",
+   "stem": "One similarity between bespoke software and application packages is that they are"
+  },
+  {
+   "correct": "D",
+   "id": "waec-csc-2022-018",
+   "note": "FIXED 2026-12-11: option wording from Myschool, corroborated by DeeepSolve ('power supply allocation' / 'file corruption and deletion' / 'flowcharting'); poscholars reads 'Power supply' / 'File corruption' / 'Hardware'. Key (D) agreed by all three sources.",
+   "number": 18,
+   "options": {
+    "A": "Power supply allocation",
+    "B": "File corruption and deletion",
+    "C": "Flowcharting",
+    "D": "Resource allocation"
+   },
+   "solution": "The operating system allocates and manages system resources such as memory and the CPU.",
+   "stem": "One function of operating system is"
+  },
+  {
+   "correct": "B",
+   "id": "waec-csc-2022-019",
+   "number": 19,
+   "options": {
+    "A": "Debugging",
+    "B": "Desk checking",
+    "C": "Flowcharting",
+    "D": "Pseudo-coding"
+   },
+   "solution": "Desk checking is testing an algorithm's logic by hand before running it.",
+   "stem": "The process of testing the logic of algorithm to ensure they give correct result is known as"
+  },
+  {
+   "correct": "C",
+   "id": "waec-csc-2022-020",
+   "number": 20,
+   "options": {
+    "A": "Flowcharts must have a logical start and finish",
+    "B": "It should follow a direction of left to right or top to bottom",
+    "C": "It should follow a direction of right to left or bottom to top",
+    "D": "It should be clear, neat and easy to follow"
+   },
+   "solution": "Flowcharts run left to right or top to bottom, not right to left or bottom to top.",
+   "stem": "The following instructions are guidelines for drawing flowcharts except that"
+  },
+  {
+   "correct": "C",
+   "id": "waec-csc-2022-021",
+   "number": 21,
+   "options": {
+    "A": "Ability to troubleshoot",
+    "B": "Interest in learning new skills",
+    "C": "Motivational skills",
+    "D": "Proficiency in programming languages"
+   },
+   "solution": "Troubleshooting, learning new skills and programming proficiency are system-analyst skills; motivational skills are not.",
+   "stem": "Key skills of a system analyst include the following except"
+  },
+  {
+   "correct": "C",
+   "id": "waec-csc-2022-022",
+   "number": 22,
+   "options": {
+    "A": "21",
+    "B": "27",
+    "C": "28",
+    "D": "29"
+   },
+   "solution": "4^2 = 16; 2 × 6 = 12 and (2/4) × 2 × 16 = 16; 12 + 16 = 28.",
+   "stem": "The result of the expression 2 * 6 + 2/4 * 2 * 4^2 is"
+  },
+  {
+   "correct": "D",
+   "id": "waec-csc-2022-023",
+   "note": "FIXED 2026-12-11: option C is 'Labels' (poscholars); Myschool prints C as 'bullet numbering', duplicating option A. The program is carried in the stem (poscholars prints it as a block before the question; Myschool prints it inline). Key (D) agreed by all three sources.",
+   "number": 23,
+   "options": {
+    "A": "Bullet numbering",
+    "B": "Codes",
+    "C": "Labels",
+    "D": "Line numbers"
+   },
+   "solution": "In QBASIC the numbers at the start of each line are line numbers.",
+   "stem": "Use the QBASIC program below to answer the question: 10 REM Program to calculate product of numbers; 20 CLS; 30 INPUT A; 40 INPUT B; 50 LET PRODUCT = A*B; 60 PRINT PRODUCT; 70 END. The numbers 10, 20, 30, 40, 50, 60 and 70 as stated in the program indicate"
+  },
+  {
+   "correct": "C",
+   "id": "waec-csc-2022-024",
+   "number": 24,
+   "options": {
+    "A": "The variables X and Y both receive the value 3",
+    "B": "The variable X receives the value 3",
+    "C": "The variable X receives the value of Y less 3",
+    "D": "An error message has occurred due to type mismatch"
+   },
+   "solution": "LET X = Y - 3 assigns the value of Y minus 3 to X.",
+   "stem": "The QBASIC statement LET X = Y - 3 means"
+  },
+  {
+   "correct": "C",
+   "id": "waec-csc-2022-025",
+   "image": "/images/waec/computer-studies/2022/waec-2022-csc-obj-25.jpg",
+   "number": 25,
+   "options": {
+    "A": "Intermediate code",
+    "B": "Binary code",
+    "C": "Object code",
+    "D": "Pseudocode"
+   },
+   "solution": "The figure shows Source code -> Compiler -> Y, so Y is the compiler's output: object code.",
+   "stem": "The part labelled Y in the compiler interface in the figure above represents"
+  },
+  {
+   "correct": "C",
+   "id": "waec-csc-2022-026",
+   "note": "FIXED 2026-12-11: answer changed D -> C. Poscholars marks D (virtual reality); Myschool marks C (cyberspace) and DeeepSolve's worked answer is C.",
+   "number": 26,
+   "options": {
+    "A": "Microsoft Visio",
+    "B": "Social engineering",
+    "C": "Cyberspace",
+    "D": "Virtual reality"
+   },
+   "solution": "Cyberspace is the virtual online environment where people keep in contact through social media, email and messaging; virtual reality is a simulated 3D environment.",
+   "stem": "The virtual communication platform where many people keep in contact with family and friends is known as"
+  },
+  {
+   "correct": "D",
+   "id": "waec-csc-2022-027",
+   "note": "FIXED 2026-12-11: option A is 'HTTP' (Myschool, corroborated by DeeepSolve); poscholars reads 'HTTPS'. Key (D) agreed by all three sources.",
+   "number": 27,
+   "options": {
+    "A": "HTTP",
+    "B": "DHCP",
+    "C": "IP",
+    "D": "SMTP"
+   },
+   "solution": "SMTP (Simple Mail Transfer Protocol) sends email; HTTP transfers web pages.",
+   "stem": "The protocol used for email transmission is known as"
+  },
+  {
+   "correct": "B",
+   "id": "waec-csc-2022-028",
+   "image": "/images/waec/computer-studies/2022/waec-2022-csc-obj-28.jpg",
+   "note": "FIXED 2026-12-11: stem typo 'moderm' (poscholars) -> 'modem'. Key (B) agreed by all three sources.",
+   "number": 28,
+   "options": {
+    "A": "Analogue",
+    "B": "Digital",
+    "C": "Electrons",
+    "D": "Protons"
+   },
+   "solution": "The signal leaving computer A is a square wave (digital); the modem converts it to the analogue sine wave on the line.",
+   "stem": "The signals from computer A to modem X in the figure above are"
+  },
+  {
+   "correct": "D",
+   "id": "waec-csc-2022-029",
+   "image": "/images/waec/computer-studies/2022/waec-2022-csc-obj-29.jpg",
+   "number": 29,
+   "options": {
+    "A": "Local Area Network",
+    "B": "Metropolitan Area Network",
+    "C": "Personal Area Network",
+    "D": "Wide Area Network"
+   },
+   "solution": "The figure joins LANs in London, Lagos, Banjul and Accra through the Internet — a network spanning countries, i.e. a WAN.",
+   "stem": "What type of network is represented in the figure above"
+  },
+  {
+   "correct": "A",
+   "id": "waec-csc-2022-030",
+   "note": "FIXED 2026-12-11: answer changed C -> A. Poscholars marks C ('//www.waec.'), which is not a domain name; Myschool marks A and DeeepSolve's worked answer is A.",
+   "number": 30,
+   "options": {
+    "A": "waec.org.ng",
+    "B": "https://www.",
+    "C": "//www.waec.",
+    "D": "org.ng"
+   },
+   "solution": "In https://www.waec.org.ng the domain name is waec.org.ng; https://www. is the protocol and subdomain prefix.",
+   "stem": "In the URL https://www.waec.org.ng, the domain name is"
+  },
+  {
+   "correct": "B",
+   "id": "waec-csc-2022-031",
+   "image": "/images/waec/computer-studies/2022/waec-2022-csc-obj-31.jpg",
+   "number": 31,
+   "options": {
+    "A": "Broadcast",
+    "B": "Full duplex",
+    "C": "Half duplex",
+    "D": "Simplex"
+   },
+   "solution": "In the figure, Q shows two simultaneous arrows in opposite directions, so transmission runs both ways at once: full duplex. (P is one-way, simplex; R is the double-headed arrow, half duplex.)",
+   "stem": "The type of transmission in the part labelled Q in the figure above is called"
+  },
+  {
+   "correct": "C",
+   "id": "waec-csc-2022-032",
+   "number": 32,
+   "options": {
+    "A": "75",
+    "B": "120",
+    "C": "255",
+    "D": "265"
+   },
+   "solution": "An MS Access Text (Short Text) field holds at most 255 characters.",
+   "stem": "The maximum length of a text field in MS Access is"
+  },
+  {
+   "correct": "A",
+   "id": "waec-csc-2022-033",
+   "image": "/images/waec/computer-studies/2022/waec-2022-csc-obj-33.jpg",
+   "number": 33,
+   "options": {
+    "A": "3",
+    "B": "4",
+    "C": "5",
+    "D": "12"
+   },
+   "solution": "The figure shows three tables — Customers, Orders and Products — so there are 3 entries.",
+   "stem": "The number of entries in the figure above is"
+  },
+  {
+   "correct": "B",
+   "id": "waec-csc-2022-034",
+   "note": "FIXED 2026-12-11: answer changed C -> B. Poscholars marks C (F12); Myschool marks B (Ctrl + F12) and DeeepSolve's worked answer is B with the full F12 table (F12 = Save As, Shift + F12 = Save, Ctrl + F12 = Open). Myschool attaches the CorelDraw figure to this question, but that file is byte-identical to its Q35 figure and belongs to Q35; this question has no figure.",
+   "number": 34,
+   "options": {
+    "A": "Alt + F12",
+    "B": "Ctrl + F12",
+    "C": "F12",
+    "D": "Shift + F12"
+   },
+   "solution": "Ctrl + F12 opens the Open dialog box in Word; F12 opens Save As and Shift + F12 saves.",
+   "stem": "The shortcut key for the Open dialog box in MS Word is"
+  },
+  {
+   "correct": "C",
+   "id": "waec-csc-2022-035",
+   "image": "/images/waec/computer-studies/2022/waec-2022-csc-obj-35.jpg",
+   "note": "FIXED 2026-12-11: answer changed B -> C. Poscholars marks B (zoom in); Myschool marks C (zoom out), and the downloaded figure decides it: II is the magnifier with a minus sign.",
+   "number": 35,
+   "options": {
+    "A": "Pan",
+    "B": "Zoom in",
+    "C": "Zoom out",
+    "D": "Zoom to fit"
+   },
+   "solution": "In the figure, II is the magnifying glass with a minus sign: zoom out. (I is zoom in, IV is pan.)",
+   "stem": "The part of the Corel Draw window labelled II in the figure above is called"
+  },
+  {
+   "correct": "C",
+   "id": "waec-csc-2022-036",
+   "note": "FIXED 2026-12-11: answer changed to C. Poscholars marks B (Shift + F5) and Myschool marks A (F5), but both run a slide show (F5 from the start, Shift + F5 from the current slide); DeeepSolve's worked answer is C ('choosing the Slide Show tab only displays the ribbon options').",
+   "number": 36,
+   "options": {
+    "A": "Pressing F5",
+    "B": "Pressing Shift + F5",
+    "C": "Choosing the slide show tab",
+    "D": "Clicking the slide show icon on the taskbar"
+   },
+   "solution": "F5 starts the show from the beginning, Shift + F5 from the current slide, and the slide show icon starts it; choosing the Slide Show tab only opens the ribbon tab.",
+   "stem": "Which of the following operations will not run a slide show in MS PowerPoint"
+  },
+  {
+   "correct": "D",
+   "id": "waec-csc-2022-037",
+   "note": "FIXED 2026-12-11: answer changed B -> D. Myschool marks B ('14 aug,1963'); poscholars marks D and DeeepSolve's worked solution is D (YEAR() strips the day and month). Stem cleaned from Myschool's garbled '=year[now[][ + 3' to poscholars' '= Year(now())+3'.",
+   "number": 37,
+   "options": {
+    "A": "17 August, 1960 03.00",
+    "B": "14 August, 1963",
+    "C": "11 August, 1963",
+    "D": "1963"
+   },
+   "solution": "YEAR(NOW()) returns the year 1960 as a number; adding 3 gives the number 1963, not a date.",
+   "stem": "What will be the result of writing the formula = Year(now())+3 in a worksheet of a spreadsheet, if the current calendar date is 14 August, 1960?"
+  },
+  {
+   "correct": "A",
+   "flag": "MULTIPLE_CORRECT_OPTIONS: options A, B and C are all the same correct formula (A^2 + B^(1/2)) / 100 with different parenthesisation, so the question has three correct options as printed. Myschool's copy has the same defect (its A, B and D are the identical formula text, key A). DeeepSolve's 'answer D' is meaningless among identical texts. Excluded from the served set.",
+   "id": "waec-csc-2022-038",
+   "note": "FLAGGED 2026-12-11: see flag. Myschool also flags this question in its cross-check file (identical option texts).",
+   "number": 38,
+   "options": {
+    "A": "((A1^2) + (B1^(1/2)))/100",
+    "B": "((A1^2 + (B1^(1/2))))/100",
+    "C": "((A1^2 + (B1^(1/2))))/100",
+    "D": "((A1^2 + B1^1/2))/100"
+   },
+   "solution": "The correct formula is ((A1^2) + (B1^(1/2)))/100, but options A, B and C in the adopted set all express it, so there is no single key.",
+   "stem": "If A is in cell A1 and B is in cell B1 of a worksheet in a spreadsheet application, write a formula to calculate X = (A^2 + B^(1/2))/100"
+  },
+  {
+   "correct": "C",
+   "id": "waec-csc-2022-039",
+   "number": 39,
+   "options": {
+    "A": "Diagram",
+    "B": "Graphic",
+    "C": "Icon",
+    "D": "Image"
+   },
+   "solution": "A small picture standing for an object or application is an icon.",
+   "stem": "The pictorial representation of an object or application in the computer is called"
+  },
+  {
+   "correct": "C",
+   "id": "waec-csc-2022-040",
+   "number": 40,
+   "options": {
+    "A": "Memory unit",
+    "B": "Processor",
+    "C": "Recycle bin",
+    "D": "Task manager"
+   },
+   "solution": "Deleted items go to the Recycle Bin until it is emptied.",
+   "stem": "Deleted items in the computer are temporarily stored in the"
+  },
+  {
+   "correct": "A",
+   "id": "waec-csc-2022-041",
+   "note": "FIXED 2026-12-11: option D is 'Save all active files' (poscholars); Myschool's option D is the leaked stem of the next question ('Select two stages of booting from the following list'). Key (A) agreed by all three sources.",
+   "number": 41,
+   "options": {
+    "A": "Close active programmes",
+    "B": "Open a file",
+    "C": "Restart the computer",
+    "D": "Save all active files"
+   },
+   "solution": "ALT + F4 closes the active window or program.",
+   "stem": "The keyboard key combination ALT + F4 in Microsoft Windows will"
+  },
+  {
+   "correct": "A",
+   "id": "waec-csc-2022-042",
+   "note": "FIXED 2026-12-11: the list is I–IV only (poscholars); Myschool adds a leaked fifth item, 'iv. Save all active files', which is Q41's option D. Key (A) agreed by all three sources.",
+   "number": 42,
+   "options": {
+    "A": "I and II only",
+    "B": "I and III only",
+    "C": "II and IV only",
+    "D": "III and IV only"
+   },
+   "solution": "Booting is the power-on self test followed by loading the operating system; loading emails and starting in safe mode are not booting stages.",
+   "stem": "Select two stages of booting from the following list: I. Power on self Test, II. Loading of Operating System, III. Loading of e-mails, IV. Start in safe mode"
+  },
+  {
+   "correct": "A",
+   "id": "waec-csc-2022-043",
+   "note": "FIXED 2026-12-11: poscholars' key line for this question is garbled (it prints '(a) Ctrl + Z', a paste from another question); the key A (hexadecimal) is Myschool's and DeeepSolve's and is the only defensible answer.",
+   "number": 43,
+   "options": {
+    "A": "Hexadecimal",
+    "B": "Decimal",
+    "C": "Duodecimal",
+    "D": "Octal"
+   },
+   "solution": "Base 16 is hexadecimal.",
+   "stem": "In number system, base 16 is called"
+  },
+  {
+   "correct": "C",
+   "id": "waec-csc-2022-044",
+   "note": "FIXED 2026-12-11: answer changed D -> C. Poscholars marks D (632₁₆); Myschool marks C and DeeepSolve's worked addition is C (631₁₆, verified in decimal: 1585).",
+   "number": 44,
+   "options": {
+    "A": "629₁₆",
+    "B": "630₁₆",
+    "C": "631₁₆",
+    "D": "632₁₆"
+   },
+   "solution": "127₁₆ = 295 and 50A₁₆ = 1290; 295 + 1290 = 1585 = 631₁₆.",
+   "stem": "Add 127₁₆ to 50A₁₆"
+  },
+  {
+   "correct": "B",
+   "id": "waec-csc-2022-045",
+   "note": "FIXED 2026-12-11: option D is '101110' (poscholars); Myschool prints D as '101101', duplicating option C. Key (B) agreed by all three sources. Myschool also flags this question in its cross-check file (identical option texts).",
+   "number": 45,
+   "options": {
+    "A": "0.110011",
+    "B": "0.110101",
+    "C": "101101",
+    "D": "101110"
+   },
+   "solution": "In octal-to-binary, 6 = 110 and 5 = 101, so 0.65₈ = 0.110101₂.",
+   "stem": "The octal fraction 0.65 converts to binary as"
+  },
+  {
+   "correct": "B",
+   "id": "waec-csc-2022-046",
+   "number": 46,
+   "options": {
+    "A": "Sorted using index",
+    "B": "Sorted in a particular order",
+    "C": "Stored as they come",
+    "D": "Stored in any storage media"
+   },
+   "solution": "In a sequential file, records follow one after another in a particular order.",
+   "stem": "Sequential files are"
+  },
+  {
+   "correct": "A",
+   "id": "waec-csc-2022-047",
+   "image": "/images/waec/computer-studies/2022/waec-2022-csc-obj-47.jpg",
+   "note": "FIXED 2026-12-11: answer changed B -> A. Myschool marks B (indexed access); poscholars marks A (hashed access), and the downloaded figure decides it: a single row of slots in scrambled order with direct jump arrows and no separate index table is the hashed-access illustration, not an indexed one.",
+   "number": 47,
+   "options": {
+    "A": "Hashed access",
+    "B": "Indexed access",
+    "C": "Random access",
+    "D": "Sequential access"
+   },
+   "solution": "Figure 10 shows records held in scrambled slot order (1, 3, 7, 2, 8, 6, 4, 5) with arrows jumping directly between slots and no index table: records are reached by a computed hash address, i.e. hashed access.",
+   "stem": "The file access method illustrated in the figure above is called"
+  },
+  {
+   "correct": "C",
+   "id": "waec-csc-2022-048",
+   "note": "FIXED 2026-12-11: answer changed A -> C. Poscholars marks A ('sorted using a key'); Myschool marks C ('stored as they come') and DeeepSolve's worked answer is C.",
+   "number": 48,
+   "options": {
+    "A": "Sorted using a key",
+    "B": "Sorted in a particular order",
+    "C": "Stored as they come",
+    "D": "Stored in any storage media"
+   },
+   "solution": "In a serial file, records are stored in the order they arrive — as they come.",
+   "stem": "Serial files are"
+  },
+  {
+   "correct": "D",
+   "id": "waec-csc-2022-049",
+   "note": "FIXED 2026-12-11: answer changed A -> D. Myschool marks A (felonious); poscholars marks D (unethical) and DeeepSolve's worked answer is D. Stem typo 'electronical' (poscholars) -> 'electronic'.",
+   "number": 49,
+   "options": {
+    "A": "Felonious",
+    "B": "Ethical",
+    "C": "Treasonable",
+    "D": "Unethical"
+   },
+   "solution": "Copying copyrighted content without permission is piracy, treated in computer ethics as unethical conduct.",
+   "stem": "Duplicating copyrighted electronic or digital content without the author's approval is considered"
+  },
+  {
+   "correct": "A",
+   "id": "waec-csc-2022-050",
+   "note": "FIXED 2026-12-11: stem and options from Myschool. Poscholars carries this question's options and key (A) but with the wrong stem pasted over it — 'Viruses, worm and Trojan horses are regarded as', which is the 2023 Q50 stem (already adopted as 2023 Q50 with software-type options), not a 2022 question.",
+   "number": 50,
+   "options": {
+    "A": "Shutdown properly",
+    "B": "Hack into other people's computer",
+    "C": "Intrude into people's privacy",
+    "D": "Copy software without the license"
+   },
+   "solution": "Good computer ethics include shutting down properly; hacking, intruding and unlicensed copying are unethical.",
+   "stem": "Ethical practice requires a computer user to"
+  }
+ ],
+ "source": "poscholars.com/2022-wassce(waec)-pdf-past-questions-and-answers-for-computer-studies/ (questions 1-50) — collected free with no account, verified and fixed 2026-12-11; cross-checked stem-by-stem against the Myschool cross-check copy (51 questions) and DeeepSolve's 2022 set (51 questions, AI-worked answers)",
+ "subject": "Computer Studies",
+ "subjectSlug": "computer-studies",
+ "totalQuestions": 50,
+ "type": "objective",
+ "year": 2022
+}

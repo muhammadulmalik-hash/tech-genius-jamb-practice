@@ -1,0 +1,648 @@
+{
+ "collected": "2026-12-11",
+ "collectedBy": "poscholars.com (no account, free); cross-checked against Myschool and ulearngo.com",
+ "collectedSoFar": 40,
+ "diet": "single-paper-per-year (one paper per year; May/June and GCE not split)",
+ "note": "WAEC Data Processing Paper 1 (Objective) is a 40-question paper, not 50: the WAEC syllabus examination scheme says Paper 1 is forty multiple-choice objective questions for 1 hour and 40 marks; poscholars lists 40 of 40 and Myschool lists 40 objective questions for this paper. No questions were invented. ORDER: the adopted order is poscholars'; the Myschool cross-check copy holds the same 40 stems but in a scrambled order (as in 2023), and the paper's own figure cross-references prove the adopted order is the real paper order — the poscholars paper scan labels the database tables 'Tables 3' (so the Excel worksheet is Table 1 and the database tables are Tables 2 and 3, as the adopted stems say), while the Myschool redraw calls them Tables 1 and 2, which would duplicate the Excel table's number. Keys: 17 of 40 are unanimous across the two stem-carrying sources (allowing for option-order differences). Of the 23 disputed keys, 21 follow Myschool, corroborated by subject knowledge and, where one exists, the figure; one (Q37) follows poscholars but is flagged ANSWER_DISPUTED because Myschool marks the other option and no third source settles it; the remaining one, Q26, follows neither source and was decided on the CorelDraw figure (III is the Zoom tool, so 'Change the viewing windows'). Poscholars' keys are wrong on 21 of 40 — its key letters frequently match neither its own option order nor the subject (e.g. Q1 Tim Berners Lee for the stored-program concept, Q3 Knowledge base for information, Q5 Micro computers for weather forecasting, Q22 Table for the query tool, Q30 eating while typing as a safety measure). Poscholars' keys disagree with the adopted keys on 22 of 40 (21 decided against poscholars on the evidence, plus Q26 decided on the figure and the flagged Q37). No qandahelp or 9japastquestions paper exists for Data Processing 2022 (both listings verified: qandahelp carries 2023–2025 only, 9japastquestions 2023–2025 only), so poscholars is the primary source and Myschool the cross-check; ulearngo lists the same 40 stems in reverse Myschool order. No second sitting detected: poscholars and Myschool carry the same 40 stems; the 2024 foreign-set trap does not apply (9japastquestions has no 2022 Data Processing paper at all). Figures verified by viewing the scans: browser interface (Q15/Q16 — IV search box, III address bar), Word window (Q19 — I minimize), Excel worksheet (Q20 — ENEH GRACE row 4; the scan's mark values are faint/illegible and Myschool's inline table carries them, but the answer depends only on the row/columns), CorelDraw toolbar (Q26 — III magnifying glass), Access tables (Q35/Q36 — Table 3 repeats Table 2 plus a Quantity column). Adopted into the WAEC bank 2026-12-11 after verification.",
+ "optionsObserved": 4,
+ "paper": "WAEC Data Processing 2022 Objective",
+ "purpose": "bank",
+ "qualityFlags": {
+  "diagramsNotDownloaded": [],
+  "diagramsSaved": [
+   "waec-2022-dpr-obj-15.png",
+   "waec-2022-dpr-obj-16.png",
+   "waec-2022-dpr-obj-19.png",
+   "waec-2022-dpr-obj-20.jpg",
+   "waec-2022-dpr-obj-26.jpg",
+   "waec-2022-dpr-obj-35.jpg",
+   "waec-2022-dpr-obj-36.jpg"
+  ],
+  "duplicates": [],
+  "excludedNonObjective": "Theory questions not collected - objective paper only; Myschool lists 6 theory/practical items (Myschool Q361-Q366) under 'waec 2022' which were excluded.",
+  "fixed": [
+   "waec-dpr-2022-001",
+   "waec-dpr-2022-003",
+   "waec-dpr-2022-005",
+   "waec-dpr-2022-006",
+   "waec-dpr-2022-007",
+   "waec-dpr-2022-008",
+   "waec-dpr-2022-009",
+   "waec-dpr-2022-013",
+   "waec-dpr-2022-014",
+   "waec-dpr-2022-015",
+   "waec-dpr-2022-016",
+   "waec-dpr-2022-018",
+   "waec-dpr-2022-019",
+   "waec-dpr-2022-020",
+   "waec-dpr-2022-022",
+   "waec-dpr-2022-023",
+   "waec-dpr-2022-025",
+   "waec-dpr-2022-026",
+   "waec-dpr-2022-027",
+   "waec-dpr-2022-030",
+   "waec-dpr-2022-034",
+   "waec-dpr-2022-036",
+   "waec-dpr-2022-037",
+   "waec-dpr-2022-038",
+   "waec-dpr-2022-039",
+   "waec-dpr-2022-040"
+  ],
+  "flagged": [
+   "waec-dpr-2022-037"
+  ],
+  "notes": [
+   "Q26: both sources key it wrong (Myschool C 'Search for objects', poscholars B 'Select and transform object'); decided on the figure — III is the magnifying-glass Zoom tool, which changes the viewing window, so key D.",
+   "Q36: Myschool C (Redundancy) adopted against poscholars B (Replication) — Table 3 repeats Table 2's data with an extra Quantity column, so the data is redundant; replication would be an exact copy.",
+   "Q34: Myschool C (Propagation phase) adopted against poscholars B (Execution phase) — a virus replicates during the propagation phase of its life cycle; execution runs its payload.",
+   "Q39: Myschool D (Protect files) adopted against poscholars A (Archive files) — backups protect files against loss; archiving is long-term storage of files no longer in active use.",
+   "Q20: key is C (=AVERAGE(B4:F4)) in the adopted (poscholars) option order; poscholars keys D (=AVERAGE(A4:F4)), which averages the name cell. The figure's mark values are faint in the scan; Myschool's inline table carries them (ANENE/ENEH GRACE row 4: 75 65 65 75 60) but the answer depends only on the row/columns. The figure spells the name ENEH GRACE (Myschool's inline table spells it ENEM GRACE).",
+   "Q23: poscholars option A 'I, II, IV and II' repeats II and is garbled; fixed to 'I, III, IV and II' per Myschool. Key D (III, II, IV and I) in the adopted option order.",
+   "Q18: option D 'exam.rft' is printed in both sources — the paper's own spelling (for .rtf). Key B (exam.docx), which Office 1997-2003 cannot open without a compatibility pack.",
+   "Q2: COBOL/FORTRAN keyed C (Third generation) — both sources agree, and the textbook generation scheme taught for WAEC assigns high-level languages to the third generation.",
+   "Table numbering: the Excel worksheet is Table 1 (Myschool's stem wording) and the database tables are Tables 2 and 3 (poscholars' stems and its paper scan, which labels the lower table 'Tables 3'). Myschool's Q17/Q18 stems ('Tables 1 and 2') and its redrawn figure contradict the paper scan and were not adopted.",
+   "Q37: key D (Frequency of update) follows poscholars against Myschool C (File medium), but is FLAGGED ANSWER_DISPUTED and excluded from the served set — the two sources split, no third free source carries the question, and the textbook factor list does not settle it decisively (the standard factors are access method, file activity and storage medium; frequency of update is not among them, but the alternative cannot be ruled out from the evidence available).",
+   "Unanimity: 17 of 40 keys are unanimous across poscholars and Myschool (allowing for option-order differences); the 23 disputed keys are Q1, Q3, Q5, Q6, Q7, Q8, Q9, Q13, Q14, Q16, Q18, Q20, Q22, Q23, Q25, Q26, Q27, Q30, Q34, Q36, Q37, Q39 and Q40 (see note).",
+   "No second sitting detected: poscholars and Myschool carry the same 40 stems; no GCE/second-set merge. The 2024 foreign-set trap does not apply to 2022.",
+   "Figures: Q15/Q16 and Q19 use the Myschool scans (cleaner); Q20/Q26/Q35/Q36 use the poscholars paper scans. Paired questions share one figure file each (identical bytes under two names, as in 2023)."
+  ],
+  "solutionsRewritten": [
+   "waec-dpr-2022-001",
+   "waec-dpr-2022-002",
+   "waec-dpr-2022-003",
+   "waec-dpr-2022-004",
+   "waec-dpr-2022-005",
+   "waec-dpr-2022-006",
+   "waec-dpr-2022-007",
+   "waec-dpr-2022-008",
+   "waec-dpr-2022-009",
+   "waec-dpr-2022-010",
+   "waec-dpr-2022-011",
+   "waec-dpr-2022-012",
+   "waec-dpr-2022-013",
+   "waec-dpr-2022-014",
+   "waec-dpr-2022-015",
+   "waec-dpr-2022-016",
+   "waec-dpr-2022-017",
+   "waec-dpr-2022-018",
+   "waec-dpr-2022-019",
+   "waec-dpr-2022-020",
+   "waec-dpr-2022-021",
+   "waec-dpr-2022-022",
+   "waec-dpr-2022-023",
+   "waec-dpr-2022-024",
+   "waec-dpr-2022-025",
+   "waec-dpr-2022-026",
+   "waec-dpr-2022-027",
+   "waec-dpr-2022-028",
+   "waec-dpr-2022-029",
+   "waec-dpr-2022-030",
+   "waec-dpr-2022-031",
+   "waec-dpr-2022-032",
+   "waec-dpr-2022-033",
+   "waec-dpr-2022-034",
+   "waec-dpr-2022-035",
+   "waec-dpr-2022-036",
+   "waec-dpr-2022-037",
+   "waec-dpr-2022-038",
+   "waec-dpr-2022-039",
+   "waec-dpr-2022-040"
+  ]
+ },
+ "questions": [
+  {
+   "correct": "C",
+   "id": "waec-dpr-2022-001",
+   "number": 1,
+   "options": {
+    "A": "Ada Augusta Lovelace",
+    "B": "Charles Babbage",
+    "C": "John Von Neumann",
+    "D": "Tim Berners Lee"
+   },
+   "solution": "The stored-program concept — programs held in the computer's memory — was introduced by John von Neumann (the von Neumann architecture).",
+   "stem": "The concept of stored program for electronic devices was introduced by"
+  },
+  {
+   "correct": "C",
+   "id": "waec-dpr-2022-002",
+   "number": 2,
+   "options": {
+    "A": "First generation computers",
+    "B": "Second generation computers",
+    "C": "Third generation computers",
+    "D": "Fourth generation computers"
+   },
+   "solution": "In the generation scheme taught for WAEC, high-level languages belong to the third generation: machine language first, assembly language second, high-level languages third.",
+   "stem": "High level programming languages such as COBOL and FORTRAN were first used in the"
+  },
+  {
+   "correct": "C",
+   "id": "waec-dpr-2022-003",
+   "number": 3,
+   "options": {
+    "A": "Data",
+    "B": "Database",
+    "C": "Information",
+    "D": "Knowledge base"
+   },
+   "solution": "Information is processed data — meaningful facts expressed in words and numbers. Data are raw facts, a database is a collection of related data, and a knowledge base stores expert knowledge.",
+   "stem": "Any meaningful fact and knowledge item that can be expressed in words and numbers is called"
+  },
+  {
+   "correct": "A",
+   "id": "waec-dpr-2022-004",
+   "number": 4,
+   "options": {
+    "A": "Organization",
+    "B": "Interpretation",
+    "C": "Collation",
+    "D": "Analysis"
+   },
+   "solution": "Data manipulation (sorting, classifying, calculating) takes place at the organization/processing stage; interpretation draws conclusions from the processed data.",
+   "stem": "At what stage in data processing does data manipulation take place?"
+  },
+  {
+   "correct": "D",
+   "id": "waec-dpr-2022-005",
+   "number": 5,
+   "options": {
+    "A": "General purpose computers",
+    "B": "Microcomputers",
+    "C": "Special purpose computers",
+    "D": "Super computers"
+   },
+   "solution": "Weather forecasting needs massive high-speed computation, which is the work of supercomputers.",
+   "stem": "The category of computers used for weather forecasting is known as"
+  },
+  {
+   "correct": "D",
+   "id": "waec-dpr-2022-006",
+   "number": 6,
+   "options": {
+    "A": "Automated Teller Machine",
+    "B": "Electronic Fund Transfer",
+    "C": "Magnetic Ink Character Recognition",
+    "D": "Optical Mark Reader"
+   },
+   "solution": "The Optical Mark Reader reads marked examination answer sheets; ATM and Electronic Fund Transfer are banking applications and Magnetic Ink Character Recognition is cheque processing.",
+   "stem": "One application of ICT in education is"
+  },
+  {
+   "correct": "D",
+   "id": "waec-dpr-2022-007",
+   "number": 7,
+   "options": {
+    "A": "Blogging",
+    "B": "Broadcasting",
+    "C": "Podcasting",
+    "D": "Telepresence"
+   },
+   "solution": "Telepresence lets a person attend a meeting remotely as if present. Podcasting distributes audio, blogging publishes writing, broadcasting transmits to a wide audience.",
+   "stem": "An application of ICT which allows a person to participate in a meeting from a remote location is called"
+  },
+  {
+   "correct": "D",
+   "id": "waec-dpr-2022-008",
+   "number": 8,
+   "options": {
+    "A": "Cluster",
+    "B": "Record",
+    "C": "Row",
+    "D": "Sector"
+   },
+   "solution": "A hard disk track is divided into sectors. A cluster is a group of sectors; records and rows belong to files and tables.",
+   "stem": "The subdivision of tracks in a hard disk is called"
+  },
+  {
+   "correct": "C",
+   "id": "waec-dpr-2022-009",
+   "number": 9,
+   "options": {
+    "A": "Classification of information",
+    "B": "Collection of information",
+    "C": "Organization of information",
+    "D": "Validation of information"
+   },
+   "solution": "Arranging information in a standard, orderly way is organization. Classification groups by shared features, collection gathers, validation checks correctness.",
+   "stem": "The standard way of arranging information is known as"
+  },
+  {
+   "correct": "D",
+   "id": "waec-dpr-2022-010",
+   "number": 10,
+   "options": {
+    "A": "Low productivity",
+    "B": "Reduced running cost in the long term",
+    "C": "The increase in processing speed",
+    "D": "The need for staff retraining"
+   },
+   "solution": "Staff must be retrained to use computerized systems. The other options are advantages of using computers.",
+   "stem": "One disadvantage of using computer for information processing is"
+  },
+  {
+   "correct": "C",
+   "id": "waec-dpr-2022-011",
+   "number": 11,
+   "options": {
+    "A": "Technology",
+    "B": "Transfer",
+    "C": "Transmission",
+    "D": "Synchronization"
+   },
+   "solution": "Information transmission is the sending and receiving of information. Technology is the tool, transfer is mere movement, synchronization is timing coordination.",
+   "stem": "The process of sending and receiving information from one place to another is called information"
+  },
+  {
+   "correct": "A",
+   "id": "waec-dpr-2022-012",
+   "number": 12,
+   "options": {
+    "A": "Bandwidth",
+    "B": "Baud rate",
+    "C": "Bit flow",
+    "D": "Data flow"
+   },
+   "solution": "Bandwidth is the amount of data a channel can carry in a given time. Baud rate is the number of signal changes per second.",
+   "stem": "The capacity of a communication channel is referred to as"
+  },
+  {
+   "correct": "B",
+   "id": "waec-dpr-2022-013",
+   "number": 13,
+   "options": {
+    "A": "Internet",
+    "B": "Intranet",
+    "C": "Ethernet",
+    "D": "Extranet"
+   },
+   "solution": "An intranet is a private network restricted to an enterprise. The Internet is public, Ethernet is a networking technology, and an extranet extends access to outsiders.",
+   "stem": "The type of network which has a restricted coverage within an enterprise is called"
+  },
+  {
+   "correct": "C",
+   "id": "waec-dpr-2022-014",
+   "number": 14,
+   "options": {
+    "A": "WAN uses routers while MAN uses switches",
+    "B": "WAN connects countries while MAN connects continents",
+    "C": "WAN has no limited coverage while MAN has limited coverage",
+    "D": "WAN incorporates servers while MAN does not incorporate servers"
+   },
+   "solution": "A WAN spans countries and continents with effectively unlimited coverage, while a MAN covers a city, so its coverage is limited. Both kinds of network use routers, switches and servers, and a MAN does not connect continents.",
+   "stem": "One of the major differences between WAN and MAN is that"
+  },
+  {
+   "correct": "C",
+   "id": "waec-dpr-2022-015",
+   "image": "/images/waec/data-processing/2022/waec-2022-dpr-obj-15.png",
+   "number": 15,
+   "options": {
+    "A": "I",
+    "B": "II",
+    "C": "IV",
+    "D": "V"
+   },
+   "solution": "In the figure, IV points at the Google search box, where search keywords are typed.",
+   "stem": "Use the figure below to answer questions 15 and 16. To search for information using the interface in the figure, the keywords of the search subject are typed into the part labelled"
+  },
+  {
+   "correct": "C",
+   "id": "waec-dpr-2022-016",
+   "image": "/images/waec/data-processing/2022/waec-2022-dpr-obj-16.png",
+   "number": 16,
+   "options": {
+    "A": "I",
+    "B": "II",
+    "C": "III",
+    "D": "V"
+   },
+   "solution": "In the figure, III points at the address bar, where the website's URL is typed; II points at the toolbar buttons.",
+   "stem": "Use the figure below to answer questions 15 and 16. To access a website, the URL of the website is typed into the part labelled"
+  },
+  {
+   "correct": "D",
+   "id": "waec-dpr-2022-017",
+   "number": 17,
+   "options": {
+    "A": "Restart windows",
+    "B": "Shutdown windows",
+    "C": "Windows hibernate",
+    "D": "Windows task manager"
+   },
+   "solution": "Ctrl + Alt + Del opens the Windows security screen, from which the Task Manager is reached. It does not restart, shut down or hibernate the computer.",
+   "stem": "A user working on a computer that is running on Windows 7 issued the command: Ctrl + Alt + Del while typing a document. What interface is expected to be displayed on the screen?"
+  },
+  {
+   "correct": "B",
+   "id": "waec-dpr-2022-018",
+   "number": 18,
+   "options": {
+    "A": "exam.doc",
+    "B": "exam.docx",
+    "C": "exam.ppt",
+    "D": "exam.rft"
+   },
+   "solution": "Office 1997–2003 opens .doc, .ppt and .rtf natively, but .docx is the Office 2007 format and needs a compatibility pack. (Both sources print 'exam.rft', the paper's own spelling.)",
+   "stem": "The following computer files will open on a computer that has only Microsoft Office 1997 - 2003 installed except"
+  },
+  {
+   "correct": "C",
+   "id": "waec-dpr-2022-019",
+   "image": "/images/waec/data-processing/2022/waec-2022-dpr-obj-19.png",
+   "number": 19,
+   "options": {
+    "A": "Close current document",
+    "B": "Enlarge current document",
+    "C": "Minimize current document",
+    "D": "Highlight current document"
+   },
+   "solution": "In the figure, I points at the minimize button (the dash) of the Word window; the close button is III (X) and the maximize/restore button is II.",
+   "stem": "The part labelled I in the figure is used in Microsoft Word to"
+  },
+  {
+   "correct": "C",
+   "id": "waec-dpr-2022-020",
+   "image": "/images/waec/data-processing/2022/waec-2022-dpr-obj-20.jpg",
+   "number": 20,
+   "options": {
+    "A": "=AVERAGE(B4:B6)",
+    "B": "=AVERAGE(B5:F5)",
+    "C": "=AVERAGE(B4:F4)",
+    "D": "=AVERAGE(A4:F4)"
+   },
+   "solution": "ENEH GRACE is in row 4, with subject marks in columns B to F, so the average is =AVERAGE(B4:F4). A4 holds the name, not a mark, and B5:F5 is Mohammed Deji's row.",
+   "stem": "Table 1 is a portion of a Microsoft Excel Worksheet which shows the marks obtained by some students in an examination. Use it to answer question 20. Which of the following formulas can be used to find the average score for ENEH GRACE?"
+  },
+  {
+   "correct": "B",
+   "id": "waec-dpr-2022-021",
+   "number": 21,
+   "options": {
+    "A": "I, II and III",
+    "B": "II, I and III",
+    "C": "II, III and I",
+    "D": "III, II and I"
+   },
+   "solution": "Click the Microsoft Office button first (II), then New (I), then choose Blank document (III).",
+   "stem": "The following statements are steps used in creating a new workbook in a Microsoft Excel application. I. Click on New II. Click on the Microsoft Office button III. Choose blank document Which of the following arrangements shows the correct order of operation from the steps above?"
+  },
+  {
+   "correct": "B",
+   "id": "waec-dpr-2022-022",
+   "number": 22,
+   "options": {
+    "A": "Form",
+    "B": "Query",
+    "C": "Report",
+    "D": "Table"
+   },
+   "solution": "A query selects and filters data from tables. A form is for data entry, a report for presentation, a table for storage.",
+   "stem": "The database tool that allows the user to select and filter data from multiple tables is referred to as"
+  },
+  {
+   "correct": "D",
+   "id": "waec-dpr-2022-023",
+   "number": 23,
+   "options": {
+    "A": "I, III, IV and II",
+    "B": "IV, III, II and I",
+    "C": "II, III, I and IV",
+    "D": "III, II, IV and I"
+   },
+   "solution": "Click the field first (III), then the Datasheet tab on the ribbon (II), then the down arrow next to the data type (IV), then choose the data type (I).",
+   "stem": "Arrange the following steps in the correct order for editing data type in data sheet view of a Microsoft Access database I. Click the type of data that will be entered into the fields II. Click the data sheet tab on the ribbon III. Click the field you wish to define IV. Click the 'down' arrow next to the data type"
+  },
+  {
+   "correct": "D",
+   "id": "waec-dpr-2022-024",
+   "number": 24,
+   "options": {
+    "A": "An animation",
+    "B": "New PowerPoint document",
+    "C": "New presentation",
+    "D": "New slide"
+   },
+   "solution": "Ctrl + M inserts a new slide in PowerPoint.",
+   "stem": "In Microsoft PowerPoint, the command: Ctrl + M is used to create"
+  },
+  {
+   "correct": "A",
+   "id": "waec-dpr-2022-025",
+   "number": 25,
+   "options": {
+    "A": "MS FrontPage",
+    "B": "MS Outlook",
+    "C": "Peachtree",
+    "D": "SPSS"
+   },
+   "solution": "MS FrontPage is a web design package. Outlook is for email, Peachtree is accounting software and SPSS is for statistics.",
+   "stem": "One example of web design package is"
+  },
+  {
+   "correct": "D",
+   "id": "waec-dpr-2022-026",
+   "image": "/images/waec/data-processing/2022/waec-2022-dpr-obj-26.jpg",
+   "number": 26,
+   "options": {
+    "A": "Shape objects",
+    "B": "Select and transform objects",
+    "C": "Search for objects",
+    "D": "Change the viewing windows"
+   },
+   "solution": "In the figure, III points at the magnifying-glass (Zoom) tool, which changes the magnification/view of the drawing window. The pick tool (I) selects and transforms objects and the shape tool (II) shapes objects.",
+   "stem": "The figure below shows the CorelDraw tool bar. The part labelled III in the figure is used to"
+  },
+  {
+   "correct": "A",
+   "id": "waec-dpr-2022-027",
+   "number": 27,
+   "options": {
+    "A": "Modifications initiated due to defects in software",
+    "B": "Making the software easier to understand",
+    "C": "Enhancement aimed at making the product faster",
+    "D": "Deploying the software to a different hardware platform"
+   },
+   "solution": "Corrective maintenance fixes defects (bugs) found after release. Making software easier to understand is perfective maintenance, enhancement for speed is perfective, and deploying to new hardware is adaptive maintenance.",
+   "stem": "Corrective maintenance of software refers to"
+  },
+  {
+   "correct": "B",
+   "id": "waec-dpr-2022-028",
+   "number": 28,
+   "options": {
+    "A": "Defective monitor",
+    "B": "Disconnected VGA",
+    "C": "Low memory",
+    "D": "Power failure"
+   },
+   "solution": "“No input signal” means the monitor receives no signal from the computer, typically a disconnected VGA cable. A defective monitor or a power failure would show nothing at all.",
+   "stem": "A desktop computer is switched on and the monitor displays an error message which reads: No input signal. The likely cause of this error is"
+  },
+  {
+   "correct": "D",
+   "id": "waec-dpr-2022-029",
+   "number": 29,
+   "options": {
+    "A": "Trademark",
+    "B": "Ownership right",
+    "C": "Legal right",
+    "D": "Copyright"
+   },
+   "solution": "Copyright is the legal right protecting an owner's work from unauthorized duplication or use. A trademark protects a brand name or mark.",
+   "stem": "The legal right given to the owner of an intellectual property to prevent others from duplicating or using the work freely is known as"
+  },
+  {
+   "correct": "C",
+   "id": "waec-dpr-2022-030",
+   "number": 30,
+   "options": {
+    "A": "Wearing hand gloves while typing",
+    "B": "Opening up the computer while still connected to the power supply",
+    "C": "Maintaining a dust-free environment",
+    "D": "Eating and typing at the same time"
+   },
+   "solution": "A dust-free environment protects the computer and the user. Eating at the keyboard, opening a powered computer and wearing gloves while typing are all unsafe.",
+   "stem": "Which of the following practices is a safety measure?"
+  },
+  {
+   "correct": "C",
+   "id": "waec-dpr-2022-031",
+   "number": 31,
+   "options": {
+    "A": "Good ventilation",
+    "B": "Proper illumination",
+    "C": "The use of rugs",
+    "D": "The use of tiles"
+   },
+   "solution": "Rugs trap dust and generate static, so they are not a preventive maintenance measure. Good ventilation, proper illumination and tiled floors are.",
+   "stem": "Preventive maintenance measures in computer room do not include"
+  },
+  {
+   "correct": "B",
+   "id": "waec-dpr-2022-032",
+   "number": 32,
+   "options": {
+    "A": "Ability to teach",
+    "B": "Excellent analytical thinking",
+    "C": "Friendliness",
+    "D": "Punctuality to work"
+   },
+   "solution": "A programmer must analyse problems logically to write programs. Friendliness, punctuality and teaching ability are general qualities, not the defining one for a programmer.",
+   "stem": "One quality of a computer programmer"
+  },
+  {
+   "correct": "C",
+   "id": "waec-dpr-2022-033",
+   "number": 33,
+   "options": {
+    "A": "Boot sector virus",
+    "B": "Memory resident virus",
+    "C": "Trojan horse",
+    "D": "Worm"
+   },
+   "solution": "A Trojan horse disguises itself as legitimate software and does not replicate. Viruses and worms replicate themselves.",
+   "stem": "Which of the following malware does not replicate itself?"
+  },
+  {
+   "correct": "C",
+   "id": "waec-dpr-2022-034",
+   "number": 34,
+   "options": {
+    "A": "Dormant phase",
+    "B": "Execution phase",
+    "C": "Propagation phase",
+    "D": "Trigger phase"
+   },
+   "solution": "In the virus life cycle (dormant, propagation, triggering, execution), the virus copies/replicates itself during the propagation phase. The trigger phase activates it and the execution phase runs its payload.",
+   "stem": "Computer virus replicates itself into other programs or certain areas on the disk during the"
+  },
+  {
+   "correct": "B",
+   "id": "waec-dpr-2022-035",
+   "image": "/images/waec/data-processing/2022/waec-2022-dpr-obj-35.jpg",
+   "number": 35,
+   "options": {
+    "A": "CorelDraw",
+    "B": "MS Access",
+    "C": "MS PowerPoint",
+    "D": "Notepad"
+   },
+   "solution": "Tables 2 and 3 are database tables (P_ID, P_Name, Price, Quantity), created in MS Access.",
+   "stem": "Use Tables 2 and 3 below to answer questions 35 and 36. A suitable application software for creating Tables 2 and 3 is"
+  },
+  {
+   "correct": "C",
+   "id": "waec-dpr-2022-036",
+   "image": "/images/waec/data-processing/2022/waec-2022-dpr-obj-36.jpg",
+   "number": 36,
+   "options": {
+    "A": "Fragmentation",
+    "B": "Replication",
+    "C": "Redundancy",
+    "D": "Segmentation"
+   },
+   "solution": "Table 3 repeats all of Table 2's data (the same P_ID, P_Name and Price values) with an extra Quantity column: the same data stored in more than one place is data redundancy. Replication would be an exact copy, and Table 3 is not an exact copy.",
+   "stem": "Use Tables 2 and 3 below to answer questions 35 and 36. Table 3 can be derived from Table 2 by"
+  },
+  {
+   "correct": "D",
+   "flag": "ANSWER_DISPUTED: poscholars marks D (Frequency of update), Myschool marks C (File medium); no third free source carries this question, and the textbook factor list does not settle it decisively. Excluded from the served set.",
+   "id": "waec-dpr-2022-037",
+   "number": 37,
+   "options": {
+    "A": "File access method",
+    "B": "File activity",
+    "C": "File medium",
+    "D": "Frequency of update"
+   },
+   "solution": "File access method, file activity and file medium are all standard factors in choosing a file organization method (the medium constrains the organization: tape allows sequential only); frequency of update is not in the standard factor list. Poscholars marks D; Myschool marks C (File medium). No third free source carries this question, so it is flagged as disputed and excluded from the served set.",
+   "stem": "When choosing a file organization method, a system administrator will not consider"
+  },
+  {
+   "correct": "A",
+   "id": "waec-dpr-2022-038",
+   "number": 38,
+   "options": {
+    "A": "Indexed file organization",
+    "B": "Random file organization",
+    "C": "Serial file organization",
+    "D": "Sequential file organization"
+   },
+   "solution": "In indexed file organization an index (a reference) identifies each record's position relative to other records. Sequential and serial files store records one after another with no such reference.",
+   "stem": "A file organization method that has reference which identifies a record in relation to other records is called"
+  },
+  {
+   "correct": "D",
+   "id": "waec-dpr-2022-039",
+   "number": 39,
+   "options": {
+    "A": "Archive files",
+    "B": "Modify records in files",
+    "C": "Prevent virus attacks",
+    "D": "Protect files"
+   },
+   "solution": "Frequent backups protect files against loss from hardware failure, accidental deletion or corruption, by keeping copies that can be restored. Backups do not prevent virus attacks or modify records, and archiving is long-term storage of files no longer in active use.",
+   "stem": "Frequent backup of computer files helps to"
+  },
+  {
+   "correct": "B",
+   "id": "waec-dpr-2022-040",
+   "number": 40,
+   "options": {
+    "A": "Distributed database",
+    "B": "Parallel database",
+    "C": "Relational database",
+    "D": "Trusted distributed database"
+   },
+   "solution": "Shared-memory architecture — multiple processors sharing one memory — is a parallel database architecture. A distributed database spreads data across separate machines.",
+   "stem": "Shared-memory is an architecture in"
+  }
+ ],
+ "source": "https://poscholars.com/2022-wassce(waec)-pdf-past-questions-and-answers-for-data-processing/ (questions 1-40, stems + keys) - collected free with no account, verified and fixed 2026-12-11; cross-checked question by question against the Myschool cross-check copy papers/myschool-crosscheck/waec-dap-2022-objective.json and the ulearngo.com 2022 listing",
+ "subject": "Data Processing",
+ "subjectSlug": "data-processing",
+ "totalQuestions": 40,
+ "type": "objective",
+ "year": 2022
+}

@@ -137,6 +137,34 @@ describe("loadWaecPaper with the adopted Myschool Physics paper", () => {
   });
 });
 
+describe("loadWaecPaper with the reconciled Physics 2019 and Commerce 2020 papers", () => {
+  it("loads WAEC Physics 2019: 49 usable, none skipped, restored Q25 present", async () => {
+    const loaded = await loadWaecPaper("physics", 2019);
+    expect(loaded).not.toBeNull();
+    const paper = loaded as WaecPaper;
+    expect(paper.totalQuestions).toBe(49);
+    expect(paper.questions).toHaveLength(49);
+    expect(paper.skipped).toEqual([]);
+    const q25 = paper.questions.find((q) => q.number === 25);
+    expect(q25?.id).toBe("waec-phy-2019-025");
+    expect(q25?.correct).toBe("D");
+    expect(Object.keys(q25?.options ?? {}).sort()).toEqual(["A", "B", "C", "D"]);
+    const withImages = paper.questions.filter((q) => q.image !== undefined);
+    expect(withImages.map((q) => q.number).sort((a, b) => a - b)).toEqual([11, 15, 22, 28, 38, 40, 49]);
+  });
+
+  it("loads WAEC Commerce 2020: 49 usable, flagged 3-option Q13 skipped", async () => {
+    const loaded = await loadWaecPaper("commerce", 2020);
+    expect(loaded).not.toBeNull();
+    const paper = loaded as WaecPaper;
+    expect(paper.totalQuestions).toBe(50);
+    expect(paper.questions).toHaveLength(49);
+    expect(paper.skipped).toHaveLength(1);
+    expect(paper.skipped[0].id).toBe("waec-com-2020-013");
+    expect(paper.skipped[0].reason).toContain("MISSING_OPTION");
+  });
+});
+
 describe("listWaecPapers", () => {
   it("lists the papers on disk, newest first per subject", async () => {
     const listed = await listWaecPapers();
@@ -182,6 +210,32 @@ describe("validateWaecPaper — exclusion of flagged and incomplete questions", 
     expect(skipped).toEqual([
       { id: "waec-mat-2024-002", reason: "flag: marked answer disagrees with working" },
       { id: "waec-mat-2024-003", reason: "stemIncomplete" },
+    ]);
+    expect(warn).not.toHaveBeenCalled();
+  });
+
+  it("skips a flagged question with fewer than four options instead of failing the paper", () => {
+    // Regression: Commerce 2020 Q13 carries only three options in
+    // every source and is flagged; the loader used to throw on the
+    // option count before reaching the flag check, which would have
+    // made the whole paper unloadable.
+    const warn = vi.spyOn(console, "warn").mockImplementation(() => {});
+    const { questions, skipped } = validateWaecPaper(
+      paper([
+        question(),
+        question({
+          id: "waec-com-2020-002",
+          number: 2,
+          options: { A: "subscribe to the company's shares", B: "buy the company's products", C: "attend the company's board meeting" },
+          correct: "A",
+          flag: "MISSING_OPTION: no fourth option (D) exists in any source",
+        }),
+      ]),
+      "waec-commerce-2020-objective.json",
+    );
+    expect(questions.map((q) => q.id)).toEqual(["waec-mat-2024-001"]);
+    expect(skipped).toEqual([
+      { id: "waec-com-2020-002", reason: "flag: MISSING_OPTION: no fourth option (D) exists in any source" },
     ]);
     expect(warn).not.toHaveBeenCalled();
   });
@@ -405,6 +459,97 @@ describe("scoreWaecPaper", () => {
     for (const item of scored.review) {
       expect(item.correct).toMatch(/^[A-D]$/);
     }
+  });
+});
+
+describe("paper durationMin — the practice-by-subject rule", () => {
+  it("defaults to 2 minutes for every 3 usable questions: 33 for 50, 32 for 49", async () => {
+    const maths = (await loadWaecPaper("mathematics", 2024)) as WaecPaper;
+    expect(maths.questions).toHaveLength(50);
+    expect(maths.durationMin).toBe(33);
+    const physics = (await loadWaecPaper("physics", 2024)) as WaecPaper;
+    expect(physics.questions).toHaveLength(49);
+    expect(physics.durationMin).toBe(32);
+  });
+
+  it("honours a durationMin set in the paper file, for a per-subject correction", () => {
+    const { meta } = validateWaecPaper(
+      paper([question()], { durationMin: 45 }),
+      "waec-mathematics-2024-objective.json",
+    );
+    expect(meta.durationMin).toBe(45);
+  });
+
+  it("rejects a durationMin that is not a sane number of minutes", () => {
+    expect(() =>
+      validateWaecPaper(
+        paper([question()], { durationMin: 0 }),
+        "waec-mathematics-2024-objective.json",
+      ),
+    ).toThrow("no valid duration");
+    expect(() =>
+      validateWaecPaper(
+        paper([question()], { durationMin: 601 }),
+        "waec-mathematics-2024-objective.json",
+      ),
+    ).toThrow("no valid duration");
+  });
+});
+
+describe("scoreWaecPaper — restricted to the free 10", () => {
+  it("scores and reviews only the given ids, in the given (shuffled) order", async () => {
+    const loaded = (await loadWaecPaper("mathematics", 2024)) as WaecPaper;
+    // A shuffled first 10: the ids in a different order from
+    // the paper, with the 5th one answered wrong.
+    const firstTen = [
+      "waec-mat-2024-007",
+      "waec-mat-2024-003",
+      "waec-mat-2024-001",
+      "waec-mat-2024-010",
+      "waec-mat-2024-002",
+      "waec-mat-2024-004",
+      "waec-mat-2024-005",
+      "waec-mat-2024-006",
+      "waec-mat-2024-008",
+      "waec-mat-2024-009",
+    ];
+    const byId = new Map(loaded.questions.map((q) => [q.id, q]));
+    const answers = firstTen.map((id) => ({
+      id,
+      chosen: id === "waec-mat-2024-002" ? "A" : (byId.get(id)!.correct as string | null),
+    }));
+    // A tampered client also submits answers for questions
+    // outside the free 10 — they are validated, then ignored.
+    const tampered = [
+      ...answers,
+      ...loaded.questions
+        .slice(10)
+        .map((q) => ({ id: q.id, chosen: q.correct as string | null })),
+    ];
+    const scored = scoreWaecPaper(loaded, tampered, { questionIds: firstTen });
+    expect(scored.total).toBe(10);
+    expect(scored.correct).toBe(9);
+    expect(scored.percent).toBe(90);
+    expect(scored.review.map((r) => r.id)).toEqual(firstTen);
+    // The review follows the served order, not the paper order:
+    // the first review item is paper question 7.
+    expect(scored.review[0].number).toBe(7);
+    expect(scored.review[0].correct).toBe(byId.get("waec-mat-2024-007")!.correct);
+  });
+
+  it("throws on a restricted id that is not in the paper", async () => {
+    const loaded = (await loadWaecPaper("mathematics", 2024)) as WaecPaper;
+    expect(() =>
+      scoreWaecPaper(loaded, [], { questionIds: ["waec-mat-2024-999"] }),
+    ).toThrow("Unknown question");
+  });
+
+  it("scores the whole paper when no restriction is given", async () => {
+    const loaded = (await loadWaecPaper("mathematics", 2024)) as WaecPaper;
+    const allCorrect = loaded.questions.map((q) => ({ id: q.id, chosen: q.correct }));
+    const scored = scoreWaecPaper(loaded, allCorrect);
+    expect(scored.total).toBe(50);
+    expect(scored.correct).toBe(50);
   });
 });
 

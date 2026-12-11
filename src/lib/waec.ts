@@ -14,11 +14,16 @@
  *
  * - The JAMB bank, mock, practice-by-subject, paywall, course
  *   picker and free-trial counters are never read or written
- *   here. WAEC has no free trial: the pages gate on an active
- *   subscription at entry (see src/app/waec), and WAEC never
- *   creates an ExamSession, so it never consumes a free test
- *   start and never touches the 10-free-answers or 10-stem
- *   view budgets.
+ *   here. WAEC has its OWN trial, on its own table (see
+ *   src/lib/waecSession): 5 free WAEC test starts per
+ *   non-subscriber, and 10 free questions inside a test — the
+ *   same shape as the JAMB trial, counted separately, so a
+ *   WAEC start never consumes a JAMB free start and a JAMB
+ *   start never consumes a WAEC one. WAEC questions are served
+ *   one at a time from the pinned, shuffled test (see
+ *   GET /api/waec/questions), never as a whole paper, so a
+ *   non-subscriber's browser never receives a question beyond
+ *   the free 10.
  * - No Attempt rows are saved for WAEC. The shared Attempt
  *   table feeds the account page's per-subject averages and the
  *   retry-mistakes flow, which both assume JAMB modes and JAMB
@@ -54,6 +59,7 @@
 
 import { readFile, readdir } from "node:fs/promises";
 import path from "node:path";
+import { practiceDurationMin } from "./jamb";
 
 /** The WAEC bank directory, relative to the project root. */
 export const WAEC_BANK_DIR = path.join(process.cwd(), "data", "waec");
@@ -108,6 +114,15 @@ export interface WaecPaperMeta {
   totalQuestions: number;
   optionsObserved: number;
   source: string;
+  /** Timed-test length in minutes: the practice-by-subject rule
+   * — 2 minutes for every 3 questions (see practiceDurationMin
+   * in ./jamb), computed from the paper's usable question count,
+   * so a 50-question paper runs 33 minutes, English (80) runs
+   * 53, and a 60-question language paper runs 40. A paper file
+   * may carry its own `durationMin` to correct it per subject —
+   * when it does, the file's value is used instead. Always set
+   * on a loaded paper, never left to the caller. */
+  durationMin: number;
 }
 
 /** A loaded paper: metadata, the usable questions in paper
@@ -177,6 +192,20 @@ export function validateWaecPaper(
   if (!meta.source || typeof meta.source !== "string") {
     throw new Error(`${fileName}: the paper has no source.`);
   }
+  // A timed-test length may be set per paper in the file
+  // metadata, to correct the default (the practice-by-subject
+  // rule: 2 minutes for every 3 questions — see
+  // practiceDurationMin) for a subject whose paper needs more
+  // or less time. When absent the default applies; when present
+  // it must be a sane number of minutes.
+  if (
+    meta.durationMin !== undefined &&
+    (!Number.isInteger(meta.durationMin) ||
+      (meta.durationMin as number) < 1 ||
+      (meta.durationMin as number) > 600)
+  ) {
+    throw new Error(`${fileName}: the paper has no valid duration in minutes.`);
+  }
 
   const questions: WaecQuestion[] = [];
   const skipped: { id: string; reason: string }[] = [];
@@ -207,6 +236,20 @@ export function validateWaecPaper(
       throw new Error(`${fileName} (${q.id}): a question has no text.`);
     }
     if (q.stem.length > 4000) throw new Error(`${fileName} (${q.id}): a question is too long.`);
+    // Flagged or incomplete questions are never served: record
+    // the reason and leave them out of the usable bank. This check
+    // runs BEFORE the option validation below, because a flagged
+    // question may legitimately carry fewer than four options
+    // (e.g. a source that only shows three) — it must be skipped,
+    // not make the whole paper fail to load.
+    if (typeof q.flag === "string" && q.flag.trim()) {
+      skipped.push({ id: q.id, reason: `flag: ${q.flag}` });
+      continue;
+    }
+    if (q.stemIncomplete === true) {
+      skipped.push({ id: q.id, reason: "stemIncomplete" });
+      continue;
+    }
     if (!isRecord(q.options)) {
       throw new Error(`${fileName} (${q.id}): a question has no options.`);
     }
@@ -253,16 +296,6 @@ export function validateWaecPaper(
     if (q.image !== undefined && (typeof q.image !== "string" || !q.image.startsWith("/"))) {
       throw new Error(`${fileName} (${q.id}): the image must be a public path starting with "/".`);
     }
-    // Flagged or incomplete questions are never served: record
-    // the reason and leave them out of the usable bank.
-    if (typeof q.flag === "string" && q.flag.trim()) {
-      skipped.push({ id: q.id, reason: `flag: ${q.flag}` });
-      continue;
-    }
-    if (q.stemIncomplete === true) {
-      skipped.push({ id: q.id, reason: "stemIncomplete" });
-      continue;
-    }
     // Store the normalised question: upper-case option keys and
     // correct letter, and an empty string for a missing solution.
     questions.push({
@@ -274,7 +307,11 @@ export function validateWaecPaper(
   }
   questions.sort((a, b) => a.number - b.number);
   return {
-    meta: meta as WaecPaperMeta,
+    // The timed-test length: the file's own durationMin when
+    // the paper carries one, otherwise the practice-by-subject
+    // rule (2 minutes for every 3 usable questions — 33 for a
+    // 50-question paper, 53 for English, 40 for 60).
+    meta: { ...(meta as WaecPaperMeta), durationMin: (meta.durationMin as number | undefined) ?? practiceDurationMin(questions.length) },
     questions,
     skipped,
   };
@@ -413,8 +450,10 @@ export interface WaecSubmittedAnswer {
 }
 
 /** One question in the review, as the server sends it back after
- * scoring. The review holds the whole paper for a subscriber —
- * WAEC is paid-only, so there is no free-review set to withhold. */
+ * scoring. The review holds the whole paper for a subscriber;
+ * for a non-subscriber it holds only the first 10 questions of
+ * their pinned test (see scoreWaecPaper's questionIds option)
+ * — no score or review ever leaks beyond the free 10. */
 export interface WaecReviewItem {
   id: string;
   number: number;
@@ -445,8 +484,22 @@ export interface WaecScoreResult {
  * duplicate answer, or a chosen letter that is not one of the
  * question's options. Questions missing from the submission
  * count as unanswered.
+ *
+ * `options.questionIds` restricts the score and the review to
+ * exactly those questions, in that order — the served (pinned,
+ * shuffled) order the student saw. The scoring route uses it
+ * for a non-subscriber: only the first 10 questions of their
+ * pinned test are scored and reviewed, so no score or review
+ * ever leaks beyond the free 10, however many answers a
+ * tampered client submits. Every submitted answer is still
+ * validated against the whole paper first, so an unknown id
+ * is a 400 even when it sits outside the restricted set.
  */
-export function scoreWaecPaper(paper: WaecPaper, answers: WaecSubmittedAnswer[]): WaecScoreResult {
+export function scoreWaecPaper(
+  paper: WaecPaper,
+  answers: WaecSubmittedAnswer[],
+  options?: { questionIds?: string[] },
+): WaecScoreResult {
   const byId = new Map(paper.questions.map((q) => [q.id, q]));
   const seen = new Set<string>();
   const chosenById = new Map<string, string | null>();
@@ -461,8 +514,20 @@ export function scoreWaecPaper(paper: WaecPaper, answers: WaecSubmittedAnswer[])
     }
     chosenById.set(a.id, a.chosen);
   }
+  // The questions this score covers: the restricted set when
+  // one is given (in the given order), the whole paper
+  // otherwise. A restricted id that is not in the paper is a
+  // corrupt call, not a silent drop.
+  const scoredQuestions =
+    options?.questionIds !== undefined
+      ? options.questionIds.map((id) => {
+          const q = byId.get(id);
+          if (!q) throw new Error(`Unknown question ${id}.`);
+          return q;
+        })
+      : paper.questions;
   let correct = 0;
-  const review: WaecReviewItem[] = paper.questions.map((q) => {
+  const review: WaecReviewItem[] = scoredQuestions.map((q) => {
     const chosen = chosenById.get(q.id) ?? null;
     if (chosen !== null && chosen === q.correct) correct += 1;
     return {
@@ -479,7 +544,7 @@ export function scoreWaecPaper(paper: WaecPaper, answers: WaecSubmittedAnswer[])
       ...(q.image !== undefined ? { image: q.image } : {}),
     };
   });
-  const total = paper.questions.length;
+  const total = scoredQuestions.length;
   return {
     correct,
     total,

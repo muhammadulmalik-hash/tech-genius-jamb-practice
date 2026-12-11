@@ -58,6 +58,7 @@ model User {
   payments          Payment[]
   attempts          Attempt[]
   examSessions      ExamSession[]
+  waecSessions      WaecSession[]
   verificationTokens VerificationToken[]
   passwordResets    PasswordReset[]
   googleAppHandoffTokens GoogleAppHandoffToken[]
@@ -191,6 +192,78 @@ model ExamSession {
   /// owner's own test account, and it holds an active
   /// subscription, so the limit never gates it.
   freeStart     Boolean @default(true)
+  createdAt   DateTime @default(now())
+  expiresAt   DateTime
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, sessionKey])
+  @@index([expiresAt])
+}
+
+/// One WAEC / GCE practice test a student has started — the
+/// WAEC counterpart of ExamSession, on its own table on
+/// purpose. WAEC free-test starts are counted from THIS table
+/// only (see countWaecFreeTestStarts in src/lib/waecSession),
+/// so a WAEC start can never change the JAMB free-start count
+/// (ExamSession rows with freeStart true — see
+/// src/lib/freeTestLimit), and a JAMB start can never change
+/// the WAEC count. The two trial budgets are separate by
+/// construction, not by a filter that a later edit could drop.
+///
+/// The row pins the test: the usable question ids of the paper
+/// in the SHUFFLED order this student was given when the test
+/// started, so a refresh or the return from paying serves the
+/// same order — never a fresh draw. Rows expire 30 days after
+/// the test starts; an expired pin is treated as no pin, so the
+/// next visit pins a fresh test. No Attempt rows are saved for
+/// WAEC (see src/lib/waec): the score and review live in the
+/// test run only.
+model WaecSession {
+  id          String   @id @default(cuid())
+  userId      String
+  sessionKey  String
+  /// The paper this test is: `waec:<subject-slug>:<year>`.
+  subjectSlug String
+  year        Int
+  /// The usable question ids of the paper, in the shuffled
+  /// order this student was given — ids only, never stems,
+  /// answers or explanations.
+  questionIds Json
+  /// Display-order indices (into the pinned question ids) this
+  /// student has already opened, for the free-user view budget:
+  /// a non-subscriber may open any 10 distinct questions per
+  /// test (see WAEC_FREE_VIEW_LIMIT in src/lib/waecSession),
+  /// and re-opening one already viewed costs nothing from the
+  /// budget. Subscribers are never recorded here — the budget
+  /// does not apply to them. Stored on the row so the budget
+  /// survives reloads and the return from paying.
+  viewedIndices Json @default("[]")
+  /// Whether this test was started while the student had no
+  /// active subscription — a free start. The WAEC free-test
+  /// limit (5 free WAEC test starts, then subscribe — see
+  /// WAEC_FREE_TEST_LIMIT in src/lib/waecSession) counts rows
+  /// with freeStart true. Set when the test is pinned (see
+  /// getOrCreateWaecSession). A test started while subscribed
+  /// is not a free start and never counts.
+  freeStart     Boolean @default(true)
+  /// Timed or untimed, chosen by the student before the test
+  /// starts and fixed for the whole test: a timed test counts
+  /// down from a fixed deadline (see deadline below) and
+  /// submits itself when it reaches zero; an untimed test has
+  /// no timer and never auto-submits. The choice is recorded
+  /// here so a refresh or the return from paying resumes the
+  /// same mode.
+  timed         Boolean @default(false)
+  /// When a timed test ends: pinned at the moment the test
+  /// starts (start + the paper's duration), so a slow tab or a
+  /// refresh cannot stretch the time. Null for an untimed test.
+  deadline      DateTime?
+  /// The paper's timed-test length in minutes (see durationMin
+  /// in src/lib/waec): recorded on the pin so a resume serves
+  /// the same length the test started with, even if the paper's
+  /// metadata is corrected later.
+  durationMin   Int
   createdAt   DateTime @default(now())
   expiresAt   DateTime
 

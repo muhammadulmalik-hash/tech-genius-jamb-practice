@@ -12,10 +12,11 @@ import {
   waecScoringUserKey,
 } from "@/lib/rateLimit";
 import { loadWaecPaper, scoreWaecPaper, type WaecSubmittedAnswer } from "@/lib/waec";
+import { WAEC_FREE_VIEW_LIMIT, getWaecSession, waecSessionKey } from "@/lib/waecSession";
 
 /**
  * Score a finished WAEC paper and return the result with the
- * full review — the worked solution for every question.
+ * review — the worked solution for every question.
  *
  * POST /api/waec/attempts
  * Body: { subject, year, answers: [{ id, chosen }] } — question
@@ -27,13 +28,31 @@ import { loadWaecPaper, scoreWaecPaper, type WaecSubmittedAnswer } from "@/lib/w
  * This is a separate route from POST /api/attempts on purpose:
  * the JAMB route scores against the JAMB banks, enforces the
  * 10-free-answers paywall, and saves an Attempt row to the
- * account history. WAEC does none of that — it is paid-only at
- * entry (a student without an active subscription gets a 402
- * and no score), it never touches the JAMB paywall or the free
- * test-start count, and nothing is saved to the account: a WAEC
- * row in the shared Attempt table would mix into the JAMB
- * subject averages and offer a JAMB retry for a WAEC paper.
+ * account history. WAEC scores against its own bank, enforces
+ * its OWN trial, and never touches the JAMB paywall or the JAMB
+ * free-test-start count — and nothing is saved to the account:
+ * a WAEC row in the shared Attempt table would mix into the
+ * JAMB subject averages and offer a JAMB retry for a WAEC paper.
  * The score and review live in the test run only.
+ *
+ * The trial, enforced here server-side (the room's view budget
+ * is only the first line of defence):
+ *
+ * - The test must have been started through the test page, which
+ *   pins the shuffled test (see src/lib/waecSession). A
+ *   submission with no pin is refused with a 404 — there is no
+ *   way to score a paper that was never started.
+ * - A student WITHOUT an active subscription is scored and
+ *   reviewed on the FIRST 10 questions of their pinned test
+ *   only — the free 10 they were allowed to open. Answers for
+ *   questions beyond those 10 are ignored, so a tampered client
+ *   that submits answers for the whole paper still gets no score
+ *   and no review beyond the free 10. The result is out of 10.
+ * - A submission with NO answered questions is refused with a
+ *   400 and no review — a 0-answer test is never scored, never
+ *   auto-submitted and never shown a review (the same rule as
+ *   the JAMB mock, PR #47).
+ * - A subscriber is scored on the whole paper, as before.
  *
  * Scoring is rate-limited like the JAMB scorer — 30 an hour
  * per account, 120 per address — on WAEC-only keys, so a WAEC
@@ -74,17 +93,23 @@ export async function POST(request: Request) {
     year: data.year as number,
     answers: data.answers as WaecSubmittedAnswer[],
   };
-  // Paid-only at entry: the WAEC pages already refuse a
-  // non-subscriber before the test starts, and this refuses
-  // them again if their subscription lapsed mid-test — no score
-  // and no review for a non-payer, ever.
-  if (!(await hasActiveSubscription(user.id))) {
+  // The test must have been started through the test page: the
+  // pin holds the shuffled order this student was given, and
+  // the first 10 of it are the free 10 a non-subscriber may be
+  // scored on. No pin, no score.
+  const pin = await getWaecSession(user.id, waecSessionKey(submission.subject, submission.year));
+  if (!pin) {
+    return NextResponse.json({ error: "That WAEC paper is not available." }, { status: 404 });
+  }
+  const paper = await loadWaecPaper(submission.subject, submission.year);
+  if (!paper) {
+    return NextResponse.json({ error: "That WAEC paper is not available." }, { status: 404 });
+  }
+  // A 0-answer test is never scored and never shown a review.
+  if (!submission.answers.some((a) => a.chosen !== null)) {
     return NextResponse.json(
-      {
-        error: "WAEC / GCE practice is for subscribers. Renew to see your score.",
-        needsSubscription: true,
-      },
-      { status: 402 },
+      { error: "Answer at least one question before submitting." },
+      { status: 400 },
     );
   }
   const userKey = waecScoringUserKey(user.id);
@@ -97,15 +122,20 @@ export async function POST(request: Request) {
       { status: 429 },
     );
   }
-  const paper = await loadWaecPaper(submission.subject, submission.year);
-  if (!paper) {
-    return NextResponse.json({ error: "That WAEC paper is not available." }, { status: 404 });
-  }
   await recordHit(userKey, WAEC_SCORING_USER_RULE);
   await recordHit(ipKey, WAEC_SCORING_IP_RULE);
+  // A non-subscriber is scored and reviewed on the first 10
+  // questions of their pinned test only — the free 10. The
+  // restriction is by id, in pinned order, so the shuffle can
+  // never break it and a tampered client cannot choose which
+  // 10 get scored. A subscriber is scored on the whole paper.
+  const subscribed = await hasActiveSubscription(user.id);
+  const questionIds = subscribed
+    ? undefined
+    : pin.questionIds.slice(0, WAEC_FREE_VIEW_LIMIT);
   let scored: ReturnType<typeof scoreWaecPaper>;
   try {
-    scored = scoreWaecPaper(paper, submission.answers);
+    scored = scoreWaecPaper(paper, submission.answers, { questionIds });
   } catch (err) {
     return NextResponse.json(
       { error: err instanceof Error ? err.message : "Invalid attempt." },
@@ -120,5 +150,6 @@ export async function POST(request: Request) {
       percent: scored.percent,
     },
     review: scored.review,
+    ...(subscribed ? {} : { limitedToFree: true }),
   });
 }

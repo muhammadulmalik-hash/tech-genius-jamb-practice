@@ -1,8 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { redirect } from "next/navigation";
 import { requireUser } from "@/lib/gating";
-import { hasActiveSubscription } from "@/lib/subscription";
 import { listWaecPapers } from "@/lib/waec";
 
 export const metadata: Metadata = {
@@ -14,19 +12,18 @@ export const metadata: Metadata = {
  * WAEC / GCE: pick a subject and a year, then take that paper
  * as a practice test.
  *
- * Paid-only at entry: a student without an active subscription
- * is sent to subscribe — there is no free trial here, and the
- * page itself says nothing about prices or subscriptions. One
- * paper per subject per year (WAEC and GCE in one, exactly as
- * the sources serve them), so there is no diet choice. Only
+ * The test starts free: a student without an active
+ * subscription gets 5 free WAEC test starts and the first 10
+ * questions of each test (see src/lib/waecSession), and the
+ * paywall only appears inside the test, at the 11th question.
+ * The page itself says nothing about prices or subscriptions.
+ * One paper per subject per year (WAEC and GCE in one, exactly
+ * as the sources serve them), so there is no diet choice. Only
  * papers that have actually landed in the bank are offered: a
  * subject or year with no file simply does not appear.
  */
 export default async function WaecPage() {
-  const user = await requireUser("/waec");
-  if (!(await hasActiveSubscription(user.id))) {
-    redirect(`/subscribe?next=${encodeURIComponent("/waec")}`);
-  }
+  await requireUser("/waec");
   const papers = await listWaecPapers();
   const bySubject = new Map<string, { name: string; papers: { year: number; totalQuestions: number }[] }>();
   for (const paper of papers) {

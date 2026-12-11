@@ -5,6 +5,7 @@ import { loadWaecPaper } from "@/lib/waec";
 const mocks = vi.hoisted(() => ({
   getCurrentUser: vi.fn(),
   hasActiveSubscription: vi.fn(),
+  getWaecSession: vi.fn(),
 }));
 
 const rateLimitMocks = vi.hoisted(() => ({
@@ -19,6 +20,12 @@ vi.mock("@/lib/auth", () => ({
 
 vi.mock("@/lib/subscription", () => ({
   hasActiveSubscription: mocks.hasActiveSubscription,
+}));
+
+vi.mock("@/lib/waecSession", () => ({
+  getWaecSession: mocks.getWaecSession,
+  waecSessionKey: (subject: string, year: number) => `waec:${subject}:${year}`,
+  WAEC_FREE_VIEW_LIMIT: 10,
 }));
 
 /** The limiter itself is tested in rateLimit.test.ts; here it is
@@ -36,9 +43,15 @@ vi.mock("@/lib/rateLimit", () => ({
     `Try again in ${Math.max(1, Math.ceil(seconds / 60))} minute(s).`,
 }));
 
-beforeEach(() => {
+// The pinned test for each paper, in paper order by default —
+// the tests below replace the pin when they need a shuffled one.
+let mathsPin: { questionIds: string[] };
+let physicsPin: { questionIds: string[] };
+
+beforeEach(async () => {
   mocks.getCurrentUser.mockReset();
   mocks.hasActiveSubscription.mockReset();
+  mocks.getWaecSession.mockReset();
   rateLimitMocks.isBlocked.mockClear();
   rateLimitMocks.recordHit.mockClear();
   rateLimitMocks.clientIp.mockClear();
@@ -47,6 +60,15 @@ beforeEach(() => {
   rateLimitMocks.isBlocked.mockResolvedValue({ blocked: false, retryAfterSeconds: 0 });
   rateLimitMocks.recordHit.mockResolvedValue({ blocked: false, retryAfterSeconds: 0 });
   rateLimitMocks.clientIp.mockReturnValue("1.2.3.4");
+  const maths = (await loadWaecPaper("mathematics", 2024))!;
+  const physics = (await loadWaecPaper("physics", 2024))!;
+  mathsPin = { questionIds: maths.questions.map((q) => q.id) };
+  physicsPin = { questionIds: physics.questions.map((q) => q.id) };
+  mocks.getWaecSession.mockImplementation(async (_userId: string, key: string) => {
+    if (key === "waec:mathematics:2024") return mathsPin;
+    if (key === "waec:physics:2024") return physicsPin;
+    return null;
+  });
 });
 
 function postRequest(body: unknown): Request {
@@ -83,10 +105,12 @@ describe("POST /api/waec/attempts", () => {
       ok: boolean;
       result: { correct: number; total: number; percent: number };
       review: { id: string; chosen: string; correct: string; solution: string }[];
+      limitedToFree?: boolean;
     };
     expect(data.ok).toBe(true);
     expect(data.result).toEqual({ correct: 50, total: 50, percent: 100 });
     expect(data.review).toHaveLength(50);
+    expect(data.limitedToFree).toBeUndefined();
     expect(data.review[0]).toMatchObject({
       id: "waec-mat-2024-001",
       chosen: "C",
@@ -135,18 +159,92 @@ describe("POST /api/waec/attempts", () => {
     expect(data.result).toEqual({ correct: 48, total: 50, percent: 96 });
   });
 
+  it("scores a non-subscriber on the first 10 of their pinned test only, out of 10", async () => {
+    mocks.hasActiveSubscription.mockResolvedValue(false);
+    const res = await POST(postRequest(await allCorrectBody()));
+    expect(res.status).toBe(200);
+    const data = (await res.json()) as {
+      ok: boolean;
+      result: { correct: number; total: number; percent: number };
+      review: { id: string; chosen: string; correct: string }[];
+      limitedToFree?: boolean;
+    };
+    expect(data.ok).toBe(true);
+    // All 50 answers were correct, but only the free 10 count.
+    expect(data.result).toEqual({ correct: 10, total: 10, percent: 100 });
+    expect(data.review).toHaveLength(10);
+    expect(data.review.map((r) => r.id)).toEqual(mathsPin.questionIds.slice(0, 10));
+    expect(data.limitedToFree).toBe(true);
+  });
+
+  it("a non-subscriber's answers beyond the free 10 are ignored, not scored", async () => {
+    mocks.hasActiveSubscription.mockResolvedValue(false);
+    const paper = (await loadWaecPaper("mathematics", 2024))!;
+    // Only the questions AFTER the free 10 are answered, all
+    // correct — the score is still 0 out of 10.
+    const body = {
+      subject: "mathematics",
+      year: 2024,
+      answers: paper.questions.map((q, i) => ({
+        id: q.id,
+        chosen: i < 10 ? null : (q.correct as string | null),
+      })),
+    };
+    const res = await POST(postRequest(body));
+    expect(res.status).toBe(200);
+    const data = (await res.json()) as {
+      result: { correct: number; total: number; percent: number };
+      review: { id: string; chosen: string | null }[];
+    };
+    expect(data.result).toEqual({ correct: 0, total: 10, percent: 0 });
+    expect(data.review).toHaveLength(10);
+    expect(data.review.every((r) => r.chosen === null)).toBe(true);
+  });
+
+  it("a non-subscriber's capped review follows their shuffled pin order", async () => {
+    mocks.hasActiveSubscription.mockResolvedValue(false);
+    // A shuffled pin: the free 10 are the REVERSED first 10.
+    const reversed = [...mathsPin.questionIds].reverse();
+    mathsPin = { questionIds: reversed };
+    const res = await POST(postRequest(await allCorrectBody()));
+    expect(res.status).toBe(200);
+    const data = (await res.json()) as {
+      result: { correct: number; total: number; percent: number };
+      review: { id: string }[];
+    };
+    expect(data.result).toEqual({ correct: 10, total: 10, percent: 100 });
+    expect(data.review.map((r) => r.id)).toEqual(reversed.slice(0, 10));
+  });
+
+  it("refuses a 0-answer submission with 400 and no review", async () => {
+    const paper = (await loadWaecPaper("mathematics", 2024))!;
+    const res = await POST(
+      postRequest({
+        subject: "mathematics",
+        year: 2024,
+        answers: paper.questions.map((q) => ({ id: q.id, chosen: null })),
+      }),
+    );
+    expect(res.status).toBe(400);
+    const data = (await res.json()) as { error: string; review?: unknown; result?: unknown };
+    expect(data.error).toContain("at least one question");
+    expect(data).not.toHaveProperty("review");
+    expect(data).not.toHaveProperty("result");
+    // The scoring budget was never touched for a submission
+    // that was never scored.
+    expect(rateLimitMocks.recordHit).not.toHaveBeenCalled();
+  });
+
+  it("refuses a submission with no pin — a test that was never started", async () => {
+    mocks.getWaecSession.mockResolvedValue(null);
+    const res = await POST(postRequest(await allCorrectBody()));
+    expect(res.status).toBe(404);
+  });
+
   it("refuses a signed-out student", async () => {
     mocks.getCurrentUser.mockResolvedValue(null);
     const res = await POST(postRequest(await allCorrectBody()));
     expect(res.status).toBe(401);
-  });
-
-  it("refuses a non-subscriber with 402 and no score — WAEC is paid-only", async () => {
-    mocks.hasActiveSubscription.mockResolvedValue(false);
-    const res = await POST(postRequest(await allCorrectBody()));
-    expect(res.status).toBe(402);
-    const data = (await res.json()) as { needsSubscription: boolean };
-    expect(data.needsSubscription).toBe(true);
   });
 
   it("returns 404 for a paper that does not exist", async () => {
