@@ -884,6 +884,7 @@ describe("WaecExamRoom — submitting", () => {
   it("submits ids + chosen letters and shows the score with the worked solutions", async () => {
     const review: WaecReviewItem[] = QUESTIONS.map((q, i) => ({
       id: q.id,
+      displayNumber: i + 1,
       number: q.number,
       topic: q.topic,
       stem: q.stem,
@@ -953,6 +954,7 @@ describe("WaecExamRoom — submitting", () => {
   it("shows the capped note when the server scored only the first 10", async () => {
     const review: WaecReviewItem[] = QUESTIONS.slice(0, 1).map((q) => ({
       id: q.id,
+      displayNumber: 1,
       number: q.number,
       stem: q.stem,
       options: q.options,
@@ -1045,6 +1047,7 @@ describe("WaecExamRoom — submitting", () => {
     }));
     const review: WaecReviewItem[] = topicless.map((q, i) => ({
       id: q.id,
+      displayNumber: i + 1,
       number: q.number,
       stem: q.stem,
       options: q.options,
@@ -1125,6 +1128,7 @@ describe("WaecExamRoom — timed and untimed", () => {
             result: { correct: 1, total: 3, percent: 33 },
             review: QUESTIONS.slice(0, 1).map((q) => ({
               id: q.id,
+              displayNumber: 1,
               number: q.number,
               topic: q.topic,
               stem: q.stem,
@@ -1356,6 +1360,7 @@ describe("WaecExamRoom — site navigation lock", () => {
   it("clears the flag when the test is submitted and the result shows", async () => {
     const review: WaecReviewItem[] = QUESTIONS.map((q, i) => ({
       id: q.id,
+      displayNumber: i + 1,
       number: q.number,
       topic: q.topic,
       stem: q.stem,

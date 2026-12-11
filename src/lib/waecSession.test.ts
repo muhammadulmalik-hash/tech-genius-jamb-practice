@@ -7,6 +7,7 @@ import {
   checkWaecQuestionView,
   checkWaecRunBudget,
   checkWaecViewBudget,
+  closeWaecSession,
   countWaecFreeTestStarts,
   getOrCreateWaecSession,
   getWaecPinnedQuestion,
@@ -14,6 +15,7 @@ import {
   getWaecSession,
   getWaecStoredAnswers,
   getWaecStoredState,
+  isWaecSessionClosed,
   parseWaecStoredAnswers,
   parseWaecStoredState,
   parseWaecViewedIndices,
@@ -608,7 +610,7 @@ describe("stored WAEC answers (persistence)", () => {
     expect(await saveWaecAnswers("user-1", "waec:mathematics:2024", answers)).toBe(true);
     expect(mocks.updateMany).toHaveBeenCalledWith(
       expect.objectContaining({
-        where: { userId: "user-1", sessionKey: "waec:mathematics:2024" },
+        where: expect.objectContaining({ userId: "user-1", sessionKey: "waec:mathematics:2024" }),
         data: { answers: { answers, current: 0 } },
       }),
     );
@@ -617,7 +619,7 @@ describe("stored WAEC answers (persistence)", () => {
     ).toBe(true);
     expect(mocks.updateMany).toHaveBeenCalledWith(
       expect.objectContaining({
-        where: { userId: "user-1", sessionKey: "waec:mathematics:2024" },
+        where: expect.objectContaining({ userId: "user-1", sessionKey: "waec:mathematics:2024" }),
         data: { answers: { answers, current: 2 } },
       }),
     );
@@ -681,5 +683,51 @@ describe("the WAEC run budget", () => {
     expect(
       await getWaecPinnedQuestions("user-1", "waec:mathematics:2024", [0], NOW),
     ).toBeNull();
+  });
+});
+
+describe("closeWaecSession — submission ends the attempt", () => {
+  it("expires the pin and marks it submitted, so it never resumes", async () => {
+    const pin = makePin();
+    mocks.findUnique.mockResolvedValue({
+      ...rowFromPin(pin),
+      answers: { answers: [{ id: pin.questionIds[0], chosen: "A" }], current: 0 },
+    });
+    mocks.updateMany.mockResolvedValue({ count: 1 });
+    expect(await closeWaecSession("user-1", pin.sessionKey, NOW)).toBe(true);
+    const call = mocks.updateMany.mock.calls[0][0];
+    expect(call.data.expiresAt).toEqual(NOW);
+    expect(isWaecSessionClosed(call.data.answers)).toBe(true);
+    // The closed row reads back as no pin.
+    mocks.findUnique.mockResolvedValue({
+      ...rowFromPin(pin),
+      expiresAt: NOW,
+      answers: call.data.answers,
+    });
+    expect(await getWaecSession("user-1", pin.sessionKey, NOW)).toBeNull();
+  });
+
+  it("replacing a closed session with a fresh attempt raises no Sentry warning", async () => {
+    const pin = makePin();
+    mocks.findUnique.mockResolvedValue({
+      ...rowFromPin(pin),
+      expiresAt: NOW,
+      answers: { answers: [], current: 0, submitted: true },
+    });
+    mocks.update.mockResolvedValue(rowFromPin(pin));
+    const fresh = await getOrCreateWaecSession(
+      "user-1",
+      pin.sessionKey,
+      "mathematics",
+      2024,
+      pin.questionIds,
+      false,
+      33,
+      NOW,
+      true,
+    );
+    expect(fresh.questionIds).toEqual(pin.questionIds);
+    expect(mocks.update).toHaveBeenCalled();
+    expect(mocks.captureMessage).not.toHaveBeenCalled();
   });
 });

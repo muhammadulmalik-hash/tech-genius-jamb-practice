@@ -335,7 +335,9 @@ export async function saveWaecAnswers(
   const position = Number.isInteger(current) && current >= 0 ? current : 0;
   const updated = await withDbRetry(() =>
     db.waecSession.updateMany({
-      where: { userId, sessionKey },
+      // Only a live pin: a save racing in after submission must
+      // never resurrect or overwrite the closed session.
+      where: { userId, sessionKey, expiresAt: { gt: new Date() } },
       data: { answers: { answers, current: position } as unknown as Prisma.InputJsonValue },
     }),
   );
@@ -708,10 +710,14 @@ export async function getOrCreateWaecSession(
   // getOrCreateExamPin): the viewed indices and saved answers
   // reset with the pin — it is a new test.
   const replaceRow = async (
-    row: { expiresAt: unknown },
+    row: { expiresAt: unknown; answers?: unknown },
     staleQuestionIds = 0,
   ): Promise<WaecPin> => {
-    reportReplacedWaecPin(sessionKey, row, now, staleQuestionIds);
+    // A closed (submitted) session being replaced by a fresh
+    // attempt is the normal retake path, not a fault.
+    if (!isWaecSessionClosed(row.answers)) {
+      reportReplacedWaecPin(sessionKey, row, now, staleQuestionIds);
+    }
     const updated = await withDbRetry(() =>
       db.waecSession.update({
         where: { userId_sessionKey: { userId, sessionKey } },
@@ -830,6 +836,56 @@ export async function getWaecPinnedQuestions(
     year: pin.year,
     questions: indices.map((index) => ({ index, id: pin.questionIds[index] })),
   };
+}
+
+
+/**
+ * Whether a stored answers value carries the closed marker
+ * closeWaecSession writes. Pure.
+ */
+export function isWaecSessionClosed(value: unknown): boolean {
+  return Boolean(
+    value &&
+      typeof value === "object" &&
+      !Array.isArray(value) &&
+      (value as { submitted?: unknown }).submitted === true,
+  );
+}
+
+/**
+ * Close a WAEC session after submission: the attempt is over,
+ * so the pin must never resume. The row is kept (it records
+ * the free start for the limit) but expired at once and marked
+ * submitted in the answers column, so getWaecSession reads it
+ * as no pin, question fetches 404, saves cannot land, and the
+ * next visit to the paper shows the Timed/Untimed choice and
+ * pins a FRESH attempt with a new shuffle. Replacing a closed
+ * row is normal, not a fault — getOrCreateWaecSession does it
+ * silently, without the Sentry warning expired/invalid rows get.
+ */
+export async function closeWaecSession(
+  userId: string,
+  sessionKey: string,
+  now = new Date(),
+): Promise<boolean> {
+  if (!prisma) return false;
+  const db = prisma;
+  const row = await readWaecSessionRow(userId, sessionKey);
+  if (!row) return false;
+  const stored =
+    row.answers && typeof row.answers === "object" && !Array.isArray(row.answers)
+      ? (row.answers as Record<string, unknown>)
+      : { answers: Array.isArray(row.answers) ? row.answers : [], current: 0 };
+  const updated = await withDbRetry(() =>
+    db.waecSession.updateMany({
+      where: { userId, sessionKey },
+      data: {
+        expiresAt: now,
+        answers: { ...stored, submitted: true } as unknown as Prisma.InputJsonValue,
+      },
+    }),
+  );
+  return updated.count > 0;
 }
 
 /**
