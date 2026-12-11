@@ -62,11 +62,11 @@ function subjectRank(slug: string): number {
 export default async function WaecPage() {
   await requireUser("/waec");
   const papers = await listWaecPapers();
-  const bySubject = new Map<string, { name: string; papers: { year: number; totalQuestions: number }[] }>();
+  const bySubject = new Map<string, { name: string }>();
   for (const paper of papers) {
-    const entry = bySubject.get(paper.subjectSlug) ?? { name: paper.subject, papers: [] };
-    entry.papers.push({ year: paper.year, totalQuestions: paper.totalQuestions });
-    bySubject.set(paper.subjectSlug, entry);
+    if (!bySubject.has(paper.subjectSlug)) {
+      bySubject.set(paper.subjectSlug, { name: paper.subject });
+    }
   }
 
   return (
@@ -74,10 +74,6 @@ export default async function WaecPage() {
       <div className="page-heading-panel">
         <h1 className="page-title">WAEC / GCE past questions</h1>
       </div>
-      <p className="mt-4 max-w-2xl text-sm leading-relaxed text-slate-600">
-        Pick a subject, then a year, then Timed or Untimed — then take that paper as a practice test — with answers and
-        worked solutions when you submit.
-      </p>
       {papers.length === 0 ? (
         <p className="card mt-6 text-sm text-slate-600">
           No WAEC papers are available yet. New papers appear here as they are added.
@@ -90,7 +86,7 @@ export default async function WaecPage() {
                 ([slugA, a], [slugB, b]) =>
                   subjectRank(slugA) - subjectRank(slugB) || a.name.localeCompare(b.name),
               )
-              .map(([slug, entry]) => ({ slug, name: entry.name, papers: entry.papers }))}
+              .map(([slug, entry]) => ({ slug, name: entry.name }))}
           />
         </div>
       )}
