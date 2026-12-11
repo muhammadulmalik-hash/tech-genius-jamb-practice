@@ -239,6 +239,16 @@ model WaecSession {
   /// does not apply to them. Stored on the row so the budget
   /// survives reloads and the return from paying.
   viewedIndices Json @default("[]")
+  /// The student's picked answers so far, as [{id, chosen}] in
+  /// pinned order (chosen null when unanswered) — saved as they
+  /// answer, so a refresh resumes the picks instead of starting
+  /// empty. Stems are NEVER stored here: restoring answers
+  /// cannot show a question the student has not opened, and the
+  /// view budget still gates every stem through GET
+  /// /api/waec/questions. The scoring route re-validates and
+  /// caps non-subscribers at the first 10, so stored answers
+  /// beyond the free 10 can never be scored or reviewed.
+  answers Json @default("[]")
   /// Whether this test was started while the student had no
   /// active subscription — a free start. The WAEC free-test
   /// limit (5 free WAEC test starts, then subscribe — see

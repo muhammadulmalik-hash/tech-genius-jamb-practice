@@ -9,8 +9,11 @@ import {
   getOrCreateWaecSession,
   getWaecPinnedQuestion,
   getWaecSession,
+  getWaecStoredAnswers,
+  parseWaecStoredAnswers,
   parseWaecViewedIndices,
   recordWaecQuestionView,
+  saveWaecAnswers,
   shuffleWaecQuestionIds,
   waecFreeTestLimitReached,
   waecPinFromRow,
@@ -24,6 +27,7 @@ const mocks = vi.hoisted(() => ({
   findUnique: vi.fn(),
   create: vi.fn(),
   update: vi.fn(),
+  updateMany: vi.fn(),
   count: vi.fn(),
 }));
 
@@ -33,6 +37,7 @@ vi.mock("@/lib/prisma", () => ({
       findUnique: mocks.findUnique,
       create: mocks.create,
       update: mocks.update,
+      updateMany: mocks.updateMany,
       count: mocks.count,
     },
   },
@@ -79,6 +84,7 @@ beforeEach(() => {
   mocks.findUnique.mockReset();
   mocks.create.mockReset();
   mocks.update.mockReset();
+  mocks.updateMany.mockReset();
   mocks.count.mockReset();
 });
 
@@ -370,5 +376,87 @@ describe("the WAEC free-test limit", () => {
     mocks.count.mockClear();
     expect(await waecFreeTestLimitReached("user-1", true)).toBe(false);
     expect(mocks.count).not.toHaveBeenCalled();
+  });
+});
+
+describe("stored WAEC answers (persistence)", () => {
+  const ids = ["waec-mat-2024-001", "waec-mat-2024-002", "waec-mat-2024-003"];
+
+  it("parses a stored list back into pinned order, dropping junk", () => {
+    expect(
+      parseWaecStoredAnswers(
+        [
+          { id: "waec-mat-2024-002", chosen: "B" },
+          { id: "waec-mat-2024-001", chosen: null },
+          { id: "waec-mat-2024-003", chosen: "A" },
+        ],
+        ids,
+      ),
+    ).toEqual([null, "B", "A"]);
+  });
+
+  it("drops unknown ids, duplicate ids and non-string choices, and reads a missing column as empty", () => {
+    expect(
+      parseWaecStoredAnswers(
+        [
+          { id: "waec-mat-2024-001", chosen: "B" },
+          { id: "waec-mat-2024-001", chosen: "C" },
+          { id: "waec-mat-2024-002", chosen: 3 },
+          { id: "not-in-this-test", chosen: "A" },
+          "junk",
+          null,
+        ],
+        ids,
+      ),
+    ).toEqual(["B", null, null]);
+    // A row pinned before the answers column existed has no
+    // stored value at all: it reads back as a fresh test.
+    expect(parseWaecStoredAnswers(undefined, ids)).toEqual([null, null, null]);
+    expect(parseWaecStoredAnswers("not-a-list", ids)).toEqual([null, null, null]);
+  });
+
+  it("reads the stored answers for a test, or all unanswered when there is no pin", async () => {
+    mocks.findUnique.mockResolvedValue({
+      answers: [
+        { id: "waec-mat-2024-003", chosen: "D" },
+        { id: "waec-mat-2024-001", chosen: "A" },
+      ],
+    });
+    expect(await getWaecStoredAnswers("user-1", "waec:mathematics:2024", ids)).toEqual([
+      "A",
+      null,
+      "D",
+    ]);
+    mocks.findUnique.mockResolvedValue(null);
+    expect(await getWaecStoredAnswers("user-1", "waec:mathematics:2024", ids)).toEqual([
+      null,
+      null,
+      null,
+    ]);
+    // A pre-migration row has no answers value: same as fresh.
+    mocks.findUnique.mockResolvedValue({});
+    expect(await getWaecStoredAnswers("user-1", "waec:mathematics:2024", ids)).toEqual([
+      null,
+      null,
+      null,
+    ]);
+  });
+
+  it("stores the full answers list, and reports false when the pin is gone", async () => {
+    const answers = [
+      { id: "waec-mat-2024-001", chosen: "A" },
+      { id: "waec-mat-2024-002", chosen: null },
+      { id: "waec-mat-2024-003", chosen: "D" },
+    ];
+    mocks.updateMany.mockResolvedValue({ count: 1 });
+    expect(await saveWaecAnswers("user-1", "waec:mathematics:2024", answers)).toBe(true);
+    expect(mocks.updateMany).toHaveBeenCalledWith(
+      expect.objectContaining({
+        where: { userId: "user-1", sessionKey: "waec:mathematics:2024" },
+        data: { answers },
+      }),
+    );
+    mocks.updateMany.mockResolvedValue({ count: 0 });
+    expect(await saveWaecAnswers("user-1", "waec:mathematics:2024", answers)).toBe(false);
   });
 });

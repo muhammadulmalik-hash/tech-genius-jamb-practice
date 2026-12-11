@@ -36,6 +36,7 @@
 import type { Prisma } from "@prisma/client";
 import { prisma } from "./prisma";
 import { withDbRetry } from "./dbRetry";
+import type { WaecSubmittedAnswer } from "./waec";
 
 /** A pinned WAEC test lives 30 days from when the test starts. */
 export const WAEC_SESSION_TTL_MS = 30 * 24 * 60 * 60 * 1000;
@@ -137,6 +138,93 @@ export function checkWaecViewBudget(
 export function addWaecViewedIndex(viewed: number[], index: number): number[] {
   if (viewed.includes(index)) return [...viewed];
   return [...viewed, index].sort((a, b) => a - b);
+}
+
+/**
+ * The student's picked answers so far, read back from the
+ * stored [{id, chosen}] list into the pinned order. Pure — no
+ * database. The stored list is never trusted blindly: an entry
+ * with an unknown id, a duplicate id, or a chosen value that is
+ * neither null nor a string reads back as unanswered, and a
+ * stored value that is not a list at all — including the
+ * pre-migration case, where the column does not exist yet —
+ * reads back as no answers at all. A stored answer for a
+ * question the student has not opened yet just sits in the
+ * returned array until that question is legitimately opened:
+ * restoring answers can never render a stem by itself — stems
+ * still come only from GET /api/waec/questions, under the view
+ * budget.
+ */
+export function parseWaecStoredAnswers(
+  value: unknown,
+  questionIds: string[],
+): (string | null)[] {
+  const answers: (string | null)[] = questionIds.map(() => null);
+  if (!Array.isArray(value)) return answers;
+  const byId = new Map<string, string | null>();
+  for (const entry of value) {
+    if (!entry || typeof entry !== "object") continue;
+    const { id, chosen } = entry as { id?: unknown; chosen?: unknown };
+    if (typeof id !== "string" || !id) continue;
+    if (byId.has(id)) continue;
+    if (chosen !== null && typeof chosen !== "string") continue;
+    byId.set(id, chosen);
+  }
+  questionIds.forEach((id, i) => {
+    if (byId.has(id)) answers[i] = byId.get(id) ?? null;
+  });
+  return answers;
+}
+
+/**
+ * The student's picked answers so far for this test, in pinned
+ * order — or all unanswered when there is no pin, no stored
+ * answers yet, or the row was pinned before the answers column
+ * existed. Without a database there is nowhere to read from,
+ * so the answer is always all unanswered.
+ */
+export async function getWaecStoredAnswers(
+  userId: string,
+  sessionKey: string,
+  questionIds: string[],
+): Promise<(string | null)[]> {
+  const none = questionIds.map(() => null);
+  if (!prisma) return none;
+  const db = prisma;
+  const row = await withDbRetry(() =>
+    db.waecSession.findUnique({
+      where: { userId_sessionKey: { userId, sessionKey } },
+      select: { answers: true },
+    }),
+  );
+  if (!row) return none;
+  return parseWaecStoredAnswers(row.answers, questionIds);
+}
+
+/**
+ * Store the student's picked answers so far for this test —
+ * the full [{id, chosen}] list in pinned order, as the room
+ * sends it. The caller has already validated every id against
+ * the pin and every letter against the paper; this only writes.
+ * Returns false when there is no pin for this test — the row
+ * vanished between the read and the write. The write is
+ * idempotent: storing the same list twice writes the same
+ * value, so a retried save is harmless.
+ */
+export async function saveWaecAnswers(
+  userId: string,
+  sessionKey: string,
+  answers: WaecSubmittedAnswer[],
+): Promise<boolean> {
+  if (!prisma) return false;
+  const db = prisma;
+  const updated = await withDbRetry(() =>
+    db.waecSession.updateMany({
+      where: { userId, sessionKey },
+      data: { answers: answers as unknown as Prisma.InputJsonValue },
+    }),
+  );
+  return updated.count > 0;
 }
 
 /**

@@ -53,6 +53,7 @@ type RoomProps = {
   timed?: boolean;
   deadlineMs?: number | null;
   durationMin?: number;
+  initialAnswers?: (string | null)[];
 };
 
 function renderRoom(props: RoomProps = {}) {
@@ -70,6 +71,7 @@ function renderRoom(props: RoomProps = {}) {
         timed={props.timed ?? false}
         deadlineMs={props.deadlineMs ?? null}
         durationMin={props.durationMin ?? 33}
+        initialAnswers={props.initialAnswers}
       />,
     );
   });
@@ -89,6 +91,28 @@ function questionFetches() {
   return fetchMock.mock.calls
     .map((call) => String(call[0]))
     .filter((url) => url.includes("/api/waec/questions"));
+}
+
+/** The answer-save requests, with their parsed bodies. */
+function answerSaves(): { url: string; body: { sessionKey: string; answers: { id: string; chosen: string | null }[] }; keepalive?: boolean }[] {
+  return fetchMock.mock.calls
+    .filter((call) => String(call[0]).includes("/api/waec/answers"))
+    .map((call) => ({
+      url: String(call[0]),
+      body: JSON.parse(String((call[1] as { body?: unknown }).body)),
+      keepalive: (call[1] as { keepalive?: boolean }).keepalive,
+    }));
+}
+
+function unmountRoom(): void {
+  act(() => {
+    root?.unmount();
+  });
+  root = null;
+  if (container) {
+    container.remove();
+    container = null;
+  }
 }
 
 beforeEach(() => {
@@ -678,5 +702,126 @@ describe("WaecExamRoom — timed and untimed", () => {
     expect(
       fetchMock.mock.calls.some((call) => String(call[0]).includes("/api/waec/attempts")),
     ).toBe(false);
+  });
+});
+
+describe("WaecExamRoom — answer persistence", () => {
+  it("restores answers from initialAnswers on mount", async () => {
+    const el = renderRoom({ initialAnswers: ["B", null, "A"] });
+    await flush();
+    expect(el.textContent).toContain("2 of 3 answered");
+    expect(
+      (buttonByText("Q1 option B") as HTMLButtonElement).getAttribute("aria-pressed"),
+    ).toBe("true");
+    act(() => {
+      buttonByText("Next →").click();
+    });
+    await flush();
+    expect(el.textContent).toContain("Question 2 of 3");
+    act(() => {
+      buttonByText("Next →").click();
+    });
+    await flush();
+    expect(el.textContent).toContain("Question 3 of 3");
+    expect(
+      (buttonByText("Q3 option A") as HTMLButtonElement).getAttribute("aria-pressed"),
+    ).toBe("true");
+  });
+
+  it("a pick triggers a debounced save with the full answers list", async () => {
+    vi.useFakeTimers();
+    const el = renderRoom();
+    await flush();
+    act(() => {
+      buttonByText("Q1 option B").click();
+    });
+    expect(el.textContent).toContain("1 of 3 answered");
+    // No save yet: the pick is debounced.
+    expect(answerSaves()).toHaveLength(0);
+    await act(async () => {
+      vi.advanceTimersByTime(500);
+    });
+    await flush();
+    const saves = answerSaves();
+    expect(saves).toHaveLength(1);
+    expect(saves[0].url).toBe("/api/waec/answers");
+    expect(saves[0].body).toEqual({
+      sessionKey: "waec:mathematics:2024",
+      answers: [
+        { id: QUESTIONS[0].id, chosen: "B" },
+        { id: QUESTIONS[1].id, chosen: null },
+        { id: QUESTIONS[2].id, chosen: null },
+      ],
+    });
+  });
+
+  it("a simulated refresh keeps the picks", async () => {
+    vi.useFakeTimers();
+    renderRoom();
+    await flush();
+    act(() => {
+      buttonByText("Q1 option B").click();
+    });
+    await act(async () => {
+      vi.advanceTimersByTime(500);
+    });
+    await flush();
+    expect(answerSaves()).toHaveLength(1);
+    // The refresh: the page reloads, the test page reads the
+    // stored answers back, and the room mounts with them.
+    const stored = answerSaves()[0].body.answers.map((a) => a.chosen);
+    unmountRoom();
+    const reloaded = renderRoom({ initialAnswers: stored });
+    await flush();
+    expect(reloaded.textContent).toContain("1 of 3 answered");
+    expect(
+      (buttonByText("Q1 option B") as HTMLButtonElement).getAttribute("aria-pressed"),
+    ).toBe("true");
+  });
+
+  it("saves on pagehide with a keepalive request", async () => {
+    const el = renderRoom();
+    await flush();
+    act(() => {
+      buttonByText("Q1 option B").click();
+    });
+    // No debounce wait: leaving the page saves at once.
+    act(() => {
+      window.dispatchEvent(new Event("pagehide"));
+    });
+    await flush();
+    expect(el.textContent).toContain("1 of 3 answered");
+    const saves = answerSaves();
+    expect(saves).toHaveLength(1);
+    expect(saves[0].keepalive).toBe(true);
+    expect(saves[0].body.answers[0]).toEqual({ id: QUESTIONS[0].id, chosen: "B" });
+  });
+
+  it("a failed save never blocks answering", async () => {
+    fetchMock.mockImplementation(async (url: string) => {
+      if (String(url).includes("/api/waec/answers")) throw new Error("network down");
+      const parsed = new URL(String(url), "http://localhost");
+      const index = Number(parsed.searchParams.get("index"));
+      return { ok: true, status: 200, json: async () => ({ question: QUESTIONS[index] }) };
+    });
+    vi.useFakeTimers();
+    const el = renderRoom();
+    await flush();
+    act(() => {
+      buttonByText("Q1 option B").click();
+    });
+    await act(async () => {
+      vi.advanceTimersByTime(500);
+    });
+    await flush();
+    expect(el.textContent).toContain("1 of 3 answered");
+    expect(
+      (buttonByText("Q1 option B") as HTMLButtonElement).getAttribute("aria-pressed"),
+    ).toBe("true");
+    act(() => {
+      buttonByText("Next →").click();
+    });
+    await flush();
+    expect(el.textContent).toContain("Question 2 of 3");
   });
 });

@@ -49,12 +49,13 @@ import type { WaecClientQuestion, WaecReviewItem } from "@/lib/waec";
  * after the student submits. A 0-answer test is never
  * submitted and never shown a review — the submit button says
  * so, and a timed test that runs out with nothing answered
- * shows the time-up panel instead of a result. A WAEC session
- * is not saved anywhere: the score and review live in this run
- * only, so the student's JAMB history is never mixed with WAEC
- * results. There is no price or subscription mention in the
- * room — except the subscribe prompts, which have to say where
- * to subscribe.
+ * shows the time-up panel instead of a result. The student's
+ * own picks ARE saved as they answer (see saveAnswersRequest
+ * below): the score and review still live in this run only, so
+ * the student's JAMB history is never mixed with WAEC results.
+ * There is no price or subscription mention in the room —
+ * except the subscribe prompts, which have to say where to
+ * subscribe.
  */
 
 /**
@@ -100,6 +101,45 @@ async function fetchQuestionStem(
 
 type Stage = "answering" | "submitting" | "result" | "timeUp";
 
+/** How long after a pick the room waits before saving the
+ * picks: a burst of picks saves once, and a student answering
+ * steadily saves at most once per question. */
+const WAEC_ANSWERS_SAVE_DEBOUNCE_MS = 500;
+
+/**
+ * Save the student's picked answers so far to the pin — the
+ * full [{id, chosen}] list in pinned order, exactly as the
+ * submit sends it. Saving is best-effort and never blocks
+ * answering or navigation: a failed save is silent and retried
+ * on the next pick, on pagehide, or at submit (and the submit
+ * itself carries the answers). It records nothing about views
+ * and serves no stem — restoring answers can never show a
+ * question the student has not opened.
+ */
+async function saveAnswersRequest(
+  sessionKey: string,
+  questionIds: string[],
+  snapshot: (string | null)[],
+  signal?: AbortSignal,
+  keepalive = false,
+): Promise<void> {
+  try {
+    await fetch("/api/waec/answers", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        sessionKey,
+        answers: questionIds.map((id, i) => ({ id, chosen: snapshot[i] })),
+      }),
+      ...(signal ? { signal } : {}),
+      ...(keepalive ? { keepalive: true } : {}),
+    });
+  } catch {
+    // Silent: the next pick retries, pagehide retries, and the
+    // submit carries the answers anyway.
+  }
+}
+
 export default function WaecExamRoom({
   title,
   subject,
@@ -109,6 +149,7 @@ export default function WaecExamRoom({
   timed,
   deadlineMs,
   durationMin,
+  initialAnswers,
 }: {
   title: string;
   subject: string;
@@ -125,13 +166,63 @@ export default function WaecExamRoom({
   deadlineMs: number | null;
   /** The paper's timed-test length in minutes. */
   durationMin: number;
+  /** The student's picked answers so far, in pinned order,
+   * restored from the pin when the test resumes — a refresh
+   * carries on where the student left off instead of starting
+   * empty. Omitted (or the wrong length) means all unanswered. */
+  initialAnswers?: (string | null)[];
 }) {
   const total = questionIds.length;
   const [current, setCurrent] = useState(0);
-  const [answers, setAnswers] = useState<(string | null)[]>(() =>
-    questionIds.map(() => null),
-  );
-  const answersRef = useRef<(string | null)[]>(questionIds.map(() => null));
+  // The student's picks so far — restored from the pin when
+  // the test resumes, all unanswered otherwise. answersRef
+  // always holds the latest picks for the save and the submit,
+  // so neither ever reads a stale render.
+  const restoredAnswers =
+    initialAnswers && initialAnswers.length === questionIds.length
+      ? [...initialAnswers]
+      : questionIds.map(() => null);
+  const [answers, setAnswers] = useState<(string | null)[]>(restoredAnswers);
+  const answersRef = useRef<(string | null)[]>([...restoredAnswers]);
+  // A save scheduled by the debounce, and the save in flight
+  // right now: scheduling a newer save aborts the older one,
+  // so an older save can never land after a newer one and
+  // overwrite it with stale picks.
+  const saveTimeoutRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const saveControllerRef = useRef<AbortController | null>(null);
+
+  function scheduleSave(): void {
+    if (saveTimeoutRef.current) clearTimeout(saveTimeoutRef.current);
+    saveTimeoutRef.current = setTimeout(() => {
+      saveTimeoutRef.current = null;
+      saveControllerRef.current?.abort();
+      const controller = new AbortController();
+      saveControllerRef.current = controller;
+      void saveAnswersRequest(sessionKey, questionIds, answersRef.current, controller.signal);
+    }, WAEC_ANSWERS_SAVE_DEBOUNCE_MS);
+  }
+
+  // Best-effort save when the page goes away — a refresh, a
+  // closed tab, the browser being killed. The keepalive fetch
+  // outlives the page just long enough to land.
+  useEffect(() => {
+    const onPageHide = () => {
+      if (saveTimeoutRef.current) {
+        clearTimeout(saveTimeoutRef.current);
+        saveTimeoutRef.current = null;
+      }
+      saveControllerRef.current?.abort();
+      void saveAnswersRequest(sessionKey, questionIds, answersRef.current, undefined, true);
+    };
+    window.addEventListener("pagehide", onPageHide);
+    return () => {
+      window.removeEventListener("pagehide", onPageHide);
+      if (saveTimeoutRef.current) {
+        clearTimeout(saveTimeoutRef.current);
+        saveTimeoutRef.current = null;
+      }
+    };
+  }, [sessionKey, questionIds]);
   // The stems fetched so far, by display index — the display
   // fetch fills the one on screen, the prefetch fills the next.
   const [loaded, setLoaded] = useState<Map<number, WaecClientQuestion>>(new Map());
@@ -341,17 +432,20 @@ export default function WaecExamRoom({
 
   function choose(letter: string) {
     if (stage !== "answering") return;
-    setAnswers((prev) => {
-      const next = prev.map((a, i) => (i === current ? letter : a));
-      answersRef.current = next;
-      return next;
-    });
+    const next = answersRef.current.map((a, i) => (i === current ? letter : a));
+    answersRef.current = next;
+    setAnswers(next);
+    scheduleSave();
   }
 
   async function submitNow() {
     setConfirmSubmit(false);
     setStage("submitting");
     setSubmitError(null);
+    // Best-effort save of the picks before marking — not
+    // awaited: the submit itself carries the answers, and a
+    // failed save must never block the result.
+    void saveAnswersRequest(sessionKey, questionIds, answersRef.current);
     try {
       const res = await fetch("/api/waec/attempts", {
         method: "POST",

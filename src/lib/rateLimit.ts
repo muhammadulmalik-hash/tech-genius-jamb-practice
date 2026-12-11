@@ -123,6 +123,28 @@ export const WAEC_SCORING_IP_RULE: RateLimitRule = {
   blockMs: 60 * 60 * 1000,
 };
 
+/** WAEC answer saving, per account: 600 in 1 hour → blocked for
+ * 1 hour. A save fires on every pick (debounced), so the cap has
+ * to be far above the scorer's once-per-paper 30: a student
+ * answering a whole paper saves at most once per question, and
+ * 600 covers several papers an hour with room to spare — while
+ * still stopping an automated hammering of the endpoint. On a
+ * WAEC-only key, so a WAEC save never eats a JAMB budget. */
+export const WAEC_ANSWERS_USER_RULE: RateLimitRule = {
+  max: 600,
+  windowMs: 60 * 60 * 1000,
+  blockMs: 60 * 60 * 1000,
+};
+
+/** WAEC answer saving, per address: 1200 in 1 hour → blocked for
+ * 1 hour. Same classroom reasoning as the scorer, doubled for
+ * the per-pick save rate, on a WAEC-only key. */
+export const WAEC_ANSWERS_IP_RULE: RateLimitRule = {
+  max: 1200,
+  windowMs: 60 * 60 * 1000,
+  blockMs: 60 * 60 * 1000,
+};
+
 export function signinAccountKey(email: string): string {
   return `signin:account:${email}`;
 }
@@ -161,6 +183,14 @@ export function waecScoringUserKey(userId: string): string {
 
 export function waecScoringIpKey(ip: string): string {
   return `waec-scoring:ip:${ip}`;
+}
+
+export function waecAnswersUserKey(userId: string): string {
+  return `waec-answers:user:${userId}`;
+}
+
+export function waecAnswersIpKey(ip: string): string {
+  return `waec-answers:ip:${ip}`;
 }
 
 /** The caller's address: the LAST entry of x-forwarded-for,
