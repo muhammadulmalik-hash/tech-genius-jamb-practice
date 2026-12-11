@@ -5,6 +5,8 @@ import { loadAllBanks, loadQuestionBank } from "@/lib/questions";
 
 const mocks = vi.hoisted(() => ({
   create: vi.fn(),
+  findUnique: vi.fn(),
+  upsert: vi.fn(),
   deleteMany: vi.fn().mockResolvedValue({ count: 3 }),
   getCurrentUser: vi.fn(),
   hasActiveSubscription: vi.fn(),
@@ -17,7 +19,14 @@ const rateLimitMocks = vi.hoisted(() => ({
 }));
 
 vi.mock("@/lib/prisma", () => ({
-  prisma: { attempt: { create: mocks.create, deleteMany: mocks.deleteMany } },
+  prisma: {
+    attempt: {
+      create: mocks.create,
+      findUnique: mocks.findUnique,
+      upsert: mocks.upsert,
+      deleteMany: mocks.deleteMany,
+    },
+  },
 }));
 
 vi.mock("@/lib/auth", () => ({
@@ -46,6 +55,9 @@ vi.mock("@/lib/rateLimit", () => ({
 }));
 
 beforeEach(() => {
+  mocks.create.mockClear();
+  mocks.findUnique.mockClear();
+  mocks.upsert.mockClear();
   rateLimitMocks.isBlocked.mockClear();
   rateLimitMocks.recordHit.mockClear();
   rateLimitMocks.clientIp.mockClear();
@@ -341,5 +353,120 @@ describe("POST /api/attempts", () => {
     const res = await POST(postRequest(body));
     expect(res.status).toBe(401);
     expect(mocks.create).not.toHaveBeenCalled();
+  });
+
+  it("the final submit replaces the leave auto-submit's attempt — one row per sitting", async () => {
+    mocks.getCurrentUser.mockResolvedValue({ id: "user-1" });
+    mocks.hasActiveSubscription.mockResolvedValue(true);
+    // The sitting's identity: the session key and the start
+    // time the leave auto-submit and the final submit share.
+    const sessionKey = "mock:mathematics,physics,chemistry:shuffle=1:batch=1:group=1";
+    const startedAt = 1700000000000;
+    const body = {
+      ...(await physicsSubmission(3, (q) => q.answer)),
+      sessionKey,
+      startedAt,
+    };
+    // The leave auto-submit (a refresh, a close) saves the
+    // sitting first.
+    mocks.findUnique.mockResolvedValue(null);
+    mocks.upsert.mockResolvedValue({ id: "attempt-1" });
+    const leaveRes = await POST(postRequest({ ...body, autoSubmitted: true }));
+    expect(leaveRes.status).toBe(200);
+    expect(mocks.create).not.toHaveBeenCalled();
+    expect(mocks.upsert).toHaveBeenCalledTimes(1);
+    const leaveUpsert = mocks.upsert.mock.calls[0][0];
+    expect(leaveUpsert.where).toEqual({
+      userId_sessionKey_startedAt: {
+        userId: "user-1",
+        sessionKey,
+        startedAt: new Date(startedAt),
+      },
+    });
+    expect(leaveUpsert.create.autoSubmitted).toBe(true);
+    expect(leaveUpsert.create.sessionKey).toBe(sessionKey);
+    expect(leaveUpsert.create.startedAt).toEqual(new Date(startedAt));
+
+    // The refreshed test resumes and the student finishes it:
+    // the final submit upserts the SAME row (the lookup finds
+    // the auto-submit's attempt), so the sitting is one saved
+    // attempt — the mock group advances exactly once.
+    mocks.findUnique.mockResolvedValue({ id: "attempt-1", autoSubmitted: true });
+    const finalRes = await POST(postRequest({ ...body, autoSubmitted: false }));
+    expect(finalRes.status).toBe(200);
+    expect((await finalRes.json()).id).toBe("attempt-1");
+    expect(mocks.create).not.toHaveBeenCalled();
+    expect(mocks.upsert).toHaveBeenCalledTimes(2);
+    const finalUpsert = mocks.upsert.mock.calls[1][0];
+    expect(finalUpsert.where).toEqual(leaveUpsert.where);
+    expect(finalUpsert.update.autoSubmitted).toBe(false);
+  });
+
+  it("a later sitting of the same test is its own attempt — the session key alone never merges them", async () => {
+    mocks.getCurrentUser.mockResolvedValue({ id: "user-1" });
+    mocks.hasActiveSubscription.mockResolvedValue(true);
+    // The same test taken again later (the mock group cycles
+    // back to it) carries the same session key but a different
+    // start time: it upserts under a different identity, so it
+    // is a new row and the earlier attempt stands.
+    const sessionKey = "mock:mathematics,physics,chemistry:shuffle=1:batch=1:group=1";
+    const body = {
+      ...(await physicsSubmission(3, (q) => q.answer)),
+      sessionKey,
+    };
+    mocks.findUnique.mockResolvedValue(null);
+    mocks.upsert.mockResolvedValue({ id: "attempt-2" });
+    const res = await POST(
+      postRequest({ ...body, startedAt: 1700604800000, autoSubmitted: false }),
+    );
+    expect(res.status).toBe(200);
+    expect(mocks.upsert).toHaveBeenCalledTimes(1);
+    expect(mocks.upsert.mock.calls[0][0].where).toEqual({
+      userId_sessionKey_startedAt: {
+        userId: "user-1",
+        sessionKey,
+        startedAt: new Date(1700604800000),
+      },
+    });
+  });
+
+  it("an auto-submit never overwrites a final attempt", async () => {
+    mocks.getCurrentUser.mockResolvedValue({ id: "user-1" });
+    mocks.hasActiveSubscription.mockResolvedValue(true);
+    const sessionKey = "mock:mathematics,physics,chemistry:shuffle=1:batch=1:group=1";
+    const startedAt = 1700000000000;
+    // This sitting was already finished by the student; a leave
+    // auto-submit racing in after it must change nothing.
+    mocks.findUnique.mockResolvedValue({ id: "attempt-1", autoSubmitted: false });
+    const body = {
+      ...(await physicsSubmission(3, (q) => q.answer)),
+      sessionKey,
+      startedAt,
+      autoSubmitted: true,
+    };
+    const res = await POST(postRequest(body));
+    expect(res.status).toBe(200);
+    const data = (await res.json()) as { id: string; savedToAccount: boolean };
+    expect(data.id).toBe("attempt-1");
+    expect(data.savedToAccount).toBe(true);
+    expect(mocks.upsert).not.toHaveBeenCalled();
+    expect(mocks.create).not.toHaveBeenCalled();
+  });
+
+  it("without a sitting identity it saves as before, a row of its own", async () => {
+    mocks.getCurrentUser.mockResolvedValue({ id: "user-1" });
+    mocks.hasActiveSubscription.mockResolvedValue(true);
+    mocks.create.mockResolvedValue({ id: "attempt-1" });
+    // A client from before the sitting identity shipped sends
+    // neither the session key nor the start time.
+    const body = await physicsSubmission(3, (q) => q.answer);
+    const res = await POST(postRequest(body));
+    expect(res.status).toBe(200);
+    expect(mocks.findUnique).not.toHaveBeenCalled();
+    expect(mocks.upsert).not.toHaveBeenCalled();
+    expect(mocks.create).toHaveBeenCalledTimes(1);
+    const saved = mocks.create.mock.calls[0][0].data;
+    expect(saved.sessionKey).toBeNull();
+    expect(saved.startedAt).toBeNull();
   });
 });

@@ -70,6 +70,7 @@ export async function POST(request: Request) {
     order?: unknown;
     autoSubmitted?: unknown;
     sessionKey?: unknown;
+    startedAt?: unknown;
     save?: unknown;
   };
   // The outer shape. The inner shape — every answer an id + a
@@ -92,6 +93,10 @@ export async function POST(request: Request) {
       (!Array.isArray(data.order) || data.order.some((o) => typeof o !== "number"))) ||
     (data.autoSubmitted !== undefined && typeof data.autoSubmitted !== "boolean") ||
     (data.sessionKey !== undefined && typeof data.sessionKey !== "string") ||
+    (data.startedAt !== undefined &&
+      (typeof data.startedAt !== "number" ||
+        !Number.isFinite(data.startedAt) ||
+        data.startedAt <= 0)) ||
     (data.save !== undefined && typeof data.save !== "boolean")
   ) {
     return NextResponse.json({ error: "Invalid attempt." }, { status: 400 });
@@ -105,6 +110,10 @@ export async function POST(request: Request) {
     order: Array.isArray(data.order) ? (data.order as number[]) : null,
     autoSubmitted: data.autoSubmitted === true,
     sessionKey: typeof data.sessionKey === "string" ? data.sessionKey : undefined,
+    startedAt:
+      typeof data.startedAt === "number" && Number.isFinite(data.startedAt) && data.startedAt > 0
+        ? data.startedAt
+        : undefined,
     save: data.save !== false,
   };
   const subscribed = await hasActiveSubscription(user.id);
@@ -173,23 +182,64 @@ export async function POST(request: Request) {
     // is the student's own saved attempt, served server-side, so
     // the account page review still works. Nothing here came from
     // the client except the chosen options.
-    const attempt = await prisma.attempt.create({
-      data: {
-        userId: user.id,
-        mode: result.mode,
-        title: result.title,
-        subjects: result.subjects.map((s) => s.subject),
-        totalScore: result.totalScore,
-        totalPossible: result.totalPossible,
-        correct,
-        total,
-        breakdown: result.subjects as unknown as Prisma.InputJsonValue,
-        answers,
-        questions: exam.questions as unknown as Prisma.InputJsonValue,
-        autoSubmitted: result.autoSubmitted,
-      },
-    });
-    attemptId = attempt.id;
+    const attemptData = {
+      userId: user.id,
+      mode: result.mode,
+      title: result.title,
+      subjects: result.subjects.map((s) => s.subject),
+      totalScore: result.totalScore,
+      totalPossible: result.totalPossible,
+      correct,
+      total,
+      breakdown: result.subjects as unknown as Prisma.InputJsonValue,
+      answers,
+      questions: exam.questions as unknown as Prisma.InputJsonValue,
+      autoSubmitted: result.autoSubmitted,
+      sessionKey: submission.sessionKey ?? null,
+      startedAt:
+        submission.startedAt !== undefined ? new Date(submission.startedAt) : null,
+    };
+    if (submission.sessionKey && submission.startedAt !== undefined) {
+      // One saved attempt per sitting of a test: the leave
+      // auto-submit (closing, minimising or refreshing a timed
+      // mock) and the final submit of the same sitting carry
+      // the same session key and the same start time, so the
+      // final submit replaces the auto-submit's row instead of
+      // adding a second attempt for one test — the mock group,
+      // which counts saved mock attempts, advances exactly
+      // once. The session key alone names the test, never one
+      // sitting (the mock group cycles 1..7, a practice subject
+      // keeps its settings), so the start time is part of the
+      // identity: a later sitting of the same test starts at a
+      // different time and is its own attempt and its own row.
+      const where = {
+        userId_sessionKey_startedAt: {
+          userId: user.id,
+          sessionKey: submission.sessionKey,
+          startedAt: new Date(submission.startedAt),
+        },
+      };
+      const existing = await prisma.attempt.findUnique({ where });
+      if (existing && !existing.autoSubmitted && submission.autoSubmitted === true) {
+        // An auto-submit must never overwrite a final attempt:
+        // this sitting was already finished by the student (or
+        // by the timer), so the leave submit that raced in
+        // after it changes nothing — the saved attempt stands.
+        attemptId = existing.id;
+      } else {
+        const attempt = await prisma.attempt.upsert({
+          where,
+          update: attemptData,
+          create: attemptData,
+        });
+        attemptId = attempt.id;
+      }
+    } else {
+      // No sitting identity (a client from before this shipped):
+      // save as before, a row of its own.
+      const attempt = await prisma.attempt.create({ data: attemptData });
+      attemptId = attempt.id;
+    }
   }
   return NextResponse.json({
     ok: true,

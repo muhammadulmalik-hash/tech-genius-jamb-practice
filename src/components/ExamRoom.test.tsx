@@ -516,3 +516,317 @@ describe("ExamRoom leave auto-submit", () => {
     expect(document.documentElement.hasAttribute(EXAM_ACTIVE_ATTRIBUTE)).toBe(false);
   });
 });
+
+describe("ExamRoom refresh resume", () => {
+  let container: HTMLDivElement;
+  let root: Root;
+  let fetchMock: ReturnType<typeof vi.fn>;
+
+  const MOCK_QUESTIONS: ClientQuestion[] = ["eng-1", "eng-2", "eng-3"].map(
+    (id, i) => ({
+      id,
+      topic: "Topic",
+      question: `English question ${i + 1} — ${id}?`,
+      options: [
+        `${id} option A`,
+        `${id} option B`,
+        `${id} option C`,
+        `${id} option D`,
+      ] as [string, string, string, string],
+      subject: "english" as const,
+    }),
+  );
+
+  const MOCK_KEY = "mock:english:shuffle=0:batch=1:group=1";
+  const PRACTICE_KEY = "practice:physics:count=3:timed=0:shuffle=0:batch=1";
+
+  function makeMockShell(): ExamShell {
+    const ids = MOCK_QUESTIONS.map((q) => q.id);
+    return {
+      mode: "mock",
+      title: "JAMB Mock Exam",
+      durationMin: 120,
+      sections: [{ subject: "english", questionIds: ids }],
+      questionIds: ids,
+    };
+  }
+
+  beforeEach(() => {
+    container = document.createElement("div");
+    document.body.appendChild(container);
+    root = createRoot(container);
+    sessionStorage.clear();
+    setExamActive(null);
+    push.mockClear();
+    fetchMock = vi.fn(async (url: string) => {
+      const u = new URL(url, "http://localhost");
+      if (u.pathname === "/api/attempts") {
+        return {
+          ok: true,
+          json: async () => ({
+            ok: true,
+            id: "attempt-1",
+            savedToAccount: true,
+            result: {
+              mode: "mock",
+              title: "JAMB Mock Exam",
+              durationMin: 120,
+              subjects: [],
+              totalScore: 0,
+              totalPossible: 400,
+              autoSubmitted: true,
+            },
+            review: [],
+          }),
+        } as Response;
+      }
+      const index = Number(u.searchParams.get("index"));
+      const questions = u.searchParams.get("sessionKey")?.startsWith("mock:")
+        ? MOCK_QUESTIONS
+        : QUESTIONS;
+      return {
+        ok: true,
+        json: async () => ({ question: questions[index] }),
+      } as Response;
+    });
+    vi.stubGlobal("fetch", fetchMock);
+  });
+
+  afterEach(async () => {
+    await act(async () => {
+      root.unmount();
+    });
+    container.remove();
+    setExamActive(null);
+    vi.unstubAllGlobals();
+    vi.restoreAllMocks();
+  });
+
+  function stubNavigationType(type: string) {
+    vi.spyOn(performance, "getEntriesByType").mockReturnValue([
+      { type } as PerformanceNavigationTiming,
+    ] as PerformanceEntryList);
+  }
+
+  async function renderMockRoom() {
+    await act(async () => {
+      root.render(
+        <ExamRoom
+          shell={makeMockShell()}
+          shuffle={false}
+          autoSubmitOnLeave
+          persist
+          subscribed
+          sessionKey={MOCK_KEY}
+          priceNgn={3000}
+        />,
+      );
+    });
+  }
+
+  async function renderPracticeRoom() {
+    await act(async () => {
+      root.render(
+        <ExamRoom
+          shell={makeShell()}
+          shuffle={false}
+          autoSubmitOnLeave={false}
+          persist
+          subscribed
+          sessionKey={PRACTICE_KEY}
+          priceNgn={3000}
+        />,
+      );
+    });
+  }
+
+  function buttonWith(text: string): HTMLButtonElement {
+    const found = [...container.querySelectorAll("button")].find((b) =>
+      b.textContent?.includes(text),
+    );
+    if (!found) throw new Error(`No button with text "${text}"`);
+    return found as HTMLButtonElement;
+  }
+
+  async function click(element: HTMLElement) {
+    await act(async () => {
+      element.click();
+    });
+    await act(async () => {});
+  }
+
+  function submittedAttempts(): { body: Record<string, unknown> }[] {
+    return fetchMock.mock.calls
+      .filter(([url]) => String(url).includes("/api/attempts"))
+      .map(([, init]) => ({
+        body: JSON.parse(String((init as RequestInit).body)) as Record<
+          string,
+          unknown
+        >,
+      }));
+  }
+
+  /** The saved session for a test, read back from sessionStorage. */
+  function savedSession(sessionKey: string): {
+    answers: (number | null)[];
+    current: number;
+    startedAt: number;
+  } | null {
+    const raw = sessionStorage.getItem(`tg-jamb-in-progress:${sessionKey}`);
+    return raw ? JSON.parse(raw) : null;
+  }
+
+  /** Tear the page down and load it again, as a refresh does. */
+  async function refresh(render: () => Promise<void>) {
+    await act(async () => {
+      root.unmount();
+    });
+    stubNavigationType("reload");
+    root = createRoot(container);
+    await render();
+    await act(async () => {});
+  }
+
+  it("a refresh mid-mock resumes where the student left it — same question, answers kept", async () => {
+    await renderMockRoom();
+    await click(buttonWith("Start mock exam"));
+    const radio = container.querySelector(
+      'input[type="radio"]',
+    ) as HTMLInputElement;
+    await click(radio);
+    await click(buttonWith("Next"));
+    expect(container.textContent).toContain("Question 2 of 3");
+
+    // The refresh unloads the page: the leave handlers fire,
+    // exactly as on a close, and the sitting is auto-submitted
+    // with the answers given so far.
+    await act(async () => {
+      window.dispatchEvent(new Event("pagehide"));
+    });
+    await act(async () => {});
+    const submits = submittedAttempts();
+    expect(submits).toHaveLength(1);
+    expect(submits[0].body.autoSubmitted).toBe(true);
+    expect(submits[0].body.sessionKey).toBe(MOCK_KEY);
+    expect(typeof submits[0].body.startedAt).toBe("number");
+    // But the saved session is kept, and no result is written:
+    // either would tell the refreshed page the test is finished
+    // and restart it at question 1.
+    const saved = savedSession(MOCK_KEY);
+    expect(saved).not.toBeNull();
+    expect(saved!.current).toBe(1);
+    expect(saved!.answers[0]).not.toBeNull();
+    expect(saved!.startedAt).toBe(submits[0].body.startedAt);
+    expect(sessionStorage.getItem("tg-jamb-result")).toBeNull();
+
+    // The refreshed page resumes the same sitting: question 2,
+    // the answer still there — no Start screen, no restart.
+    await refresh(renderMockRoom);
+    expect(container.textContent).not.toContain("Start mock exam");
+    expect(container.textContent).toContain("Question 2 of 3");
+    expect(container.textContent).toContain(MOCK_QUESTIONS[1].question);
+    expect(container.textContent).toContain("1 of 3 answered");
+  });
+
+  it("a refresh mid-practice resumes where the student left it, with no submit", async () => {
+    await renderPracticeRoom();
+    await click(buttonWith("Start practice"));
+    const radio = container.querySelector(
+      'input[type="radio"]',
+    ) as HTMLInputElement;
+    await click(radio);
+    await click(buttonWith("Next"));
+    expect(container.textContent).toContain("Question 2 of 3");
+
+    // Practice is never auto-submitted: the refresh unloads the
+    // page and nothing is submitted.
+    await act(async () => {
+      window.dispatchEvent(new Event("pagehide"));
+    });
+    await act(async () => {});
+    expect(submittedAttempts()).toHaveLength(0);
+    expect(push).not.toHaveBeenCalled();
+
+    await refresh(renderPracticeRoom);
+    expect(container.textContent).not.toContain("Start practice");
+    expect(container.textContent).toContain("Question 2 of 3");
+    expect(container.textContent).toContain("1 of 3 answered");
+  });
+
+  it("minimising still submits and lands the student on the results — coming back cannot continue it", async () => {
+    await renderMockRoom();
+    await click(buttonWith("Start mock exam"));
+    const radio = container.querySelector(
+      'input[type="radio"]',
+    ) as HTMLInputElement;
+    await click(radio);
+
+    // Minimise: the page hides, the sitting is auto-submitted,
+    // and the student lands on the results.
+    Object.defineProperty(document, "visibilityState", {
+      configurable: true,
+      get: () => "hidden",
+    });
+    try {
+      await act(async () => {
+        document.dispatchEvent(new Event("visibilitychange"));
+      });
+      await act(async () => {});
+    } finally {
+      Object.defineProperty(document, "visibilityState", {
+        configurable: true,
+        get: () => "visible",
+      });
+    }
+    const submits = submittedAttempts();
+    expect(submits).toHaveLength(1);
+    expect(submits[0].body.autoSubmitted).toBe(true);
+    expect(push).toHaveBeenCalledWith("/results");
+    // The save is kept (a refresh would resume it) and no
+    // result is written by the leave submit itself.
+    expect(savedSession(MOCK_KEY)).not.toBeNull();
+    expect(sessionStorage.getItem("tg-jamb-result")).toBeNull();
+
+    // Coming back to the test in the same tab (the back button
+    // from the results) is a fresh visit, not a refresh: the
+    // sitting was already submitted, so it never resumes — the
+    // student starts again.
+    await act(async () => {
+      root.unmount();
+    });
+    stubNavigationType("navigate");
+    root = createRoot(container);
+    await renderMockRoom();
+    expect(container.textContent).toContain("Start mock exam");
+    expect(savedSession(MOCK_KEY)).toBeNull();
+  });
+
+  it("a marker for a different sitting never blocks this sitting's resume", async () => {
+    // The same test taken again later carries the same session
+    // key (the mock group cycles back to it): a leave-submit
+    // marker from the earlier sitting must not block the new
+    // sitting from resuming on a fresh visit.
+    const startedAt = Date.now();
+    sessionStorage.setItem(
+      `tg-jamb-in-progress:${MOCK_KEY}`,
+      JSON.stringify({
+        shell: makeMockShell(),
+        answers: [0, null, null],
+        order: [0, 1, 2],
+        current: 1,
+        startedAt,
+        finishedSections: [],
+        activeSection: 0,
+      }),
+    );
+    sessionStorage.setItem(
+      `tg-jamb-leave-submitted:${MOCK_KEY}`,
+      JSON.stringify({ startedAt: startedAt - 7 * 24 * 60 * 60 * 1000 }),
+    );
+    stubNavigationType("navigate");
+    await renderMockRoom();
+    expect(container.textContent).not.toContain("Start mock exam");
+    expect(container.textContent).toContain("Question 2 of 3");
+    expect(container.textContent).toContain("1 of 3 answered");
+  });
+});

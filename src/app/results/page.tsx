@@ -92,6 +92,12 @@ export default function ResultsPage() {
           subscribed: pending.subscribed,
           order: pending.submission.order ?? undefined,
           sessionKey: pending.submission.sessionKey,
+          // The sitting this result came from, with the session
+          // key: the exam room checks the pair on mount, so a
+          // later sitting of the same test (same session key,
+          // different start) still resumes — above all on a
+          // refresh.
+          startedAt: pending.submission.startedAt,
           savedToAccount: data.savedToAccount === true,
         };
         try {

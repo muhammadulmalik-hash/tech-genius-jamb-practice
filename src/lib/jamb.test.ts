@@ -8,6 +8,7 @@ import {
   FREE_ANSWERS,
   groupForMockIndex,
   isPracticeOnlySubject,
+  isReloadNavigation,
   WOUNDS_STORY_PATH,
   MOCK_DURATION_MIN,
   MOCK_GROUP_COUNT,
@@ -1081,5 +1082,23 @@ describe("leave auto-submit gate", () => {
   it("never fires when auto-submit on leave is off, even with answers given", () => {
     expect(shouldAutoSubmitOnLeave(false, false, [0, null, null])).toBe(false);
     expect(shouldAutoSubmitOnLeave(false, false, [0, 1, 2])).toBe(false);
+  });
+});
+
+describe("reload navigation", () => {
+  it("a refresh is a reload — the saved session resumes", () => {
+    expect(isReloadNavigation([{ type: "reload" }])).toBe(true);
+  });
+
+  it("a fresh visit is not a reload — the saved session is checked first", () => {
+    expect(isReloadNavigation([{ type: "navigate" }])).toBe(false);
+    expect(isReloadNavigation([{ type: "back_forward" }])).toBe(false);
+  });
+
+  it("anything unreadable counts as not a reload", () => {
+    expect(isReloadNavigation([])).toBe(false);
+    expect(isReloadNavigation([{ type: "" }])).toBe(false);
+    expect(isReloadNavigation(null)).toBe(false);
+    expect(isReloadNavigation(undefined)).toBe(false);
   });
 });

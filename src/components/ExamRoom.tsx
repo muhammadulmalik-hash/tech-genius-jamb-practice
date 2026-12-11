@@ -6,6 +6,7 @@ import { useRouter } from "next/navigation";
 import {
   createSubmitOnce,
   formatDuration,
+  isReloadNavigation,
   paywallReached,
   questionDisplayOrder,
   questionNavigator,
@@ -20,7 +21,10 @@ import {
 import type { ExamShell } from "@/lib/examDelivery";
 import {
   clearInProgress,
+  clearLeaveSubmitted,
   loadInProgress,
+  loadLeaveSubmitted,
+  markLeaveSubmitted,
   saveInProgress,
 } from "@/lib/inProgress";
 import { formatNaira } from "@/lib/pricing";
@@ -77,9 +81,21 @@ export interface StoredResult {
    * The session this result came from. The exam room checks it on
    * mount: a saved session for a test that already has a result
    * here is a leftover from before the submit, never a session to
-   * resume.
+   * resume. The session key names the test, never one sitting
+   * of it (the mock group cycles 1..7, a practice subject keeps
+   * its settings), so `startedAt` below is checked with it: a
+   * result from an earlier sitting of the same test never blocks
+   * the sitting in progress from resuming.
    */
   sessionKey?: string;
+  /**
+   * When the sitting this result came from started (ms since
+   * epoch) — the same value the saved session carries, so the
+   * room can tell this sitting's result from an earlier
+   * sitting's. Absent on results stored before this was
+   * recorded.
+   */
+  startedAt?: number;
 }
 
 type Stage = "ready" | "taking" | "paywall";
@@ -126,6 +142,29 @@ async function fetchQuestionStem(
 }
 
 /**
+ * Whether this page load is a refresh of the same page (see
+ * isReloadNavigation). The old page cannot tell a refresh from
+ * a close while it unloads — both fire the leave handlers —
+ * but the new page can, and that is what lets a refresh resume
+ * the test where the student left it while closing,
+ * minimising or leaving still submits. Anything unreadable
+ * counts as not a reload, so the saved session is then checked
+ * the careful way (see the resume effect).
+ */
+function isReload(): boolean {
+  try {
+    // The navigation entries are PerformanceNavigationTiming —
+    // the one entry kind that carries the navigation type.
+    const entries = performance.getEntriesByType(
+      "navigation",
+    ) as PerformanceNavigationTiming[];
+    return isReloadNavigation(entries);
+  } catch {
+    return false;
+  }
+}
+
+/**
  * The exam room, shared by the mock exam and practice by subject.
  *
  * - `shuffle`: shuffle the question order once when the session
@@ -139,7 +178,13 @@ async function fetchQuestionStem(
  *   subjects left to start next. Submitting the last subject
  *   submits the whole exam.
  * - `autoSubmitOnLeave`: only the timed mock — closing, minimising
- *   or leaving the page submits with the answers given so far.
+ *   or leaving the page submits with the answers given so far,
+ *   and the student cannot continue that sitting. A refresh
+ *   fires the same leave handlers as a close, so the leave
+ *   submit keeps the saved session (see fireAutoSubmit): the
+ *   refreshed page resumes the same test, same place, answers
+ *   kept, and the final submit replaces the leave submit's
+ *   saved attempt on the server — one attempt, never two.
  *   Practice sessions are never auto-submitted.
  * - A timed session counts down from a fixed deadline, so a slow
  *   tab cannot stretch it, and submits itself when time runs out.
@@ -153,13 +198,15 @@ async function fetchQuestionStem(
  *   When `persist` is set, the attempt is ALSO saved to the
  *   student's account for their progress history. The submission
  *   is a few KB (ids + answers only), so it fits the keepalive
- *   limit: the submit is one awaited fetch with keepalive, which
- *   also survives the page going away when a student leaves
- *   mid-mock — no sendBeacon, no second code path. The
- *   submission is written to sessionStorage first, before the
- *   request, so if the page dies before the score comes back the
- *   results page can re-score it from there (without saving
- *   again) instead of losing the attempt.
+ *   limit: the finishing submit is one awaited fetch with
+ *   keepalive, and the leave auto-submit (closing, minimising,
+ *   refreshing — see fireAutoSubmit) sends the same body shape
+ *   the same way, so it survives the page going away — no
+ *   sendBeacon either way. The submission is written to
+ *   sessionStorage first, before the request, so if the page
+ *   dies before the score comes back the results page can
+ *   re-score it from there (without saving again) instead of
+ *   losing the attempt.
  * - The exam the room works with is the exam SHELL: the mode,
  *   title, timing, and — per subject — the question ids, in exam
  *   order (see src/lib/examDelivery). No stems reach the browser
@@ -196,16 +243,20 @@ async function fetchQuestionStem(
  *   shuffle). The in-progress session — the exam shell (or the
  *   assembled exam, on saves from before the delivery fix), the
  *   answers, the order, the position and the start time — is saved
- *   to sessionStorage under it, so a student who leaves to pay and
- *   comes back resumes THIS test from where they stopped, with no
- *   answer lost. The save is cleared when the test is submitted,
- *   and the save effect stops writing once submitted — otherwise
- *   the re-render from submitting a subject would write the
- *   session straight back after the clear, and reopening the test
- *   would resume a finished exam. On mount the room also checks
- *   the stored result: a result for this exact test proves it is
- *   finished, so any saved session left for it is dropped instead
- *   of resumed.
+ *   to sessionStorage under it, so a student who leaves to pay,
+ *   refreshes the page mid-test, and comes back resumes THIS test
+ *   from where they stopped, with no answer lost. The save is
+ *   cleared when the test is finished, and the save effect stops
+ *   writing once finished — otherwise the re-render from
+ *   submitting a subject would write the session straight back
+ *   after the clear, and reopening the test would resume a
+ *   finished exam. The leave auto-submit keeps the save (a
+ *   refresh must resume) and leaves a marker naming the sitting
+ *   it submitted instead (see markLeaveSubmitted). On mount the
+ *   room checks both: a stored result for this exact sitting
+ *   proves it is finished, and a fresh visit (not a refresh) to
+ *   a sitting the marker names was already submitted — either
+ *   way the saved session is dropped instead of resumed.
  * - `priceNgn`: the monthly price, shown only on the paywall.
  */
 export default function ExamRoom({
@@ -313,11 +364,19 @@ export default function ExamRoom({
   // test never flashes the wrong ready screen first.
   const [booted, setBooted] = useState(false);
   const startedAtRef = useRef<number>(0);
-  // One submit slot per attempt, shared by the normal submit, the
-  // timer submit and the auto-submit, so an attempt is never
-  // submitted twice — not even when the student closes the tab a
-  // moment after pressing Submit.
+  // One submit slot per attempt, shared by the normal submit and
+  // the timer submit, so a finished test is never submitted
+  // twice. The leave auto-submit has its OWN slot below: it
+  // fires on a refresh too (the leave handlers cannot tell a
+  // refresh from a close), and the test it submits must still
+  // be finishable by hand once the refresh resumes it — a
+  // shared slot would already be claimed by then. The two
+  // submits are one saved attempt on the server (same session
+  // key, same start time — see POST /api/attempts), and the
+  // leave submit never fires after a final submit in this page
+  // (submittedRef below), so nothing is ever submitted twice.
   const submitterRef = useRef(createSubmitOnce());
+  const leaveSubmitterRef = useRef(createSubmitOnce());
   const questionRef = useRef<HTMLDivElement | null>(null);
   const answersRef = useRef<(number | null)[]>([]);
   // The test identity finish() needs — mode, title, timing, the
@@ -367,28 +426,37 @@ export default function ExamRoom({
   }, [stage]);
 
   // Resume a saved session for this exact test, if there is one:
-  // the student left to subscribe (or left a practice session) and
-  // has come back. With 10 answers already given and no active
-  // subscription, they land straight back at the paywall — there is
-  // no way to answer an 11th question without paying.
+  // the student left to subscribe (or left a practice session),
+  // refreshed the page mid-test, and has come back. With 10
+  // answers already given and no active subscription, they land
+  // straight back at the paywall — there is no way to answer an
+  // 11th question without paying.
   // This MUST run in an effect: sessionStorage exists only in the
   // browser, so the restore cannot happen during render (the server
   // render has no storage to read). The loading gate above means
   // the one extra render is invisible.
   /* eslint-disable react-hooks/set-state-in-effect -- client-only restore, see above */
   useEffect(() => {
+    const saved = loadInProgress(sessionStorage, sessionKey);
     // A test this student already submitted must never resume.
     // The submit clears the saved session, but a save left from
     // before that fix — or written back after the clear by the
     // re-render that submitted the last subject — can still be
-    // here. A stored result for this exact test proves it is
+    // here. A stored result for this exact sitting proves it is
     // finished, so drop the leftover instead of resuming it.
+    // The result names its sitting by session key AND start
+    // time: the same test taken again later (the mock group
+    // cycles back to this one, a practice subject keeps its
+    // settings) carries the same session key but a different
+    // start time, and an old result must never block the new
+    // sitting from resuming — above all on a refresh.
     let alreadyFinished = false;
     try {
       const raw = sessionStorage.getItem(RESULT_STORAGE_KEY);
-      if (raw) {
+      if (raw && saved) {
         const prev = JSON.parse(raw) as Partial<StoredResult>;
-        alreadyFinished = prev?.sessionKey === sessionKey;
+        alreadyFinished =
+          prev?.sessionKey === sessionKey && prev?.startedAt === saved.startedAt;
       }
     } catch {
       // An unreadable result is treated as no result: the saved
@@ -396,11 +464,34 @@ export default function ExamRoom({
     }
     if (alreadyFinished) {
       clearInProgress(sessionStorage, sessionKey);
+      clearLeaveSubmitted(sessionStorage, sessionKey);
       setBooted(true);
       return;
     }
-    const saved = loadInProgress(sessionStorage, sessionKey);
     if (saved) {
+      // The leave auto-submit (closing, minimising or leaving a
+      // timed mock) submits the sitting but keeps the saved
+      // session, because a refresh fires the same leave handlers
+      // as a close and the refresh must come back to the same
+      // test, same place, answers kept. The new page can tell
+      // them apart: a refresh is a "reload" navigation and
+      // resumes below; a fresh visit back to this test (the back
+      // button from the results, a link) whose saved sitting was
+      // leave-submitted — the marker the leave submit left
+      // behind names it — was already submitted, so the save is
+      // dropped and the student starts again, never continuing
+      // a submitted test. A marker for a different sitting never
+      // blocks this one, and leaving to pay writes no marker, so
+      // the return from paying still resumes exactly as before.
+      if (
+        !isReload() &&
+        loadLeaveSubmitted(sessionStorage, sessionKey) === saved.startedAt
+      ) {
+        clearInProgress(sessionStorage, sessionKey);
+        clearLeaveSubmitted(sessionStorage, sessionKey);
+        setBooted(true);
+        return;
+      }
       // A shell save is this test only when its ids are the
       // ids of the test on this page: the pinned exam is the
       // same for every visit to this test, so a shell with
@@ -506,10 +597,12 @@ export default function ExamRoom({
       const examNow = examMetaRef.current;
       if (!examNow || !submitterRef.current.tryClaim()) return;
       // The test is done — stop the save effect writing anything
-      // more, then drop the saved session so a later visit starts
-      // a fresh test instead of resuming this one.
+      // more, then drop the saved session (and any leave-submit
+      // marker for this sitting) so a later visit starts a fresh
+      // test instead of resuming this one.
       submittedRef.current = true;
       clearInProgress(sessionStorage, sessionKey);
+      clearLeaveSubmitted(sessionStorage, sessionKey);
       // Send ONLY question ids + chosen answers. The correct
       // answers are not in this browser to send, and the score is
       // computed by the server from its own banks — a tampered
@@ -527,6 +620,12 @@ export default function ExamRoom({
         order: orderRef.current ?? undefined,
         autoSubmitted: wasAuto,
         sessionKey,
+        // The sitting's identity with the session key (see
+        // ScoreSubmission): the leave auto-submit of this
+        // sitting sent the same pair, so the server replaces
+        // its saved attempt with this final one instead of
+        // keeping both.
+        startedAt: startedAtRef.current || undefined,
         save: persist === true,
       };
       // Write the submission to storage BEFORE the request, while
@@ -571,6 +670,7 @@ export default function ExamRoom({
               subscribed,
               order: orderRef.current ?? undefined,
               sessionKey,
+              startedAt: startedAtRef.current || undefined,
               savedToAccount: data.savedToAccount === true,
             };
             try {
@@ -601,17 +701,36 @@ export default function ExamRoom({
 
   // Submit this attempt automatically, with the answers given so
   // far, because the student closed, minimised, switched away from
-  // or otherwise left the page. Fires at most once per attempt.
-  // Never fires at the paywall: leaving to subscribe is not
-  // leaving the test, and the saved session is what brings them back.
-  // Never fires with nothing answered: leaving a test the student
-  // never started must not submit it — the pinned session stays
-  // and they resume it instead, and no review of questions they
-  // never answered is shown. The submit goes by fetch with
-  // keepalive (see finish): the small ids-and-answers body fits
-  // the keepalive limit, so the request survives the page going
-  // away.
+  // or otherwise left the page. Fires at most once per page, and
+  // never after a final submit in this page (the normal or
+  // timed-out submit already saved the attempt). Never fires at
+  // the paywall: leaving to subscribe is not leaving the test, and
+  // the saved session is what brings them back. Never fires with
+  // nothing answered: leaving a test the student never started
+  // must not submit it — the pinned session stays and they resume
+  // it instead, and no review of questions they never answered is
+  // shown.
+  //
+  // This is its OWN submit, not finish(): a refresh fires the
+  // same leave handlers as a close, and the refresh must come
+  // back to the same test, same place, answers kept — so the
+  // saved session is NOT dropped here and no result is written
+  // (a stored result would tell the resumed page the test is
+  // finished). Instead a marker is left naming the sitting this
+  // submit submitted (see markLeaveSubmitted): the resumed page
+  // tells a refresh from a fresh visit (isReload) and resumes
+  // only the refresh, while a fresh visit back to a submitted
+  // sitting starts again. The final submit of the sitting
+  // carries the same session key and start time, so the server
+  // replaces this submit's saved attempt with the final one —
+  // one attempt, one mock-group step, never two. The pending
+  // submission is written as finish() writes it, so the results
+  // page can re-score this submit when the student lands there
+  // after minimising or switching away. The request goes by
+  // fetch with keepalive: the small ids-and-answers body fits
+  // the keepalive limit, so it survives the page going away.
   const fireAutoSubmit = useCallback(() => {
+    if (submittedRef.current) return;
     if (
       !shouldAutoSubmitOnLeave(
         autoSubmitOnLeave,
@@ -620,15 +739,70 @@ export default function ExamRoom({
       )
     )
       return;
-    finish(answersRef.current, true);
-  }, [autoSubmitOnLeave, finish]);
+    const examNow = examMetaRef.current;
+    if (!examNow || !leaveSubmitterRef.current.tryClaim()) return;
+    const finalAnswers = answersRef.current;
+    const submission: ScoreSubmission = {
+      mode: examNow.mode,
+      title: examNow.title,
+      durationMin: examNow.durationMin,
+      subjects: examNow.subjects,
+      answers: examNow.questionIds.map((id, i) => ({
+        id,
+        chosen: finalAnswers[i] ?? null,
+      })),
+      order: orderRef.current ?? undefined,
+      autoSubmitted: true,
+      sessionKey,
+      startedAt: startedAtRef.current || undefined,
+      save: persist === true,
+    };
+    // Written before the request, while this page is still
+    // alive, exactly as finish() writes it: if the score never
+    // comes back, the results page re-scores from here.
+    try {
+      const pending: PendingSubmission = { submission, subscribed };
+      sessionStorage.setItem(PENDING_STORAGE_KEY, JSON.stringify(pending));
+    } catch {
+      // sessionStorage unavailable — the submit below still goes
+      // out; only the results-page recovery is lost.
+    }
+    if (startedAtRef.current) {
+      markLeaveSubmitted(sessionStorage, sessionKey, startedAtRef.current);
+    }
+    // Fire and forget: the response is never read here (no
+    // result is stored — see above), and during an unload it
+    // may never arrive. keepalive is what lets the request
+    // survive the page going away.
+    fetch("/api/attempts", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(submission),
+      keepalive: true,
+    }).catch(() => {
+      // The request never reached the server — the pending
+      // submission above is what the results page re-scores
+      // from, exactly as a mid-submit page death does today.
+    });
+    // Minimising or switching away keeps the page alive: land
+    // the student on the results, so they cannot continue a
+    // submitted test. During an unload (close, refresh) this
+    // navigation simply never happens — the page is already
+    // going away, and a refresh reloads this test and resumes.
+    router.push("/results");
+  }, [autoSubmitOnLeave, persist, router, sessionKey, subscribed]);
 
   // Leaving a timed mock while it is still going submits the
   // answers given so far. Minimising, switching tabs or apps, and
   // locking the screen hide the page; closing, refreshing or
-  // navigating away unloads it. No leave-confirmation prompt is
-  // shown: the submit is automatic, and a prompt the student could
-  // cancel would conflict with a submit that already fired.
+  // navigating away unloads it. The handlers cannot tell a
+  // refresh from a close — both fire them — so the submit they
+  // fire keeps the saved session (see fireAutoSubmit) and the
+  // reloaded page resumes the test where the student left it,
+  // while closing, minimising or leaving still submits for
+  // good. No leave-confirmation prompt is shown: the submit is
+  // automatic, and a prompt the student could cancel would
+  // conflict with a submit that already fired.
   useEffect(() => {
     if (stage !== "taking" || !autoSubmitOnLeave) return;
     const onHidden = () => {
@@ -644,8 +818,8 @@ export default function ExamRoom({
       window.removeEventListener("beforeunload", onBeforeUnload);
       window.removeEventListener("pagehide", onPageHide);
       // Leaving by the back button or an in-app link unmounts this
-      // page; the submit slot guards against a second submit after
-      // a normal or timed-out submit.
+      // page; fireAutoSubmit itself refuses a second submit after
+      // a normal or timed-out submit in this page.
       fireAutoSubmit();
     };
     // eslint-disable-next-line react-hooks/exhaustive-deps
