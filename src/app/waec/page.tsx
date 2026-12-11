@@ -22,6 +22,43 @@ export const metadata: Metadata = {
  * papers that have actually landed in the bank are offered: a
  * subject or year with no file simply does not appear.
  */
+/**
+ * Picker order: English first, then Mathematics, then the other
+ * core subjects, then the rest. A subject not listed here (a new
+ * one landing in the bank) follows after, alphabetically. Both
+ * English slugs are listed so English leads whichever slug its
+ * papers land under.
+ */
+const SUBJECT_ORDER = [
+  "english",
+  "english-language",
+  "mathematics",
+  "biology",
+  "chemistry",
+  "physics",
+  "further-mathematics",
+  "economics",
+  "government",
+  "literature-in-english",
+  "civic-education",
+  "agricultural-science",
+  "computer-studies",
+  "data-processing",
+  "commerce",
+  "principles-of-accounts",
+  "geography",
+  "christian-religious-studies",
+  "islamic-religious-studies",
+  "marketing",
+  "animal-husbandry",
+  "yoruba",
+];
+
+function subjectRank(slug: string): number {
+  const index = SUBJECT_ORDER.indexOf(slug);
+  return index === -1 ? SUBJECT_ORDER.length : index;
+}
+
 export default async function WaecPage() {
   await requireUser("/waec");
   const papers = await listWaecPapers();
@@ -47,7 +84,12 @@ export default async function WaecPage() {
         </p>
       ) : (
         <div className="mt-6 grid gap-3 sm:grid-cols-2">
-          {[...bySubject.entries()].map(([slug, entry]) => (
+          {[...bySubject.entries()]
+            .sort(
+              ([slugA, a], [slugB, b]) =>
+                subjectRank(slugA) - subjectRank(slugB) || a.name.localeCompare(b.name),
+            )
+            .map(([slug, entry]) => (
             <div key={slug} className="card">
               <p className="font-bold text-tg-blue-deep">{entry.name}</p>
               <div className="mt-3 flex flex-wrap gap-2">
