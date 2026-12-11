@@ -1,7 +1,8 @@
 /**
  * Account emails — SERVER ONLY.
  *
- * The verification code sent at sign-up and the password-reset
+ * The verification code sent at sign-up, the sign-in code sent
+ * on every email + password sign-in, and the password-reset
  * link. Same mail setup as the subscription receipts: Resend
  * from no-reply@techgeniusjambpractice.com when RESEND_API_KEY
  * is set, Gmail SMTP from techgenius872@gmail.com otherwise
@@ -37,6 +38,27 @@ export async function sendVerificationCodeEmail(
     : createMailTransport(AUTH_EMAIL_FROM);
   if (!mail) return { sent: false, reason: "not-configured" };
   const { subject, text, html } = buildVerificationEmail(code, minutesValid);
+  await mail.transporter.sendMail({ from: mail.from, to: email, subject, text, html });
+  return { sent: true };
+}
+
+/** Sends the sign-in code email — the code a student enters
+ * after a correct password at sign-in. Same setup and rules as
+ * the sign-up code email; only the wording is for signing in.
+ * "not-configured" when neither Resend nor Gmail is set up. A
+ * failed send throws — the caller decides what the student
+ * sees. */
+export async function sendSigninCodeEmail(
+  email: string,
+  code: string,
+  minutesValid: number,
+  transporter?: Transporter,
+): Promise<SendMailResult> {
+  const mail = transporter
+    ? { transporter, from: AUTH_EMAIL_FROM }
+    : createMailTransport(AUTH_EMAIL_FROM);
+  if (!mail) return { sent: false, reason: "not-configured" };
+  const { subject, text, html } = buildSigninCodeEmail(code, minutesValid);
   await mail.transporter.sendMail({ from: mail.from, to: email, subject, text, html });
   return { sent: true };
 }
@@ -88,6 +110,41 @@ techgenius872@gmail.com`;
 <p style="font-size: 28px; font-weight: bold; letter-spacing: 6px;">${code}</p>
 <p>Enter it on the verification page to confirm your email and finish creating your account. The code expires in ${minutesValid} minutes.</p>
 <p>If you did not create a Tech Genius JAMB Practice account, ignore this email.</p>
+<p>— Tech Genius JAMB Practice<br><a href="mailto:techgenius872@gmail.com">techgenius872@gmail.com</a></p>`;
+
+  return { subject, text, html };
+}
+
+/**
+ * Builds the sign-in code email — subject, plain text and HTML —
+ * from the 6-digit code. Same shape as the sign-up verification
+ * email; the wording is for signing in, not creating an account,
+ * so a student signing in never reads sign-up instructions.
+ */
+export function buildSigninCodeEmail(code: string, minutesValid: number): {
+  subject: string;
+  text: string;
+  html: string;
+} {
+  const subject = "Your Tech Genius JAMB Practice sign-in code";
+  const text = `Hello,
+
+Your sign-in code is:
+
+${code}
+
+Enter it on the sign-in page to finish signing in to your Tech Genius JAMB Practice account. The code expires in ${minutesValid} minutes.
+
+If you did not try to sign in, ignore this email.
+
+— Tech Genius JAMB Practice
+techgenius872@gmail.com`;
+
+  const html = `<p>Hello,</p>
+<p>Your sign-in code is:</p>
+<p style="font-size: 28px; font-weight: bold; letter-spacing: 6px;">${code}</p>
+<p>Enter it on the sign-in page to finish signing in to your Tech Genius JAMB Practice account. The code expires in ${minutesValid} minutes.</p>
+<p>If you did not try to sign in, ignore this email.</p>
 <p>— Tech Genius JAMB Practice<br><a href="mailto:techgenius872@gmail.com">techgenius872@gmail.com</a></p>`;
 
   return { subject, text, html };

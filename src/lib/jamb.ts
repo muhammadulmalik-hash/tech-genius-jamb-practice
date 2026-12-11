@@ -45,7 +45,7 @@ export type SubjectSlug =
   | "music"
   | "physical-and-health-education"
   | "yoruba"
-  | "lekki-headmaster";
+  | "wounds-to-wings";
 
 export interface Subject {
   slug: SubjectSlug;
@@ -97,16 +97,18 @@ export function subjectBySlug(slug: string): Subject | undefined {
  * those flows use (subjectBySlug, hasQuestionBank, loadAllBanks)
  * only ever see SUBJECTS.
  *
- * "Lekki Headmaster" is the JAMB Use of English novel ("The
- * Lekki Headmaster" by Kabir Alabi Garba): students practise it
- * on its own, chapter by chapter, but it is not a JAMB subject,
- * so it must never be picked for a mock or a course combination.
- * mockCount 0 means "never in a mock"; bankTarget 100 is the
- * size of one set — the novel has two sets of 100, like the other
- * subjects, and the rotation picks between them.
+ * "Wounds to Wings" is the JAMB Use of English novel ("Wounds
+ * to Wings: A Journey of Reclamation and Rise" by Samuel
+ * Adekoya): students practise it on its own, chapter by
+ * chapter, but it is not a JAMB subject, so it must never be
+ * picked for a mock or a course combination. mockCount 0 means
+ * "never in a mock"; bankTarget 70 is the size of one set — the
+ * novel has two sets of 70, and the rotation picks between
+ * them. The novel slot in the English mock (10 per group) draws
+ * from the English bank's own novel questions, not this bank.
  */
 export const PRACTICE_ONLY_SUBJECTS: Subject[] = [
-  { slug: "lekki-headmaster", name: "Lekki Headmaster", mockCount: 0, bankTarget: 100 },
+  { slug: "wounds-to-wings", name: "Wounds to Wings", mockCount: 0, bankTarget: 70 },
 ];
 
 /** Every subject a student may practise, in picker order: Use of
@@ -128,18 +130,18 @@ export function isPracticeOnlySubject(slug: string): boolean {
   return PRACTICE_ONLY_SUBJECTS.some((s) => s.slug === slug);
 }
 
-/** The story page for the Lekki Headmaster novel: students read
+/** The story page for the Wounds to Wings novel: students read
  * the retelling there before answering its questions. Only the
  * novel has a story page — every other practice subject starts
  * its session straight from the picker. */
-export const LEKKI_STORY_PATH = "/practice/lekki-headmaster/story";
+export const WOUNDS_STORY_PATH = "/practice/wounds-to-wings/story";
 
 /** The story page for a subject, or null when the subject has
  * none. Kept explicit (not "every practice-only subject") so a
  * future practice-only subject does not silently gain a story
  * link it has no content for. */
 export function storyPathForSubject(slug: string): string | null {
-  return slug === "lekki-headmaster" ? LEKKI_STORY_PATH : null;
+  return slug === "wounds-to-wings" ? WOUNDS_STORY_PATH : null;
 }
 
 /** A full JAMB mock: English + exactly 3 other subjects. */
@@ -225,7 +227,7 @@ export function shouldAutoSubmitOnLeave(
  * bank with no groups at all behaves exactly as before, the mock
  * drawing from the whole set (see pickMockSectionQuestions).
  * `topic` must match a NERDC syllabus topic for the subject — or, for the practice-only
- * novel subject, a chapter title of "The Lekki Headmaster".
+ * novel subject, a chapter title of "Wounds to Wings".
  */
 export interface PracticeQuestion {
   id: string;

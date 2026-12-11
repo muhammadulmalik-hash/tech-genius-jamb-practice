@@ -11,7 +11,7 @@ import { subjectPageIntro, topicsFromBank } from "@/lib/subjectPages";
  * the bank — they never show bank questions, so the free-trial
  * protections are not bypassed — and they carry no prices and
  * no subscription mentions: nothing about subscription appears
- * on the public site. Lekki Headmaster is practice-only and is
+ * on the public site. Wounds to Wings is practice-only and is
  * not in SUBJECTS, so it gets no page here.
  */
 export const dynamicParams = false;

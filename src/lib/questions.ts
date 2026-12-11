@@ -23,8 +23,8 @@
  *
  * The full bank target is 120 English questions and 80 per other
  * subject; every bank is full (26 subjects: English plus 25).
- * The practice-only novel subject ("Lekki Headmaster") has two
- * sets of 100 questions each, like the other subjects' two sets.
+ * The practice-only novel subject ("Wounds to Wings") has two
+ * sets of 70 questions each, like the other subjects' two sets.
  * Any subject with no file for a later set yet falls back to
  * Set 1 for that set (see loadQuestionBank) instead of failing.
  */

@@ -1,9 +1,12 @@
 import { describe, expect, it, vi, beforeEach } from "vitest";
 import {
   hashVerificationCode,
+  issueSigninCode,
   issueVerificationCode,
+  resendSigninCode,
   resendVerificationCode,
   verifyCode,
+  verifySigninCode,
   MAX_VERIFICATION_ATTEMPTS,
 } from "./verification";
 
@@ -24,7 +27,7 @@ type TokenRow = {
   createdAt: Date;
 };
 
-type UserRow = { id: string; email: string; emailVerified: boolean };
+type UserRow = { id: string; email: string; emailVerified: boolean; passwordHash: string | null };
 
 const tokens = new Map<string, TokenRow>();
 const users = new Map<string, UserRow>();
@@ -63,6 +66,11 @@ function codeFromMail(mailer: { sendMail: ReturnType<typeof vi.fn> }): string {
   const match = args.text.match(/\b(\d{6})\b/);
   if (!match) throw new Error("no code in the sent email");
   return match[1];
+}
+
+function lastMailText(mailer: { sendMail: ReturnType<typeof vi.fn> }): string {
+  const calls = mailer.sendMail.mock.calls;
+  return (calls[calls.length - 1][0] as { text: string }).text;
 }
 
 function wireStore() {
@@ -125,8 +133,12 @@ function wireStore() {
 const NOW = new Date("2026-12-03T12:00:00.000Z");
 const MINUTE = 60 * 1000;
 
-function seedUser(emailVerified = false, email = "aisha@example.com"): UserRow {
-  const user: UserRow = { id: "user-1", email, emailVerified };
+function seedUser(
+  emailVerified = false,
+  email = "aisha@example.com",
+  passwordHash: string | null = "scrypt$deadbeef$deadbeef",
+): UserRow {
+  const user: UserRow = { id: "user-1", email, emailVerified, passwordHash };
   users.set(user.id, user);
   return user;
 }
@@ -157,6 +169,15 @@ describe("email verification", () => {
     expect(result).toEqual({ ok: true, userId: "user-1" });
     expect(users.get("user-1")?.emailVerified).toBe(true);
     expect(tokens.size).toBe(0);
+  });
+
+  it("a sign-up code email is still worded for creating the account", async () => {
+    seedUser(false);
+    const mailer = fakeMailer();
+    await issueVerificationCode("user-1", "aisha@example.com", mailer as never, NOW);
+    const text = lastMailText(mailer);
+    expect(text).toContain("finish creating your account");
+    expect(text).not.toContain("signing in");
   });
 
   it("a used code cannot be used again", async () => {
@@ -316,5 +337,149 @@ describe("email verification", () => {
     expect(users.get("user-1")?.email).toBe("kennedy@gmail.com");
     const sentTo = (mailer.sendMail.mock.calls[1][0] as { to: string }).to;
     expect(sentTo).toBe("kennedy@gmail.com");
+  });
+});
+
+describe("sign-in codes", () => {
+  beforeEach(() => {
+    tokens.clear();
+    users.clear();
+    nextId = 1;
+    vi.clearAllMocks();
+    wireStore();
+  });
+
+  it("a sign-in code email is worded for signing in, not creating an account", async () => {
+    seedUser(true);
+    const mailer = fakeMailer();
+    await issueSigninCode("user-1", "aisha@example.com", mailer as never, NOW);
+    const text = lastMailText(mailer);
+    expect(text).toContain("finish signing in");
+    expect(text).not.toContain("creating your account");
+    // The code in that email still verifies the sign-in.
+    const code = codeFromMail(mailer);
+    expect(await verifySigninCode("aisha@example.com", code, NOW)).toMatchObject({ ok: true });
+  });
+
+  it("a sign-in code works for a verified password account and is single-use", async () => {
+    seedUser(true);
+    const mailer = fakeMailer();
+    await issueSigninCode("user-1", "aisha@example.com", mailer as never, NOW);
+    const code = codeFromMail(mailer);
+
+    const result = await verifySigninCode("aisha@example.com", code, new Date(NOW.getTime() + MINUTE));
+    expect(result).toEqual({ ok: true, userId: "user-1" });
+    // The account was already verified — the code changes nothing
+    // about that — and the code is gone after one use.
+    expect(users.get("user-1")?.emailVerified).toBe(true);
+    expect(tokens.size).toBe(0);
+    expect(await verifySigninCode("aisha@example.com", code, NOW)).toEqual({
+      ok: false,
+      reason: "invalid",
+    });
+  });
+
+  it("a sign-in code refuses a Google-only account, even with a live code", async () => {
+    // A Google account has no password, so it can never reach
+    // the code step — but the check refuses it anyway, so a code
+    // alone can never sign in as an account that has no password.
+    seedUser(true, "aisha@example.com", null);
+    const mailer = fakeMailer();
+    await issueSigninCode("user-1", "aisha@example.com", mailer as never, NOW);
+    const code = codeFromMail(mailer);
+    expect(await verifySigninCode("aisha@example.com", code, NOW)).toEqual({
+      ok: false,
+      reason: "invalid",
+    });
+    // The refused code is still live for nobody — it was never
+    // checked, so it was not consumed.
+    expect(tokens.size).toBe(1);
+  });
+
+  it("a wrong sign-in code is counted, and the 5th kills the code", async () => {
+    seedUser(true);
+    const mailer = fakeMailer();
+    await issueSigninCode("user-1", "aisha@example.com", mailer as never, NOW);
+    const code = codeFromMail(mailer);
+    for (let i = 0; i < MAX_VERIFICATION_ATTEMPTS - 1; i += 1) {
+      expect(await verifySigninCode("aisha@example.com", "000000", NOW)).toEqual({
+        ok: false,
+        reason: "invalid",
+      });
+    }
+    expect(await verifySigninCode("aisha@example.com", "000000", NOW)).toEqual({
+      ok: false,
+      reason: "locked",
+    });
+    expect(tokens.size).toBe(0);
+    expect(await verifySigninCode("aisha@example.com", code, NOW)).toEqual({
+      ok: false,
+      reason: "invalid",
+    });
+  });
+
+  it("an expired sign-in code is rejected and deleted", async () => {
+    seedUser(true);
+    const mailer = fakeMailer();
+    await issueSigninCode("user-1", "aisha@example.com", mailer as never, NOW);
+    const code = codeFromMail(mailer);
+    expect(
+      await verifySigninCode("aisha@example.com", code, new Date(NOW.getTime() + 21 * MINUTE)),
+    ).toEqual({ ok: false, reason: "expired" });
+    expect(tokens.size).toBe(0);
+  });
+
+  it("a sign-in resend issues a fresh code to a verified password account", async () => {
+    seedUser(true);
+    const mailer = fakeMailer();
+    await issueSigninCode("user-1", "aisha@example.com", mailer as never, NOW);
+    const firstCode = codeFromMail(mailer);
+    const again = await resendSigninCode(
+      "aisha@example.com",
+      mailer as never,
+      new Date(NOW.getTime() + 61 * 1000),
+    );
+    expect(again).toEqual({ ok: true, sent: true });
+    expect(tokens.size).toBe(1);
+    expect(await verifySigninCode("aisha@example.com", firstCode, NOW)).toEqual({
+      ok: false,
+      reason: "invalid",
+    });
+    const secondCode = codeFromMail(mailer);
+    expect(await verifySigninCode("aisha@example.com", secondCode, NOW)).toMatchObject({
+      ok: true,
+    });
+  });
+
+  it("a sign-in resend is refused within a minute of the last code", async () => {
+    seedUser(true);
+    const mailer = fakeMailer();
+    await issueSigninCode("user-1", "aisha@example.com", mailer as never, NOW);
+    const again = await resendSigninCode(
+      "aisha@example.com",
+      mailer as never,
+      new Date(NOW.getTime() + 30 * 1000),
+    );
+    expect(again).toEqual({ ok: false, reason: "cooldown", retryAfterSeconds: 30 });
+    expect(mailer.sendMail).toHaveBeenCalledOnce();
+  });
+
+  it("a sign-in resend sends nothing for unknown, unverified or Google-only accounts", async () => {
+    const mailer = fakeMailer();
+    expect(await resendSigninCode("ghost@example.com", mailer as never, NOW)).toEqual({
+      ok: true,
+      sent: false,
+    });
+    seedUser(false);
+    expect(await resendSigninCode("aisha@example.com", mailer as never, NOW)).toEqual({
+      ok: true,
+      sent: false,
+    });
+    seedUser(true, "aisha@example.com", null);
+    expect(await resendSigninCode("aisha@example.com", mailer as never, NOW)).toEqual({
+      ok: true,
+      sent: false,
+    });
+    expect(mailer.sendMail).not.toHaveBeenCalled();
   });
 });

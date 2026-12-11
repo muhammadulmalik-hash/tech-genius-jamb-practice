@@ -85,6 +85,47 @@ export interface StoredResult {
 type Stage = "ready" | "taking" | "paywall";
 
 /**
+ * Fetch one question's stem from the pinned exam — the same
+ * client-safe payload the display fetch has always used: stem,
+ * options and image, never the answer or the explanation.
+ *
+ * `prefetch` asks the endpoint not to record the view (see
+ * prefetch=1 on GET /api/exam-questions): a prefetched stem is
+ * held until the student opens it, and the view is recorded by
+ * the display fetch then. Returns null when the free view
+ * budget refuses the question (402 with needsSubscription) —
+ * the caller shows the subscribe prompt instead of a load
+ * error, for a display fetch, and ignores it for a prefetch
+ * (the display fetch refuses again when the student gets
+ * there). `signal` lets a stale prefetch be aborted when the
+ * student moves on before it lands.
+ */
+async function fetchQuestionStem(
+  sessionKey: string,
+  index: number,
+  prefetch: boolean,
+  signal?: AbortSignal,
+): Promise<ClientQuestion | null> {
+  const url =
+    `/api/exam-questions?sessionKey=${encodeURIComponent(sessionKey)}` +
+    `&index=${index}${prefetch ? "&prefetch=1" : ""}`;
+  const res = await fetch(url, signal ? { signal } : undefined);
+  if (res.status === 402) {
+    const data = (await res.json().catch(() => ({}))) as {
+      needsSubscription?: unknown;
+    };
+    if (data.needsSubscription === true) return null;
+    throw new Error(`Question ${res.status}`);
+  }
+  if (!res.ok) throw new Error(`Question ${res.status}`);
+  const data = (await res.json()) as { question?: ClientQuestion };
+  if (!data.question || typeof data.question !== "object") {
+    throw new Error("Bad question");
+  }
+  return data.question;
+}
+
+/**
  * The exam room, shared by the mock exam and practice by subject.
  *
  * - `shuffle`: shuffle the question order once when the session
@@ -127,9 +168,15 @@ type Stage = "ready" | "taking" | "paywall";
  *   on the server, only when the student opens that question.
  *   The browser holds the stems the student has actually opened
  *   — never the whole mock or the whole practice subject at
- *   once. Nothing in this room ever reads a correct answer —
- *   there is none to read: the stems arrive without answers
- *   (see toClientExam), and the score is computed server-side.
+ *   once. While the student reads one question, the next
+ *   question's stem is prefetched in the background (see the
+ *   prefetch effect below), so moving on never waits on the
+ *   network — one question only, and a prefetched stem never
+ *   counts as a view: the view is recorded by the display fetch
+ *   when the student opens it. Nothing in this room ever reads
+ *   a correct answer — there is none to read: the stems arrive
+ *   without answers (see toClientExam), and the score is
+ *   computed server-side.
  * - A saved session from before this delivery change still
  *   holds the full client-safe exam, and still resumes exactly
  *   as before — its questions are already in the save, so no
@@ -244,6 +291,23 @@ export default function ExamRoom({
   // Bumped by the retry button so the fetch effect runs again
   // for the same question.
   const [fetchAttempt, setFetchAttempt] = useState(0);
+  // Which assembled indices the server has recorded a view
+  // for. A stem fetched by the display fetch counts at once; a
+  // stem that arrived by prefetch counts only once the
+  // recording fetch for it has landed. A ref, not state: it
+  // never changes what renders, only which fetches the effects
+  // fire — and it is the client side of the view budget (see
+  // the display fetch below and prefetch=1 on the endpoint).
+  const recordedRef = useRef<Set<number>>(new Set());
+  // Recording fetches in flight, by assembled index, so the
+  // display fetch never fires two of them for one question:
+  // the effect re-runs whenever `loaded` changes, and a
+  // recording already running must not be started again.
+  const recordingRef = useRef<Set<number>>(new Set());
+  // The one prefetch in flight, if any — its index and its
+  // abort controller, so a prefetch for a question that is no
+  // longer next is stopped instead of landing late.
+  const prefetchRef = useRef<{ index: number; controller: AbortController } | null>(null);
   // False until the first client-side check for a saved session has
   // run — the room shows a loading note until then, so a resumed
   // test never flashes the wrong ready screen first.
@@ -781,36 +845,70 @@ export default function ExamRoom({
   // spent, so the room shows the subscribe prompt for this
   // question instead of a load error — the question is not
   // broken, it is behind the subscription.
+  //
+  // A stem that arrived by prefetch is already on screen, so
+  // the student sees it at once — but its view has not been
+  // recorded yet (a prefetch never counts as a view). Opening
+  // it fires the same fetch again, in the background, to
+  // record the view: the stem stays on screen whatever that
+  // fetch does, and a failed recording is retried when the
+  // student comes back to the question. If the recording is
+  // refused with a 402 — the budget was spent on other
+  // questions after the prefetch landed — the subscribe prompt
+  // shows instead of the prefetched stem (see the render
+  // below): a free user never sees an 11th stem.
   /* eslint-disable react-hooks/set-state-in-effect -- fetch result lands in state, see above */
   useEffect(() => {
     if (restoredExam) return;
     if (stage !== "taking" || activeSection === null || !order) return;
     const index = order[current];
-    if (index === undefined || loaded.has(index)) return;
+    if (index === undefined) return;
+    // Already on screen with its view recorded: nothing to fetch.
+    if (loaded.has(index) && recordedRef.current.has(index)) return;
     let cancelled = false;
+    if (loaded.has(index)) {
+      // Prefetched stem on screen: show it at once and record
+      // the view in the background.
+      if (recordingRef.current.has(index)) return;
+      recordingRef.current.add(index);
+      setLoadError(null);
+      fetchQuestionStem(sessionKey, index, false)
+        .then((question) => {
+          recordingRef.current.delete(index);
+          if (cancelled) return;
+          if (question === null) {
+            setViewPaywalledFor(index);
+            return;
+          }
+          recordedRef.current.add(index);
+          setLoaded((prev) => {
+            const next = new Map(prev);
+            next.set(index, question);
+            return next;
+          });
+        })
+        .catch(() => {
+          recordingRef.current.delete(index);
+          // Silent: the prefetched stem is on screen, and the
+          // recording is retried when the student comes back
+          // to this question.
+        });
+      return () => {
+        cancelled = true;
+      };
+    }
+    // Not loaded: fetch it as before — the question appears
+    // only when its stem arrives, and a failure shows the retry
+    // card.
     setLoadError(null);
-    fetch(`/api/exam-questions?sessionKey=${encodeURIComponent(sessionKey)}&index=${index}`)
-      .then(async (res) => {
-        if (res.status === 402) {
-          const data = (await res.json().catch(() => ({}))) as {
-            needsSubscription?: unknown;
-          };
-          if (data.needsSubscription === true) return null;
-          throw new Error(`Question ${res.status}`);
-        }
-        if (!res.ok) throw new Error(`Question ${res.status}`);
-        const data = (await res.json()) as { question?: ClientQuestion };
-        if (!data.question || typeof data.question !== "object") {
-          throw new Error("Bad question");
-        }
-        return data.question;
-      })
+    fetchQuestionStem(sessionKey, index, false)
       .then((question) => {
         if (cancelled) return;
         if (question === null) {
           setViewPaywalledFor(index);
           return;
         }
+        recordedRef.current.add(index);
         setLoaded((prev) => {
           const next = new Map(prev);
           next.set(index, question);
@@ -827,6 +925,51 @@ export default function ExamRoom({
     };
   }, [stage, activeSection, current, order, restoredExam, loaded, sessionKey, fetchAttempt]);
   /* eslint-enable react-hooks/set-state-in-effect */
+  // Prefetch the next question's stem while the student reads
+  // this one, so moving on never waits on the network. One
+  // question only — the next in this section, never past its
+  // end (Previous/Next and the navigator all stay inside the
+  // section) — and never a question already opened: a stem
+  // already in `loaded` is shown from there. The prefetch never
+  // records a view and never shows an error: a failed prefetch
+  // just means the next question is fetched when the student
+  // gets to it, exactly as before, and a 402 means the display
+  // fetch will show the subscribe prompt then. A prefetch for a
+  // question that is no longer next is aborted, so a slow
+  // connection is never spent on a stem the student moved past.
+  useEffect(() => {
+    if (restoredExam) return;
+    if (stage !== "taking" || activeSection === null || !order) return;
+    if (!currentQuestion) return;
+    const nextIndex = order[current + 1];
+    // The target changed: stop a prefetch for a question that
+    // is no longer next.
+    if (prefetchRef.current && prefetchRef.current.index !== nextIndex) {
+      prefetchRef.current.controller.abort();
+      prefetchRef.current = null;
+    }
+    if (withinSection >= currentSection.length - 1) return;
+    if (nextIndex === undefined || loaded.has(nextIndex)) return;
+    // Already prefetching this exact question: leave it alone.
+    if (prefetchRef.current?.index === nextIndex) return;
+    const controller = new AbortController();
+    prefetchRef.current = { index: nextIndex, controller };
+    fetchQuestionStem(sessionKey, nextIndex, true, controller.signal)
+      .then((question) => {
+        if (prefetchRef.current?.index === nextIndex) prefetchRef.current = null;
+        if (question === null) return;
+        setLoaded((prev) => {
+          if (prev.has(nextIndex)) return prev;
+          const next = new Map(prev);
+          next.set(nextIndex, question);
+          return next;
+        });
+      })
+      .catch(() => {
+        if (prefetchRef.current?.index === nextIndex) prefetchRef.current = null;
+        // Silent: the next question is fetched on display.
+      });
+  }, [stage, activeSection, current, order, restoredExam, currentQuestion, loaded, sessionKey, withinSection, currentSection.length]);
   // Where the student comes back to after paying: this exact test,
   // with its subjects, shuffle and timing in the address. The saved
   // session in sessionStorage is what restores the same questions
@@ -1052,7 +1195,11 @@ export default function ExamRoom({
                 )}
               </div>
             </div>
-          ) : currentQuestion ? (
+          ) : // A question behind the view budget shows the
+            // subscribe prompt even when its stem arrived by
+            // prefetch: the prompt is what a free user must see
+            // for an 11th question, never the prefetched stem.
+            currentQuestion && viewPaywalledFor !== displayIndex ? (
             <div className="mt-4 flex flex-col gap-4 lg:flex-row lg:items-start">
             <aside
               aria-label="Question navigator"
