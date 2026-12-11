@@ -1,0 +1,618 @@
+{
+ "collected": "2026-12-11",
+ "collectedBy": "Scribd scan of the WASSCE (SC) 2018 Data Processing Paper 1 booklet, paper code 110113 (no account, free); cross-checked question by question against Myschool (no account, free), ulearngo.com, skolra.ng, prep50 (explanation.prep50.ng), naijaschool.com.ng and unn-edu.info",
+ "collectedSoFar": 40,
+ "diet": "single-paper-per-year (one paper per year; May/June and GCE not split)",
+ "note": "FULL PAPER: 40 of 40 questions. WAEC Data Processing Paper 1 (Objective) is a 40-question paper: the WAEC syllabus examination scheme says Paper 1 is forty multiple-choice objective questions for 1 hour and 40 marks, and the WASSCE (SC) 2018 booklet itself is headed 'OBJECTIVE TEST 1 hour [40 marks]'. ORDER: the adopted order is the real paper order from the Scribd scan of the WASSCE (SC) 2018 booklet (paper code 110113), NOT Myschool's order: Myschool's listing is scrambled (its Q230, the audio-visual question, is Q12 in the booklet; its Q185-Q195 are the booklet's Q1-Q11, its Q196-Q204 are the booklet's Q13-Q21, its Q205-Q223 are the booklet's Q22-Q40). The booklet order is corroborated by naijaschool.com.ng (Q1-Q15 in the same order) and by the paper's own cross-reference (Table 1 printed before Q20-Q21). Ulearngo lists the same 40 stems in reverse Myschool order (it mirrors Myschool, not the paper). KEYS: Myschool's keys are adopted for 38 of 40. Two keys were changed on evidence: Q4 (Myschool marks TWO options correct, B and D; B 'publication' adopted - prep50's explanation and Skolra's parallel question both confirm questionnaires, observation and interviews are primary sources while publications are secondary) and Q10 A->B (data validation is carried out at the data collection/input stage, before processing - see adoption report). OPTIONS: 4 (A-D) throughout; the real 2018 paper shows four options, so this is not a reduced-option version. TABLE: Table 1 (Excel worksheet) is carried as text in the stems of Q20 and Q21 (2021 precedent) - no image file exists for it on any free source checked, so no diagram was generated; the two sources disagree on one cell (Onyebueke Deborah's Computer Studies score: Scribd 65, Myschool 60 - Scribd followed, neither key affected). FIGURES: the objective section of the 2018 paper contains no diagram figure (Myschool cross-check records 0 diagrams; the Scribd booklet scan shows no figure reference in Q1-Q40; the figures in the booklet belong to Paper 2, excluded).",
+ "optionsObserved": 4,
+ "paper": "WAEC Data Processing 2018 Objective",
+ "purpose": "bank",
+ "qualityFlags": {
+  "diagramsNotDownloaded": [],
+  "diagramsSaved": [],
+  "duplicates": [],
+  "excludedNonObjective": "Theory questions not collected - objective paper only; Myschool lists 6 theory/practical items (Myschool Q224-Q229) under 'waec 2018' which were excluded (Paper 2 Section A short-structured: data model, Word/CorelDraw practical, printing, pop-ups, PowerPoint/projector, networks; QBE/SQL). The Scribd booklet's Section A theory questions were not collected either.",
+  "fixed": [
+   "waec-dpr-2018-001",
+   "waec-dpr-2018-004",
+   "waec-dpr-2018-005",
+   "waec-dpr-2018-006",
+   "waec-dpr-2018-007",
+   "waec-dpr-2018-009",
+   "waec-dpr-2018-010",
+   "waec-dpr-2018-012",
+   "waec-dpr-2018-014",
+   "waec-dpr-2018-015",
+   "waec-dpr-2018-018",
+   "waec-dpr-2018-020",
+   "waec-dpr-2018-021",
+   "waec-dpr-2018-022",
+   "waec-dpr-2018-023",
+   "waec-dpr-2018-029",
+   "waec-dpr-2018-030",
+   "waec-dpr-2018-036",
+   "waec-dpr-2018-040"
+  ],
+  "flagged": [],
+  "notes": [
+   "Q3: stem lists 'figures' as a data type (figures, text, images) - no diagram is referred to; the question is answerable from the text alone (carried from the Myschool cross-check note).",
+   "Q4: Myschool marks TWO options correct (B 'publication' and D 'interview'); B adopted and the cross-check flag cleared on evidence: prep50's explanation (question-32931) names questionnaires, observations and interviews as primary sources and publications as secondary, and Skolra's parallel 2018 question (rewritten options: textbook / original survey data / eyewitness account / personal interview) keys the published item (textbook) with the same explanation. Interview is unambiguously a primary source.",
+   "Q10: Myschool A (Data analysis) changed to B (Data collection). Validation is carried out as data is collected and entered, checked for accuracy and completeness before processing: the Nigerian SS1 Data Processing notes put verification/validation under the INPUT activity (collection, verification/validation, coding); the data-processing-techniques text says data collection 'ends when valid data is within the computer' and validation 'prevents wrong data from being processed'; the ICT marking-scheme FAQ lists the stages as collection, validation, input, processing, storage, output; Arewa Campus keys the parallel question 'The information processing stage that evaluates data is' as (b) Collection. Analysis examines already-processed data, so A cannot stand. First to re-check if a Paper 1 2018 marking scheme surfaces.",
+   "Q20/Q21: Onyebueke Deborah's Computer Studies score differs between the sources - Scribd booklet scan 65, Myschool 60 (all other 24 table cells agree). Scribd (the booklet scan) followed. Neither key is affected: Q20's Mathematics column C is 90, 65, 65, 60, 65 in both sources; Q21's key is the row-sum formula =SUM(B6:F6) either way (344 on Scribd's values, 339 on Myschool's).",
+   "Q38: Myschool C (suitable for dynamically changing files) kept. Option A (index tables are small and can be searched quickly) is also true in the abstract, but C is the marked textbook advantage: Royce, Structured COBOL, on indexed sequential files - 'very suitable for systems such as travel or theatre booking where information has to be changed frequently'. First to re-check if a marking scheme surfaces.",
+   "Q14: Myschool B (modem) kept - the telephone line, fibre optics and coaxial cable are transmission media that carry signals; a modem only converts (modulates/demodulates) them. No second keyed source was found for this question, but the media-vs-modem distinction is the standard WAEC teaching and no source contradicts it.",
+   "No second sitting detected: Scribd, Myschool, ulearngo, Skolra, prep50, naijaschool and unn-edu all carry the same 40 stems for 2018; no GCE/second-set merge. The 2024 foreign-set trap does not apply to 2018 (9japastquestions has no 2018 Data Processing paper at all).",
+   "Skolra holds all 40 from this paper but shows 10 on the page with software-rewritten options; its 10 corroborate Q4 (by content), Q7, Q8, Q9 (preventive maintenance), Q26-equivalent, Q28 and Q30 (by concept) and conflict on none of the paper's keys. Its Q10 (virus program) is a rewritten question (I Love You) and is not the paper's Q30."
+  ],
+  "solutionsRewritten": [
+   "waec-dpr-2018-001",
+   "waec-dpr-2018-002",
+   "waec-dpr-2018-003",
+   "waec-dpr-2018-004",
+   "waec-dpr-2018-005",
+   "waec-dpr-2018-006",
+   "waec-dpr-2018-007",
+   "waec-dpr-2018-008",
+   "waec-dpr-2018-009",
+   "waec-dpr-2018-010",
+   "waec-dpr-2018-011",
+   "waec-dpr-2018-012",
+   "waec-dpr-2018-013",
+   "waec-dpr-2018-014",
+   "waec-dpr-2018-015",
+   "waec-dpr-2018-016",
+   "waec-dpr-2018-017",
+   "waec-dpr-2018-018",
+   "waec-dpr-2018-019",
+   "waec-dpr-2018-020",
+   "waec-dpr-2018-021",
+   "waec-dpr-2018-022",
+   "waec-dpr-2018-023",
+   "waec-dpr-2018-024",
+   "waec-dpr-2018-025",
+   "waec-dpr-2018-026",
+   "waec-dpr-2018-027",
+   "waec-dpr-2018-028",
+   "waec-dpr-2018-029",
+   "waec-dpr-2018-030",
+   "waec-dpr-2018-031",
+   "waec-dpr-2018-032",
+   "waec-dpr-2018-033",
+   "waec-dpr-2018-034",
+   "waec-dpr-2018-035",
+   "waec-dpr-2018-036",
+   "waec-dpr-2018-037",
+   "waec-dpr-2018-038",
+   "waec-dpr-2018-039",
+   "waec-dpr-2018-040"
+  ]
+ },
+ "source": "https://www.scribd.com/document/406831437/WAEC-Data-Processing-Past-Question-Paper-and-Answer-PDF-Download (WASSCE (SC) 2018 Data Processing 1 booklet scan, paper code 110113 - stems, options and order; no answer key in the document) - collected free with no account, verified and fixed 2026-12-11; keys from https://myschool.ng/classroom/data-processing?exam_type=waec (Myschool Q185-Q230, via the read-only cross-check copy papers/myschool-crosscheck/waec-dap-2018-objective.json); cross-checked against https://app.ulearngo.com/past-questions/data-processing/waec?year=2018 (same 40 stems, reverse Myschool order), https://skolra.ng/waec-past-questions/data-processing/2018 (10 shown), https://explanation.prep50.ng/questions/question-32931 (Q4), https://naijaschool.com.ng/waec-data-processing-question-and-answers/ (Q1-Q15) and https://unn-edu.info/waec-data-processing-questions (same stem set)",
+ "subject": "Data Processing",
+ "subjectSlug": "data-processing",
+ "totalQuestions": 40,
+ "type": "objective",
+ "year": 2018,
+ "questions": [
+  {
+   "correct": "A",
+   "id": "waec-dpr-2018-001",
+   "number": 1,
+   "options": {
+    "A": "low level programming language",
+    "B": "high level programming language",
+    "C": "object-oriented programming language",
+    "D": "procedural programming language"
+   },
+   "solution": "First-generation computers were built with vacuum tubes and programmed in machine code, a low-level programming language. High-level, procedural and object-oriented languages came with later generations.",
+   "stem": "The first generation computers made use of"
+  },
+  {
+   "correct": "D",
+   "id": "waec-dpr-2018-002",
+   "number": 2,
+   "options": {
+    "A": "first generation computers",
+    "B": "second generation computers",
+    "C": "third generation computers",
+    "D": "fourth generation computers"
+   },
+   "solution": "The microprocessor, the whole CPU on a single chip, is the defining electronic component of fourth-generation computers. The first generation used vacuum tubes, the second transistors and the third integrated circuits.",
+   "stem": "Microprocessor was used as the main electronic component of the"
+  },
+  {
+   "correct": "D",
+   "id": "waec-dpr-2018-003",
+   "number": 3,
+   "options": {
+    "A": "collation",
+    "B": "conversion",
+    "C": "preparation",
+    "D": "processing"
+   },
+   "solution": "Producing information from figures, text or images is data processing: raw data is manipulated to produce meaningful information.",
+   "stem": "The act of producing information from figures, text or images is called data"
+  },
+  {
+   "correct": "B",
+   "id": "waec-dpr-2018-004",
+   "number": 4,
+   "options": {
+    "A": "questionnaire",
+    "B": "publication",
+    "C": "observation",
+    "D": "interview"
+   },
+   "solution": "Questionnaires, observation and interviews collect data first-hand, so they are primary sources. A publication compiles and analyses data gathered from primary sources, so it is a secondary source.",
+   "stem": "The following are primary sources of information except"
+  },
+  {
+   "correct": "C",
+   "id": "waec-dpr-2018-005",
+   "number": 5,
+   "options": {
+    "A": "size",
+    "B": "type",
+    "C": "location",
+    "D": "purpose"
+   },
+   "solution": "Computers are classified by type (analogue, digital, hybrid), size (micro, mini, mainframe, super) and purpose (general, special). Location is not a classification factor.",
+   "stem": "Which of the following factors is not considered when classifying computers?"
+  },
+  {
+   "correct": "C",
+   "id": "waec-dpr-2018-006",
+   "number": 6,
+   "options": {
+    "A": "e-portal",
+    "B": "e-library",
+    "C": "e-commerce",
+    "D": "podcasting"
+   },
+   "solution": "E-commerce is buying and selling over the internet, so it is the channel for a business transaction between a buyer in Nigeria and a seller in Ghana.",
+   "stem": "Which of these channels would enable business transactions between a buyer from Nigeria and a seller from Ghana?"
+  },
+  {
+   "correct": "D",
+   "id": "waec-dpr-2018-007",
+   "number": 7,
+   "options": {
+    "A": "automatic teller machine",
+    "B": "automatic traffic marshal",
+    "C": "street light",
+    "D": "traffic light"
+   },
+   "solution": "Traffic lights control the flow of vehicles at junctions and resolve congestion. An automatic teller machine dispenses cash and a street light only illuminates the road.",
+   "stem": "The ICT application which helps to resolve road congestion at junctions is"
+  },
+  {
+   "correct": "C",
+   "id": "waec-dpr-2018-008",
+   "number": 8,
+   "options": {
+    "A": "register and memory",
+    "B": "control unit and register",
+    "C": "control unit and ALU",
+    "D": "ALU and BUS"
+   },
+   "solution": "The two main components of the CPU are the control unit, which directs operations, and the arithmetic/logic unit (ALU), which performs arithmetic and logical operations.",
+   "stem": "The main components of the central processing unit (CPU) of the computer are"
+  },
+  {
+   "correct": "C",
+   "id": "waec-dpr-2018-009",
+   "number": 9,
+   "options": {
+    "A": "collation",
+    "B": "gathering",
+    "C": "parsing",
+    "D": "processing"
+   },
+   "solution": "The data processing cycle runs through gathering, collation, input, processing, storage and output. Parsing is not a stage of the cycle.",
+   "stem": "Stages in data processing cycle include the following except data"
+  },
+  {
+   "correct": "B",
+   "id": "waec-dpr-2018-010",
+   "number": 10,
+   "options": {
+    "A": "Data analysis",
+    "B": "Data collection",
+    "C": "Data processing",
+    "D": "Data summarization"
+   },
+   "solution": "Data is validated as it is collected and entered, checked for accuracy and completeness, before it is processed, so that wrong data is not fed into the system. Validation belongs to the collection/input stage; analysis examines data that has already been processed.",
+   "stem": "At what stage of information processing is data validation carried out?"
+  },
+  {
+   "correct": "A",
+   "id": "waec-dpr-2018-011",
+   "number": 11,
+   "options": {
+    "A": "unguided media",
+    "B": "intranet",
+    "C": "guided media",
+    "D": "ethernet"
+   },
+   "solution": "Unguided media (radio waves, microwaves) carry electromagnetic signals through free space without a physical cable. Guided media such as fibre optics and coaxial cable confine signals to a physical path.",
+   "stem": "The media which enable electromagnetic signals to be transmitted through free space is known as"
+  },
+  {
+   "correct": "B",
+   "id": "waec-dpr-2018-012",
+   "number": 12,
+   "options": {
+    "A": "audio information",
+    "B": "audio-visual information",
+    "C": "video information",
+    "D": "visual information"
+   },
+   "solution": "Audio-visual information stimulates both hearing and sight, sound plus pictures. Audio alone stimulates hearing; video or visual alone stimulates sight.",
+   "stem": "Information that stimulates both the senses of hearing and sight is called"
+  },
+  {
+   "correct": "A",
+   "id": "waec-dpr-2018-013",
+   "number": 13,
+   "options": {
+    "A": "spamming",
+    "B": "sharing of resources",
+    "C": "communication",
+    "D": "backup"
+   },
+   "solution": "Sharing resources, communication and backup are advantages of networking. Spamming, sending unsolicited bulk messages, is a misuse of networks, not an advantage.",
+   "stem": "The following are advantages of networking except"
+  },
+  {
+   "correct": "B",
+   "id": "waec-dpr-2018-014",
+   "number": 14,
+   "options": {
+    "A": "telephone line",
+    "B": "modem",
+    "C": "fibre optics",
+    "D": "coaxial cable"
+   },
+   "solution": "A telephone line, fibre optics and coaxial cable are transmission media: they carry signals from one point to another. A modem only converts signals (modulates and demodulates them) so they can travel over a medium; it does not itself transmit them.",
+   "stem": "Which of the following devices would not transmit signals from one point to another?"
+  },
+  {
+   "correct": "A",
+   "id": "waec-dpr-2018-015",
+   "number": 15,
+   "options": {
+    "A": "website address",
+    "B": "IP address",
+    "C": "domain name",
+    "D": "data link"
+   },
+   "solution": "URL stands for Uniform Resource Locator, and it is the website address. An IP address identifies a device on a network and a domain name is the readable part of the address.",
+   "stem": "Another term for Uniform Resource Locator (URL) is"
+  },
+  {
+   "correct": "A",
+   "id": "waec-dpr-2018-016",
+   "number": 16,
+   "options": {
+    "A": "a commercial organization",
+    "B": "a non-profit organization",
+    "C": "a research organization",
+    "D": "an educational organization"
+   },
+   "solution": ".com is the top-level domain for commercial organizations. .org is non-profit, .edu is educational and .gov is government.",
+   "stem": "The website \"www.google.com\" indicates that Google is"
+  },
+  {
+   "correct": "D",
+   "id": "waec-dpr-2018-017",
+   "number": 17,
+   "options": {
+    "A": "Writer",
+    "B": "MS One note",
+    "C": "MS Access",
+    "D": "Linux"
+   },
+   "solution": "Linux is an operating system. Writer, MS OneNote and MS Access are application programs that run on top of an operating system.",
+   "stem": "Identify an operating system from the following software"
+  },
+  {
+   "correct": "A",
+   "id": "waec-dpr-2018-018",
+   "number": 18,
+   "options": {
+    "A": "Ctrl + Z",
+    "B": "Ctrl + Y",
+    "C": "Ctrl + W",
+    "D": "Ctrl + U"
+   },
+   "solution": "Ctrl+Z is the Undo command in Microsoft Word. Ctrl+Y is Redo, Ctrl+W closes the document and Ctrl+U underlines.",
+   "stem": "Which of the following command would undo the last operation carried out in Microsoft Word?"
+  },
+  {
+   "correct": "D",
+   "id": "waec-dpr-2018-019",
+   "number": 19,
+   "options": {
+    "A": "underlined",
+    "B": "italicized",
+    "C": "deleted",
+    "D": "bold"
+   },
+   "solution": "Ctrl+B applies bold formatting to highlighted text in Microsoft Word. Ctrl+U underlines and Ctrl+I italicizes.",
+   "stem": "While typing, a series of letters were highlighted and the keyboard key combination \"Ctrl + B\" was executed, the highlighted letters would be"
+  },
+  {
+   "correct": "A",
+   "id": "waec-dpr-2018-020",
+   "number": 20,
+   "options": {
+    "A": "=AVERAGE(C2:C6)",
+    "B": "=AVERAGE(C2:F2)",
+    "C": "=AVERAGE(C1:C6)",
+    "D": "=AVERAGE(C1:F1)"
+   },
+   "solution": "Mathematics is column C and the five students occupy rows 2 to 6, so the average of their Mathematics scores is =AVERAGE(C2:C6), that is (90+65+65+60+65)/5 = 69.",
+   "stem": "Table 1 is a part of an MS Excel worksheet that shows the marks obtained by some students in an examination. Use the table to answer questions 20 and 21. S/N | A | B | C | D | E | F; 1 | NAME OF STUDENT | ENGLISH LANGUAGE | MATHEMATICS | DATA PROCESSING | COMPUTER STUDIES | CIVIC EDUCATION; 2 | ANENE LORRETA | 65 | 90 | 70 | 85 | 65; 3 | BAKARE IMAN | 60 | 65 | 75 | 80 | 75; 4 | ENEH GRACE | 75 | 65 | 65 | 75 | 60; 5 | MOHEMMED DEJI | 65 | 60 | 65 | 60 | 60; 6 | ONYEBUEKE DEBORAH | 89 | 65 | 60 | 65 | 65. Table 1. Which of the following formulas would calculate the average score of the students in Mathematics?"
+  },
+  {
+   "correct": "D",
+   "id": "waec-dpr-2018-021",
+   "number": 21,
+   "options": {
+    "A": "=SUM(B2:B6)",
+    "B": "=SUM(A6:G6)",
+    "C": "=SUM(A2:A6)",
+    "D": "=SUM(B6:F6)"
+   },
+   "solution": "Onyebueke Deborah's five subject scores are in row 6, columns B to F (89, 65, 60, 65, 65), so her total is =SUM(B6:F6) = 344.",
+   "stem": "Table 1 is a part of an MS Excel worksheet that shows the marks obtained by some students in an examination. S/N | A | B | C | D | E | F; 1 | NAME OF STUDENT | ENGLISH LANGUAGE | MATHEMATICS | DATA PROCESSING | COMPUTER STUDIES | CIVIC EDUCATION; 2 | ANENE LORRETA | 65 | 90 | 70 | 85 | 65; 3 | BAKARE IMAN | 60 | 65 | 75 | 80 | 75; 4 | ENEH GRACE | 75 | 65 | 65 | 75 | 60; 5 | MOHEMMED DEJI | 65 | 60 | 65 | 60 | 60; 6 | ONYEBUEKE DEBORAH | 89 | 65 | 60 | 65 | 65. Table 1. Which of the following formulas would calculate the total score of ONYEBUEKE DEBORAH in the five subjects?"
+  },
+  {
+   "correct": "D",
+   "id": "waec-dpr-2018-022",
+   "number": 22,
+   "options": {
+    "A": "restriction of unauthorized access to data",
+    "B": "provision of multiple interfaces to different classes of users",
+    "C": "provision of backup and recovery services",
+    "D": "compromise of data integrity"
+   },
+   "solution": "A DBMS restricts unauthorized access, serves different classes of users and provides backup and recovery. Compromising data integrity is a failure of a DBMS, not an advantage.",
+   "stem": "The following are advantages of a Database Management System (DBMS) except"
+  },
+  {
+   "correct": "B",
+   "id": "waec-dpr-2018-023",
+   "number": 23,
+   "options": {
+    "A": "sorting",
+    "B": "querying",
+    "C": "editing",
+    "D": "cross-referencing"
+   },
+   "solution": "Extracting specific information from a database is querying: asking the DBMS for the records that match given criteria.",
+   "stem": "Extracting information in Database Management System (DBMS) involves"
+  },
+  {
+   "correct": "B",
+   "id": "waec-dpr-2018-024",
+   "number": 24,
+   "options": {
+    "A": "WordArt",
+    "B": "Transition",
+    "C": "Theme",
+    "D": "ClipArt"
+   },
+   "solution": "A transition is the special effect that controls how one slide gives way to the next in a PowerPoint presentation. WordArt styles text, a theme sets the overall design and ClipArt supplies pictures.",
+   "stem": "A special effect that controls the way slides appear in PowerPoint presentation is called"
+  },
+  {
+   "correct": "B",
+   "id": "waec-dpr-2018-025",
+   "number": 25,
+   "options": {
+    "A": "FTP",
+    "B": "Hyperlinks",
+    "C": "SMTP",
+    "D": "Web page"
+   },
+   "solution": "A hyperlink is a reference, usually clickable text or an image, to another page or resource on a website. FTP transfers files and SMTP sends mail.",
+   "stem": "A reference to another page or resource on a website is done by"
+  },
+  {
+   "correct": "A",
+   "id": "waec-dpr-2018-026",
+   "number": 26,
+   "options": {
+    "A": ".rtf",
+    "B": ".jpg",
+    "C": ".gif",
+    "D": ".bmp"
+   },
+   "solution": "A graphic package produces image files such as .jpg, .gif and .bmp. .rtf (Rich Text Format) is a word-processing document format, not a graphic output.",
+   "stem": "The design output of a graphic package can be in the following file formats except"
+  },
+  {
+   "correct": "C",
+   "id": "waec-dpr-2018-027",
+   "number": 27,
+   "options": {
+    "A": "corrective maintenance",
+    "B": "predictive maintenance",
+    "C": "preventive maintenance",
+    "D": "preservative maintenance"
+   },
+   "solution": "Preventive maintenance is maintenance carried out proactively, before a fault or failure occurs. Corrective maintenance repairs after a fault, and predictive maintenance forecasts faults from measurements.",
+   "stem": "The proactive maintenance of computer equipment before a fault or failure occurs is called"
+  },
+  {
+   "correct": "D",
+   "id": "waec-dpr-2018-028",
+   "number": 28,
+   "options": {
+    "A": "washing the dusty computer parts with soap and water",
+    "B": "keeping computer exposed to sunlight to dry the body",
+    "C": "cleaning the display unit with methylated spirit",
+    "D": "blowing the system unit with blower"
+   },
+   "solution": "Blowing dust out of the system unit with a blower is good maintenance practice. Washing parts with soap and water, drying in sunlight and cleaning the display with methylated spirit all risk damage.",
+   "stem": "A good computer maintenance practice entails"
+  },
+  {
+   "correct": "A",
+   "id": "waec-dpr-2018-029",
+   "number": 29,
+   "options": {
+    "A": "computer ethics",
+    "B": "computer misuse act",
+    "C": "computer use act",
+    "D": "safety measure"
+   },
+   "solution": "Computer ethics is the set of moral principles governing the use of computers and professional and social conduct. The other options are not the name of that body of principles.",
+   "stem": "Set of moral principles that regulate the use of computers and concerns professional and social conduct is known as"
+  },
+  {
+   "correct": "D",
+   "id": "waec-dpr-2018-030",
+   "number": 30,
+   "options": {
+    "A": "Kaspersky",
+    "B": "NOD 32",
+    "C": "Norton",
+    "D": "Tuareg"
+   },
+   "solution": "Kaspersky, NOD32 and Norton are antivirus programs. Tuareg is a computer virus.",
+   "stem": "Which of the following programs is a computer virus?"
+  },
+  {
+   "correct": "B",
+   "id": "waec-dpr-2018-031",
+   "number": 31,
+   "options": {
+    "A": "handling all files with care",
+    "B": "giving access to unauthorized persons into the computer room",
+    "C": "avoiding smoking in the computer room",
+    "D": "avoiding dirts and dust in the computer room"
+   },
+   "solution": "Handling files with care, not smoking and keeping the room free of dust and dirt are precautions. Giving unauthorized persons access to the computer room is the opposite of a precaution.",
+   "stem": "Precautionary measures on computer do not include"
+  },
+  {
+   "correct": "D",
+   "id": "waec-dpr-2018-032",
+   "number": 32,
+   "options": {
+    "A": "programmer",
+    "B": "operator",
+    "C": "instructor",
+    "D": "administrator"
+   },
+   "solution": "The database administrator designs and maintains a database. A programmer writes programs, an operator runs the system and an instructor teaches.",
+   "stem": "The computer professional responsible for designing and maintaining a database is called database"
+  },
+  {
+   "correct": "A",
+   "id": "waec-dpr-2018-033",
+   "number": 33,
+   "options": {
+    "A": "formatting of documents",
+    "B": "email",
+    "C": "external storage device",
+    "D": "internet"
+   },
+   "solution": "A virus spreads through e-mail attachments, external storage devices and the internet. Formatting a document does not transmit a virus.",
+   "stem": "Computer virus is not transmitted through"
+  },
+  {
+   "correct": "D",
+   "id": "waec-dpr-2018-034",
+   "number": 34,
+   "options": {
+    "A": "modify other files",
+    "B": "replicate itself in order to spread to other files and system",
+    "C": "execute without the user's approval",
+    "D": "warn the user before execution"
+   },
+   "solution": "A virus modifies other files, replicates itself and executes without the user's approval. It does not warn the user before execution; it acts silently.",
+   "stem": "The following are attributes of computer virus except the ability to"
+  },
+  {
+   "correct": "A",
+   "id": "waec-dpr-2018-035",
+   "number": 35,
+   "options": {
+    "A": "Normalization",
+    "B": "Isolation",
+    "C": "Grouping",
+    "D": "Enumeration"
+   },
+   "solution": "A relational database model is designed according to the rules of normalization, which remove redundancy and organize data into related tables.",
+   "stem": "A relational database model is designed according to set of rules known as"
+  },
+  {
+   "correct": "D",
+   "id": "waec-dpr-2018-036",
+   "number": 36,
+   "options": {
+    "A": "A file is a sequence of related records",
+    "B": "A record consist of a row of data containing single value from each column",
+    "C": "Data in the column of a table are of the same data type",
+    "D": "Data in the rows of a table are of the same data type"
+   },
+   "solution": "In a relational table the values in one column are of the same data type, and a record is a row holding one value from each column. The values across a row are therefore of different types, one per column, so D is the statement that is not correct.",
+   "stem": "Which of the following statements about relational model is not correct?"
+  },
+  {
+   "correct": "C",
+   "id": "waec-dpr-2018-037",
+   "number": 37,
+   "options": {
+    "A": "matching",
+    "B": "merging",
+    "C": "sorting",
+    "D": "updating"
+   },
+   "solution": "Arranging records in a particular order is sorting. Matching pairs records, merging combines files and updating changes records.",
+   "stem": "Arranging records in a file according to a particular order is referred to as"
+  },
+  {
+   "correct": "C",
+   "id": "waec-dpr-2018-038",
+   "number": 38,
+   "options": {
+    "A": "index tables are small and can be searched quickly",
+    "B": "it is cost effective",
+    "C": "it is suitable for dynamically changing files",
+    "D": "it requires less storage space"
+   },
+   "solution": "An indexed sequential file keeps records in key order with an index, so records can be inserted or changed in place without copying the whole file, which suits files whose contents change frequently (for example booking systems).",
+   "stem": "One advantage of indexed sequential file organization is that"
+  },
+  {
+   "correct": "D",
+   "id": "waec-dpr-2018-039",
+   "number": 39,
+   "options": {
+    "A": "data passwording",
+    "B": "data protection",
+    "C": "database encoding",
+    "D": "database security"
+   },
+   "solution": "Protecting a database against compromise, unauthorized access, unwanted changes or damage, is database security.",
+   "stem": "The protection of database against compromise is known as"
+  },
+  {
+   "correct": "A",
+   "id": "waec-dpr-2018-040",
+   "number": 40,
+   "options": {
+    "A": "there can be shared-memory or shared disk",
+    "B": "they are connected using public purpose network",
+    "C": "machines in this environment are in different locations",
+    "D": "it has local autonomy"
+   },
+   "solution": "Parallel databases run on several machines working together, in shared-memory, shared-disk or shared-nothing architectures. Being spread across locations and having local autonomy are characteristics of distributed databases, not parallel ones.",
+   "stem": "Which of the following is a characteristic of parallel databases?"
+  }
+ ]
+}

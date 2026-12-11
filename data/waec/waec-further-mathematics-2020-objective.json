@@ -1,0 +1,617 @@
+{
+ "paper": "WAEC Further Mathematics 2020 Objective",
+ "subject": "Further Mathematics",
+ "subjectSlug": "further-mathematics",
+ "year": 2020,
+ "type": "objective",
+ "diet": "single-paper-per-year (one paper per year; May/June and GCE not split)",
+ "source": "https://myschool.ng/classroom/further-mathematics?exam_type=waec&exam_year=2020 (Myschool Q59739-Q59879, cross-check copy) + https://www.qandahelp.com/waec-ssce-internal/further-maths/2020 (all 40 questions, options with is_correct flags and worked FAQ solutions) — collected free with no account, verified question by question and fixed 2026-12-11. NOTE: 9japastquestions.com has NO Further Mathematics 2020 page (its subject listing, checked 2026-12-11, runs 2022-objective, 2022-theory, 2023-objective, 2024-objective, 2025-objective, 2025-theory); DanTops Academy has no Further Mathematics 2020 page (its WAEC Further Mathematics listing was not found, checked 2026-12-11).",
+ "collected": "2026-12-11",
+ "collectedBy": "Myschool cross-check copy + qandahelp.com (no account, free)",
+ "totalQuestions": 40,
+ "collectedSoFar": 40,
+ "optionsObserved": 4,
+ "purpose": "bank",
+ "note": "Adopted into the WAEC bank 2026-12-11 after question-by-question verification against qandahelp (40 questions) and the Myschool cross-check copy (39), with every answer recomputed by hand. SHORT 1 RESOLVED: Myschool holds only 39 objective questions for 2020; the missing one is Q11 (f⁻¹(x) = g(x), answer x = 0 or x = 1/6, option A), taken from qandahelp and recomputed. No over-count: qandahelp carries exactly 40 and 39 of its stems match Myschool stem-for-stem in the same order, so there is no foreign block to exclude (unlike 2022, where Myschool held 45). Myschool's key was WRONG on Q19 (equilibrium forces: C marked; correct is A), Q30 (horizontal component: D marked, the vertical component; correct is A), Q34 (alternating colours: C marked, one pattern only; correct is B) and Q36 (normal gradient: B marked, reciprocal without the sign; correct is C); in each case qandahelp marks the recomputed letter. Myschool left Q25 unmarked ('?'); it is settled by recomputation and qandahelp (C, 0.53). FIXED: Q1 stem cleaned; Q3 option D kept as Myschool's (qandahelp '224.59°' is a typo); Q7 option D kept as Myschool's (qandahelp differs); Q9 option C kept as Myschool's (qandahelp differs); Q11 added (absent from Myschool); Q13 stem completed (power 5); Q14 stem completed; Q15 stem 'sin X = 3/5'; Q18 '5i - j'; Q19 correct C -> A + option D typo fixed; Q20 option A '2.9 seconds'; Q25 correct '?' -> C; Q27 option B kept as Myschool's (qandahelp '-5x'); Q28 stem f′(3) = 0; Q30 correct D -> A + option D unit added; Q33 stem wording cleaned + option D kept as Myschool's '1.95' (qandahelp '195'); Q34 correct C -> B; Q36 correct B -> C; Q39 option C from qandahelp (Myschool duplicates D) + stem cleaned; Q40 stem 'x ↔ y' (Myschool's '→' is a typo; its key B is the biconditional). FLAGGED: none - all 40 are usable, 0 excluded from the served set. Diagrams: none - no question in either source references a table or diagram, and qandahelp's per-question records carry images: [] for all 40. FOUR OPTIONS: every source carries four options (A-D) and no fifth option appears anywhere; the 2022 booklet states 'Each question is followed by four options lettered A to D' and no 2020 booklet scan was available, so the 4-option format is recorded from the unanimous source evidence, not from a booklet.",
+ "questions": [
+  {
+   "id": "waec-fma-2020-001",
+   "number": 1,
+   "stem": "A binary operation * is defined on the set of real numbers, R, by x*y = x² - y² + xy, where x, y ∈ R. Evaluate (√3)*(√2).",
+   "options": {
+    "A": "1 - √6",
+    "B": "√6 - 1",
+    "C": "√6",
+    "D": "1 + √6"
+   },
+   "correct": "D",
+   "solution": "(√3)² - (√2)² + √3·√2 = 3 - 2 + √6 = 1 + √6.",
+   "note": "FIXED 2026-12-11: stem cleaned to qandahelp's version; Myschool appends the garbled tail '{2x} × 3'."
+  },
+  {
+   "id": "waec-fma-2020-002",
+   "number": 2,
+   "stem": "Find the inverse of [3, 5; 1, 2].",
+   "options": {
+    "A": "[5, 1; -3, 2]",
+    "B": "[2, -5; -1, 3]",
+    "C": "[-5, 2; -1, 3]",
+    "D": "[5, 1; 2, 3]"
+   },
+   "correct": "B",
+   "solution": "det = 6 - 5 = 1; swap the diagonal and negate the off-diagonal entries: [2, -5; -1, 3]."
+  },
+  {
+   "id": "waec-fma-2020-003",
+   "number": 3,
+   "stem": "If cos x = -0.7133, find the values of x between 0° and 360°.",
+   "options": {
+    "A": "44.5ᵒ , 224.5ᵒ",
+    "B": "123.5ᵒ , 190.5ᵒ",
+    "C": "135.5ᵒ , 213.5ᵒ",
+    "D": "135.5ᵒ , 224.5ᵒ"
+   },
+   "correct": "D",
+   "solution": "cos⁻¹(0.7133) ≈ 44.5°, so x = 180° - 44.5° = 135.5° or x = 180° + 44.5° = 224.5°.",
+   "note": "FIXED 2026-12-11: option D kept as Myschool's '135.5°, 224.5°'; qandahelp prints '224.59°', a typo."
+  },
+  {
+   "id": "waec-fma-2020-004",
+   "number": 4,
+   "stem": "If ∫₀³ (px² + 16) dx = 129, find the value of p.",
+   "options": {
+    "A": "9",
+    "B": "8",
+    "C": "7",
+    "D": "6"
+   },
+   "correct": "A",
+   "solution": "[px³/3 + 16x]₀³ = 9p + 48 = 129, so 9p = 81 and p = 9."
+  },
+  {
+   "id": "waec-fma-2020-005",
+   "number": 5,
+   "stem": "Find the values of p and q, if [p+q, 1; 0, p-q] = [2, 1; 0, 8].",
+   "options": {
+    "A": "p = 5, q = 3",
+    "B": "p = 5, q = -3",
+    "C": "p = -5, q = -3",
+    "D": "p = -5, q = 3"
+   },
+   "correct": "B",
+   "solution": "p + q = 2 and p - q = 8, so p = 5 and q = -3."
+  },
+  {
+   "id": "waec-fma-2020-006",
+   "number": 6,
+   "stem": "Given that x : R → R is defined by x = (y + 1)/(5 - y), y ∈ R, find the domain of x.",
+   "options": {
+    "A": "{y : y ∈ R, y ≠ 0}",
+    "B": "{y : y ∈ R, y ≠ 1}",
+    "C": "{y : y ∈ R, y ≠ 5}",
+    "D": "{y : y ∈ R, y ≠ 7}"
+   },
+   "correct": "C",
+   "solution": "The denominator 5 - y must not be zero, so y ≠ 5."
+  },
+  {
+   "id": "waec-fma-2020-007",
+   "number": 7,
+   "stem": "Simplify: (√5 + 3)/(4 - √10).",
+   "options": {
+    "A": "2/3√5 + 5/6√2 + 2",
+    "B": "2/3√5 + 5/6√2 + 1/2√10",
+    "C": "2/3√5 + 5/6√2 + 1/2√10 + 2",
+    "D": "2/3√5 - 5/6√2 + 1/2√10 + 2"
+   },
+   "correct": "C",
+   "solution": "Rationalise by (4 + √10): (4√5 + 5√2 + 12 + 3√10)/6 = (2/3)√5 + (5/6)√2 + 2 + (1/2)√10.",
+   "note": "FIXED 2026-12-11: option D kept as Myschool's '2/3√5 - 5/6√2 + 1/2√10 + 2'; qandahelp prints D with the √10 term negative as well. Unresolvable from the evidence; the key (C) is unaffected."
+  },
+  {
+   "id": "waec-fma-2020-008",
+   "number": 8,
+   "stem": "If (6x + k)/(2x² + 7x - 15) = 4/(x + 5) - 2/(2x - 3), find the value of k.",
+   "options": {
+    "A": "- 21",
+    "B": "- 22",
+    "C": "- 24",
+    "D": "- 25"
+   },
+   "correct": "B",
+   "solution": "2x² + 7x - 15 = (x + 5)(2x - 3), and the right side is [4(2x - 3) - 2(x + 5)]/((x + 5)(2x - 3)) = (6x - 22)/((x + 5)(2x - 3)), so k = -22."
+  },
+  {
+   "id": "waec-fma-2020-009",
+   "number": 9,
+   "stem": "Differentiate x/(x + 1) with respect to x.",
+   "options": {
+    "A": "(x)/(x + 1)",
+    "B": "(-1)/(x + 1)",
+    "C": "(1 - x)/((x + 1)²)",
+    "D": "(1)/((x + 1)²)"
+   },
+   "correct": "D",
+   "solution": "Quotient rule: [(x + 1) - x]/(x + 1)² = 1/(x + 1)².",
+   "note": "FIXED 2026-12-11: option C kept as Myschool's '(1 - x)/((x + 1)²)'; qandahelp prints C as '1 - x/(x + 1)²'. Unresolvable from the evidence; the key (D) is unaffected."
+  },
+  {
+   "id": "waec-fma-2020-010",
+   "number": 10,
+   "stem": "Given that 2x + 3y - 10 = 0 and 3x = 2y - 11, calculate the value of (x - y).",
+   "options": {
+    "A": "5",
+    "B": "3",
+    "C": "- 3",
+    "D": "- 5"
+   },
+   "correct": "D",
+   "solution": "Solving gives x = -1 and y = 4, so x - y = -5."
+  },
+  {
+   "id": "waec-fma-2020-011",
+   "number": 11,
+   "stem": "Given that f(x) = 2x and g(x) = 3x², find the values of x for which f⁻¹(x) = g(x).",
+   "options": {
+    "A": "x = 0 or x = 1/6",
+    "B": "x = 0 or x = 2/3",
+    "C": "x = 2/3 or x = 1/12",
+    "D": "x = 1/6 or x = 2/3"
+   },
+   "correct": "A",
+   "solution": "f⁻¹(x) = x/2; x/2 = 3x² gives x(1 - 6x) = 0, so x = 0 or x = 1/6.",
+   "note": "ADDED 2026-12-11: absent from Myschool; taken from qandahelp's 40-question listing (question 54245), whose worked FAQ solution gives x = 0 or x = 1/6."
+  },
+  {
+   "id": "waec-fma-2020-012",
+   "number": 12,
+   "stem": "If V = P log_x (M + N), express N in terms of X, P, M and V.",
+   "options": {
+    "A": "N = X^(v/p) - M",
+    "B": "N = X^(p/v) - M",
+    "C": "N = X^(v/p) + M",
+    "D": "N = X^(p/v) + M"
+   },
+   "correct": "A",
+   "solution": "V/P = log_x(M + N), so x^(V/P) = M + N and N = x^(V/P) - M."
+  },
+  {
+   "id": "waec-fma-2020-013",
+   "number": 13,
+   "stem": "Determine the coefficient of x³ in the binomial expansion of (1 + ½x)⁵.",
+   "options": {
+    "A": "5/8",
+    "B": "5/6",
+    "C": "5/4",
+    "D": "5/2"
+   },
+   "correct": "C",
+   "solution": "C(5, 3)(1/2)³ = 10/8 = 5/4.",
+   "note": "FIXED 2026-12-11: stem completed to qandahelp's '(1 + ½x)⁵'; Myschool truncates the power."
+  },
+  {
+   "id": "waec-fma-2020-014",
+   "number": 14,
+   "stem": "Given that P = {x : 1 ≤ x ≤ 6} and Q = {x : 2 < x < 10}, where x are integers, find n(P ∩ Q).",
+   "options": {
+    "A": "4",
+    "B": "6",
+    "C": "8",
+    "D": "10"
+   },
+   "correct": "A",
+   "solution": "P ∩ Q = {3, 4, 5, 6}, so n(P ∩ Q) = 4.",
+   "note": "FIXED 2026-12-11: stem completed to qandahelp's full version; Myschool truncates Q at '{x : 2'."
+  },
+  {
+   "id": "waec-fma-2020-015",
+   "number": 15,
+   "stem": "If sin X = 3/5 and cos Y = 24/25, where X and Y are acute, find the value of cos (X + Y).",
+   "options": {
+    "A": "117/125",
+    "B": "24/25",
+    "C": "3/5",
+    "D": "7/25"
+   },
+   "correct": "C",
+   "solution": "cos X = 4/5 and sin Y = 7/25, so cos(X + Y) = (4/5)(24/25) - (3/5)(7/25) = 75/125 = 3/5.",
+   "note": "FIXED 2026-12-11: stem corrected to 'sin X = 3/5' (qandahelp); Myschool prints 'If X = 3/5'."
+  },
+  {
+   "id": "waec-fma-2020-016",
+   "number": 16,
+   "stem": "Find the median of the numbers 9, 7, 5, 2, 12, 9, 9, 2, 10, 10 and 18.",
+   "options": {
+    "A": "7",
+    "B": "9",
+    "C": "10",
+    "D": "11"
+   },
+   "correct": "B",
+   "solution": "Sorted: 2, 2, 5, 7, 9, 9, 9, 10, 10, 12, 18; the 6th value is 9."
+  },
+  {
+   "id": "waec-fma-2020-017",
+   "number": 17,
+   "stem": "Calculate the probability that the product of two numbers selected at random with replacement from the set {-5, -2, 4, 8} is positive.",
+   "options": {
+    "A": "2/3",
+    "B": "1/2",
+    "C": "1/3",
+    "D": "1/6"
+   },
+   "correct": "B",
+   "solution": "Both negative (4 pairs) or both positive (4 pairs) out of 16 pairs: 8/16 = 1/2."
+  },
+  {
+   "id": "waec-fma-2020-018",
+   "number": 18,
+   "stem": "Find the angle between i + 5j and 5i - j.",
+   "options": {
+    "A": "0ᵒ",
+    "B": "45ᵒ",
+    "C": "60ᵒ",
+    "D": "90ᵒ"
+   },
+   "correct": "D",
+   "solution": "The dot product is 5 - 5 = 0, so the vectors are perpendicular: 90°.",
+   "note": "FIXED 2026-12-11: '5i - J' (Myschool) corrected to '5i - j' (qandahelp)."
+  },
+  {
+   "id": "waec-fma-2020-019",
+   "number": 19,
+   "stem": "Given that F = 3i - 12j, R = 7i + 5j and N = pi + qj are forces acting on a body, if the body is in equilibrium, find the values of p and q.",
+   "options": {
+    "A": "p = -10, q = 7",
+    "B": "p = -10, q = -7",
+    "C": "p = 10, q = -7",
+    "D": "p = 10, q = 7"
+   },
+   "correct": "A",
+   "solution": "N = -(F + R) = -(10i - 7j) = -10i + 7j, so p = -10 and q = 7.",
+   "note": "FIXED 2026-12-11: correct C -> A: Myschool marks C (p = 10, q = -7); qandahelp marks A and recomputation gives p = -10, q = 7. Option D fixed from Myschool's typo 'p-10, q=7' to 'p = 10, q = 7'."
+  },
+  {
+   "id": "waec-fma-2020-020",
+   "number": 20,
+   "stem": "A stone was dropped from the top of a building 40 m high. Find, correct to one decimal place, the time it took the stone to reach the ground. [Take g = 9.8 ms⁻²]",
+   "options": {
+    "A": "2.9 seconds",
+    "B": "2.8 seconds",
+    "C": "2.6 seconds",
+    "D": "1.4 seconds"
+   },
+   "correct": "A",
+   "solution": "40 = (1/2)(9.8)t², so t² = 8.163 and t ≈ 2.9 s.",
+   "note": "FIXED 2026-12-11: option A '2.9.seconds' (Myschool) corrected to '2.9 seconds' (qandahelp)."
+  },
+  {
+   "id": "waec-fma-2020-021",
+   "number": 21,
+   "stem": "In which of the following series can the formula S = a/(1 - r), where a is the first term and r is the common ratio, be used to find the sum of all the terms?",
+   "options": {
+    "A": "4 + 8 + 16 + 32 + ...",
+    "B": "1/2 + 2 1/2 + 121/2 + 62 1/2 + ..",
+    "C": "4/81 + 2/27 + 1/9 + 1/6 + ...",
+    "D": "128 + 64 + 32 + 16 + ..."
+   },
+   "correct": "D",
+   "solution": "The formula needs |r| < 1; only 128 + 64 + 32 + ... has r = 1/2."
+  },
+  {
+   "id": "waec-fma-2020-022",
+   "number": 22,
+   "stem": "If the binomial expansion of (1 + 3x)⁶ is used to evaluate (0.97)⁶, find the value of x.",
+   "options": {
+    "A": "0.03",
+    "B": "0.01",
+    "C": "- 0.01",
+    "D": "- 0.03"
+   },
+   "correct": "C",
+   "solution": "1 + 3x = 0.97, so x = -0.01."
+  },
+  {
+   "id": "waec-fma-2020-023",
+   "number": 23,
+   "stem": "Find the nth term of the linear sequence (A.P.) (5y + 1), (2y + 1), (1 - y), ...",
+   "options": {
+    "A": "(8 + 3n)y + 1",
+    "B": "8y + 3n + 1",
+    "C": "(8 - 3n)y + 1",
+    "D": "8y - 3n + 1"
+   },
+   "correct": "C",
+   "solution": "d = -3y, so T_n = (5y + 1) + (n - 1)(-3y) = (8 - 3n)y + 1."
+  },
+  {
+   "id": "waec-fma-2020-024",
+   "number": 24,
+   "stem": "A circle with centre (5, -4) passes through the point (5, 0). Find its equation.",
+   "options": {
+    "A": "x² + y² + 10x + 8y + 25 =0",
+    "B": "x² + y² +10x - 8y - 25 = 0",
+    "C": "x² + y² - 10x + 8y + 25 =0",
+    "D": "x² + y² -10x - 8y - 25 = 0"
+   },
+   "correct": "C",
+   "solution": "r = 4, so (x - 5)² + (y + 4)² = 16, i.e. x² + y² - 10x + 8y + 25 = 0."
+  },
+  {
+   "id": "waec-fma-2020-025",
+   "number": 25,
+   "stem": "Calculate, correct to two decimal places, the area enclosed by the line 3x - 5y + 4 = 0 and the axes.",
+   "options": {
+    "A": "0.50 square units",
+    "B": "0.51 square units",
+    "C": "0.53 square units",
+    "D": "0.54 square units"
+   },
+   "correct": "C",
+   "solution": "The intercepts are -4/3 and 4/5, so the area is (1/2)(4/3)(4/5) = 8/15 ≈ 0.53 square units.",
+   "note": "FIXED 2026-12-11: correct '?' -> C: Myschool marks no answer; qandahelp marks C and recomputation gives 8/15 ≈ 0.53."
+  },
+  {
+   "id": "waec-fma-2020-026",
+   "number": 26,
+   "stem": "In how many ways can the letters of the word MEMBER be arranged?",
+   "options": {
+    "A": "720",
+    "B": "360",
+    "C": "180",
+    "D": "90"
+   },
+   "correct": "C",
+   "solution": "6!/(2! 2!) = 720/4 = 180."
+  },
+  {
+   "id": "waec-fma-2020-027",
+   "number": 27,
+   "stem": "Which of the following is not an equation of a circle?",
+   "options": {
+    "A": "3x² +3y² + 5x + 7y =5",
+    "B": "x² + y² + 5x + 4y = 0",
+    "C": "5x² + 5y² - 16 = 0",
+    "D": "x² - y² + 3x - 5y = 2"
+   },
+   "correct": "D",
+   "solution": "A circle needs equal x² and y² coefficients; x² - y² + 3x - 5y = 2 has unequal coefficients.",
+   "note": "FIXED 2026-12-11: option B kept as Myschool's 'x² + y² + 5x + 4y = 0'; qandahelp prints '-5x'. Unresolvable from the evidence; the key (D) is unaffected."
+  },
+  {
+   "id": "waec-fma-2020-028",
+   "number": 28,
+   "stem": "A function f defined by f : x → x² + px + q is such that f(3) = 6 and f′(3) = 0. Find the value of q.",
+   "options": {
+    "A": "- 9",
+    "B": "- 6",
+    "C": "15",
+    "D": "21"
+   },
+   "correct": "C",
+   "solution": "f′(3) = 6 + p = 0 gives p = -6; f(3) = 9 - 18 + q = 6 gives q = 15.",
+   "note": "FIXED 2026-12-11: stem corrected to f′(3) = 0 (qandahelp); Myschool prints 'f(3) = 6 and f(3) = 0'."
+  },
+  {
+   "id": "waec-fma-2020-029",
+   "number": 29,
+   "stem": "In what interval is the function f : x → 2x - x² increasing?",
+   "options": {
+    "A": "x = 1",
+    "B": "x < 1",
+    "C": "x > 1",
+    "D": "0 < x < 1"
+   },
+   "correct": "B",
+   "solution": "f′ = 2 - 2x > 0 gives x < 1."
+  },
+  {
+   "id": "waec-fma-2020-030",
+   "number": 30,
+   "stem": "A force of 230 N acts in its direction 065°. Find its horizontal component.",
+   "options": {
+    "A": "208.5N",
+    "B": "197.2N",
+    "C": "118.5N",
+    "D": "97.2N"
+   },
+   "correct": "A",
+   "solution": "The horizontal (east) component is 230 sin 65° ≈ 208.5 N.",
+   "note": "FIXED 2026-12-11: correct D -> A: Myschool marks D (97.2 N), which is the VERTICAL component (230 cos 65°); qandahelp marks A and recomputation gives 208.5 N. Option D given its unit (qandahelp '97.2 N'; Myschool prints bare '97.2')."
+  },
+  {
+   "id": "waec-fma-2020-031",
+   "number": 31,
+   "stem": "Calculate the variance of √2, (1 + √2) and (2 + √2).",
+   "options": {
+    "A": "0",
+    "B": "√(2/3)",
+    "C": "2/3",
+    "D": "2"
+   },
+   "correct": "C",
+   "solution": "The mean is 1 + √2 and the deviations are -1, 0, 1, so the variance is (1 + 0 + 1)/3 = 2/3."
+  },
+  {
+   "id": "waec-fma-2020-032",
+   "number": 32,
+   "stem": "A three-digit odd number less than 500 is to be formed from 1, 2, 3, 4 and 5. If repetition of digits is allowed, in how many ways can this be done?",
+   "options": {
+    "A": "125",
+    "B": "75",
+    "C": "60",
+    "D": "36"
+   },
+   "correct": "C",
+   "solution": "Hundreds digit 1-4 (4 ways), tens digit 5 ways, units digit odd (3 ways): 4 × 5 × 3 = 60."
+  },
+  {
+   "id": "waec-fma-2020-033",
+   "number": 33,
+   "stem": "The variables x and y are such that y = 2x³ - 2x² - 5x + 5. Calculate the corresponding change in y when x changes from 2.00 to 2.05.",
+   "options": {
+    "A": "0.58",
+    "B": "0.95",
+    "C": "1.48",
+    "D": "1.95"
+   },
+   "correct": "A",
+   "solution": "y(2.05) - y(2) = 3.57525 - 3 = 0.57525 ≈ 0.58.",
+   "note": "FIXED 2026-12-11: stem wording cleaned ('when x changes from 2.00 to 2.05'); Myschool/qandahelp read 'and x changes from 2.00 to 2.05'. Option D kept as Myschool's '1.95'; qandahelp prints '195', a missing decimal point."
+  },
+  {
+   "id": "waec-fma-2020-034",
+   "number": 34,
+   "stem": "A bag contains 5 red and 5 blue identical balls. Three balls are selected at random without replacement. Determine the probability of selecting balls alternating in color.",
+   "options": {
+    "A": "7/18",
+    "B": "5/18",
+    "C": "5/36",
+    "D": "1/36"
+   },
+   "correct": "B",
+   "solution": "P(RBR) + P(BRB) = 2 × (5/10)(5/9)(4/8) = 5/18.",
+   "note": "FIXED 2026-12-11: correct C -> B: Myschool marks C (5/36), which counts only one alternating pattern; qandahelp marks B and recomputation over both RBR and BRB gives 5/18."
+  },
+  {
+   "id": "waec-fma-2020-035",
+   "number": 35,
+   "stem": "The distance (s) in metres covered by a particle in motion at any time, t seconds, is given by S = 120t - 16t². Find, in metres, the distance covered by the body before coming to rest.",
+   "options": {
+    "A": "220",
+    "B": "222",
+    "C": "223",
+    "D": "225"
+   },
+   "correct": "D",
+   "solution": "v = 120 - 32t = 0 gives t = 3.75; S(3.75) = 450 - 225 = 225."
+  },
+  {
+   "id": "waec-fma-2020-036",
+   "number": 36,
+   "stem": "P(3, 4) and Q(-3, -4) are two points in a plane. Find the gradient of the line that is normal to the line PQ.",
+   "options": {
+    "A": "4/3",
+    "B": "3/4",
+    "C": "-3/4",
+    "D": "-4/3"
+   },
+   "correct": "C",
+   "solution": "The gradient of PQ is 4/3, so the normal gradient is -3/4.",
+   "note": "FIXED 2026-12-11: correct B -> C: Myschool marks B (3/4), the reciprocal without the sign; qandahelp marks C and recomputation gives -3/4."
+  },
+  {
+   "id": "waec-fma-2020-037",
+   "number": 37,
+   "stem": "Find the unit vector in the direction opposite to the resultant of forces F₁ = (-2i - 3j) and F₂ = (5i - j).",
+   "options": {
+    "A": "1/5(-3i - 4j)",
+    "B": "1/5(-3i + 4j)",
+    "C": "1/5(3i - 4j)",
+    "D": "1/5(3i + 4j)"
+   },
+   "correct": "B",
+   "solution": "The resultant is 3i - 4j with magnitude 5; the opposite unit vector is (1/5)(-3i + 4j)."
+  },
+  {
+   "id": "waec-fma-2020-038",
+   "number": 38,
+   "stem": "If the sum of the roots of 2x² + 5mx + n = 0 is 5, find the value of m.",
+   "options": {
+    "A": "- 2.5",
+    "B": "- 2.0",
+    "C": "2.0",
+    "D": "2.5"
+   },
+   "correct": "B",
+   "solution": "Sum of roots = -5m/2 = 5, so m = -2."
+  },
+  {
+   "id": "waec-fma-2020-039",
+   "number": 39,
+   "stem": "If log₅(125x³/∛y) is expressed in the form p log₅x + q log₅y + k, find the values of p, q and k respectively.",
+   "options": {
+    "A": "3, -1/3, 5",
+    "B": "-1/3, 3, 5",
+    "C": "3, 1/3, 3",
+    "D": "3, -1/3, 3"
+   },
+   "correct": "D",
+   "solution": "log₅125 = 3, so p = 3, q = -1/3 and k = 3.",
+   "note": "FIXED 2026-12-11: option C taken from qandahelp ('3, 1/3, 3'); Myschool prints C identical to D ('3, -1/3, 3'), a duplicate-option defect. Stem cleaned to qandahelp's wording; Myschool's stem is garbled. Correct D in both sources."
+  },
+  {
+   "id": "waec-fma-2020-040",
+   "number": 40,
+   "stem": "Consider the statements: x: Birds fly; y: The sky is blue. Which of the following statements can be represented as x ↔ y?",
+   "options": {
+    "A": "When birds fly, the sky is blue.",
+    "B": "Birds fly if and only if the sky is blue.",
+    "C": "Either the bird is flying or the sky is blue.",
+    "D": "When the sky is blue, the bird flies."
+   },
+   "correct": "B",
+   "solution": "x ↔ y is the biconditional: 'Birds fly if and only if the sky is blue'.",
+   "note": "FIXED 2026-12-11: stem corrected to 'x ↔ y' (qandahelp); Myschool prints 'x → y' but marks B, which is the biconditional answer - the arrow is a Myschool typo, not the key."
+  }
+ ],
+ "qualityFlags": {
+  "fixed": [
+   "waec-fma-2020-001",
+   "waec-fma-2020-003",
+   "waec-fma-2020-007",
+   "waec-fma-2020-009",
+   "waec-fma-2020-011",
+   "waec-fma-2020-013",
+   "waec-fma-2020-014",
+   "waec-fma-2020-015",
+   "waec-fma-2020-018",
+   "waec-fma-2020-019",
+   "waec-fma-2020-020",
+   "waec-fma-2020-025",
+   "waec-fma-2020-027",
+   "waec-fma-2020-028",
+   "waec-fma-2020-030",
+   "waec-fma-2020-033",
+   "waec-fma-2020-034",
+   "waec-fma-2020-036",
+   "waec-fma-2020-039",
+   "waec-fma-2020-040"
+  ],
+  "flagged": [],
+  "notes": [
+   "SHORT 1 RESOLVED: Myschool holds only 39 objective questions for 2020; the missing one is Q11 (f⁻¹(x) = g(x), x = 0 or x = 1/6, option A), taken from qandahelp's 40-question listing and recomputed by hand. No over-count: qandahelp carries exactly 40, and 39 of its stems match Myschool stem-for-stem in the same order, so there is no foreign block to exclude (unlike 2022, where Myschool held 45 with a 5-question foreign block).",
+   "9japastquestions.com carries NO Further Mathematics 2020 page: its subject listing (checked 2026-12-11) runs 2022-objective, 2022-theory, 2023-objective, 2024-objective, 2025-objective, 2025-theory. The second source for 2020 is therefore the Myschool cross-check copy plus hand recomputation, as for 2021.",
+   "Myschool's key was WRONG on Q19 (C marked; correct A), Q30 (D marked; correct A), Q34 (C marked; correct B) and Q36 (B marked; correct C); qandahelp marks the recomputed letter in all four cases.",
+   "Q25 correct fixed from Myschool '?' to C (0.53): recomputed (area 8/15 ≈ 0.53) and qandahelp marks C.",
+   "Q39 option C fixed to qandahelp's '3, 1/3, 3': Myschool prints C identical to D ('3, -1/3, 3'), a duplicate-option defect; qandahelp's C is the natural wrong-sign distractor and D keeps the correct values.",
+   "Q40 stem fixed to 'x ↔ y' (qandahelp): Myschool prints 'x → y' but marks B, the biconditional answer, so the arrow is a Myschool typo and the key B stands.",
+   "Q7 option D, Q9 option C and Q27 option B kept as Myschool's where qandahelp differs (sign/wording of a distractor only); the keys are unaffected and the disagreements are recorded on the questions.",
+   "Q3 option D kept as Myschool's '135.5°, 224.5°': qandahelp prints '224.59°', a typo.",
+   "Q33 option D kept as Myschool's '1.95': qandahelp prints '195', a missing decimal point.",
+   "Diagrams: none. No question in either source references a table or diagram; qandahelp's per-question records carry images: [] for all 40 questions, and the Myschool cross-check records 0 diagrams for 2020.",
+   "FOUR OPTIONS: every source carries four options (A-D); no fifth option appears in any source. The 2022 booklet states 'Each question is followed by four options lettered A to D'; no 2020 booklet scan was found, so the 4-option format is recorded from the unanimous source evidence, not from a booklet.",
+   "The 2022 foreign block (Myschool Q8-Q12) does not recur here; the 2021 missing questions (Q13 integral, Q28 G.P.) do not recur here."
+  ],
+  "diagramsSaved": [],
+  "diagramsNotDownloaded": [],
+  "excludedNonObjective": [
+   "Myschool Q59739",
+   "Myschool Q59740",
+   "Myschool Q59741",
+   "Myschool Q59742",
+   "Myschool Q59744",
+   "Myschool Q59746",
+   "Myschool Q59747",
+   "Myschool Q59748",
+   "Myschool Q59749",
+   "Myschool Q59750",
+   "Myschool Q59751",
+   "Myschool Q59754",
+   "Myschool Q59756",
+   "Myschool Q59757",
+   "Myschool Q59759"
+  ],
+  "duplicates": []
+ }
+}

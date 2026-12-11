@@ -1,0 +1,621 @@
+{
+ "collected": "2026-12-11",
+ "collectedBy": "Myschool (no account, free); cross-checked against ulearngo.com, skolra.ng, explanation.prep50.ng and the WAEC e-learning chief examiner report for Paper 2, 2019 (waeconline.org.ng)",
+ "collectedSoFar": 39,
+ "diet": "single-paper-per-year (one paper per year; May/June and GCE not split)",
+ "note": "SHORT PAPER: 39 of 40 questions. WAEC Data Processing Paper 1 (Objective) is a 40-question paper, not 50: the WAEC syllabus examination scheme says Paper 1 is forty multiple-choice objective questions for 1 hour and 40 marks. Myschool labels only 45 items 'waec 2019' (Myschool Q231-Q275): 39 objective and 6 theory/practical; no free source checked (ulearngo, Skolra, qandahelp, 9japastquestions, poscholars, Green Bridge CBT, schoolngr, jobzilla) carries a 40th 2019 objective question, so the shortfall is genuine and no question was invented. ORDER: the adopted order is Myschool's - no source contradicts it for 2019 (unlike 2022/2023, where Myschool was scrambled): the 39 objective items sit contiguously as Myschool Q231-Q269 with the 6 theory items after them (Q270-Q275), ulearngo lists the same stems in reverse Myschool order, and the paper's figure cross-references are consistent with the order (Figure 1 at Q11, Figure 2 at Q13, Figure 3 at Q14-Q15, Figure 4 at Q18, Figure 5 at Q21, Figure 6 at Q25, Figure 7 at Q34). KEYS: Myschool's keys are adopted for 36 of 39. Three keys were changed on evidence: Q1 B->D (stored program is the defining concept of the modern computer - Turing/von Neumann; the sibling WAEC Computer Studies question on EDSAC keys the same option set D); Q2 D->C (radio 1901, satellite 1957, internet 1969, cell phone 1973 - Skolra keys the same order with a correct explanation; Myschool/Green Bridge D puts the cell phone before the satellite, which the dates refute); Q14 B->A (the page title is displayed in the title bar, part I - figure inspection of both the Myschool and prep50 scans, plus prep50's explanation that the title sits in the title bar at the top of the window; Myschool's II is the address bar, which shows the URL). All 39 questions carry four options (A-D) as printed by the sources; the real WAEC paper has five options, but no free source carries the fifth option and none was invented. No qandahelp, 9japastquestions or poscholars paper exists for Data Processing 2019 (all three verified 404/listings carry 2022/2023-2025 only). No second sitting detected: all sources carry the same 39 stems; the 2024 foreign-set trap does not apply. Figures verified by viewing: Figure 1 (Q11) car remote/medium/car door; Figure 2 (Q13) cloud/router/server/workstations; Figure 3 (Q14-Q15) Google browser window; Figure 4 (Q18) Save As dialog; Figure 5 (Q21) stages linked to sub-stages; Figure 6 (Q25) CorelDraw toolbox; Figure 7 (Q34) Customers table. Q14 and Q15 share Figure 3, saved as two identical files under per-question names (as in 2022/2023). Adopted into the WAEC bank 2026-12-11 after verification.",
+ "optionsObserved": 4,
+ "paper": "WAEC Data Processing 2019 Objective",
+ "purpose": "bank",
+ "qualityFlags": {
+  "diagramsNotDownloaded": [],
+  "diagramsSaved": [
+   "waec-2019-dpr-obj-11.jpeg",
+   "waec-2019-dpr-obj-13.jpeg",
+   "waec-2019-dpr-obj-14.jpeg",
+   "waec-2019-dpr-obj-15.jpeg",
+   "waec-2019-dpr-obj-18.jpeg",
+   "waec-2019-dpr-obj-21.jpeg",
+   "waec-2019-dpr-obj-25.jpeg",
+   "waec-2019-dpr-obj-34.jpeg"
+  ],
+  "duplicates": [],
+  "excludedNonObjective": "Theory questions not collected - objective paper only; Myschool lists 6 theory/practical items (Myschool Q270-Q275) under 'waec 2019' which were excluded (Paper 2: Excel bar chart, computer-system figure, database terms/cardinality, networking reasons, communication, teleconferencing/ATM/modem).",
+  "fixed": [
+   "waec-dpr-2019-001",
+   "waec-dpr-2019-002",
+   "waec-dpr-2019-003",
+   "waec-dpr-2019-005",
+   "waec-dpr-2019-006",
+   "waec-dpr-2019-014",
+   "waec-dpr-2019-015",
+   "waec-dpr-2019-017",
+   "waec-dpr-2019-024",
+   "waec-dpr-2019-026",
+   "waec-dpr-2019-032",
+   "waec-dpr-2019-034"
+  ],
+  "flagged": [],
+  "notes": [
+   "Q1: Myschool B (digital circuit) changed to D (stored program). The stored-program concept is the defining concept of the modern computer (Turing 1936; von Neumann acknowledged it as the central concept of the modern computer); the sibling WAEC Computer Studies 2022 question 'EDSAC was produced using a concept known as' keys the same option set D. 'Digital circuit' is not a concept a definition is based on.",
+   "Q2: Myschool D (Radio, cell phone, satellite, internet) changed to C (Radio, satellite, internet, cell phone). Dates: radio 1901, satellite 1957, internet 1969 (ARPANET), cell phone 1973 (first handheld call). Skolra keys the same order with a correct explanation. Green Bridge CBT keys D but its explanation is factually wrong (claims the cell phone was invented before satellites).",
+   "Q8: Myschool D (information processing) kept against Skolra's rewritten answer 'ICT', which is not among the paper's options; a gauthmath variant of this exact stem offers 'information technology' as an option and still keys 'information processing'.",
+   "Q10: Myschool D (wireless transmission) kept; Skolra's main-page variant of this stem keys 'Channel' with a rewritten option set that does not include wireless transmission. Among the paper's options, only wireless transmission fits transmission 'in space' (guided = wired; asynchronous/synchronous are timing modes).",
+   "Q14: Myschool B (II) changed to A (I). The page title is displayed in the title bar at the top of the browser window (part I); part II is the address bar, which shows the URL. Confirmed by inspecting both the Myschool scan and prep50's cleaner scan of the same Figure 3, and by prep50's explanation (question-94655).",
+   "Q24: Myschool A (MS FrontPage) kept against Skolra's rewritten answer 'Adobe Dreamweaver', which is not among the paper's options; among the paper's options FrontPage is the only web design package (Outlook is email, Peachtree is accounting, SPSS is statistics).",
+   "Q30: Myschool D (the tube is fragile) kept, NOT flagged. The real-world reason a novice must not open a CRT monitor is the retained high voltage (20,000-30,000 V), which option C ('it may contain high static') gestures at; but the tube is genuinely a fragile evacuated glass tube whose breakage causes a violent implosion, and no keyed source contradicts D. First to re-check if a Paper 1 2019 marking scheme surfaces.",
+   "Q26: Myschool A (DVD lens) kept; ulearngo's rewording of this question ('Which listed part should NOT be cleaned like an outer surface with an ordinary soft cloth slightly dampened with water?') gives the same answer.",
+   "Q31: Myschool C (NITDA) kept; ulearngo's rewording ('Which of these is a federal government agency in Nigeria, rather than a computing or Internet membership association or group?') gives the same answer.",
+   "Q6: stem fixed from the garbled shared text ('hold meeting among many participants in two or more location known as') to the grammatical sentence; all three stem sources share the garble (one lineage).",
+   "Q3/Q5/Q17/Q24/Q26/Q32/Q34: typo fixes only (pocess->process; circuit->circuits; file extension->file extensions; 'of web design package'->'of a web design package'; dampen->damp; it's->its; Figure 7above->Figure 7 above).",
+   "Skolra holds 33 of the 39 (shows 10); its 10 shown corroborate Q2 (changed key C), Q3, Q6, Q7, Q19, Q22, Q35 and Q36 by content, and differ on Q8 and Q24 only because it rewrote the option sets (see notes above).",
+   "SHORTFALL: the 40th objective question does not appear on any free source checked (see note). The paper is adopted at 39/40; validate with --expect 39.",
+   "No second sitting detected: Myschool, ulearngo, Skolra and prep50 all carry the same 39 stems; Green Bridge CBT's 2019 Data Processing assessment is Paper 2 (essay/practical) only.",
+   "Figures: all 8 Myschool scans downloaded and verified by viewing (see adoption report); Q14 and Q15 share Figure 3 (identical bytes under two per-question names, as in 2022/2023)."
+  ],
+  "solutionsRewritten": [
+   "waec-dpr-2019-001",
+   "waec-dpr-2019-002",
+   "waec-dpr-2019-003",
+   "waec-dpr-2019-004",
+   "waec-dpr-2019-005",
+   "waec-dpr-2019-006",
+   "waec-dpr-2019-007",
+   "waec-dpr-2019-008",
+   "waec-dpr-2019-009",
+   "waec-dpr-2019-010",
+   "waec-dpr-2019-011",
+   "waec-dpr-2019-012",
+   "waec-dpr-2019-013",
+   "waec-dpr-2019-014",
+   "waec-dpr-2019-015",
+   "waec-dpr-2019-016",
+   "waec-dpr-2019-017",
+   "waec-dpr-2019-018",
+   "waec-dpr-2019-019",
+   "waec-dpr-2019-020",
+   "waec-dpr-2019-021",
+   "waec-dpr-2019-022",
+   "waec-dpr-2019-023",
+   "waec-dpr-2019-024",
+   "waec-dpr-2019-025",
+   "waec-dpr-2019-026",
+   "waec-dpr-2019-027",
+   "waec-dpr-2019-028",
+   "waec-dpr-2019-029",
+   "waec-dpr-2019-030",
+   "waec-dpr-2019-031",
+   "waec-dpr-2019-032",
+   "waec-dpr-2019-033",
+   "waec-dpr-2019-034",
+   "waec-dpr-2019-035",
+   "waec-dpr-2019-036",
+   "waec-dpr-2019-037",
+   "waec-dpr-2019-038",
+   "waec-dpr-2019-039"
+  ]
+ },
+ "source": "https://myschool.ng/classroom/data-processing?exam_type=waec (Myschool Q231-Q269, stems + keys) - collected free with no account, verified and fixed 2026-12-11; cross-checked question by question against the ulearngo.com 2019 listing (same 39 stems, reverse order), skolra.ng/waec-past-questions/data-processing/2019 (33 held, 10 shown), explanation.prep50.ng 2019 Data Processing pages (Internet topic, questions 10-11 = Q14-Q15), and the WAEC e-learning chief examiner report for Data Processing Paper 2, 2019 (waeconline.org.ng)",
+ "subject": "Data Processing",
+ "subjectSlug": "data-processing",
+ "totalQuestions": 39,
+ "type": "objective",
+ "year": 2019,
+ "questions": [
+  {
+   "correct": "D",
+   "id": "waec-dpr-2019-001",
+   "number": 1,
+   "options": {
+    "A": "circuit switching",
+    "B": "digital circuit",
+    "C": "packet switching",
+    "D": "stored program"
+   },
+   "solution": "The modern computer is defined by the stored-program concept: instructions and data are held together in memory and executed without rewiring the machine (the von Neumann/Turing model).",
+   "stem": "The modern definition of a computing machine is based on a concept known as"
+  },
+  {
+   "correct": "C",
+   "id": "waec-dpr-2019-002",
+   "number": 2,
+   "options": {
+    "A": "cell phone, satellite, radio, internet",
+    "B": "internet, satellite, cell phone, radio",
+    "C": "Radio, satellite, internet, cell phone",
+    "D": "Radio, cell phone, satellite, internet"
+   },
+   "solution": "Radio came first (1901), then the satellite (Sputnik, 1957), then the internet (ARPANET, 1969), then the cell phone (first handheld call, 1973).",
+   "stem": "Arrange the following ICT tools in the order of invention from the earliest to the latest; cell phone, internet, satellite and radio"
+  },
+  {
+   "correct": "B",
+   "id": "waec-dpr-2019-003",
+   "number": 3,
+   "options": {
+    "A": "analysis",
+    "B": "collection",
+    "C": "collation",
+    "D": "retrieval"
+   },
+   "solution": "Gathering facts and statistics from different sources is data collection.",
+   "stem": "The process of gathering facts and statistics from different sources is known as data"
+  },
+  {
+   "correct": "A",
+   "id": "waec-dpr-2019-004",
+   "number": 4,
+   "options": {
+    "A": "data",
+    "B": "map",
+    "C": "process",
+    "D": "transmission"
+   },
+   "solution": "A chart is a graphical representation of data.",
+   "stem": "A chart is a graphical representation of"
+  },
+  {
+   "correct": "B",
+   "id": "waec-dpr-2019-005",
+   "number": 5,
+   "options": {
+    "A": "first generation computers",
+    "B": "second generation computers",
+    "C": "third generation computers",
+    "D": "fourth generation computers"
+   },
+   "solution": "Transistors replaced vacuum tubes and were the major advance of second-generation computers.",
+   "stem": "The use of transistors in circuits was a major advancement in the"
+  },
+  {
+   "correct": "D",
+   "id": "waec-dpr-2019-006",
+   "number": 6,
+   "options": {
+    "A": "broadcasting",
+    "B": "multimedia",
+    "C": "podcasting",
+    "D": "teleconferencing"
+   },
+   "solution": "Teleconferencing uses telecommunication devices so participants in two or more locations can hold a meeting.",
+   "stem": "An ICT-based service that uses telecommunication devices to hold meetings among many participants in two or more locations is known as"
+  },
+  {
+   "correct": "D",
+   "id": "waec-dpr-2019-007",
+   "number": 7,
+   "options": {
+    "A": "GSM Phone",
+    "B": "mouse",
+    "C": "router",
+    "D": "telephone"
+   },
+   "solution": "A fixed-line telephone works over a cable; a GSM phone, a (wireless) mouse and a router all support wireless communication.",
+   "stem": "Which of these devices does not support wireless communication"
+  },
+  {
+   "correct": "D",
+   "id": "waec-dpr-2019-008",
+   "number": 8,
+   "options": {
+    "A": "data collation",
+    "B": "data manipulation",
+    "C": "information manipulation",
+    "D": "information processing"
+   },
+   "solution": "The manipulation of digitised information by computer or other digital electronic equipment is information processing.",
+   "stem": "The manipulation of digitised information by computer or other digital electronic equipment is known as"
+  },
+  {
+   "correct": "B",
+   "id": "waec-dpr-2019-009",
+   "number": 9,
+   "options": {
+    "A": "Saving documents in a device",
+    "B": "Changing information detectable by an observer",
+    "C": "Data upload to server",
+    "D": "Transfer of information between devices"
+   },
+   "solution": "Information processing is the change of information in any manner detectable by an observer.",
+   "stem": "Which of the following statements explains information processing"
+  },
+  {
+   "correct": "D",
+   "id": "waec-dpr-2019-010",
+   "number": 10,
+   "options": {
+    "A": "asynchronous transmission",
+    "B": "guided transmission",
+    "C": "synchronous transmission",
+    "D": "wireless transmission"
+   },
+   "solution": "Transmission from one location to another through space, with no cable, is wireless transmission.",
+   "stem": "The information transmission medium from location A to location B in space is called"
+  },
+  {
+   "correct": "B",
+   "id": "waec-dpr-2019-011",
+   "number": 11,
+   "options": {
+    "A": "Interpreter",
+    "B": "Medium",
+    "C": "Receiver",
+    "D": "Source"
+   },
+   "solution": "In Figure 1, II is the link between the car remote (I) and the car door (III): the medium carrying the signal.",
+   "stem": "What is the role of the part labeled II in Figure 1 above?",
+   "image": "/images/waec/data-processing/2019/waec-2019-dpr-obj-11.jpeg"
+  },
+  {
+   "correct": "B",
+   "id": "waec-dpr-2019-012",
+   "number": 12,
+   "options": {
+    "A": "Bandwidth",
+    "B": "Bluetooth",
+    "C": "Broadband",
+    "D": "Satellite"
+   },
+   "solution": "Bluetooth provides short-range wireless connectivity in a Personal Area Network.",
+   "stem": "Which of these technologies allows wireless connectivity in a Personal Area Network"
+  },
+  {
+   "correct": "C",
+   "id": "waec-dpr-2019-013",
+   "number": 13,
+   "options": {
+    "A": "speeding up the rate of data transfer to the part labeled",
+    "B": "providing services to the other devices in the setup",
+    "C": "forwarding data packets between computers",
+    "D": "controlling the access to the part labeled I"
+   },
+   "solution": "In Figure 2, II is the router/switch between the internet (I) and the server and workstations (III): it forwards data packets between computers.",
+   "stem": "The main function of the device in the part labeled II in Figure 2 above is",
+   "image": "/images/waec/data-processing/2019/waec-2019-dpr-obj-13.jpeg"
+  },
+  {
+   "correct": "A",
+   "id": "waec-dpr-2019-014",
+   "number": 14,
+   "options": {
+    "A": "I",
+    "B": "II",
+    "C": "III",
+    "D": "IV"
+   },
+   "solution": "In Figure 3, I is the title bar at the top of the browser window, where the title of the web page is displayed; II is the address bar, which shows the URL.",
+   "stem": "Use Figure 3 above to answer this question. The title of the web page being accessed on the interface in Figure 3 is displayed on the part labeled",
+   "image": "/images/waec/data-processing/2019/waec-2019-dpr-obj-14.jpeg"
+  },
+  {
+   "correct": "D",
+   "id": "waec-dpr-2019-015",
+   "number": 15,
+   "options": {
+    "A": "Alt + N",
+    "B": "Alt + T",
+    "C": "Ctrl + N",
+    "D": "Ctrl + T"
+   },
+   "solution": "Ctrl+T opens a new tab in a web browser.",
+   "stem": "Use Figure 3 above to answer this question. The shortcut key combination for adding a new tab in Figure 3 is",
+   "image": "/images/waec/data-processing/2019/waec-2019-dpr-obj-15.jpeg"
+  },
+  {
+   "correct": "C",
+   "id": "waec-dpr-2019-016",
+   "number": 16,
+   "options": {
+    "A": "translator",
+    "B": "liveware",
+    "C": "operating system",
+    "D": "application software"
+   },
+   "solution": "The operating system enables the computer hardware to communicate and function effectively.",
+   "stem": "A program that enables the computer hardware to communicate and function effectively is"
+  },
+  {
+   "correct": "C",
+   "id": "waec-dpr-2019-017",
+   "number": 17,
+   "options": {
+    "A": ".doc",
+    "B": ".docx",
+    "C": ".jpg",
+    "D": ".rtf"
+   },
+   "solution": ".doc, .docx and .rtf are Word document extensions; .jpg is an image file format, not a Word extension.",
+   "stem": "A Word document can have any of these file extensions except"
+  },
+  {
+   "correct": "B",
+   "id": "waec-dpr-2019-018",
+   "number": 18,
+   "options": {
+    "A": "Ctrl + O",
+    "B": "Ctrl + S",
+    "C": "Ctrl + Y",
+    "D": "Ctrl + Z"
+   },
+   "solution": "Figure 4 is the Save As dialog box, which Ctrl+S displays when the application is running.",
+   "stem": "Which of the command shortcuts can be used to display the dialog box in Figure 4 when the application is running",
+   "image": "/images/waec/data-processing/2019/waec-2019-dpr-obj-18.jpeg"
+  },
+  {
+   "correct": "B",
+   "id": "waec-dpr-2019-019",
+   "number": 19,
+   "options": {
+    "A": "click and drag the chart object",
+    "B": "click the chart object",
+    "C": "copy the chart object",
+    "D": "drag the chart object"
+   },
+   "solution": "The first step in editing a chart in MS Excel is to click the chart object to select it.",
+   "stem": "The first step taken in editing a chart in MS Excel is"
+  },
+  {
+   "correct": "C",
+   "id": "waec-dpr-2019-020",
+   "number": 20,
+   "options": {
+    "A": "centred",
+    "B": "left-aligned",
+    "C": "right-aligned",
+    "D": "unaligned"
+   },
+   "solution": "By default, numeric values in a worksheet are right-aligned.",
+   "stem": "By default numeric values in a worksheet are"
+  },
+  {
+   "correct": "C",
+   "id": "waec-dpr-2019-021",
+   "number": 21,
+   "options": {
+    "A": "flat file database",
+    "B": "hierarchical database",
+    "C": "network database",
+    "D": "parallel database"
+   },
+   "solution": "Figure 5 shows stages A, B and C each linked to several sub-stages, with sub-stages linked to more than one stage: a network database.",
+   "stem": "The diagram in Figure 5 depicts a",
+   "image": "/images/waec/data-processing/2019/waec-2019-dpr-obj-21.jpeg"
+  },
+  {
+   "correct": "A",
+   "id": "waec-dpr-2019-022",
+   "number": 22,
+   "options": {
+    "A": "Data type, Description and Field Name",
+    "B": "Description, Criteria and Field Property",
+    "C": "Field Name, Data Type and Field Property",
+    "D": "Criteria, Field Name and Description"
+   },
+   "solution": "In Microsoft Access Design view, each field of a table is defined by its Field Name, Data Type and Description - the three items in option A.",
+   "stem": "Which of the following sets are available when creating a table in \"Design view\" in Microsoft Access?"
+  },
+  {
+   "correct": "B",
+   "id": "waec-dpr-2019-023",
+   "number": 23,
+   "options": {
+    "A": "Add slide option",
+    "B": "Design template",
+    "C": "Online view",
+    "D": "Slide Layout option"
+   },
+   "solution": "The Design template changes the appearance of the entire PowerPoint presentation.",
+   "stem": "The MS PowerPoint feature which can be used to change the appearance of the entire presentation is the"
+  },
+  {
+   "correct": "A",
+   "id": "waec-dpr-2019-024",
+   "number": 24,
+   "options": {
+    "A": "MS FrontPage",
+    "B": "MS Outlook",
+    "C": "Peachtree",
+    "D": "SPSS"
+   },
+   "solution": "MS FrontPage is a web design package; MS Outlook is for email, Peachtree is accounting software and SPSS is for statistics.",
+   "stem": "One example of a web design package is"
+  },
+  {
+   "correct": "A",
+   "id": "waec-dpr-2019-025",
+   "number": 25,
+   "options": {
+    "A": "shape object",
+    "B": "select and transform objects",
+    "C": "draw lines and curves",
+    "D": "create texts"
+   },
+   "solution": "In Figure 6, II is the Shape tool, used to shape and edit objects.",
+   "stem": "The part labeled II in Figure 6 ABOVE is used to",
+   "image": "/images/waec/data-processing/2019/waec-2019-dpr-obj-25.jpeg"
+  },
+  {
+   "correct": "A",
+   "id": "waec-dpr-2019-026",
+   "number": 26,
+   "options": {
+    "A": "DVD lens",
+    "B": "keyboard",
+    "C": "mouse",
+    "D": "screen"
+   },
+   "solution": "A damp material can clean the keyboard, mouse and screen, but not the DVD lens, which needs special cleaning.",
+   "stem": "In computer maintenance, the damp material can be used on the following devices except"
+  },
+  {
+   "correct": "A",
+   "id": "waec-dpr-2019-027",
+   "number": 27,
+   "options": {
+    "A": "antistatic wipes",
+    "B": "cotton wool",
+    "C": "static wipes",
+    "D": "wet cloth"
+   },
+   "solution": "Dust is removed from the system unit casing with antistatic wipes.",
+   "stem": "Dust from the system unit casing can be removed using"
+  },
+  {
+   "correct": "D",
+   "id": "waec-dpr-2019-028",
+   "number": 28,
+   "options": {
+    "A": "plagiarism",
+    "B": "phishing",
+    "C": "pharming",
+    "D": "spamming"
+   },
+   "solution": "Indiscriminate sending of unsolicited emails to many addresses is spamming.",
+   "stem": "Indiscriminate sending of unsolicited e-mails to many addresses is known as"
+  },
+  {
+   "correct": "D",
+   "id": "waec-dpr-2019-029",
+   "number": 29,
+   "options": {
+    "A": "ethics",
+    "B": "maintenance",
+    "C": "malware detection",
+    "D": "safety measures"
+   },
+   "solution": "Ergonomics is about the safe and healthy use of computers - computer safety measures.",
+   "stem": "In computing, ergonomics is a term associated with computer"
+  },
+  {
+   "correct": "D",
+   "id": "waec-dpr-2019-030",
+   "number": 30,
+   "options": {
+    "A": "it cannot be appropriately reassembled after opening",
+    "B": "it may harbour pests carrying infectious diseases",
+    "C": "it may contain high static",
+    "D": "the tube is fragile"
+   },
+   "solution": "A novice should not open a CRT monitor: the picture tube is a fragile evacuated glass tube that can implode if broken (see report note on the high-voltage alternative).",
+   "stem": "A novice is discouraged from opening the CRT monitor for maintenance because"
+  },
+  {
+   "correct": "C",
+   "id": "waec-dpr-2019-031",
+   "number": 31,
+   "options": {
+    "A": "Internet Service Providers Association",
+    "B": "Nigeria Computer Society",
+    "C": "Nigeria Information Technology Development Agency",
+    "D": "Nigeria Internet Group"
+   },
+   "solution": "The Nigeria Information Technology Development Agency (NITDA) is a federal government agency, not a professional body; the others are membership associations.",
+   "stem": "Computer professional bodies in Nigeria include the following except"
+  },
+  {
+   "correct": "B",
+   "id": "waec-dpr-2019-032",
+   "number": 32,
+   "options": {
+    "A": "worm",
+    "B": "trojan horse",
+    "C": "macro virus",
+    "D": "logic bomb"
+   },
+   "solution": "A trojan horse appears as a harmless object but attacks its victims when run.",
+   "stem": "The malware which appears as a harmless object but attack its victims at the slightest opportunity is called"
+  },
+  {
+   "correct": "A",
+   "id": "waec-dpr-2019-033",
+   "number": 33,
+   "options": {
+    "A": "installing and updating antivirus",
+    "B": "installing new operating system",
+    "C": "purchasing new computer",
+    "D": "using external disk on public computer system"
+   },
+   "solution": "Installing and updating antivirus software prevents virus effects.",
+   "stem": "Virus effect can be prevented by"
+  },
+  {
+   "correct": "A",
+   "id": "waec-dpr-2019-034",
+   "number": 34,
+   "options": {
+    "A": "attribute",
+    "B": "entities",
+    "C": "models",
+    "D": "relations"
+   },
+   "solution": "In Figure 7, II braces the fields of the Customers table; the fields of an entity are its attributes.",
+   "stem": "The parts of the object in Figure 7 above labeled II are called",
+   "image": "/images/waec/data-processing/2019/waec-2019-dpr-obj-34.jpeg"
+  },
+  {
+   "correct": "B",
+   "id": "waec-dpr-2019-035",
+   "number": 35,
+   "options": {
+    "A": "character, field, record, table, database, file",
+    "B": "character, field, record, table, file, database",
+    "C": "database, table, file, record, field, character",
+    "D": "database, record, file, field, table, character"
+   },
+   "solution": "Database elements grow from the smallest to the largest: character, field, record, table, file, database.",
+   "stem": "The arrangement that gives the correct order of magnitude of the database elements is"
+  },
+  {
+   "correct": "A",
+   "id": "waec-dpr-2019-036",
+   "number": 36,
+   "options": {
+    "A": "reference number",
+    "B": "relative number",
+    "C": "sequential number",
+    "D": "static number"
+   },
+   "solution": "An index file holds a reference number - the key field plus the address of the corresponding record - for fast lookup.",
+   "stem": "One unique feature of index file is that it contains"
+  },
+  {
+   "correct": "A",
+   "id": "waec-dpr-2019-037",
+   "number": 37,
+   "options": {
+    "A": "Indexed file organization",
+    "B": "Random file organization",
+    "C": "Serial file organization",
+    "D": "Sequential file organization"
+   },
+   "solution": "Indexed file organization uses an index built on a primary key to locate records.",
+   "stem": "Which of the following file organization requires a primary key"
+  },
+  {
+   "correct": "D",
+   "id": "waec-dpr-2019-038",
+   "number": 38,
+   "options": {
+    "A": "security",
+    "B": "reliability",
+    "C": "productivity",
+    "D": "integrity"
+   },
+   "solution": "Ensuring the correctness and consistency of data is data integrity.",
+   "stem": "Ensuring the correctness and consistency of data is referred to as data"
+  },
+  {
+   "correct": "B",
+   "id": "waec-dpr-2019-039",
+   "number": 39,
+   "options": {
+    "A": "replication",
+    "B": "fragmentation",
+    "C": "indexing",
+    "D": "normalisation"
+   },
+   "solution": "In a distributed database management system, breaking a relation into smaller relations is fragmentation.",
+   "stem": "In distributed database management system, breaking a relation into smaller relations is known as"
+  }
+ ]
+}

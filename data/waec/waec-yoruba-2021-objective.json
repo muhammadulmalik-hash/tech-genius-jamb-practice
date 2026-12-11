@@ -1,0 +1,844 @@
+{
+ "collected": "2026-12-11",
+ "collectedBy": "Myschool bulk fetch (no account) + Round 2 verification worker",
+ "collectedSoFar": 57,
+ "diet": "single-paper-per-year (one paper per year; May/June and GCE not split)",
+ "note": "Adopted 2026-12-11 from Myschool (myschool.ng/classroom/yoruba?exam_type=waec) — the only free source carrying WAEC Yoruba 2021. Myschool holds only 57 of the real paper's 60 objective questions (Q58–Q60 are in no free source: Myschool's full 1,000-record Yoruba sweep, DanTops Academy's Yoruba index — 2025/2024/2020/2019/2018/2016/2015, no 2021 — 9japastquestions.com/questions/waec/yoruba-language 404, examoga.com/waec/yoruba 404; qandahelp has no Nigerian languages). The set is a genuine 2021 set, not a re-listing: zero normalised-stem overlap with the 2018/2019/2020/2024/2025 Yoruba papers, and Myschool's exam_year filter returns a clean 2021 set (total=69, page1_years=[2021]). Myschool shows FOUR options (A–D) while real WAEC papers have five; this paper is a 4-option version. 16 questions flagged and excluded from the served set: Q1–Q9 (both comprehension passages have mis-rendered diacritics in the source — ş/ę/ě/ç/č/į/ü glyphs in place of ṣ/ẹ/ọ with tones; question lines and answers verified correct, passage text needs restoration from a second source), Q9 additionally has a disputed title key, Q15 (Myschool key A indefensible; B vs D unsettleable), Q17 (marked key unconfirmed), Q20 (duplicate option text), Q31 (only 3 options on Myschool), Q37/Q41 (duplicate/non-standard option labels), Q55 (options opaque). No diagrams in this paper. Fixes: Q1 key B→A (passage: Adédojà is a great trader) + stray '(c)' removed from option B, Q4 key A→D (Ayòkúnnú's intent was to keep spending his parents' money), Q8 key C→A (last hairstyle listed is korobá), Q10 key C→B (narrative essay = personal experience), Q12 key B→D (pre-writing step is planning, ìlápà èrò), Q13 key set to C (only [g] is a voiced consonant among [t]/[f]/[g]/[k]; Myschool marks none), Q14 key D→B (Arégbéṣoyè = 5 syllables), Q16 stem 'F'→'ń' (syllabic nasal), Q22 key D→C ('ti' is the completed-action marker), Q53 key D→C (àádùn is maize-based; the other three are bean foods). Usable: 41 of 57.",
+ "optionsObserved": 4,
+ "paper": "WAEC Yoruba 2021 Objective",
+ "purpose": "bank",
+ "qualityFlags": {
+  "diagramsNotDownloaded": [],
+  "diagramsSaved": [],
+  "duplicates": [
+   "Myschool Q965 duplicates Q964",
+   "Myschool Q966 duplicates Q964",
+   "Myschool Q974 duplicates Q973"
+  ],
+  "excludedNonObjective": [
+   "Myschool Q932",
+   "Myschool Q993",
+   "Myschool Q994",
+   "Myschool Q995",
+   "Myschool Q996",
+   "Myschool Q997",
+   "Myschool Q998",
+   "Myschool Q999",
+   "Myschool Q1000"
+  ],
+  "fixed": [
+   "waec-yor-2021-001",
+   "waec-yor-2021-004",
+   "waec-yor-2021-008",
+   "waec-yor-2021-010",
+   "waec-yor-2021-012",
+   "waec-yor-2021-013",
+   "waec-yor-2021-014",
+   "waec-yor-2021-016",
+   "waec-yor-2021-022",
+   "waec-yor-2021-053"
+  ],
+  "flagged": [
+   "waec-yor-2021-001",
+   "waec-yor-2021-002",
+   "waec-yor-2021-003",
+   "waec-yor-2021-004",
+   "waec-yor-2021-005",
+   "waec-yor-2021-006",
+   "waec-yor-2021-007",
+   "waec-yor-2021-008",
+   "waec-yor-2021-009",
+   "waec-yor-2021-015",
+   "waec-yor-2021-017",
+   "waec-yor-2021-020",
+   "waec-yor-2021-031",
+   "waec-yor-2021-037",
+   "waec-yor-2021-041",
+   "waec-yor-2021-055"
+  ],
+  "notes": [
+   "Q3 ('Ta ni agbójúlógún?') kept at marked D (Ayòkúnnú) — the passage's moral arc (he trusted his parents' money, ended a beggar) supports it; the term itself is not independently verifiable from free sources.",
+   "Q7 kept at marked C (irun dídi ọkùnrin) — men plaiting hair is a Yoruba taboo and the passage singles out young men wearing hair like Ṣàngó devotees; D (rírìn ìhòòhò) is condemned in the passage too, but as bad behaviour rather than a taboo.",
+   "Q18 kept at marked A (pítá) — 'àfòjúyá' reads as a borrowed proper name, and pítá (Peter) is the only personal name among the options (sójà, tébù, Pásítọ̀ are common nouns); the same term appears in a parallel school-exam item (Peace Foundation Schools Yoruba SSS 3, Q2: Tabili/Baibu/Telo/Soja) where Baibu is the proper-noun option.",
+   "Q19 kept at marked B (á) — á is the standard future-tense marker taught in Yoruba grammar; the same stem/options appear in the Peace Foundation Schools Yoruba SSS 3 exam.",
+   "Q32 kept at marked C (awo ya) — idiom equivalence, single-source only; no evidence against the key.",
+   "Q33–Q49 (set texts: Aló Ìjàpá, Oríkì Orílẹ̀, Ègé Dídá, Mọ̀rẹ́mí Àjàṣọ̀rọ̀, Ọ̀rọ̀ Ẹnu Akéwì, Ẹkọ́ tí ò Rògbókú, Nítorí Owó) and Q50–Q57 (culture items) are single-source verified only — no second free source exists; no evidence against the marked answers was found.",
+   "Q13's stem ('Ìró àkùnyùn ni') and options ([t]/[f]/[g]/[k]) are as printed on Myschool; the key was supplied from the standard voicing classification (see Q13 note).",
+   "Q58–Q60 of the real 60-question paper are missing: they appear in no free source (Myschool's full 1,000-record Yoruba sweep holds only 57 objective questions labelled 2021; DanTops has no 2021 Yoruba set; 9JP and examoga have no WAEC Yoruba). Nothing was invented to fill the gap; totalQuestions is 57."
+  ]
+ },
+ "questions": [
+  {
+   "correct": "A",
+   "flag": "Comprehension passage diacritics are mis-rendered in the source (e.g. ş for ṣ, ę for ẹ, ç/č/į/ü for ọ/ẹ with tones); the question line and the marked answer were verified correct against the passage, but the passage text as published is corrupted — restore it from a second source before serving.",
+   "id": "waec-yor-2021-001",
+   "myschoolQ": 933,
+   "note": "FIXED 2026-12-11: key B→A — the passage states 'Oníṣòwò ńlá ni Adédojà bàbá rè' (Adédojà is a great trader); B (ogá àgbà ilé-èkó, head teacher) is Moférere. Stray '(c)' removed from option B's text. Raw Myschool record (api id 79041) confirms the source key was B.",
+   "number": 1,
+   "options": {
+    "A": "oníşòwò ńlá",
+    "B": "ogá àgbà ilé-ekó",
+    "C": "gbajúmò agbęjórò",
+    "D": "aláşe ètò èkó."
+   },
+   "stem": "ka àyokà isàlè yií, kí o si dáhùn àwon ibéèrè ió tèlé okookan wọn. Omo pò bí osàn-bó ni Ayòkúnnú. Akébàjé omo olór ni. Inú owó ni àwon òbí rè bí i sí. Oníşòwò ńlá ni Adédojà bàbá rè. Owó àwon òbí rè yii ni kò jé kí ó fojú sékòó rè tí ó fì rò pé bí òun kò tilè kàwé, owó àwọn òbí òun tó òun í ná títí dojó alé. Tanímòla ní tirè, oúnję osán kì í bá ti àárò nínú rè sùgbón ó ti pinnu pé ibi tí àwon òbí òun kò lè dé ní rere, oun yóò sa ipá òun láti débè. Gbogbo akitiyan àwon òbí Ayòkúnnú láti ri pé ó kàwé ni ó já si pàbó. Moférere, ogá àgbà ilé-èkó won, fi orúko Tanímola ránsé sí Adérògbà, aláşe ètò èkó, fún ètò èkó ofé, Tanímola si lo ètò èkó ofé yií dé Yünifásíti. Nigbèyìn, wón lé Ayòkúnnú kúrò ní ilé-èkó nítorí àimòwé rè. Léyin ikú àwọn òbí rè tí àwọn báńki wá gbésè lé gbogbo ohun iní wọn ni ó tó mò pé owó báńki ni àwon òbí òun ń ná. Kò rówó ná mó torí pé kò níşé lówó. Èyí ni ó fà á tí ó fi di atoroję kéyin ayé rè. Tanímòla ní tirè gboyè agbejórò, ó si di ilú mò-ón-ká nítori àşeyege tí ó máa ń şe níwájú adájó. Adédojà jé?"
+  },
+  {
+   "correct": "C",
+   "flag": "Comprehension passage diacritics are mis-rendered in the source (e.g. ş for ṣ, ę for ẹ, ç/č/į/ü for ọ/ẹ with tones); the question line and the marked answer were verified correct against the passage, but the passage text as published is corrupted — restore it from a second source before serving.",
+   "id": "waec-yor-2021-002",
+   "myschoolQ": 934,
+   "number": 2,
+   "options": {
+    "A": "atoroję nígbèyin",
+    "B": "aláşe ètò èkó",
+    "C": "agbejórò pàtàki",
+    "D": "ògá àgbà ilế-èkó."
+   },
+   "stem": "ka àyokà isàlè yií, kí o si dáhùn àwon ibéèrè ió tèlé okookan wọn. Omo pò bí osàn-bó ni Ayòkúnnú. Akébàjé omo olór ni. Inú owó ni àwon òbí rè bí i sí. Oníşòwò ńlá ni Adédojà bàbá rè. Owó àwon òbí rè yii ni kò jé kí ó fojú sékòó rè tí ó fì rò pé bí òun kò tilè kàwé, owó àwọn òbí òun tó òun í ná títí dojó alé. Tanímòla ní tirè, oúnję osán kì í bá ti àárò nínú rè sùgbón ó ti pinnu pé ibi tí àwon òbí òun kò lè dé ní rere, oun yóò sa ipá òun láti débè. Gbogbo akitiyan àwon òbí Ayòkúnnú láti ri pé ó kàwé ni ó já si pàbó. Moférere, ogá àgbà ilé-èkó won, fi orúko Tanímola ránsé sí Adérògbà, aláşe ètò èkó, fún ètò èkó ofé, Tanímola si lo ètò èkó ofé yií dé Yünifásíti. Nigbèyìn, wón lé Ayòkúnnú kúrò ní ilé-èkó nítorí àimòwé rè. Léyin ikú àwọn òbí rè tí àwọn báńki wá gbésè lé gbogbo ohun iní wọn ni ó tó mò pé owó báńki ni àwon òbí òun ń ná. Kò rówó ná mó torí pé kò níşé lówó. Èyí ni ó fà á tí ó fi di atoroję kéyin ayé rè. Tanímòla ní tirè gboyè agbejórò, ó si di ilú mò-ón-ká nítori àşeyege tí ó máa ń şe níwájú adájó. Tanimòla ni ó di"
+  },
+  {
+   "correct": "D",
+   "flag": "Comprehension passage diacritics are mis-rendered in the source (e.g. ş for ṣ, ę for ẹ, ç/č/į/ü for ọ/ẹ with tones); the question line and the marked answer were verified correct against the passage, but the passage text as published is corrupted — restore it from a second source before serving.",
+   "id": "waec-yor-2021-003",
+   "myschoolQ": 935,
+   "number": 3,
+   "options": {
+    "A": "Moférere",
+    "B": "Adérògbà",
+    "C": "Adédojà",
+    "D": "Ayòkúnnú."
+   },
+   "stem": "ka àyokà isàlè yií, kí o si dáhùn àwon ibéèrè ió tèlé okookan wọn. Omo pò bí osàn-bó ni Ayòkúnnú. Akébàjé omo olór ni. Inú owó ni àwon òbí rè bí i sí. Oníşòwò ńlá ni Adédojà bàbá rè. Owó àwon òbí rè yii ni kò jé kí ó fojú sékòó rè tí ó fì rò pé bí òun kò tilè kàwé, owó àwọn òbí òun tó òun í ná títí dojó alé. Tanímòla ní tirè, oúnję osán kì í bá ti àárò nínú rè sùgbón ó ti pinnu pé ibi tí àwon òbí òun kò lè dé ní rere, oun yóò sa ipá òun láti débè. Gbogbo akitiyan àwon òbí Ayòkúnnú láti ri pé ó kàwé ni ó já si pàbó. Moférere, ogá àgbà ilé-èkó won, fi orúko Tanímola ránsé sí Adérògbà, aláşe ètò èkó, fún ètò èkó ofé, Tanímola si lo ètò èkó ofé yií dé Yünifásíti. Nigbèyìn, wón lé Ayòkúnnú kúrò ní ilé-èkó nítorí àimòwé rè. Léyin ikú àwọn òbí rè tí àwọn báńki wá gbésè lé gbogbo ohun iní wọn ni ó tó mò pé owó báńki ni àwon òbí òun ń ná. Kò rówó ná mó torí pé kò níşé lówó. Èyí ni ó fà á tí ó fi di atoroję kéyin ayé rè. Tanímòla ní tirè gboyè agbejórò, ó si di ilú mò-ón-ká nítori àşeyege tí ó máa ń şe níwájú adájó. Ta ni agbójúlógún?"
+  },
+  {
+   "correct": "D",
+   "flag": "Comprehension passage diacritics are mis-rendered in the source (e.g. ş for ṣ, ę for ẹ, ç/č/į/ü for ọ/ẹ with tones); the question line and the marked answer were verified correct against the passage, but the passage text as published is corrupted — restore it from a second source before serving.",
+   "id": "waec-yor-2021-004",
+   "myschoolQ": 936,
+   "note": "FIXED 2026-12-11: key A→D — the passage says Ayòkúnnú thought his parents' money would suffice for him to spend till old age ('máa ná owó òbí òun'); nothing in the passage has him deciding to become a trader. Raw Myschool record (api id 79047) confirms the source key was A.",
+   "number": 4,
+   "options": {
+    "A": "di oníşòwò ńlá",
+    "B": "di adájó",
+    "C": "múra sí èkó òun",
+    "D": "máa ná owó òbí Ồun."
+   },
+   "stem": "ka àyokà isàlè yií, kí o si dáhùn àwon ibéèrè ió tèlé okookan wọn. Omo pò bí osàn-bó ni Ayòkúnnú. Akébàjé omo olór ni. Inú owó ni àwon òbí rè bí i sí. Oníşòwò ńlá ni Adédojà bàbá rè. Owó àwon òbí rè yii ni kò jé kí ó fojú sékòó rè tí ó fì rò pé bí òun kò tilè kàwé, owó àwọn òbí òun tó òun í ná títí dojó alé. Tanímòla ní tirè, oúnję osán kì í bá ti àárò nínú rè sùgbón ó ti pinnu pé ibi tí àwon òbí òun kò lè dé ní rere, oun yóò sa ipá òun láti débè. Gbogbo akitiyan àwon òbí Ayòkúnnú láti ri pé ó kàwé ni ó já si pàbó. Moférere, ogá àgbà ilé-èkó won, fi orúko Tanímola ránsé sí Adérògbà, aláşe ètò èkó, fún ètò èkó ofé, Tanímola si lo ètò èkó ofé yií dé Yünifásíti. Nigbèyìn, wón lé Ayòkúnnú kúrò ní ilé-èkó nítorí àimòwé rè. Léyin ikú àwọn òbí rè tí àwọn báńki wá gbésè lé gbogbo ohun iní wọn ni ó tó mò pé owó báńki ni àwon òbí òun ń ná. Kò rówó ná mó torí pé kò níşé lówó. Èyí ni ó fà á tí ó fi di atoroję kéyin ayé rè. Tanímòla ní tirè gboyè agbejórò, ó si di ilú mò-ón-ká nítori àşeyege tí ó máa ń şe níwájú adájó. İpinnu Ayòkúnnú ni pé kí òun"
+  },
+  {
+   "correct": "D",
+   "flag": "Comprehension passage diacritics are mis-rendered in the source (e.g. ş for ṣ, ę for ẹ, ç/č/į/ü for ọ/ẹ with tones); the question line and the marked answer were verified correct against the passage, but the passage text as published is corrupted — restore it from a second source before serving.",
+   "id": "waec-yor-2021-005",
+   "myschoolQ": 937,
+   "number": 5,
+   "options": {
+    "A": "mimọ èdèé lò",
+    "B": "Síse ara lósoó",
+    "C": "pípèşè oúnje ibilè",
+    "D": "jijó irun nína"
+   },
+   "stem": "ka àyokà isàlè yií, kí o si dáhùn àwon ibéèrè ió tèlé okookan wọn. Àsà Yorůbá rewà púpo; ó sì jé ohun iwúrí fún gbogbo àwon omo. káàárò-o-òjíre láti máa gbé e lárugę. Lára àwon àmúyę àşà Yorùbá ni mímo èdèé lò, kí omo Yorùbá sorò, kí o sì fa kòmóòkun òrò yọ. İpèsè oríşiríşi oúnję ilè Yorubá, şíşe ara ní osó àti wíwo aşọ tó bá òde mu; gbogbo àwọn iwònyí ni Yorùbá fi ń yangàn lấwùjo. Lóde oní, àşà àjèji ti gba gbogbo àwọn ohun isenbáyé wònyí lówó púpo nínú wa. Edè Gèési ni púpo omo Yorùbá ń fò. Gbogbo aşo tó buyì kéwà tí ó dáàbò bo gbogbo ògo tí Olórun fn wa tí ń di ohun igbàgbé lọ. Ihòòhò ni àwọn omo miíràn ń rin kiri ilú. Irun dídi, bí i pàtéwó, kojúsóko, ipàkó elédè, sùkú, korobá àti béè béè lọ tí ó máa ń móge ręwà ti férè di àfiséhiìn téégún ń fişo. Aşà irun jíjó, gbígbé irun àgùntàn lérí ti gbalè kan láàárin pò obìnrin, tí òpò omokùntrin si ń dirí bí elégùn Şàngó. —— ki í şe àmúye omọ Yorùbá"
+  },
+  {
+   "correct": "B",
+   "flag": "Comprehension passage diacritics are mis-rendered in the source (e.g. ş for ṣ, ę for ẹ, ç/č/į/ü for ọ/ẹ with tones); the question line and the marked answer were verified correct against the passage, but the passage text as published is corrupted — restore it from a second source before serving.",
+   "id": "waec-yor-2021-006",
+   "myschoolQ": 938,
+   "number": 6,
+   "options": {
+    "A": "imúra",
+    "B": "ikini",
+    "C": "ipèsè oúnje",
+    "D": "irun dídi"
+   },
+   "stem": "ka àyokà isàlè yií, kí o si dáhùn àwon ibéèrè ió tèlé okookan wọn. Àsà Yorůbá rewà púpo; ó sì jé ohun iwúrí fún gbogbo àwon omo. káàárò-o-òjíre láti máa gbé e lárugę. Lára àwon àmúyę àşà Yorùbá ni mímo èdèé lò, kí omo Yorùbá sorò, kí o sì fa kòmóòkun òrò yọ. İpèsè oríşiríşi oúnję ilè Yorubá, şíşe ara ní osó àti wíwo aşọ tó bá òde mu; gbogbo àwọn iwònyí ni Yorùbá fi ń yangàn lấwùjo. Lóde oní, àşà àjèji ti gba gbogbo àwọn ohun isenbáyé wònyí lówó púpo nínú wa. Edè Gèési ni púpo omo Yorùbá ń fò. Gbogbo aşo tó buyì kéwà tí ó dáàbò bo gbogbo ògo tí Olórun fn wa tí ń di ohun igbàgbé lọ. Ihòòhò ni àwọn omo miíràn ń rin kiri ilú. Irun dídi, bí i pàtéwó, kojúsóko, ipàkó elédè, sùkú, korobá àti béè béè lọ tí ó máa ń móge ręwà ti férè di àfiséhiìn téégún ń fişo. Aşà irun jíjó, gbígbé irun àgùntàn lérí ti gbalè kan láàárin pò obìnrin, tí òpò omokùntrin si ń dirí bí elégùn Şàngó. Nipaşè àşà wo ni a fi so Yorubá di ovo 'omo káàárò-o-òjíire\"?"
+  },
+  {
+   "correct": "C",
+   "flag": "Comprehension passage diacritics are mis-rendered in the source (e.g. ş for ṣ, ę for ẹ, ç/č/į/ü for ọ/ẹ with tones); the question line and the marked answer were verified correct against the passage, but the passage text as published is corrupted — restore it from a second source before serving.",
+   "id": "waec-yor-2021-007",
+   "myschoolQ": 939,
+   "number": 7,
+   "options": {
+    "A": "síso èdè geedi",
+    "B": "lilo wigi",
+    "C": "irun dídi okùnrin",
+    "D": "rírin ihòòhò"
+   },
+   "stem": "ka àyokà isàlè yií, kí o si dáhùn àwon ibéèrè ió tèlé okookan wọn. Àsà Yorůbá rewà púpo; ó sì jé ohun iwúrí fún gbogbo àwon omo. káàárò-o-òjíre láti máa gbé e lárugę. Lára àwon àmúyę àşà Yorùbá ni mímo èdèé lò, kí omo Yorùbá sorò, kí o sì fa kòmóòkun òrò yọ. İpèsè oríşiríşi oúnję ilè Yorubá, şíşe ara ní osó àti wíwo aşọ tó bá òde mu; gbogbo àwọn iwònyí ni Yorùbá fi ń yangàn lấwùjo. Lóde oní, àşà àjèji ti gba gbogbo àwọn ohun isenbáyé wònyí lówó púpo nínú wa. Edè Gèési ni púpo omo Yorùbá ń fò. Gbogbo aşo tó buyì kéwà tí ó dáàbò bo gbogbo ògo tí Olórun fn wa tí ń di ohun igbàgbé lọ. Ihòòhò ni àwọn omo miíràn ń rin kiri ilú. Irun dídi, bí i pàtéwó, kojúsóko, ipàkó elédè, sùkú, korobá àti béè béè lọ tí ó máa ń móge ręwà ti férè di àfiséhiìn téégún ń fişo. Aşà irun jíjó, gbígbé irun àgùntàn lérí ti gbalè kan láàárin pò obìnrin, tí òpò omokùntrin si ń dirí bí elégùn Şàngó. Ewo ni ó tàbùkù àsà iwoso Yorùbá?"
+  },
+  {
+   "correct": "A",
+   "flag": "Comprehension passage diacritics are mis-rendered in the source (e.g. ş for ṣ, ę for ẹ, ç/č/į/ü for ọ/ẹ with tones); the question line and the marked answer were verified correct against the passage, but the passage text as published is corrupted — restore it from a second source before serving.",
+   "id": "waec-yor-2021-008",
+   "myschoolQ": 940,
+   "note": "FIXED 2026-12-11: key C→A — the passage lists the hairstyles 'pàtéwó, kojúsóko, ìpàkó elédè, sùkú, korobá'; the last mentioned is korobá (A), not kojúsóko. Raw Myschool record (api id 79863) confirms the source key was C.",
+   "number": 8,
+   "options": {
+    "A": "korobá",
+    "B": "pàtéwó",
+    "C": "kojúsóko",
+    "D": "şůkú."
+   },
+   "stem": "ka àyokà isàlè yií, kí o si dáhùn àwon ibéèrè ió tèlé okookan wọn. Àsà Yorůbá rewà púpo; ó sì jé ohun iwúrí fún gbogbo àwon omo. káàárò-o-òjíre láti máa gbé e lárugę. Lára àwon àmúyę àşà Yorùbá ni mímo èdèé lò, kí omo Yorùbá sorò, kí o sì fa kòmóòkun òrò yọ. İpèsè oríşiríşi oúnję ilè Yorubá, şíşe ara ní osó àti wíwo aşọ tó bá òde mu; gbogbo àwọn iwònyí ni Yorùbá fi ń yangàn lấwùjo. Lóde oní, àşà àjèji ti gba gbogbo àwọn ohun isenbáyé wònyí lówó púpo nínú wa. Edè Gèési ni púpo omo Yorùbá ń fò. Gbogbo aşo tó buyì kéwà tí ó dáàbò bo gbogbo ògo tí Olórun fn wa tí ń di ohun igbàgbé lọ. Ihòòhò ni àwọn omo miíràn ń rin kiri ilú. Irun dídi, bí i pàtéwó, kojúsóko, ipàkó elédè, sùkú, korobá àti béè béè lọ tí ó máa ń móge ręwà ti férè di àfiséhiìn téégún ń fişo. Aşà irun jíjó, gbígbé irun àgùntàn lérí ti gbalè kan láàárin pò obìnrin, tí òpò omokùntrin si ń dirí bí elégùn Şàngó. Orişii irun dídi wo ni a menu bà nígbèyin nínú àyokà yií?"
+  },
+  {
+   "correct": "B",
+   "flag": "Comprehension passage diacritics are mis-rendered in the source (e.g. ş for ṣ, ę for ẹ, ç/č/į/ü for ọ/ẹ with tones); the question line and the marked answer were verified correct against the passage, but the passage text as published is corrupted — restore it from a second source before serving. DISPUTED KEY: marked B ('aṣọ wíwọ lóde òní', dressing nowadays) but the passage covers language, food, dress and hair under the theme of cultural decline, making A ('àṣà Yorùbá ń kú lọ', Yoruba culture is dying) the more comprehensive title; unsettleable from the single source.",
+   "id": "waec-yor-2021-009",
+   "myschoolQ": 941,
+   "number": 9,
+   "options": {
+    "A": "àșà yrouba ń kú lo",
+    "B": "aşo wiwo lóde òní",
+    "C": "irun dídi ní ilè yoruba",
+    "D": "òjúse ómó yrouba àtàtà"
+   },
+   "stem": "ka àyokà isàlè yií, kí o si dáhùn àwon ibéèrè ió tèlé okookan wọn. Àsà Yorůbá rewà púpo; ó sì jé ohun iwúrí fún gbogbo àwon omo. káàárò-o-òjíre láti máa gbé e lárugę. Lára àwon àmúyę àşà Yorùbá ni mímo èdèé lò, kí omo Yorùbá sorò, kí o sì fa kòmóòkun òrò yọ. İpèsè oríşiríşi oúnję ilè Yorubá, şíşe ara ní osó àti wíwo aşọ tó bá òde mu; gbogbo àwọn iwònyí ni Yorùbá fi ń yangàn lấwùjo. Lóde oní, àşà àjèji ti gba gbogbo àwọn ohun isenbáyé wònyí lówó púpo nínú wa. Edè Gèési ni púpo omo Yorùbá ń fò. Gbogbo aşo tó buyì kéwà tí ó dáàbò bo gbogbo ògo tí Olórun fn wa tí ń di ohun igbàgbé lọ. Ihòòhò ni àwọn omo miíràn ń rin kiri ilú. Irun dídi, bí i pàtéwó, kojúsóko, ipàkó elédè, sùkú, korobá àti béè béè lọ tí ó máa ń móge ręwà ti férè di àfiséhiìn téégún ń fişo. Aşà irun jíjó, gbígbé irun àgùntàn lérí ti gbalè kan láàárin pò obìnrin, tí òpò omokùntrin si ń dirí bí elégùn Şàngó. Akolé tí ó bá àyokà yií mu jù lọ ni"
+  },
+  {
+   "correct": "B",
+   "id": "waec-yor-2021-010",
+   "myschoolQ": 942,
+   "note": "FIXED 2026-12-11: key C→B — a narrative essay (àròkọ aṣọ̀tàn) recounts a personal experience ('ìdíje bóòlù kan tí mo wo', a football match I watched); 'owó ju ọmọ lọ' is a proverb topic, suited to an argumentative essay. Raw Myschool record (api id 79872) confirms the source key was C.",
+   "number": 10,
+   "options": {
+    "A": "igi opę",
+    "B": "idije bóolù kan tí mo wo",
+    "C": "owó ju omọ lọ",
+    "D": "ojà ilú mi."
+   },
+   "stem": "Orí orò wo ló ję mó àròko asotàn jù?"
+  },
+  {
+   "correct": "C",
+   "id": "waec-yor-2021-011",
+   "myschoolQ": 943,
+   "number": 11,
+   "options": {
+    "A": "asàpèjúwe",
+    "B": "aşàríyànjiyàn",
+    "C": "asotàn",
+    "D": "ajemó işipayá"
+   },
+   "stem": "\"Bí mo bá di ogá àgbà ilé-èkó mi\" lè jé orí oro fún àròko"
+  },
+  {
+   "correct": "D",
+   "id": "waec-yor-2021-012",
+   "myschoolQ": 944,
+   "note": "FIXED 2026-12-11: key B→D — before starting to write an essay one arranges one's thoughts (ìlápà èrò); ìfáàrà (introduction) is the first part written, not a pre-writing step. Raw Myschool record (api id 79917) confirms the source key was B.",
+   "number": 12,
+   "options": {
+    "A": "ikíni",
+    "B": "ifáàrà",
+    "C": "àmúlò èdè",
+    "D": "ilapa èrò"
+   },
+   "stem": "Kí á tó bèrè àròko ní kíko, a gbọdo şe Boo"
+  },
+  {
+   "correct": "C",
+   "id": "waec-yor-2021-013",
+   "myschoolQ": 945,
+   "note": "FIXED 2026-12-11: key set to C — Myschool marks NO correct option for this question. 'Àkùnyùn' = voiced consonants (b, d, g, gb, j, l, m, w, y); voiceless = t, k, p, f, s, ṣ; among [t], [f], [g], [k] only [g] is voiced. (Standard Yoruba consonant voicing classification; cf. the same question form in the Peace Foundation Schools Yoruba SSS 3 exam.)",
+   "number": 13,
+   "options": {
+    "A": "[[t]",
+    "B": "[f]",
+    "C": "[g]",
+    "D": "[k]"
+   },
+   "stem": "İró àkùnyùn ni"
+  },
+  {
+   "correct": "B",
+   "id": "waec-yor-2021-014",
+   "myschoolQ": 946,
+   "note": "FIXED 2026-12-11: key D→B — 'Arégbéṣoyè' syllabifies A-ré-gbé-ṣo-yè = 5 syllables (márùn-ún), not 7 (méje). Raw Myschool record (api id 79921) confirms the source key was D.",
+   "number": 14,
+   "options": {
+    "A": "mérin",
+    "B": "márùn-ún",
+    "C": "méfa",
+    "D": "méje."
+   },
+   "stem": "\"Arégbéşoyè\" jé oro onísílébù"
+  },
+  {
+   "correct": "A",
+   "flag": "DISPUTED/UNVERIFIABLE KEY: Myschool marks A (eyín òkè, upper teeth), which has no role in producing nasal sounds; the question's term 'àfipẹ̀ àsúnsí' (nasal articulator) is unsettleable between B (ètè òkè, upper lip — the articulator of [m], the prototypical nasal) and D (àjà ẹnu, palate — the velum that controls nasality) from free sources; excluded pending a second source.",
+   "id": "waec-yor-2021-015",
+   "myschoolQ": 947,
+   "number": 15,
+   "options": {
+    "A": "eyín òkè",
+    "B": "ètè òkè",
+    "C": "iwájú ahón",
+    "D": "àjà enu"
+   },
+   "stem": "Åpęerę àfipè àsúnsí ni"
+  },
+  {
+   "correct": "C",
+   "id": "waec-yor-2021-016",
+   "myschoolQ": 948,
+   "note": "FIXED 2026-12-11: stem 'F' → 'ń' (the syllabic nasal in 'alángbá', a-lá-ń-gbá); the source prints a stray 'F' where the syllabic nasal belongs. Key C (n) unchanged — it is the syllabic nasal, the only non-vocalic syllable among the options.",
+   "number": 16,
+   "options": {
+    "A": "a",
+    "B": "lá",
+    "C": "n",
+    "D": "gbá"
+   },
+   "stem": "Nínú ihun silébù èdè Yorùbá. 'ń nínú \"alángbá\" ni"
+  },
+  {
+   "correct": "D",
+   "flag": "UNVERIFIABLE KEY: marked D (ìyòpò) unconfirmed — ìkànpò, ìpajẹ, àrànmọ́ and ìyòpò are all real fast-speech phonological processes, but no free source maps them to the dáradára → dáadáa change (/r/-deletion with compensatory vowel lengthening); B (ìpajẹ) is an equally plausible reading of the process. Excluded pending a second source.",
+   "id": "waec-yor-2021-017",
+   "myschoolQ": 949,
+   "number": 17,
+   "options": {
+    "A": "ikànpò",
+    "B": "ipaje",
+    "C": "àrànmó",
+    "D": "iyòpò"
+   },
+   "stem": "\"Dáradára\" di dáadáa nípasè"
+  },
+  {
+   "correct": "A",
+   "id": "waec-yor-2021-018",
+   "myschoolQ": 950,
+   "number": 18,
+   "options": {
+    "A": "pítá",
+    "B": "sójà",
+    "C": "tébù",
+    "D": "Pásíto"
+   },
+   "stem": "Ewò ni òrò àyálò àfojúyá?"
+  },
+  {
+   "correct": "B",
+   "id": "waec-yor-2021-019",
+   "myschoolQ": 951,
+   "number": 19,
+   "options": {
+    "A": "yóò",
+    "B": "á",
+    "C": "ti",
+    "D": "máa ń"
+   },
+   "stem": "Àtóka isèlè bárakú ni"
+  },
+  {
+   "correct": "D",
+   "flag": "DEFECTIVE OPTION SET: options B and C are identical ('aṣàpọ́nle'); marked D (àbódé) unconfirmed — the cleft construction 'Olú ni ó pa oyà' is an emphatic form and none of the option labels is clearly the standard term. Excluded.",
+   "id": "waec-yor-2021-020",
+   "myschoolQ": 952,
+   "number": 20,
+   "options": {
+    "A": "àkíyèsi alátęnumó",
+    "B": "aşàpónlé",
+    "C": "aşàpónlé",
+    "D": "àbódé"
+   },
+   "stem": "\"Olú ni ó pa oyà\" jé àpeere gbólóhůn"
+  },
+  {
+   "correct": "C",
+   "id": "waec-yor-2021-021",
+   "myschoolQ": 953,
+   "number": 21,
+   "options": {
+    "A": "iyísódi",
+    "B": "àkíyèsí alátenumó",
+    "C": "ibéèrè",
+    "D": "alákànpộ."
+   },
+   "stem": "'Kở jé atóka gbólóhùn"
+  },
+  {
+   "correct": "C",
+   "id": "waec-yor-2021-022",
+   "myschoolQ": 954,
+   "note": "FIXED 2026-12-11: key D→C — 'ti' is the completed-action (perfective) marker ('mo ti yó', I have eaten to satisfaction); 'máa' marks future/habitual action, not completed action. Raw Myschool record (api id 79989) confirms the source key was D.",
+   "number": 22,
+   "options": {
+    "A": "èmi yóò lọ",
+    "B": "bólá ń jeun lówó",
+    "C": "mo ti yó",
+    "D": "mo máa ka iwé Nínú"
+   },
+   "stem": "Ewo ló ní ibá işèlè àsetán nínú?"
+  },
+  {
+   "correct": "D",
+   "id": "waec-yor-2021-023",
+   "myschoolQ": 955,
+   "number": 23,
+   "options": {
+    "A": "oba",
+    "B": "ở",
+    "C": "opón",
+    "D": "óùn"
+   },
+   "stem": "Nínú \"òun ni ó fó opón oba, oro arópò afarajórúko ni"
+  },
+  {
+   "correct": "A",
+   "id": "waec-yor-2021-024",
+   "myschoolQ": 956,
+   "number": 24,
+   "options": {
+    "A": "òrò-işe elélà",
+    "B": "òrò-işe àkànmórúkọ",
+    "C": "òrò-işe aláilélà",
+    "D": "òrò-işe alápèpadà"
+   },
+   "stem": "Irúfé oro-işe wo ló wà nínú \"Solá ba àga náà jé\"?"
+  },
+  {
+   "correct": "A",
+   "id": "waec-yor-2021-025",
+   "myschoolQ": 957,
+   "number": 25,
+   "options": {
+    "A": "ohun tí ó şe tì í lójú",
+    "B": "ở kábàámó iwà rè",
+    "C": "ó fika bonu lóri ohun tí ó şe",
+    "D": "wón dójú tì í tori ìwa re"
+   },
+   "stem": "Túmò ộkòòkan gbólóhùn tí ó wà ní ibéèrè yíí sí ojúlówó èdè Yorùbá He was ashamed of his action"
+  },
+  {
+   "correct": "B",
+   "id": "waec-yor-2021-026",
+   "myschoolQ": 958,
+   "number": 26,
+   "options": {
+    "A": "òjò rò díệ lánàá",
+    "B": "òjò tó rà lánàá férè hú òkú òlę",
+    "C": "òjò ti fée rò lánàá",
+    "D": "òjò àná pa opòlopo ológbò àti ajá."
+   },
+   "stem": "It rained cats and dogs yesterday"
+  },
+  {
+   "correct": "B",
+   "id": "waec-yor-2021-027",
+   "myschoolQ": 959,
+   "number": 27,
+   "options": {
+    "A": "fo aşoọ ìdòtí rệ ní korò",
+    "B": "máse tú àşírí ara rę ní ita",
+    "C": "máşe jà n ita",
+    "D": "sọ òrò enu rę ní kòrò"
+   },
+   "stem": "Do not wash your dirty linen in public."
+  },
+  {
+   "correct": "C",
+   "id": "waec-yor-2021-028",
+   "myschoolQ": 960,
+   "number": 28,
+   "options": {
+    "A": "eni tí ó bá ní etí kí ó gbó",
+    "B": "eni tí kò ní etí kò lè gbóràn",
+    "C": "àigbóràn kò lérè",
+    "D": "àfojúdi ni àigbóràn."
+   },
+   "stem": "He that has ears let him hear."
+  },
+  {
+   "correct": "D",
+   "id": "waec-yor-2021-029",
+   "myschoolQ": 961,
+   "number": 29,
+   "options": {
+    "A": "åkànlò èdè",
+    "B": "afiwé tààrà",
+    "C": "àwitúnwí",
+    "D": "ifohündárà"
+   },
+   "stem": "\"ságo ń búgò\" je àpeere"
+  },
+  {
+   "correct": "B",
+   "id": "waec-yor-2021-030",
+   "myschoolQ": 962,
+   "number": 30,
+   "options": {
+    "A": "ifohůnpèniyàn",
+    "B": "àsorégèé",
+    "C": "àdàpè",
+    "D": "àfiwé."
+   },
+   "stem": "\"Wón fi ilé pontí, wón fonà rokà, wón fi gbogbo agbada dínran\" je àpeere"
+  },
+  {
+   "correct": "C",
+   "flag": "Myschool shows only 3 options (A–C); the fourth option of the real paper is not in any free source. Marked C (dídógba, repetition / parallelism) fits the repeated 'Ikú pa Abírí' structure. Excluded from the served set as a 3-option question.",
+   "id": "waec-yor-2021-031",
+   "myschoolQ": 963,
+   "number": 31,
+   "options": {
+    "A": "àdàpè",
+    "B": "èdà òro",
+    "C": "dídógba"
+   },
+   "stem": "Onà işowólò-èdè wo ló wà nínú àgbékalę \"Ikú pa Abírí, Abirí kú, ikú pa Abiri, Abiri rorun\"?"
+  },
+  {
+   "correct": "C",
+   "id": "waec-yor-2021-032",
+   "myschoolQ": 964,
+   "number": 32,
+   "options": {
+    "A": "ilee gbe",
+    "B": "ojó pofirí",
+    "C": "awo ya",
+    "D": "inú konú"
+   },
+   "stem": "Éwo ni a lè fi dípò \"Akàrà tú sépo\"?"
+  },
+  {
+   "correct": "C",
+   "id": "waec-yor-2021-033",
+   "myschoolQ": 967,
+   "number": 33,
+   "options": {
+    "A": "Ekùn",
+    "B": "İjàpá",
+    "C": "Adię",
+    "D": "Kolòkolò"
+   },
+   "stem": "Babalolá, A: Akójopò Aló ijàpá Apá Kin-ín-ní İtàn İjàpá, Kolòkòlo àti Adię Ta ni won tàn je?"
+  },
+  {
+   "correct": "D",
+   "id": "waec-yor-2021-034",
+   "myschoolQ": 968,
+   "number": 34,
+   "options": {
+    "A": "àküko",
+    "B": "kìniún",
+    "C": "ikookò",
+    "D": "àgbe"
+   },
+   "stem": "Babalolá, A: Akójopò Aló ijàpá Apá Kin-ín-ní İtàn İjàpá, Kolòkòlo àti Adię Ta ni ó gba adię lówó Kolòkòlo?"
+  },
+  {
+   "correct": "D",
+   "id": "waec-yor-2021-035",
+   "myschoolQ": 969,
+   "number": 35,
+   "options": {
+    "A": "sá fún otá wa",
+    "B": "tú àşíní orệ wa",
+    "C": "kỉ a sóra fún oré",
+    "D": "kí a só èhinkùlể wa"
+   },
+   "stem": "Babalolá, A: Akójopò Aló ijàpá Apá Kin-ín-ní İtàn İjàpá, Kolòkòlo àti Adię İtàn yií kộ wa pé kí a —"
+  },
+  {
+   "correct": "B",
+   "id": "waec-yor-2021-036",
+   "myschoolQ": 970,
+   "number": 36,
+   "options": {
+    "A": "Olúpo",
+    "B": "Ajísolá",
+    "C": "Ajibógundé",
+    "D": "Olówu"
+   },
+   "stem": "EWÌ Babalolá, A: Awon Oriki orile Métàdínlógbon (pp. 117-314) İran wo ni a tún ń pè ní Okò?"
+  },
+  {
+   "correct": "B",
+   "flag": "DUPLICATE / NON-STANDARD OPTION LABELS on Myschool (source tags: a, a, b, d); options recorded by position (a-d in source order), none dropped.",
+   "id": "waec-yor-2021-037",
+   "myschoolQ": 971,
+   "number": 37,
+   "options": {
+    "A": "Okoye",
+    "B": "Ajíbógundé",
+    "C": "Ösé",
+    "D": "Kújemrá"
+   },
+   "stem": "Oríki Iran Ajibógundé Kí ni onúko akobí baba-ńlá ira yii?"
+  },
+  {
+   "correct": "B",
+   "id": "waec-yor-2021-038",
+   "myschoolQ": 972,
+   "number": 38,
+   "options": {
+    "A": "nà yíye",
+    "B": "ogun jijà",
+    "C": "ère gbígbé",
+    "D": "erú rírà"
+   },
+   "stem": "Oríki Iran Ajibógundé Işé tí a mó mọ iran yií ni"
+  },
+  {
+   "correct": "C",
+   "id": "waec-yor-2021-039",
+   "myschoolQ": 973,
+   "number": 39,
+   "options": {
+    "A": "Olórò",
+    "B": "onísàngó",
+    "C": "Elésů",
+    "D": "onífá"
+   },
+   "stem": "ERÉ ONÍŞE: Rájí, S.: Ègé Dídá Ní àárò ojó, àwon wo ló ni ễgé dídá?"
+  },
+  {
+   "correct": "B",
+   "id": "waec-yor-2021-040",
+   "myschoolQ": 975,
+   "number": 40,
+   "options": {
+    "A": "karůn-ún",
+    "B": "kęfa",
+    "C": "kéjo",
+    "D": "kesàn-án."
+   },
+   "stem": "ERÉ ONÍŞE: Rájí, S.: Ègé Dídá Oşù kelòó nínú odúnni wón máa ń şe odún Orờ?"
+  },
+  {
+   "correct": "C",
+   "flag": "DUPLICATE / NON-STANDARD OPTION LABELS on Myschool (source tags: a, a, c, d); options recorded by position (a-d in source order), none dropped. Stem is a fragment ('Bàbá ọkọ Olúrónbí' — the question's verb is missing from the source), so the marked key C cannot be confirmed.",
+   "id": "waec-yor-2021-041",
+   "myschoolQ": 976,
+   "number": 41,
+   "options": {
+    "A": "ję òkan nínú àwon olóyè",
+    "B": "ń bo ilé rè tó sèsé mó tán",
+    "C": "gbé omo lọ sí oko",
+    "D": "kó màriwò ho öpę bora."
+   },
+   "stem": "Awé,.: Móremí Ajàsorò Bàbả oko Olúrónbí"
+  },
+  {
+   "correct": "D",
+   "id": "waec-yor-2021-042",
+   "myschoolQ": 977,
+   "number": 42,
+   "options": {
+    "A": "àrolé Oòduà",
+    "B": "àwọn Ùgbò",
+    "C": "Atęwonro",
+    "D": "Orúntó"
+   },
+   "stem": "Awé,.: Móremí Ajàsorò —ni ó ńfi èmí àwon èniyàn şòfo."
+  },
+  {
+   "correct": "A",
+   "id": "waec-yor-2021-043",
+   "myschoolQ": 978,
+   "number": 43,
+   "options": {
+    "A": "Diwúrà",
+    "B": "Elijoba",
+    "C": "iyá Móremí",
+    "D": "oko Olúrónbí"
+   },
+   "stem": "Awé,.: Móremí Ajàsorò Eni tí ó gbofá yanranyaran ni"
+  },
+  {
+   "correct": "A",
+   "id": "waec-yor-2021-044",
+   "myschoolQ": 979,
+   "number": 44,
+   "options": {
+    "A": "kowéè! Kowéè!!",
+    "B": "Igbe rara",
+    "C": "bíbú ramúramů",
+    "D": "yíyo iná lệnu"
+   },
+   "stem": "Àkànjí, A.: Orò Enu Akéwi Nínú ewi \"Oro Enu Akéwi\" kí ni akéwi pe or enu Ogidán?"
+  },
+  {
+   "correct": "B",
+   "id": "waec-yor-2021-045",
+   "myschoolQ": 980,
+   "number": 45,
+   "options": {
+    "A": "tanmosóko",
+    "B": "òjò tí ó kù",
+    "C": "olá bàbá",
+    "D": "kádàrá"
+   },
+   "stem": "Ewi: \"Ekó tỉ ò Rogbokú\" Kí ni bàbá àgbệ rògbokú lé lóri?"
+  },
+  {
+   "correct": "B",
+   "id": "waec-yor-2021-046",
+   "myschoolQ": 981,
+   "number": 46,
+   "options": {
+    "A": "olá bàbá",
+    "B": "ponmiponmi",
+    "C": "ise ijoba",
+    "D": "isé gbénàgbénà"
+   },
+   "stem": "Ewi: \"Ekó tỉ ò Rogbokú\" Akéwi sọ pé akękoo kò gbọdo rogbokú lé..."
+  },
+  {
+   "correct": "A",
+   "id": "waec-yor-2021-047",
+   "myschoolQ": 982,
+   "number": 47,
+   "options": {
+    "A": "kò ní omo ti ó lè máa bá a gbé ilé",
+    "B": "ó nilò omo tí yóò máa sisé inú ilé",
+    "C": "ó fee rán an ní ilé-èko",
+    "D": "ó je ore Abení."
+   },
+   "stem": "ERÉONÍTÀN: Akínwùmí, L.: Nitori Owó Àláájà fe gba Oyèládùn sílệ nitorí pé"
+  },
+  {
+   "correct": "C",
+   "id": "waec-yor-2021-048",
+   "myschoolQ": 983,
+   "number": 48,
+   "options": {
+    "A": "àádóta náírà",
+    "B": "egbèrún méji",
+    "C": "eedegbęta náírà",
+    "D": "ogófà náírà"
+   },
+   "stem": "ERÉONÍTÀN: Akínwùmí, L.: Nitori Owó Eélòó ni Oyèládùn ta míliki?"
+  },
+  {
+   "correct": "D",
+   "id": "waec-yor-2021-049",
+   "myschoolQ": 984,
+   "number": 49,
+   "options": {
+    "A": "omo Adió",
+    "B": "omo-odo Abeni",
+    "C": "omo odo Oládèjo",
+    "D": "omo Adijá"
+   },
+   "stem": "ERÉONÍTÀN: Akínwùmí, L.: Nitori Owó Báyo ni"
+  },
+  {
+   "correct": "D",
+   "id": "waec-yor-2021-050",
+   "myschoolQ": 985,
+   "number": 50,
+   "options": {
+    "A": "alágbede",
+    "B": "apęja",
+    "C": "ahunso",
+    "D": "akòpe"
+   },
+   "stem": "Emú je òkan lára irinsé"
+  },
+  {
+   "correct": "D",
+   "id": "waec-yor-2021-051",
+   "myschoolQ": 986,
+   "number": 51,
+   "options": {
+    "A": "idána",
+    "B": "itoro",
+    "C": "ijóhen",
+    "D": "ifojúsóde."
+   },
+   "stem": "Ewo ni igbése åkókó nínú ètò igbéyàwó?"
+  },
+  {
+   "correct": "B",
+   "id": "waec-yor-2021-052",
+   "myschoolQ": 987,
+   "number": 52,
+   "options": {
+    "A": "Orò",
+    "B": "Obàtálá",
+    "C": "Şàngó",
+    "D": "Ogún."
+   },
+   "stem": "Orisà wo ni kì í mu emu?"
+  },
+  {
+   "correct": "C",
+   "id": "waec-yor-2021-053",
+   "myschoolQ": 988,
+   "note": "FIXED 2026-12-11: key D→C — mọ́ìnmọ́ín, àkàrà and gbẹ̀gìrì are all bean (ẹ̀wà/ẹ̀rẹ̀) foods; àádùn is maize-based (roasted corn flour + palm oil), so it is the one NOT made with beans. Raw Myschool record (api id 80137) confirms the source key was D.",
+   "number": 53,
+   "options": {
+    "A": "moinmóín",
+    "B": "àkàrà",
+    "C": "àádūn",
+    "D": "gbègiri."
+   },
+   "stem": "Ewo ni a ki í fi erèé se?"
+  },
+  {
+   "correct": "A",
+   "id": "waec-yor-2021-054",
+   "myschoolQ": 989,
+   "number": 54,
+   "options": {
+    "A": "ode",
+    "B": "àgbè",
+    "C": "aláró",
+    "D": "onídiri"
+   },
+   "stem": "Tani à ń kí ní \"àrędú o\" tí a bå bá a lénu isé?"
+  },
+  {
+   "correct": "A",
+   "flag": "UNVERIFIABLE KEY: the four options ('arẹmọ', 'ìgbẹ́bí', 'abíwéré', 'ìdẹ oyún') are opaque/mangled Yoruba childcare terms that cannot be parsed into recognisable infant-care practices from the single source; marked A unconfirmed. Excluded pending a second source.",
+   "id": "waec-yor-2021-055",
+   "myschoolQ": 990,
+   "number": 55,
+   "options": {
+    "A": "aremọ",
+    "B": "igbebí",
+    "C": "abíwéré",
+    "D": "ide oyún"
+   },
+   "stem": "ÈWo ni ó je mộ itójú omo owó?"
+  },
+  {
+   "correct": "A",
+   "id": "waec-yor-2021-056",
+   "myschoolQ": 991,
+   "number": 56,
+   "options": {
+    "A": "ilé moşú",
+    "B": "iyálé",
+    "C": "omobinrin ilé",
+    "D": "iyàwó ilé"
+   },
+   "stem": "ÈWo ni kò begbé mu nínú àwon wònyí?"
+  },
+  {
+   "correct": "B",
+   "id": "waec-yor-2021-057",
+   "myschoolQ": 992,
+   "number": 57,
+   "options": {
+    "A": "igbá finfin",
+    "B": "epo fífo",
+    "C": "ogun jijà",
+    "D": "adé sínsín"
+   },
+   "stem": "Isé abínibíiran Aresà ni"
+  }
+ ],
+ "source": "myschool.ng/classroom/yoruba?exam_type=waec (Myschool Q933-Q992) — collected free with no account; verified and fixed 2026-12-11",
+ "subject": "Yoruba",
+ "subjectSlug": "yoruba",
+ "totalQuestions": 57,
+ "type": "objective",
+ "year": 2021
+}

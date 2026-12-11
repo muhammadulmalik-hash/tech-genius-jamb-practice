@@ -1,0 +1,765 @@
+{
+ "collected": "2026-12-11",
+ "collectedBy": "Myschool cross-check copy + qandahelp.com + 9japastquestions.com (no accounts, free)",
+ "collectedSoFar": 50,
+ "diet": "single-paper-per-year (one paper per year; May/June and GCE not split)",
+ "note": "Full 50/50 questions collected — no shortfall, no flags, 50 served. Base transcription is the Myschool cross-check copy (50 questions, Myschool Q51-Q113), verified stem-by-stem, option-by-option and key-by-key against qandahelp (50 questions, full options and marked keys) and 9japastquestions (50 questions with explanations). NO second-set divergence: all three sources carry the same 50 stems (unlike 2023, where they agreed on only 35/50) — the only 9japastquestions anomaly is its own numbering shift at Q33-Q35 (its Q33 is a synthetic placeholder 'Study Figure 8 (icons I-V)' with no real stem, its Q34 is the Figure 8 label-V question, its Q35 is the subscript question, and it omits the MS Access Figure 9 question entirely), which is a 9japastquestions data error, not a different sitting. All 50 questions have 4 options (A-D); the real paper as printed carries four options per question (the 2023 booklet itself says 'Each question is followed by four options lettered A to D'). Fixes: Q3 (typo), Q4 (stem 'It' + lowercase options; Myschool duplicate-label flag was a tagging artefact), Q5 (supercomputers), Q10 ('a 10 GB'), Q11 (singular 'gate'), Q12 (option B 'Y', 2-1 over qandahelp's 'Y and Z'), Q14 (overline extents from Figure 3), Q15 ('application software'), Q16 ('search engine optimization'), Q19 (key A -> D, control structure), Q22 ('evaluates'), Q23 (stem intro; key A kept on a 2-1 vote, qandahelp D dissent recorded), Q24 (key C -> D), Q25 (key B -> D), Q26 ('requests'), Q27 ('in Figure 5'), Q28 ('the signal'), Q29 (URL stem cleaned), Q31 (key A -> C, PAN, from Figure 7), Q34 (Myschool DIAGRAM_MISSING flag dropped — the 'figure 2' is the digit 2 in 1101₂), Q35 (key B -> A, Report View, from Figure 9), Q36 (option B '=SECOND(NOW())'; MINUTES does not exist in Excel), Q39 ('in GUI'), Q47 (key B -> D, sequential, from Figure 12), Q49 ('known known as' -> 'known as'). Figures: 12 downloaded and verified by viewing (Q12/Q13 share Figure 2; Q23/Q24/Q25 share Figure 4). poscholars.com carries NO 2021 Computer Studies paper (verified 2026-12-11: the 2022/2023 URL pattern returns 404 and no 2021 page is indexed). examoga.com 404s on Computer Studies (standing finding, not re-tried).",
+ "optionsObserved": 4,
+ "paper": "WAEC Computer Studies 2021 Objective",
+ "purpose": "bank",
+ "qualityFlags": {
+  "diagramsNotDownloaded": [],
+  "diagramsSaved": [
+   "waec-2021-csc-obj-11.jpg",
+   "waec-2021-csc-obj-12.jpg",
+   "waec-2021-csc-obj-14.jpg",
+   "waec-2021-csc-obj-23.jpg",
+   "waec-2021-csc-obj-27.jpg",
+   "waec-2021-csc-obj-28.jpg",
+   "waec-2021-csc-obj-31.jpg",
+   "waec-2021-csc-obj-33.jpg",
+   "waec-2021-csc-obj-35.jpg",
+   "waec-2021-csc-obj-37.jpg",
+   "waec-2021-csc-obj-42.jpg",
+   "waec-2021-csc-obj-47.jpg"
+  ],
+  "duplicates": [],
+  "excludedNonObjective": "Theory questions not collected — objective paper only. The separate 2021 Theory paper (Paper 2, essay: Reports in MS Access, number-base conversions, USB, computer graphics, BASIC grading program — 11 items) exists on 9japastquestions and on the WAEC e-learning site (waeconline.org.ng) and was not collected. (Myschool's cross-check file separately excludes 8 theory/practical questions, Myschool Q101-Q104 and Q110-Q113.)",
+  "fixed": [
+   "waec-csc-2021-003",
+   "waec-csc-2021-004",
+   "waec-csc-2021-005",
+   "waec-csc-2021-010",
+   "waec-csc-2021-011",
+   "waec-csc-2021-012",
+   "waec-csc-2021-014",
+   "waec-csc-2021-015",
+   "waec-csc-2021-016",
+   "waec-csc-2021-019",
+   "waec-csc-2021-022",
+   "waec-csc-2021-023",
+   "waec-csc-2021-024",
+   "waec-csc-2021-025",
+   "waec-csc-2021-026",
+   "waec-csc-2021-027",
+   "waec-csc-2021-028",
+   "waec-csc-2021-029",
+   "waec-csc-2021-031",
+   "waec-csc-2021-034",
+   "waec-csc-2021-035",
+   "waec-csc-2021-036",
+   "waec-csc-2021-039",
+   "waec-csc-2021-047",
+   "waec-csc-2021-049"
+  ],
+  "flagged": [],
+  "notes": [
+   "Q23: key A adopted on a 2-1 vote (Myschool + 9japastquestions) with the booklet scan showing no arrowheads; qandahelp marks D (improper branch out) and its clean redraw of Figure 4 shows arrowheads, but that redraw also drops the 'STOP PICKING' label and changes the oval terminators to stadium shapes, so the scan governs. Dissent recorded in the question note; not flagged.",
+   "Q14: the overline extents in the options are read from Figure 3 (top gate NAND, bottom gate NOT C, OR output); all three sources lose the extents in transcription. Key D is agreed by all three sources.",
+   "Q31/Q35/Q47: keys decided by the downloaded figures against the majority of the text sources (Q31: Myschool + 9japastquestions say LAN, figure shows a Bluetooth PAN; Q35: Myschool says Report wizard, qandahelp says Query view, figure shows the report views with X on Report View; Q47: Myschool says indexed, 9japastquestions says hashed, figure shows records 1-9 in order, sequential).",
+   "9japastquestions carries a synthetic Q33 ('Study Figure 8 (icons I-V). [Question relates to identifying/using the icons shown]') and omits the MS Access Figure 9 question; its Q34/Q35 are the Figure 8 and subscript questions shifted by one. Its explanations are AI-regenerated and self-contradictory in places (Q35: 'the subscript 2 ... exponentiation (D) is correct'); it was used for stem/option corroboration only, never as the sole key witness.",
+   "qandahelp's prompt image for Q36 is misfiled — it shows Figure 10 (the Word status bar, Q37's figure), not a Q36 image. Q36 has no figure. Its Q23 image is a clean redraw of Figure 4, not the booklet scan (see Q23 note).",
+   "All solutions are original one-line justifications written from subject knowledge; Myschool carries no solutions and 9japastquestions' explanations were not copied.",
+   "Arithmetic verified: Q9 2^3 = 8; Q10 10 GB = 10,240 MB, 10,240/750 = 13.65 -> 14 discs; Q22 5 + 3*4/2 - 3^2 = 2; Q44 10011 - 1111 (binary) = 00100; Q45 0.1101 binary = 0.8125."
+  ]
+ },
+ "questions": [
+  {
+   "correct": "B",
+   "id": "waec-csc-2021-001",
+   "number": 1,
+   "options": {
+    "A": "continuous form only",
+    "B": "continuous and discrete forms",
+    "C": "nominal and ordinal forms",
+    "D": "ordinal form only"
+   },
+   "solution": "Quantitative data is numeric, so it is continuous or discrete.",
+   "stem": "Quantitative data can exist in"
+  },
+  {
+   "correct": "A",
+   "id": "waec-csc-2021-002",
+   "number": 2,
+   "options": {
+    "A": "primary data",
+    "B": "qualitative data",
+    "C": "quantitative data",
+    "D": "secondary data"
+   },
+   "solution": "Data a user creates first-hand is primary data.",
+   "stem": "Data created by the user is called"
+  },
+  {
+   "correct": "A",
+   "id": "waec-csc-2021-003",
+   "number": 3,
+   "options": {
+    "A": "accept data, process data and produce output",
+    "B": "accept data, produce data and produce information",
+    "C": "produce data, supply data and produce output",
+    "D": "process data, produce data and display information"
+   },
+   "solution": "The information-processing cycle is input, process, output.",
+   "stem": "The sequence of operation of a computer is",
+   "note": "FIXED 2026-12-11: option A typo 'process date' -> 'process data' (9japastquestions, qandahelp). Key (A) agreed by all three sources."
+  },
+  {
+   "correct": "D",
+   "id": "waec-csc-2021-004",
+   "number": 4,
+   "options": {
+    "A": "can be converted to information",
+    "B": "is a collection of raw facts and figures",
+    "C": "is unorganized",
+    "D": "is used for decision making"
+   },
+   "solution": "Raw data must be processed before it can support decisions; the other three statements are true of data.",
+   "stem": "Which of the following descriptions is not true about data? It",
+   "note": "FIXED 2026-12-11: stem ends '...about data? It' and options are lowercase continuations (qandahelp); Myschool's duplicate 'a' labels were a Myschool tagging artefact — the four option texts are distinct, so no flag. Key (D) agreed by all three sources."
+  },
+  {
+   "correct": "C",
+   "id": "waec-csc-2021-005",
+   "number": 5,
+   "options": {
+    "A": "can fit on a single small chip",
+    "B": "are easily affordable",
+    "C": "can process billions of operations in a second",
+    "D": "are found across various homes and offices"
+   },
+   "solution": "Supercomputers execute billions of instructions per second.",
+   "stem": "Which of the following statements is true about supercomputers? They",
+   "note": "FIXED 2026-12-11: stem 'super computers' -> 'supercomputers' (9japastquestions, qandahelp). Key (C) agreed by all three sources."
+  },
+  {
+   "correct": "B",
+   "id": "waec-csc-2021-006",
+   "number": 6,
+   "options": {
+    "A": "1-2 decimal places",
+    "B": "3-4 decimal places",
+    "C": "5 decimal places",
+    "D": "6 decimal places"
+   },
+   "solution": "A slide rule reads to about three or four decimal places.",
+   "stem": "The Slide Rule is accurate to"
+  },
+  {
+   "correct": "C",
+   "id": "waec-csc-2021-007",
+   "number": 7,
+   "options": {
+    "A": "Cost, convenience and battery life",
+    "B": "Cost, size and convenience",
+    "C": "Size, convenience and battery life",
+    "D": "Size, cost and battery life"
+   },
+   "solution": "A field engineer values a notebook's size, convenience and battery life over a desktop.",
+   "stem": "What factors will motivate a field engineer into choosing a notebook computer over a desktop computer?"
+  },
+  {
+   "correct": "B",
+   "id": "waec-csc-2021-008",
+   "number": 8,
+   "options": {
+    "A": "address",
+    "B": "bus",
+    "C": "driver",
+    "D": "register"
+   },
+   "solution": "A bus is the set of wires carrying data between parts of the computer.",
+   "stem": "A collection of wires through which data are transmitted from one part of the computer to another is known as"
+  },
+  {
+   "correct": "C",
+   "id": "waec-csc-2021-009",
+   "number": 9,
+   "options": {
+    "A": "3",
+    "B": "4",
+    "C": "8",
+    "D": "12"
+   },
+   "solution": "Three input variables give 2^3 = 8 combinations.",
+   "stem": "The total possible combinations of the input variables for a logic gate containing three input variables is"
+  },
+  {
+   "correct": "C",
+   "id": "waec-csc-2021-010",
+   "number": 10,
+   "options": {
+    "A": "75",
+    "B": "31",
+    "C": "14",
+    "D": "13"
+   },
+   "solution": "10 GB = 10,240 MB; 10,240 / 750 = 13.65, so 14 discs.",
+   "stem": "What is the least number of 750 MB capacity CD-ROM discs needed to transfer a 10 GB size file?",
+   "note": "FIXED 2026-12-11: stem 'transfer 10 GB size file?' -> 'transfer a 10 GB size file?' (9japastquestions). Key (C) agreed by all three sources."
+  },
+  {
+   "correct": "B",
+   "id": "waec-csc-2021-011",
+   "number": 11,
+   "options": {
+    "A": "AND gate",
+    "B": "NAND gate",
+    "C": "NOR gate",
+    "D": "OR gate"
+   },
+   "solution": "Figure 1 is the AND symbol with an output bubble: NAND.",
+   "stem": "The logic gate represented in Figure 1 is called",
+   "image": "/images/waec/computer-studies/2021/waec-2021-csc-obj-11.jpg",
+   "note": "FIXED 2026-12-11: stem 'The logic gates represented' -> 'The logic gate represented' (9japastquestions, qandahelp). Key (B) agreed by all three sources."
+  },
+  {
+   "correct": "A",
+   "id": "waec-csc-2021-012",
+   "number": 12,
+   "options": {
+    "A": "X",
+    "B": "Y",
+    "C": "Z",
+    "D": "X and Y"
+   },
+   "solution": "Only the NOT gate (X) inverts its input.",
+   "stem": "Use the logic gate in Fig 2 to answer question 12. Which of the logic gates will give an output opposite to the input state?",
+   "image": "/images/waec/computer-studies/2021/waec-2021-csc-obj-12.jpg",
+   "note": "FIXED 2026-12-11: option B is 'Y' (Myschool, 9japastquestions); qandahelp prints B as 'Y and Z', rejected 2-1. Figure 2 shows three gates X (NOT), Y (OR), Z (AND). Key (A) agreed by all three sources."
+  },
+  {
+   "correct": "B",
+   "id": "waec-csc-2021-013",
+   "number": 13,
+   "options": {
+    "A": "They both have multiple output variables",
+    "B": "The output state of each depends on the input state",
+    "C": "The output is true only if all inputs are true",
+    "D": "They are both equivalent gates."
+   },
+   "solution": "Every gate's output depends on its input state.",
+   "stem": "Use the logic gate in Fig 2 to answer question 13. Which of the following statements is true about logic gates X and Y?",
+   "image": "/images/waec/computer-studies/2021/waec-2021-csc-obj-12.jpg"
+  },
+  {
+   "correct": "D",
+   "id": "waec-csc-2021-014",
+   "number": 14,
+   "options": {
+    "A": "Z = Ā + B·C̄",
+    "B": "Z = A.B + C",
+    "C": "Z = A + B.C",
+    "D": "Z = (A.B)̅ + C̅"
+   },
+   "solution": "Figure 3: the NAND of A and B, OR-ed with NOT C, gives Z = (A.B)' + C'.",
+   "stem": "The logical equation for the logic circuit in Figure 3 is",
+   "image": "/images/waec/computer-studies/2021/waec-2021-csc-obj-14.jpg",
+   "note": "FIXED 2026-12-11: options re-rendered from the garbled transcriptions (all three sources lose the overline extents); the overline in D covers 'A.B' and the overline in A covers 'A' and 'C' (Myschool's 'overlineA.B + overlineC'). Figure 3 decides the key: top gate is a NAND (A.B)', bottom gate is NOT C, feeding an OR gate. Key (D) agreed by all three sources."
+  },
+  {
+   "correct": "D",
+   "id": "waec-csc-2021-015",
+   "number": 15,
+   "options": {
+    "A": "application software",
+    "B": "hardware",
+    "C": "live ware",
+    "D": "system software"
+   },
+   "solution": "System software controls the computer and its peripherals.",
+   "stem": "The operation of a computer and peripherals attached to it is controlled by",
+   "note": "FIXED 2026-12-11: option A 'application' -> 'application software' (9japastquestions, qandahelp). Key (D) agreed by all three sources."
+  },
+  {
+   "correct": "A",
+   "id": "waec-csc-2021-016",
+   "number": 16,
+   "options": {
+    "A": "business operations",
+    "B": "game developers",
+    "C": "mobile application developers",
+    "D": "search engine optimization"
+   },
+   "solution": "COBOL was designed for business data processing.",
+   "stem": "COBOL was developed for",
+   "note": "FIXED 2026-12-11: option D 'search engines optimization' -> 'search engine optimization' (9japastquestions; SEO is the standard term). Key (A) agreed by all three sources."
+  },
+  {
+   "correct": "C",
+   "id": "waec-csc-2021-017",
+   "number": 17,
+   "options": {
+    "A": "organization of data",
+    "B": "resource allocation",
+    "C": "creation of data",
+    "D": "arrangement of files"
+   },
+   "solution": "The OS organises data, allocates resources and arranges files; it does not create data.",
+   "stem": "The operating system performs the following operations except"
+  },
+  {
+   "correct": "A",
+   "id": "waec-csc-2021-018",
+   "number": 18,
+   "options": {
+    "A": "initializing and testing hardware components",
+    "B": "testing the system performance",
+    "C": "updating the system performance",
+    "D": "saving the operating system's file"
+   },
+   "solution": "The BIOS initialises and tests hardware at startup (POST).",
+   "stem": "The fundamental purpose of the BIOS is"
+  },
+  {
+   "correct": "D",
+   "id": "waec-csc-2021-019",
+   "number": 19,
+   "options": {
+    "A": "an assignment statement",
+    "B": "an object",
+    "C": "a class",
+    "D": "a control structure"
+   },
+   "solution": "IF...THEN makes decisions in a program, so it is a control structure.",
+   "stem": "The IF... THEN statement in BASIC is called",
+   "note": "FIXED 2026-12-11: answer changed A -> D. Myschool marks A (an assignment statement); qandahelp marks D and 9japastquestions marks D. An assignment statement gives a value to a variable; IF...THEN is a conditional control structure."
+  },
+  {
+   "correct": "D",
+   "id": "waec-csc-2021-020",
+   "number": 20,
+   "options": {
+    "A": "machine language programming",
+    "B": "assembly language programming",
+    "C": "algorithm language programming",
+    "D": "high level language programming"
+   },
+   "solution": "Natural language and symbols are used in high-level language programming.",
+   "stem": "The use of natural language and symbols to write instructions for the computer is called"
+  },
+  {
+   "correct": "D",
+   "id": "waec-csc-2021-021",
+   "number": 21,
+   "options": {
+    "A": "Analysis",
+    "B": "Design",
+    "C": "Investigation",
+    "D": "Maintenance"
+   },
+   "solution": "Maintenance follows implementation, so it is the post-operational stage.",
+   "stem": "Which of the following stages of the SDLC is post-operational stage?"
+  },
+  {
+   "correct": "C",
+   "id": "waec-csc-2021-022",
+   "number": 22,
+   "options": {
+    "A": "7",
+    "B": "4",
+    "C": "2",
+    "D": "1"
+   },
+   "solution": "5 + 3x4/2 - 3^2 = 5 + 6 - 9 = 2.",
+   "stem": "The expression 5 + 3*4/2 - 3^2 in QBASIC evaluates to",
+   "note": "FIXED 2026-12-11: stem 'evaluate to' -> 'evaluates to' (9japastquestions, qandahelp). Key (C) agreed by all three sources."
+  },
+  {
+   "correct": "A",
+   "id": "waec-csc-2021-023",
+   "number": 23,
+   "options": {
+    "A": "no direction",
+    "B": "no algorithm",
+    "C": "END is a process",
+    "D": "improper branch out"
+   },
+   "solution": "The flowchart's flow lines carry no arrowheads, so it has no direction.",
+   "stem": "Use Figure 4 to answer questions 23 to 25. The basic problem with the flowchart is that it has",
+   "image": "/images/waec/computer-studies/2021/waec-2021-csc-obj-23.jpg",
+   "note": "FIXED 2026-12-11: stem intro from 9japastquestions ('Use Figure 4 to answer questions 23 to 25'); Myschool prints 'Use figure 4 to answer question 23'. Key (A) is Myschool's and 9japastquestions' — the booklet scan of Figure 4 shows no arrowheads on any flow line (verified on a 3x zoom). DISSENT: qandahelp marks D (improper branch out) and its clean redraw of Figure 4 shows arrowheads, but that redraw is demonstrably loose (it drops the 'STOP PICKING' label and changes the oval terminators to stadium shapes), so the scan governs. Recorded, not flagged (2-1 vote, cf. 2022 Q8)."
+  },
+  {
+   "correct": "D",
+   "id": "waec-csc-2021-024",
+   "number": 24,
+   "options": {
+    "A": "How to pick an orange",
+    "B": "Instruction to pick an orange",
+    "C": "Evaluation on how to pick an orange",
+    "D": "Number of times to pick an orange"
+   },
+   "solution": "The flowchart counts with C until C = N: it counts how many times an orange is picked.",
+   "stem": "Use Figure 4 to answer question 24. What activity is the flowchart made to represent?",
+   "image": "/images/waec/computer-studies/2021/waec-2021-csc-obj-23.jpg",
+   "note": "FIXED 2026-12-11: answer changed C -> D. Myschool marks C (Evaluation on how to pick an orange); qandahelp marks D and 9japastquestions marks D. The flowchart is a counting loop (C = 1, pick, C = C + 1 until C = N), so it represents the number of times an orange is picked."
+  },
+  {
+   "correct": "D",
+   "id": "waec-csc-2021-025",
+   "number": 25,
+   "options": {
+    "A": "If C > 10, do not pick orange.",
+    "B": "If C = 10, stop picking orange",
+    "C": "If C < 10, keep picking orange",
+    "D": "If C = 10, continue picking orange"
+   },
+   "solution": "At C = N = 10 the YES branch stops picking, so 'continue picking' is not true.",
+   "stem": "Use Figure 4 to answer question 25. If N in the flowchart is represented by 10, which of the following conditions is not true?",
+   "image": "/images/waec/computer-studies/2021/waec-2021-csc-obj-23.jpg",
+   "note": "FIXED 2026-12-11: answer changed B -> D. Myschool marks B (If C = 10, stop picking orange); qandahelp marks D and 9japastquestions marks D. B states a true condition (the loop stops at C = 10), so it cannot be the 'not true' answer; D contradicts the flowchart."
+  },
+  {
+   "correct": "C",
+   "id": "waec-csc-2021-026",
+   "number": 26,
+   "options": {
+    "A": "client",
+    "B": "web page",
+    "C": "web server",
+    "D": "website"
+   },
+   "solution": "A web server stores pages and answers client requests.",
+   "stem": "A computer system on the network that stores pages, takes requests from clients as well as send out information is called a",
+   "note": "FIXED 2026-12-11: stem 'takes request from clients' -> 'takes requests from clients' (qandahelp). Key (C) agreed by all three sources."
+  },
+  {
+   "correct": "A",
+   "id": "waec-csc-2021-027",
+   "number": 27,
+   "options": {
+    "A": "broadcast",
+    "B": "podcast",
+    "C": "multicast",
+    "D": "unicast"
+   },
+   "solution": "Figure 5 is a broadcast mast radiating signals to many receivers.",
+   "stem": "The device in Figure 5 uses a transmission method called",
+   "image": "/images/waec/computer-studies/2021/waec-2021-csc-obj-27.jpg",
+   "note": "FIXED 2026-12-11: stem 'The device is Figure 5' -> 'The device in Figure 5' (9japastquestions, qandahelp). Key (A) agreed by all three sources."
+  },
+  {
+   "correct": "A",
+   "id": "waec-csc-2021-028",
+   "number": 28,
+   "options": {
+    "A": "analogue",
+    "B": "digital",
+    "C": "imaginary",
+    "D": "aperiodic"
+   },
+   "solution": "Figure 6: between the modems the signal is the analogue sine wave.",
+   "stem": "In Figure 6, the signal from modem X to modem Y is",
+   "image": "/images/waec/computer-studies/2021/waec-2021-csc-obj-28.jpg",
+   "note": "FIXED 2026-12-11: stem 'the signals from modem X to modem Y is' -> 'the signal from modem X to modem Y is' (9japastquestions, qandahelp). Key (A) agreed by all three sources."
+  },
+  {
+   "correct": "B",
+   "id": "waec-csc-2021-029",
+   "number": 29,
+   "options": {
+    "A": "domain name",
+    "B": "path",
+    "C": "port",
+    "D": "subdomain"
+   },
+   "solution": "'/exams' is the path part of the URL.",
+   "stem": "The '/exams' in the web address https://www.waec.org.ng/exams is called",
+   "note": "FIXED 2026-12-11: stem cleaned from Myschool's 'The \"/exams\"in the web address; https;//www.waec.org.ng/exams is called' (9japastquestions). Key (B) agreed by all three sources."
+  },
+  {
+   "correct": "D",
+   "id": "waec-csc-2021-030",
+   "number": 30,
+   "options": {
+    "A": "a computer software program",
+    "B": "a type of web server",
+    "C": "an acronym for unlimited resources for learning",
+    "D": "the address of document or 'page' on the world wide web"
+   },
+   "solution": "A URL is the address of a document or page on the World Wide Web.",
+   "stem": "Which of the following statements about URL is true? It is"
+  },
+  {
+   "correct": "C",
+   "id": "waec-csc-2021-031",
+   "number": 31,
+   "options": {
+    "A": "LAN",
+    "B": "MAN",
+    "C": "PAN",
+    "D": "WAN"
+   },
+   "solution": "Figure 7 joins personal devices around a Bluetooth hub: a personal area network.",
+   "stem": "The type of network represented in Figure 7 is called",
+   "image": "/images/waec/computer-studies/2021/waec-2021-csc-obj-31.jpg",
+   "note": "FIXED 2026-12-11: answer changed A -> C. Myschool marks A (LAN) and 9japastquestions marks A, but the downloaded Figure 7 decides it: a Bluetooth symbol at the centre with a phone, headset, printer, laptop and other personal devices linked by dashed lines is a PAN, not a LAN. qandahelp marks C."
+  },
+  {
+   "correct": "A",
+   "id": "waec-csc-2021-032",
+   "number": 32,
+   "options": {
+    "A": "active cell",
+    "B": "current cell",
+    "C": "default cell",
+    "D": "passive cell"
+   },
+   "solution": "The cell holding the cursor is the active cell.",
+   "stem": "In MS Excel, the cell that contains the pointer or cursor is called"
+  },
+  {
+   "correct": "D",
+   "id": "waec-csc-2021-033",
+   "number": 33,
+   "options": {
+    "A": "pan",
+    "B": "zoom in",
+    "C": "zoom out",
+    "D": "fit to window"
+   },
+   "solution": "Figure 8: V is the fit-to-window icon (I is zoom in, II zoom out, III pan).",
+   "stem": "The part of the graphic interface in Figure 8 labelled V is called",
+   "image": "/images/waec/computer-studies/2021/waec-2021-csc-obj-33.jpg",
+   "note": "FIXED 2026-12-11: key (D) is Myschool's and qandahelp's; 9japastquestions marks B (zoom in), which is icon I, not V. Figure 8 decides it."
+  },
+  {
+   "correct": "B",
+   "id": "waec-csc-2021-034",
+   "number": 34,
+   "options": {
+    "A": "superscript",
+    "B": "subscript",
+    "C": "root",
+    "D": "exponentiation"
+   },
+   "solution": "The 2 in 1101₂ sits below the line: subscript.",
+   "stem": "The figure 2 in the number 1101₂ is indicated in MS Word using a feature called",
+   "note": "FIXED 2026-12-11: stem 'using feature called' -> 'using a feature called' (9japastquestions). Myschool's DIAGRAM_MISSING flag is spurious and is NOT carried over: the 'figure 2' is the digit 2 in 1101₂, written inline in the stem — no diagram is needed or exists. Key (B) is Myschool's and qandahelp's; 9japastquestions marks D (exponentiation), whose own explanation contradicts itself ('the subscript 2 ... exponentiation (D) is correct')."
+  },
+  {
+   "correct": "A",
+   "id": "waec-csc-2021-035",
+   "number": 35,
+   "options": {
+    "A": "Report view",
+    "B": "Report wizard",
+    "C": "Query design",
+    "D": "Query view"
+   },
+   "solution": "Figure 9 lists the report views — Report View, Print Preview, Layout View, Design View — and X is the first.",
+   "stem": "The part of the MS Access interface labelled X in Figure 9 is called",
+   "image": "/images/waec/computer-studies/2021/waec-2021-csc-obj-35.jpg",
+   "note": "FIXED 2026-12-11: answer changed B -> A. Myschool marks B (Report wizard) and qandahelp marks D (Query view), but the downloaded Figure 9 decides it: the four listed views are Report View, Print Preview, Layout View and Design View — the MS Access report views — and X labels the first, Report View. A Report wizard is a creation tool, not a view, and these are not query views."
+  },
+  {
+   "correct": "B",
+   "id": "waec-csc-2021-036",
+   "number": 36,
+   "options": {
+    "A": "=MINUTE()",
+    "B": "=SECOND(NOW())",
+    "C": "=MINUTE(YEAR())",
+    "D": "=MINUTE(HOUR(NOW()))"
+   },
+   "solution": "SECOND(NOW()) extracts the seconds part of the current time.",
+   "stem": "Which of the following formulas will display the current seconds past the minute of the clock in MS Excel?",
+   "note": "FIXED 2026-12-11: option B '=MINUTES(NOW())' (Myschool) -> '=SECOND(NOW())' (qandahelp); options A and D '=MINUTES()' / '=MINUTES(HOUR(NOW()))' -> '=MINUTE()' / '=MINUTE(HOUR(NOW()))' (qandahelp, 9japastquestions); stem 'os the clock' -> 'of the clock'. There is no MINUTES function in Excel; the seconds formula is SECOND(NOW()). Key (B) agreed by all three sources."
+  },
+  {
+   "correct": "B",
+   "id": "waec-csc-2021-037",
+   "number": 37,
+   "options": {
+    "A": "Read mode",
+    "B": "Print Layout",
+    "C": "Proofing error",
+    "D": "Web layout"
+   },
+   "solution": "Figure 10: II is the Print Layout view button.",
+   "stem": "The part of the MS Word interface labelled II in Figure 10 is called",
+   "image": "/images/waec/computer-studies/2021/waec-2021-csc-obj-37.jpg"
+  },
+  {
+   "correct": "B",
+   "id": "waec-csc-2021-038",
+   "number": 38,
+   "options": {
+    "A": "One-to-one",
+    "B": "One-to-many",
+    "C": "Many-to-many",
+    "D": "Many-to-one"
+   },
+   "solution": "One department with many employees is a one-to-many relationship.",
+   "stem": "What type of relationship can you deduce from the statement a department has many employees?"
+  },
+  {
+   "correct": "B",
+   "id": "waec-csc-2021-039",
+   "number": 39,
+   "options": {
+    "A": "explorer",
+    "B": "desktop",
+    "C": "opening screen",
+    "D": "homepage"
+   },
+   "solution": "The screen background in a GUI is the desktop.",
+   "stem": "The screen background where icons and windows are displayed in GUI is called",
+   "note": "FIXED 2026-12-11: stem 'displayed is GUI is called' -> 'displayed in GUI is called' (9japastquestions, qandahelp). Key (B) agreed by all three sources."
+  },
+  {
+   "correct": "A",
+   "id": "waec-csc-2021-040",
+   "number": 40,
+   "options": {
+    "A": "Alt+F4",
+    "B": "Ctrl+Alt+Del",
+    "C": "Ctrl+Esc.",
+    "D": "Ctrl+Shift+Del"
+   },
+   "solution": "Alt + F4 closes the active application in Windows.",
+   "stem": "The windows shortcut key for closing an active application is"
+  },
+  {
+   "correct": "A",
+   "id": "waec-csc-2021-041",
+   "number": 41,
+   "options": {
+    "A": "customization",
+    "B": "designing",
+    "C": "generalization",
+    "D": "globalization"
+   },
+   "solution": "Changing Taskbar settings is customisation.",
+   "stem": "Changing the default settings or appearance of the Taskbar in windows by a user is known as"
+  },
+  {
+   "correct": "B",
+   "id": "waec-csc-2021-042",
+   "number": 42,
+   "options": {
+    "A": "perform memory test",
+    "B": "power on or off the computer",
+    "C": "print a document from the computer",
+    "D": "reset the computer to factory setting"
+   },
+   "solution": "Figure 11 is the power symbol: the part powers the computer on or off.",
+   "stem": "The part of the computer system shown in Figure 11 is used to",
+   "image": "/images/waec/computer-studies/2021/waec-2021-csc-obj-42.jpg"
+  },
+  {
+   "correct": "C",
+   "id": "waec-csc-2021-043",
+   "number": 43,
+   "options": {
+    "A": "4 bits",
+    "B": "6 bits",
+    "C": "8 bits",
+    "D": "16 bits"
+   },
+   "solution": "EBCDIC uses 8 bits per character.",
+   "stem": "A single character in an EBCDIC encoding system can be represented using"
+  },
+  {
+   "correct": "B",
+   "id": "waec-csc-2021-044",
+   "number": 44,
+   "options": {
+    "A": "00010₂",
+    "B": "00100₂",
+    "C": "01000₂",
+    "D": "10000₂"
+   },
+   "solution": "10011₂ - 1111₂ = 19 - 15 = 4 = 00100₂.",
+   "stem": "Evaluate 10011₂ - 1111₂"
+  },
+  {
+   "correct": "A",
+   "id": "waec-csc-2021-045",
+   "number": 45,
+   "options": {
+    "A": "0.8125",
+    "B": "0.8215",
+    "C": "0.8225",
+    "D": "0.8512"
+   },
+   "solution": "0.1101₂ = 1/2 + 1/4 + 0/8 + 1/16 = 0.8125.",
+   "stem": "The binary number 0.1101 in decimal is"
+  },
+  {
+   "correct": "C",
+   "id": "waec-csc-2021-046",
+   "number": 46,
+   "options": {
+    "A": "edit the data",
+    "B": "create the data",
+    "C": "backup the data",
+    "D": "defragment the data"
+   },
+   "solution": "Backing up data protects against unforeseen loss.",
+   "stem": "To prevent unforeseen data loss, a user must"
+  },
+  {
+   "correct": "D",
+   "id": "waec-csc-2021-047",
+   "number": 47,
+   "options": {
+    "A": "hashed access",
+    "B": "indexed access",
+    "C": "random access",
+    "D": "sequential access"
+   },
+   "solution": "Figure 12 reads records 1 to 9 one after another in order: sequential access.",
+   "stem": "The file access method shown in Figure 12 is called",
+   "image": "/images/waec/computer-studies/2021/waec-2021-csc-obj-47.jpg",
+   "note": "FIXED 2026-12-11: answer changed B -> D. Myschool marks B (indexed access) and 9japastquestions marks A (hashed access), but the downloaded Figure 12 decides it: records numbered 1 to 9 in order with arcs stepping from each record to the next is sequential access. qandahelp marks D. (Contrast 2022 Figure 10, whose slots were in scrambled order 1, 3, 7, 2, 8, 6, 4, 5 — hashed.)"
+  },
+  {
+   "correct": "C",
+   "id": "waec-csc-2021-048",
+   "number": 48,
+   "options": {
+    "A": "be accessed",
+    "B": "be retrieved",
+    "C": "store multimedia",
+    "D": "contain information"
+   },
+   "solution": "Manual files cannot store multimedia, so that is not a similarity.",
+   "stem": "Which of the following options is not a similarity between computer file and manual file? Both can"
+  },
+  {
+   "correct": "D",
+   "id": "waec-csc-2021-049",
+   "number": 49,
+   "options": {
+    "A": "adware",
+    "B": "time bomb",
+    "C": "trojan horse",
+    "D": "spyware"
+   },
+   "solution": "Spyware gathers information about a person or organisation without consent.",
+   "stem": "A computer program that gathers information about a person or organization without their knowledge or consent is known as",
+   "note": "FIXED 2026-12-11: stem 'is known known as' -> 'is known as'. Key (D) agreed by all three sources."
+  },
+  {
+   "correct": "C",
+   "id": "waec-csc-2021-050",
+   "number": 50,
+   "options": {
+    "A": "deletion of files",
+    "B": "slow operation",
+    "C": "hard disk failure",
+    "D": "display of unwanted messages"
+   },
+   "solution": "Virus effects include deletion, slow operation and unwanted messages; hard disk failure is not one of them as listed.",
+   "stem": "The following actions are the effects of virus infection in a system except"
+  }
+ ],
+ "source": "myschool.ng/classroom/computer-studies?exam_type=waec (Myschool Q51-Q113) as the base transcription, verified and fixed 2026-12-11; cross-checked stem-by-stem, option-by-option and key-by-key against qandahelp.com/waec-ssce-internal/computer-studies/2021 (50 questions, full options + marked keys) and 9japastquestions.com/questions/waec/computer-studies/2021-objective (50 questions with explanations)",
+ "subject": "Computer Studies",
+ "subjectSlug": "computer-studies",
+ "totalQuestions": 50,
+ "type": "objective",
+ "year": 2021
+}

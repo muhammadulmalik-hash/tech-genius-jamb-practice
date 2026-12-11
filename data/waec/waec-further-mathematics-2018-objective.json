@@ -1,0 +1,624 @@
+{
+ "paper": "WAEC Further Mathematics 2018 Objective",
+ "subject": "Further Mathematics",
+ "subjectSlug": "further-mathematics",
+ "year": 2018,
+ "type": "objective",
+ "diet": "single-paper-per-year (one paper per year; May/June and GCE not split)",
+ "source": "https://myschool.ng/classroom/further-mathematics?exam_type=waec&exam_year=2018 (Myschool Q50307-Q53619, cross-check copy) + https://www.qandahelp.com/waec-ssce-internal/further-maths/2018 (all 40 questions, options with is_correct flags and worked explanations) + https://quizzerweb.com.ng/study/328/further-mathematics/1-4 (WAEC/GCE 2018 Further Mathematics, same lineage as Myschool: identical typos, counts as one vote with it) + a gauthmath.com photo of printed text (Q2 options and the Q8 '-2' stem) — collected free with no account, verified question by question and fixed 2026-12-11. NOTE: 9japastquestions.com has NO Further Mathematics 2018 page (its subject listing, checked 2026-12-11, runs 2022-objective, 2022-theory, 2023-objective, 2024-objective, 2025-objective, 2025-theory; /2018-objective is a 404); DanTops Academy has no Further Mathematics 2018 page found (checked 2026-12-11 via search); SchoolNGR carries NO 2018 Further Mathematics questions in its WAEC classroom sequence (checked 2026-12-11: its listing runs WAEC 2013, then 2019 Q628+, 2020 Q721+, 2021 Q776+, and ends ~Q800).",
+ "collected": "2026-12-11",
+ "collectedBy": "Myschool cross-check copy + qandahelp.com + quizzerweb.com.ng + gauthmath.com (no account, free)",
+ "totalQuestions": 40,
+ "collectedSoFar": 40,
+ "optionsObserved": 4,
+ "purpose": "bank",
+ "note": "Adopted into the WAEC bank 2026-12-11 after question-by-question verification against qandahelp (40 questions), the Myschool cross-check copy (40) and quizzerweb (40, same lineage as Myschool), with every answer recomputed by hand. No over-count and no shortfall: qandahelp carries exactly 40 and all 40 stems match Myschool stem-for-stem in the same order — no foreign block (unlike 2022, where Myschool held 45 with a 5-question foreign block) and no order swap. Myschool's key was WRONG on Q26 only (stationary point: A marked, (1, 0), which is not on the curve; correct C, (1, 1)). Three further key disagreements with qandahelp were settled against qandahelp by the Myschool lineage plus a photo of printed text: Q8 (log sign '-2' per Myschool/quizzerweb/gauthmath photo, key C, vs qandahelp '+2', key D), Q10 (Myschool's option set, key C, vs qandahelp's standard-form option set, key B — the two marked options are the SAME decomposition written differently) and Q34 (YX per Myschool/quizzerweb, key D, vs qandahelp's XY, key B). Q7's set P was fixed by adding 11 (qandahelp): without it, option D is also true and the question has two correct answers. Q13's stem is kept as (x - 3/x²)⁹ with A = 324 (Myschool/quizzerweb, both worked); qandahelp prints (x - 3/x)⁹ with A = -2268. FLAGGED: none — all 40 questions are served (40 usable). Diagrams: 1 — Q31 (Spearman rank table), downloaded from qandahelp as figures/waec-2018-fma-obj-31.png (1368x564 PNG, verified as a real image and read visually: Mathematics 3, 4, 2, 1; Physics 4, 3, 1, 2; faint diagonal qandahelp.com watermark). FOUR OPTIONS: every source carries four options (A-D) and no fifth option appears anywhere; the 2022 booklet states 'Each question is followed by four options lettered A to D' and no 2018 booklet scan was found, so the 4-option format is recorded from the unanimous source evidence, not from a booklet.",
+ "questions": [
+  {
+   "id": "waec-fma-2018-001",
+   "number": 1,
+   "stem": "Simplify (√3)/(√3 -1) + (√3)/(√3 + 1).",
+   "options": {
+    "A": "1/2",
+    "B": "3",
+    "C": "2√3",
+    "D": "6"
+   },
+   "correct": "B",
+   "solution": "(√3(√3 + 1) + √3(√3 − 1))/((√3 − 1)(√3 + 1)) = (3 + √3 + 3 − √3)/2 = 6/2 = 3."
+  },
+  {
+   "id": "waec-fma-2018-002",
+   "number": 2,
+   "stem": "Find the domain of g(x) = (4x² - 1)/(√(9x² + 1)).",
+   "options": {
+    "A": "{x : x ∈ R, x = 1/2}",
+    "B": "x : x ∈ R, x ≠ 1/3",
+    "C": "x : x ∈ R, x = 1/3",
+    "D": "x : x ∈ R"
+   },
+   "correct": "D",
+   "solution": "9x² + 1 > 0 for every real x, so the denominator is never zero and the domain is all of R.",
+   "note": "FIXED 2026-12-11: option B spacing normalised to 'x ≠ 1/3'. qandahelp prints a different option set (A '{x : x∈R, x ≠ ½}', B '{x : x∈R, x ≠ -½}', C '{x : x∈R, x ≠ -1}', D '{x : x∈R}'); Myschool's set is kept — it is corroborated verbatim by quizzerweb and by a gauthmath photo of printed text. Key D is agreed by all sources."
+  },
+  {
+   "id": "waec-fma-2018-003",
+   "number": 3,
+   "stem": "Given that f(x) = 3x² - 12x + 12 and f(x) = 3, find the values of x.",
+   "options": {
+    "A": "1, 3",
+    "B": "-1, -3",
+    "C": "1, -3",
+    "D": "-1, 3"
+   },
+   "correct": "A",
+   "solution": "3x² − 12x + 12 = 3 gives 3x² − 12x + 9 = 0, i.e. x² − 4x + 3 = 0, so (x − 1)(x − 3) = 0 and x = 1, 3."
+  },
+  {
+   "id": "waec-fma-2018-004",
+   "number": 4,
+   "stem": "A binary operation * is defined on the set of real numbers, by a * b = a/b + b/a. If (√x + 1) * (√x - 1) = 4, find the value of x.",
+   "options": {
+    "A": "6",
+    "B": "5",
+    "C": "4",
+    "D": "3"
+   },
+   "correct": "D",
+   "solution": "(√x + 1)/(√x − 1) + (√x − 1)/(√x + 1) = ((√x + 1)² + (√x − 1)²)/(x − 1) = (2x + 2)/(x − 1) = 4, so 2x + 2 = 4x − 4 and x = 3."
+  },
+  {
+   "id": "waec-fma-2018-005",
+   "number": 5,
+   "stem": "If 4x² + 5kx + 10 is a perfect square, find the value of k.",
+   "options": {
+    "A": "(5√10)/(4)",
+    "B": "4√10",
+    "C": "5√10",
+    "D": "(4√10)/(5)"
+   },
+   "correct": "D",
+   "solution": "For a perfect square the discriminant is zero: (5k)² − 4·4·10 = 0, so 25k² = 160 and k² = 32/5, giving k = 4√10/5 (k > 0).",
+   "note": "FIXED 2026-12-11: qandahelp prints '-5kx' with 'k > 0'; Myschool's '+5kx' is kept (corroborated by quizzerweb, whose explanation expands (2x + √10)²). The key is D either way, since the discriminant depends on (5k)²."
+  },
+  {
+   "id": "waec-fma-2018-006",
+   "number": 6,
+   "stem": "If the polynomial f(x) = 3x³ - 2x² + 7x + 5 is divided by (x - 1), find the remainder.",
+   "options": {
+    "A": "-17",
+    "B": "-7",
+    "C": "5",
+    "D": "13"
+   },
+   "correct": "D",
+   "solution": "By the remainder theorem the remainder is f(1) = 3 − 2 + 7 + 5 = 13.",
+   "note": "FIXED 2026-12-11: qandahelp's stem is garbled ('(fx) = 3x² - 2x² + 7x + 5'); Myschool's f(x) = 3x³ - 2x² + 7x + 5 is kept (corroborated by quizzerweb)."
+  },
+  {
+   "id": "waec-fma-2018-007",
+   "number": 7,
+   "stem": "P = {1, 3, 5, 7, 9, 11}, Q = {2, 4, 6, 8, 10, 12}, R = {2, 3, 5, 7, 11} are subsets of U = {1, 2, 3, ... , 12}. Which of the following statements is true?",
+   "options": {
+    "A": "Q ∩ R = ∅",
+    "B": "R ⊂ P",
+    "C": "(R ∩ P) ⊂ (R ∩ U)",
+    "D": "n(P' ∩ R) = 2"
+   },
+   "correct": "C",
+   "solution": "R ∩ P = {3, 5, 7, 11} and R ∩ U = R = {2, 3, 5, 7, 11}, so (R ∩ P) ⊂ (R ∩ U). The others are false: Q ∩ R = {2} ≠ ∅; 2 ∈ R but 2 ∉ P, so R ⊄ P; P′ ∩ R = {2}, so n(P′ ∩ R) = 1 ≠ 2.",
+   "note": "FIXED 2026-12-11: P corrected to {1, 3, 5, 7, 9, 11} (qandahelp). Myschool and quizzerweb print P = {1, 3, 5, 7, 9} without 11 — but with that P, option D (n(P′ ∩ R) = 2) is ALSO true (P′ ∩ R = {2, 11}), so the question would have two correct answers; the printed set must contain 11 for C to be uniquely correct."
+  },
+  {
+   "id": "waec-fma-2018-008",
+   "number": 8,
+   "stem": "If log₃a - 2 = 3log₃b, express a in terms of b.",
+   "options": {
+    "A": "a = b³ - 3",
+    "B": "a = b³ - 9",
+    "C": "a = 9b³",
+    "D": "a = (b³)/(9)"
+   },
+   "correct": "C",
+   "solution": "log₃a = 2 + 3log₃b = log₃9 + log₃b³, so a = 9b³.",
+   "note": "FIXED 2026-12-11: correct D → C. qandahelp prints the stem with '+2' (giving a = b³/9, key D); Myschool's '-2' is kept — it is corroborated by quizzerweb (with a full worked explanation) and by a gauthmath photo of the printed text, which shows 'log_3a-2=3log_3b' with the same option set."
+  },
+  {
+   "id": "waec-fma-2018-009",
+   "number": 9,
+   "stem": "If α and β are the roots of 2x² - 5x + 6 = 0, find the equation whose roots are (α + 1) and (β + 1).",
+   "options": {
+    "A": "2x² - 9x + 15 = 0",
+    "B": "2x² - 9x + 13 = 0",
+    "C": "2x² - 9x - 13 = 0",
+    "D": "2x² - 9x - 15 = 0"
+   },
+   "correct": "B",
+   "solution": "α + β = 5/2 and αβ = 3; the new roots sum to 9/2 and multiply to 3 + 5/2 + 1 = 13/2, so the equation is x² − (9/2)x + 13/2 = 0, i.e. 2x² − 9x + 13 = 0.",
+   "note": "FIXED 2026-12-11: qandahelp swaps the A/D values (its A is '2x² - 9x - 15', its D '2x² - 9x + 15'); Myschool's assignment (A '+15', D '-15') is kept (corroborated by quizzerweb). Key B is agreed by all sources."
+  },
+  {
+   "id": "waec-fma-2018-010",
+   "number": 10,
+   "stem": "Resolve (3x - 1)/((x - 2)²), x ≠ 2 into partial fractions.",
+   "options": {
+    "A": "(x)/(2(x - 2)) - (5)/((x - 2)²)",
+    "B": "(5)/((x - 2)) + (x)/(2(x - 2)²)",
+    "C": "(1)/(2(x - 2)) + (5x)/(2(x- 2)²)",
+    "D": "(-1)/(2(x - 2)) + (8x)/(2(x - 2)²)"
+   },
+   "correct": "C",
+   "solution": "In standard form (3x − 1)/(x − 2)² = 3/(x − 2) + 5/(x − 2)², which is exactly option C: 1/(2(x − 2)) + 5x/(2(x − 2)²) = (x − 2 + 5x)/(2(x − 2)²) = (3x − 1)/(x − 2)².",
+   "note": "FIXED 2026-12-11: correct B → C. qandahelp prints the standard form as its option B ('3/(x - 2) + 5/(x - 2)²'); Myschool's option set is kept (corroborated by quizzerweb, whose worked explanation derives C via the form A/(x − 2) + Bx/(x − 2)²). The two marked options are the SAME decomposition written differently, so the substance is agreed and only the printed option set differs."
+  },
+  {
+   "id": "waec-fma-2018-011",
+   "number": 11,
+   "stem": "If α and β are the roots of the equation 2x² + 5x + n = 0, such that αβ = 2, find the value of n.",
+   "options": {
+    "A": "-4",
+    "B": "-2",
+    "C": "2",
+    "D": "4"
+   },
+   "correct": "D",
+   "solution": "αβ = n/2 = 2, so n = 4."
+  },
+  {
+   "id": "waec-fma-2018-012",
+   "number": 12,
+   "stem": "Solve log₂(12x - 10) = 1 + log₂(4x + 3).",
+   "options": {
+    "A": "4.75",
+    "B": "4.00",
+    "C": "1.75",
+    "D": "1.00"
+   },
+   "correct": "B",
+   "solution": "1 = log₂2, so 12x − 10 = 2(4x + 3), giving 12x − 10 = 8x + 6 and x = 4."
+  },
+  {
+   "id": "waec-fma-2018-013",
+   "number": 13,
+   "stem": "Find the coefficient of x³ in the binomial expansion of (x - (3)/(x²))⁹.",
+   "options": {
+    "A": "324",
+    "B": "252",
+    "C": "-252",
+    "D": "-324"
+   },
+   "correct": "A",
+   "solution": "The general term is C(9,r)x^(9−r)(−3/x²)^r = C(9,r)(−3)^r x^(9−3r). For x³, 9 − 3r = 3, so r = 2 and the coefficient is C(9,2)(−3)² = 36 × 9 = 324.",
+   "note": "FIXED 2026-12-11: qandahelp prints the stem as (x - 3/x)⁹ with option A '-2268' (its worked solution: r = 3, C(9,3)(−3)³ = −2268). Myschool's (x - (3)/(x²))⁹ with A = 324 is kept — corroborated by quizzerweb, which works the same stem to 324 (t = 7, ⁹C₇ × 9 = 324). Key A is agreed by all sources; only the stem and option A's value differ."
+  },
+  {
+   "id": "waec-fma-2018-014",
+   "number": 14,
+   "stem": "The general term of an infinite sequence 9, 4, -1, -6,... is uᵣ = ar + b. Find the values of a and b.",
+   "options": {
+    "A": "a = 5, b = 14",
+    "B": "a = -5, b = 14",
+    "C": "a = 5, b = -14",
+    "D": "a = -5, b = -14"
+   },
+   "correct": "B",
+   "solution": "The common difference is a = 4 − 9 = −5; u₁ = a + b = 9 gives b = 14."
+  },
+  {
+   "id": "waec-fma-2018-015",
+   "number": 15,
+   "stem": "If |k, k; 4, k| + |2, 3; -1, k| = 6, find the value of the constant k, where k > 0.",
+   "options": {
+    "A": "1",
+    "B": "2",
+    "C": "3",
+    "D": "4"
+   },
+   "correct": "C",
+   "solution": "(k² − 4k) + (2k + 3) = 6, so k² − 2k − 3 = 0 and k = 3 (k > 0)."
+  },
+  {
+   "id": "waec-fma-2018-016",
+   "number": 16,
+   "stem": "How many numbers greater than 150 can be formed from the digits 1, 2, 3, 4, 5 without repetition?",
+   "options": {
+    "A": "91",
+    "B": "191",
+    "C": "291",
+    "D": "391"
+   },
+   "correct": "C",
+   "solution": "3-digit: hundreds 1 gives 3 (15x), hundreds 2–5 give 4 × 4 × 3 = 48, total 51; 4-digit: 5 × 4 × 3 × 2 = 120; 5-digit: 5! = 120; total 51 + 120 + 120 = 291."
+  },
+  {
+   "id": "waec-fma-2018-017",
+   "number": 17,
+   "stem": "The first term of a Geometric Progression (GP) is 3/4, If the product of the second and third terms of the sequence is 972, find its common ratio.",
+   "options": {
+    "A": "3",
+    "B": "4",
+    "C": "6",
+    "D": "12"
+   },
+   "correct": "D",
+   "solution": "(3/4)r × (3/4)r² = (9/16)r³ = 972, so r³ = 1728 and r = 12."
+  },
+  {
+   "id": "waec-fma-2018-018",
+   "number": 18,
+   "stem": "If sinθ = 3/5, 0° < θ < 90°, evaluate cos(180 - θ).",
+   "options": {
+    "A": "4/5",
+    "B": "3/5",
+    "C": "-3/5",
+    "D": "-4/5"
+   },
+   "correct": "D",
+   "solution": "cos θ = 4/5 (3-4-5 triangle), and cos(180° − θ) = −cos θ = −4/5.",
+   "note": "FIXED 2026-12-11: Myschool's stem is truncated ('If sinθ = 3/5, 0°'); the full stem is taken from qandahelp (corroborated by quizzerweb, which prints the same stem and options). Options normalised from the vulgar fractions (⅘, ⅗) to '4/5' etc."
+  },
+  {
+   "id": "waec-fma-2018-019",
+   "number": 19,
+   "stem": "Find the radius of the circle x² + y² - 8x - 2y + 1 = 0.",
+   "options": {
+    "A": "9",
+    "B": "7",
+    "C": "4",
+    "D": "3"
+   },
+   "correct": "C",
+   "solution": "Centre (4, 1); r² = 16 + 1 − 1 = 16, so r = 4."
+  },
+  {
+   "id": "waec-fma-2018-020",
+   "number": 20,
+   "stem": "In how many ways can the letters of the word 'ELECTIVE' be arranged?",
+   "options": {
+    "A": "336",
+    "B": "1680",
+    "C": "6720",
+    "D": "20160"
+   },
+   "correct": "C",
+   "solution": "8 letters with E repeated 3 times: 8!/3! = 6720."
+  },
+  {
+   "id": "waec-fma-2018-021",
+   "number": 21,
+   "stem": "If the determinant of the matrix [2, x; 3, 5] = 13, find the value of x.",
+   "options": {
+    "A": "-2",
+    "B": "-1",
+    "C": "1",
+    "D": "2"
+   },
+   "correct": "B",
+   "solution": "10 − 3x = 13, so x = −1."
+  },
+  {
+   "id": "waec-fma-2018-022",
+   "number": 22,
+   "stem": "Express 13/4π radians in degrees.",
+   "options": {
+    "A": "495°",
+    "B": "225°",
+    "C": "585°",
+    "D": "135°"
+   },
+   "correct": "C",
+   "solution": "(13/4) × 180° = 585°."
+  },
+  {
+   "id": "waec-fma-2018-023",
+   "number": 23,
+   "stem": "Find the equation of the tangent to the circle x² + y² - 4x - 2y = 0 at the point (1, 3).",
+   "options": {
+    "A": "2y - x -5 = 0",
+    "B": "2y + x - 5 = 0",
+    "C": "2y + x + 5 = 0",
+    "D": "2y - x + 5 = 0"
+   },
+   "correct": "A",
+   "solution": "Implicit differentiation gives dy/dx = (4 − 2x)/(2y − 2); at (1, 3) the gradient is 1/2, so (y − 3)/(x − 1) = 1/2, i.e. 2y − x − 5 = 0.",
+   "note": "FIXED 2026-12-11: stem completed to 'the equation of the tangent to the circle' (qandahelp); Myschool and quizzerweb print the shorter 'Find the equation to the circle ... at the point (1, 3)'. Key A is agreed by all sources."
+  },
+  {
+   "id": "waec-fma-2018-024",
+   "number": 24,
+   "stem": "Given that y = x(x + 1)², calculate the maximum value of y.",
+   "options": {
+    "A": "-2",
+    "B": "0",
+    "C": "1",
+    "D": "2"
+   },
+   "correct": "B",
+   "solution": "y = x³ + 2x² + x; y′ = 3x² + 4x + 1 = 0 gives x = −1/3, −1; y′′ = 6x + 4 is −2 < 0 at x = −1, so the maximum is at x = −1, where y = 0."
+  },
+  {
+   "id": "waec-fma-2018-025",
+   "number": 25,
+   "stem": "The midpoint of M(4, -1) and N(x, y) is P(3, -4). Find the coordinates of N.",
+   "options": {
+    "A": "(2, -3)",
+    "B": "(2, -7)",
+    "C": "(-1, -3)",
+    "D": "(-10, -7)"
+   },
+   "correct": "B",
+   "solution": "(4 + x)/2 = 3 and (−1 + y)/2 = −4, so x = 2 and y = −7."
+  },
+  {
+   "id": "waec-fma-2018-026",
+   "number": 26,
+   "stem": "Find the stationary point of the curve y = 3x² - 2x³.",
+   "options": {
+    "A": "(1, 0)",
+    "B": "(-1, 0)",
+    "C": "(1, 1)",
+    "D": "(-1, -1)"
+   },
+   "correct": "C",
+   "solution": "y′ = 6x − 6x² = 6x(1 − x) = 0 gives x = 0, 1; the stationary points are (0, 0) and (1, 1). (0, 0) is not among the options, so the intended point is (1, 1) — the maximum stationary point (y′′ = 6 − 12x = −6 < 0 at x = 1).",
+   "note": "FIXED 2026-12-11: correct A → C. Myschool marks A = (1, 0), but (1, 0) is not on the curve (y(1) = 1); quizzerweb's own explanation also concludes the stationary point is (1, 1), and qandahelp's worked solution gives (1, 1) as the maximum stationary point (it assigns it to B under its own option order)."
+  },
+  {
+   "id": "waec-fma-2018-027",
+   "number": 27,
+   "stem": "Evaluate ∫_(1/2)^1 (x³ - 4)/(x³) dx.",
+   "options": {
+    "A": "-5.5",
+    "B": "-2.0",
+    "C": "2.0",
+    "D": "5.5"
+   },
+   "correct": "A",
+   "solution": "∫(1 − 4x⁻³)dx = [x + 2/x²] from 1/2 to 1 = (1 + 2) − (1/2 + 8) = 3 − 8.5 = −5.5.",
+   "note": "FIXED 2026-12-11: stem normalised from Myschool's garbled '∈t_(1/2)¹ (x³ - 4)/(x³) d x' to integral notation (qandahelp/quizzerweb)."
+  },
+  {
+   "id": "waec-fma-2018-028",
+   "number": 28,
+   "stem": "Calculate the standard deviation of 30, 29, 25, 28, 32 and 24.",
+   "options": {
+    "A": "2.0",
+    "B": "2.8",
+    "C": "3.0",
+    "D": "3.2"
+   },
+   "correct": "B",
+   "solution": "Mean = 28; Σ(x − μ)² = 46; SD = √(46/6) ≈ 2.8."
+  },
+  {
+   "id": "waec-fma-2018-029",
+   "number": 29,
+   "stem": "Evaluate ∫₋₁¹ (x + 1)² dx.",
+   "options": {
+    "A": "8/3",
+    "B": "7/3",
+    "C": "5/3",
+    "D": "2"
+   },
+   "correct": "A",
+   "solution": "[(x + 1)³/3] from −1 to 1 = 8/3 − 0 = 8/3.",
+   "note": "FIXED 2026-12-11: stem normalised from Myschool's garbled '∈t₋₁¹ (x + 1)²d x' to integral notation (qandahelp/quizzerweb)."
+  },
+  {
+   "id": "waec-fma-2018-030",
+   "number": 30,
+   "stem": "Out of 70 schools, 42 of them can be attended by boys and 35 can be attended by girls. If a pupil is selected at random from these schools, find the probability that he/ she is from a mixed school.",
+   "options": {
+    "A": "1/11",
+    "B": "1/10",
+    "C": "1/6",
+    "D": "1/5"
+   },
+   "correct": "B",
+   "solution": "Mixed schools = 42 + 35 − 70 = 7; P = 7/70 = 1/10.",
+   "note": "FIXED 2026-12-11: option A kept as Myschool's '1/11'; qandahelp's A reads '1/1' (a garble of 1/11). Key B is agreed by all sources."
+  },
+  {
+   "id": "waec-fma-2018-031",
+   "number": 31,
+   "stem": "The marks scored by 4 students in Mathematics and Physics are ranked as shown in the table below. Mathematics: 3, 4, 2, 1. Physics: 4, 3, 1, 2. Calculate the Spearman's rank correlation coefficient.",
+   "options": {
+    "A": "0.2",
+    "B": "0.5",
+    "C": "0.6",
+    "D": "0.7"
+   },
+   "correct": "C",
+   "solution": "d = −1, 1, 1, −1, so Σd² = 4; ρ = 1 − 6×4/(4×15) = 1 − 24/60 = 0.6.",
+   "note": "FIXED 2026-12-11: 'Spearmann's' (Myschool/quizzerweb) corrected to 'Spearman's' (qandahelp). The table is carried as the qandahelp intro figure (figures/waec-2018-fma-obj-31.png, 1368x564 PNG, read visually: Mathematics 3, 4, 2, 1; Physics 4, 3, 1, 2) as well as in the stem text.",
+   "image": "/images/waec/further-mathematics/2018/waec-2018-fma-obj-31.png"
+  },
+  {
+   "id": "waec-fma-2018-032",
+   "number": 32,
+   "stem": "Given that a = i - 3j and b = -2i + 5j and c = 3i - j, calculate |a - b + c|.",
+   "options": {
+    "A": "√13",
+    "B": "3√13",
+    "C": "6√13",
+    "D": "9√13"
+   },
+   "correct": "B",
+   "solution": "a − b + c = (1 + 2 + 3)i + (−3 − 5 − 1)j = 6i − 9j; |6i − 9j| = √117 = 3√13."
+  },
+  {
+   "id": "waec-fma-2018-033",
+   "number": 33,
+   "stem": "What is the probability of obtaining a head and a six when a fair coin and a die are tossed together?",
+   "options": {
+    "A": "1/12",
+    "B": "1/3",
+    "C": "1/2",
+    "D": "2/3"
+   },
+   "correct": "A",
+   "solution": "(1/2) × (1/6) = 1/12.",
+   "note": "FIXED 2026-12-11: 'and and' (Myschool/quizzerweb) corrected to 'and' (qandahelp); options normalised from the vulgar fractions (⅓, ½, ⅔) to '1/3' etc."
+  },
+  {
+   "id": "waec-fma-2018-034",
+   "number": 34,
+   "stem": "If OX⃗ = [-7; 6] and OY⃗ = [16; -11], find YX⃗.",
+   "options": {
+    "A": "[9; -5]",
+    "B": "[-23; -5]",
+    "C": "[9; 17]",
+    "D": "[-23; 17]"
+   },
+   "correct": "D",
+   "solution": "YX⃗ = OX⃗ − OY⃗ = (−7 − 16, 6 − (−11)) = (−23, 17).",
+   "note": "FIXED 2026-12-11: correct B → D. qandahelp prints the stem as 'find XY' with key B = (23, −17); Myschool's 'find YX⃗' is kept — corroborated by quizzerweb, whose worked explanation derives YX⃗ = (−23, 17) from YO⃗ + OX⃗. qandahelp's option set replaces Myschool's B (−23, −5) with (23, −17)."
+  },
+  {
+   "id": "waec-fma-2018-035",
+   "number": 35,
+   "stem": "A body of mass 28g, initially at rest is acted upon by a force, F Newtons. If it attains a velocity of 5.4ms⁻¹ in 18 seconds, find the value of F.",
+   "options": {
+    "A": "0.0082 N",
+    "B": "0.0084 N",
+    "C": "0.082 N",
+    "D": "0.084 N"
+   },
+   "correct": "B",
+   "solution": "F = m(v − u)/t = 0.028 × (5.4/18) = 0.028 × 0.3 = 0.0084 N.",
+   "note": "FIXED 2026-12-11: options normalised to '0.0082 N' style with a space before the unit (Myschool/quizzerweb print '0.0082N')."
+  },
+  {
+   "id": "waec-fma-2018-036",
+   "number": 36,
+   "stem": "Find the angle between forces of magnitude 7N and 4N if their resultant has a magnitude of 9N.",
+   "options": {
+    "A": "39.45°",
+    "B": "73.40°",
+    "C": "75.34°",
+    "D": "106.60°"
+   },
+   "correct": "B",
+   "solution": "9² = 7² + 4² + 2·7·4·cos θ, so 81 = 65 + 56cos θ and cos θ = 16/56, giving θ ≈ 73.40°."
+  },
+  {
+   "id": "waec-fma-2018-037",
+   "number": 37,
+   "stem": "Find the constant term in the binomial expansion (2x² + 1/x)⁹.",
+   "options": {
+    "A": "84",
+    "B": "168",
+    "C": "336",
+    "D": "672"
+   },
+   "correct": "D",
+   "solution": "The constant term needs 2t − (9 − t) = 0, so t = 3; the term is C(9,3)(2x²)³(1/x)⁶ = 84 × 8 = 672.",
+   "note": "FIXED 2026-12-11: stem completed to '... expansion of (2x² + 1/x)⁹' (qandahelp). Note: quizzerweb's explanation fumbles its last step (states 84, having computed C(9,3) but not multiplied by 2³); 672 is confirmed by recomputation and by the Myschool and qandahelp keys (both D)."
+  },
+  {
+   "id": "waec-fma-2018-038",
+   "number": 38,
+   "stem": "A particle starts from rest and moves through a distance S = 12t² - 2t³ metres in time t seconds. Find its acceleration in 1 second.",
+   "options": {
+    "A": "24 ms⁻²",
+    "B": "18 ms⁻²",
+    "C": "12 ms⁻²",
+    "D": "10 ms⁻²"
+   },
+   "correct": "C",
+   "solution": "v = ds/dt = 24t − 6t²; a = dv/dt = 24 − 12t; a(1) = 12 ms⁻².",
+   "note": "FIXED 2026-12-11: options normalised to '24 ms⁻²' style with a space before the unit (Myschool/quizzerweb print '24ms⁻²')."
+  },
+  {
+   "id": "waec-fma-2018-039",
+   "number": 39,
+   "stem": "A car is moving at 120kmh⁻¹. Find its speed in ms⁻¹.",
+   "options": {
+    "A": "33.3 ms⁻¹",
+    "B": "66.6 ms⁻¹",
+    "C": "99.9 ms⁻¹",
+    "D": "120.0 ms⁻¹"
+   },
+   "correct": "A",
+   "solution": "120 kmh⁻¹ = 120 × 1000/3600 = 100/3 ≈ 33.3 ms⁻¹.",
+   "note": "FIXED 2026-12-11: options normalised to '33.3 ms⁻¹' style with a space before the unit (Myschool/quizzerweb print '33.3ms⁻¹')."
+  },
+  {
+   "id": "waec-fma-2018-040",
+   "number": 40,
+   "stem": "Two functions f and g are defined on the set of real numbers by f : x → x² + 1 and g : x → x - 2. Find f o g.",
+   "options": {
+    "A": "x² + 4x - 5",
+    "B": "x² - 4x + 5",
+    "C": "x² - 1",
+    "D": "x - 1"
+   },
+   "correct": "B",
+   "solution": "f∘g = f(g(x)) = (x − 2)² + 1 = x² − 4x + 5."
+  }
+ ],
+ "qualityFlags": {
+  "fixed": [
+   "waec-fma-2018-002",
+   "waec-fma-2018-005",
+   "waec-fma-2018-006",
+   "waec-fma-2018-007",
+   "waec-fma-2018-008",
+   "waec-fma-2018-009",
+   "waec-fma-2018-010",
+   "waec-fma-2018-013",
+   "waec-fma-2018-018",
+   "waec-fma-2018-023",
+   "waec-fma-2018-026",
+   "waec-fma-2018-027",
+   "waec-fma-2018-029",
+   "waec-fma-2018-030",
+   "waec-fma-2018-031",
+   "waec-fma-2018-033",
+   "waec-fma-2018-034",
+   "waec-fma-2018-035",
+   "waec-fma-2018-037",
+   "waec-fma-2018-038",
+   "waec-fma-2018-039"
+  ],
+  "flagged": [],
+  "notes": [
+   "No over-count and no shortfall: qandahelp carries exactly 40 and all 40 stems match Myschool stem-for-stem in the same order; quizzerweb carries the same 40 in the same order (its pages 1-4 hold Q1-10, Q11-20, Q21-30, Q31-40). No foreign block (unlike 2022, where Myschool held 45 with a 5-question foreign block). No order swap (unlike 2019's Q2/Q3).",
+   "9japastquestions.com carries NO Further Mathematics 2018 page: its subject listing (checked 2026-12-11) runs 2022-objective, 2022-theory, 2023-objective, 2024-objective, 2025-objective, 2025-theory, and /2018-objective is a 404. DanTops Academy has no Further Mathematics 2018 page found (checked 2026-12-11 via search). SchoolNGR carries NO 2018 Further Mathematics questions: its WAEC classroom sequence runs WAEC 2013 (to Q627), 2019 (Q628-~720), 2020 (Q721-~775), 2021 (Q776-~800) and then ends — 2018 is absent.",
+   "Myschool's key was WRONG on Q26 only: A = (1, 0) marked, but (1, 0) is not on the curve y = 3x² - 2x³ (y(1) = 1); the stationary points are (0, 0) and (1, 1), and (0, 0) is not offered, so the intended answer is (1, 1), key C. qandahelp's worked solution agrees the point is (1, 1) (it assigns it to B under its own option order), and quizzerweb's own explanation also concludes (1, 1).",
+   "Q8 settled against qandahelp: log₃a - 2 = 3log₃b (key C, a = 9b³) per Myschool and quizzerweb (worked explanation) and a gauthmath photo of printed text showing 'log_3a-2=3log_3b' with the same option set; qandahelp prints '+2' (key D, a = b³/9).",
+   "Q10 settled against qandahelp on the printed option set: Myschool's set (key C) is kept; qandahelp's standard-form set (key B) marks the same decomposition — 3/(x - 2) + 5/(x - 2)² = 1/(2(x - 2)) + 5x/(2(x - 2)²) = (3x - 1)/(x - 2)² — so the substance is agreed and only the printed form differs. Quizzerweb reproduces Myschool's set with a worked derivation of C.",
+   "Q34 settled against qandahelp: 'find YX⃗' (key D, (-23, 17)) per Myschool and quizzerweb (worked explanation via YO⃗ + OX⃗); qandahelp prints 'find XY' (key B, (23, -17)) and replaces Myschool's option B (-23, -5) with (23, -17).",
+   "Q7 set P fixed by adding 11 (qandahelp): with Myschool's P = {1, 3, 5, 7, 9}, option D (n(P′ ∩ R) = 2) is also true (P′ ∩ R = {2, 11}), so the question would have two correct answers; with 11 in P, C is uniquely correct.",
+   "Q13 stem kept as (x - (3)/(x²))⁹ with option A = 324 (Myschool and quizzerweb, both with full worked derivations: r = 2, C(9,2) × 9 = 324); qandahelp prints (x - 3/x)⁹ with option A = -2268 (its worked derivation: r = 3, C(9,3)(−3)³ = -2268). Key A is agreed by all sources; only the stem and option A's value differ.",
+   "Q2 option set kept as Myschool's (A '{x : x ∈ R, x = 1/2}', B 'x ≠ 1/3', C 'x = 1/3', D all R), corroborated verbatim by quizzerweb and by a gauthmath photo of printed text; qandahelp prints a different set (A x ≠ ½, B x ≠ -½, C x ≠ -1, D all R). Key D is agreed by all sources.",
+   "Q5 stem kept as '+5kx' (Myschool/quizzerweb, whose explanation expands (2x + √10)²); qandahelp prints '-5kx' with 'k > 0'. Key D is agreed either way, since the discriminant depends on (5k)².",
+   "Q9 option assignment kept as Myschool's (A '+15', D '-15'); qandahelp swaps the A/D values. Key B is agreed by all sources.",
+   "Q18 stem completed from Myschool's truncated 'If sinθ = 3/5, 0°' to the full 'If sinθ = 3/5, 0° < θ < 90°, evaluate cos(180 - θ)' (qandahelp, corroborated by quizzerweb). Q23 stem completed to 'the equation of the tangent to the circle' (qandahelp); Myschool/quizzerweb print the shorter 'Find the equation to the circle ... at the point (1, 3)'. Q27/Q29 stems normalised from Myschool's garbled integral notation to ∫ notation. Q30 option A kept as Myschool's '1/11' (qandahelp's A reads '1/1'). Q31 'Spearmann's' corrected to 'Spearman's' (qandahelp). Q33 'and and' corrected to 'and' (qandahelp). Q37 stem completed with 'of'. Unit spacing normalised on Q35/Q38/Q39 ('0.0082 N', '24 ms⁻²', '33.3 ms⁻¹').",
+   "Diagrams: 1 (Q31). qandahelp intro figure downloaded as figures/waec-2018-fma-obj-31.png (1368x564 PNG, real image, read visually: Mathematics 3, 4, 2, 1; Physics 4, 3, 1, 2; faint diagonal qandahelp.com watermark). The Myschool cross-check INDEX records 0 diagrams for 2018 (its Q31 carries the table as inline text); qandahelp carries exactly one prompt image, on Q31, and no other question on any source references a diagram.",
+   "FOUR OPTIONS: every source carries four options (A-D); no fifth option appears in any source. The 2022 booklet states 'Each question is followed by four options lettered A to D'; no 2018 booklet scan was found, so the 4-option format is recorded from the unanimous source evidence, not from a booklet."
+  ],
+  "diagramsSaved": [
+   "/images/waec/further-mathematics/2018/waec-2018-fma-obj-31.png"
+  ],
+  "diagramsNotDownloaded": [],
+  "excludedNonObjective": [
+   "Myschool Q53531",
+   "Myschool Q53532",
+   "Myschool Q53533",
+   "Myschool Q53534",
+   "Myschool Q53541",
+   "Myschool Q53542",
+   "Myschool Q53543",
+   "Myschool Q53545",
+   "Myschool Q53562",
+   "Myschool Q53571",
+   "Myschool Q53583",
+   "Myschool Q53591",
+   "Myschool Q53594",
+   "Myschool Q53605",
+   "Myschool Q53619"
+  ],
+  "duplicates": []
+ }
+}

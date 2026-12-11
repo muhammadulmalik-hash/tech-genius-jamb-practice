@@ -1,0 +1,646 @@
+{
+ "collected": "2026-12-11",
+ "collectedBy": "qandahelp.com (no account, free)",
+ "collectedSoFar": 40,
+ "diet": "single-paper-per-year (one paper per year; May/June and GCE not split)",
+ "note": "Adopted into the WAEC bank 2026-12-11 after question-by-question verification against qandahelp.com (primary: full stems + 4 options + keys + explanations, 40 questions, pages /2540-/2579) and the Myschool cross-check copy (40 Qs, Myschool Q61233-Q61322), with Skolra's 2018 page (10 shown questions; holds all 40) as a content vote. PAPER LENGTH 40 (complete, not SHORT 10): the WAEC Marketing syllabus states Paper 1 is 'forty multiple-choice objective questions' in 50 minutes for 40 marks; qandahelp numbers its 2018 Marketing questions 1-40; Myschool holds exactly 40 objective questions; Skolra holds 40 from this paper. The bulk index's 50 assumption is wrong for Marketing (settled for 2019-2024; now also 2018). The Myschool cross-check file's note claiming 'real WAEC Marketing Paper 1 is 50' is wrong and is NOT carried into the bank file. QUESTION ORDER: qandahelp and Myschool carry the same 40 stems in the same order. 9JP has NO 2018 Marketing paper (its Marketing listing shows 2026/2025/2024/2023/2022 only). FIXED: Q1 stem casing, Q5 key, Q8 dissent noted, Q9 key, Q10 stem, Q11 stem + dissent noted, Q12 stem, Q13 key, Q14 option spelling + dissent noted, Q18 stem, Q19 key, Q20 key, Q21 key + option spelling + dissent noted, Q22 key, Q23 key + stem, Q24 key + stem, Q26 option wording, Q28 option wording, Q29 option set, Q30 key, Q31 stem, Q32 key, Q33 option wording + solution LaTeX, Q34 key, Q36 solution LaTeX, Q37 key + intro, Q38 key + option spelling + intro, Q39 stem, Q40 solution LaTeX. No question flagged: the 14 key disagreements (Q5, Q9, Q13, Q19, Q20, Q21, Q22, Q23, Q24, Q30, Q32, Q34, Q37, Q38) were resolved on multi-source votes plus textbook grounds, with the dissent recorded in the per-question notes (2020 precedent). The Myschool Q21/Q23 duplicate-label flags are resolved — the adopted version has clean labels. DIAGRAMS: none - no 2018 objective question refers to a figure, qandahelp records has_image false for all 40 questions, and the Myschool copy records 0 diagrams. qandahelp shows FOUR options (A-D) while real WAEC papers have five; this paper is a 4-option version. DanTops Academy carries no Marketing at all; ExamHall / PrepPlug / SmarTest / PastQ Master / ALOC all closed per brief. Solutions are qandahelp's explanations with the closing 'Therefore, Option X is correct' sentence removed and LaTeX fragments cleaned, except Q33 which is rewritten (see solutionsRewritten).",
+ "optionsObserved": 4,
+ "paper": "WAEC Marketing 2018 Objective",
+ "purpose": "bank",
+ "qualityFlags": {
+  "diagramsNotDownloaded": [],
+  "diagramsSaved": [],
+  "duplicates": [],
+  "excludedNonObjective": [
+   "Myschool Q61317",
+   "Myschool Q61318",
+   "Myschool Q61319",
+   "Myschool Q61320",
+   "Myschool Q61321",
+   "Myschool Q61322"
+  ],
+  "fixed": [
+   "waec-mkt-2018-001",
+   "waec-mkt-2018-005",
+   "waec-mkt-2018-008",
+   "waec-mkt-2018-009",
+   "waec-mkt-2018-010",
+   "waec-mkt-2018-011",
+   "waec-mkt-2018-012",
+   "waec-mkt-2018-013",
+   "waec-mkt-2018-014",
+   "waec-mkt-2018-018",
+   "waec-mkt-2018-019",
+   "waec-mkt-2018-020",
+   "waec-mkt-2018-021",
+   "waec-mkt-2018-022",
+   "waec-mkt-2018-023",
+   "waec-mkt-2018-024",
+   "waec-mkt-2018-026",
+   "waec-mkt-2018-028",
+   "waec-mkt-2018-029",
+   "waec-mkt-2018-030",
+   "waec-mkt-2018-031",
+   "waec-mkt-2018-032",
+   "waec-mkt-2018-033",
+   "waec-mkt-2018-034",
+   "waec-mkt-2018-036",
+   "waec-mkt-2018-037",
+   "waec-mkt-2018-038",
+   "waec-mkt-2018-039",
+   "waec-mkt-2018-040"
+  ],
+  "flagged": [],
+  "notes": [
+   "PAPER LENGTH 40 (complete, not SHORT 10): WAEC syllabus Paper 1 = forty multiple-choice objective questions in 50 minutes; qandahelp numbers its 2018 questions 1-40; Myschool holds exactly 40; Skolra holds 40 from this paper. The bulk index's 50 assumption is wrong for Marketing.",
+   "Question order: qandahelp and Myschool carry the same 40 stems in the same order.",
+   "Key agreement: 26/40. The 14 disagreements (Q5, Q9, Q13, Q19, Q20, Q21, Q22, Q23, Q24, Q30, Q32, Q34, Q37, Q38) were resolved on votes + textbook grounds; all 14 adopt qandahelp.",
+   "Q5: qandahelp A (size, a product component); Myschool D (publicity, a promotion element).",
+   "Q9: qandahelp C (interact — personal selling, not advertising); Myschool A (remind — which IS an advertising function). Skolra's content vote (manufacturing is not an advertising function) is consistent.",
+   "Q13: qandahelp A (public warehouse); Myschool B (private warehouse). Skolra's content vote is public warehouse.",
+   "Q19: qandahelp B (set of actual and potential buyers — the Kotler definition of a market); Myschool A (area where buyers and sellers interact).",
+   "Q20: qandahelp A (few buyers); Myschool D (elastic demand can occur). Organisational-market demand is derived and inelastic.",
+   "Q21: qandahelp C (organizational buying behaviour); Myschool D (marketing research). Skolra's content vote is procurement, which is not among the options in either source; among the four, C covers acquiring raw materials.",
+   "Q22: qandahelp B (reference group influence); Myschool A (personal influence). Skolra's content vote is 'Family', which maps to the reference-group option.",
+   "Q23: qandahelp B (price — credit terms are a pricing decision); Myschool D (promotion). Skolra's content vote is price.",
+   "Q24: qandahelp B (merchandising) on the fuller stem ('purchase of a company's products at the retail outlet'); Myschool A (selling) on a garbled stem ('purchase of a retail outlet'). Skolra's content vote is sales promotion.",
+   "Q30: qandahelp C (marketing concept — delivery of satisfaction); Myschool A (product concept).",
+   "Q32: qandahelp C (radio, the textbook mass-audience medium); Myschool A (newspaper).",
+   "Q34: qandahelp B (marketing mix — controllable variables); Myschool A (marketing concept). Same concept as 2019 Q40.",
+   "Q37: qandahelp C (entrepreneur — he opened his own outlet); Myschool A (agent).",
+   "Q38: qandahelp A (nearness to source of supply — close to JY Limited, the sole distributor); Myschool B (customer consideration).",
+   "Q8: Skolra's content vote ('adequate knowledge of the host country's market') is not among the real options; qandahelp + Myschool agree C (government subsidies).",
+   "Q11: Skolra's content vote is cost of transport; qandahelp + Myschool agree B (nature of the goods).",
+   "Q14: Skolra's content vote is co-operative society; qandahelp + Myschool mark A (market union) with the real option set.",
+   "Q29: option set C 'Joint venture' / D 'Strategic alliance' from Myschool (coherent entry-mode set); qandahelp's C 'marketing concept' / D 'publicity' are off-topic. Key A (licensing) agrees.",
+   "Q28: option C 'Product brand' from Myschool (standard term); qandahelp prints 'Production brand'. Key C agrees.",
+   "Q33: option D 'Geographic pricing' from Myschool (standard term); qandahelp prints 'geographical pricing'. Key D agrees.",
+   "Q37/Q38 share the Mr. Mike scenario, carried in the 'intro' field (2023/2024 Marketing precedent).",
+   "Diagrams: none - no objective question refers to a figure; qandahelp has_image false for all 40; Myschool records 0 diagrams.",
+   "9JP has no 2018 Marketing paper (listing 2026/2025/2024/2023/2022 only). DanTops: no Marketing at all.",
+   "No question flagged: all 14 key disagreements resolved on votes + textbook grounds, dissent recorded per question. The Myschool Q21/Q23 duplicate-label flags are resolved — the adopted version has clean labels, so no flag is carried."
+  ]
+ },
+ "questions": [
+  {
+   "correct": "C",
+   "id": "waec-mkt-2018-001",
+   "number": 1,
+   "options": {
+    "A": "security of goods in the retail store",
+    "B": "quality control of goods produced",
+    "C": "availability of products at the right position in the retail store",
+    "D": "advertising of products on television"
+   },
+   "solution": "A merchandiser is responsible for ensuring that products are available, properly arranged and displayed in the right positions within a retail store. Merchandisers help customers locate products easily and make products attractive to buyers. For example, a merchandiser in a supermarket ensures that beverages are properly arranged on shelves and that products are restocked when necessary.",
+   "stem": "A merchandiser is the individual who is responsible for the",
+   "note": "Stem casing normalised ('A merchandiser ...'); key C agrees on qandahelp + Myschool."
+  },
+  {
+   "correct": "B",
+   "id": "waec-mkt-2018-002",
+   "number": 2,
+   "options": {
+    "A": "production",
+    "B": "marketing",
+    "C": "communication",
+    "D": "selling"
+   },
+   "solution": "Marketing involves identifying consumer needs, promoting products and delivering goods and services to satisfy customers. Marketing includes activities such as market research, product development, pricing, advertising and distribution. For example, a company that produces soap must understand customer preferences, advertise its products and ensure that the soap reaches consumers. Marketing goes beyond selling because it focuses on customer satisfaction.",
+   "stem": "The task of promoting and delivering goods and services to meet consumers' satisfaction is"
+  },
+  {
+   "correct": "A",
+   "id": "waec-mkt-2018-003",
+   "number": 3,
+   "options": {
+    "A": "consumers first",
+    "B": "products first",
+    "C": "consumers last",
+    "D": "products last"
+   },
+   "solution": "The marketing concept is a business philosophy that places consumers' needs and satisfaction at the centre of business decisions. This means companies should first identify what customers want before developing products to satisfy those needs. For example, a clothing manufacturer may conduct research to discover customers' preferred designs before producing clothes. The principle is that customers come first.",
+   "stem": "The emphasis of marketing concept is to put"
+  },
+  {
+   "correct": "B",
+   "id": "waec-mkt-2018-004",
+   "number": 4,
+   "options": {
+    "A": "Stabilization of prices of goods",
+    "B": "Grading and sorting of goods",
+    "C": "Elimination of seasonal problems",
+    "D": "Pricing of goods"
+   },
+   "solution": "Grading and sorting of goods are activities that can be performed in a warehouse. - Grading involves classifying goods according to their quality, size or standard. - Sorting involves separating goods into different categories. For example, agricultural products stored in a warehouse may be separated according to size and quality before distribution. These activities help prepare goods for sale and make distribution easier.",
+   "stem": "Which of the following activities is performed in the warehouse?"
+  },
+  {
+   "correct": "A",
+   "id": "waec-mkt-2018-005",
+   "number": 5,
+   "options": {
+    "A": "size",
+    "B": "allowance",
+    "C": "wholesaler",
+    "D": "publicity"
+   },
+   "solution": "Size is a component of the product element of the marketing mix. The product element includes characteristics such as quality, design, packaging, branding, colour and size. For example, a beverage company may produce drinks in small, medium and large bottles to satisfy different customer needs. The other options belong to different marketing activities: - Allowance relates to pricing. - Wholesaler relates to distribution. - Publicity relates to promotion.",
+   "stem": "The component of product as a marketing mix element is",
+   "note": "Key A (size) on qandahelp; Myschool marks D (publicity). Size is a textbook component of the product element (quality, design, packaging, branding, colour, size); publicity is a promotion element."
+  },
+  {
+   "correct": "D",
+   "id": "waec-mkt-2018-006",
+   "number": 6,
+   "options": {
+    "A": "promotion",
+    "B": "place",
+    "C": "price",
+    "D": "product"
+   },
+   "solution": "In marketing, a product is anything offered to a market to satisfy a need or want. A product is not limited to physical goods. It can also include services, ideas, experiences and events. For example, tickets to a musical concert represent an event offered for sale, while a public health campaign may promote an idea.",
+   "stem": "An idea or event offered for sale is"
+  },
+  {
+   "correct": "A",
+   "id": "waec-mkt-2018-007",
+   "number": 7,
+   "options": {
+    "A": "convenience goods",
+    "B": "industrial goods",
+    "C": "primary goods",
+    "D": "unsought goods"
+   },
+   "solution": "Toothpaste is an example of convenience goods. Convenience goods are products consumers purchase frequently, with little effort or comparison. Examples include toothpaste, soap, bread and detergent. Consumers usually buy these products because they are needed regularly and are easily available.",
+   "stem": "Toothpaste is an example of"
+  },
+  {
+   "correct": "C",
+   "id": "waec-mkt-2018-008",
+   "number": 8,
+   "options": {
+    "A": "Differences in domestic and foreign cultures",
+    "B": "Existence of companies producing similar products",
+    "C": "Provision of government subsidies to foreign investors",
+    "D": "Availability of local currencies"
+   },
+   "solution": "Government subsidies can encourage successful business operations in international markets. A subsidy is financial assistance provided by the government to support businesses or reduce operating costs. For example, a government may offer financial incentives to foreign investors to encourage them to establish factories. Such support can reduce business expenses and make investment more attractive. Cultural differences and competition may create challenges, while the availability of local currencies alone does not guarantee success.",
+   "stem": "Which of these factors would facilitate the successful operation of a company in international market?",
+   "note": "Key C (provision of government subsidies to foreign investors) agrees on qandahelp + Myschool. Skolra's content vote is 'adequate knowledge of the host country's market', which is not among the real options (its rewritten set drops subsidies entirely)."
+  },
+  {
+   "correct": "C",
+   "id": "waec-mkt-2018-009",
+   "number": 9,
+   "options": {
+    "A": "remind potential customers",
+    "B": "persuade potential customers",
+    "C": "interact with potential customers",
+    "D": "inform potential customers"
+   },
+   "solution": "The main functions of advertising are to inform, persuade and remind consumers about products. Advertising informs customers about products, persuades them to buy and reminds them of products they already know. However, direct personal interaction with potential customers is traditionally associated with personal selling, rather than advertising. For example, a salesperson answering a customer's questions face-to-face is engaging in personal selling. Although modern digital advertisements can be interactive, the traditional distinction expected in this examination is that advertising primarily communicates promotional messages.",
+   "stem": "Which of the following activities is not a function of advertising? To",
+   "note": "Key C (interact with potential customers) on qandahelp; Myschool marks A (remind potential customers). Inform, persuade and remind are the functions of advertising; interacting with customers is personal selling. Skolra's content vote (manufacturing goods is not a function of advertising) is consistent — its rewritten set has no 'interact' option."
+  },
+  {
+   "correct": "D",
+   "id": "waec-mkt-2018-010",
+   "number": 10,
+   "options": {
+    "A": "manufacturer → retailer → user",
+    "B": "manufacturer → wholesaler → retailer → user",
+    "C": "manufacturer → agent → retailer → user",
+    "D": "manufacturer → agent → user"
+   },
+   "solution": "The suitable distribution channel for tractors is: Manufacturer → Agent → User Tractors are expensive, specialised industrial or agricultural machines. They are commonly distributed through agents or authorised dealers who understand their technical features and can assist customers. For example, a tractor manufacturer may appoint an agent to sell tractors directly to farmers or agricultural companies. This reduces the need for several intermediaries.",
+   "stem": "The distribution channel suitable for the sale of tractor is",
+   "note": "Stem 'sale of tractor' from qandahelp; Myschool drops 'of'."
+  },
+  {
+   "correct": "B",
+   "id": "waec-mkt-2018-011",
+   "number": 11,
+   "options": {
+    "A": "price of goods",
+    "B": "nature of goods",
+    "C": "brand of goods",
+    "D": "packaging of the goods"
+   },
+   "solution": "The nature of goods is an important factor when selecting a suitable mode of transportation. Different products require different transportation methods because of their size, weight, perishability or physical characteristics. For example: - Perishable vegetables may require fast transportation. - Crude oil can be transported through pipelines. - Heavy machinery may be transported by rail or road.",
+   "stem": "A factor to be considered in the choice of a mode of transporting goods is the",
+   "note": "Stem 'in the choice of a mode of transporting goods' from qandahelp; Myschool prints 'irrespective of the choice of a mode'. Key B (nature of the goods) agrees on both. Skolra's content vote is cost of transport — recorded; its rewritten set has no 'nature of goods' option."
+  },
+  {
+   "correct": "C",
+   "id": "waec-mkt-2018-012",
+   "number": 12,
+   "options": {
+    "A": "seasonal discount",
+    "B": "sales contest",
+    "C": "promotional allowance",
+    "D": "quantity discount"
+   },
+   "solution": "A promotional allowance is a price reduction or financial incentive given to dealers for participating in promotional activities. Manufacturers may offer promotional allowances to retailers and wholesalers who advertise their products or provide special displays. For example, a beverage manufacturer may give retailers a discount for displaying promotional posters and arranging its products prominently.",
+   "stem": "A price reduction to reward dealers for participating in advertising and sales support programmes is",
+   "note": "Stem capitalisation fixed ('In' -> 'in'); key C (promotional allowance) agrees."
+  },
+  {
+   "correct": "A",
+   "id": "waec-mkt-2018-013",
+   "number": 13,
+   "options": {
+    "A": "public warehouse",
+    "B": "private warehouse",
+    "C": "bonded warehouse",
+    "D": "cooperative warehouse"
+   },
+   "solution": "A public warehouse is a storage facility owned and operated by an independent business that provides storage services to organisations and individuals for a fee. Businesses that cannot afford their own warehouses can rent storage space in public warehouses. A private warehouse, on the other hand, is owned or controlled by a business mainly for storing its own goods.",
+   "stem": "A warehouse owned and controlled by an independent business company for general use by organizations is",
+   "note": "Key A (public warehouse) on qandahelp; Myschool marks B (private warehouse). A public warehouse is owned by an independent business for general use; a private warehouse stores its owner's own goods. Skolra's content vote is public warehouse."
+  },
+  {
+   "correct": "A",
+   "id": "waec-mkt-2018-014",
+   "number": 14,
+   "options": {
+    "A": "market union",
+    "B": "cartel",
+    "C": "Labour union",
+    "D": "chamber of commerce"
+   },
+   "solution": "A market union is an association formed by traders dealing in similar or different products within a market. Such associations protect members' interests, settle disputes and promote cooperation among traders. For example, palm oil sellers may form an association to discuss market challenges, improve trading conditions and represent their collective interests.",
+   "stem": "Palm oil sellers association is an example of",
+   "note": "Option C 'Labour union' (British spelling) from Myschool; qandahelp prints 'labor union'. Key A (market union) agrees. Skolra's content vote is co-operative society, but both primary sources mark A with the real option set — a sellers' association in a market is a market union."
+  },
+  {
+   "correct": "C",
+   "id": "waec-mkt-2018-015",
+   "number": 15,
+   "options": {
+    "A": "consumer goods",
+    "B": "convenience goods",
+    "C": "industrial goods",
+    "D": "shopping goods"
+   },
+   "solution": "Industrial goods are goods purchased for use in producing other goods or providing business services. They help organisations generate income and create wealth. Examples include factory machinery, industrial equipment, raw materials and production tools. For example, a bakery purchases an industrial oven to produce bread for sale. Consumer goods, in contrast, are mainly purchased for personal or household use.",
+   "stem": "Goods used to produce and create wealth are"
+  },
+  {
+   "correct": "A",
+   "id": "waec-mkt-2018-016",
+   "number": 16,
+   "options": {
+    "A": "Pipeline",
+    "B": "Air",
+    "C": "Rail",
+    "D": "Truck"
+   },
+   "solution": "Pipeline transportation is appropriate for transporting natural gas over long distances. Pipelines are specially designed to move gases and liquids from one location to another continuously. For example, the West African Gas Pipeline transports natural gas from Nigeria to neighbouring West African countries, including Ghana. Pipeline transportation is suitable because it can move large quantities of gas efficiently.",
+   "stem": "Which of these transportation modes is appropriate for transporting gas from Nigeria to Ghana?"
+  },
+  {
+   "correct": "D",
+   "id": "waec-mkt-2018-017",
+   "number": 17,
+   "options": {
+    "A": "market union",
+    "B": "wholesaler",
+    "C": "retailer",
+    "D": "market facilitator"
+   },
+   "solution": "A market facilitator is an institution or organisation that supports the movement, distribution and sale of goods. Market facilitators provide services that make marketing activities easier and more efficient. Examples include transportation companies, banks, insurance companies and advertising agencies. For example, a transportation company helps manufacturers deliver their goods to retailers.",
+   "stem": "An institution that enhances the distribution and sales of goods is a"
+  },
+  {
+   "correct": "A",
+   "id": "waec-mkt-2018-018",
+   "number": 18,
+   "options": {
+    "A": "needs",
+    "B": "demands",
+    "C": "values",
+    "D": "wants"
+   },
+   "solution": "Needs are the basic requirements necessary for human survival and well-being. Examples include food, water, clothing and shelter. In marketing, it is important to distinguish between needs and wants. - Need: A basic requirement, such as food. - Want: A specific way of satisfying a need, such as wanting fried rice. - Demand: A want supported by willingness and ability to pay.",
+   "stem": "The basic human requirements are referred to as",
+   "note": "Stem 'referred' from Myschool; qandahelp prints the typo 'refered'. Key A (needs) agrees."
+  },
+  {
+   "correct": "B",
+   "id": "waec-mkt-2018-019",
+   "number": 19,
+   "options": {
+    "A": "an area where buyers and sellers interact",
+    "B": "a set of all actual and potential buyers of a product",
+    "C": "a collection of profit and non-profit organizations",
+    "D": "a collection of people with similar interest"
+   },
+   "solution": "In marketing, a market refers to the collection of actual and potential buyers of a product or service. - Actual buyers are people who already purchase the product. - Potential buyers are people who may purchase it in the future. For example, the market for smartphones includes people who currently own smartphones and those who may buy them. A market does not necessarily require a physical location because buying and selling can also occur online.",
+   "stem": "In marketing, market is described as",
+   "note": "Key B (a set of all actual and potential buyers of a product) on qandahelp; Myschool marks A (an area where buyers and sellers interact). In marketing, a market is the set of actual and potential buyers (Kotler definition); it needs no physical location."
+  },
+  {
+   "correct": "A",
+   "id": "waec-mkt-2018-020",
+   "number": 20,
+   "options": {
+    "A": "there are few buyers",
+    "B": "there are many buyers",
+    "C": "professional services are not required",
+    "D": "elastic demand can occur"
+   },
+   "solution": "An organisational market consists of businesses, government agencies and institutions that purchase goods and services for organisational use. One of its characteristics is that it generally has fewer buyers than the consumer market. However, these buyers often purchase products in large quantities. For example, a company manufacturing industrial machines may have only a few major customers. Organisational purchases also commonly involve professional buyers and technical specialists.",
+   "stem": "A feature of organizational market is that",
+   "note": "Key A (there are few buyers) on qandahelp; Myschool marks D (elastic demand can occur). Organisational markets have few buyers who buy in large quantities and use professional buyers; their demand is derived and inelastic, not elastic."
+  },
+  {
+   "correct": "C",
+   "id": "waec-mkt-2018-021",
+   "number": 21,
+   "options": {
+    "A": "Consumer buying behaviour",
+    "B": "marketing intelligence",
+    "C": "Organizational buying behaviour",
+    "D": "marketing research"
+   },
+   "solution": "Organisational buying behaviour describes how businesses and other organisations make decisions when purchasing goods and services. It includes identifying needs, selecting suppliers, evaluating alternatives and purchasing raw materials or equipment. For example, a furniture company may compare different timber suppliers before selecting one. This purchasing decision is part of organisational buying behaviour.",
+   "stem": "An activity or process undertaken by a company to acquire raw materials is",
+   "note": "Key C (organizational buying behaviour) on qandahelp; Myschool marks D (marketing research). Acquiring raw materials is an organisational buying decision (identifying needs, selecting suppliers, purchasing raw materials). Skolra's content vote is procurement, which is not among the options in either source — both sources agree the option set, so procurement is not available; among the four options C is the process that covers it."
+  },
+  {
+   "correct": "B",
+   "id": "waec-mkt-2018-022",
+   "number": 22,
+   "options": {
+    "A": "a personal influence",
+    "B": "a reference group influence",
+    "C": "an institutional influence",
+    "D": "a perpetual influence"
+   },
+   "solution": "A person's relatives can act as a reference group that influences purchasing decisions. A reference group consists of people whose opinions, behaviour or recommendations affect an individual's choices. Examples include family members, friends, classmates and colleagues. For example, a student may choose a particular brand of shoes because family members recommend it. Family influence is especially important because relatives often shape people's preferences and buying habits.",
+   "stem": "In consumer behavior, an individual's relatives would be considered as",
+   "note": "Key B (a reference group influence) on qandahelp; Myschool marks A (a personal influence). Relatives are family, and family is a reference group. Skolra's content vote is 'Family', which maps to the reference-group option."
+  },
+  {
+   "correct": "B",
+   "id": "waec-mkt-2018-023",
+   "number": 23,
+   "options": {
+    "A": "Product",
+    "B": "Price",
+    "C": "Place",
+    "D": "Promotion"
+   },
+   "solution": "Price is the marketing mix element that deals with the amount customers pay and the conditions under which payment is made. Credit terms are part of pricing decisions because they determine how and when customers pay for products. For example, a company offering customers a credit arrangement that allows them to pay part of the purchase price later is making a pricing decision. Other pricing decisions include discounts, allowances and payment periods.",
+   "stem": "Which element of the marketing mix is applicable when a company offers a 50% credit terms to its customers?",
+   "note": "Key B (price) on qandahelp; Myschool marks D (promotion). Credit terms are a pricing decision (how and when customers pay). Skolra's content vote is price. Stem '50%' from qandahelp; Myschool drops the percent sign."
+  },
+  {
+   "correct": "B",
+   "id": "waec-mkt-2018-024",
+   "number": 24,
+   "options": {
+    "A": "selling",
+    "B": "merchandising",
+    "C": "prospecting",
+    "D": "advertising"
+   },
+   "solution": "Merchandising involves activities designed to attract customers and encourage the purchase of products at retail outlets. These activities include attractive product displays, proper shelf arrangements, product demonstrations and point-of-sale promotions. For example, arranging biscuits near a supermarket checkout counter can encourage customers to make additional purchases.",
+   "stem": "The activities that stimulate the purchase of a company's products at the retail outlet is",
+   "note": "Key B (merchandising) on qandahelp; Myschool marks A (selling). qandahelp's fuller stem is adopted ('the purchase of a company's products at the retail outlet'); Myschool's stem is garbled ('the purchase of a retail outlet'). Merchandising is exactly the retail-outlet display/shelf activities that stimulate purchase. Skolra's content vote is sales promotion — recorded; its rewritten set has no 'merchandising' option."
+  },
+  {
+   "correct": "B",
+   "id": "waec-mkt-2018-025",
+   "number": 25,
+   "options": {
+    "A": "network is not always available",
+    "B": "time restriction is non-existent",
+    "C": "it is less useful for products that need physical demonstration",
+    "D": "there is limitation on advertising space"
+   },
+   "solution": "One major advantage of electronic marketing is that it is not restricted to normal business hours. Businesses can advertise products and receive online orders at any time. For example, customers can visit an online store and place orders late at night, even when physical shops are closed. Although electronic marketing depends on internet connectivity, it generally offers round-the-clock accessibility.",
+   "stem": "An advantage of electronic marketing is that"
+  },
+  {
+   "correct": "A",
+   "id": "waec-mkt-2018-026",
+   "number": 26,
+   "options": {
+    "A": "problem definition",
+    "B": "market segmentation",
+    "C": "sales quota allocation",
+    "D": "market share determination"
+   },
+   "solution": "Problem definition is an important stage in the marketing research process. It involves identifying and clearly stating the marketing problem that needs investigation. For example, if a company's sales are declining, it must first determine what problem the research should address. The main stages of marketing research include: 1. Defining the problem. 2. Developing a research plan. 3. Collecting relevant data. 4. Analysing the data. 5. Presenting findings and recommendations. Clearly defining the problem helps researchers collect useful information.",
+   "stem": "One of the stages in the marketing research process is",
+   "note": "Option C 'sales quota allocation' from qandahelp; Myschool prints the garbled 'Silk, quota allocation.' Key A (problem definition) agrees."
+  },
+  {
+   "correct": "A",
+   "id": "waec-mkt-2018-027",
+   "number": 27,
+   "options": {
+    "A": "personal savings",
+    "B": "bank loan",
+    "C": "plough-back profit",
+    "D": "bank overdraft"
+   },
+   "solution": "Personal savings are funds accumulated by an individual and kept for future use. When someone starts a business using money previously saved in a bank, the source of capital is personal savings. For example, Mr. John may save part of his monthly income and later withdraw the money to establish a business. This is different from a bank loan because the money belongs to him and does not have to be repaid to the bank.",
+   "stem": "The source of fund for Mr. John who got his capital from the money he kept in bank is"
+  },
+  {
+   "correct": "C",
+   "id": "waec-mkt-2018-028",
+   "number": 28,
+   "options": {
+    "A": "Cost of production",
+    "B": "Cost of research",
+    "C": "Product brand",
+    "D": "Expected profit"
+   },
+   "solution": "Production brand is not a standard price determinant in the form stated in the question. Factors commonly considered when determining prices include: - Cost of production. - Research and development costs. - Expected profit. - Competition and consumer demand. Although a product's brand reputation can influence its price, production brand is not a clearly defined pricing factor in this examination's terminology.",
+   "stem": "Which of the following factors is not a price determinant?",
+   "note": "Option C 'Product brand' from Myschool (standard term); qandahelp prints 'Production brand'. Key C agrees on both."
+  },
+  {
+   "correct": "A",
+   "id": "waec-mkt-2018-029",
+   "number": 29,
+   "options": {
+    "A": "licensing",
+    "B": "franchising",
+    "C": "Joint venture",
+    "D": "Strategic alliance"
+   },
+   "solution": "Licensing is an international marketing arrangement in which one organisation grants another the right to use its technology, patents, trademarks or production processes in exchange for a fee or royalty. The organisation granting permission is called the licensor, while the organisation receiving permission is the licensee. For example, a Nigerian company may pay royalties to a foreign company to manufacture products using its patented technology.",
+   "stem": "An arrangement whereby an organization charges a fee or royalty for the use of its technology in international marketing is",
+   "note": "Option set C 'Joint venture' / D 'Strategic alliance' from Myschool — the coherent international entry-mode set (licensing / franchising / joint venture / strategic alliance). qandahelp's C 'marketing concept' / D 'publicity' are off-topic for an entry-mode question. Key A (licensing) agrees on both."
+  },
+  {
+   "correct": "C",
+   "id": "waec-mkt-2018-030",
+   "number": 30,
+   "options": {
+    "A": "product concept",
+    "B": "production concept",
+    "C": "marketing concept",
+    "D": "selling concept"
+   },
+   "solution": "The marketing concept is a business philosophy that emphasises satisfying customer needs while achieving organisational objectives. It encourages businesses to identify what consumers want and develop suitable products or services. For example, a food manufacturer may investigate consumer preferences before introducing a new product. The marketing concept differs from the selling concept because it focuses on customer satisfaction, rather than simply persuading customers to buy existing products.",
+   "stem": "A marketing philosophy which propagates the delivery of satisfaction to customers is",
+   "note": "Key C (marketing concept) on qandahelp; Myschool marks A (product concept). A philosophy propagating the delivery of satisfaction to customers is the marketing concept."
+  },
+  {
+   "correct": "C",
+   "id": "waec-mkt-2018-031",
+   "number": 31,
+   "options": {
+    "A": "advertising",
+    "B": "personal selling",
+    "C": "sales promotion",
+    "D": "publicity"
+   },
+   "solution": "Sales promotion involves short-term incentives designed to encourage consumers to purchase products. A buy one, get one free offer is an example because it provides customers with an immediate benefit. Other examples include discounts, coupons, free samples and promotional gifts. Such offers can attract new customers, encourage repeat purchases and increase sales within a short period.",
+   "stem": "A company's programme of \"buy one product get one free\" is an example of",
+   "note": "Stem 'buy one product get one free' from qandahelp; Myschool prints 'get one Fee'. Key C (sales promotion) agrees."
+  },
+  {
+   "correct": "C",
+   "id": "waec-mkt-2018-032",
+   "number": 32,
+   "options": {
+    "A": "newspaper",
+    "B": "billboard",
+    "C": "radio",
+    "D": "magazine"
+   },
+   "solution": "Radio advertising has the advantage of reaching a large and widespread audience. Radio broadcasts can reach listeners in different towns, villages and cities simultaneously. It is particularly useful in areas where many people have access to radio receivers. For example, a company can advertise its products through a popular national radio programme and reach thousands of listeners. Although newspapers can also reach large audiences, radio is traditionally recognised for its broad mass-audience reach.",
+   "stem": "A medium of advertising that has the advantage of mass audience is",
+   "note": "Key C (radio) on qandahelp; Myschool marks A (newspaper). Radio is the textbook mass-audience medium — it reaches listeners across towns and villages simultaneously, including illiterate audiences; the newspaper's classic advantages are detail and permanence, not the widest mass reach."
+  },
+  {
+   "correct": "D",
+   "id": "waec-mkt-2018-033",
+   "number": 33,
+   "options": {
+    "A": "penetration pricing",
+    "B": "cost-plus pricing",
+    "C": "competitive pricing",
+    "D": "Geographic pricing"
+   },
+   "solution": "Geographical pricing is a pricing strategy in which a company charges different prices for the same product in different geographical locations. This may occur because transportation costs, distribution expenses and market conditions vary between locations. In this example: Price in Lagos = ₦2,000 Price in Kano = ₦2,500 The price difference is ₦2,500 − ₦2,000 = ₦500. The company charges an additional ₦500 in Kano. Since the difference in price is based on location, the strategy is geographical pricing.",
+   "stem": "If a company sells its 50kg bag of cement at ₦2,000 in Lagos and ₦2,500 in Kano, the pricing strategy adopted by the company is",
+   "note": "Option D 'Geographic pricing' from Myschool (standard textbook term); qandahelp prints 'geographical pricing'. Stem naira formatting (₦2,000 / ₦2,500) from qandahelp. Key D agrees. Solution rewritten: qandahelp's price-difference formula carries a LaTeX bracket fragment; restated in plain text."
+  },
+  {
+   "correct": "B",
+   "id": "waec-mkt-2018-034",
+   "number": 34,
+   "options": {
+    "A": "Marketing concept",
+    "B": "Marketing mix",
+    "C": "Marketing research",
+    "D": "Marketing process"
+   },
+   "solution": "The marketing mix is the combination of controllable marketing variables that a business uses to influence buyers in its target market. The traditional marketing mix consists of the 4 Ps: 1. Product: What the business offers. 2. Price: The amount customers pay. 3. Place: Where and how products are distributed. 4. Promotion: How the business communicates with customers. For example, a company can influence customers by improving its products, offering competitive prices and advertising effectively.",
+   "stem": "Which of these terms influences the buyer in a target market?",
+   "note": "Key B (marketing mix) on qandahelp; Myschool marks A (marketing concept). The set of controllable variables used to influence buyers in a target market is the marketing mix (same concept as 2019 Q40)."
+  },
+  {
+   "correct": "B",
+   "id": "waec-mkt-2018-035",
+   "number": 35,
+   "options": {
+    "A": "Company goals and objectives",
+    "B": "Brand of the product",
+    "C": "Consumer consideration",
+    "D": "Nature of the product"
+   },
+   "solution": "Brand of the product is not usually treated as a major independent factor when selecting a distribution channel in the traditional marketing syllabus. The major factors include: - Company goals and objectives: The company's desired market coverage and marketing strategy. - Consumer considerations: Customers' locations, buying habits and preferences. - Nature of the product: Whether goods are perishable, bulky, expensive or require special handling. For example, fresh vegetables require fast distribution because they are perishable, while industrial machinery may require specialised distributors. Although brand positioning can influence modern distribution decisions, the expected answer under the traditional classification is Option B.",
+   "stem": "Which of the following is not a factor influencing the choice of distribution channel?"
+  },
+  {
+   "correct": "A",
+   "id": "waec-mkt-2018-036",
+   "number": 36,
+   "options": {
+    "A": "plan",
+    "B": "intelligence",
+    "C": "audit",
+    "D": "research"
+   },
+   "solution": "A marketing plan is a document that outlines a company's marketing objectives, strategies, activities and sales targets for a particular period. A sales target specifies the quantity of products or amount of revenue a company aims to achieve. For example, a marketing plan may require a sales manager to sell 5,000 units of a product within 3 months. The marketing plan helps managers monitor performance and determine whether their sales objectives are being achieved.",
+   "stem": "A sales target for a marketing manager can be found in the marketing",
+   "note": "Solution cleaned: qandahelp's explanation carries LaTeX fragments ((mathbf{5,000}), (mathbf{3})); replaced with plain numbers. Key A (plan) agrees."
+  },
+  {
+   "correct": "C",
+   "id": "waec-mkt-2018-037",
+   "number": 37,
+   "options": {
+    "A": "an agent",
+    "B": "a facilitator",
+    "C": "an entrepreneur",
+    "D": "a factor"
+   },
+   "solution": "An entrepreneur is an individual who establishes, organises and manages a business while accepting the financial risks involved. Mr. Mike is an entrepreneur because he opened his own frozen food retail outlet. As an entrepreneur, he is responsible for managing the business, purchasing goods, attracting customers and making business decisions. He also bears the risk of making losses if the business does not succeed.",
+   "stem": "Mr. Mike would be referred to as",
+   "intro": "Use the following information to answer questions 37 and 38: Mr. Mike opened a frozen food retail outlet in Akure, close to JY Limited, a sole distributor of frozen food in the State.",
+   "note": "Key C (an entrepreneur) on qandahelp; Myschool marks A (an agent). Mr. Mike opened his own retail outlet, so he is an entrepreneur. Shared scenario carried in the 'intro' field (2023/2024 precedent)."
+  },
+  {
+   "correct": "A",
+   "id": "waec-mkt-2018-038",
+   "number": 38,
+   "options": {
+    "A": "nearness to source of supply",
+    "B": "customer consideration",
+    "C": "Availability of labour",
+    "D": "availability of social amenities"
+   },
+   "solution": "Nearness to the source of supply is an important factor when choosing a business location. Mr. Mike established his frozen food retail outlet close to JY Limited, the sole distributor of frozen food in the state. This location offers several advantages: - It reduces transportation costs. - It makes restocking easier and faster. - It helps maintain a regular supply of frozen food. - It reduces the time spent transporting perishable products. Since JY Limited supplies frozen food, locating nearby makes it easier for Mr. Mike to obtain products for resale.",
+   "stem": "The factor that influenced Mr. Mike's choice of location is",
+   "intro": "Use the following information to answer questions 37 and 38: Mr. Mike opened a frozen food retail outlet in Akure, close to JY Limited, a sole distributor of frozen food in the State.",
+   "note": "Key A (nearness to source of supply) on qandahelp; Myschool marks B (customer consideration). The scenario says Mr. Mike opened close to JY Limited, the sole distributor of frozen food in the State — nearness to the source of supply. Option C 'labour' (British spelling) from Myschool; qandahelp prints 'labor'. Shared scenario carried in the 'intro' field."
+  },
+  {
+   "correct": "B",
+   "id": "waec-mkt-2018-039",
+   "number": 39,
+   "options": {
+    "A": "e-supplying",
+    "B": "e-marketing",
+    "C": "e-payment",
+    "D": "e-requisitioning"
+   },
+   "solution": "E-marketing (electronic marketing) involves using the internet and other electronic platforms to promote, buy and sell goods and services. It enables businesses to reach customers and conduct marketing activities online. For example, a company may display products on its website, receive customer orders and arrange delivery. Other options have different meanings: - E-supplying: Using electronic systems to manage supply activities. - E-payment: Making payments electronically. - E-requisitioning: Requesting goods or services through electronic systems.",
+   "stem": "The buying and selling of goods and services that meet consumer needs on world wide web is",
+   "note": "Stem 'selling' from qandahelp; Myschool prints the typo 'seling'. Key B (e-marketing) agrees."
+  },
+  {
+   "correct": "B",
+   "id": "waec-mkt-2018-040",
+   "number": 40,
+   "options": {
+    "A": "wants",
+    "B": "exchange",
+    "C": "needs",
+    "D": "market"
+   },
+   "solution": "Exchange is the process of obtaining a desired product or service by offering something of value in return. Exchange is a fundamental concept in marketing because it allows buyers and sellers to satisfy their needs. For example, when a student pays ₦2,000 for a textbook, the student receives the textbook while the seller receives money. Both parties obtain something they value. Exchange does not always involve money. It can also involve exchanging goods or services for other goods or services, known as barter.",
+   "stem": "The process of obtaining a desired product by offering something in return is",
+   "note": "Solution cleaned: qandahelp's explanation carries a LaTeX fragment ((text{₦}2,000)); replaced with ₦2,000. Key B (exchange) agrees."
+  }
+ ],
+ "solutionsRewritten": [
+  "waec-mkt-2018-033"
+ ],
+ "source": "https://qandahelp.com/waec-ssce-internal/marketing/2018 — verified and adopted 2026-12-11",
+ "subject": "Marketing",
+ "subjectSlug": "marketing",
+ "totalQuestions": 40,
+ "type": "objective",
+ "year": 2018
+}

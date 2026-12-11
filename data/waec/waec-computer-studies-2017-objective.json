@@ -1,0 +1,746 @@
+{
+ "collected": "2026-12-11",
+ "collectedBy": "Myschool cross-check copy + qandahelp.com + DeeepSolve + prep50.ng (no accounts, free)",
+ "collectedSoFar": 50,
+ "diet": "single-paper-per-year (one paper per year; May/June and GCE not split)",
+ "note": "Full 50/50 questions collected — no shortfall, no flags, 50 served. Base transcription is the Myschool cross-check copy (50 questions, Myschool Q223-Q272), verified stem-by-stem, option-by-option and key-by-key against qandahelp (50 questions, full options and marked keys) and DeeepSolve's 2017 page (same 50 stems, scrambled order, worked answers; Myschool-lineage text, so counted as corroboration of the reasoning, not an independent transcription). NO second-set divergence: qandahelp carries the same 50 stems in the same order. Myschool's three flags (Q1, Q3, Q36 DIAGRAM_MISSING) are false flags and its Q43 diagram-not-downloaded is resolved: the ASCII table (Q19-21), truth table (Q34) and Excel stock table (Q42-43) figures are downloaded, viewed and wired. Six Myschool keys are wrong and fixed (Q3, Q5, Q15, Q26, Q35, Q50). 9japastquestions has NO 2017 Computer Studies paper (404) and examoga 404s on Computer Studies 2017; no DanTops 2017 Computer Studies paper was found. All 50 questions have 4 options (A-D); the real paper as printed carries four options per question (the 2023 booklet itself says \"Each question is followed by four options lettered A to D\").",
+ "optionsObserved": 4,
+ "paper": "WAEC Computer Studies 2017 Objective",
+ "purpose": "bank",
+ "qualityFlags": {
+  "diagramsNotDownloaded": [],
+  "diagramsSaved": [
+   "waec-2017-csc-obj-19.png",
+   "waec-2017-csc-obj-34.png",
+   "waec-2017-csc-obj-42.png"
+  ],
+  "duplicates": [],
+  "excludedNonObjective": "Theory questions not collected — objective paper only. The separate 2017 Theory paper (Paper 2) and Practical paper (Paper 3) were not collected. (Myschool's cross-check file separately excludes 9 theory/practical questions, Myschool Q273-Q281.)",
+  "fixed": [
+   "waec-csc-2017-001",
+   "waec-csc-2017-002",
+   "waec-csc-2017-003",
+   "waec-csc-2017-004",
+   "waec-csc-2017-005",
+   "waec-csc-2017-007",
+   "waec-csc-2017-008",
+   "waec-csc-2017-011",
+   "waec-csc-2017-012",
+   "waec-csc-2017-013",
+   "waec-csc-2017-014",
+   "waec-csc-2017-015",
+   "waec-csc-2017-016",
+   "waec-csc-2017-017",
+   "waec-csc-2017-019",
+   "waec-csc-2017-020",
+   "waec-csc-2017-021",
+   "waec-csc-2017-023",
+   "waec-csc-2017-026",
+   "waec-csc-2017-027",
+   "waec-csc-2017-029",
+   "waec-csc-2017-034",
+   "waec-csc-2017-035",
+   "waec-csc-2017-036",
+   "waec-csc-2017-037",
+   "waec-csc-2017-042",
+   "waec-csc-2017-043",
+   "waec-csc-2017-045",
+   "waec-csc-2017-046",
+   "waec-csc-2017-048",
+   "waec-csc-2017-049",
+   "waec-csc-2017-050"
+  ],
+  "flagged": [],
+  "notes": [
+   "Q15: key B (22 elements) adopted on the QBASIC default-subscript evidence (0-based, 2 x 11) with qandahelp's explicit two-dimensional stem; the Myschool/prep50/DeeepSolve lineage reads (1, 10) as a 1-to-10 range and answers 10 — recorded as a dissent, not a flag (see the Q15 note).",
+   "Q48: qandahelp's 'latest to the earliest' stem and option set adopted; Myschool's stem gives no direction and its options are scrambled, prep50.ng carries qandahelp's option set. Key D in all three.",
+   "Figures are qandahelp clean redraws (faint 'qandahelp.com' watermark baked in). The ASCII table and truth table match the Myschool stem text exactly; the Excel table's share units read 44,000/125,000/75,000/10,000 where Myschool's stem text has 44/125/75/10 (in thousands) and 'Tanzel Pic' for TANZEL PLC — neither affects Q42/Q43.",
+   "Myschool's Q1/Q3/Q36 DIAGRAM_MISSING flags are false flags (no diagram referred to; Q36's I-IV list is in the stem) and its Q43 stem is just '.' — all resolved in this file."
+  ]
+ },
+ "questions": [
+  {
+   "correct": "A",
+   "id": "waec-csc-2017-001",
+   "note": "FIXED 2026-12-11: Myschool's DIAGRAM_MISSING flag is a false flag — the stem refers to no diagram and the question is answerable from the text; flag resolved. Key A agreed.",
+   "number": 1,
+   "options": {
+    "A": "data.",
+    "B": "file.",
+    "C": "information.",
+    "D": "variable."
+   },
+   "solution": "Data are raw, unorganised facts and figures; processed data become information.",
+   "stem": "The \"collection of unorganised facts and figures\" is called"
+  },
+  {
+   "correct": "C",
+   "id": "waec-csc-2017-002",
+   "note": "FIXED 2026-12-11: option D spelling 'Jacquad' -> 'Jacquard' (qandahelp). Key C agreed.",
+   "number": 2,
+   "options": {
+    "A": "Blaise Pascal.",
+    "B": "Gottfried von Leibnitz.",
+    "C": "Herman Hollerith.",
+    "D": "Joseph Marie Jacquard."
+   },
+   "solution": "Herman Hollerith built the punched-card tabulating machine for the 1890 United States census.",
+   "stem": "The census machine was invented by"
+  },
+  {
+   "correct": "D",
+   "id": "waec-csc-2017-003",
+   "note": "FIXED 2026-12-11: answer changed B -> D. Myschool marks B (immigration office); qandahelp marks D (geographical information system) and DeeepSolve's worked answer is D. A graph plotter produces large accurate maps/plans, which is GIS work. Myschool's DIAGRAM_MISSING flag is also a false flag (no diagram is referred to); flag resolved.",
+   "number": 3,
+   "options": {
+    "A": "tax office.",
+    "B": "immigration office.",
+    "C": "population census office.",
+    "D": "geographical information system."
+   },
+   "solution": "A graph plotter draws large, accurate maps and plans, as needed in a geographical information system.",
+   "stem": "A graph plotter is most suited for use in a/an"
+  },
+  {
+   "correct": "C",
+   "id": "waec-csc-2017-004",
+   "note": "FIXED 2026-12-11: option A typo 'fimware' -> 'firmware' (qandahelp). Key C agreed.",
+   "number": 4,
+   "options": {
+    "A": "firmware.",
+    "B": "shareware.",
+    "C": "software.",
+    "D": "utility."
+   },
+   "solution": "Software is the set of programs, routines and procedures that operate the hardware.",
+   "stem": "A set of programs, routines and procedures that are used to operate the computer hardware is called"
+  },
+  {
+   "correct": "D",
+   "id": "waec-csc-2017-005",
+   "note": "FIXED 2026-12-11: answer changed A -> D. Myschool marks A (Lotus 1-2-3, a spreadsheet); qandahelp marks D (Text Editor) and DeeepSolve's answer is D. Source code is written in a text editor.",
+   "number": 5,
+   "options": {
+    "A": "Lotus 1-2-3",
+    "B": "MS Access",
+    "C": "Opera",
+    "D": "Text Editor"
+   },
+   "solution": "Source code is typed and saved with a text editor; Lotus 1-2-3 is a spreadsheet, MS Access a database and Opera a browser.",
+   "stem": "Which of the following can be used to write a high level program source code?"
+  },
+  {
+   "correct": "A",
+   "id": "waec-csc-2017-006",
+   "number": 6,
+   "options": {
+    "A": "client.",
+    "B": "host.",
+    "C": "master.",
+    "D": "server."
+   },
+   "solution": "A client requests services from another computer (the server) on a network.",
+   "stem": "A computer that requests the services of another computer on a network is called a"
+  },
+  {
+   "correct": "D",
+   "id": "waec-csc-2017-007",
+   "number": 7,
+   "options": {
+    "A": "portrait and justify.",
+    "B": "justify and right align.",
+    "C": "left align and landscape.",
+    "D": "portrait and landscape."
+   },
+   "solution": "Microsoft Word page orientations are portrait and landscape.",
+   "stem": "The available page orientations in Microsoft word are"
+  },
+  {
+   "correct": "C",
+   "id": "waec-csc-2017-008",
+   "number": 8,
+   "options": {
+    "A": "rights of men.",
+    "B": "rights of minors.",
+    "C": "intellectual property.",
+    "D": "rights of women only."
+   },
+   "solution": "Copyright law protects intellectual property.",
+   "stem": "The copyright law is used to protect"
+  },
+  {
+   "correct": "A",
+   "id": "waec-csc-2017-009",
+   "number": 9,
+   "options": {
+    "A": "ALU",
+    "B": "BIOS",
+    "C": "RAM",
+    "D": "ROM"
+   },
+   "solution": "The ALU (arithmetic and logic unit) is inside the processor.",
+   "stem": "Which of the following components is directly located inside the computer processor?"
+  },
+  {
+   "correct": "C",
+   "id": "waec-csc-2017-010",
+   "number": 10,
+   "options": {
+    "A": "sum and quotient.",
+    "B": "sum and difference.",
+    "C": "product and quotient.",
+    "D": "difference and quotient."
+   },
+   "solution": "Napier's Bones were designed for multiplication and division — product and quotient.",
+   "stem": "Napier's Bone was designed purposely for calculation of"
+  },
+  {
+   "correct": "D",
+   "id": "waec-csc-2017-011",
+   "number": 11,
+   "options": {
+    "A": "accumulator.",
+    "B": "read only memory.",
+    "C": "random access memory.",
+    "D": "central processing unit."
+   },
+   "solution": "The CPU fetches, decodes and executes program instructions.",
+   "stem": "The hardware component that is responsible for fetching, decoding and execution of program instructions is"
+  },
+  {
+   "correct": "D",
+   "id": "waec-csc-2017-012",
+   "note": "FIXED 2026-12-11: option D 'quick lunch toolbar' -> 'Quick Launch toolbar' (qandahelp). Key D agreed.",
+   "number": 12,
+   "options": {
+    "A": "Scrollbar",
+    "B": "Wall paper",
+    "C": "Screen saver",
+    "D": "Quick Launch toolbar"
+   },
+   "solution": "The Quick Launch toolbar is found on the Windows taskbar.",
+   "stem": "Which of the following is found on the taskbar?"
+  },
+  {
+   "correct": "D",
+   "id": "waec-csc-2017-013",
+   "note": "FIXED 2026-12-11: option A typo 'complier' -> 'compiler' (qandahelp). Key D agreed; executing one line at a time is the interpreter.",
+   "number": 13,
+   "options": {
+    "A": "compiler.",
+    "B": "debugger.",
+    "C": "editor.",
+    "D": "interpreter."
+   },
+   "solution": "An interpreter translates and executes a high-level program one line at a time.",
+   "stem": "A high-level language program translator which converts a source code to machine readable format and executes it one line at a time is called"
+  },
+  {
+   "correct": "D",
+   "id": "waec-csc-2017-014",
+   "number": 14,
+   "options": {
+    "A": "diagram.",
+    "B": "diameter.",
+    "C": "diamond.",
+    "D": "dimension."
+   },
+   "solution": "DIM (dimension) declares an array and its dimensions in QBASIC.",
+   "stem": "Use the following QBASIC statement to answer questions 14 and 15. DIM DEPOSIT (1, 10) The keyword DIM in the statement stands for"
+  },
+  {
+   "correct": "B",
+   "id": "waec-csc-2017-015",
+   "note": "FIXED 2026-12-11: answer changed C -> B, stem and option B from qandahelp. Myschool's stem ('stands for an array with') has option B '11 elements' and marks C (10 elements); qandahelp's stem makes the two-dimensional array explicit, option B is '22 elements' and it marks B. QBASIC subscripts begin at 0 by default, so DIM DEPOSIT(1, 10) reserves 2 x 11 = 22 elements. DISSENT recorded: the Myschool/prep50/DeeepSolve lineage reads (1, 10) as a 1-to-10 range and answers 10.",
+   "number": 15,
+   "options": {
+    "A": "1 element.",
+    "B": "22 elements.",
+    "C": "10 elements.",
+    "D": "no element."
+   },
+   "solution": "QBASIC subscripts start at 0 by default, so DEPOSIT(1, 10) has (1+1) x (10+1) = 22 elements.",
+   "stem": "Use the following QBASIC statement to answer questions 14 and 15. DIM DEPOSIT (1, 10) The expression DEPOSIT (1, 10) represents a two-dimensional array with how many elements?"
+  },
+  {
+   "correct": "B",
+   "id": "waec-csc-2017-016",
+   "number": 16,
+   "options": {
+    "A": "be connected directly to adjacent nodes.",
+    "B": "be connected directly to a central network hub.",
+    "C": "be connected directly to a common backbone cable.",
+    "D": "possess a token before it can transmit signal to adjacent node."
+   },
+   "solution": "In a star network every node connects directly to a central hub.",
+   "stem": "In a star network, each node must"
+  },
+  {
+   "correct": "A",
+   "id": "waec-csc-2017-017",
+   "number": 17,
+   "options": {
+    "A": "Design view",
+    "B": "Datasheet view",
+    "C": "Layout view",
+    "D": "Normal view"
+   },
+   "solution": "Design view is used to create and modify database objects in Microsoft Access.",
+   "stem": "Which of the following views is used to create database objects in Microsoft Access?"
+  },
+  {
+   "correct": "C",
+   "id": "waec-csc-2017-018",
+   "number": 18,
+   "options": {
+    "A": "foreign key.",
+    "B": "local key.",
+    "C": "primary key.",
+    "D": "secondary key."
+   },
+   "solution": "A primary key uniquely identifies every record in a database table.",
+   "stem": "A field chosen to uniquely identify every record in a database is"
+  },
+  {
+   "correct": "D",
+   "id": "waec-csc-2017-019",
+   "image": "/images/waec/computer-studies/2017/waec-2017-csc-obj-19.png",
+   "note": "FIXED 2026-12-11: ASCII table figure downloaded, viewed and wired (shared by questions 19-21). Read from the figure: O's ASCII code is 1001111 = 79 decimal, confirming key D.",
+   "number": 19,
+   "options": {
+    "A": "72.",
+    "B": "74.",
+    "C": "75.",
+    "D": "79."
+   },
+   "solution": "From the table, O has ASCII code 1001111, which is 64+8+4+2+1 = 79 in decimal, so cell I is 79.",
+   "stem": "Use the table below to answer questions 19 to 21. The cell labelled I in the table represents"
+  },
+  {
+   "correct": "B",
+   "id": "waec-csc-2017-020",
+   "image": "/images/waec/computer-studies/2017/waec-2017-csc-obj-19.png",
+   "note": "FIXED 2026-12-11: stem rebuilt from qandahelp ('The cell labelled II in the table represents'; Myschool garbles it as 'Us the table below... ll') and the ASCII table figure wired. Read from the figure: T = 84 decimal = 1010100 binary, confirming key B.",
+   "number": 20,
+   "options": {
+    "A": "1001101.",
+    "B": "1010100.",
+    "C": "1010101.",
+    "D": "1010110."
+   },
+   "solution": "T has decimal code 84 = 64+16+4, which is 1010100 in binary, so cell II is 1010100.",
+   "stem": "Use the table below to answer questions 19 to 21. The cell labelled II in the table represents"
+  },
+  {
+   "correct": "B",
+   "id": "waec-csc-2017-021",
+   "image": "/images/waec/computer-studies/2017/waec-2017-csc-obj-19.png",
+   "note": "FIXED 2026-12-11: ASCII table figure wired; N/O/T codes read from it give NOT = 100111010011111010100, confirming key B. Option D follows qandahelp (21 digits) against Myschool's 18-digit version; key unaffected.",
+   "number": 21,
+   "options": {
+    "A": "101010010011111001110.",
+    "B": "100111010011111010100.",
+    "C": "100111110101001001110.",
+    "D": "100111010101001001111."
+   },
+   "solution": "N = 1001110, O = 1001111 and T = 1010100, so NOT is 100111010011111010100.",
+   "stem": "Use the table below to answer questions 19 to 21. The ASCII code for the word NOT can be written as"
+  },
+  {
+   "correct": "A",
+   "id": "waec-csc-2017-022",
+   "number": 22,
+   "options": {
+    "A": "Circular",
+    "B": "Random",
+    "C": "Serial",
+    "D": "Sequential"
+   },
+   "solution": "Serial, sequential and random are file access methods; circular is not.",
+   "stem": "Which of the following is not a method of accessing file?"
+  },
+  {
+   "correct": "B",
+   "id": "waec-csc-2017-023",
+   "note": "FIXED 2026-12-11: option C follows qandahelp ('II, III and IV only'); Myschool has 'II, l and IV only'. Key B agreed.",
+   "number": 23,
+   "options": {
+    "A": "I, II and III only.",
+    "B": "I, III and IV only.",
+    "C": "II, III and IV only.",
+    "D": "I, II, III and IV."
+   },
+   "solution": "Computers operate at high speeds, are accurate and are credible, but they do not think for the user: I, III and IV only.",
+   "stem": "The advantages of a computer include that they: I. operate at high speeds; II. think for the user; III. are accurate; IV. are credible."
+  },
+  {
+   "correct": "A",
+   "id": "waec-csc-2017-024",
+   "number": 24,
+   "options": {
+    "A": "cell tip.",
+    "B": "smart tip.",
+    "C": "soft tip.",
+    "D": "web tip."
+   },
+   "solution": "Comments attached to Excel cells are called cell tips.",
+   "stem": "In MS Excel, comments used in cells are called"
+  },
+  {
+   "correct": "A",
+   "id": "waec-csc-2017-025",
+   "number": 25,
+   "options": {
+    "A": "are volatile.",
+    "B": "are non-volatile.",
+    "C": "are relatively cheap.",
+    "D": "have storage capacity."
+   },
+   "solution": "Secondary storage is non-volatile, so 'are volatile' is not true of it.",
+   "stem": "Which of the following statements is not true about secondary storage media? They"
+  },
+  {
+   "correct": "C",
+   "id": "waec-csc-2017-026",
+   "note": "FIXED 2026-12-11: answer changed B -> C. Myschool marks B (EXT, a Linux file system); qandahelp marks C (FAT) and DeeepSolve's worked answer is C. FAT is supported in all Windows versions; NTFS is not supported by early Windows (95/98/ME). Option A follows qandahelp ('BSD') against Myschool's 'BSDB.'.",
+   "number": 26,
+   "options": {
+    "A": "BSD",
+    "B": "EXT",
+    "C": "FAT",
+    "D": "NTFS"
+   },
+   "solution": "FAT is supported by all versions of Windows; EXT is a Linux file system and NTFS is not supported by early Windows versions.",
+   "stem": "Which of the following file formats is supported in all windows operating systems?"
+  },
+  {
+   "correct": "C",
+   "id": "waec-csc-2017-027",
+   "note": "FIXED 2026-12-11: option D follows qandahelp ('<=', the BASIC spelling) against Myschool's '≤'. Key C agreed; ^ is exponentiation, not a relational operator.",
+   "number": 27,
+   "options": {
+    "A": "<",
+    "B": ">",
+    "C": "^",
+    "D": "<="
+   },
+   "solution": "^ is the exponentiation (arithmetic) operator in BASIC, not a relational operator; <, > and <= are relational.",
+   "stem": "Which of the following symbols is not a relational operator in BASIC programming language?"
+  },
+  {
+   "correct": "B",
+   "id": "waec-csc-2017-028",
+   "number": 28,
+   "options": {
+    "A": "address bar.",
+    "B": "formula bar.",
+    "C": "menu bar.",
+    "D": "title bar."
+   },
+   "solution": "The formula bar belongs to spreadsheet applications, not web browsers.",
+   "stem": "The following are features of web browsers except"
+  },
+  {
+   "correct": "C",
+   "id": "waec-csc-2017-029",
+   "number": 29,
+   "options": {
+    "A": "authentication.",
+    "B": "authorization.",
+    "C": "encryption.",
+    "D": "piracy."
+   },
+   "solution": "Encryption translates data into a secret code.",
+   "stem": "The act of translating data into a secret code is known as"
+  },
+  {
+   "correct": "C",
+   "id": "waec-csc-2017-030",
+   "number": 30,
+   "options": {
+    "A": "$G5.",
+    "B": "G$5.",
+    "C": "$G$5.",
+    "D": "$G5$."
+   },
+   "solution": "An absolute address puts $ before both the column and the row: $G$5.",
+   "stem": "The absolute address of cell G5 in a spreadsheet application is represented by"
+  },
+  {
+   "correct": "A",
+   "id": "waec-csc-2017-031",
+   "number": 31,
+   "options": {
+    "A": "Ctrl + Alt + Del.",
+    "B": "function key F10.",
+    "C": "main switch.",
+    "D": "bootstrap buttons."
+   },
+   "solution": "A soft (warm) boot is initiated with Ctrl + Alt + Del, without switching off the power.",
+   "stem": "Soft boot is initiated by pressing"
+  },
+  {
+   "correct": "B",
+   "id": "waec-csc-2017-032",
+   "number": 32,
+   "options": {
+    "A": "occupies less space.",
+    "B": "requires regular supply of power.",
+    "C": "is highly efficient in processing information.",
+    "D": "provides easy and fast access to information."
+   },
+   "solution": "A computerized file system needs a regular supply of power before its files can be accessed.",
+   "stem": "Which of the following factors limits access to computerized file system? It"
+  },
+  {
+   "correct": "A",
+   "id": "waec-csc-2017-033",
+   "number": 33,
+   "options": {
+    "A": "Re-use of old password",
+    "B": "Frequent change of password",
+    "C": "Backing up files and documents",
+    "D": "Scanning e-mail attachment for virus before opening it"
+   },
+   "solution": "Re-using an old password is not a good ICT security policy.",
+   "stem": "Which of the following is not a good ICT security policy?"
+  },
+  {
+   "correct": "B",
+   "id": "waec-csc-2017-034",
+   "image": "/images/waec/computer-studies/2017/waec-2017-csc-obj-34.png",
+   "note": "FIXED 2026-12-11: truth-table figure downloaded, viewed and wired. Read from the figure: R = 1 only when P = Q = 0, which is NOR, confirming key B.",
+   "number": 34,
+   "options": {
+    "A": "NOT logic gate.",
+    "B": "NOR logic gate.",
+    "C": "AND logic gate.",
+    "D": "NAND logic gate."
+   },
+   "solution": "The table gives output R = 1 only when both inputs P and Q are 0, which is the NOR gate.",
+   "stem": "The table represents the Truth Table for"
+  },
+  {
+   "correct": "C",
+   "id": "waec-csc-2017-035",
+   "note": "FIXED 2026-12-11: answer changed A -> C. Myschool marks A (I, II and IV only, including the joystick); qandahelp marks C (I and II only) and DeeepSolve's worked answer is C. A date of birth on an online form is entered by mouse and keyboard. Option A follows qandahelp ('I, III and IV only') against Myschool's 'I, Il and IV only'.",
+   "number": 35,
+   "options": {
+    "A": "I, III and IV only.",
+    "B": "I, II and III only.",
+    "C": "I and II only.",
+    "D": "II and IV only."
+   },
+   "solution": "Date of birth on an online form is entered with the mouse (I) and keyboard (II) only.",
+   "stem": "Use the information below to answer questions 35 and 36. I. - Mouse II. - Keyboard III. - Scanner IV. - Joystick The input devices used to capture date of birth on an online form are"
+  },
+  {
+   "correct": "C",
+   "id": "waec-csc-2017-036",
+   "note": "FIXED 2026-12-11: Myschool's DIAGRAM_MISSING flag is a false flag — the I-IV device list is in the stem text (mouse, keyboard, scanner, joystick) and no figure is needed; flag resolved. Key C (III, scanner) agreed.",
+   "number": 36,
+   "options": {
+    "A": "I.",
+    "B": "II.",
+    "C": "III.",
+    "D": "IV."
+   },
+   "solution": "A fingerprint is captured with a scanner (III), in the form of a fingerprint scanner.",
+   "stem": "Use the information below to answer questions 35 and 36. I. - Mouse II. - Keyboard III. - Scanner IV. - Joystick The input device best used to capture finger print is"
+  },
+  {
+   "correct": "D",
+   "id": "waec-csc-2017-037",
+   "number": 37,
+   "options": {
+    "A": "restart the computer in safe mode.",
+    "B": "restart the computer in hibernate mode.",
+    "C": "shut down the computer and terminate all the running applications.",
+    "D": "shut down the computer without closing all the running applications."
+   },
+   "solution": "Hibernation shuts the computer down without closing the running applications, saving their state to disk.",
+   "stem": "To hibernate in windows operating system means"
+  },
+  {
+   "correct": "A",
+   "id": "waec-csc-2017-038",
+   "number": 38,
+   "options": {
+    "A": "FOR ... NEXT",
+    "B": "IF ... THEN",
+    "C": "GO TO",
+    "D": "GO SUB"
+   },
+   "solution": "FOR ... NEXT repeats a block of BASIC statements, so it is used for looping.",
+   "stem": "Which of the following statements can be used for looping in BASIC?"
+  },
+  {
+   "correct": "C",
+   "id": "waec-csc-2017-039",
+   "number": 39,
+   "options": {
+    "A": "comment.",
+    "B": "connector.",
+    "C": "decision.",
+    "D": "input/output."
+   },
+   "solution": "The diamond (◇) flowchart symbol represents a decision.",
+   "stem": "The flowchart symbol ◇ represents"
+  },
+  {
+   "correct": "C",
+   "id": "waec-csc-2017-040",
+   "number": 40,
+   "options": {
+    "A": "add anchors in webpage.",
+    "B": "add hyperlinks in webpage.",
+    "C": "quickly jump to specific location in document.",
+    "D": "mark the ending of a paragraph of a document."
+   },
+   "solution": "Bookmarks let the user quickly jump to a specific location in a document.",
+   "stem": "Which of the following tasks is accomplished by using bookmarks? To"
+  },
+  {
+   "correct": "B",
+   "id": "waec-csc-2017-041",
+   "number": 41,
+   "options": {
+    "A": "F2",
+    "B": "F5",
+    "C": "F7",
+    "D": "F12"
+   },
+   "solution": "F5 runs the slide show in a PowerPoint presentation.",
+   "stem": "Which of the following function keys can be used to run slide show in a PowerPoint presentation?"
+  },
+  {
+   "correct": "D",
+   "id": "waec-csc-2017-042",
+   "image": "/images/waec/computer-studies/2017/waec-2017-csc-obj-42.png",
+   "note": "FIXED 2026-12-11: MS Excel stock-table figure downloaded, viewed and wired (shared by questions 42 and 43). Read from the figure: values occupy D3-D6 and TOTAL VALUE is row 7, confirming key D (= sum (D3:D6)).",
+   "number": 42,
+   "options": {
+    "A": "= sum (D2:D7).",
+    "B": "= sum (D3:D7).",
+    "C": "= sum (D2:D6).",
+    "D": "= sum (D3:D6)."
+   },
+   "solution": "The stock values are in D3 to D6, so the TOTAL VALUE in D7 is = sum (D3:D6).",
+   "stem": "Use the MS Excel table below to answer questions 42 and 43. The formula used to compute the TOTAL VALUE in cell D7 is"
+  },
+  {
+   "correct": "D",
+   "id": "waec-csc-2017-043",
+   "image": "/images/waec/computer-studies/2017/waec-2017-csc-obj-42.png",
+   "note": "FIXED 2026-12-11: stem recovered from qandahelp — Myschool's stem for this question is just '.' and it flags the diagram as not downloaded. The Excel table figure is now wired; read from it, D4 and D5 show ####, so column D needs adjusting, confirming key D. Flag resolved.",
+   "number": 43,
+   "options": {
+    "A": "Column A",
+    "B": "Column B",
+    "C": "Column C",
+    "D": "Column D"
+   },
+   "solution": "Cells D4 and D5 show #### because column D is too narrow for their contents, so column D needs adjusting.",
+   "stem": "Use the MS Excel table below to answer questions 42 and 43. Which of the columns needs to be adjusted to accommodate the cells contents?"
+  },
+  {
+   "correct": "D",
+   "id": "waec-csc-2017-044",
+   "number": 44,
+   "options": {
+    "A": "It is not ideal for a real-time communication",
+    "B": "Messages must be divided into packets before they are sent",
+    "C": "It does not require any dedicated channel to be established between two parties",
+    "D": "A dedicated channel must be established between two parties through the period of communication"
+   },
+   "solution": "Circuit switching establishes a dedicated channel between the two parties for the period of communication.",
+   "stem": "Which of the following statements is true for a circuit switching communication system?"
+  },
+  {
+   "correct": "C",
+   "id": "waec-csc-2017-045",
+   "number": 45,
+   "options": {
+    "A": "I, II and III.",
+    "B": "II, I and III.",
+    "C": "II, III and I.",
+    "D": "I, III and II."
+   },
+   "solution": "Go to the home page (II), click create new account (III), then click create my account (I): II, III and I.",
+   "stem": "The first three steps to open an e-mail account include: I. - Click on create my account; II. - Go to home page; III. - Click create New Account."
+  },
+  {
+   "correct": "B",
+   "id": "waec-csc-2017-046",
+   "number": 46,
+   "options": {
+    "A": "010010100111₂.",
+    "B": "010010110111₂.",
+    "C": "010010000111₂.",
+    "D": "010011000111₂."
+   },
+   "solution": "4 = 0100, B = 1011 and 7 = 0111, so 4B7 in hexadecimal is 010010110111 in binary.",
+   "stem": "Converting 4B7₁₆ to binary is"
+  },
+  {
+   "correct": "C",
+   "id": "waec-csc-2017-047",
+   "number": 47,
+   "options": {
+    "A": "DEL, ESC and ALT keys.",
+    "B": "CTRL, CAPS LOCK and DEL keys.",
+    "C": "SHIFT, CTRL and ALT keys.",
+    "D": "CTRL, ALT and DEL keys."
+   },
+   "solution": "The modifier keys are SHIFT, CTRL and ALT.",
+   "stem": "The modifier keys on the computer keyboard comprises of"
+  },
+  {
+   "correct": "D",
+   "id": "waec-csc-2017-048",
+   "note": "FIXED 2026-12-11: stem and options from qandahelp ('Arrange the following inventions from the latest to the earliest by date', option D 'I, IV, III and II'); Myschool's stem ('Arrange in hierarchical order by date') gives no direction and its options are scrambled (A and B render identically, D reads 'II, III, IV, and l'). prep50.ng carries the same option set with D = 'I, IV, III and II'. Latest to earliest is census machine, difference engine, slide rule, abacus, confirming key D.",
+   "number": 48,
+   "options": {
+    "A": "I, II, III and IV",
+    "B": "I, III, II and IV",
+    "C": "I, II, IV and III",
+    "D": "I, IV, III and II"
+   },
+   "solution": "Latest to earliest: census machine (about 1890), difference engine (about 1822), slide rule (about 1620), abacus (ancient) — I, IV, III and II.",
+   "stem": "I. - Census machine; II. - Abacus; III. - Slide rule; IV. - Difference engine. Arrange the following inventions from the latest to the earliest by date."
+  },
+  {
+   "correct": "D",
+   "id": "waec-csc-2017-049",
+   "number": 49,
+   "options": {
+    "A": "opening of a new tab.",
+    "B": "closing of the active window.",
+    "C": "closing of all opened windows.",
+    "D": "reloading of the active window."
+   },
+   "solution": "F5 reloads (refreshes) the active browser window.",
+   "stem": "A student mistakenly pressed the F5 key on the keyboard while browsing on the internet. This will lead to"
+  },
+  {
+   "correct": "B",
+   "id": "waec-csc-2017-050",
+   "note": "FIXED 2026-12-11: answer changed C -> B. Myschool marks C (duplication of the current content); qandahelp marks B (deletion of the current content) and DeeepSolve's worked answer is B. Opening a sequential file in output (O) mode truncates/deletes its existing content; adding to it is append mode.",
+   "number": 50,
+   "options": {
+    "A": "buffer overflow.",
+    "B": "deletion of the current content of the file.",
+    "C": "duplication of the current content of the file.",
+    "D": "addition of new data to the content of the file."
+   },
+   "solution": "Opening an existing sequential file in output (O) mode deletes/truncates its current content before new data are written.",
+   "stem": "Opening an already existing sequential file in output (O) mode will lead to"
+  }
+ ],
+ "source": "myschool.ng/classroom/computer-studies?exam_type=waec (Myschool Q223-Q272) as the base transcription, verified and fixed 2026-12-11; cross-checked stem-by-stem, option-by-option and key-by-key against qandahelp.com/waec-ssce-internal/computer-studies/2017 (50 questions, full options + marked keys + 3 figures); worked answers corroborated by deeepsolve.com/wassce/computer-studies/2017 (same 50 stems, scrambled order); Q23/Q48 option sets corroborated by prep50.ng WAEC 2017 explanations",
+ "subject": "Computer Studies",
+ "subjectSlug": "computer-studies",
+ "totalQuestions": 50,
+ "type": "objective",
+ "year": 2017
+}

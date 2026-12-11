@@ -1,0 +1,715 @@
+{
+ "collected": "2026-12-11",
+ "collectedBy": "9japastquestions.com (no account, free)",
+ "collectedSoFar": 50,
+ "diet": "single-paper-per-year (one paper per year; May/June and GCE not split)",
+ "note": "Adopted from the 9japastquestions.com WAEC IRS 2020 Objective paper (50 objective questions, 4 options each, with keys and explanations). No second full source exists for 2020: there is no Myschool cross-check copy (INDEX.md lists 2020 among the missing IRS years), DanTops Academy has no 2020 IRS paper (404, 'That Islamic Studies paper has not been published yet'), qandahelp's year index lists 2022-2025 only, and Skolra holds IRS year pages only for 2016/2018/2021/2024. ExamPadi's 2020 page is a mixed pool, not the 2020 paper: 3 of its 8 shown stems are exact matches to the ADOPTED 2021 paper (Q1, Q23, Q39), so it could not corroborate this set. Every question was therefore verified against subject knowledge (Qur'an/Hadith references where the question turns on them) instead of a second lineage, and the set was checked stem-for-stem against the bank's adopted 2021, 2023, 2024 and 2025 papers (0/50 exact shared with each) and against 9JP's own 2019 paper (1/50 shared: the Sihahus-Sitta question, the same question with the same answer text Malik in both years - ordinary WAEC repetition of a single question, not a re-listing). The 2025 flagged Q38 stem (first king of Mali to accept Islam) does not recur in this 2020 set - no Mali question appears; the 2021 flagged Q29 stem (lessons of Hadith 5 except) does not recur either - Q8/Q28 ask the central/main theme of Hadith 5 (condemnation of innovation) and Q45 asks its narrator ('A'ishah). Key fix (1): Q20 B->C (the excessive-questioning hadith is Hadith 9 of an-Nawawi, not 8 - proved by the standard 40-Hadith numbering and corroborated by five independent references; the paper otherwise uses standard numbering throughout). Text fixes: Q1 solution typos, Q4 D 'complier' -> 'compiler', Q7 stem 'prescribed' -> 'preserved', Q11 A 'take if' -> 'take it', Q17/Q28/Q32/Q34/Q40/Q42 stems stripped of options inlined in the stem text, Q21 A spelling, Q26 C spacing, Q36 B/C leaked trailing letters stripped, Q37 A/B de-merged ('Eating drinking'/'Drinking talking' -> 'Eating'/'Drinking'), Q39 D 'basada' -> 'hasada', Q40 stem and D 'portray ne' -> 'portray one', Q41 solution typo. Two questions remain flagged and are excluded from the served set: Q19 (Kafirun trigger - 9JP keys garbled A, but A and C both describe the same compromise proposal) and Q21 (sujud recitation - option D is a leaked fragment of Q17 and the standard sujud formula 'Subhana Rabbiyal-A'la' appears in none of the options). Q8 and Q28 are near-duplicates (both ask the theme of Hadith 5, condemnation of innovation) but have different normalised stems, so both are kept. Q18 option A prints 'decentralize the civil war' (likely a typo for 'end/settle'); left as printed since B/C/D are clearly wrong and the key is unaffected. No diagram questions in this paper; no figures to download.",
+ "optionsObserved": 4,
+ "paper": "WAEC Islamic Religious Studies 2020 Objective",
+ "purpose": "bank",
+ "qualityFlags": {
+  "diagramsNotDownloaded": [],
+  "diagramsSaved": [],
+  "duplicates": [],
+  "excludedNonObjective": "9japastquestions lists 6 theory questions for 2020 after the objective paper; the theory section was not collected (objective paper only): Q1 write/translate/comment on the first five verses of Suratut-Tin (Q95); Q2 teaching of Islam on parent-child relationship; Q3 (a) Jahiliyyah (b) status of women in the Jahiliyyah (c) reforms introduced by Islam; Q4 mission of Prophet Nuh (A.S) as one of the 'Ulul-'Azm Minar-Rusul; Q5 (a) define Shirk (b) acts considered Shirk; Q6 (a) complete the Hadith \"man 'ahadatha fi amrina hadha...\" (b) translate it (c) comment on it.",
+  "fixed": [
+   "waec-irs-2020-001",
+   "waec-irs-2020-004",
+   "waec-irs-2020-007",
+   "waec-irs-2020-011",
+   "waec-irs-2020-017",
+   "waec-irs-2020-020",
+   "waec-irs-2020-021",
+   "waec-irs-2020-026",
+   "waec-irs-2020-028",
+   "waec-irs-2020-032",
+   "waec-irs-2020-034",
+   "waec-irs-2020-036",
+   "waec-irs-2020-037",
+   "waec-irs-2020-039",
+   "waec-irs-2020-040",
+   "waec-irs-2020-041",
+   "waec-irs-2020-042",
+   "waec-irs-2020-046"
+  ],
+  "flagged": [
+   "waec-irs-2020-019",
+   "waec-irs-2020-021"
+  ],
+  "notes": [
+   "No second full source exists for 2020 (see note): the paper was adopted from 9japastquestions alone, with every question verified against subject knowledge. Re-listing check: 0/50 exact stems shared with the bank's adopted 2021, 2023, 2024 and 2025 papers; 1/50 shared with 9JP's own 2019 paper (the Sihahus-Sitta question, same answer text Malik, different option sets - single-question repetition, not a re-listing). Near-matches (Jaccard >= 0.6) are same-topic different questions (e.g. Hadith 5 theme, Makkan/Madinan suwar, pillars of Islam).",
+   "ExamPadi's 2020 page (exampadi-y8f4m.ondigitalocean.app/waec/irk/2020-past-questions) holds 23 questions and shows 8; 3 of the 8 are exact matches to the ADOPTED 2021 paper (Q1 'A complete prayer ends with', Q23 Qur'an preservation, Q39 marriage nullification) and one more (Uhud soldiers) is a near-match to bank 2021 Q32 - so ExamPadi's 2020 listing is a mixed/mislabelled pool, not the 2020 paper, and was not used as a cross-check. Its 8th shown stem (Sujud at-Tilawah) matches bank 2025 Q48's topic, also not a 2020 question.",
+   "The stcharlesedu scanned paper quoted on Scribd/AnyFlip (Q1 Hadith 5 'centres on', Q4 goddesses with as-Samad, Q25 Bukhari/Muslim years, essay on Hadith 1 intentions / Umar biography / Suratu-Falaq) is the 2025 paper - its Q1/Q4/Q25 match the bank 2025 file exactly - not a 2020 source.",
+   "Q20 key fix B->C proved by the standard an-Nawawi numbering, consistent across the paper itself (Hadith 1 intentions, Hadith 5 innovation, Hadith 15 speak-good-or-silent, Hadith 16 La Taghdab, Hadith 18 follow-up-a-bad-deed all use standard numbers) and five independent references: archive.org 40 Hadith PDF (Hadith 8 = 'ordered to fight', Hadith 9 = excessive questioning), slideshare, quranindepth.com, hadeethenc.com, simplyislam.sg.",
+   "Q19 and Q21 are flagged and excluded from the served set; see their per-question flags. Both keep 9JP's key in the file (as with bank 2021 Q29).",
+   "Q8 and Q28 are near-duplicates (both ask the theme of Hadith 5 of an-Nawawi, keyed 'condemnation of innovation') with different normalised stems, so both are kept; the duplication is in the source paper itself.",
+   "Q18 option A prints 'decentralize the civil war' in the source; left as printed - B (expand frontiers), C (move capital to Kufah) and D (decentralize the Caliph's activities) are clearly wrong, the solution states the arbitration aimed to put an end to the civil war between Mu'awiyah and Ali, and the key is unaffected.",
+   "Q37's options A/B as printed ('Eating drinking' / 'Drinking talking') are a concatenation error in the source data: de-merged to 'Eating' / 'Drinking' (with C 'Talking', D 'Urination' the standard WAEC wudu-breaker set). The key D is unaffected under any reading - urination is the only wudu-breaker among the four.",
+   "Second-set trap, not merged: no second sitting was found for 2020. 9JP carries a single 2020 objective set plus the 6-question theory set above; no other 2020 objective page exists on 9JP (its known second-set case is the 2025 set, probably GCE - already recorded in the bank 2025 note)."
+  ],
+  "solutionsRewritten": [
+   "waec-irs-2020-020",
+   "waec-irs-2020-046"
+  ]
+ },
+ "questions": [
+  {
+   "correct": "C",
+   "id": "waec-irs-2020-001",
+   "number": 1,
+   "options": {
+    "A": "2 muds",
+    "B": "3 muds",
+    "C": "4 muds",
+    "D": "5 muds"
+   },
+   "solution": "According to the Prophet (peace be upon him), \"charity of fitr is compulsory on every Muslim, male or female, free or enslaved, young or old, muds (measures) of wheat or its equivalent or one Sa' from food crops\" — this equals 4 muds.",
+   "stem": "Sadaqatul-Fitr given in respect of a person is"
+  },
+  {
+   "correct": "D",
+   "id": "waec-irs-2020-002",
+   "number": 2,
+   "options": {
+    "A": "uphold justice and security in the state",
+    "B": "organize the Muslim troops for the caliph",
+    "C": "work on fair distribution of zakat",
+    "D": "appoint a successor to the Caliph"
+   },
+   "solution": "Sahaba committee (the Shura) were selected to make appointment of leaders in Islam, specifically to appoint a successor to the Caliph.",
+   "stem": "The Shura appointed by Caliph 'Umar was given the mandate to"
+  },
+  {
+   "correct": "D",
+   "id": "waec-irs-2020-003",
+   "number": 3,
+   "options": {
+    "A": "has curative powers",
+    "B": "is a source of history",
+    "C": "is a Book of guidance",
+    "D": "is rich in proverbs"
+   },
+   "solution": "Being rich in proverbs is not a major importance of the Qur'an; the Qur'an's importance includes its curative powers, being a source of history, and being a book of guidance.",
+   "stem": "Which of the following excludes the importance of the Qur'an? It"
+  },
+  {
+   "correct": "B",
+   "id": "waec-irs-2020-004",
+   "number": 4,
+   "options": {
+    "A": "collector",
+    "B": "narrator",
+    "C": "writer",
+    "D": "compiler"
+   },
+   "solution": "A transmitter in the science of Hadith ('ilm al-rijal, literally \"science of men\") is also known as the narrator.",
+   "stem": "A transmitter in the science of Hadith is also the"
+  },
+  {
+   "correct": "A",
+   "id": "waec-irs-2020-005",
+   "number": 5,
+   "options": {
+    "A": "2 worshippers",
+    "B": "4 worshippers",
+    "C": "12 worshippers",
+    "D": "20 worshippers"
+   },
+   "solution": "The observance of a congregational prayer starts with a minimum of 2 worshippers (a quorum is the minimum number of people required for the congregational prayer).",
+   "stem": "The observance of a congregational prayer starts with a minimum of"
+  },
+  {
+   "correct": "C",
+   "id": "waec-irs-2020-006",
+   "number": 6,
+   "options": {
+    "A": "Ja'far b. Abi Talib",
+    "B": "'Uthman b. Affan",
+    "C": "'A'ishah bint Abu-Bakr",
+    "D": "Ruqayyah bint Muhammad"
+   },
+   "solution": "'Aishah bint Abu Bakr did not migrate to Abyssinia because, through the stress of the journey, she was a baby at that time.",
+   "stem": "Who among the following was not an emigrant to Abyssinia?"
+  },
+  {
+   "correct": "D",
+   "id": "waec-irs-2020-007",
+   "number": 7,
+   "options": {
+    "A": "he was very brilliant",
+    "B": "it was revealed at once",
+    "C": "his teacher, Jibril was involved",
+    "D": "it was revealed in piecemeal"
+   },
+   "solution": "The Qur'an was revealed in piecemeal because it allowed easy memorization as well as recording.",
+   "stem": "The Qur'an was well preserved by Prophet Muhammad (S.A.W) because"
+  },
+  {
+   "correct": "A",
+   "id": "waec-irs-2020-008",
+   "number": 8,
+   "options": {
+    "A": "innovation",
+    "B": "arrogance",
+    "C": "backbiting",
+    "D": "insubordination"
+   },
+   "solution": "Hadith 5 proves that Islam has been perfected and needs no innovation. Innovation is referred to as Bidiah in Islam.",
+   "stem": "The central theme of Hadith 5 of an-Nawawi is condemnation of"
+  },
+  {
+   "correct": "C",
+   "id": "waec-irs-2020-009",
+   "number": 9,
+   "options": {
+    "A": "were created from light",
+    "B": "are true believers",
+    "C": "were not given the power of free-will",
+    "D": "are supposed to be His messengers"
+   },
+   "solution": "Allah did not give angels the power of free will as He gave mankind.",
+   "stem": "The angels never disobey Allah because they"
+  },
+  {
+   "correct": "C",
+   "id": "waec-irs-2020-010",
+   "number": 10,
+   "options": {
+    "A": "migration to Abyssinia",
+    "B": "beginning of the revelation",
+    "C": "birth of the Prophet",
+    "D": "persecution of early Muslims"
+   },
+   "solution": "The Year of the Elephant was associated with the year the prophet was born, i.e. 570AD.",
+   "stem": "The Year of Elephant is remembered in connection with the"
+  },
+  {
+   "correct": "B",
+   "id": "waec-irs-2020-011",
+   "number": 11,
+   "options": {
+    "A": "take it in large quantity",
+    "B": "consume it all",
+    "C": "pray when they are drunk",
+    "D": "entertain visitors with it"
+   },
+   "solution": "Q5v90 to 91 is the final injunction on intoxicants: Muslims should not consume it at all.",
+   "stem": "The final injunction on intoxicants is that Muslims should not"
+  },
+  {
+   "correct": "D",
+   "id": "waec-irs-2020-012",
+   "number": 12,
+   "options": {
+    "A": "worship",
+    "B": "leadership",
+    "C": "innovation",
+    "D": "migration"
+   },
+   "solution": "Migration should be done for the worship of Allah and his messenger alone, as stated in Hadith 1 of an-Nawawi.",
+   "stem": "The content of Hadith 1 of an-Nawawi includes"
+  },
+  {
+   "correct": "C",
+   "id": "waec-irs-2020-013",
+   "number": 13,
+   "options": {
+    "A": "first of the Messengers",
+    "B": "best of the Messengers",
+    "C": "seal of the Prophets",
+    "D": "most popular messenger"
+   },
+   "solution": "Q33 v40 states that Prophet Muhammad (S.A.W) is the last Prophet, i.e. seal of the Prophets.",
+   "stem": "Khatamun-Nabiyyin in reference to the Prophet (S.A.W) means that he is the"
+  },
+  {
+   "correct": "C",
+   "id": "waec-irs-2020-014",
+   "number": 14,
+   "options": {
+    "A": "'Ali b. Abi Talib",
+    "B": "'Amr b. al-'As",
+    "C": "Abu-Bakr b. Abi Quhafah",
+    "D": "'Uthman b. 'Affan"
+   },
+   "solution": "Abubakr followed the Prophet to the cave where they hid for 3 days during the Hijrah.",
+   "stem": "The companion of the prophet (S.A.W) during the Hijrah in 622 C.E was"
+  },
+  {
+   "correct": "B",
+   "id": "waec-irs-2020-015",
+   "number": 15,
+   "options": {
+    "A": "in all matters and under any circumstances",
+    "B": "except if they want him to associate partnership with God",
+    "C": "only if they are practicing Muslims",
+    "D": "unless they fail to take proper care of him"
+   },
+   "solution": "Q31 v15: A Muslim should obey their parents except if they want him to associate partnership with God — this was one of the pieces of advice of Luqman to his son.",
+   "stem": "A Muslim is expected to obey his parents"
+  },
+  {
+   "correct": "B",
+   "id": "waec-irs-2020-016",
+   "number": 16,
+   "options": {
+    "A": "Isnad",
+    "B": "Matn",
+    "C": "Jami",
+    "D": "Rawi"
+   },
+   "solution": "Matn is the text of the hadith.",
+   "stem": "An important component of Hadith that conveys message is called"
+  },
+  {
+   "correct": "D",
+   "id": "waec-irs-2020-017",
+   "number": 17,
+   "options": {
+    "A": "Almighty",
+    "B": "Sacred",
+    "C": "Wise",
+    "D": "patient"
+   },
+   "solution": "As-Sabur is one of the names/attributes of Allah in which man is also encouraged to emulate (i.e. patience).",
+   "stem": "As-Sabur as an attribute of Allah implies that He is"
+  },
+  {
+   "correct": "A",
+   "id": "waec-irs-2020-018",
+   "number": 18,
+   "options": {
+    "A": "decentralize the civil war",
+    "B": "expand the frontiers of Islam",
+    "C": "move the capital of Islam to Kufah",
+    "D": "decentralize the activities of the Caliph"
+   },
+   "solution": "The arbitration at Adruh aimed to put an end to civil war between Muawiya and Ali.",
+   "stem": "The main aim of arbitration at Adruh was to"
+  },
+  {
+   "correct": "A",
+   "flag": "KEY_DISPUTED: 9japastquestions keys A ('taunted the prophet with them worshipping idols with them'), but option A is garbled and both A and C describe the same event - the Quraysh compromise proposal that the Prophet worship their gods for a year and they worship Allah for a year (al-Baghawi, Ibn Kathir, Tafheem: 'You worship our gods for one year, and we shall worship your God for one year'). Option C ('asked him to worship idols') is the clean factual description of that proposal, so the set as printed has two defensible answers and the official WAEC key is unconfirmed. Do not serve until the official key is confirmed.",
+   "id": "waec-irs-2020-019",
+   "number": 19,
+   "options": {
+    "A": "taunted the prophet with them worshipping idols with them",
+    "B": "boycotted him and his family",
+    "C": "asked him to worship idols",
+    "D": "decentralize Islam"
+   },
+   "solution": "Q109 was revealed when the disbelievers wanted the prophet to compromise (taunting him to worship idols with them).",
+   "stem": "Suratul-kafirun was revealed to the prophet (S.A.W) when the Makkans"
+  },
+  {
+   "correct": "C",
+   "id": "waec-irs-2020-020",
+   "number": 20,
+   "options": {
+    "A": "13",
+    "B": "8",
+    "C": "9",
+    "D": "1"
+   },
+   "solution": "The hadith about excessive questioning destroying earlier nations is Hadith 9 of an-Nawawi (Abu Hurayrah): 'What I have forbidden for you, avoid... for verily, it was only the excessive questioning and their disagreeing with their Prophets that destroyed [the nations] who were before you.' Hadith 8 is the 'I have been ordered to fight' hadith (Ibn 'Umar).",
+   "stem": "The Hadith of an-Nawawi that discourages unnecessary questioning is number"
+  },
+  {
+   "correct": "A",
+   "flag": "OPTION_SET_CORRUPTED: option D as printed ('Wise. D. patient') is a leaked fragment of Q17's options, not a real option - the true fourth option is unrecoverable from any free source. The standard sujud recitation is 'Subhana Rabbiyal-A'la' (confirmed by bank 2021 Q10 and standard fiqh references), which appears in NONE of the options as printed; if the lost D held it, the key would be D, not 9JP's A. Do not serve until the official paper's option set is confirmed.",
+   "id": "waec-irs-2020-021",
+   "number": 21,
+   "options": {
+    "A": "Subhanal-Lah wabihamdihi",
+    "B": "Subhanar-Rabbiyal 'Azim",
+    "C": "Sami'al-Lahu liman hamidah",
+    "D": "Wise. D. patient"
+   },
+   "solution": "Subhanal-Lah wabihamdihi is one of the sayings during prostration in prayers.",
+   "stem": "Which of the following is recited by Muslim devotees at the Sujud posture?"
+  },
+  {
+   "correct": "D",
+   "id": "waec-irs-2020-022",
+   "number": 22,
+   "options": {
+    "A": "building of large empires",
+    "B": "Islamic system of adjudication",
+    "C": "Islamic system of administration",
+    "D": "slavery and slave trade"
+   },
+   "solution": "Islam frowns at any act of slavery and slave trade; it did not introduce slavery to West Africa.",
+   "stem": "Islam introduced the following to West Africa except"
+  },
+  {
+   "correct": "A",
+   "id": "waec-irs-2020-023",
+   "number": 23,
+   "options": {
+    "A": "An-Nas",
+    "B": "Al-Kafirun",
+    "C": "Al-Ikhlas",
+    "D": "At-Takathur"
+   },
+   "solution": "The 2 surahs for protection (Al-Falaq and An-Nas) are the Ma'udhatayn.",
+   "stem": "Which of the following Suwar is part of the Ma'udhatayn?"
+  },
+  {
+   "correct": "C",
+   "id": "waec-irs-2020-024",
+   "number": 24,
+   "options": {
+    "A": "At-tirmidhi",
+    "B": "Bukhari",
+    "C": "Malik",
+    "D": "Abu-Daud"
+   },
+   "solution": "Malik is among the schools of thought and he wrote Muwatta Imam Malik; he is not among the authors of Sihahus-Sitta (the six authentic hadith collections).",
+   "stem": "The following are authors of Sihahus-Sitta except"
+  },
+  {
+   "correct": "B",
+   "id": "waec-irs-2020-025",
+   "number": 25,
+   "options": {
+    "A": "Astaghfirullah",
+    "B": "Bismillah",
+    "C": "Subhanallah",
+    "D": "Alhamdulillah"
+   },
+   "solution": "The Prophet (S.A.W) advised the Muslim to start by saying Bismillah.",
+   "stem": "A Muslim should begin an act by saying"
+  },
+  {
+   "correct": "C",
+   "id": "waec-irs-2020-026",
+   "number": 26,
+   "options": {
+    "A": "Ihya 'Ulum-Din",
+    "B": "Fasl al-Makal",
+    "C": "Ihya as-Sunnah wa Ikhmad al-Bid'ah",
+    "D": "Kitab al-Kashf"
+   },
+   "solution": "Ihya as-Sunnah wa ikhmad al-Bid'ah is the most popular and important of all Shaykh Uthman b. Fodio's books.",
+   "stem": "The famous book written by Shaykh Uthman b. Fodio is"
+  },
+  {
+   "correct": "B",
+   "id": "waec-irs-2020-027",
+   "number": 27,
+   "options": {
+    "A": "19",
+    "B": "29",
+    "C": "39",
+    "D": "49"
+   },
+   "solution": "29 is the total number of Quranic chapters which start with alphabets.",
+   "stem": "The total number of Qur'anic chapters which begin with alphabets is"
+  },
+  {
+   "correct": "C",
+   "id": "waec-irs-2020-028",
+   "number": 28,
+   "options": {
+    "A": "the unity of Allah",
+    "B": "avoidance of doubt",
+    "C": "condemnation of innovation",
+    "D": "love for one's brother"
+   },
+   "solution": "The main theme of Hadith 5 is the condemnation of innovation.",
+   "stem": "The main theme of Hadith 5 of an-Nawawi is"
+  },
+  {
+   "correct": "B",
+   "id": "waec-irs-2020-029",
+   "number": 29,
+   "options": {
+    "A": "Glorious",
+    "B": "Beneficent",
+    "C": "Merciful",
+    "D": "compeller"
+   },
+   "solution": "This is the first attribute of Allah, meaning Beneficent (An-Rahman).",
+   "stem": "Ar-Rahman as an attribute of Allah means the"
+  },
+  {
+   "correct": "C",
+   "id": "waec-irs-2020-030",
+   "number": 30,
+   "options": {
+    "A": "was from the family of Hashim",
+    "B": "came from Midian for the rebuilding of the Ka'bah",
+    "C": "was kind and reliable",
+    "D": "was of good relationship with his peers"
+   },
+   "solution": "Al-Amin means \"the trustworthy\"; he was so nicknamed because he was kind and reliable.",
+   "stem": "Prophet Muhammad (S.A.W) was nicknamed al-'Amin because he"
+  },
+  {
+   "correct": "C",
+   "id": "waec-irs-2020-031",
+   "number": 31,
+   "options": {
+    "A": "consist of brief sentences",
+    "B": "are poetic in nature",
+    "C": "deal with criminal laws",
+    "D": "promise paradise for believers"
+   },
+   "solution": "All other options apart from dealing with criminal laws are the characteristics of Makkan Suwar; a characteristic of Madinah Suwar is that they deal with criminal laws.",
+   "stem": "Which of the following is a characteristic of the Madinah Suwar? They"
+  },
+  {
+   "correct": "A",
+   "id": "waec-irs-2020-032",
+   "number": 32,
+   "options": {
+    "A": "good utterance or absolute silence",
+    "B": "constancy in prayers",
+    "C": "paying the poor due",
+    "D": "minding one's business"
+   },
+   "solution": "Other options are not relevant to Hadith 15 of an-Nawawi; the lesson is good utterance or absolute silence.",
+   "stem": "One of the lessons derived from Hadith 15 of an-Nawawi is"
+  },
+  {
+   "correct": "D",
+   "id": "waec-irs-2020-033",
+   "number": 33,
+   "options": {
+    "A": "Iman",
+    "B": "Salat",
+    "C": "Sawm",
+    "D": "Hajj"
+   },
+   "solution": "Hajj is the fifth pillar of Islam which requires major financial capability.",
+   "stem": "Which of the following pillars of Islam requires financial capability?"
+  },
+  {
+   "correct": "D",
+   "id": "waec-irs-2020-034",
+   "number": 34,
+   "options": {
+    "A": "Abu-Bakr to Khadijah",
+    "B": "Khadijah to Waraqah",
+    "C": "Waraqah to Muhammad (S.A.W)",
+    "D": "Muhammad (S.A.W) to Abubakr"
+   },
+   "solution": "The statement prophet Muhammad (S.A.W) said to Abubakr in Cave Thawr was \"Do not be afraid, Allah is with us.\"",
+   "stem": "The statement: \"Do not be afraid, Allah is with us\" was made by"
+  },
+  {
+   "correct": "D",
+   "id": "waec-irs-2020-035",
+   "number": 35,
+   "options": {
+    "A": "Al-Ikhlas",
+    "B": "Al-Falaq",
+    "C": "An-nas",
+    "D": "An-Nasr"
+   },
+   "solution": "Suratul Nasr is not a Makkan surah because it was revealed after the Hijrah.",
+   "stem": "Which of the following is not a Makkan Surah?"
+  },
+  {
+   "correct": "A",
+   "id": "waec-irs-2020-036",
+   "number": 36,
+   "options": {
+    "A": "Khadijah",
+    "B": "Ibn 'Umar",
+    "C": "'A'ishah",
+    "D": "Abu Hurayrah"
+   },
+   "solution": "Khadijah did not transmit or narrate any hadith.",
+   "stem": "The following are transmitter of Hadith except"
+  },
+  {
+   "correct": "D",
+   "id": "waec-irs-2020-037",
+   "number": 37,
+   "options": {
+    "A": "Eating",
+    "B": "Drinking",
+    "C": "Talking",
+    "D": "Urination"
+   },
+   "solution": "Urination defiles ablution and makes it null.",
+   "stem": "Which of the following spoils ablution?"
+  },
+  {
+   "correct": "C",
+   "id": "waec-irs-2020-038",
+   "number": 38,
+   "options": {
+    "A": "Adam (A.S)",
+    "B": "Ibrahim (A.S)",
+    "C": "Nuh (A.S)",
+    "D": "Musa (A.S)"
+   },
+   "solution": "Nuh (A.S) was the prophet that lived for 950 years according to Q29:14.",
+   "stem": "The Prophet of Allah who lived for 950 years was"
+  },
+  {
+   "correct": "C",
+   "id": "waec-irs-2020-039",
+   "number": 39,
+   "options": {
+    "A": "'Malikin-Nas",
+    "B": "'Min Sharri waswasil Khannas",
+    "C": "'Wamin sharri ghasiqin idha waqaba",
+    "D": "'Wamin sharri hasidin idha hasada"
+   },
+   "solution": "The verse \"wa min sharri ghasiq idha wagaba\" succeeds \"min sharri ma khalaqinnu\".",
+   "stem": "'Min Sharri ma Khalaq' in Qur'an 113 is followed by"
+  },
+  {
+   "correct": "B",
+   "id": "waec-irs-2020-040",
+   "number": 40,
+   "options": {
+    "A": "gives one good image in the public",
+    "B": "wipes out the former deeds",
+    "C": "attracts certain benefit",
+    "D": "portray one as a good Muslim"
+   },
+   "solution": "Hadith 18 of an-Nawawi's collection clearly states that we should follow up an evil deed with a good one, so as to wipe out the tormented deed.",
+   "stem": "Following up an evil deed with a good deed according to Hadith 18 of an-Nawawi"
+  },
+  {
+   "correct": "A",
+   "id": "waec-irs-2020-041",
+   "number": 41,
+   "options": {
+    "A": "Sadaqah",
+    "B": "Zakat",
+    "C": "Hajj",
+    "D": "Salat"
+   },
+   "solution": "Sadaqah is a voluntary act of a Muslim which implies Alions giving, not one of the compulsory pillars of Islam.",
+   "stem": "Which of the following is not a pillar of Islam?"
+  },
+  {
+   "correct": "C",
+   "id": "waec-irs-2020-042",
+   "number": 42,
+   "options": {
+    "A": "gain political authority",
+    "B": "empower the Fulani",
+    "C": "purify the practice of Islam",
+    "D": "acquire material wealth"
+   },
+   "solution": "The Jihad of Uthman dan Fodio was to purify Islam and make sure Islam was practiced properly and purely.",
+   "stem": "The Jihad of 'Uthman b. Fodio was purposely to"
+  },
+  {
+   "correct": "D",
+   "id": "waec-irs-2020-043",
+   "number": 43,
+   "options": {
+    "A": "salat",
+    "B": "Tawaf",
+    "C": "Tilawah",
+    "D": "Sawm"
+   },
+   "solution": "It is not mandatory to perform wudu before fasting (Sawm).",
+   "stem": "Al-Wudu can be performed before the following except"
+  },
+  {
+   "correct": "B",
+   "id": "waec-irs-2020-044",
+   "number": 44,
+   "options": {
+    "A": "an-Nasr",
+    "B": "ad-Duha",
+    "C": "al-Kafirun",
+    "D": "al-Qadr"
+   },
+   "solution": "Quran chapter 93 (ad-Duha) was revealed to establish that Allah did not forsake the Prophet (S.A.W).",
+   "stem": "A reminder to the Prophet of Allah's continuous support is in Surah"
+  },
+  {
+   "correct": "C",
+   "id": "waec-irs-2020-045",
+   "number": 45,
+   "options": {
+    "A": "Khadijah",
+    "B": "Umm Salmah",
+    "C": "'A'ishah",
+    "D": "Hafsah"
+   },
+   "solution": "A'ishah is referred to as the mother of the faithful, i.e. Ummul-Muminiina.",
+   "stem": "\"The Mother of Faithful\" in Hadith 5 of an-Nawawi refers to"
+  },
+  {
+   "correct": "B",
+   "id": "waec-irs-2020-046",
+   "number": 46,
+   "options": {
+    "A": "one of the four sacred months",
+    "B": "associated with the beginning of revelation",
+    "C": "the month in which the Prophet (S.A.W) performed Hijrah",
+    "D": "the month of Isra' wal mi'raj of the prophet (S.A.W)"
+   },
+   "solution": "The Qur'an was first revealed in the month of Ramadan (Q.2:185: 'The month of Ramadan in which was revealed the Qur'an'; Laylat al-Qadr, Q.97:1), so Ramadan is associated with the beginning of revelation.",
+   "stem": "The month of Ramadan is very significant because it is"
+  },
+  {
+   "correct": "A",
+   "id": "waec-irs-2020-047",
+   "number": 47,
+   "options": {
+    "A": "there is no discrimination in Islam",
+    "B": "islam gives preferential treatment to the black",
+    "C": "Africa had early contact with Islam",
+    "D": "Bilal was partially an Arab man"
+   },
+   "solution": "Islam does not support discrimination and embraces people from all walks of life.",
+   "stem": "The position of Bilal as the first Mu'adhdhin in Islam shows that"
+  },
+  {
+   "correct": "A",
+   "id": "waec-irs-2020-048",
+   "number": 48,
+   "options": {
+    "A": "al-Ikhlas",
+    "B": "an-Nas",
+    "C": "al-Falaq",
+    "D": "al-Kafirun"
+   },
+   "solution": "Quran 112 (Suratul Ikhlas) mainly emphasized the Oneness of Allah.",
+   "stem": "The unit of Allah is emphasized in Surah"
+  },
+  {
+   "correct": "B",
+   "id": "waec-irs-2020-049",
+   "number": 49,
+   "options": {
+    "A": "unity",
+    "B": "peace",
+    "C": "contentment",
+    "D": "commitment"
+   },
+   "solution": "Hadith 16 of an-Nawawi's collection states that man must not be angry and must make peace.",
+   "stem": "La Taghdab in Hadith 16 of an-Nawawi is an admonition at ensuring"
+  },
+  {
+   "correct": "A",
+   "id": "waec-irs-2020-050",
+   "number": 50,
+   "options": {
+    "A": "Stagnant water",
+    "B": "pipe-borne water",
+    "C": "River water",
+    "D": "spring water"
+   },
+   "solution": "The use of pure and clean water is mandatory in performing ablution; stagnant water is not suitable for ablution.",
+   "stem": "Which of the following forms of water is not suitable for ablution?"
+  }
+ ],
+ "source": "9japastquestions.com/questions/waec/islamic-religious-studies-irs/2020-objective (objective Q1-Q50) - collected free with no account, verified and fixed 2026-12-11",
+ "subject": "Islamic Religious Studies",
+ "subjectSlug": "islamic-religious-studies",
+ "totalQuestions": 50,
+ "type": "objective",
+ "year": 2020
+}

@@ -1,0 +1,702 @@
+{
+ "collected": "2026-12-11",
+ "collectedBy": "9japastquestions.com (no account, free)",
+ "collectedSoFar": 50,
+ "diet": "single-paper-per-year (one paper per year; May/June and GCE not split)",
+ "note": "Adopted from the 9japastquestions.com WAEC IRS 2019 Objective paper (50 objective questions, 4 options each, with keys and explanations). No second full source exists for 2019: there is no Myschool cross-check copy (INDEX.md lists 2019 among the missing IRS years), DanTops Academy's 2019 IRS page holds only the 6-question THEORY set (no objective paper), qandahelp's 2019 page is 404 (its year index lists 2022-2025 only), Skolra's 2019 page is 404 (its IRS year pages cover 2016/2018/2021/2024 only) and ExamPadi's 2019 page is 404. Every question was therefore verified against subject knowledge (Qur'an/Hadith references where the question turns on them) instead of a second lineage, and the set was checked stem-for-stem against the bank's adopted 2020, 2021, 2023, 2024 and 2025 papers (1/50 exact shared with 2020 - the Sihahus-Sitta question, the same question with the same answer text Malik in both years, keyed D here and C there because the option orders differ - ordinary WAEC repetition of a single question, not a re-listing; 0/50 with each of 2021, 2023, 2024 and 2025). Near-matches (Jaccard >= 0.6) are same-topic different questions (e.g. Q34 Sihahus-Sitta vs bank 2020 Q24, Q43 Hadith 15 theme vs bank 2020 Q32, Q47 al-Huda vs bank 2021 Q46 and bank 2023 Q34, Q50 Qur'an recording materials vs bank 2021 Q23). The 2025 flagged Q38 stem (first king of Mali to accept Islam) does not recur in this 2019 set - no Mali question appears; the 2021 flagged Q29 stem (lessons of Hadith 5 except) does not recur either - no Hadith 5 question appears at all. Key fixes (2, both proved): Q47 C->B (al-Huda means guidance; 'separates the truth from falsehood' is al-Furqan, Q.25:1) and Q48 D->C (Hadith 18 covers good human relations - 'behave well towards the people'; slaughtering with kindness is Hadith 17). Solution fixes: Q2 'Sidiq'->'Sidq', Q8 standardization under 'Uthman not 'Umar, Q13 'consensus/concession'->'consensus', Q22 9,200 counts repetitions (~4,000 without), Q40 Khadijah died 619 CE before the Hijra, Q50 paper not among the materials used in Arabia at the time. No question is flagged: all 50 keys are unambiguous on the subject facts, so all 50 are usable. Q18 and Q37 both key Sahih (most authentic tradition / excellent or sound traditions) with different stems, so both are kept; Q23 and Q49 both concern Hudaybiyyah with different questions, so both are kept. No diagram questions in this paper; no figures to download.",
+ "optionsObserved": 4,
+ "paper": "WAEC Islamic Religious Studies 2019 Objective",
+ "purpose": "bank",
+ "qualityFlags": {
+  "diagramsNotDownloaded": [],
+  "diagramsSaved": [],
+  "duplicates": [],
+  "excludedNonObjective": "9japastquestions lists 6 theory questions for 2019 after the objective paper; the theory section was not collected (objective paper only): Q1 (a) mention the Khulafa'ur Rashidun (b) write the biography of the first of them; Q2 examine the position of Islam on fortune-telling; Q3 (a) write Suratun-Nas (Q.114) in Arabic or transliteration (b) translate it (c) comment on its lessons; Q4 (a) define Takbiratul 'Ihram (b) explain its significance in Salat; Q5 (a) write Hadith 13 of an-Nawawi in Arabic or transliteration (b) translate it (c) comment on it; Q6 highlight six conditions of women in pre-Islamic Arabia. NOTE: DanTops Academy's 2019 IRS page lists a DIFFERENT 6-question theory set (Q1 Nikah prohibited categories; Q2 factors that promoted the study of Hadith after the Prophet's death; Q3 Prophet Muhammad and the Jews in Madinah; Q4 development of Tafsir to the era of the Tabi'un; Q5 translate and comment on 'Alam yajidka yatiman fa awa...' (Q.93:6-7); Q6 how Shirk negates Tawhid) - the two sources disagree on the 2019 theory paper, which may mean one of them carries a different sitting's theory set or a mislabelled year. The objective paper is unaffected (only 9JP carries it), but the discrepancy is recorded here rather than resolved.",
+  "fixed": [
+   "waec-irs-2019-002",
+   "waec-irs-2019-008",
+   "waec-irs-2019-013",
+   "waec-irs-2019-022",
+   "waec-irs-2019-040",
+   "waec-irs-2019-047",
+   "waec-irs-2019-048",
+   "waec-irs-2019-050"
+  ],
+  "flagged": [],
+  "notes": [
+   "No second full source exists for 2019 (see note): the paper was adopted from 9japastquestions alone, with every question verified against subject knowledge. Re-listing check: 1/50 exact stems shared with the bank's adopted 2020 paper (the Sihahus-Sitta question, same answer text Malik, different option sets and different key letters - single-question repetition, not a re-listing); 0/50 with each of bank 2021, 2023, 2024 and 2025. Near-matches (Jaccard >= 0.6) are same-topic different questions (Q34 vs bank 2020 Q24; Q43 vs bank 2020 Q32; Q47 vs bank 2021 Q46 and bank 2023 Q34; Q50 vs bank 2021 Q23).",
+   "Q47 key fix C->B proved by the meanings of the Qur'an's names: al-Huda = guidance (Q.2:2; muslim.org, iqra.net, rabbaniyyun.com, qurancoaching.com, DanTops class notes all agree), al-Furqan = the Criterion that distinguishes truth from falsehood (Q.25:1). 9JP's key C confuses the two names.",
+   "Q48 key fix D->C proved by the text of an-Nawawi Hadith 18, quoted identically by seven independent references (archive.org 40 Hadith PDF, islamicfinder.org, islamhouse.com PDF, quranic-grammar.com, al-fatawa.com Ibn Uthaymeen commentary): 'Fear Allah wherever you are, and follow up a bad deed with a good deed, it will wipe it out, and behave well towards the people' - so good human relations (D) IS raised in Hadith 18. Slaughtering with kindness is Hadith 17, on ihsan. 9JP's solution quoted the 'behave well towards people' clause and then keyed D as the exception - self-contradictory.",
+   "Q22 (Sahih Muslim 9,200 from 300,000): the 9,200 figure is the widely cited textbook total counting repetitions across chains (quranspot.com, theislamshop.com, quranmualim.com, openmaktaba.com); scholarly counts without repetition are about 4,000 (sunnah.com) and about 7,275 with repetition (fliphtml5/Siyar). The question's option set (6,200 / 7,200 / 8,200 / 9,200) only admits 9,200, so the key D stands and the solution now records the counting basis.",
+   "Q8 solution corrected: standardization of the Qur'an took place under 'Uthman, not 'Umar - Hudhayfah b. al-Yamani reported regional recitation differences to 'Uthman, who had the Hafsa manuscript copied in the Qurayshi dialect (Sahih al-Bukhari 6:61:510; Wikipedia Hudhayfah ibn al-Yaman / Uthmanic codex). The key D (Hudhayfah) was already right.",
+   "Q27 kept unflagged with 9JP's key D: 'associating partners with Allah is unpardonable' (Q.4:48) is the judgement-day teaching the question asks for; option A ('Muslims will enjoy the intercession') is not universal - intercession is by Allah's permission, not guaranteed to all; option C (Angel 'Azra'il taking souls) is a teaching about the angel of death, not about the Hereafter as such.",
+   "Q31 kept unflagged with 9JP's key A: the question is oddly worded, but A ('both cover the whole range of fiqh') is the intended exception - the Sahihayn do not carry the whole range of fiqh ahadith (e.g. masa'il al-furu'); B, C and D are true of both collections (both are called as-Sahihan; both have chapters on rewards and punishments).",
+   "DanTops Academy's 2019 IRS page holds only the theory set (6 questions) - a different theory set from 9JP's (see excludedNonObjective). No objective paper on DanTops, qandahelp, Skolra or ExamPadi for 2019. Second-set trap, not merged: no second objective sitting was found for 2019 anywhere; 9JP carries a single 2019 objective set plus the theory set above.",
+   "No question is flagged in this paper: all 50 keys are unambiguous on the subject facts, so all 50 are usable (50/50)."
+  ],
+  "solutionsRewritten": [
+   "waec-irs-2019-008",
+   "waec-irs-2019-040",
+   "waec-irs-2019-047",
+   "waec-irs-2019-048"
+  ]
+ },
+ "questions": [
+  {
+   "correct": "C",
+   "id": "waec-irs-2019-001",
+   "number": 1,
+   "options": {
+    "A": "Sahih",
+    "B": "Hasan",
+    "C": "Qudsi",
+    "D": "Gharib"
+   },
+   "solution": "Hadith qudsi is hadith that Allah revealed to His Prophet without middlemen (intermediaries). It usually comes to the Prophet while he is asleep.",
+   "stem": "Any hadith whose message is directly from Allah is"
+  },
+  {
+   "correct": "D",
+   "id": "waec-irs-2019-002",
+   "number": 2,
+   "options": {
+    "A": "humility",
+    "B": "kindness",
+    "C": "generosity",
+    "D": "truthfulness"
+   },
+   "solution": "Sidq simply means truthfulness in Arabic etymology; Abu Bakr was given this title for his unwavering truthfulness, especially in affirming the Prophet's night journey (Isra and Mi'raj).",
+   "stem": "Abu-Bakr was nicknamed as-Sadiq because of his"
+  },
+  {
+   "correct": "A",
+   "id": "waec-irs-2019-003",
+   "number": 3,
+   "options": {
+    "A": "'Ayatul Kursiyy",
+    "B": "'Allamal 'insana ma lam ya'lam",
+    "C": "'Amanar – Rasul",
+    "D": "Lakum dinukum waliyad-Din"
+   },
+   "solution": "Ayatul Kursiyy is considered the greatest verse in the Holy Qur'an. It has been said that it describes the essence of Allah.",
+   "stem": "The verse which describes the essence of Allah is"
+  },
+  {
+   "correct": "D",
+   "id": "waec-irs-2019-004",
+   "number": 4,
+   "options": {
+    "A": "'Umar b. al-Khattab",
+    "B": "'Uthman b. 'Affan",
+    "C": "Mu'awiyyah b. Abi Sufyan",
+    "D": "'Umar b. 'Abdul-'Aziz"
+   },
+   "solution": "The first organized attempt to collect and compile the Hadith into written form was made during the reign of Caliph 'Umar b. 'Abdul-'Aziz, who was concerned that traditions might be lost as the generation of Companions passed away.",
+   "stem": "The first attempt for the collection of Hadith was made during the reign of"
+  },
+  {
+   "correct": "D",
+   "id": "waec-irs-2019-005",
+   "number": 5,
+   "options": {
+    "A": "Exalted",
+    "B": "Almighty",
+    "C": "Compeller",
+    "D": "Supreme"
+   },
+   "solution": "Al-Mutakabbir is one of Allah's names meaning 'the Supreme One' — just as Al-Quddus means 'the Holy'.",
+   "stem": "Al-Quddus is to the Holy as Al-Mutakabbir is to the"
+  },
+  {
+   "correct": "D",
+   "id": "waec-irs-2019-006",
+   "number": 6,
+   "options": {
+    "A": "Talaq",
+    "B": "Salat",
+    "C": "Jihad",
+    "D": "Zakat"
+   },
+   "solution": "Nisab is the minimum amount/volume of wealth a person must possess before Zakat becomes obligatory on it.",
+   "stem": "The Nisab is important because it is the basis of"
+  },
+  {
+   "correct": "D",
+   "id": "waec-irs-2019-007",
+   "number": 7,
+   "options": {
+    "A": "'Isa (A.S.)",
+    "B": "Ibrahim (A.S.)",
+    "C": "Nuh (A.S.)",
+    "D": "Muhammad (S.A.W.)"
+   },
+   "solution": "Miraj means 'ascending'. It refers to the night journey in which Prophet Muhammad (S.A.W.) ascended to the heavens.",
+   "stem": "The Miraj is associated with Prophet"
+  },
+  {
+   "correct": "D",
+   "id": "waec-irs-2019-008",
+   "number": 8,
+   "options": {
+    "A": "Abu Musa al-Ash'ari",
+    "B": "Mu'awiyyah b. Abi Sufyan",
+    "C": "'Umar b. al-Khattab",
+    "D": "Hudhayfah b. Yamani"
+   },
+   "solution": "The Qur'an was first compiled into a single volume under Abu Bakr. Standardization came under 'Uthman: Hudhayfah b. al-Yamani reported regional differences in recitation among troops in Armenia and Azerbaijan and urged 'Uthman to unify the text before the community differed over its Book; 'Uthman had the manuscript kept by Hafsa copied in the Qurayshi dialect and sent standard copies to the provinces (Sahih al-Bukhari 6:61:510).",
+   "stem": "Who among the following is associated with the standardization of the Qur'an?"
+  },
+  {
+   "correct": "B",
+   "id": "waec-irs-2019-009",
+   "number": 9,
+   "options": {
+    "A": "Ijtihad",
+    "B": "Istislah",
+    "C": "Jihad",
+    "D": "Urf"
+   },
+   "solution": "Istislah is the act of making something (otherwise prohibited or undetermined) acceptable due to public interest/necessity within the community.",
+   "stem": "A decision taken in the interest of the public becomes"
+  },
+  {
+   "correct": "D",
+   "id": "waec-irs-2019-010",
+   "number": 10,
+   "options": {
+    "A": "follow some of them in the service of Allah",
+    "B": "visit their tombs on annual pilgrimage",
+    "C": "withdraw from society and lead a solitary life",
+    "D": "emulate their examples in serving humanity"
+   },
+   "solution": "Believing in the Prophets signifies following their footsteps and using them as examples in one's own lifestyle of serving humanity.",
+   "stem": "Belief in the Prophets of Allah implies that one should"
+  },
+  {
+   "correct": "A",
+   "id": "waec-irs-2019-011",
+   "number": 11,
+   "options": {
+    "A": "admonition",
+    "B": "information",
+    "C": "education",
+    "D": "motivation"
+   },
+   "solution": "Awsini means 'admonish me' — i.e. advise me on what I should be doing.",
+   "stem": "Awsini in Hadith 16 of An-Nawawi, connotes"
+  },
+  {
+   "correct": "D",
+   "id": "waec-irs-2019-012",
+   "number": 12,
+   "options": {
+    "A": "book of law",
+    "B": "prayer book",
+    "C": "source of knowledge",
+    "D": "guide for muslims only"
+   },
+   "solution": "The Qur'an is a guide for all mankind, both Muslims and non-Muslims, not for Muslims only.",
+   "stem": "The Qur'an serves the following purposes except that it is a"
+  },
+  {
+   "correct": "B",
+   "id": "waec-irs-2019-013",
+   "number": 13,
+   "options": {
+    "A": "Qur'an",
+    "B": "Shari'ah",
+    "C": "Salat",
+    "D": "Zakat"
+   },
+   "solution": "Ijma means the consensus of Islamic scholars, and is usually applied within the Shari'ah, just as Isnad (chain of narrators) is a feature applied to Hadith.",
+   "stem": "Isnad is to Hadith as Ijma is to"
+  },
+  {
+   "correct": "A",
+   "id": "waec-irs-2019-014",
+   "number": 14,
+   "options": {
+    "A": "financial constraints",
+    "B": "Abu Lahab's attitude",
+    "C": "Quraysh opposition",
+    "D": "hostility to his mother"
+   },
+   "solution": "Muhammad (S.A.W.) was born without a father (his father had died before his birth). Nurses were typically reluctant to take on children without a father, as such infants usually lacked financial support/patronage.",
+   "stem": "There was difficulty in getting a wet-nurse for Muhammad (S.A.W.) due to"
+  },
+  {
+   "correct": "B",
+   "id": "waec-irs-2019-015",
+   "number": 15,
+   "options": {
+    "A": "distributed on Fridays",
+    "B": "a relief to poor Muslims",
+    "C": "a requirement for idul-Adha",
+    "D": "an aid to the wayfarer"
+   },
+   "solution": "Sadaqatul-Fitr is a gift distributed after the days of fasting (Ramadan) have been completed, to bring relief to the poor.",
+   "stem": "Sadaqatul-Fitr is special because it is"
+  },
+  {
+   "correct": "C",
+   "id": "waec-irs-2019-016",
+   "number": 16,
+   "options": {
+    "A": "Rukn",
+    "B": "Hajar",
+    "C": "Kiswah",
+    "D": "Ihram"
+   },
+   "solution": "Kiswah generally means 'pall cloth' and is the name given to the cloth used to cover the Ka'bah.",
+   "stem": "The cloth use in covering the Ka'bah is called"
+  },
+  {
+   "correct": "C",
+   "id": "waec-irs-2019-017",
+   "number": 17,
+   "options": {
+    "A": "3000 months",
+    "B": "2000 months",
+    "C": "1000 months",
+    "D": "500 months"
+   },
+   "solution": "Alfun means 1000 while shahrun means month. Thus, 'Alfi shahrin means 1000 months.",
+   "stem": "'Alfi shahrin in Suratul-Qadr (Q97:3) means"
+  },
+  {
+   "correct": "C",
+   "id": "waec-irs-2019-018",
+   "number": 18,
+   "options": {
+    "A": "Hasan",
+    "B": "Da'if",
+    "C": "Sahih",
+    "D": "Musnad"
+   },
+   "solution": "Sahih means authentic. It is used to describe the most authentic narration from the Prophet (S.A.W.).",
+   "stem": "The most authentic tradition of the Prophet (S.A.W.) is considered as"
+  },
+  {
+   "correct": "C",
+   "id": "waec-irs-2019-019",
+   "number": 19,
+   "options": {
+    "A": "migrants to Yathrib refreshed themselves there",
+    "B": "Muslims took refuge in its caves",
+    "C": "Prophet (S.A.W.) received two pledges there",
+    "D": "First Salat was performed there"
+   },
+   "solution": "'Aqabah is the name of the place where the Prophet received pledges of allegiance from representatives of Yathrib. This event occurred twice (the First and Second Pledges of 'Aqabah).",
+   "stem": "'Aqabah is an important historical place in Islam because the"
+  },
+  {
+   "correct": "D",
+   "id": "waec-irs-2019-020",
+   "number": 20,
+   "options": {
+    "A": "Iftar",
+    "B": "Fidyah",
+    "C": "Qada",
+    "D": "Suhur"
+   },
+   "solution": "The pre-dawn meal taken before the fast begins is referred to as Suhur.",
+   "stem": "The pre-dawn meal of a fasting Muslim in Ramadan is"
+  },
+  {
+   "correct": "C",
+   "id": "waec-irs-2019-021",
+   "number": 21,
+   "options": {
+    "A": "people will admire them",
+    "B": "responsible partners will come their way",
+    "C": "they will be respected outside",
+    "D": "they can display their adornment"
+   },
+   "solution": "Dressing modestly/responsibly commands respect. Islam admonishes women to dress in such a manner so as to command respect (be recognized and not molested).",
+   "stem": "Women are admonished to dress modestly by the Qur'an so that"
+  },
+  {
+   "correct": "D",
+   "id": "waec-irs-2019-022",
+   "number": 22,
+   "options": {
+    "A": "6,200",
+    "B": "7,200",
+    "C": "8,200",
+    "D": "9,200"
+   },
+   "solution": "Sahih Muslim is commonly cited as containing 9,200 narrations (counting repetitions across chains) selected from the 300,000 traditions Imam Muslim reviewed; the count without repetition is about 4,000.",
+   "stem": "Out of 300,000 traditions collected by Imam Muslim, he selected"
+  },
+  {
+   "correct": "D",
+   "id": "waec-irs-2019-023",
+   "number": 23,
+   "options": {
+    "A": "there should be no war for ten years",
+    "B": "Muhammad (S.A.W.) should not enter Makkah that year",
+    "C": "If anybody wanted to join Muhammad (S.A.W.), he should send him back",
+    "D": "Muhammad (S.A.W.) should not be recognized as leader"
+   },
+   "solution": "The Treaty of Hudaybiyyah stipulated: no war for ten years; the Muslims would not enter Makkah that year but could return the following year; no one should come armed except with sheathed weapons; and anyone wishing to join either the Muslims or the non-Muslims could do so, with those coming to Madinah to join the Muslims being returned. There was no clause that the Prophet should not be recognized as leader.",
+   "stem": "Which of the following was not part of the Treaty of Hudaybiyyah?"
+  },
+  {
+   "correct": "A",
+   "id": "waec-irs-2019-024",
+   "number": 24,
+   "options": {
+    "A": "marks the beginning of Hajj rites",
+    "B": "pilgrims visit the Jamarat and make a sacrifice",
+    "C": "the first Tawaf is performed at the Ka'bah",
+    "D": "pilgrims spend the night in supplication at Muzdalifah"
+   },
+   "solution": "The 8th of Dhul-Hijjah is the first day of the Hajj rites, called Yawmut-Tarwiyah because pilgrims traditionally shared out water among themselves in preparation for the journey ahead in performing the works of Hajj.",
+   "stem": "The 8th of Dhul-Hijjah is Yawmut-Tarwiyah because it"
+  },
+  {
+   "correct": "D",
+   "id": "waec-irs-2019-025",
+   "number": 25,
+   "options": {
+    "A": "Lowering of gaze",
+    "B": "Protection of dignity",
+    "C": "Covering of the bosom",
+    "D": "Staying indoors for worship"
+   },
+   "solution": "Qur'an 24:31 commands women to lower their gaze, protect their private parts, and cover their bosoms/adornment with their khimar. It does not direct women to stay indoors for worship.",
+   "stem": "Which of the following is not a directive to women in Q. 24:31?"
+  },
+  {
+   "correct": "C",
+   "id": "waec-irs-2019-026",
+   "number": 26,
+   "options": {
+    "A": "Jibril",
+    "B": "Mika'il",
+    "C": "Israfil",
+    "D": "'Atid"
+   },
+   "solution": "Angel Israfil is the angel charged with the responsibility of blowing the trumpet at resurrection.",
+   "stem": "The blowing of trumpet at resurrection is the duty of Angel"
+  },
+  {
+   "correct": "D",
+   "id": "waec-irs-2019-027",
+   "number": 27,
+   "options": {
+    "A": "Muslims will enjoy the intercession of Prophet Muhammad (S.A.W.)",
+    "B": "possession of wordly things should be ultimate goal in life",
+    "C": "Angel 'Azra'il is responsible for taking of souls",
+    "D": "associating partners with Allah is unpardonable"
+   },
+   "solution": "The Hereafter is the Day of Judgement, where whoever associates partners with Allah (shirk) will be punished — this sin being considered unpardonable if unrepented.",
+   "stem": "A major teaching of the belief in the Hereafter is that"
+  },
+  {
+   "correct": "D",
+   "id": "waec-irs-2019-028",
+   "number": 28,
+   "options": {
+    "A": "16",
+    "B": "18",
+    "C": "34",
+    "D": "41"
+   },
+   "solution": "In this hadith, the Prophet said: 'None of you has believed till he leaves his self-desires to follow what I have brought.'",
+   "stem": "Absolute obedience to the Prophet's teachings is stated in an-Nawawi's Hadith"
+  },
+  {
+   "correct": "C",
+   "id": "waec-irs-2019-029",
+   "number": 29,
+   "options": {
+    "A": "two children",
+    "B": "four children",
+    "C": "six children",
+    "D": "seven children"
+   },
+   "solution": "Khadijah, the first wife of the Prophet, bore him six (6) children, namely: Qasim, Abdullah, Fatimah, Ruqayyah, Ummu Kulthum and Zainab.",
+   "stem": "Muhammad's (S.A.W.) marriage with Khadijah was blessed with"
+  },
+  {
+   "correct": "B",
+   "id": "waec-irs-2019-030",
+   "number": 30,
+   "options": {
+    "A": "5",
+    "B": "6",
+    "C": "7",
+    "D": "41"
+   },
+   "solution": "Suratul-Kafirun (Q.109) contains six (6) verses.",
+   "stem": "The number of verses contained in Suratul-Kafirun (Q.109) is"
+  },
+  {
+   "correct": "A",
+   "id": "waec-irs-2019-031",
+   "number": 31,
+   "options": {
+    "A": "both cover the whole range of fiqh",
+    "B": "are the best for the tafsir of the Qur'an",
+    "C": "are referred to as Sahihayn",
+    "D": "have chapters on rewards and punishments"
+   },
+   "solution": "The Ahadith in Sahih Bukhari and Sahih Muslim do not cover the whole range of ahadith relevant to fiqh, such as those relating to masa'il al-furu' (branch issues of jurisprudence).",
+   "stem": "The Hadith collection of Muslim and Bukhari are similar in the following ways except that they"
+  },
+  {
+   "correct": "A",
+   "id": "waec-irs-2019-032",
+   "number": 32,
+   "options": {
+    "A": "'Umayyah",
+    "B": "Quraysh",
+    "C": "Sa'd",
+    "D": "Qaynuqah"
+   },
+   "solution": "'Uthman b. 'Affan was born to the family of Banu 'Umayyah.",
+   "stem": "'Uthman b. 'Affan was born to the family of Banu"
+  },
+  {
+   "correct": "C",
+   "id": "waec-irs-2019-033",
+   "number": 33,
+   "options": {
+    "A": "1: 1-7",
+    "B": "5: 90-91",
+    "C": "96: 1-5",
+    "D": "112: 1-4"
+   },
+   "solution": "The first five verses revealed to the Prophet are Qur'an 96:1-5 (Suratul-'Alaq).",
+   "stem": "The first revelation to the Prophet (S.A.W.) is Qur'an chapter"
+  },
+  {
+   "correct": "D",
+   "id": "waec-irs-2019-034",
+   "number": 34,
+   "options": {
+    "A": "Ibn Majah",
+    "B": "Abu Dawud",
+    "C": "at-Tirmidhi",
+    "D": "Malik b. Anas"
+   },
+   "solution": "Sihahus-Sitta (the six authentic hadith collections) comprises: Imam Bukhari, Imam Muslim, Sunan Abi Da'ud, Sunan Tirmidhi, Sunan an-Nasa'i, and Sunan Ibn Majah. Malik b. Anas (author of Al-Muwatta) is not one of the six.",
+   "stem": "The following are authors of Sihahus-Sitta except"
+  },
+  {
+   "correct": "C",
+   "id": "waec-irs-2019-035",
+   "number": 35,
+   "options": {
+    "A": "Six",
+    "B": "Seven",
+    "C": "Eight",
+    "D": "Nine"
+   },
+   "solution": "The word 'A'bud and its derivatives occur eight times in Suratul-Kafirun.",
+   "stem": "How many times does the word 'A'bud and its derivatives occur in Suratul-Kafirun?"
+  },
+  {
+   "correct": "C",
+   "id": "waec-irs-2019-036",
+   "number": 36,
+   "options": {
+    "A": "interested in the leadership of the Muslims",
+    "B": "totally disarmed by his Makkan associates",
+    "C": "surprised by the Prophet's magnanimity",
+    "D": "disappointed by his Makkan associates"
+   },
+   "solution": "Abu Sufyan accepted Islam after he saw the magnanimity (mercy and generosity) shown by the Prophet and his soldiers, particularly at the conquest of Makkah.",
+   "stem": "Abu Sufyan accepted Islam because he was"
+  },
+  {
+   "correct": "C",
+   "id": "waec-irs-2019-037",
+   "number": 37,
+   "options": {
+    "A": "Musanaf",
+    "B": "Hasan",
+    "C": "Sahih",
+    "D": "Da'if"
+   },
+   "solution": "Sahih means authentic. It is used to classify ahadith that are very sound/excellent.",
+   "stem": "Excellent or sound traditions are grouped under"
+  },
+  {
+   "correct": "A",
+   "id": "waec-irs-2019-038",
+   "number": 38,
+   "options": {
+    "A": "he entered the sacred Ka'bah",
+    "B": "'Umar embraced Islam",
+    "C": "he got to the city of Yathrib",
+    "D": "Islam spread beyond Arabia"
+   },
+   "solution": "When Allah granted the Prophet victory at Makkah, the Messenger entered the Ka'bah, reciting: 'Truth has come and falsehood has vanished; verily, falsehood will ever vanish.'",
+   "stem": "\"Truth has come and falsehood has vanished-----\" was uttered by the Prophet (S.A.W.) when"
+  },
+  {
+   "correct": "A",
+   "id": "waec-irs-2019-039",
+   "number": 39,
+   "options": {
+    "A": "iqra 'warabbukal Akram",
+    "B": "kalla inna insana layatgha",
+    "C": "Alladhi allam bilqalam",
+    "D": "Inna ila rabbikar-Ruj'a"
+   },
+   "solution": "The first three verses of Qur'an 96 are: 'Iqra bismirabbika lladhi khalaqa # khalaqal insana min 'alaq # iqra warabbukal Akram' — so verse 2 is followed by verse 3, 'iqra warabbukal Akram.'",
+   "stem": "Khalaqal 'insana min 'alaq (Q.96:2) is followed by"
+  },
+  {
+   "correct": "D",
+   "id": "waec-irs-2019-040",
+   "number": 40,
+   "options": {
+    "A": "Abu Hurayrah",
+    "B": "'Aishah bint Abi-Bakr",
+    "C": "Abu Sa'id b. Malik",
+    "D": "Khadijah bint Khuwaylid"
+   },
+   "solution": "Khadijah died in 619 CE, before the Hijra, and narrated no hadith. Abu Hurayrah, 'A'ishah and Abu Sa'id al-Khudri (Sa'd b. Malik) are all well-known Companions who narrated hadith from the Prophet.",
+   "stem": "Who among the following is not a narrator of Hadith?"
+  },
+  {
+   "correct": "B",
+   "id": "waec-irs-2019-041",
+   "number": 41,
+   "options": {
+    "A": "there were no schools in Arabia then",
+    "B": "they were not familiar with the true way of worship",
+    "C": "there had never been a Prophet among the Arabs before",
+    "D": "the Arabs were not exposed to other cultures"
+   },
+   "solution": "Jahiliyyah means 'the period of ignorance (of the unknown)'. What was 'unknown' to the pre-Islamic Arabs was the true way of worship.",
+   "stem": "The pre-Islamic Arabs are referred to as Jahiliyyah people because"
+  },
+  {
+   "correct": "D",
+   "id": "waec-irs-2019-042",
+   "number": 42,
+   "options": {
+    "A": "Nisab",
+    "B": "Sadaqah",
+    "C": "Jizyah",
+    "D": "Zakat"
+   },
+   "solution": "Wealth that has been owned for a period of one complete (lunar) year is subject to Zakat, provided it meets or exceeds the Nisab threshold.",
+   "stem": "Wealth accumulated over a period of one year attracts"
+  },
+  {
+   "correct": "C",
+   "id": "waec-irs-2019-043",
+   "number": 43,
+   "options": {
+    "A": "avoidance of intrusion",
+    "B": "strive in the cause of Allah",
+    "C": "love for one's neighbor",
+    "D": "dignity of labour"
+   },
+   "solution": "Hadith fifteen (15) of an-Nawawi states that '...whoever believes in Allah and the Day of Judgement should honour his neighbour...'",
+   "stem": "One of the themes of Hadith 15 of an-Nawawi is"
+  },
+  {
+   "correct": "D",
+   "id": "waec-irs-2019-044",
+   "number": 44,
+   "options": {
+    "A": "Qiyas",
+    "B": "Ijma",
+    "C": "Tajwid",
+    "D": "Tafsir"
+   },
+   "solution": "Tafsir is the discipline/book concerned with explaining the meaning of verses of the Holy Qur'an.",
+   "stem": "Explanation of Qur'anic verses are given through"
+  },
+  {
+   "correct": "A",
+   "id": "waec-irs-2019-045",
+   "number": 45,
+   "options": {
+    "A": "the Makkans wanted to kill him",
+    "B": "he wanted to go and lead the people of Yathrib",
+    "C": "Makkah was no longer suitable for his political ambition",
+    "D": "His friend, Abu-Bakr advised him to do so"
+   },
+   "solution": "Allah commanded His Prophet to migrate to Yathrib when the Makkans plotted to kill him.",
+   "stem": "Prophet Muhammad (S.A.W.) had to migrate to Yathrib because"
+  },
+  {
+   "correct": "B",
+   "id": "waec-irs-2019-046",
+   "number": 46,
+   "options": {
+    "A": "Muhammad b. Yazid",
+    "B": "Muhammad b. 'Isa",
+    "C": "Muhammad b. 'Isma'il",
+    "D": "Ahmad b. Shu'ayb"
+   },
+   "solution": "Imam Tirmidhi's full name is Abu 'Isa Muhammad b. 'Isa.",
+   "stem": "The full name of Imam Tirmidhi is"
+  },
+  {
+   "correct": "B",
+   "id": "waec-irs-2019-047",
+   "number": 47,
+   "options": {
+    "A": "was revealed to Muhammad (S.A.W.)",
+    "B": "serves as a guide to humankind",
+    "C": "separates the truth from falsehood",
+    "D": "exists in a book form"
+   },
+   "solution": "Huda means guidance. The Qur'an is called al-Huda because it guides humankind to the right path (Q.2:2, 'a guidance for those mindful of Allah'). 'Separates the truth from falsehood' is the meaning of al-Furqan (Q.25:1), a different name of the Qur'an.",
+   "stem": "The Qur'an is referred to as al-Huda because it"
+  },
+  {
+   "correct": "C",
+   "id": "waec-irs-2019-048",
+   "number": 48,
+   "options": {
+    "A": "consciousness of deeds",
+    "B": "fear of God everywhere",
+    "C": "slaughtering with kindness",
+    "D": "good human relations"
+   },
+   "solution": "Hadith 18 of an-Nawawi says: 'Fear Allah wherever you are, and follow up a bad deed with a good deed, it will wipe it out, and behave well towards the people.' So fear of God everywhere (B), consciousness of deeds (A) and good human relations (D, 'behave well towards the people') are all raised in it. Slaughtering with kindness belongs to Hadith 17, on ihsan ('when you slaughter, slaughter well'), so it is the one issue NOT raised in Hadith 18.",
+   "stem": "The following are issues raised in Hadith 18 of an-Nawawi except"
+  },
+  {
+   "correct": "B",
+   "id": "waec-irs-2019-049",
+   "number": 49,
+   "options": {
+    "A": "enabled the Prophet to make converts",
+    "B": "resulted into conquest of Makkah",
+    "C": "led to the expulsion of the jews of Banu Nadir",
+    "D": "nullified the first and second treaties of 'Aqabah"
+   },
+   "solution": "The Treaty of Hudaybiyyah enabled a period of peace during which the Prophet was able to enter Makkah later, and the eventual breaking of the treaty's terms by the Makkans led directly to the conquest of Makkah.",
+   "stem": "The Treaty of Hudaybiyyah is important because it"
+  },
+  {
+   "correct": "D",
+   "id": "waec-irs-2019-050",
+   "number": 50,
+   "options": {
+    "A": "animal skin",
+    "B": "leaves",
+    "C": "bark of trees",
+    "D": "papers"
+   },
+   "solution": "In the Prophet's lifetime the Qur'an was recorded on animal skins, leaves, the bark of trees, bones and stones; paper was not among the materials used in Arabia at the time.",
+   "stem": "The Qur'an was recorded on the following except"
+  }
+ ],
+ "source": "9japastquestions.com/questions/waec/islamic-religious-studies-irs/2019-objective (objective Q1-Q50) - collected free with no account, verified and fixed 2026-12-11",
+ "subject": "Islamic Religious Studies",
+ "subjectSlug": "islamic-religious-studies",
+ "totalQuestions": 50,
+ "type": "objective",
+ "year": 2019
+}
