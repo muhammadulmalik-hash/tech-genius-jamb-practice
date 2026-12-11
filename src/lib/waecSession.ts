@@ -607,6 +607,7 @@ function reportReplacedWaecPin(
   sessionKey: string,
   row: { expiresAt: unknown },
   now: Date,
+  staleQuestionIds = 0,
 ): void {
   Sentry.captureMessage(
     "WaecSession pin row was expired or invalid and has been replaced",
@@ -616,9 +617,26 @@ function reportReplacedWaecPin(
         sessionKey,
         expired:
           row.expiresAt instanceof Date && row.expiresAt.getTime() <= now.getTime(),
+        staleQuestionIds,
       },
     },
   );
+}
+
+/**
+ * The pinned ids that are no longer usable questions of the
+ * current paper. A pin can be well-formed and unexpired yet
+ * point at questions a corrected paper no longer holds, and
+ * every stem fetch for such a pin 404s at the found-check.
+ * Pure: the caller passes the paper's current usable ids —
+ * the same list it would pin for a new test.
+ */
+export function waecPinStaleQuestionIds(
+  pin: WaecPin,
+  currentQuestionIds: string[],
+): string[] {
+  const current = new Set(currentQuestionIds);
+  return pin.questionIds.filter((id) => !current.has(id));
 }
 
 /**
@@ -689,8 +707,11 @@ export async function getOrCreateWaecSession(
   // instead, exactly as the JAMB pin does (see
   // getOrCreateExamPin): the viewed indices and saved answers
   // reset with the pin — it is a new test.
-  const replaceRow = async (row: { expiresAt: unknown }): Promise<WaecPin> => {
-    reportReplacedWaecPin(sessionKey, row, now);
+  const replaceRow = async (
+    row: { expiresAt: unknown },
+    staleQuestionIds = 0,
+  ): Promise<WaecPin> => {
+    reportReplacedWaecPin(sessionKey, row, now, staleQuestionIds);
     const updated = await withDbRetry(() =>
       db.waecSession.update({
         where: { userId_sessionKey: { userId, sessionKey } },
@@ -699,11 +720,35 @@ export async function getOrCreateWaecSession(
     );
     return waecPinFromRow(updated, now) ?? pin;
   };
+  // A stored pin is only reused when every id it holds is
+  // still a usable question of the current paper: a
+  // well-formed, unexpired pin pointing at questions the
+  // paper no longer holds 404s every stem fetch, so it is
+  // replaced exactly like an expired or invalid row.
+  const reusablePin = (row: { expiresAt: unknown }): WaecPin | null => {
+    const existing = waecPinFromRow(
+      row as Parameters<typeof waecPinFromRow>[0],
+      now,
+    );
+    if (!existing) return null;
+    return waecPinStaleQuestionIds(existing, questionIds).length === 0
+      ? existing
+      : null;
+  };
+  const staleCount = (row: { expiresAt: unknown }): number => {
+    const existing = waecPinFromRow(
+      row as Parameters<typeof waecPinFromRow>[0],
+      now,
+    );
+    return existing
+      ? waecPinStaleQuestionIds(existing, questionIds).length
+      : 0;
+  };
   const row = await readWaecSessionRow(userId, sessionKey);
   if (row) {
-    const existing = waecPinFromRow(row, now);
+    const existing = reusablePin(row);
     if (existing) return existing;
-    return replaceRow(row);
+    return replaceRow(row, staleCount(row));
   }
   try {
     await db.waecSession.create({ data });
@@ -716,8 +761,8 @@ export async function getOrCreateWaecSession(
     if ((err as { code?: string })?.code === "P2002") {
       const raced = await readWaecSessionRow(userId, sessionKey);
       if (!raced) return pin;
-      const existing = waecPinFromRow(raced, now);
-      return existing ?? replaceRow(raced);
+      const existing = reusablePin(raced);
+      return existing ?? replaceRow(raced, staleCount(raced));
     }
     throw err;
   }

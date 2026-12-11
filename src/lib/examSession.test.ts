@@ -13,6 +13,7 @@ import {
   parseViewedIndices,
   pinFromExam,
   pinFromRow,
+  pinStaleQuestionIds,
   pinToShell,
   recordQuestionView,
   EXAM_SESSION_TTL_MS,
@@ -227,6 +228,7 @@ describe("getOrCreateExamPin — the pin, not a re-assembly", () => {
     expect(mocks.captureMessage.mock.calls[0][1].extra).toEqual({
       sessionKey: "k",
       expired: true,
+      staleQuestionIds: 0,
     });
     // And the question fetch now finds the pin.
     mocks.findUnique.mockResolvedValue(rowFromPin(expected));
@@ -249,6 +251,48 @@ describe("getOrCreateExamPin — the pin, not a re-assembly", () => {
     expect(pin).toEqual(expected);
     expect(mocks.captureMessage).toHaveBeenCalledTimes(1);
     expect(mocks.captureMessage.mock.calls[0][1].extra.expired).toBe(false);
+  });
+
+  it("replaces a well-formed pin whose ids no longer exist in the bank", async () => {
+    // The stuck Mock Q1 bug: the pin is unexpired and valid,
+    // but the bank was rebuilt after it was written, so its
+    // ids are gone and every stem fetch 404s at the
+    // found-check. It must be replaced like an expired row.
+    const stored = pinFromExam("user-1", "k", makeExam(), 1, NOW);
+    mocks.findUnique.mockResolvedValue(rowFromPin(stored));
+    const expected = pinFromExam("user-1", "k", makeExam(), 1, NOW);
+    mocks.update.mockResolvedValue(rowFromPin(expected));
+    const validQuestionIds = {
+      english: new Set(["eng-1", "eng-2"]),
+      physics: new Set(["phy-999"]),
+    };
+    expect(pinStaleQuestionIds(stored, validQuestionIds)).toEqual(["phy-1"]);
+    const pin = await getOrCreateExamPin("user-1", "k", makeExam(), 1, NOW, false, {
+      validQuestionIds,
+    });
+    expect(mocks.create).not.toHaveBeenCalled();
+    expect(mocks.update).toHaveBeenCalledTimes(1);
+    expect(pin).toEqual(expected);
+    expect(mocks.captureMessage).toHaveBeenCalledTimes(1);
+    expect(mocks.captureMessage.mock.calls[0][1].extra).toEqual({
+      sessionKey: "k",
+      expired: false,
+      staleQuestionIds: 1,
+    });
+  });
+
+  it("reuses a stored pin when every id still exists in the bank", async () => {
+    const stored = pinFromExam("user-1", "k", makeExam(), 1, NOW);
+    mocks.findUnique.mockResolvedValue(rowFromPin(stored));
+    const pin = await getOrCreateExamPin("user-1", "k", makeExam(), 1, NOW, false, {
+      validQuestionIds: {
+        english: new Set(["eng-1", "eng-2", "eng-3"]),
+        physics: new Set(["phy-1"]),
+      },
+    });
+    expect(mocks.create).not.toHaveBeenCalled();
+    expect(mocks.update).not.toHaveBeenCalled();
+    expect(pin).toEqual(stored);
   });
 
   it("two visits racing to pin the same test both get the one row that lands first", async () => {

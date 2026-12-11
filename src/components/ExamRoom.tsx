@@ -31,6 +31,7 @@ import {
 import { formatNaira } from "@/lib/pricing";
 import { directionFor } from "@/lib/rtl";
 import { setExamActive } from "@/lib/examLock";
+import * as Sentry from "@sentry/nextjs";
 import LabBackground from "@/components/LabBackground";
 import QuestionImage from "@/components/QuestionImage";
 
@@ -118,6 +119,50 @@ type Stage = "ready" | "taking" | "paywall";
  * refusal (a 4xx — never worth retrying) from a server
  * failure (a 5xx — worth another try on a slow connection).
  */
+/**
+ * sessionStorage flag prefix for the one guarded reload after
+ * a 404 stem fetch, per test (see reloadOnceForMissingPin).
+ */
+const QUESTION_404_RELOAD_PREFIX = "tg-question-404-reload:";
+
+/**
+ * Report a question that could not load, with the HTTP status
+ * when the server answered one. The error card alone left
+ * this undiagnosable — a handled 404 never reached Sentry,
+ * so a stuck account looked exactly like a bad connection.
+ */
+function reportQuestionLoadError(status: number | null, sessionKey: string): void {
+  Sentry.captureMessage("ExamRoom question failed to load", {
+    level: "warning",
+    extra: { status, sessionKey },
+  });
+}
+
+/**
+ * Reload the page once after a 404 stem fetch. A 404 means
+ * the pinned exam the room holds is not the pin the server
+ * can serve — an expired or stale row, or a page loaded
+ * before a deployment healed it — and "Try again" can never
+ * fix that, because it only refetches the stem. A reload
+ * re-runs the page load, which re-pins or replaces the row,
+ * and refresh resumes the sitting (answers and timer kept).
+ * The sessionStorage flag is per test, so a pin that still
+ * 404s after the reload shows the error card instead of
+ * looping; a successful load clears the flag, so a later,
+ * separate 404 earns its own single reload.
+ */
+function reloadOnceForMissingPin(sessionKey: string): boolean {
+  try {
+    const key = `${QUESTION_404_RELOAD_PREFIX}${sessionKey}`;
+    if (sessionStorage.getItem(key)) return false;
+    sessionStorage.setItem(key, "1");
+  } catch {
+    return false;
+  }
+  window.location.reload();
+  return true;
+}
+
 class QuestionFetchError extends Error {
   readonly status: number;
 
@@ -1535,6 +1580,15 @@ export default function ExamRoom({
     )
       .then((run) => {
         mergeRun(run);
+        // Stems are loading again: a later 404 is a new
+        // incident and earns its own single guarded reload.
+        try {
+          sessionStorage.removeItem(
+            `${QUESTION_404_RELOAD_PREFIX}${sessionKey}`,
+          );
+        } catch {
+          // sessionStorage unavailable — the flag simply stays.
+        }
         if (cancelled) return;
         if (run.refused.has(index)) setViewPaywalledFor(index);
       })
@@ -1560,6 +1614,14 @@ export default function ExamRoom({
           error instanceof QuestionFetchError && error.status < 500;
         if (refusal || cancelled) {
           if (!cancelled) {
+            const status =
+              error instanceof QuestionFetchError ? error.status : null;
+            // A 404 is a pin the server cannot serve: one
+            // guarded reload re-pins on page load and resumes
+            // the sitting. Only a 404 after that reload (or
+            // any other refusal) shows the error card.
+            if (status === 404 && reloadOnceForMissingPin(sessionKey)) return;
+            reportQuestionLoadError(status, sessionKey);
             setLoadError("Could not load this question. Check your connection and try again.");
           }
           return;
@@ -1576,8 +1638,14 @@ export default function ExamRoom({
           }
           recordedRef.current.add(index);
           mergeRun({ stems: new Map([[index, question]]), refused: new Set() });
-        } catch {
+        } catch (fallbackError) {
           if (!cancelled) {
+            const status =
+              fallbackError instanceof QuestionFetchError
+                ? fallbackError.status
+                : null;
+            if (status === 404 && reloadOnceForMissingPin(sessionKey)) return;
+            reportQuestionLoadError(status, sessionKey);
             setLoadError("Could not load this question. Check your connection and try again.");
           }
         }

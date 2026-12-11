@@ -249,7 +249,7 @@ describe("getOrCreateWaecSession", () => {
       "waec:mathematics:2024",
       "mathematics",
       2024,
-      ["x", "y"],
+      [...makePin().questionIds].reverse(),
       true,
       33,
       NOW,
@@ -323,12 +323,41 @@ describe("getOrCreateWaecSession", () => {
     expect(mocks.captureMessage.mock.calls[0][1].extra).toEqual({
       sessionKey: "waec:mathematics:2024",
       expired: true,
+      staleQuestionIds: 0,
     });
     // And the question fetch now finds the pin.
     mocks.findUnique.mockResolvedValue(rowFromPin(makePin()));
     expect(
       await getWaecPinnedQuestion("user-1", "waec:mathematics:2024", 0, NOW),
     ).toMatchObject({ id: "waec-mat-2024-001" });
+  });
+
+  it("replaces a well-formed pin whose ids are no longer in the paper", async () => {
+    const stale = makePin({
+      questionIds: ["waec-mat-2024-001", "waec-mat-2024-gone"],
+    });
+    mocks.findUnique.mockResolvedValue(rowFromPin(stale));
+    mocks.update.mockResolvedValue(rowFromPin(makePin()));
+    const pin = await getOrCreateWaecSession(
+      "user-1",
+      "waec:mathematics:2024",
+      "mathematics",
+      2024,
+      makePin().questionIds,
+      false,
+      33,
+      NOW,
+      false,
+    );
+    expect(mocks.create).not.toHaveBeenCalled();
+    expect(mocks.update).toHaveBeenCalledTimes(1);
+    expect(pin).toEqual(makePin());
+    expect(mocks.captureMessage).toHaveBeenCalledTimes(1);
+    expect(mocks.captureMessage.mock.calls[0][1].extra).toEqual({
+      sessionKey: "waec:mathematics:2024",
+      expired: false,
+      staleQuestionIds: 1,
+    });
   });
 
   it("reads back the stored pin when another visit pinned first (unique-key race)", async () => {
@@ -341,7 +370,7 @@ describe("getOrCreateWaecSession", () => {
       "waec:mathematics:2024",
       "mathematics",
       2024,
-      ["x", "y"],
+      [...makePin().questionIds].reverse(),
       false,
       33,
       NOW,

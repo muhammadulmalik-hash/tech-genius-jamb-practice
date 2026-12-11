@@ -155,7 +155,17 @@ export default async function MockPage({
   // runs (see GET /api/exam-questions). The answer key never
   // leaves the server, exactly as before.
   const shell = pinToShell(
-    await getOrCreateExamPin(user.id, sessionKey, exam, batch, undefined, subscribed),
+    await getOrCreateExamPin(user.id, sessionKey, exam, batch, undefined, subscribed, {
+      // The current bank ids, so a stored pin pointing at
+      // questions the bank no longer holds is replaced instead
+      // of 404ing every stem fetch (see getOrCreateExamPin).
+      validQuestionIds: Object.fromEntries(
+        Object.entries(banks).map(([slug, questions]) => [
+          slug,
+          new Set(questions.map((q) => q.id)),
+        ]),
+      ),
+    }),
   );
 
   return (
