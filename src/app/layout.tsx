@@ -2,8 +2,8 @@ import type { Metadata, Viewport } from "next";
 import type { ReactNode } from "react";
 import Script from "next/script";
 import AttributionCapture from "@/components/AttributionCapture";
+import FooterNav from "@/components/FooterNav";
 import JsonLd from "@/components/JsonLd";
-import LockedLink from "@/components/LockedLink";
 import ServiceWorkerRegister from "@/components/ServiceWorkerRegister";
 import SiteHeader from "@/components/SiteHeader";
 import { HOME_SEO, SITE_URL, organizationJsonLd, webSiteJsonLd } from "@/lib/seo";
@@ -66,20 +66,7 @@ export default async function RootLayout({ children }: { children: ReactNode }) 
                 <p className="mt-1 text-sm italic text-slate-500">Technology. Innovation. Excellence.</p>
                 <p className="mt-2 text-sm font-medium text-slate-600">{/* Contact */}techgenius872@gmail.com</p>
               </div>
-              <nav className="flex flex-wrap items-center justify-center gap-x-6 gap-y-2 text-sm font-semibold text-slate-600" aria-label="Footer navigation">
-                <LockedLink href="/mock" className="transition-colors hover:text-tg-blue-deep">
-                  Mock exam
-                </LockedLink>
-                <LockedLink href="/practice" className="transition-colors hover:text-tg-blue-deep">
-                  Practise by subject
-                </LockedLink>
-                <LockedLink href="/" className="transition-colors hover:text-tg-blue-deep">
-                  Home
-                </LockedLink>
-                <LockedLink href="/privacy" className="transition-colors hover:text-tg-blue-deep">
-                  Privacy
-                </LockedLink>
-              </nav>
+              <FooterNav />
             </div>
           </div>
         </footer>

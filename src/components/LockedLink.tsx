@@ -5,16 +5,16 @@ import Link from "next/link";
 import { isExamActive, subscribeExamActive } from "@/lib/examLock";
 
 /**
- * A link that goes dead while an exam is on.
+ * A link that disappears while an exam is on.
  *
  * While a student is taking a mock exam or a practice session, the
  * exam room sets the exam-active flag (see examLock), and this link
- * renders as plain text instead of a link — same lock as the site
- * header in SiteHeader, so a student mid-exam cannot tap away
- * through the footer, to another subject, or to change their
- * course. As soon as the exam ends, the flag clears and the link
- * comes back. At the paywall the header is unlocked on purpose (the
- * student has to leave to subscribe), and this link unlocks too.
+ * renders nothing at all — same hiding as the site header in
+ * SiteHeader, so a student mid-exam cannot tap away through the
+ * footer, to another subject, or to change their course. As soon as
+ * the exam ends, the flag clears and the link comes back. The
+ * paywall card's own Subscribe link is a plain Link, not this one,
+ * so leaving to subscribe still works while the exam is on.
  */
 export default function LockedLink({
   href,
@@ -33,7 +33,7 @@ export default function LockedLink({
   useEffect(() => subscribeExamActive(setLocked), []);
 
   if (locked) {
-    return <span aria-disabled="true">{children}</span>;
+    return null;
   }
   return (
     <Link href={href} className={className}>

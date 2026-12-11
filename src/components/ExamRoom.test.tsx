@@ -5,7 +5,7 @@ import { createRoot, type Root } from "react-dom/client";
 import ExamRoom from "./ExamRoom";
 import type { ExamShell } from "@/lib/examDelivery";
 import type { ClientQuestion } from "@/lib/jamb";
-import { setExamActive } from "@/lib/examLock";
+import { EXAM_ACTIVE_ATTRIBUTE, setExamActive } from "@/lib/examLock";
 
 // React 19's act() needs this flag in a test environment.
 (globalThis as { IS_REACT_ACT_ENVIRONMENT?: boolean }).IS_REACT_ACT_ENVIRONMENT = true;
@@ -481,5 +481,38 @@ describe("ExamRoom leave auto-submit", () => {
     await click(navButton(2));
     expect(container.textContent).toContain("You have viewed your 10 free questions");
     expect(container.textContent).not.toContain(LEAVE_QUESTIONS[1].question);
+  });
+
+  it("marks the exam active while taking, so the header and footer hide", async () => {
+    await renderLeaveRoom();
+    // Before starting, no test is on: the flag is clear.
+    expect(document.documentElement.hasAttribute(EXAM_ACTIVE_ATTRIBUTE)).toBe(false);
+    await click(buttonWith("Start practice"));
+    expect(document.documentElement.getAttribute(EXAM_ACTIVE_ATTRIBUTE)).toBe("practice");
+  });
+
+  it("keeps the exam active at the paywall, so the links stay gone until submission", async () => {
+    await renderLeaveRoom();
+    await click(buttonWith("Start practice"));
+    // Answer 10 questions: the 10th brings up the subscribe prompt.
+    for (let i = 0; i < 10; i += 1) {
+      const radio = container.querySelector(
+        'input[type="radio"]',
+      ) as HTMLInputElement;
+      await click(radio);
+      if (i < 9) await click(buttonWith("Next"));
+    }
+    expect(container.textContent).toContain("You have used your 10 free answers");
+    expect(document.documentElement.getAttribute(EXAM_ACTIVE_ATTRIBUTE)).toBe("practice");
+  });
+
+  it("clears the exam flag when the room unmounts, so navigation comes back", async () => {
+    await renderLeaveRoom();
+    await click(buttonWith("Start practice"));
+    expect(document.documentElement.getAttribute(EXAM_ACTIVE_ATTRIBUTE)).toBe("practice");
+    await act(async () => {
+      root.unmount();
+    });
+    expect(document.documentElement.hasAttribute(EXAM_ACTIVE_ATTRIBUTE)).toBe(false);
   });
 });

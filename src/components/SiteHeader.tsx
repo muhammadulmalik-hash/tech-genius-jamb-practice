@@ -8,16 +8,15 @@ import { getExamKind, isExamActive, subscribeExamActive, subscribeExamKind, type
 
 const linkClass =
   "rounded-full px-3.5 py-2 text-sm font-semibold text-tg-blue-deep transition-colors hover:bg-tg-mist";
-const disabledClass = "rounded-full px-3.5 py-2 text-sm font-semibold text-slate-400";
 
 /**
  * Site header. While a student is taking a test — a mock exam or a
  * practice session — the exam room sets the exam-active flag (see
- * examLock), and this header locks its navigation: the logo and the
- * page links become plain text, and a note naming the test in
- * progress is shown instead. The student cannot open another page
- * mid-test. As soon as the test ends, the flag clears and the links
- * come back.
+ * examLock), and this header hides its navigation entirely: the
+ * page links are not rendered at all, so a student mid-test cannot
+ * tap away from it. The logo stays as plain text (not a link) and a
+ * note naming the test in progress is shown instead. As soon as the
+ * test ends, the flag clears and the links come back.
  */
 export default function SiteHeader({ signedIn }: { signedIn: boolean }) {
   // Read the flag on first render, so the header starts locked when
@@ -66,39 +65,29 @@ export default function SiteHeader({ signedIn }: { signedIn: boolean }) {
             {brand}
           </Link>
         )}
-        <nav className="flex flex-wrap items-center gap-1 text-sm font-medium" aria-label="Site navigation">
-          {locked ? (
-            <>
-              <span className={disabledClass} aria-disabled="true">
-                Mock exam
-              </span>
-              <span className={disabledClass} aria-disabled="true">
-                Practise by subject
-              </span>
-              <span className="rounded-full bg-amber-50 px-3.5 py-2 text-xs font-bold text-amber-900 ring-1 ring-amber-200">
-                {kind === "practice" ? "Practice in progress" : "Mock exam in progress"}
-              </span>
-            </>
-          ) : (
-            <>
-              <Link href="/mock" className={linkClass}>
-                Mock exam
+        {locked ? (
+          <span className="rounded-full bg-amber-50 px-3.5 py-2 text-xs font-bold text-amber-900 ring-1 ring-amber-200">
+            {kind === "practice" ? "Practice in progress" : "Mock exam in progress"}
+          </span>
+        ) : (
+          <nav className="flex flex-wrap items-center gap-1 text-sm font-medium" aria-label="Site navigation">
+            <Link href="/mock" className={linkClass}>
+              Mock exam
+            </Link>
+            <Link href="/practice" className={linkClass}>
+              Practise by subject
+            </Link>
+            {signedIn ? (
+              <Link href="/account" className="btn btn-primary btn-sm ml-1">
+                My account
               </Link>
-              <Link href="/practice" className={linkClass}>
-                Practise by subject
+            ) : (
+              <Link href="/signin" className="btn btn-primary btn-sm ml-1">
+                Sign in
               </Link>
-              {signedIn ? (
-                <Link href="/account" className="btn btn-primary btn-sm ml-1">
-                  My account
-                </Link>
-              ) : (
-                <Link href="/signin" className="btn btn-primary btn-sm ml-1">
-                  Sign in
-                </Link>
-              )}
-            </>
-          )}
-        </nav>
+            )}
+          </nav>
+        )}
       </div>
     </header>
   );

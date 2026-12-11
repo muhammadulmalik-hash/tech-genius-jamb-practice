@@ -484,15 +484,20 @@ export default function ExamRoom({
     });
   }, [answers, order, current, stage, booted, sessionKey, shell, restoredExam, finishedSections, activeSection]);
 
-  // While the session is going, the site header locks its
-  // navigation (logo and page links become plain text). The flag
-  // clears when the session ends or this page unmounts, so
-  // navigation always comes back. At the paywall the header is
-  // UNLOCKED — the student has to leave for the subscribe page.
-  // The flag carries which kind of test it is, so the header names
-  // the right one ("Mock exam in progress" vs "Practice in progress").
+  // While the session is going, the site header and footer
+  // navigation is gone entirely (see examLock): the student
+  // cannot tap away from the test. The flag stays set through
+  // the paywall too — the links stay gone until the test is
+  // submitted, and the student leaves to subscribe through the
+  // paywall card's own Subscribe link. The flag clears when the
+  // session ends or this page unmounts, so navigation always
+  // comes back. The flag carries which kind of test it is, so
+  // the header names the right one ("Mock exam in progress" vs
+  // "Practice in progress").
   useEffect(() => {
-    setExamActive(stage === "taking" ? (examMetaRef.current?.mode ?? null) : null);
+    setExamActive(
+      stage === "taking" || stage === "paywall" ? (examMetaRef.current?.mode ?? null) : null,
+    );
     return () => setExamActive(null);
   }, [stage]);
 
