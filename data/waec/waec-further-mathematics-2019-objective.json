@@ -1,0 +1,661 @@
+{
+ "paper": "WAEC Further Mathematics 2019 Objective",
+ "subject": "Further Mathematics",
+ "subjectSlug": "further-mathematics",
+ "year": 2019,
+ "type": "objective",
+ "diet": "single-paper-per-year (one paper per year; May/June and GCE not split)",
+ "source": "https://myschool.ng/classroom/further-mathematics?exam_type=waec&exam_year=2019 (Myschool Q56560-Q59699, cross-check copy) + https://www.qandahelp.com/waec-ssce-internal/further-maths/2019 (all 40 questions, options with is_correct flags and worked FAQ solutions) + https://www.schoolngr.com/classroom/waec/further-mathematics (same lineage as Myschool: identical typos, counts as one vote with it) — collected free with no account, verified question by question and fixed 2026-12-11. NOTE: 9japastquestions.com has NO Further Mathematics 2019 page (its subject listing, checked 2026-12-11, runs 2022-objective, 2022-theory, 2023-objective, 2024-objective, 2025-objective, 2025-theory); DanTops Academy has no Further Mathematics 2019 page found (checked 2026-12-11 via search; its WAEC listings show no Further Mathematics past-question paper).",
+ "collected": "2026-12-11",
+ "collectedBy": "Myschool cross-check copy + qandahelp.com + SchoolNGR (no account, free)",
+ "totalQuestions": 40,
+ "collectedSoFar": 40,
+ "optionsObserved": 4,
+ "purpose": "bank",
+ "note": "Adopted into the WAEC bank 2026-12-11 after question-by-question verification against qandahelp (40 questions), the Myschool cross-check copy (40) and SchoolNGR (same lineage as Myschool), with every answer recomputed by hand. No over-count and no shortfall: qandahelp carries exactly 40 and 38 of its stems match Myschool stem-for-stem in the same order; the two exceptions are Q2/Q3, which the two sources carry in opposite order (simultaneous equations vs tan 75°) with identical content and keys — Myschool's order is kept and the swap is recorded on Q2/Q3. Myschool's key was WRONG on Q3 (tan 75°: D marked; correct B), Q18 (tangent: D marked; correct A), Q21 (distance: B marked; correct A), Q22 (acceleration: C marked; correct D), Q23 (constant term: B marked; correct C), Q35 (area: C marked; correct D), Q36 (numbers > 200: B marked; correct C) and Q38 (independent events: D marked; correct B); in each case qandahelp marks the recomputed letter. Myschool's Q21/Q22 duplicate-stem defect is resolved: Q21 is the distance-in-4-seconds question (24 m, key A) and Q22 the acceleration-in-the-3rd-second question (9 ms⁻², key D), both with the shared velocity preamble from qandahelp's intro. qandahelp's Q30 record is CORRUPTED (∫₀⁰, option C '0') and was not used; Myschool's ∫₀⁹ √x dx = 18 (key C) is adopted. FLAGGED: Q14 only — the first point is (-2, -5) per Myschool/SchoolNGR (key C, √65) but (2, -5) per qandahelp (key D, √73); both versions are internally consistent and no third source settles the sign, so Q14 is EXCLUDED from the served set (39 usable). Diagrams: 1 — Q24 (inequality graph), downloaded from qandahelp as figures/waec-2019-fma-obj-24.png (878x878 PNG, verified as a real image and read visually: line through (-3, 0) and (0, 3/2), hatching below the line); Myschool carries the same graph as a skewed phone photo. FOUR OPTIONS: every source carries four options (A-D) and no fifth option appears anywhere; the 2022 booklet states 'Each question is followed by four options lettered A to D' and no 2019 booklet scan was available, so the 4-option format is recorded from the unanimous source evidence, not from a booklet.",
+ "questions": [
+  {
+   "id": "waec-fma-2019-001",
+   "number": 1,
+   "stem": "Solve: 8^(x - 2) = 4^(3x).",
+   "options": {
+    "A": "-2",
+    "B": "-1",
+    "C": "1",
+    "D": "2"
+   },
+   "correct": "A",
+   "solution": "2^(3x−6) = 2^(6x), so 3x − 6 = 6x and x = −2.",
+   "note": "FIXED 2026-12-11: stem cleaned to qandahelp's '8^(x - 2) = 4^(3x)'; Myschool prints '8ˣ ⁻ ² = 4³ˣ' with stray spaces."
+  },
+  {
+   "id": "waec-fma-2019-002",
+   "number": 2,
+   "stem": "Solve: p/2 + k/3 = 5 and 2p − k = 6 simultaneously.",
+   "options": {
+    "A": "p = -6, k = -6",
+    "B": "p = -6, k = 6",
+    "C": "p = 6, k = 6",
+    "D": "p = 6, k = -6"
+   },
+   "correct": "C",
+   "solution": "Multiply the first equation by 6: 3p + 2k = 30. From the second, k = 2p − 6; substituting gives 7p = 42, so p = 6 and k = 6.",
+   "note": "FIXED 2026-12-11: stem '2p = k = 6' (Myschool, repeated by SchoolNGR) is a garble of '2p − k = 6' (qandahelp, whose worked solution gives (p, k) = (6, 6)). ORDER: Myschool/SchoolNGR put this question at Q2 and tan 75° at Q3; qandahelp has them swapped (tan 75° at Q2, this at Q3). Myschool's order is kept; the two questions agree in content and key across sources."
+  },
+  {
+   "id": "waec-fma-2019-003",
+   "number": 3,
+   "stem": "Evaluate tan 75°; leaving the answer in surd form (radicals).",
+   "options": {
+    "A": "√3 + 1",
+    "B": "√3 + 2",
+    "C": "√3 - 1",
+    "D": "√3 - 2"
+   },
+   "correct": "B",
+   "solution": "tan 75° = tan(45° + 30°) = (1 + 1/√3)/(1 − 1/√3) = (√3 + 1)/(√3 − 1) = 2 + √3.",
+   "note": "FIXED 2026-12-11: options taken from qandahelp ('√3 + 2' etc.); Myschool prints them garbled as '√(3 + 2)' etc. Correct D → B: tan 75° = 2 + √3, and qandahelp marks B. ORDER: see Q2 note (qandahelp has this question at Q2)."
+  },
+  {
+   "id": "waec-fma-2019-004",
+   "number": 4,
+   "stem": "Rationalize: 1/(√2 + 1).",
+   "options": {
+    "A": "√2 - 1",
+    "B": "1 - √2",
+    "C": "(√2 - 1)/2",
+    "D": "(1 - √2)/2"
+   },
+   "correct": "A",
+   "solution": "Multiply by (√2 − 1)/(√2 − 1): 1/(√2 + 1) = √2 − 1.",
+   "note": "FIXED 2026-12-11: stem cleaned to qandahelp's '1/(√2 + 1)'; Myschool prints '(1)/(√(2 + 1))'."
+  },
+  {
+   "id": "waec-fma-2019-005",
+   "number": 5,
+   "stem": "If ⁿC₂ = 15, find the value of n.",
+   "options": {
+    "A": "8",
+    "B": "7",
+    "C": "6",
+    "D": "5"
+   },
+   "correct": "C",
+   "solution": "n(n − 1)/2 = 15, so n(n − 1) = 30 and n = 6."
+  },
+  {
+   "id": "waec-fma-2019-006",
+   "number": 6,
+   "stem": "An operation (*) is defined on the set T = {-1, 0, ..., 5} by x * y = x + y - xy. Which of the following operation(s) will give an image that is an element of T? I. 2(*)5 II. 3(*)2 III. 3(*)4",
+   "options": {
+    "A": "I only",
+    "B": "II only",
+    "C": "I and III only",
+    "D": "II and III only"
+   },
+   "correct": "B",
+   "solution": "2*5 = 2 + 5 − 10 = −3 ∉ T; 3*2 = 3 + 2 − 6 = −1 ∈ T; 3*4 = 3 + 4 − 12 = −5 ∉ T. Only II.",
+   "note": "FIXED 2026-12-11: option A kept as Myschool's 'I only'; qandahelp prints 'l only' (lowercase L), a typo."
+  },
+  {
+   "id": "waec-fma-2019-007",
+   "number": 7,
+   "stem": "Given that g : x → 3x and f : x → cos x, find the value of g∘f(20°).",
+   "options": {
+    "A": "0.50",
+    "B": "0.94",
+    "C": "2.60",
+    "D": "2.82"
+   },
+   "correct": "D",
+   "solution": "f(20°) = cos 20° ≈ 0.94, so g(f(20°)) = 3 × 0.94 ≈ 2.82.",
+   "note": "FIXED 2026-12-11: stem 'g ; x' corrected to 'g : x' (qandahelp)."
+  },
+  {
+   "id": "waec-fma-2019-008",
+   "number": 8,
+   "stem": "A linear transformation is defined by T: (x, y) → (−x + y, −4y). Find the image, Q′, of Q(−3, 2) under T.",
+   "options": {
+    "A": "Q′(5, -8)",
+    "B": "Q′(-8, 5)",
+    "C": "Q′(5, -3)",
+    "D": "Q′(-5, -8)"
+   },
+   "correct": "A",
+   "solution": "T(−3, 2) = (3 + 2, −8) = (5, −8)."
+  },
+  {
+   "id": "waec-fma-2019-009",
+   "number": 9,
+   "stem": "If g : r → 5 - 2r, r is a real number, find the image of -3.",
+   "options": {
+    "A": "13",
+    "B": "11",
+    "C": "-1",
+    "D": "-9"
+   },
+   "correct": "B",
+   "solution": "g(−3) = 5 − 2(−3) = 11."
+  },
+  {
+   "id": "waec-fma-2019-010",
+   "number": 10,
+   "stem": "Consider the following statements: p: Birds fly; q: The sky is blue; r: The grass is green. What is the symbolic representation of “If the grass is green and the sky is not blue, then the birds do not fly”?",
+   "options": {
+    "A": "(r∧p) → q",
+    "B": "(r∧q) → ∼p",
+    "C": "(r∧~q) → ∼p",
+    "D": "(r∧~p) → ∼q"
+   },
+   "correct": "C",
+   "solution": "“The grass is green” is r, “the sky is not blue” is ∼q, “the birds do not fly” is ∼p, so the statement is (r ∧ ∼q) → ∼p.",
+   "note": "FIXED 2026-12-11: option B taken from qandahelp ('(r∧q) → ∼p'); Myschool prints '(r ^ q) → p'. Option A normalised (Myschool prefixes it with a stray 'A.')."
+  },
+  {
+   "id": "waec-fma-2019-011",
+   "number": 11,
+   "stem": "Given that 1/(x² - 4) = P/(x + 2) + Q/(x - 2), x ≠ ±2, find the value of (P + Q).",
+   "options": {
+    "A": "3/2",
+    "B": "1",
+    "C": "1/2",
+    "D": "0"
+   },
+   "correct": "D",
+   "solution": "1 = P(x − 2) + Q(x + 2). Setting x = 2 gives Q = 1/4; setting x = −2 gives P = −1/4, so P + Q = 0.",
+   "note": "FIXED 2026-12-11: option C normalised to '1/2' (qandahelp prints the vulgar fraction '½')."
+  },
+  {
+   "id": "waec-fma-2019-012",
+   "number": 12,
+   "stem": "Find the sum of the first 20 terms of the sequence -7, -3, 1, ...",
+   "options": {
+    "A": "620",
+    "B": "660",
+    "C": "690",
+    "D": "1240"
+   },
+   "correct": "A",
+   "solution": "a = −7, d = 4; S₂₀ = 10[2(−7) + 19 × 4] = 10 × 62 = 620.",
+   "note": "FIXED 2026-12-11: sequence written '-7, -3, 1, ...' (qandahelp); Myschool prints '-7-3, 1, ......'."
+  },
+  {
+   "id": "waec-fma-2019-013",
+   "number": 13,
+   "stem": "Find the value of x for which 6√(4x² + 1) = 13x, where x > 0.",
+   "options": {
+    "A": "6/5",
+    "B": "25/24",
+    "C": "24/25",
+    "D": "5/6"
+   },
+   "correct": "A",
+   "solution": "Squaring: 36(4x² + 1) = 169x², so 25x² = 36 and x = 6/5 (x > 0).",
+   "note": "FIXED 2026-12-11: option D normalised to '5/6' (qandahelp prints the vulgar fraction '⅚')."
+  },
+  {
+   "id": "waec-fma-2019-014",
+   "number": 14,
+   "stem": "Calculate the distance between points (-2, -5) and (-1, 3).",
+   "options": {
+    "A": "√5 units",
+    "B": "√17 units",
+    "C": "√65 units",
+    "D": "√73 units"
+   },
+   "correct": "C",
+   "solution": "d = √[(−1 − (−2))² + (3 − (−5))²] = √(1 + 64) = √65.",
+   "note": "FLAGGED 2026-12-11: the stem is disputed and cannot be settled from the sources. Myschool and SchoolNGR (same lineage) print the first point as (-2, -5) with key C (√65); qandahelp prints it as (2, -5) with key D (√73) and a full worked explanation. Both versions are internally consistent, no third source carries the question, and it does not recur in any other Myschool Further Mathematics year. The question is EXCLUDED from the served set; the Myschool version is recorded here.",
+   "flag": "STEM_DISPUTED"
+  },
+  {
+   "id": "waec-fma-2019-015",
+   "number": 15,
+   "stem": "If P = [2, 3; -4, 1], Q = [6; 8] and PQ = k[45; -20], find the value of k.",
+   "options": {
+    "A": "-5/4",
+    "B": "-4/5",
+    "C": "4/5",
+    "D": "5/4"
+   },
+   "correct": "C",
+   "solution": "PQ = [36; −16] = (4/5)[45; −20], so k = 4/5.",
+   "note": "FIXED 2026-12-11: options B/C normalised to '-4/5' / '4/5' (qandahelp prints the vulgar fractions '−⅘' / '⅘')."
+  },
+  {
+   "id": "waec-fma-2019-016",
+   "number": 16,
+   "stem": "The second and fourth terms of an exponential sequence (G.P.) are 2/9 and 8/81 respectively. Find the sixth term of the sequence.",
+   "options": {
+    "A": "81/32",
+    "B": "9/8",
+    "C": "1/4",
+    "D": "32/729"
+   },
+   "correct": "D",
+   "solution": "ar = 2/9 and ar³ = 8/81, so r² = 4/9; the sixth term is ar⁵ = (2/9)(16/81) = 32/729.",
+   "note": "FIXED 2026-12-11: option C normalised to '1/4' (qandahelp prints the vulgar fraction '¼')."
+  },
+  {
+   "id": "waec-fma-2019-017",
+   "number": 17,
+   "stem": "Points X and Y are on the same horizontal base as the foot of a building such that X is 96 m due east of the building and Y is due west. If the angle of elevation of the top of the building from X is 30° and that of Y is 60°, calculate the distance of Y from the base of the building.",
+   "options": {
+    "A": "30m",
+    "B": "32m",
+    "C": "42m",
+    "D": "50m"
+   },
+   "correct": "B",
+   "solution": "Height h = 96 tan 30° = 32√3 m; distance of Y = h/tan 60° = 32√3/√3 = 32 m.",
+   "note": "FIXED 2026-12-11: angle of elevation from Y corrected 50° → 60° (qandahelp, whose worked solution gives 32 m). With 50° the distance is 46.5 m, which is not among the options; Myschool and SchoolNGR share the 50° error. Key B stands."
+  },
+  {
+   "id": "waec-fma-2019-018",
+   "number": 18,
+   "stem": "Find the coordinates of the point on the curve y = 3x² - 2x - 5 where the tangent is parallel to the line y = 5 - 8x.",
+   "options": {
+    "A": "(-1, 0)",
+    "B": "(0, -5/3)",
+    "C": "(0, 5/3)",
+    "D": "(5/3, 0)"
+   },
+   "correct": "A",
+   "solution": "dy/dx = 6x − 2; parallel to y = 5 − 8x means slope −8, so 6x − 2 = −8, x = −1 and y = 3 + 2 − 5 = 0.",
+   "note": "FIXED 2026-12-11: the line is y = 5 - 8x (qandahelp); Myschool prints the garbled 'y = - 5 = 8x' (repeated by SchoolNGR) and garbled options '[- 5/3, , 0]' etc. Correct D → A."
+  },
+  {
+   "id": "waec-fma-2019-019",
+   "number": 19,
+   "stem": "If the mean of 2, 5, (x + 1), (x + 2), 7 and 9 is 6, find the median.",
+   "options": {
+    "A": "6.5",
+    "B": "6.0",
+    "C": "5.5",
+    "D": "5.0"
+   },
+   "correct": "A",
+   "solution": "(26 + 2x)/6 = 6 gives x = 5; the data are 2, 5, 6, 7, 7, 9, whose median is (6 + 7)/2 = 6.5."
+  },
+  {
+   "id": "waec-fma-2019-020",
+   "number": 20,
+   "stem": "Calculate the mean deviation of 5, 8, 2, 9 and 6.",
+   "options": {
+    "A": "5",
+    "B": "4",
+    "C": "3",
+    "D": "2"
+   },
+   "correct": "D",
+   "solution": "Mean = 6; the absolute deviations are 1, 2, 4, 3, 0, summing to 10, so the mean deviation is 10/5 = 2."
+  },
+  {
+   "id": "waec-fma-2019-021",
+   "number": 21,
+   "stem": "A particle starts from rest and moves in a straight line such that its velocity, V ms⁻¹, at time t seconds is given by V = 3t² - 6t. Calculate the distance covered in 4 seconds.",
+   "options": {
+    "A": "24 m",
+    "B": "16 m",
+    "C": "64 m",
+    "D": "96 m"
+   },
+   "correct": "A",
+   "solution": "s = t³ − 3t². The particle moves backwards until t = 2 (distance 4 m), then forwards to s(4) = 16 (distance 20 m); total distance = 4 + 20 = 24 m.",
+   "note": "FIXED 2026-12-11: Myschool repeats Q22's stem ('acceleration in the 3rd second') for Q21 and marks B (16 m, the displacement s(4), not the distance). qandahelp's Q21 is the distance question (its intro carries the shared velocity preamble) with key A, confirmed by recomputation. The Myschool Q21/Q22 duplicate-stem flag is resolved."
+  },
+  {
+   "id": "waec-fma-2019-022",
+   "number": 22,
+   "stem": "A particle starts from rest and moves in a straight line such that its velocity, V ms⁻¹, at time t seconds is given by V = 3t² - 6t. Calculate the acceleration in the 3rd second.",
+   "options": {
+    "A": "0 ms⁻²",
+    "B": "3 ms⁻²",
+    "C": "6 ms⁻²",
+    "D": "9 ms⁻²"
+   },
+   "correct": "D",
+   "solution": "The 3rd second runs from t = 2 to t = 3; v(2) = 0 and v(3) = 9, so the average acceleration is (9 − 0)/1 = 9 ms⁻².",
+   "note": "FIXED 2026-12-11: correct C → D. Myschool's C (6 ms⁻²) is the instantaneous acceleration at t = 2; the acceleration in the 3rd second is the average over [2, 3], which qandahelp's worked solution gives as 9 ms⁻²."
+  },
+  {
+   "id": "waec-fma-2019-023",
+   "number": 23,
+   "stem": "Find the constant term in the binomial expansion of (2x² + 1/x²)⁴.",
+   "options": {
+    "A": "10",
+    "B": "12",
+    "C": "24",
+    "D": "42"
+   },
+   "correct": "C",
+   "solution": "The r = 2 term is C(4,2)(2x²)²(1/x²)² = 6 × 4 = 24.",
+   "note": "FIXED 2026-12-11: correct B → C. Myschool marks B (12); recomputation gives 24 and qandahelp marks C."
+  },
+  {
+   "id": "waec-fma-2019-024",
+   "number": 24,
+   "stem": "Which of these inequalities is represented by the shaded portion of the graph?",
+   "options": {
+    "A": "2y + x - 3 < 0",
+    "B": "2y - x - 3 < 0",
+    "C": "2y - x + 3 < 0",
+    "D": "2y + x + 3 < 0"
+   },
+   "correct": "B",
+   "solution": "The boundary line crosses the axes at (−3, 0) and (0, 3/2), so its equation is 2y − x − 3 = 0; the shaded region is below the line, and (0, 0) gives −3 < 0, so 2y − x − 3 < 0.",
+   "note": "FIXED 2026-12-11: option D spacing normalised to '2y + x + 3 < 0' (Myschool prints '2y + x +3 < 0'). Diagram verified visually against the qandahelp figure (line through (-3, 0) and (0, 3/2), hatching below the line).",
+   "image": "/images/waec/further-mathematics/2019/waec-2019-fma-obj-24.png"
+  },
+  {
+   "id": "waec-fma-2019-025",
+   "number": 25,
+   "stem": "A 35 N force acts on a body of mass 5 kg for 2 seconds. Calculate the change in momentum of the body.",
+   "options": {
+    "A": "70 kg ms⁻¹",
+    "B": "55 kg ms⁻¹",
+    "C": "50 kg ms⁻¹",
+    "D": "35 kg ms⁻¹"
+   },
+   "correct": "A",
+   "solution": "Change in momentum = F × t = 35 × 2 = 70 kg ms⁻¹."
+  },
+  {
+   "id": "waec-fma-2019-026",
+   "number": 26,
+   "stem": "Solve, correct to three significant figures, (0.3)ˣ = (0.5)⁸.",
+   "options": {
+    "A": "4.61",
+    "B": "4.606",
+    "C": "0.461",
+    "D": "0.0130"
+   },
+   "correct": "A",
+   "solution": "x = 8 ln 0.5 / ln 0.3 ≈ 4.605, which is 4.61 to three significant figures.",
+   "note": "FIXED 2026-12-11: stem '(0,5)' corrected to '(0.5)' (qandahelp)."
+  },
+  {
+   "id": "waec-fma-2019-027",
+   "number": 27,
+   "stem": "Given that P and Q are two non-empty subsets of the universal set, U. Find P ∩ (Q ∪ Q′).",
+   "options": {
+    "A": "P",
+    "B": "P′",
+    "C": "Q",
+    "D": "Q′"
+   },
+   "correct": "A",
+   "solution": "Q ∪ Q′ = U, so P ∩ U = P.",
+   "note": "FIXED 2026-12-11: option A kept as 'P' (Myschool prints lowercase 'p'); options B/D use qandahelp's prime (Myschool prints backticks)."
+  },
+  {
+   "id": "waec-fma-2019-028",
+   "number": 28,
+   "stem": "Find the coefficient of the third term in the binomial expansion of (2x + 3y/4)³ in descending powers of x.",
+   "options": {
+    "A": "27/64y²",
+    "B": "27/8y²",
+    "C": "8y²",
+    "D": "9y²"
+   },
+   "correct": "B",
+   "solution": "The third term is 3(2x)(3y/4)² = 27xy²/8, so its coefficient is 27y²/8.",
+   "note": "FIXED 2026-12-11: brackets normalised to parentheses (qandahelp); Myschool prints '[2x + 3y/4]'."
+  },
+  {
+   "id": "waec-fma-2019-029",
+   "number": 29,
+   "stem": "Find the coordinates of the centre of the circle 3x² + 3y² - 6x + 9y - 5 = 0.",
+   "options": {
+    "A": "(-3, 9/2)",
+    "B": "(-1, 3/2)",
+    "C": "(1, -3/2)",
+    "D": "(3, -9/2)"
+   },
+   "correct": "C",
+   "solution": "Divide by 3: x² + y² − 2x + 3y − 5/3 = 0; the centre is (1, −3/2).",
+   "note": "FIXED 2026-12-11: options taken from qandahelp with commas as separators; Myschool prints periods ('(-3. 9/2)')."
+  },
+  {
+   "id": "waec-fma-2019-030",
+   "number": 30,
+   "stem": "Evaluate ∫₀⁹ √x dx.",
+   "options": {
+    "A": "3",
+    "B": "9",
+    "C": "18",
+    "D": "27"
+   },
+   "correct": "C",
+   "solution": "[2x^(3/2)/3]₀⁹ = 2 × 27/3 = 18.",
+   "note": "FIXED 2026-12-11: qandahelp's Q30 record is CORRUPTED ('∫₀⁰ √x dx' with option C '0', and an explanation arguing ∫ₐₐ = 0) and was NOT used; Myschool's ∫₀⁹ √x dx = 18 (key C) is adopted. The corruption is confirmed in qandahelp's own listing page, not a parse error."
+  },
+  {
+   "id": "waec-fma-2019-031",
+   "number": 31,
+   "stem": "The function f : x → x² + px + q has a turning point when x = -3 and remainder of -6 when divided by (x + 2). Find the value of q.",
+   "options": {
+    "A": "6",
+    "B": "2",
+    "C": "-2",
+    "D": "-8"
+   },
+   "correct": "B",
+   "solution": "f′(−3) = 0 gives 2(−3) + p = 0, so p = 6; f(−2) = −6 gives 4 − 12 + q = −6, so q = 2.",
+   "note": "FIXED 2026-12-11: stem 'has a turning point' (qandahelp); Myschool prints 'has turning point'."
+  },
+  {
+   "id": "waec-fma-2019-032",
+   "number": 32,
+   "stem": "If y = (5 - x)⁻³, find dy/dx.",
+   "options": {
+    "A": "-15/(5 - x)⁴",
+    "B": "-3/(5 - x)⁴",
+    "C": "3/(5 - x)⁴",
+    "D": "15/(5 - x)⁴"
+   },
+   "correct": "C",
+   "solution": "dy/dx = −3(5 − x)⁻⁴ × (−1) = 3/(5 − x)⁴.",
+   "note": "FIXED 2026-12-11: stem completed to 'find dy/dx' (qandahelp); Myschool prints the fragment 'and dy/dx'. Options normalised without the extra parentheses."
+  },
+  {
+   "id": "waec-fma-2019-033",
+   "number": 33,
+   "stem": "Which of the following vectors is perpendicular to (−1, 3)?",
+   "options": {
+    "A": "(3, 1)",
+    "B": "(1, 3)",
+    "C": "(1, −3)",
+    "D": "(−1, 3)"
+   },
+   "correct": "A",
+   "solution": "(−1, 3)·(3, 1) = −3 + 3 = 0.",
+   "note": "FIXED 2026-12-11: option A taken from qandahelp ('(3, 1)'); Myschool prints '[-3, 1]', which is not perpendicular. Myschool's D duplicates B ('[1, 3]'); qandahelp's D is the stem vector itself."
+  },
+  {
+   "id": "waec-fma-2019-034",
+   "number": 34,
+   "stem": "Find correct to the nearest degree, the angle between p = 12i - 5j and q = 4i + 3j.",
+   "options": {
+    "A": "59ᵒ",
+    "B": "60ᵒ",
+    "C": "75ᵒ",
+    "D": "76ᵒ"
+   },
+   "correct": "A",
+   "solution": "cos θ = (48 − 15)/(13 × 5) = 33/65 ≈ 0.508, so θ ≈ 59.5°, which is 59° to the nearest degree.",
+   "note": "FIXED 2026-12-11: stem cleaned (Myschool has a stray ',5' after 'degree')."
+  },
+  {
+   "id": "waec-fma-2019-035",
+   "number": 35,
+   "stem": "Find the area between line y = x + 1 and the x-axis from x = -2 to x = 0.",
+   "options": {
+    "A": "5 square units",
+    "B": "4 square units",
+    "C": "2 square units",
+    "D": "1 square unit"
+   },
+   "correct": "D",
+   "solution": "The line crosses the x-axis at x = −1; the area is ∫₋₂⁻¹ −(x+1) dx + ∫₋₁⁰ (x+1) dx = 1/2 + 1/2 = 1 square unit.",
+   "note": "FIXED 2026-12-11: correct C → D. Myschool marks C (2); recomputation (area on both sides of the zero at x = −1) gives 1, and qandahelp marks D."
+  },
+  {
+   "id": "waec-fma-2019-036",
+   "number": 36,
+   "stem": "How many numbers greater than 200 can be formed from the digits 1, 2, 3, 4, 5 if no digit is to be repeated in any particular number?",
+   "options": {
+    "A": "50",
+    "B": "60",
+    "C": "288",
+    "D": "300"
+   },
+   "correct": "C",
+   "solution": "3-digit: 4 × 4 × 3 = 48; 4-digit: 5 × 4 × 3 × 2 = 120; 5-digit: 5! = 120; total 48 + 120 + 120 = 288.",
+   "note": "FIXED 2026-12-11: correct B → C. Myschool marks B (60); recomputation gives 288 and qandahelp marks C."
+  },
+  {
+   "id": "waec-fma-2019-037",
+   "number": 37,
+   "stem": "The probabilities that John and Jane will pass an examination are 0.9 and 0.7 respectively. Find the probability that at least one of them will pass the examination.",
+   "options": {
+    "A": "0.28",
+    "B": "0.67",
+    "C": "0.72",
+    "D": "0.97"
+   },
+   "correct": "D",
+   "solution": "1 − (1 − 0.9)(1 − 0.7) = 1 − 0.03 = 0.97."
+  },
+  {
+   "id": "waec-fma-2019-038",
+   "number": 38,
+   "stem": "Given that X and Y are independent events such that P(X) = 0.5, P(Y) = m and P(X ∪ Y) = 0.75, find the value of m.",
+   "options": {
+    "A": "0.6",
+    "B": "0.5",
+    "C": "0.4",
+    "D": "0.3"
+   },
+   "correct": "B",
+   "solution": "0.75 = 0.5 + m − 0.5m, so 0.5m = 0.25 and m = 0.5.",
+   "note": "FIXED 2026-12-11: correct D → B. Myschool marks D (0.3); recomputation gives 0.5 and qandahelp marks B. Myschool repeats option label c (options recorded by position a-d); qandahelp shows clean A-D labels with the same values, so the duplicate-label flag is resolved."
+  },
+  {
+   "id": "waec-fma-2019-039",
+   "number": 39,
+   "stem": "A uniform beam, PQ, is 100 cm long and weighs 35 N. It is placed on a support at a point 40 cm from P. If weights of 54 N and F N are attached at P and Q respectively in order to keep it in a horizontal position, calculate, correct to the nearest whole number, the value of F.",
+   "options": {
+    "A": "69",
+    "B": "60",
+    "C": "35",
+    "D": "30"
+   },
+   "correct": "D",
+   "solution": "Moments about the support: 54 × 40 = 35 × 10 + F × 60, so 60F = 1810 and F ≈ 30.",
+   "note": "FIXED 2026-12-11: stem '100 m' corrected to '100 cm' (qandahelp); the support is 40 cm from P, so the beam is 100 cm long and its weight acts 10 cm to the right of the support."
+  },
+  {
+   "id": "waec-fma-2019-040",
+   "number": 40,
+   "stem": "Evaluate: lim(x → 1) [(1 - x)/(x² - 3x + 2)].",
+   "options": {
+    "A": "-1",
+    "B": "-1/2",
+    "C": "1/2",
+    "D": "1"
+   },
+   "correct": "D",
+   "solution": "(1 − x)/((x − 1)(x − 2)) = −1/(x − 2) → 1 as x → 1.",
+   "note": "FIXED 2026-12-11: options B/C normalised to '-1/2' / '1/2' (qandahelp prints the vulgar fractions '-½' / '½')."
+  }
+ ],
+ "qualityFlags": {
+  "fixed": [
+   "waec-fma-2019-001",
+   "waec-fma-2019-002",
+   "waec-fma-2019-003",
+   "waec-fma-2019-004",
+   "waec-fma-2019-006",
+   "waec-fma-2019-007",
+   "waec-fma-2019-010",
+   "waec-fma-2019-011",
+   "waec-fma-2019-012",
+   "waec-fma-2019-013",
+   "waec-fma-2019-015",
+   "waec-fma-2019-016",
+   "waec-fma-2019-017",
+   "waec-fma-2019-018",
+   "waec-fma-2019-021",
+   "waec-fma-2019-022",
+   "waec-fma-2019-023",
+   "waec-fma-2019-024",
+   "waec-fma-2019-026",
+   "waec-fma-2019-027",
+   "waec-fma-2019-028",
+   "waec-fma-2019-029",
+   "waec-fma-2019-030",
+   "waec-fma-2019-031",
+   "waec-fma-2019-032",
+   "waec-fma-2019-033",
+   "waec-fma-2019-034",
+   "waec-fma-2019-035",
+   "waec-fma-2019-036",
+   "waec-fma-2019-038",
+   "waec-fma-2019-039",
+   "waec-fma-2019-040"
+  ],
+  "flagged": [
+   "waec-fma-2019-014"
+  ],
+  "notes": [
+   "No over-count: qandahelp carries exactly 40 and 38 of its stems match Myschool stem-for-stem in the same order. The only order difference is Q2/Q3 (simultaneous equations vs tan 75°), which the two sources carry swapped with identical content and keys; Myschool's order is kept. No foreign block (unlike 2022, where Myschool held 45 with a 5-question foreign block). SchoolNGR's sequential numbering (Q628 = Q1, Q629 = Q2, Q630 = Q3, Q641 = Q14) confirms the Myschool order and the WAEC 2019 labelling.",
+   "9japastquestions.com carries NO Further Mathematics 2019 page: its subject listing (checked 2026-12-11) runs 2022-objective, 2022-theory, 2023-objective, 2024-objective, 2025-objective, 2025-theory. DanTops Academy has no Further Mathematics 2019 page found (checked 2026-12-11 via search).",
+   "Myschool's key was WRONG on Q3 (D marked; correct B), Q18 (D marked; correct A), Q21 (B marked; correct A), Q22 (C marked; correct D), Q23 (B marked; correct C), Q35 (C marked; correct D), Q36 (B marked; correct C) and Q38 (D marked; correct B); qandahelp marks the recomputed letter in all eight cases.",
+   "Q14 FLAGGED (STEM_DISPUTED) and excluded from the served set: first point (-2, -5) per Myschool/SchoolNGR, (2, -5) per qandahelp; both internally consistent, no third source, no recurrence in any other Further Mathematics year. Recorded as Myschool's version with key C.",
+   "Q17 angle corrected 50° → 60°: with 50° the distance is 46.5 m, which is not among the options; qandahelp's 60° gives the marked 32 m. Myschool and SchoolNGR share the 50° error.",
+   "Q21/Q22 duplicate-stem defect (Myschool) resolved: Q21 is the distance question, Q22 the acceleration question, each with the shared velocity preamble from qandahelp's intro field.",
+   "Q30: qandahelp's record is corrupted (∫₀⁰, option C '0'); Myschool's ∫₀⁹ √x dx = 18 adopted. The corruption is in qandahelp's own listing page, not a parse error.",
+   "Q38 duplicate-label defect (Myschool repeats label c) resolved: options recorded by position, and qandahelp shows clean A-D labels with the same values.",
+   "Diagrams: 1 (Q24). qandahelp figure downloaded as figures/waec-2019-fma-obj-24.png (878x878 PNG, real image, read visually); it carries a faint diagonal qandahelp.com watermark. Myschool carries the same graph as a skewed phone photo (not used).",
+   "FOUR OPTIONS: every source carries four options (A-D); no fifth option appears in any source. The 2022 booklet states 'Each question is followed by four options lettered A to D'; no 2019 booklet scan was found, so the 4-option format is recorded from the unanimous source evidence, not from a booklet."
+  ],
+  "diagramsSaved": [
+   "/images/waec/further-mathematics/2019/waec-2019-fma-obj-24.png"
+  ],
+  "diagramsNotDownloaded": [],
+  "excludedNonObjective": [
+   "Myschool Q56560",
+   "Myschool Q56563",
+   "Myschool Q56566",
+   "Myschool Q56567",
+   "Myschool Q56568",
+   "Myschool Q56569",
+   "Myschool Q56570",
+   "Myschool Q56571",
+   "Myschool Q56573",
+   "Myschool Q56574",
+   "Myschool Q56575",
+   "Myschool Q56576",
+   "Myschool Q56577",
+   "Myschool Q56580",
+   "Myschool Q56582",
+   "Myschool Q56585",
+   "Myschool Q56588",
+   "Myschool Q56589",
+   "Myschool Q56590",
+   "Myschool Q56591",
+   "Myschool Q56592",
+   "Myschool Q56593",
+   "Myschool Q56594",
+   "Myschool Q56595",
+   "Myschool Q56605",
+   "Myschool Q56606",
+   "Myschool Q56607",
+   "Myschool Q56608",
+   "Myschool Q59649",
+   "Myschool Q59650"
+  ],
+  "duplicates": []
+ }
+}

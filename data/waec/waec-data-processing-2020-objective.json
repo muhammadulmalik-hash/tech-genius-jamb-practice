@@ -1,0 +1,611 @@
+{
+ "collected": "2026-12-11",
+ "collectedBy": "Myschool (no account, free); cross-checked against ulearngo.com, prep50 (explanation.prep50.ng), skolra.ng, schoolngr.com and a school pre-WAEC examination paper (slideshare.net)",
+ "collectedSoFar": 40,
+ "diet": "single-paper-per-year (one paper per year; May/June and GCE not split)",
+ "note": "WAEC Data Processing Paper 1 (Objective) is a 40-question paper, not 50: the WAEC syllabus examination scheme says Paper 1 is forty multiple-choice objective questions for 1 hour and 40 marks; Myschool lists 40 objective questions for this paper and ulearngo lists the same 40. No questions were invented. All 40 questions carry four options (A-D) as printed by the sources; the real WAEC paper has five options, but no free source carries the fifth option and none was invented. ORDER: the adopted order is Myschool's - no source contradicts it for 2020 (unlike 2022/2023, where Myschool was scrambled): the 40 objective items sit contiguously as Myschool Q139-Q178 with the 6 theory items after them (Q179-Q184), ulearngo lists the same 40 stems in exact reverse Myschool order, and the paper's only figure (Figure 1) sits at the last question, Q40, exactly as its stem says ('Figure 1 ABOVE depicts'). Keys: Myschool's keys are adopted for all 40; prep50's 2020 pages corroborate Q7 (same option order, explanation) and Q17 (same option order and answer A); Skolra corroborates 8 of the 10 questions it shows by content (Q5, Q14, Q19, Q20, Q23, Q29, Q30, Q32 - see report; Q13 and Q31 differ only because Skolra rewrote the option sets); the figure proves Q40 (distributed database). No qandahelp, 9japastquestions or poscholars paper exists for Data Processing 2020 (all three verified 404: qandahelp and 9japastquestions carry 2023-2025 only; poscholars carries 2022-2023 only), so Myschool is the primary source and ulearngo/prep50/Skolra the cross-checks. No second sitting detected: all sources carry the same 40 stems; the 2024 foreign-set trap does not apply. Figure verified by viewing: Figure 1 (Q40) shows four sites each with its own database (DB1-DB4) linked through a central computer network - a distributed database. Adopted into the WAEC bank 2026-12-11 after verification.",
+ "optionsObserved": 4,
+ "paper": "WAEC Data Processing 2020 Objective",
+ "purpose": "bank",
+ "qualityFlags": {
+  "diagramsNotDownloaded": [],
+  "diagramsSaved": [
+   "waec-2020-dpr-obj-40.jpeg"
+  ],
+  "duplicates": [],
+  "excludedNonObjective": "Theory questions not collected - objective paper only; Myschool lists 6 theory/practical items (Myschool Q179-Q184) under 'waec 2020' which were excluded.",
+  "fixed": [
+   "waec-dpr-2020-006",
+   "waec-dpr-2020-008",
+   "waec-dpr-2020-015",
+   "waec-dpr-2020-017",
+   "waec-dpr-2020-022",
+   "waec-dpr-2020-023",
+   "waec-dpr-2020-031",
+   "waec-dpr-2020-035"
+  ],
+  "flagged": [],
+  "notes": [
+   "Q7: Myschool A (applying computer networks in banking operations) adopted. Prep50's 2020 explanation leans towards B (automating banking operations) but names no letter; Myschool's own question page states the correct answer is A and explains that B 'does not necessarily involve internet connectivity', and internet banking is defined by the network/Internet. Adopted A.",
+   "Q13: Myschool A (provide efficient services) adopted. Skolra's rewritten-option answer is 'share hardware resources such as the printer and scanner', which is not among the paper's options; WAEC's 2019 Paper 2 chief examiner report lists hardware sharing among the reasons for networking, but also lists cost reduction (option B), so it does not key this objective item. Among the paper's printed options, Myschool's key A stands; no independent source carrying the paper's option set contradicts it.",
+   "Q31: Myschool C (internet security software) adopted. Skolra's rewritten-option answer is antivirus software, which is not among the paper's options; ulearngo's rewording of this same question explicitly names 'a general internet-security software suite', corroborating C.",
+   "Q17: option texts fixed per prep50's 2020 page (same option order): A 'command' -> 'commands', B 'actions' -> 'options', C 'user' -> 'users', D 'menu' -> 'menus'. Key A in both sources and confirmed by prep50's explanation.",
+   "Q6: stem 'Charcter' fixed to 'Character' (ulearngo and the school pre-WAEC paper both spell it correctly). Q8: option C 'Auxiliary age' fixed to 'Auxiliary storage' (school pre-WAEC paper). Q15: stem 'form the internet' fixed to 'from the internet' (ulearngo). Q22: stem 'typ'/'desribes' fixed to 'type'/'describes' (ulearngo prints the corrected wording). Q23: 'DBSM' fixed to 'DBMS'; the table is carried as text in the stem with pipe separators, as in the 2021 paper's Q20. Q31: stem 'throats' fixed to 'threats' (ulearngo and the school pre-WAEC paper). Q35: stem punctuation fixed ('In the model;' -> 'In the model, ... ,').",
+   "Q40: Figure 1 verified by viewing the Myschool scan (321x206 JPEG): four sites each with its own database (DB1-DB4) linked through a central 'Computer Network' box. That is a distributed database (key A), not a parallel database. Figure saved as waec-2020-dpr-obj-40.jpeg.",
+   "Unanimity: Myschool and prep50 agree on the key (allowing for option-order differences) for every 2020 question prep50 carries an explanation for that was consulted (Q7, Q17); Skolra agrees by content on 8 of the 10 it shows (Q5, Q14, Q19, Q20, Q23, Q29, Q30, Q32). Every key was also checked against subject knowledge; the recomputable ones were recomputed (Q2: hex D = 13; Q4: 110 + 101 binary = 1011; Q21: 5^3 = 125; Q22: one-to-many; Q23: SELECT * returns all fields).",
+   "No second sitting detected: Myschool, ulearngo, prep50, Skolra, schoolngr and the school pre-WAEC paper all carry the same 40 stems; no GCE/second-set merge. The 2024 foreign-set trap does not apply to 2020.",
+   "Figures: Q40 uses the Myschool scan (321x206 JPEG, 6,850 bytes). No other figure exists in this paper: Myschool's cross-check copy lists only Q40 as having a diagram, and ulearngo, prep50, Skolra and the school pre-WAEC paper carry no other figure for 2020."
+  ],
+  "solutionsRewritten": [
+   "waec-dpr-2020-001",
+   "waec-dpr-2020-002",
+   "waec-dpr-2020-003",
+   "waec-dpr-2020-004",
+   "waec-dpr-2020-005",
+   "waec-dpr-2020-006",
+   "waec-dpr-2020-007",
+   "waec-dpr-2020-008",
+   "waec-dpr-2020-009",
+   "waec-dpr-2020-010",
+   "waec-dpr-2020-011",
+   "waec-dpr-2020-012",
+   "waec-dpr-2020-013",
+   "waec-dpr-2020-014",
+   "waec-dpr-2020-015",
+   "waec-dpr-2020-016",
+   "waec-dpr-2020-017",
+   "waec-dpr-2020-018",
+   "waec-dpr-2020-019",
+   "waec-dpr-2020-020",
+   "waec-dpr-2020-021",
+   "waec-dpr-2020-022",
+   "waec-dpr-2020-023",
+   "waec-dpr-2020-024",
+   "waec-dpr-2020-025",
+   "waec-dpr-2020-026",
+   "waec-dpr-2020-027",
+   "waec-dpr-2020-028",
+   "waec-dpr-2020-029",
+   "waec-dpr-2020-030",
+   "waec-dpr-2020-031",
+   "waec-dpr-2020-032",
+   "waec-dpr-2020-033",
+   "waec-dpr-2020-034",
+   "waec-dpr-2020-035",
+   "waec-dpr-2020-036",
+   "waec-dpr-2020-037",
+   "waec-dpr-2020-038",
+   "waec-dpr-2020-039",
+   "waec-dpr-2020-040"
+  ]
+ },
+ "source": "https://myschool.ng/classroom/data-processing?exam_type=waec (Myschool Q139-Q178, stems + keys) - collected free with no account, verified and fixed 2026-12-11; cross-checked question by question against the ulearngo.com 2020 listing (same 40 stems, reverse order), prep50 (explanation.prep50.ng) 2020 question pages, skolra.ng/waec-past-questions/data-processing/2020, schoolngr.com and a school pre-WAEC examination paper (slideshare.net/slideshow/s3-data-processing-prewaec-examination-first-half/239148412)",
+ "subject": "Data Processing",
+ "subjectSlug": "data-processing",
+ "totalQuestions": 40,
+ "type": "objective",
+ "year": 2020,
+ "questions": [
+  {
+   "correct": "C",
+   "id": "waec-dpr-2020-001",
+   "number": 1,
+   "options": {
+    "A": "first generation computers",
+    "B": "second generation computers",
+    "C": "third generation computers",
+    "D": "fifth generation computers"
+   },
+   "solution": "The Visual Display Unit (monitor/terminal) became a standard part of computer systems with third-generation computers, which used integrated circuits and interactive terminals.",
+   "stem": "The use of Visual Display Unit was a major breakthrough in the"
+  },
+  {
+   "correct": "C",
+   "id": "waec-dpr-2020-002",
+   "number": 2,
+   "options": {
+    "A": "15",
+    "B": "14",
+    "C": "13",
+    "D": "10"
+   },
+   "solution": "In hexadecimal, A=10, B=11, C=12 and D=13, so D is equivalent to 13.",
+   "stem": "In hexadecimal system, D is equivalent to"
+  },
+  {
+   "correct": "B",
+   "id": "waec-dpr-2020-003",
+   "number": 3,
+   "options": {
+    "A": "record",
+    "B": "information",
+    "C": "data",
+    "D": "file"
+   },
+   "solution": "The average score is processed data given meaning, which is information; the unprocessed scores are data.",
+   "stem": "A teacher computed the average score of students in a given test. The result of the computation describes"
+  },
+  {
+   "correct": "D",
+   "id": "waec-dpr-2020-004",
+   "number": 4,
+   "options": {
+    "A": "1101₂",
+    "B": "1110₂",
+    "C": "1100₂",
+    "D": "1011₂"
+   },
+   "solution": "110 in binary is 6 and 101 is 5; 6 + 5 = 11, which is 1011 in binary.",
+   "stem": "The sum of 110₂ and 101₂ is"
+  },
+  {
+   "correct": "A",
+   "id": "waec-dpr-2020-005",
+   "number": 5,
+   "options": {
+    "A": "Processing speed",
+    "B": "Portability",
+    "C": "heating effect",
+    "D": "burglar-proof"
+   },
+   "solution": "First-generation computers, though large and power-hungry, could perform calculations far faster than manual methods; portability came much later, and heating was a drawback, not an advantage.",
+   "stem": "One advantage of the first generation computers is"
+  },
+  {
+   "correct": "D",
+   "id": "waec-dpr-2020-006",
+   "number": 6,
+   "options": {
+    "A": "voice recognition devices",
+    "B": "mobile devices",
+    "C": "large data capturing machines",
+    "D": "bank cheques"
+   },
+   "solution": "Magnetic Ink Character Recognition reads the magnetic-ink characters printed on bank cheques.",
+   "stem": "Magnetic Ink Character Recognition is applied on"
+  },
+  {
+   "correct": "A",
+   "id": "waec-dpr-2020-007",
+   "number": 7,
+   "options": {
+    "A": "applying computer networks in banking operation",
+    "B": "applying computers to automate banking operations",
+    "C": "generating tokens and One-Time-Passwords for online payments",
+    "D": "Using ATM for banking operations"
+   },
+   "solution": "Internet banking is banking carried out over computer networks, specifically the Internet; automating banking operations with computers does not by itself require internet connectivity.",
+   "stem": "Internet banking entails"
+  },
+  {
+   "correct": "B",
+   "id": "waec-dpr-2020-008",
+   "number": 8,
+   "options": {
+    "A": "Main memory",
+    "B": "Control unit",
+    "C": "Auxiliary storage",
+    "D": "Arithmetic and Logic Unit"
+   },
+   "solution": "The control unit directs and coordinates the operations of the computer's hardware, ensuring its smooth operation.",
+   "stem": "Which of the following parts of the computer ensures the smooth operation of its hardware?"
+  },
+  {
+   "correct": "A",
+   "id": "waec-dpr-2020-009",
+   "number": 9,
+   "options": {
+    "A": "control",
+    "B": "input",
+    "C": "output",
+    "D": "process"
+   },
+   "solution": "The basic computer operations are input, process, output and storage; control is a function of the CPU, not one of the basic operations of the data-processing cycle.",
+   "stem": "Basic computer operations include the following except"
+  },
+  {
+   "correct": "D",
+   "id": "waec-dpr-2020-010",
+   "number": 10,
+   "options": {
+    "A": "handling complex computation",
+    "B": "medium for effective storage",
+    "C": "processing data at a phenomenal speed",
+    "D": "vulnerability to attack"
+   },
+   "solution": "Electronic data processing is fast and stores data effectively, but the data is vulnerable to attack; that vulnerability is its disadvantage here.",
+   "stem": "One disadvantage of electronic data processing is"
+  },
+  {
+   "correct": "C",
+   "id": "waec-dpr-2020-011",
+   "number": 11,
+   "options": {
+    "A": "Television",
+    "B": "Radio",
+    "C": "Photograph",
+    "D": "Computer"
+   },
+   "solution": "A photograph is received in visual mode only; television is audio-visual, radio is audio, and a computer presents both visual and audio information.",
+   "stem": "Which of the following sources of information is received by the user in visual mode only?"
+  },
+  {
+   "correct": "C",
+   "id": "waec-dpr-2020-012",
+   "number": 12,
+   "options": {
+    "A": "Cable",
+    "B": "Satellite",
+    "C": "Television set",
+    "D": "Wireless transmission"
+   },
+   "solution": "Cable, satellite and wireless transmission are media of information transmission; a television set is a receiving device, not a transmission medium.",
+   "stem": "Which of the options A to D is not a medium of information transmission?"
+  },
+  {
+   "correct": "A",
+   "id": "waec-dpr-2020-013",
+   "number": 13,
+   "options": {
+    "A": "provide efficient services",
+    "B": "save running cost",
+    "C": "share software only",
+    "D": "use a wireless connection"
+   },
+   "solution": "Connecting the four computers, printer and scanner in a network lets the company provide efficient services, sharing the devices among all users.",
+   "stem": "A company has four computer system, one printer and one scanner for its daily operations. One factor that can motivate the company to connect all the devices in a network is the need to"
+  },
+  {
+   "correct": "B",
+   "id": "waec-dpr-2020-014",
+   "number": 14,
+   "options": {
+    "A": "were invented by the same company",
+    "B": "use the same technology",
+    "C": "have the same coverage",
+    "D": "are open to the public"
+   },
+   "solution": "The internet and an intranet both use the same technology (TCP/IP); they differ in coverage and openness, not in the underlying technology.",
+   "stem": "One similarity between the internet and intranet is that they both"
+  },
+  {
+   "correct": "B",
+   "id": "waec-dpr-2020-015",
+   "number": 15,
+   "options": {
+    "A": "browsing",
+    "B": "downloading",
+    "C": "retrieving",
+    "D": "surfing"
+   },
+   "solution": "Copying data or information from the internet to a personal computer is downloading.",
+   "stem": "The process of copying data or information from the internet to a personal computer is termed"
+  },
+  {
+   "correct": "B",
+   "id": "waec-dpr-2020-016",
+   "number": 16,
+   "options": {
+    "A": "hub",
+    "B": "modem",
+    "C": "router",
+    "D": "switch"
+   },
+   "solution": "Digital data must be converted to analogue signals to travel over a telephone line, which is what a modem (modulator-demodulator) does.",
+   "stem": "An entrepreneur who wishes to send digital data over a telephone line would need a"
+  },
+  {
+   "correct": "A",
+   "id": "waec-dpr-2020-017",
+   "number": 17,
+   "options": {
+    "A": "compels the user to learn all the commands before operating the system",
+    "B": "displays all the options available to the user for easy access",
+    "C": "is easier for users to operate and understand",
+    "D": "makes the icons and menus familiar to the user"
+   },
+   "solution": "A graphical user interface is user friendly because it shows the available actions, is easy to operate and uses familiar icons and menus; it does not compel the user to learn all the commands first.",
+   "stem": "Graphical User Interface is considered user friendly because of the following reasons except that it"
+  },
+  {
+   "correct": "C",
+   "id": "waec-dpr-2020-018",
+   "number": 18,
+   "options": {
+    "A": "format menu",
+    "B": "help menu",
+    "C": "insert menu",
+    "D": "view menu"
+   },
+   "solution": "In MS Word the Symbols dialog box is on the Insert menu (Insert > Symbol).",
+   "stem": "The symbols dialog box of MS Word application is located on the"
+  },
+  {
+   "correct": "C",
+   "id": "waec-dpr-2020-019",
+   "number": 19,
+   "options": {
+    "A": "align the text",
+    "B": "deselect the text",
+    "C": "justify the paragraph",
+    "D": "juxtapose the text"
+   },
+   "solution": "In Microsoft Word, Ctrl + J justifies the selected paragraph, aligning it to both the left and right margins.",
+   "stem": "Pressing the key combination Ctrl + J on a selected text in a Microsoft Word document would"
+  },
+  {
+   "correct": "B",
+   "id": "waec-dpr-2020-020",
+   "number": 20,
+   "options": {
+    "A": "combine adjacent cell",
+    "B": "convert selected cell into single cell",
+    "C": "merge two tables",
+    "D": "split a cell into two or more cells"
+   },
+   "solution": "The Merge button (Merge & Center) converts selected adjacent cells into a single cell.",
+   "stem": "The merge button in spreadsheet application is used to"
+  },
+  {
+   "correct": "D",
+   "id": "waec-dpr-2020-021",
+   "number": 21,
+   "options": {
+    "A": "15",
+    "B": "25",
+    "C": "65",
+    "D": "125"
+   },
+   "solution": "A20 holds 5, so A20^3 = 5 x 5 x 5 = 125.",
+   "stem": "If cell A20 in MS Excel contains the value 5, then the formula \"A=A20^3\" will return a value equal to"
+  },
+  {
+   "correct": "C",
+   "id": "waec-dpr-2020-022",
+   "number": 22,
+   "options": {
+    "A": "Many-to-many",
+    "B": "Many-to-one",
+    "C": "One-to-many",
+    "D": "One-to-one"
+   },
+   "solution": "One customer can have many phone numbers, so one record on the customer side relates to many records on the phone side: a one-to-many relationship.",
+   "stem": "A database contains list of customers and their phone numbers. What type of relationship describes a customer having multiple phone numbers?"
+  },
+  {
+   "correct": "D",
+   "id": "waec-dpr-2020-023",
+   "number": 23,
+   "options": {
+    "A": "ID and Name only",
+    "B": "ID, Score and Grade only",
+    "C": "Score and Grade only",
+    "D": "ID, Name, Score and Grade"
+   },
+   "solution": "SELECT * returns every field of every record, so the statement displays all records with ID, Name, Score and Grade.",
+   "stem": "The DBMS statement select* from Marksheet in table Marksheet will display all records in the fields; ID | NAME | SCORE | GRADE; 001 | Abdul | 55 | C; 002 | Emeka | 52 | C; 003 | Kola | 49 | P"
+  },
+  {
+   "correct": "A",
+   "id": "waec-dpr-2020-024",
+   "number": 24,
+   "options": {
+    "A": "Animations",
+    "B": "Charts",
+    "C": "Lists",
+    "D": "Titles"
+   },
+   "solution": "Charts, lists and titles are objects placed on a slide layout; animations are effects applied to objects, not layout objects.",
+   "stem": "Which of the following objects is not located on the slide layout"
+  },
+  {
+   "correct": "A",
+   "id": "waec-dpr-2020-025",
+   "number": 25,
+   "options": {
+    "A": "COBOL",
+    "B": "CSS",
+    "C": "HTML",
+    "D": "PHP"
+   },
+   "solution": "CSS, HTML and PHP are tools a web developer uses; COBOL is a business programming language, not a web development tool.",
+   "stem": "The following programming tools are employed by a web developer except"
+  },
+  {
+   "correct": "C",
+   "id": "waec-dpr-2020-026",
+   "number": 26,
+   "options": {
+    "A": "webcam",
+    "B": "scanners",
+    "C": "joystick",
+    "D": "digital camera"
+   },
+   "solution": "Webcams, scanners and digital cameras capture graphics; a joystick is a control/input device and does not capture graphics.",
+   "stem": "Graphics can be captured using the following devices except"
+  },
+  {
+   "correct": "C",
+   "id": "waec-dpr-2020-027",
+   "number": 27,
+   "options": {
+    "A": "Distilled water",
+    "B": "Engine oil",
+    "C": "Isopropyl alcohol",
+    "D": "Kerosene"
+   },
+   "solution": "Isopropyl alcohol is the cleaning substance used for a mouse ball; water, engine oil and kerosene are unsuitable.",
+   "stem": "Which of the following substances is used for cleaning the mouse ball"
+  },
+  {
+   "correct": "D",
+   "id": "waec-dpr-2020-028",
+   "number": 28,
+   "options": {
+    "A": "is not recognized by the system",
+    "B": "unmounts itself from the system",
+    "C": "pointer changes appearance",
+    "D": "pointer moves erratically"
+   },
+   "solution": "A dirty mouse ball makes the pointer move erratically across the screen.",
+   "stem": "One characteristics of a dirty mouse is that the mouse"
+  },
+  {
+   "correct": "D",
+   "id": "waec-dpr-2020-029",
+   "number": 29,
+   "options": {
+    "A": "software piracy",
+    "B": "phishing",
+    "C": "pharming",
+    "D": "ethical hacking"
+   },
+   "solution": "Software piracy, phishing and pharming are irresponsible and unlawful; ethical hacking is the responsible use of computer skills.",
+   "stem": "One responsible way of using the computer is"
+  },
+  {
+   "correct": "D",
+   "id": "waec-dpr-2020-030",
+   "number": 30,
+   "options": {
+    "A": "computer ethics",
+    "B": "computer maintenance",
+    "C": "laboratory rules",
+    "D": "safety measures"
+   },
+   "solution": "Activities carried out to protect the user from hazards while using the computer are safety measures.",
+   "stem": "Any activity carried out to protect the user from hazards while using the computer is called"
+  },
+  {
+   "correct": "C",
+   "id": "waec-dpr-2020-031",
+   "number": 31,
+   "options": {
+    "A": "Install the latest operating system version",
+    "B": "Install a single user antivirus software",
+    "C": "implement an internet security software",
+    "D": "deploy online transaction application"
+   },
+   "solution": "An internet security software suite protects a computer on the World Wide Web from threats; a single-user antivirus alone is narrower, and installing an operating system or a transaction application does not provide that protection.",
+   "stem": "In order to protect a computer on the World Wide Web from threats, the user should"
+  },
+  {
+   "correct": "C",
+   "id": "waec-dpr-2020-032",
+   "number": 32,
+   "options": {
+    "A": "database backup",
+    "B": "data recovery",
+    "C": "network maintenance",
+    "D": "user authentication"
+   },
+   "solution": "A database administrator performs database backup, data recovery and user authentication; network maintenance is the network administrator's responsibility.",
+   "stem": "Responsibilities of a database administrator includes the following except performing"
+  },
+  {
+   "correct": "D",
+   "id": "waec-dpr-2020-033",
+   "number": 33,
+   "options": {
+    "A": "Avast anti malware",
+    "B": "Kaspersky",
+    "C": "Norton",
+    "D": "Trojan horse"
+   },
+   "solution": "Avast, Kaspersky and Norton are anti-malware tools; a Trojan horse is itself a virus/malware, not a protection tool.",
+   "stem": "The following tools are used for protecting the computer against virus attack except"
+  },
+  {
+   "correct": "A",
+   "id": "waec-dpr-2020-034",
+   "number": 34,
+   "options": {
+    "A": "worm",
+    "B": "Trojan",
+    "C": "Plug-ins",
+    "D": "Driver"
+   },
+   "solution": "A worm replicates itself and spreads without being executed by the user; a Trojan needs the user to run it.",
+   "stem": "Which of the following software replicates itself without being executed by the user"
+  },
+  {
+   "correct": "A",
+   "id": "waec-dpr-2020-035",
+   "number": 35,
+   "options": {
+    "A": "a relation",
+    "B": "a schema",
+    "C": "a tuple",
+    "D": "an attribute"
+   },
+   "solution": "In relational database notation, Furniture(Table, Chair, Wardrobe), Furniture is the name of the relation.",
+   "stem": "In the model, Furniture (Table, Chair, Wardrobe), Furniture is..."
+  },
+  {
+   "correct": "D",
+   "id": "waec-dpr-2020-036",
+   "number": 36,
+   "options": {
+    "A": "Modification of information",
+    "B": "Insertion of new information",
+    "C": "Deletion of information",
+    "D": "Creating of information"
+   },
+   "solution": "Modification, insertion and deletion of information are Data Manipulation Language operations; creating (defining) information structures uses Data Definition Language, not DML.",
+   "stem": "Which of the following database operations does not require a Data Manipulation Language?"
+  },
+  {
+   "correct": "B",
+   "id": "waec-dpr-2020-037",
+   "number": 37,
+   "options": {
+    "A": "Index",
+    "B": "random",
+    "C": "sequential",
+    "D": "serial"
+   },
+   "solution": "In random (direct) file organisation, records can be accessed in any sequence, unlike sequential or serial organisation.",
+   "stem": "The file organisation method which allows records to be accessed in any sequence is"
+  },
+  {
+   "correct": "A",
+   "id": "waec-dpr-2020-038",
+   "number": 38,
+   "options": {
+    "A": "indexed file organization",
+    "B": "random file organization",
+    "C": "sequential file organization",
+    "D": "serial file organization"
+   },
+   "solution": "Indexed file organisation keeps an index (a reference) that identifies a record in relation to other records.",
+   "stem": "A file organization that has reference which identifies a record in relation to other records is called..."
+  },
+  {
+   "correct": "A",
+   "id": "waec-dpr-2020-039",
+   "number": 39,
+   "options": {
+    "A": "database administrator",
+    "B": "programmer",
+    "C": "system administrator",
+    "D": "system analyst"
+   },
+   "solution": "Providing access control is the database administrator's responsibility.",
+   "stem": "Providing access control to a school is the responsibility of a"
+  },
+  {
+   "correct": "A",
+   "id": "waec-dpr-2020-040",
+   "number": 40,
+   "options": {
+    "A": "a distributed database",
+    "B": "a parallel database",
+    "C": "an extranet",
+    "D": "an internet"
+   },
+   "solution": "Figure 1 shows four sites, each with its own database (DB1-DB4), linked through a computer network: data held at multiple sites over a network is a distributed database.",
+   "stem": "Figure 1 ABOVE depicts.",
+   "image": "/images/waec/data-processing/2020/waec-2020-dpr-obj-40.jpeg"
+  }
+ ]
+}

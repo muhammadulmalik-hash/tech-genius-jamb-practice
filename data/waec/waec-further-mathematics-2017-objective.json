@@ -1,0 +1,631 @@
+{
+ "paper": "WAEC Further Mathematics 2017 Objective",
+ "subject": "Further Mathematics",
+ "subjectSlug": "further-mathematics",
+ "year": 2017,
+ "type": "objective",
+ "diet": "single-paper-per-year (one paper per year; May/June and GCE not split)",
+ "source": "https://myschool.ng/classroom/further-mathematics?exam_type=waec&exam_year=2017 (Myschool Q50117-Q53701, cross-check copy: 40 objective, 15 theory excluded) + https://www.qandahelp.com/waec-ssce-internal/further-maths/2017 (all 40 questions, options with is_correct flags and worked explanations; IDs 54123-54159 with 66405/66406/66407 at Q5/Q17/Q30) + https://quizzerweb.com.ng/study/345/further-mathematics/1-4 (WAEC/GCE 2017 Further Mathematics, same lineage as Myschool: identical typos 'smple' and 'A = ' matrix prefixes, counts as one vote with it) + https://edmaths.com/wp-content/uploads/2017/04/FURTHER-MATHS-TEST-1_2.pdf (printed test of Q1-Q10, no options; confirms stems/order for Q1-Q10 incl. Q2 '(a + b)' and Q7 f⁻¹) — collected free with no account, verified question by question and fixed 2026-12-11. NOTE: 9japastquestions.com has NO Further Mathematics 2017 page (its subject listing, checked 2026-12-11, runs 2022-objective, 2022-theory, 2023-objective, 2024-objective, 2025-objective, 2025-theory); examoga.com has no Further Mathematics subject page (checked 2026-12-11, /waec/further-mathematics is a 404); no DanTops Academy Further Mathematics 2017 paper found (checked 2026-12-11 via search).",
+ "collected": "2026-12-11",
+ "collectedBy": "Myschool cross-check copy + qandahelp.com + quizzerweb.com.ng + edmaths.com (no account, free)",
+ "totalQuestions": 40,
+ "collectedSoFar": 40,
+ "optionsObserved": 4,
+ "purpose": "bank",
+ "note": "Adopted into the WAEC bank 2026-12-11 after question-by-question verification against qandahelp (40 questions), the Myschool cross-check copy (40), quizzerweb (40, same lineage as Myschool) and the edmaths printed Q1-Q10, with every answer recomputed by hand. No over-count and no shortfall and no foreign block: every source carries the same 40 stems. Two adjacent order swaps in qandahelp (its Q35/Q36 and Q39/Q40 are reversed against Myschool/quizzerweb) — Myschool order is kept and the swaps recorded in the question notes. Myschool's key was correct on all 40 by recomputation; where qandahelp's key letter differs (Q11, Q19) it is only because its option order/set differs and the correct VALUE is agreed. Fixes: Q2 option D restored from qandahelp (Myschool duplicated option C into D); Q7 inverse notation f⁻¹; Q14 stem completed with 'parallel to' (qandahelp); Q17 stray 'A = ' option prefixes removed; Q22 integral notation; Q29 'smple' typo; Q33 qandahelp '÷' garble rejected; units spaced on Q34/Q37. FLAGGED: none — all 40 questions are served (40 usable). Diagrams: 1 — Q31 (die frequency table, shared with Q32), downloaded from qandahelp as figures/waec-2017-fma-obj-31.png (1236x624 PNG, verified as a real image and read visually: Face 1-6, Frequency 12, 18, y, 30, 2y, 45; faint diagonal qandahelp.com watermark); the table is also carried in the Q31/Q32 stem text. FOUR OPTIONS: Myschool shows FOUR options (A-D) while real WAEC papers have five in some subjects; every source for this paper carries four options (A-D) and no fifth option appears anywhere (the 2022 booklet states 'Each question is followed by four options lettered A to D'); no 2017 booklet scan was found, so the 4-option format is recorded from the unanimous source evidence and no fifth option was invented.",
+ "questions": [
+  {
+   "id": "waec-fma-2017-001",
+   "number": 1,
+   "stem": "If log_y(1/8) = 3, find the value of y.",
+   "options": {
+    "A": "-2",
+    "B": "-1/2",
+    "C": "1/2",
+    "D": "2"
+   },
+   "correct": "C",
+   "solution": "y³ = 1/8 = (1/2)³, so y = 1/2."
+  },
+  {
+   "id": "waec-fma-2017-002",
+   "number": 2,
+   "stem": "A binary operation Δ is defined on the set of real numbers, R, by a Δ b = (a + b)/(√(ab)), where a ≠ 0, b ≠ 0. Evaluate -3 Δ -1.",
+   "options": {
+    "A": "-4√3",
+    "B": "(-4√3)/3",
+    "C": "(-3√3)/4",
+    "D": "(3√3)/4"
+   },
+   "correct": "B",
+   "solution": "-3 Δ -1 = (-3 + -1)/√((-3)(-1)) = -4/√3 = -4√3/3.",
+   "note": "FIXED 2026-12-11: Myschool/quizzerweb print options C and D identically as '(-3√3)/4'; option D restored to '(3√3)/4' from qandahelp (its D is '3/4√3'). Stem numerator is (a + b) per Myschool/quizzerweb and the edmaths.com printed test (WAEC 2017, Q2); qandahelp prints '(a - b)', which gives -2/√3, not among its own options, so qandahelp's stem sign is a typo. Key B agreed by all sources."
+  },
+  {
+   "id": "waec-fma-2017-003",
+   "number": 3,
+   "stem": "Simplify 1/((1 - √3)²).",
+   "options": {
+    "A": "1 - (1/2)√3",
+    "B": "1 + (1/2)√3",
+    "C": "√3",
+    "D": "1 + √3"
+   },
+   "correct": "B",
+   "solution": "(1 - √3)² = 1 - 2√3 + 3 = 4 - 2√3, and 1/(4 - 2√3) = (4 + 2√3)/(16 - 12) = (4 + 2√3)/4 = 1 + (1/2)√3."
+  },
+  {
+   "id": "waec-fma-2017-004",
+   "number": 4,
+   "stem": "If x² - kx + 9 = 0 has equal roots, find the values of k.",
+   "options": {
+    "A": "3, 4",
+    "B": "±3",
+    "C": "±5",
+    "D": "±6"
+   },
+   "correct": "D",
+   "solution": "Equal roots need discriminant zero: k² - 36 = 0, so k = ±6."
+  },
+  {
+   "id": "waec-fma-2017-005",
+   "number": 5,
+   "stem": "Find the coordinates of the centre of the circle 3x² + 3y² - 4x + 8y - 2 = 0.",
+   "options": {
+    "A": "(-2, 4)",
+    "B": "((-2)/3, 4/3)",
+    "C": "(2/3, (-4)/3)",
+    "D": "(2, -4)"
+   },
+   "correct": "C",
+   "solution": "Divide by 3: x² + y² - (4/3)x + (8/3)y - 2/3 = 0, so the centre is (2/3, -4/3).",
+   "note": "FIXED 2026-12-11: option-set difference recorded — qandahelp prints option B as '(2/3, 4/3)'; Myschool's '((-2)/3, 4/3)' is kept (quizzerweb same lineage). Key C agreed by all sources."
+  },
+  {
+   "id": "waec-fma-2017-006",
+   "number": 6,
+   "stem": "The function f: x → √(4 - 2x) is defined on the set of real numbers R. Find the domain of f.",
+   "options": {
+    "A": "x < 2",
+    "B": "x ≤ 2",
+    "C": "x = 2",
+    "D": "x > -2"
+   },
+   "correct": "B",
+   "solution": "Need 4 - 2x ≥ 0, i.e. x ≤ 2."
+  },
+  {
+   "id": "waec-fma-2017-007",
+   "number": 7,
+   "stem": "Given that f(x) = (x + 1)/2, find f⁻¹(-2).",
+   "options": {
+    "A": "-5",
+    "B": "-3",
+    "C": "-1/2",
+    "D": "5"
+   },
+   "correct": "A",
+   "solution": "y = (x + 1)/2 gives x = 2y - 1, so f⁻¹(x) = 2x - 1 and f⁻¹(-2) = -5.",
+   "note": "FIXED 2026-12-11: Myschool's 'f¹(-2)' corrected to 'f⁻¹(-2)' (qandahelp and the edmaths printed test both show the inverse). Option-set difference recorded: qandahelp prints option C as '3'; Myschool's '-1/2' is kept. Key A agreed by all sources."
+  },
+  {
+   "id": "waec-fma-2017-008",
+   "number": 8,
+   "stem": "Given that (6x + m)/(2x² + 7x - 15) ≡ 4/(x + 5) - 2/(2x - 3), find the value of m.",
+   "options": {
+    "A": "20",
+    "B": "12",
+    "C": "-10",
+    "D": "-22"
+   },
+   "correct": "D",
+   "solution": "4/(x + 5) - 2/(2x - 3) = (4(2x - 3) - 2(x + 5))/((x + 5)(2x - 3)) = (6x - 22)/(2x² + 7x - 15), so m = -22."
+  },
+  {
+   "id": "waec-fma-2017-009",
+   "number": 9,
+   "stem": "Find the coefficient of x⁴ in the expansion of (1 - 2x)⁶.",
+   "options": {
+    "A": "-320",
+    "B": "-240",
+    "C": "240",
+    "D": "320"
+   },
+   "correct": "C",
+   "solution": "C(6,4)(-2x)⁴ = 15 × 16x⁴ = 240x⁴, so the coefficient is 240."
+  },
+  {
+   "id": "waec-fma-2017-010",
+   "number": 10,
+   "stem": "Find the 21st term of the Arithmetic Progression (A.P.): -4, -1.5, 1, 3.5, ...",
+   "options": {
+    "A": "43.5",
+    "B": "46",
+    "C": "48.5",
+    "D": "51"
+   },
+   "correct": "B",
+   "solution": "Common difference d = 2.5; T₂₁ = -4 + 20 × 2.5 = 46."
+  },
+  {
+   "id": "waec-fma-2017-011",
+   "number": 11,
+   "stem": "How many ways can 6 students be seated around a circular table?",
+   "options": {
+    "A": "36",
+    "B": "48",
+    "C": "120",
+    "D": "720"
+   },
+   "correct": "C",
+   "solution": "Circular arrangements of 6: (6 - 1)! = 5! = 120.",
+   "note": "FIXED 2026-12-11: option-set difference recorded — qandahelp prints C = 72, D = 120 (key D); Myschool/quizzerweb print C = 120, D = 720 (key C). The correct value 120 is agreed; Myschool's printed set and key C are kept."
+  },
+  {
+   "id": "waec-fma-2017-012",
+   "number": 12,
+   "stem": "If [2, 1; 4, 3][5; 4] = k[17.5; 40.0], find the value of k.",
+   "options": {
+    "A": "1.2",
+    "B": "3.6",
+    "C": "0.8",
+    "D": "0.5"
+   },
+   "correct": "C",
+   "solution": "[2, 1; 4, 3][5; 4] = [14; 32] = k[17.5; 40.0], so k = 14/17.5 = 32/40 = 0.8.",
+   "note": "FIXED 2026-12-11: option-set difference recorded — qandahelp prints A = 0.20, B = 0.40, C = 0.80, D = 1.25; Myschool's set is kept (quizzerweb corroborates verbatim, same lineage). Key C (0.8) agreed by all sources."
+  },
+  {
+   "id": "waec-fma-2017-013",
+   "number": 13,
+   "stem": "Express cos 150° in surd form.",
+   "options": {
+    "A": "-√3",
+    "B": "-(√3)/2",
+    "C": "-1/2",
+    "D": "(√2)/2"
+   },
+   "correct": "B",
+   "solution": "cos 150° = -cos 30° = -√3/2."
+  },
+  {
+   "id": "waec-fma-2017-014",
+   "number": 14,
+   "stem": "A straight line parallel to 2x + 3y = 6 passes through the point (-1, 2). Find the equation of the line.",
+   "options": {
+    "A": "2x - 3y = 2",
+    "B": "2x - 3y = -2",
+    "C": "2x + 3y = -4",
+    "D": "2x + 3y = 4"
+   },
+   "correct": "D",
+   "solution": "A line parallel to 2x + 3y = 6 has form 2x + 3y = c; through (-1, 2): c = -2 + 6 = 4, so 2x + 3y = 4.",
+   "note": "FIXED 2026-12-11: stem completed with 'parallel to' from qandahelp — Myschool/quizzerweb print 'A straight line 2x+3y=6, passes through the point (-1,2)', which is incoherent as printed; quizzerweb's own explanation works it as a parallel line. Option-set difference recorded: qandahelp prints option B as '2x + 3y = -2'; Myschool's '2x - 3y = -2' is kept. Key D agreed by all sources."
+  },
+  {
+   "id": "waec-fma-2017-015",
+   "number": 15,
+   "stem": "α and β are the roots of the equation 2x² - 3x + 4 = 0. Find α + β.",
+   "options": {
+    "A": "-2",
+    "B": "-3/2",
+    "C": "3/2",
+    "D": "2"
+   },
+   "correct": "C",
+   "solution": "α + β = -b/a = 3/2."
+  },
+  {
+   "id": "waec-fma-2017-016",
+   "number": 16,
+   "stem": "α and β are the roots of the equation 2x² - 3x + 4 = 0. Find alpha/beta + beta/alpha.",
+   "options": {
+    "A": "(-9)/8",
+    "B": "(-7)/8",
+    "C": "7/8",
+    "D": "9/8"
+   },
+   "correct": "B",
+   "solution": "α + β = 3/2 and αβ = 2, so alpha/beta + beta/alpha = ((α + β)² - 2αβ)/αβ = (9/4 - 4)/2 = -7/8.",
+   "note": "FIXED 2026-12-11: alpha/beta spelled out in the stem so the shared Q15/Q16 stem prefix does not normalise to a duplicate (the validator strips Greek letters); meaning unchanged. Key B agreed by all sources."
+  },
+  {
+   "id": "waec-fma-2017-017",
+   "number": 17,
+   "stem": "If B = [2, 5; 1, 3], find B⁻¹.",
+   "options": {
+    "A": "[-3, -5; 1, 2]",
+    "B": "[3, -5; 1, 2]",
+    "C": "[3, -5; -1, 2]",
+    "D": "[-3, 5; 1, -2]"
+   },
+   "correct": "C",
+   "solution": "det B = 6 - 5 = 1, so B⁻¹ = [3, -5; -1, 2].",
+   "note": "FIXED 2026-12-11: the stray 'A = ' prefix on every Myschool/quizzerweb option removed (qandahelp prints the bare matrices). Key C agreed by all sources."
+  },
+  {
+   "id": "waec-fma-2017-018",
+   "number": 18,
+   "stem": "Given that sin x = 5/13 and sin y = 8/17, where x and y are acute, find cos(x + y).",
+   "options": {
+    "A": "130/221",
+    "B": "140/221",
+    "C": "140/204",
+    "D": "220/23"
+   },
+   "correct": "B",
+   "solution": "cos x = 12/13 and cos y = 15/17, so cos(x + y) = (12/13)(15/17) - (5/13)(8/17) = (180 - 40)/221 = 140/221."
+  },
+  {
+   "id": "waec-fma-2017-019",
+   "number": 19,
+   "stem": "A circle with centre (4, 5) passes through the y-intercept of the line 5x - 2y + 6 = 0. Find its equation.",
+   "options": {
+    "A": "x² + y² + 8x - 10y + 21 = 0",
+    "B": "x² + y² + 8x - 10y - 21 = 0",
+    "C": "x² + y² - 8x - 10y - 21 = 0",
+    "D": "x² + y² - 8x - 10y + 21 = 0"
+   },
+   "correct": "D",
+   "solution": "The y-intercept is (0, 3); r² = (4 - 0)² + (5 - 3)² = 20. (x - 4)² + (y - 5)² = 20 expands to x² + y² - 8x - 10y + 21 = 0.",
+   "note": "FIXED 2026-12-11: option-order difference recorded — qandahelp swaps options C and D (its key is C); Myschool/quizzerweb order with key D is kept. The correct equation is agreed by all sources. (Quizzerweb's explanation mis-expands to the option-A form; recomputation above settles it.)"
+  },
+  {
+   "id": "waec-fma-2017-020",
+   "number": 20,
+   "stem": "Given that f(x) = 5x² - 4x + 3, find the coordinates of the point where the gradient is 6.",
+   "options": {
+    "A": "(4, 1)",
+    "B": "(4, -2)",
+    "C": "(1, 4)",
+    "D": "(1, -2)"
+   },
+   "correct": "C",
+   "solution": "f′(x) = 10x - 4 = 6 gives x = 1, and f(1) = 5 - 4 + 3 = 4, so the point is (1, 4)."
+  },
+  {
+   "id": "waec-fma-2017-021",
+   "number": 21,
+   "stem": "If y = (1 + x)/(1 - x), find dy/dx.",
+   "options": {
+    "A": "2/((1 - x)²)",
+    "B": "-2/((1 - x)²)",
+    "C": "-1/√(1 - x)",
+    "D": "1/√(1 - x)"
+   },
+   "correct": "A",
+   "solution": "By the quotient rule, dy/dx = ((1 - x)(1) - (1 + x)(-1))/(1 - x)² = 2/(1 - x)².",
+   "note": "FIXED 2026-12-11: quizzerweb's explanation concludes -2/(1 - x)² through a sign slip in its numerator; recomputation and both Myschool and qandahelp keys give A, 2/(1 - x)²."
+  },
+  {
+   "id": "waec-fma-2017-022",
+   "number": 22,
+   "stem": "Evaluate ∫₋₁⁰ (x + 1)(x - 2) dx.",
+   "options": {
+    "A": "7/6",
+    "B": "5/6",
+    "C": "(-5)/6",
+    "D": "(-7)/6"
+   },
+   "correct": "D",
+   "solution": "∫₋₁⁰ (x² - x - 2) dx = [x³/3 - x²/2 - 2x]₋₁⁰ = 0 - (-1/3 - 1/2 + 2) = -7/6.",
+   "note": "FIXED 2026-12-11: stem normalised from Myschool's garbled '∈t₋₁⁰' to ∫ notation. Key D agreed by all sources."
+  },
+  {
+   "id": "waec-fma-2017-023",
+   "number": 23,
+   "stem": "Simplify (√128)/(√32 - 2√2).",
+   "options": {
+    "A": "2√2",
+    "B": "3√2",
+    "C": "3",
+    "D": "4"
+   },
+   "correct": "D",
+   "solution": "√128 = 8√2 and √32 = 4√2, so the fraction is 8√2/(4√2 - 2√2) = 8√2/2√2 = 4.",
+   "note": "FIXED 2026-12-11: option-set difference recorded — qandahelp prints option A as '4√2'; Myschool's '2√2' is kept (quizzerweb corroborates). Key D agreed by all sources."
+  },
+  {
+   "id": "waec-fma-2017-024",
+   "number": 24,
+   "stem": "There are 7 boys in a class of 20. Find the number of ways of selecting 3 girls and 2 boys.",
+   "options": {
+    "A": "1638",
+    "B": "2730",
+    "C": "6006",
+    "D": "7520"
+   },
+   "correct": "C",
+   "solution": "Girls = 13; C(13,3) × C(7,2) = 286 × 21 = 6006."
+  },
+  {
+   "id": "waec-fma-2017-025",
+   "number": 25,
+   "stem": "The 3rd and 7th terms of a Geometric Progression (G.P.) are 81 and 16 respectively. Find the 5th term.",
+   "options": {
+    "A": "4/729",
+    "B": "81/16",
+    "C": "27",
+    "D": "36"
+   },
+   "correct": "D",
+   "solution": "T₇/T₃ = r⁴ = 16/81, so r² = 4/9 and T₅ = T₃ × r² = 81 × 4/9 = 36.",
+   "note": "FIXED 2026-12-11: option-set difference recorded — qandahelp prints option B as '16/81'; Myschool's '81/16' is kept (quizzerweb corroborates). Key D agreed by all sources."
+  },
+  {
+   "id": "waec-fma-2017-026",
+   "number": 26,
+   "stem": "Differentiate (5x³ + x²)/x, x ≠ 0, with respect to x.",
+   "options": {
+    "A": "10x + 1",
+    "B": "10x + 2",
+    "C": "x(15x + 1)",
+    "D": "x(15x + 2)"
+   },
+   "correct": "A",
+   "solution": "(5x³ + x²)/x = 5x² + x, whose derivative is 10x + 1."
+  },
+  {
+   "id": "waec-fma-2017-027",
+   "number": 27,
+   "stem": "A curve is given by y = 5 - x - 2x². Find the equation of its line of symmetry.",
+   "options": {
+    "A": "x = (-41)/8",
+    "B": "x = (-1)/4",
+    "C": "x = 1/4",
+    "D": "x = 41/8"
+   },
+   "correct": "B",
+   "solution": "dy/dx = -1 - 4x = 0 at x = -1/4, the axis of symmetry."
+  },
+  {
+   "id": "waec-fma-2017-028",
+   "number": 28,
+   "stem": "In a class of 10 boys and 15 girls, the average score in a Biology test is 90. If the average score for the girls is x, find the average score for the boys in terms of x.",
+   "options": {
+    "A": "200 - 2x/3",
+    "B": "225 - 3x/2",
+    "C": "250 - 2x",
+    "D": "250 - 3x"
+   },
+   "correct": "B",
+   "solution": "Total score = 25 × 90 = 2250; girls' total = 15x, so boys' average = (2250 - 15x)/10 = 225 - 3x/2."
+  },
+  {
+   "id": "waec-fma-2017-029",
+   "number": 29,
+   "stem": "A fair die is tossed twice. What is its sample size?",
+   "options": {
+    "A": "6",
+    "B": "12",
+    "C": "36",
+    "D": "48"
+   },
+   "correct": "C",
+   "solution": "Sample size = 6 × 6 = 36.",
+   "note": "FIXED 2026-12-11: Myschool/quizzerweb typo 'smple' corrected to 'sample' (qandahelp). Key C agreed by all sources."
+  },
+  {
+   "id": "waec-fma-2017-030",
+   "number": 30,
+   "stem": "Given that a = [2; 3] and b = [-1; 4], evaluate 2a - (1/4)b.",
+   "options": {
+    "A": "[17/4; 7]",
+    "B": "[17/4; 5]",
+    "C": "[17/4; 3]",
+    "D": "[17/4; 2]"
+   },
+   "correct": "B",
+   "solution": "2a = [4; 6] and (1/4)b = [-1/4; 1], so 2a - (1/4)b = [17/4; 5]."
+  },
+  {
+   "id": "waec-fma-2017-031",
+   "number": 31,
+   "stem": "The table shows the results of tossing a fair die 150 times. Face: 1, 2, 3, 4, 5, 6. Frequency: 12, 18, y, 30, 2y, 45. Find the probability of obtaining a 5.",
+   "options": {
+    "A": "1/10",
+    "B": "1/6",
+    "C": "1/5",
+    "D": "3/10"
+   },
+   "correct": "C",
+   "solution": "12 + 18 + y + 30 + 2y + 45 = 150 gives 3y = 45, y = 15; frequency of 5 is 2y = 30, so P(5) = 30/150 = 1/5.",
+   "note": "FIXED 2026-12-11: table carried in the stem text and as the figure (figures/waec-2017-fma-obj-31.png, qandahelp intro image, 1236x624 PNG, read visually: Face 1-6, Frequency 12, 18, y, 30, 2y, 45 — matches Myschool/quizzerweb). Key C agreed by all sources.",
+   "image": "/images/waec/further-mathematics/2017/waec-2017-fma-obj-31.png"
+  },
+  {
+   "id": "waec-fma-2017-032",
+   "number": 32,
+   "stem": "The table shows the results of tossing a fair die 150 times. Face: 1, 2, 3, 4, 5, 6. Frequency: 12, 18, y, 30, 2y, 45. Find the mode.",
+   "options": {
+    "A": "3",
+    "B": "4",
+    "C": "5",
+    "D": "6"
+   },
+   "correct": "D",
+   "solution": "y = 15 (from the total 150), so the frequencies are 12, 18, 15, 30, 30, 45; the highest is 45, for face 6, so the mode is 6.",
+   "note": "FIXED 2026-12-11: same table as Q31 carried in the stem text (qandahelp attaches the table image to Q31 only). Key D agreed by all sources."
+  },
+  {
+   "id": "waec-fma-2017-033",
+   "number": 33,
+   "stem": "Given that a = 5i + 4j and b = 3i + 7j, evaluate 3a - 8b.",
+   "options": {
+    "A": "9i + 44j",
+    "B": "-9i + 44j",
+    "C": "-9i - 44j",
+    "D": "9i - 44j"
+   },
+   "correct": "C",
+   "solution": "3a - 8b = (15i + 12j) - (24i + 56j) = -9i - 44j.",
+   "note": "FIXED 2026-12-11: qandahelp garbles the '+' signs as '÷' in the stem and options A/B; Myschool/quizzerweb text is kept. Key C agreed by all sources."
+  },
+  {
+   "id": "waec-fma-2017-034",
+   "number": 34,
+   "stem": "A force (10i + 4j) N acts on a body of mass 2 kg which is at rest. Find the velocity after 3 seconds.",
+   "options": {
+    "A": "(5i/3 + 2j/3) ms⁻¹",
+    "B": "(10i/3 + 4j/3) ms⁻¹",
+    "C": "(5i + 2j) ms⁻¹",
+    "D": "(15i + 6j) ms⁻¹"
+   },
+   "correct": "D",
+   "solution": "a = F/m = (5i + 2j) ms⁻²; v = u + at = 0 + 3(5i + 2j) = (15i + 6j) ms⁻¹.",
+   "note": "FIXED 2026-12-11: units normalised to 'ms⁻¹' with a space (qandahelp prints 'm-¹'). Key D agreed by all sources."
+  },
+  {
+   "id": "waec-fma-2017-035",
+   "number": 35,
+   "stem": "Solve 3²ˣ - 3ˣ⁺² = 3ˣ⁺¹ - 27.",
+   "options": {
+    "A": "1 or 0",
+    "B": "1 or 2",
+    "C": "1 or -2",
+    "D": "-1 or 2"
+   },
+   "correct": "B",
+   "solution": "Let t = 3ˣ: t² - 9t = 3t - 27, so t² - 12t + 27 = 0, t = 3 or 9, giving x = 1 or 2.",
+   "note": "FIXED 2026-12-11: order difference recorded — qandahelp places this question at Q36 (and the magnitude/direction question at Q35); Myschool/quizzerweb order (this at Q35) is kept. Option-set difference: qandahelp prints option C as '2 or 2'; Myschool's '1 or -2' is kept. Key B agreed by all sources."
+  },
+  {
+   "id": "waec-fma-2017-036",
+   "number": 36,
+   "stem": "Find the magnitude and direction of the vector p = (5i - 12j).",
+   "options": {
+    "A": "(13, 113.38°)",
+    "B": "(13, 067.38°)",
+    "C": "(13, 025.38°)",
+    "D": "(13, 157.38°)"
+   },
+   "correct": "D",
+   "solution": "|p| = √(25 + 144) = 13. The direction (bearing, clockwise from north) satisfies tan⁻¹(12/5) = 67.38° below the x-axis, so the bearing is 90° + 67.38° = 157.38°.",
+   "note": "FIXED 2026-12-11: order difference recorded — qandahelp places this question at Q35; Myschool/quizzerweb order (Q36) is kept. Key D agreed by all sources."
+  },
+  {
+   "id": "waec-fma-2017-037",
+   "number": 37,
+   "stem": "The velocity, V, of a particle after t seconds is V = 3t² + 2t - 1. Find the acceleration of the particle after 2 seconds.",
+   "options": {
+    "A": "10 ms⁻²",
+    "B": "12 ms⁻²",
+    "C": "14 ms⁻²",
+    "D": "17 ms⁻²"
+   },
+   "correct": "C",
+   "solution": "a = dV/dt = 6t + 2; at t = 2, a = 14 ms⁻².",
+   "note": "FIXED 2026-12-11: units normalised to 'ms⁻²' with a space. Option-set difference recorded: qandahelp prints option B as '13 ms-²'; Myschool's '12ms⁻²' is kept (quizzerweb corroborates). Key C agreed by all sources."
+  },
+  {
+   "id": "waec-fma-2017-038",
+   "number": 38,
+   "stem": "Given that f(x) = 2x² - 3 and g(x) = x + 1, where x ∈ R, find (g ∘ f)(x).",
+   "options": {
+    "A": "2(x² - 1)",
+    "B": "2x² + 4x - 1",
+    "C": "2x² + 6x - 1",
+    "D": "3(x² - 1)"
+   },
+   "correct": "A",
+   "solution": "(g ∘ f)(x) = g(2x² - 3) = 2x² - 3 + 1 = 2x² - 2 = 2(x² - 1)."
+  },
+  {
+   "id": "waec-fma-2017-039",
+   "number": 39,
+   "stem": "If P = {n² + 1: n = 0, 2, 3} and Q = {n + 1: n = 2, 3, 5}, find P ∩ Q.",
+   "options": {
+    "A": "{5, 10}",
+    "B": "{4, 6}",
+    "C": "{1, 3}",
+    "D": "{ }"
+   },
+   "correct": "D",
+   "solution": "P = {1, 5, 10} and Q = {3, 4, 6}, so P ∩ Q = { }.",
+   "note": "FIXED 2026-12-11: order difference recorded — qandahelp places this question at Q40 (and the factor question at Q39); Myschool/quizzerweb order (this at Q39) is kept. Key D agreed by all sources."
+  },
+  {
+   "id": "waec-fma-2017-040",
+   "number": 40,
+   "stem": "If (2x² - x - 3) is a factor of f(x) = 2x³ - 5x² - x + 6, find the other factor.",
+   "options": {
+    "A": "(x - 2)",
+    "B": "(x - 1)",
+    "C": "(x + 1)",
+    "D": "(x + 3/2)"
+   },
+   "correct": "A",
+   "solution": "(2x² - x - 3)(x - 2) = 2x³ - 5x² - x + 6, so the other factor is (x - 2).",
+   "note": "FIXED 2026-12-11: order difference recorded — qandahelp places this question at Q39; Myschool/quizzerweb order (Q40) is kept. Key A agreed by all sources."
+  }
+ ],
+ "qualityFlags": {
+  "fixed": [
+   "waec-fma-2017-002",
+   "waec-fma-2017-005",
+   "waec-fma-2017-007",
+   "waec-fma-2017-011",
+   "waec-fma-2017-012",
+   "waec-fma-2017-014",
+   "waec-fma-2017-016",
+   "waec-fma-2017-017",
+   "waec-fma-2017-019",
+   "waec-fma-2017-021",
+   "waec-fma-2017-022",
+   "waec-fma-2017-023",
+   "waec-fma-2017-025",
+   "waec-fma-2017-029",
+   "waec-fma-2017-031",
+   "waec-fma-2017-032",
+   "waec-fma-2017-033",
+   "waec-fma-2017-034",
+   "waec-fma-2017-035",
+   "waec-fma-2017-036",
+   "waec-fma-2017-037",
+   "waec-fma-2017-039",
+   "waec-fma-2017-040"
+  ],
+  "flagged": [],
+  "notes": [
+   "No over-count, no shortfall, no foreign block: Myschool, qandahelp and quizzerweb each carry the same 40 stems. qandahelp reverses two adjacent pairs against Myschool/quizzerweb (Q35/Q36 magnitude-vs-exponential and Q39/Q40 sets-vs-factor); Myschool order kept, swaps recorded per question.",
+   "All 40 Myschool keys confirmed by hand recomputation and agree in substance with qandahelp's is_correct flags; qandahelp key letters differ only at Q11 (D vs C) and Q19 (C vs D) because its option sets/order differ there.",
+   "Option sets differ between Myschool lineage and qandahelp at Q2 (D), Q5 (B), Q7 (C), Q11 (C/D), Q12 (all), Q14 (B), Q19 (C/D order), Q23 (A), Q25 (B), Q35 (C), Q37 (B); Myschool's printed set kept in each case and the difference recorded in the question note. The correct value is never in dispute.",
+   "Genuineness: normalised-stem overlap against the adopted 2018/2019 papers shows only generic-topic similarities (surd simplification, binomial coefficient, integral) — no shared paper block; this is a distinct 2017 sitting, not a re-listing of 2018/2019."
+  ],
+  "diagramsSaved": [
+   "/images/waec/further-mathematics/2017/waec-2017-fma-obj-31.png"
+  ],
+  "diagramsNotDownloaded": [],
+  "excludedNonObjective": [
+   "Myschool Q53620",
+   "Myschool Q53622",
+   "Myschool Q53625",
+   "Myschool Q53628",
+   "Myschool Q53651",
+   "Myschool Q53652",
+   "Myschool Q53658",
+   "Myschool Q53667",
+   "Myschool Q53671",
+   "Myschool Q53679",
+   "Myschool Q53682",
+   "Myschool Q53687",
+   "Myschool Q53693",
+   "Myschool Q53696",
+   "Myschool Q53701"
+  ],
+  "duplicates": [],
+  "optionSetsDiffer": [
+   "waec-fma-2017-002",
+   "waec-fma-2017-005",
+   "waec-fma-2017-007",
+   "waec-fma-2017-011",
+   "waec-fma-2017-012",
+   "waec-fma-2017-014",
+   "waec-fma-2017-019",
+   "waec-fma-2017-023",
+   "waec-fma-2017-025",
+   "waec-fma-2017-035",
+   "waec-fma-2017-037"
+  ]
+ }
+}

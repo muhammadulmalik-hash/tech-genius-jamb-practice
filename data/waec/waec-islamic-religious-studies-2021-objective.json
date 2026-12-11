@@ -1,0 +1,703 @@
+{
+ "collected": "2026-12-11",
+ "collectedBy": "9japastquestions.com (no account, free)",
+ "collectedSoFar": 50,
+ "diet": "single-paper-per-year (one paper per year; May/June and GCE not split)",
+ "note": "Adopted from the 9japastquestions.com WAEC IRS 2021 Objective paper (50 objective questions, 4 options each, with keys and explanations). Cross-checked question by question against the Myschool cross-check copy (48 of the 50 stems, in scrambled order; Myschool holds only 48 of the real paper's 50) and DanTops Academy 2021 (the same 48, in Myschool's order, with worked solutions on the 19 per-question pages fetched). 9JP supplies the 2 questions Myschool and DanTops both lack (Q49 Qur'an 17:23-24; Q50 the Sunnah). Key fix (1): Q28 A->B (Surah al-'Alaq v3 is followed by v4, 'Alladhi \\'allama bil-qalam') - proved by the Qur'an text and corroborated by Myschool and DanTops, which both key the same answer text. Keys kept from 9JP against the Myschool/DanTops lineage (each proved by subject knowledge and/or the opposing source's own explanation): Q8 B (al-Jami'), Q11 C (da'if = defects in isnad/matn; fabricated is mawdu'), Q17 B (Khadijah was 40), Q23 D (paper - the Qur'an was not preserved on paper in the Prophet's time), Q27 D (getting rich quickly is not a function of marriage; DanTops' own solution says so), Q34 A (best of judges; DanTops' own solution says 'best judge' while keying 'architect'), Q35 B (first Aqabah pledge 621 CE), Q37 B (Ibn Majah died in Qazwin 273 AH), Q38 A ('Abbas), Q43 D (poetic rhythm is the Makkan trait; criminal injunctions and long verses are Madinan). Typo fixes: Q1 D 'tashaluhud' -> 'tashahhud', Q4 B 'important of intension' -> 'importance of intention', Q12 A 'lord of the day break' -> 'lord of the daybreak', Q20 B 'hearth' -> 'heart', Q26 A 'al-manal' -> 'al-Manat', Q29 D restored ('(none)' -> 'abolition of usury', from Myschool/DanTops), Q48 C 'trust worthy' -> 'trustworthy'. One question remains flagged and is excluded from the served set: Q29 (Hadith 5 lessons - the two lineages disagree on the key and the restored set has two defensible 'except' answers; see its flag). The 2025 flagged Q38 stem (first king of Mali to accept Islam) does not recur in this 2021 set - no Mali question appears ('Mali' occurs only inside 'Maliki' in Q19). qandahelp carries no IRS 2021 paper (its year listing runs 2022-2025 only), so it could not corroborate. Skolra's 2021 page loads but its questions are not in the fetched HTML (JS-rendered); not used. No diagram questions in this paper; no figures to download.",
+ "optionsObserved": 4,
+ "paper": "WAEC Islamic Religious Studies 2021 Objective",
+ "purpose": "bank",
+ "qualityFlags": {
+  "diagramsNotDownloaded": [],
+  "diagramsSaved": [],
+  "duplicates": [],
+  "excludedNonObjective": "DanTops lists 6 theory questions for 2021 (Q49-Q54) after the 48 objective ones; the theory section was not collected (objective paper only): Q49 terms of the treaty of Hudaybiyyah; Q50 custody of children (al-Hadanah); Q51 five Hadith terminologies; Q52 complete and translate Q.17:23; Q53 Hadith vs Sunnah; Q54 essay on the pillars of Islam.",
+  "fixed": [
+   "waec-irs-2021-001",
+   "waec-irs-2021-004",
+   "waec-irs-2021-012",
+   "waec-irs-2021-020",
+   "waec-irs-2021-026",
+   "waec-irs-2021-028",
+   "waec-irs-2021-029",
+   "waec-irs-2021-038",
+   "waec-irs-2021-048"
+  ],
+  "flagged": [
+   "waec-irs-2021-029"
+  ],
+  "notes": [
+   "No source conflict on the SET itself: 9japastquestions (50 stems), Myschool (48 stems) and DanTops (48 stems) all carry the same paper - 9JP's order is a scramble of the Myschool/DanTops order, and 9JP alone holds the 2 questions the other two lack (Q49, Q50). Unlike IRS 2022 (a re-listing of adopted IRS 2025), the 2021 set shares 0/50 stems with the bank's 2023, 2024 and 2025 papers (exact normalised match; the only loose 6-word-head matches are generic openers on different questions).",
+   "Myschool and DanTops share one lineage for this year: identical stems in the identical order, identical typos ('diaf', 'ghust', 'survivor', 'admoniion', 'tradtionist', 'Bodah', 'Udud'), the same 48 questions (both lack the same 2), and the same keys wherever they disagree with 9japastquestions. They count as ONE vote wherever they agree against 9japastquestions.",
+   "Keys kept from 9japastquestions against the Myschool/DanTops lineage, with the proof for each: Q8 B - Sahih al-Bukhari's full title is al-Jami' al-Sahih and at-Tirmidhi's is Jami' at-Tirmidhi ('Musamaf'/'Musannaf' is a different genre); Q11 C - da'if is weakness from defects in isnad/matn, while a fabricated tradition is mawdu', a separate category (confirmed by standard hadith-classification references); Q17 B - Khadijah was 40 when she married the Prophet, who was 25; Q23 D - paper was not used to preserve the Qur'an in the Prophet's time (leather, rock/bone and memory were); Q27 D - DanTops' own solution says marriage 'does not make one get rich quick', contradicting its key B; Q34 A - DanTops' own solution says 'Allah is the best judge' while keying D 'architect'; Q35 B - the first pledge of Aqabah was 621 CE, a year before the Hijrah; Q37 B - Ibn Majah died in Qazwin in 273 AH; Q38 A - al-'Abbas is the uncle among the options who headed Banu Hashim (Hamzah never did), corroborated by an independent solver keying Abbas for this exact question; Q43 D - short rhythmic verses are the Makkan trait, while criminal injunctions and long verses are Madinan (the option set itself forces D: A and B are Madinan traits and C is the standard Madinan-side distractor).",
+   "Q37's stem prints 'died in Qazwin in 273 C.E' in both sources; the year is 273 AH (886 CE). Left as printed - the key (Ibn Majah) is unaffected.",
+   "Q15's stem ends 'suratul-' in both sources (the options - Kafirun, Ikhlas, Falaq, Qadr - complete it). Left as printed.",
+   "Q50's solution had 9japastquestions site boilerplate appended ('Advertisement Sign up free...'); stripped. Q8 and Q28 and Q38 solutions rewritten; see per-question notes in the adoption report.",
+   "Second-set trap, not merged: no second sitting was found for 2021. All three 2021 sources agree on the same single objective set (48 shared + 2 on 9JP only). The known second-set case for this subject is 9JP's 2025 set (probably GCE - already recorded in the bank 2025 note); it is not a 2021 set and was not merged."
+  ],
+  "solutionsRewritten": [
+   "waec-irs-2021-008",
+   "waec-irs-2021-028",
+   "waec-irs-2021-038"
+  ]
+ },
+ "questions": [
+  {
+   "correct": "A",
+   "id": "waec-irs-2021-001",
+   "number": 1,
+   "options": {
+    "A": "taslim",
+    "B": "basmalla",
+    "C": "tahlil",
+    "D": "tashahhud"
+   },
+   "solution": "The Prophet said, as reported by Ali, that the key to salah is purification (which makes it forbidden to break, i.e. the start), and what makes it permissible (the end) is taslim.",
+   "stem": "A complete prayer ends with"
+  },
+  {
+   "correct": "A",
+   "id": "waec-irs-2021-002",
+   "number": 2,
+   "options": {
+    "A": "consensus opinion of scholars",
+    "B": "analogical reduction",
+    "C": "established basis for justice",
+    "D": "norms and tradition"
+   },
+   "solution": "Ijma'a is the consensus of opinions of Muslim scholars; it is the third source of Shari'ah law.",
+   "stem": "Ijma'a as a secondary source of Islamic law implies"
+  },
+  {
+   "correct": "A",
+   "id": "waec-irs-2021-003",
+   "number": 3,
+   "options": {
+    "A": "fatihah",
+    "B": "kafirun",
+    "C": "falaq",
+    "D": "ikhlas"
+   },
+   "solution": "Ad-Dhikr is one of the names of the Qur'an, just as ummul-kitab (mother of the book) is one of the names of Suratul Fatihah.",
+   "stem": "Ad-Dhikr is to Qur'an as ummul-kitab is to"
+  },
+  {
+   "correct": "A",
+   "id": "waec-irs-2021-004",
+   "number": 4,
+   "options": {
+    "A": "the fear of Allah",
+    "B": "importance of intention",
+    "C": "avoidance of vain talk",
+    "D": "avoidance of innovation"
+   },
+   "solution": "In hadith 18 of an-Nawawi, the Prophet told Mu'adh and Abu Dharrin to fear Allah.",
+   "stem": "One of the issues discussed in hadith 18 of an-Nawawi is about"
+  },
+  {
+   "correct": "B",
+   "id": "waec-irs-2021-005",
+   "number": 5,
+   "options": {
+    "A": "Yusuf (AS)",
+    "B": "Ibrahim (AS)",
+    "C": "Daud (AS)",
+    "D": "Isa (AS)"
+   },
+   "solution": "Allah revealed the Suhuf (scrolls) to Prophet Ibrahim (and Musa), just as the Qur'an was revealed to Muhammad (S.A.W).",
+   "stem": "The Qur'an is to Muhammad (S.A.W) as suhuf is to"
+  },
+  {
+   "correct": "C",
+   "id": "waec-irs-2021-006",
+   "number": 6,
+   "options": {
+    "A": "he wants to join a congregational prayer",
+    "B": "he is in a hurry to perform prayer",
+    "C": "access to water is very difficult",
+    "D": "time of prayer has elapsed"
+   },
+   "solution": "If a Muslim is unable to get water for purification, or using water would cause harm, tayammum is performed as an alternative to ablution with water.",
+   "stem": "Tayammum is performed by a Muslim when"
+  },
+  {
+   "correct": "C",
+   "id": "waec-irs-2021-007",
+   "number": 7,
+   "options": {
+    "A": "haydah",
+    "B": "nifas",
+    "C": "dukhul al-islam",
+    "D": "janaba"
+   },
+   "solution": "Dukhul al-Islam literally means entering Islam; thus, the ghusul performed by a convert is called ghusl dukhul al-Islam.",
+   "stem": "The type of ghusul performed by a new convert to Islam is"
+  },
+  {
+   "correct": "B",
+   "id": "waec-irs-2021-008",
+   "number": 8,
+   "options": {
+    "A": "ahkam",
+    "B": "jami",
+    "C": "sunan",
+    "D": "musannaf"
+   },
+   "solution": "Both collections are called al-Jami': Sahih al-Bukhari's full title is al-Jami' al-Sahih and at-Tirmidhi's work is Jami' at-Tirmidhi.",
+   "stem": "The works of Imam Bukhari and At-Tirmidhi are both called"
+  },
+  {
+   "correct": "A",
+   "id": "waec-irs-2021-009",
+   "number": 9,
+   "options": {
+    "A": "resurrection",
+    "B": "paradise",
+    "C": "destiny",
+    "D": "hell"
+   },
+   "solution": "Al-qiyamah means the resurrection, just as al-'akhira means the hereafter.",
+   "stem": "Al-'akhira is to hereafter as Al-qiyamah is to"
+  },
+  {
+   "correct": "A",
+   "id": "waec-irs-2021-010",
+   "number": 10,
+   "options": {
+    "A": "sujud",
+    "B": "ruku",
+    "C": "qiyam",
+    "D": "julus"
+   },
+   "solution": "The ad-dhikr 'Subhana rabbiyal-a'la faghfir li' is recited while a Muslim is in sujud (prostration) during salah.",
+   "stem": "Subhana rabbiyal-a'la faghfir li is recited when the worshipper is at"
+  },
+  {
+   "correct": "C",
+   "id": "waec-irs-2021-011",
+   "number": 11,
+   "options": {
+    "A": "it is sometimes supported with evidence",
+    "B": "all its transmitters are reliable",
+    "C": "it has defects in its isnad and matn",
+    "D": "it is a fabricated tradition"
+   },
+   "solution": "A hadith is categorised as da'if (weak) if there is a problem with at least one of the reporters or the message (matn) in the hadith is ambiguous or has defects.",
+   "stem": "A hadith is referred to as da'if because"
+  },
+  {
+   "correct": "A",
+   "id": "waec-irs-2021-012",
+   "number": 12,
+   "options": {
+    "A": "lord of the daybreak",
+    "B": "from the evil of darkness",
+    "C": "from the envier when he envies",
+    "D": "lord of the mankind"
+   },
+   "solution": "Al-falaq means daybreak; thus, birabbil-falaq means 'God of the daybreak'.",
+   "stem": "Birabbil-falaq in Qur'an 113 means"
+  },
+  {
+   "correct": "D",
+   "id": "waec-irs-2021-013",
+   "number": 13,
+   "options": {
+    "A": "angels",
+    "B": "prophets",
+    "C": "scriptures",
+    "D": "miracles"
+   },
+   "solution": "The articles of faith are belief in Allah, His angels, His scriptures, His messengers, the Day of Judgement, and belief in destiny (the good and bad of it); miracles are not one of the articles of faith.",
+   "stem": "Which of the following is not among the articles of faith?"
+  },
+  {
+   "correct": "C",
+   "id": "waec-irs-2021-014",
+   "number": 14,
+   "options": {
+    "A": "recitation",
+    "B": "memorization",
+    "C": "preservation",
+    "D": "complication"
+   },
+   "solution": "It is inside the Lawhul-mahfudh (the Preserved Tablet) that Allah preserves the Qur'an.",
+   "stem": "Lawhul-mahfudh is associated with Qur'anic"
+  },
+  {
+   "correct": "B",
+   "id": "waec-irs-2021-015",
+   "number": 15,
+   "options": {
+    "A": "kafirun",
+    "B": "ikhlas",
+    "C": "falaq",
+    "D": "Qadr"
+   },
+   "solution": "Suratul Ikhlas is a Surah in the Qur'an that emphasises the unity of Allah (Tawhid).",
+   "stem": "The unity of Allah is expressed in suratul-"
+  },
+  {
+   "correct": "B",
+   "id": "waec-irs-2021-016",
+   "number": 16,
+   "options": {
+    "A": "hassan",
+    "B": "mawdu",
+    "C": "sahih",
+    "D": "da'if"
+   },
+   "solution": "Mawdu' is a type of da'if hadith; it does not fall under the three basic classifications of sahih, hasan and da'if since it is a fabricated tradition.",
+   "stem": "The following are classifications of hadith except"
+  },
+  {
+   "correct": "B",
+   "id": "waec-irs-2021-017",
+   "number": 17,
+   "options": {
+    "A": "50",
+    "B": "40",
+    "C": "30",
+    "D": "20"
+   },
+   "solution": "It is popularly said that Khadija married the Prophet while she was 40 years old, and the Prophet was 25 years old.",
+   "stem": "Khadija married Muhammad (S.A.W) at the age of"
+  },
+  {
+   "correct": "A",
+   "id": "waec-irs-2021-018",
+   "number": 18,
+   "options": {
+    "A": "Istisqa",
+    "B": "Witr",
+    "C": "Shafi",
+    "D": "Tahajjud"
+   },
+   "solution": "Istisqa is the salah used to seek rain from Allah; it is not restricted to the period between Isha and Fajr, unlike Witr, Shafi and Tahajjud.",
+   "stem": "Which of the following prayers is not observed between Isha and Fajr?"
+  },
+  {
+   "correct": "C",
+   "id": "waec-irs-2021-019",
+   "number": 19,
+   "options": {
+    "A": "the beneficent, the merciful",
+    "B": "praise be to Allah, the lord of the worlds",
+    "C": "the king of the day of judgment",
+    "D": "guide us to right path"
+   },
+   "solution": "The phrase 'maliki yaumid-din' means the Lord (King) of the Day of Judgement.",
+   "stem": "Maliki yaumild-din is translated as"
+  },
+  {
+   "correct": "B",
+   "id": "waec-irs-2021-020",
+   "number": 20,
+   "options": {
+    "A": "leg",
+    "B": "heart",
+    "C": "hand",
+    "D": "tongue"
+   },
+   "solution": "In hadith 34 of an-Nawawi, the Prophet said whoever sees an evil should correct it with his hand; if unable, with his tongue; if unable, with his heart — and this (the heart) is the weakest of faith.",
+   "stem": "The weakest of faith according to hadith 34 of an-Nawawi is changing an evil with the"
+  },
+  {
+   "correct": "D",
+   "id": "waec-irs-2021-021",
+   "number": 21,
+   "options": {
+    "A": "Zaynab",
+    "B": "Tahir",
+    "C": "Ruqayyyah",
+    "D": "Ibrahim"
+   },
+   "solution": "Ibrahim, whose mother was Maariyah, is the last child of the Prophet.",
+   "stem": "The last child of Prophet Muhammad (S.A.W) is"
+  },
+  {
+   "correct": "A",
+   "id": "waec-irs-2021-022",
+   "number": 22,
+   "options": {
+    "A": "three times simultaneously",
+    "B": "verbally or in writing",
+    "C": "when the wife is purified of her menses",
+    "D": "when the wife is still in her marital home"
+   },
+   "solution": "Talaq al-bid'ah refers to the innovative (unlawful) divorce; one of its forms is pronouncing the word 'divorce' three times simultaneously.",
+   "stem": "Talaq al-bid'ah takes effect when divorce is pronounced"
+  },
+  {
+   "correct": "D",
+   "id": "waec-irs-2021-023",
+   "number": 23,
+   "options": {
+    "A": "leather",
+    "B": "rock",
+    "C": "memory",
+    "D": "paper"
+   },
+   "solution": "In the olden days, there wasn't paper, so it was not possible to preserve the Qur'an on paper; it was preserved on leather, rock, and in memory.",
+   "stem": "The Qur'an was initially preserved on the following except"
+  },
+  {
+   "correct": "B",
+   "id": "waec-irs-2021-024",
+   "number": 24,
+   "options": {
+    "A": "pay homage to the prophet (S.A.W)",
+    "B": "stay and should not leave their post",
+    "C": "attack the enemy while facing them",
+    "D": "strike first in order to gain war booty"
+   },
+   "solution": "The archers at the Battle of Uhud were instructed by the Prophet to stay at their position and not leave their post; they left and that led to their being attacked by the unbelievers.",
+   "stem": "The fifty Muslim archers at the battle of Uhud were instructed to"
+  },
+  {
+   "correct": "A",
+   "id": "waec-irs-2021-025",
+   "number": 25,
+   "options": {
+    "A": "good conduct",
+    "B": "respect for one another",
+    "C": "control of one's temper",
+    "D": "love for one another"
+   },
+   "solution": "At the end of hadith 18 of an-Nawawi, the Prophet instructed Mu'adh and Abu Dharrin to relate with people with the best of manners (good conduct).",
+   "stem": "The admonition in the last part of hadith 18 of an-Nawawi is"
+  },
+  {
+   "correct": "D",
+   "id": "waec-irs-2021-026",
+   "number": 26,
+   "options": {
+    "A": "al-Manat",
+    "B": "al-uzzah",
+    "C": "al-lat",
+    "D": "al-jiba"
+   },
+   "solution": "Al-Jiba was not mentioned in the Qur'an nor any hadith as an idol of jahiliyyah, unlike al-manal, al-uzzah and al-lat.",
+   "stem": "Which of the following is not a jahiliyyah idol?"
+  },
+  {
+   "correct": "D",
+   "id": "waec-irs-2021-027",
+   "number": 27,
+   "options": {
+    "A": "sexual satisfaction",
+    "B": "foundation of family life",
+    "C": "security at old age",
+    "D": "quick means of getting rich"
+   },
+   "solution": "Although Allah promised richness in marriage, this does not extend to the extravagance that all would want; getting rich quickly is not a function of marriage.",
+   "stem": "Marriage relationship fulfills the following functions except"
+  },
+  {
+   "correct": "B",
+   "id": "waec-irs-2021-028",
+   "number": 28,
+   "options": {
+    "A": "iqra' bismi rabbikal-ladhi khalaq",
+    "B": "alladhi 'allama bil qalam",
+    "C": "khalaqal 'insana min 'alaq",
+    "D": "'allamal 'insana malam ya'lam"
+   },
+   "solution": "Suratul al-'Alaq verse 3, 'Iqra' wa rabbukal-akram', is followed by verse 4, 'Alladhi 'allama bil-qalam' (He who taught by the pen).",
+   "stem": "\"Iqra' warabukkal 'akram\" is followed by"
+  },
+  {
+   "correct": "C",
+   "flag": "KEY_AND_SET_DISPUTED: 9japastquestions keys C ('abolition of banning illegal acts') and its solution says the lessons of Hadith 5 include condemnation of innovations and rejection of fabrications, while Myschool and DanTops (one lineage) key B ('rejection of fabrication') with DanTops' solution claiming rejection of fabrication is not a lesson of Hadith 5. But the restored option D ('abolition of usury') is also not a lesson of Hadith 5, so the set as printed has two defensible 'except' answers (C and D) and the two lineages disagree on the key. Do not serve until the official WAEC key is confirmed.",
+   "id": "waec-irs-2021-029",
+   "number": 29,
+   "options": {
+    "A": "condemnation of devilish innovations",
+    "B": "rejection of fabrications",
+    "C": "abolition of banning illegal acts",
+    "D": "abolition of usury"
+   },
+   "solution": "Hadith 5 of an-Nawawi (reported from the mother of believers, Aishah) teaches that whoever introduces into Islam what is not part of it will be rejected — lessons include condemnation of devilish innovations and rejection of fabrications, not the abolition of banning illegal acts.",
+   "stem": "The following are lessons of hadith 5 of an-Nawawi except"
+  },
+  {
+   "correct": "A",
+   "id": "waec-irs-2021-030",
+   "number": 30,
+   "options": {
+    "A": "camel",
+    "B": "cattle",
+    "C": "horse",
+    "D": "donkey"
+   },
+   "solution": "The camel was the main means of transportation in the medieval Arab world.",
+   "stem": "The main means of transport used by the Arabs in the desert was"
+  },
+  {
+   "correct": "A",
+   "id": "waec-irs-2021-031",
+   "number": 31,
+   "options": {
+    "A": "1",
+    "B": "5",
+    "C": "7",
+    "D": "9"
+   },
+   "solution": "In hadith 1 of an-Nawawi, reported from 'Umar, it was mentioned that 'whoever his migration is for Allah and His Prophet...' — referencing the migration (Hijrah) of 622 C.E.",
+   "stem": "Reference is made to migration of 622 C.E in an-Nawawi's hadith"
+  },
+  {
+   "correct": "C",
+   "id": "waec-irs-2021-032",
+   "number": 32,
+   "options": {
+    "A": "1,000",
+    "B": "2,000",
+    "C": "3,000",
+    "D": "4,000"
+   },
+   "solution": "In the Battle of Uhud, the unbelievers of Makkah were 3,000 in number.",
+   "stem": "The number of Makkan soldiers that took part in the battle of Uhud was"
+  },
+  {
+   "correct": "C",
+   "id": "waec-irs-2021-033",
+   "number": 33,
+   "options": {
+    "A": "17",
+    "B": "15",
+    "C": "12",
+    "D": "11"
+   },
+   "solution": "Zuhr, Asr and Isha each have four raka'ah; thus, the total raka'ah in the three of them is 3 x 4 = 12.",
+   "stem": "The total number of raka'ah in zuhr, 'asr and Isha is"
+  },
+  {
+   "correct": "A",
+   "id": "waec-irs-2021-034",
+   "number": 34,
+   "options": {
+    "A": "judge",
+    "B": "creator",
+    "C": "fashioner",
+    "D": "architect"
+   },
+   "solution": "The phrase 'Alaysal-llahu bi ahkamil-hakimin' means Allah is the best of judges.",
+   "stem": "\"Alaysal-llahu bi ahkamil hakimin\" implies that Allah is the best"
+  },
+  {
+   "correct": "B",
+   "id": "waec-irs-2021-035",
+   "number": 35,
+   "options": {
+    "A": "610 C.E",
+    "B": "621 C.E",
+    "C": "622 C.E",
+    "D": "630 C.E"
+   },
+   "solution": "The first pledge of Aqabah was signed in 621 C.E, a year before the migration in 622 C.E.",
+   "stem": "The first pledge of Aqabah was signed in"
+  },
+  {
+   "correct": "B",
+   "id": "waec-irs-2021-036",
+   "number": 36,
+   "options": {
+    "A": "qiyam bi itidal",
+    "B": "takbiratul-ihram",
+    "C": "ruku",
+    "D": "sujud"
+   },
+   "solution": "A rak'ah in salah begins with takbiratul-ihram (saying 'Allahu Akbar' to enter the prayer).",
+   "stem": "A rak'ah in salat starts with"
+  },
+  {
+   "correct": "B",
+   "id": "waec-irs-2021-037",
+   "number": 37,
+   "options": {
+    "A": "At-Tirmidhi",
+    "B": "Ibn Majah",
+    "C": "Abu Daud",
+    "D": "Muslim"
+   },
+   "solution": "His full name is Abu 'Abdillah Muhammad ibn Yazid Ibn Majah al-Rab'i al-Qazwini, commonly known as Ibn Majah; he died in Qazwin.",
+   "stem": "The traditionist who died in Qazwin in 273 C.E was"
+  },
+  {
+   "correct": "A",
+   "id": "waec-irs-2021-038",
+   "number": 38,
+   "options": {
+    "A": "Abbas",
+    "B": "Hamzah",
+    "C": "Abu Jahl",
+    "D": "Abdullah"
+   },
+   "solution": "Al-'Abbas b. 'Abd al-Muttalib is the Prophet's uncle keyed as the head of Banu Hashim among the options: Hamzah never headed the clan (he died at Uhud), Abu Jahl was of Banu Makhzum, and Abdullah died before the Prophet's birth. (Strictly, Abu Lahab succeeded Abu Talib immediately on his death in 619 CE, but Abu Lahab is not among the options; al-'Abbas is the WAEC-intended key.)",
+   "stem": "The prophet's uncle who succeeded Abu Talib as the head of Banu Hashim was"
+  },
+  {
+   "correct": "D",
+   "id": "waec-irs-2021-039",
+   "number": 39,
+   "options": {
+    "A": "payment of dowry",
+    "B": "consent of parent",
+    "C": "proposal acceptance",
+    "D": "marriage feast"
+   },
+   "solution": "Marriage feast (walimah) is not compulsory and does not nullify the validity of a marriage if not fulfilled, unlike dowry payment, parental consent and proposal acceptance.",
+   "stem": "The following nullifies an Islamic marriage if not fulfilled except"
+  },
+  {
+   "correct": "A",
+   "id": "waec-irs-2021-040",
+   "number": 40,
+   "options": {
+    "A": "Bilal",
+    "B": "Maysarah",
+    "C": "Amr",
+    "D": "Hamzah"
+   },
+   "solution": "Bilal ibn Rabah was the first person to call adhan for the Muslims.",
+   "stem": "The first mu'adh-dhin in Islam is"
+  },
+  {
+   "correct": "D",
+   "id": "waec-irs-2021-041",
+   "number": 41,
+   "options": {
+    "A": "honoring one's guest",
+    "B": "speaking the truth always",
+    "C": "respecting one's neighbor",
+    "D": "consciousness of Allah in all places"
+   },
+   "solution": "Hadith 15 of an-Nawawi states that whoever believes in Allah and the Day of Judgement should honour his guest, honour his neighbour, and say good words or keep silent; general consciousness of Allah in all places is not the specific focus.",
+   "stem": "Which of the following is not contained in hadith 15 of an-Nawawi?"
+  },
+  {
+   "correct": "C",
+   "id": "waec-irs-2021-042",
+   "number": 42,
+   "options": {
+    "A": "Abdullah",
+    "B": "Abu Jahl",
+    "C": "Abdul Muttalib",
+    "D": "Hamzah"
+   },
+   "solution": "When he was given birth to, his grandfather Abdul Muttalib took him to Ka'abah to pray for him and named him Muhammad.",
+   "stem": "The young Muhammad (S.A.W) was taken to Ka'abah for prayer by"
+  },
+  {
+   "correct": "D",
+   "id": "waec-irs-2021-043",
+   "number": 43,
+   "options": {
+    "A": "long sentence",
+    "B": "contain criminal injuries",
+    "C": "historical narration",
+    "D": "poetic rhythm"
+   },
+   "solution": "Makkan Surahs are poetic in nature because the order of the day then was poetry.",
+   "stem": "Which of the following is a characteristic of the Makkan suwar?"
+  },
+  {
+   "correct": "A",
+   "id": "waec-irs-2021-044",
+   "number": 44,
+   "options": {
+    "A": "total submission to Allah",
+    "B": "good neighborliness",
+    "C": "honesty and transparency",
+    "D": "avoidance of anger"
+   },
+   "solution": "In hadith 41 of an-Nawawi, the Messenger of Allah said: 'none of you has become a true believer until he makes his self-desire follow what I brought' — that is, total submission to Allah.",
+   "stem": "The central theme of hadith 41 of an-Nawawi is"
+  },
+  {
+   "correct": "C",
+   "id": "waec-irs-2021-045",
+   "number": 45,
+   "options": {
+    "A": "was the oldest of his wives",
+    "B": "lived longer than his other wives",
+    "C": "was married as a virgin",
+    "D": "gave him employment"
+   },
+   "solution": "Aishah was the only virgin that the Prophet married among all his wives.",
+   "stem": "A'ishah was distinct from other wives of the prophet (S.A.W) because she"
+  },
+  {
+   "correct": "C",
+   "id": "waec-irs-2021-046",
+   "number": 46,
+   "options": {
+    "A": "reminds one of his duties to God",
+    "B": "guides to the right paths",
+    "C": "provides direction of judgment",
+    "D": "is revealed from Allah"
+   },
+   "solution": "Hukum means judgement; thus, the Qur'an is referred to as al-hukum because it provides direction of judgement to everything.",
+   "stem": "The Qur'an is referred to as al-hukum because it"
+  },
+  {
+   "correct": "C",
+   "id": "waec-irs-2021-047",
+   "number": 47,
+   "options": {
+    "A": "7",
+    "B": "9",
+    "C": "13",
+    "D": "16"
+   },
+   "solution": "Hadith 13 of an-Nawawi narrates that one has not become a true believer until he loves for his Muslim brethren what he loves for himself.",
+   "stem": "The hadith of an-Nawawi that admonishes a Muslim to love his brother as himself is number"
+  },
+  {
+   "correct": "C",
+   "id": "waec-irs-2021-048",
+   "number": 48,
+   "options": {
+    "A": "honest",
+    "B": "patient",
+    "C": "trustworthy",
+    "D": "humble"
+   },
+   "solution": "Al-Amin means one who, if you keep anything with him, he will return it exactly to you — such was our Prophet Muhammad, hence trustworthy.",
+   "stem": "Muhammad (S.A.W) was referred to as al-amin because he was"
+  },
+  {
+   "correct": "C",
+   "id": "waec-irs-2021-049",
+   "number": 49,
+   "options": {
+    "A": "honesty",
+    "B": "righteousness",
+    "C": "goodness to parent",
+    "D": "moderate spending"
+   },
+   "solution": "One of the central themes of Qur'an 17:23-24 is goodness to our parents.",
+   "stem": "The main teaching of Qur'an 17:23-24 is on"
+  },
+  {
+   "correct": "C",
+   "id": "waec-irs-2021-050",
+   "number": 50,
+   "options": {
+    "A": "contains some legal principles in addition to the Qur'an",
+    "B": "guides on the interpretation of Qur'an injunction",
+    "C": "allows indiscriminate ijtihad by Muslim scholars",
+    "D": "describes how the prophet decided some cases"
+   },
+   "solution": "Sunnah does not allow indiscriminate ijtihad whatsoever; it provides legal principles, guides interpretation of Qur'anic injunctions, and describes how the Prophet decided cases.",
+   "stem": "The sunnah provides the following except that it"
+  }
+ ],
+ "source": "9japastquestions.com/questions/waec/islamic-religious-studies-irs/2021-objective (objective Q1-Q50) - collected free with no account, verified and fixed 2026-12-11",
+ "subject": "Islamic Religious Studies",
+ "subjectSlug": "islamic-religious-studies",
+ "totalQuestions": 50,
+ "type": "objective",
+ "year": 2021
+}

@@ -1,0 +1,650 @@
+{
+ "paper": "WAEC Further Mathematics 2021 Objective",
+ "subject": "Further Mathematics",
+ "subjectSlug": "further-mathematics",
+ "year": 2021,
+ "type": "objective",
+ "diet": "single-paper-per-year (one paper per year; May/June and GCE not split)",
+ "source": "https://myschool.ng/classroom/further-mathematics?exam_type=waec&exam_year=2021 (Myschool Q61583-Q61717, cross-check copy) + https://www.qandahelp.com/waec-ssce-internal/further-maths/2021 (all 40 questions) + https://www.gauthmath.com/solution/1817911679926470/13-Solve-6-A-x-3-y-1-B-x-3-y-1-C-x-3-y-1D-x-3-y-1-14-beginvmatrix-3-4-5-2xendvmatrix (printed-compilation cross-check for Q5, Q12, Q14, Q31) + https://www.gauthmath.com/solution/1803659857263637/A-box-of-mass-15-kg-is-placed-on-a-rough-plane-inclined-at-60-to-the-horizontal- (Q16 'rough plane') + https://www.gauthmath.com/solution/1800842146298886/-Three-forces-F_18N-030-F_210N-150-and-F_3kN-240-are-in-equilibrium-Find-the-val (Q19, same stem and angles; its AI answer 4√3 is not used) — collected free with no account, verified question by question and fixed 2026-12-11. NOTE: 9japastquestions has no Further Mathematics 2021 page (its subject listing runs 2022-2025 only, checked 2026-12-11); DanTops has no Further Mathematics 2021 page (404, checked 2026-12-11).",
+ "collected": "2026-12-11",
+ "collectedBy": "Myschool + qandahelp.com + gauthmath printed-compilation cross-checks (no account, free)",
+ "totalQuestions": 40,
+ "collectedSoFar": 40,
+ "optionsObserved": 4,
+ "purpose": "bank",
+ "note": "Adopted into the WAEC bank 2026-12-11 after question-by-question verification against qandahelp (40 questions) and the Myschool cross-check copy (38), with every answer recomputed by hand. SHORT 2 RESOLVED: Myschool holds only 38 objective questions for 2021; the missing 2 are Q13 (definite integral from -2 to 3, answer 100) and Q28 (G.P. sum of first five terms, answer 93), both taken from qandahelp and recomputed. No over-count: qandahelp carries exactly 40 and every one of its stems matches a Myschool stem except the two missing ones, so there is no foreign block to exclude (unlike 2022, where Myschool held 45). FOUR OPTIONS: every source carries four options (A-D) and no fifth option appears anywhere; the 2022 booklet states 'Each question is followed by four options lettered A to D' and no 2021 booklet scan was available, so the 4-option format is recorded from the unanimous source evidence. Myschool's key was WRONG on Q20 (vectors: A marked; correct is B), Q36 (circle: D marked; correct is C) and Q37 (range: A marked; correct is C), and on the LETTER (not the value) of Q18 (dy/dx) and Q31 (logic), where Myschool orders the options differently from qandahelp. Myschool left Q12 and Q32 unmarked ('?'); both are settled by recomputation and qandahelp. FIXED: Q2 option braces; Q3/Q14 matrix rendering; Q5 option A 7/5 -> 7/6; Q7 option B 63.167 -> 63.617; Q10 option D 9 -> -10.2; Q12 correct '?' -> C; Q13 added (absent from Myschool); Q14 option C 1.5 -> -1.5; Q15 option B '{3,9.36}' -> '{3, 9, 36}'; Q16 stem 'smooth plane' -> 'rough plane'; Q18 option order + correct D -> C; Q20 correct A -> B + option B '-9 - j' -> '-9i - j'; Q21 stem '(5)/(2t²)' -> '(5/2)t²' + option D 30.0 m -> 24.0 m; Q22 stem '(5)/(2t²)' -> '(5/2)t²'; Q23 options B/C/D to qandahelp's set; Q25 option B 13/15 -> 13/65; Q28 added (absent from Myschool); Q29 stem range completed (0° < x < 360°); Q31 option set/order to Myschool + gauthmath (correct C); Q32 correct '?' -> D; Q33 fourth option D added; Q36 option order + correct D -> C; Q37 options 221 -> 211 + correct A -> C + stem completed; Q38 stem '9/(x-3)' -> '9/(7(x-3))' (Myschool's version has no solution). FLAGGED: none - all 40 are usable, 0 excluded from the served set. Diagrams: Q17 die table, Q39/Q40 marks table (the same table, one image per question, as in 2022); the tables are carried in the stem text AND downloaded as PNG from qandahelp (both carry a faint qandahelp.com watermark). Q19 (three forces) is internally inconsistent as printed (see its note) but is served as carried by both sources with the agreed key C.",
+ "questions": [
+  {
+   "id": "waec-fma-2021-001",
+   "number": 1,
+   "stem": "Simplify ( (1)/(2 - √3) + (2)/(2 + √3) )⁻¹.",
+   "options": {
+    "A": "-1/33(6 + √3)",
+    "B": "-1/33(6 - √3)",
+    "C": "1/33(6 + √3)",
+    "D": "1/33(6 - √3)"
+   },
+   "correct": "C",
+   "solution": "1/(2-√3) = 2+√3 and 2/(2+√3) = 2(2-√3) = 4-2√3. Their sum is 6-√3, so the inverse is 1/(6-√3) = (6+√3)/33."
+  },
+  {
+   "id": "waec-fma-2021-002",
+   "number": 2,
+   "stem": "For what range of values of x is x² - 2x - 3 ≤ 0?",
+   "options": {
+    "A": "{x: -1 ≤ x ≤ 3}",
+    "B": "{x: -3 ≤ x ≤ 1}",
+    "C": "{x: -3 ≤ x ≤ -1}",
+    "D": "{x: 1 ≤ x ≤ 3}"
+   },
+   "correct": "A",
+   "solution": "x² - 2x - 3 = (x - 3)(x + 1) ≤ 0, which holds for -1 ≤ x ≤ 3.",
+   "note": "FIXED 2026-12-11: options carry the set-builder braces from Myschool; qandahelp prints the bare inequalities (-1 ≤ x ≤ 3 etc.)."
+  },
+  {
+   "id": "waec-fma-2021-003",
+   "number": 3,
+   "stem": "Given that M = [3, 2; -1, 4] and N = [5, 6; -2, -3], calculate (3M - 2N).",
+   "options": {
+    "A": "[1, 6; 1, 18]",
+    "B": "[-1, -6; 1, 18]",
+    "C": "[1, 6; -1, -18]",
+    "D": "[-1, -6; -1, -18]"
+   },
+   "correct": "B",
+   "solution": "3M = [9, 6; -3, 12] and 2N = [10, 12; -4, -6], so 3M - 2N = [-1, -6; 1, 18].",
+   "note": "Matrices rendered in [a, b; c, d] form (qandahelp renders them as bracketed arrays)."
+  },
+  {
+   "id": "waec-fma-2021-004",
+   "number": 4,
+   "stem": "Simplify 1/3 log 8 + 1/3 log 64 - 2 log 6.",
+   "options": {
+    "A": "log 2/7",
+    "B": "log 2",
+    "C": "log 2/9",
+    "D": "log 9"
+   },
+   "correct": "C",
+   "solution": "(1/3)log 8 = log 2, (1/3)log 64 = log 4 and 2 log 6 = log 36, so the expression is log 2 + log 4 - log 36 = log(8/36) = log(2/9)."
+  },
+  {
+   "id": "waec-fma-2021-005",
+   "number": 5,
+   "stem": "Solve (1/9)^(x + 2) = 243^(x - 2).",
+   "options": {
+    "A": "7/6",
+    "B": "6/7",
+    "C": "-7/6",
+    "D": "-6/7"
+   },
+   "correct": "B",
+   "solution": "Writing both sides as powers of 3: 3^(-2x-4) = 3^(5x-10), so -2x - 4 = 5x - 10, giving 7x = 6 and x = 6/7.",
+   "note": "FIXED 2026-12-11: option A is 7/6 (qandahelp and the gauthmath printed compilation); Myschool prints A as 7/5."
+  },
+  {
+   "id": "waec-fma-2021-006",
+   "number": 6,
+   "stem": "If g(x) = 2x + 3 and f(x) = 3x² - 2x + 4, find f[g(-3)].",
+   "options": {
+    "A": "37",
+    "B": "1",
+    "C": "-3",
+    "D": "-179"
+   },
+   "correct": "A",
+   "solution": "g(-3) = 2(-3) + 3 = -3, and f(-3) = 3(9) - 2(-3) + 4 = 27 + 6 + 4 = 37."
+  },
+  {
+   "id": "waec-fma-2021-007",
+   "number": 7,
+   "stem": "Using binomial expansion of (1 + x)⁶ = 1 + 6x + 15x² + 20x³ + 15x⁴ + 6x⁵ + x⁶, find, correct to three decimal places, the value of (1.998)⁶.",
+   "options": {
+    "A": "63.616",
+    "B": "63.617",
+    "C": "62.628",
+    "D": "62.629"
+   },
+   "correct": "B",
+   "solution": "1.998 = 2(0.999), so (1.998)^6 = 64(1 - 0.001)^6 ≈ 64(1 - 0.006 + 0.000015) = 64(0.994015) ≈ 63.617.",
+   "note": "FIXED 2026-12-11: option B is 63.617 (qandahelp); Myschool prints B as 63.167 (a digit transposition) and marks it. Recomputation gives (1.998)^6 = 63.61696, i.e. 63.617 to three decimal places."
+  },
+  {
+   "id": "waec-fma-2021-008",
+   "number": 8,
+   "stem": "In how many ways can 8 persons be seated on a bench if only three seats are available?",
+   "options": {
+    "A": "100",
+    "B": "125",
+    "C": "336",
+    "D": "427"
+   },
+   "correct": "C",
+   "solution": "This is an arrangement: 8 choices for the first seat, 7 for the second and 6 for the third, giving 8 x 7 x 6 = 336."
+  },
+  {
+   "id": "waec-fma-2021-009",
+   "number": 9,
+   "stem": "If α and β are the roots of 3x² - 7x + 6 = 0, find the value of 1/α + 1/β.",
+   "options": {
+    "A": "7/6",
+    "B": "7/3",
+    "C": "14/5",
+    "D": "14/3"
+   },
+   "correct": "A",
+   "solution": "α + β = 7/3 and αβ = 6/3 = 2, so 1/α + 1/β = (α + β)/αβ = (7/3)/2 = 7/6."
+  },
+  {
+   "id": "waec-fma-2021-010",
+   "number": 10,
+   "stem": "If f(x) = 4x³ + px² + 7x - 23 is divided by (2x - 5), the remainder is 7. Find the value of p.",
+   "options": {
+    "A": "-7.0",
+    "B": "-8.0",
+    "C": "-9.6",
+    "D": "-10.2"
+   },
+   "correct": "B",
+   "solution": "By the Remainder Theorem, f(5/2) = 7. 4(125/8) + p(25/4) + 7(5/2) - 23 = 7, i.e. 57 + (25/4)p = 7, so p = -8.",
+   "note": "FIXED 2026-12-11: option D is -10.2 (qandahelp); Myschool prints D as 9."
+  },
+  {
+   "id": "waec-fma-2021-011",
+   "number": 11,
+   "stem": "For what value of k is 4x² - 12x + k, a perfect square?",
+   "options": {
+    "A": "-9",
+    "B": "-9/4",
+    "C": "9/4",
+    "D": "9"
+   },
+   "correct": "D",
+   "solution": "4x² - 12x + k = (2x - 3)² = 4x² - 12x + 9, so k = 9."
+  },
+  {
+   "id": "waec-fma-2021-012",
+   "number": 12,
+   "stem": "A binary operation * is defined on the set of real numbers, R, by p * q = (q² - p²)/(2pq). Find 3 * 2.",
+   "options": {
+    "A": "13/12",
+    "B": "5/12",
+    "C": "-5/12",
+    "D": "-1/2"
+   },
+   "correct": "C",
+   "solution": "3 * 2 = (2² - 3²)/(2 x 3 x 2) = (4 - 9)/12 = -5/12.",
+   "note": "FIXED 2026-12-11: correct fixed from Myschool '?' (no option marked) to C; -5/12 by recomputation, confirmed by qandahelp and the gauthmath printed compilation."
+  },
+  {
+   "id": "waec-fma-2021-013",
+   "number": 13,
+   "stem": "Evaluate ∫³ ₋₂ (4x³ + 6x² - 7) dx.",
+   "options": {
+    "A": "96",
+    "B": "100",
+    "C": "108",
+    "D": "114"
+   },
+   "correct": "B",
+   "solution": "The antiderivative is x^4 + 2x^3 - 7x. At x = 3 this is 81 + 54 - 21 = 114; at x = -2 it is 16 - 16 + 14 = 14. The integral is 114 - 14 = 100.",
+   "note": "FIXED 2026-12-11: this question is absent from Myschool's 2021 listing (one of the SHORT 2); taken from qandahelp, answer recomputed by hand."
+  },
+  {
+   "id": "waec-fma-2021-014",
+   "number": 14,
+   "stem": "Find the inverse of [4, 2; -3, -2].",
+   "options": {
+    "A": "[1, 1; -1.5, -2]",
+    "B": "[1, -1; 1.5, -2]",
+    "C": "[-2, 1; -1.5, 1]",
+    "D": "[-2, -1; 1.5, 1]"
+   },
+   "correct": "A",
+   "solution": "The determinant is (4)(-2) - (2)(-3) = -2, so the inverse is (1/-2)[-2, -2; 3, 4] = [1, 1; -1.5, -2].",
+   "note": "FIXED 2026-12-11: option C is [-2, 1; -1.5, 1] (qandahelp and the gauthmath printed compilation); Myschool prints C as [-2, 1; 1.5, 1]."
+  },
+  {
+   "id": "waec-fma-2021-015",
+   "number": 15,
+   "stem": "Given that P = {x: 0 ≤ x ≤ 36, x is a factor of 36 divisible by 3} and Q = {x: 0 ≤ x ≤ 36, x is an even number and a perfect square}, find P ∩ Q.",
+   "options": {
+    "A": "{1, 4, 9, 36}",
+    "B": "{3, 9, 36}",
+    "C": "{9, 36}",
+    "D": "{36}"
+   },
+   "correct": "D",
+   "solution": "P = {3, 6, 9, 12, 18, 36} and Q = {4, 16, 36}, so P ∩ Q = {36}.",
+   "note": "FIXED 2026-12-11: option B is {3, 9, 36} (qandahelp); Myschool prints B as {3, 9.36} (missing comma)."
+  },
+  {
+   "id": "waec-fma-2021-016",
+   "number": 16,
+   "stem": "A box of mass 15 kg is placed on a rough plane inclined at 60° to the horizontal. If the box is at rest, calculate the normal reaction to the plane. [Take g = 10 ms⁻²]",
+   "options": {
+    "A": "129.9 N",
+    "B": "75.0 N",
+    "C": "60.0 N",
+    "D": "7.5 N"
+   },
+   "correct": "B",
+   "solution": "The normal reaction is R = mg cos 60° = 15 x 10 x (1/2) = 75 N.",
+   "note": "FIXED 2026-12-11: the stem says 'rough plane' (qandahelp and the gauthmath solution of the same question); Myschool prints 'smooth plane', which cannot hold a box at rest with no other force."
+  },
+  {
+   "id": "waec-fma-2021-017",
+   "number": 17,
+   "stem": "A fair die is tossed 60 times and the results are recorded in the table. Number on die 1 2 3 4 5 6; Frequency 15 10 14 2 8 11. Find the probability of obtaining a prime number.",
+   "options": {
+    "A": "7/30",
+    "B": "1/6",
+    "C": "7/15",
+    "D": "8/15"
+   },
+   "correct": "D",
+   "solution": "The prime numbers on a die are 2, 3 and 5, with frequencies 10, 14 and 8, a total of 32 out of 60 tosses. The probability is 32/60 = 8/15.",
+   "hasDiagram": true,
+   "image": "/images/waec/further-mathematics/2021/waec-2021-fma-obj-17.png"
+  },
+  {
+   "id": "waec-fma-2021-018",
+   "number": 18,
+   "stem": "If 2y² + 7 = 3y - xy, find dy/dx.",
+   "options": {
+    "A": "-y/(4x + y - 3)",
+    "B": "y/(4x + y - 3)",
+    "C": "-y/(4y + x - 3)",
+    "D": "y/(4y + x - 3)"
+   },
+   "correct": "C",
+   "solution": "Differentiating implicitly: 4y(dy/dx) = 3(dy/dx) - y - x(dy/dx), so (dy/dx)(4y + x - 3) = -y and dy/dx = -y/(4y + x - 3).",
+   "note": "FIXED 2026-12-11: option order fixed to qandahelp (correct C). Myschool lists the correct value as D and prints C as the garbled '(y)/(4x+x-3)'."
+  },
+  {
+   "id": "waec-fma-2021-019",
+   "number": 19,
+   "stem": "Three forces, F₁ (8N, 030°), F₂ (10N, 150°) and F₃ (KN, 240°) are in equilibrium. Find the value of K.",
+   "options": {
+    "A": "5√3",
+    "B": "6√2",
+    "C": "6√3",
+    "D": "9√3"
+   },
+   "correct": "C",
+   "solution": "Resolving east (bearings): 8 sin 30° + 10 sin 150° - K sin 60° = 0, i.e. 4 + 5 = K(√3/2), so K = 18/√3 = 6√3.",
+   "note": "NOTE 2026-12-11: as printed, the three forces cannot be in equilibrium for a single K - resolving east gives K = 6√3 but resolving north gives K = -2√3 (the resultant of F1 and F2 is (9, -√3), whose equilibrant is at bearing ~281°, not 240°). Both Myschool and qandahelp nevertheless mark C (6√3), the value from the east-component resolution, and jobzilla carries the same stem and angles, so the inconsistency is in the question as carried by every source, not a transcription error here; no angle was invented to fix it. Recorded for a future check against a booklet scan."
+  },
+  {
+   "id": "waec-fma-2021-020",
+   "number": 20,
+   "stem": "In △PQR, PQ = 5i - 2j and QR = 4i + 3j. Find RP.",
+   "options": {
+    "A": "-i - 5j",
+    "B": "-9i - j",
+    "C": "i + 5j",
+    "D": "-9i + j"
+   },
+   "correct": "B",
+   "solution": "PR = PQ + QR = (5i - 2j) + (4i + 3j) = 9i + j, so RP = -PR = -9i - j.",
+   "note": "FIXED 2026-12-11: correct fixed A -> B and option B fixed '-9 - j' (Myschool, missing the i) -> '-9i - j' (qandahelp). Myschool marks A (-i - 5j), which is wrong: PR = 9i + j, so RP = -9i - j."
+  },
+  {
+   "id": "waec-fma-2021-021",
+   "number": 21,
+   "stem": "A stone is thrown vertically upward and distance, S metres after t seconds is given by S = 12t + (5/2)t² - t³. Calculate the maximum height reached.",
+   "options": {
+    "A": "418.5 m",
+    "B": "56.0 m",
+    "C": "31.5 m",
+    "D": "24.0 m"
+   },
+   "correct": "C",
+   "solution": "v = dS/dt = 12 + 5t - 3t² = 0 gives 3t² - 5t - 12 = 0, i.e. (3t + 4)(t - 3) = 0, so t = 3 s. S(3) = 36 + (5/2)(9) - 27 = 31.5 m.",
+   "note": "FIXED 2026-12-11: stem fixed from Myschool's garbled 'S = 12t + (5)/(2t²) - t³' to S = 12t + (5/2)t² - t³ (qandahelp's worked explanation); option D fixed 30.0 m (Myschool, a duplicate of Q22's D) -> 24.0 m (qandahelp; S(4) = 24 m)."
+  },
+  {
+   "id": "waec-fma-2021-022",
+   "number": 22,
+   "stem": "A stone is thrown vertically upward and distance, S metres after t seconds is given by S = 12t + (5/2)t² - t³. Calculate the distance travelled in the third second.",
+   "options": {
+    "A": "5.5 m",
+    "B": "14.5 m",
+    "C": "26.0 m",
+    "D": "30.0 m"
+   },
+   "correct": "A",
+   "solution": "S(3) = 31.5 m and S(2) = 24 + 10 - 8 = 26 m, so the distance travelled in the third second is S(3) - S(2) = 5.5 m.",
+   "note": "FIXED 2026-12-11: stem fixed from Myschool's garbled 'S = 12t + (5)/(2t²) - t³' to S = 12t + (5/2)t² - t³ (qandahelp's worked explanation)."
+  },
+  {
+   "id": "waec-fma-2021-023",
+   "number": 23,
+   "stem": "Given that f′(x) = x³√x, find f(x).",
+   "options": {
+    "A": "2x⁹ᵈ²/9 + c",
+    "B": "7x⁵ᵈ²/2 + c",
+    "C": "2x⁵ᵈ²/7 + c",
+    "D": "9x⁹ᵈ²/2 + c"
+   },
+   "correct": "A",
+   "solution": "f'(x) = x^3 x^(1/2) = x^(7/2), so f(x) = ∫x^(7/2) dx = (2/9)x^(9/2) + c.",
+   "note": "FIXED 2026-12-11: options B/C/D fixed to qandahelp (7x^(5/2)/2 + c, 2x^(5/2)/7 + c, 9x^(9/2)/2 + c); Myschool carries a different distractor set (2x^(9/2) + c, 2x^(5/2)/5, x^4 + c). Correct A in both."
+  },
+  {
+   "id": "waec-fma-2021-024",
+   "number": 24,
+   "stem": "If (1 - 2x)⁴ = 1 + px + qx² - 32x³ + 16x⁴, find the value of (q - p).",
+   "options": {
+    "A": "-32",
+    "B": "-16",
+    "C": "16",
+    "D": "32"
+   },
+   "correct": "D",
+   "solution": "(1 - 2x)^4 = 1 - 8x + 24x² - 32x³ + 16x^4, so p = -8 and q = 24, giving q - p = 32."
+  },
+  {
+   "id": "waec-fma-2021-025",
+   "number": 25,
+   "stem": "If sin x = 12/13 and sin y = 4/5, where x and y are both acute angles, find cos(x + y).",
+   "options": {
+    "A": "48/65",
+    "B": "13/65",
+    "C": "-33/65",
+    "D": "-48/65"
+   },
+   "correct": "C",
+   "solution": "cos x = 5/13 and cos y = 3/5, so cos(x + y) = cos x cos y - sin x sin y = (5/13)(3/5) - (12/13)(4/5) = 15/65 - 48/65 = -33/65.",
+   "note": "FIXED 2026-12-11: option B is 13/65 (qandahelp, keeping all four options over 65); Myschool prints B as 13/15."
+  },
+  {
+   "id": "waec-fma-2021-026",
+   "number": 26,
+   "stem": "The first term of an Arithmetic Progression (A.P.) is 4 and the sum of the first three terms is 18. Find the product of the first three terms.",
+   "options": {
+    "A": "292",
+    "B": "272",
+    "C": "192",
+    "D": "172"
+   },
+   "correct": "C",
+   "solution": "3a + 3d = 18 with a = 4 gives d = 2, so the terms are 4, 6, 8 and their product is 4 x 6 x 8 = 192."
+  },
+  {
+   "id": "waec-fma-2021-027",
+   "number": 27,
+   "stem": "A committee consists of 6 boys and 4 girls. In how many ways can a sub-committee consisting of 3 boys and 2 girls be formed if one particular boy and one particular girl must be on the sub-committee?",
+   "options": {
+    "A": "120",
+    "B": "80",
+    "C": "56",
+    "D": "30"
+   },
+   "correct": "D",
+   "solution": "Two more boys must be chosen from the remaining 5 (C(5,2) = 10 ways) and one more girl from the remaining 3 (C(3,1) = 3 ways), giving 10 x 3 = 30 ways."
+  },
+  {
+   "id": "waec-fma-2021-028",
+   "number": 28,
+   "stem": "The common ratio of a Geometric Progression (G.P.) is 2. If the 5th term is greater than the first term by 45, find the sum of the first five terms.",
+   "options": {
+    "A": "32",
+    "B": "48",
+    "C": "93",
+    "D": "96"
+   },
+   "correct": "C",
+   "solution": "Let the first term be a. Then T5 = 16a and 16a - a = 45, so a = 3. The sum of the first five terms is 3 + 6 + 12 + 24 + 48 = 93.",
+   "note": "FIXED 2026-12-11: this question is absent from Myschool's 2021 listing (one of the SHORT 2); taken from qandahelp, answer recomputed by hand."
+  },
+  {
+   "id": "waec-fma-2021-029",
+   "number": 29,
+   "stem": "If √5 cos x + √15 sin x = 0, for 0° < x < 360°, find the values of x.",
+   "options": {
+    "A": "30° and 150°",
+    "B": "150° and 210°",
+    "C": "150° and 330°",
+    "D": "210° and 330°"
+   },
+   "correct": "C",
+   "solution": "Dividing by cos x gives tan x = -1/√3, so x = 150° or x = 330° in (0°, 360°).",
+   "note": "FIXED 2026-12-11: stem range completed to 0° < x < 360° (qandahelp); Myschool truncates the stem at 'for 0°'."
+  },
+  {
+   "id": "waec-fma-2021-030",
+   "number": 30,
+   "stem": "If 2i + pj and 4i - 2j are perpendicular, find the value of p.",
+   "options": {
+    "A": "2",
+    "B": "3",
+    "C": "4",
+    "D": "5"
+   },
+   "correct": "C",
+   "solution": "The dot product must be zero: (2)(4) + (p)(-2) = 8 - 2p = 0, so p = 4."
+  },
+  {
+   "id": "waec-fma-2021-031",
+   "number": 31,
+   "stem": "Consider the following statements: x: Benita is polite; y: Benita is neat; z: Benita is intelligent. Which of the following symbolizes the statement: \"Benita is neat if and only if she is neither polite nor intelligent\"?",
+   "options": {
+    "A": "y ⟺ ~x ∨ z",
+    "B": "y ⟺ ~x ∨ ~z",
+    "C": "y ⟺ ~x ∧ ~z",
+    "D": "y ⟺ ~x ∧ z"
+   },
+   "correct": "C",
+   "solution": "\"Neither polite nor intelligent\" is ~x ∧ ~z, so the statement is y ⟺ (~x ∧ ~z).",
+   "note": "FIXED 2026-12-11: option set and order fixed to Myschool, corroborated by the gauthmath printed compilation (A ~x v z, B ~x v ~z, C ~x ^ ~z, D ~x ^ z). qandahelp orders the options differently (correct value at B) and carries different distractors (C x ^ ~z, D x ^ z). Gauthmath's OCR of option B reads 'x v ~z' (missing the ~ on x); Myschool's '~x v ~z' is adopted."
+  },
+  {
+   "id": "waec-fma-2021-032",
+   "number": 32,
+   "stem": "A bag contains 8 red, 4 blue and 2 green identical balls. Two balls are drawn randomly from the bag without replacement. Find the probability that the balls drawn are red and blue.",
+   "options": {
+    "A": "12/91",
+    "B": "16/91",
+    "C": "30/91",
+    "D": "32/91"
+   },
+   "correct": "D",
+   "solution": "P(red then blue) + P(blue then red) = (8/14)(4/13) + (4/14)(8/13) = 32/182 + 32/182 = 64/182 = 32/91.",
+   "note": "FIXED 2026-12-11: correct fixed from Myschool '?' (no option marked) to D; 32/91 by recomputation, confirmed by qandahelp. Myschool's trailing 'A. 12/91 B. C. D.' stem garbage dropped."
+  },
+  {
+   "id": "waec-fma-2021-033",
+   "number": 33,
+   "stem": "The gradient of y = 3x² + 11x + 7 at P(x, y) is -1. Find the coordinates of P.",
+   "options": {
+    "A": "(-3, -2)",
+    "B": "(-2, -3)",
+    "C": "(-2, 3)",
+    "D": "(-1, -5/2)"
+   },
+   "correct": "B",
+   "solution": "dy/dx = 6x + 11 = -1 gives x = -2; then y = 3(4) + 11(-2) + 7 = -3, so P = (-2, -3).",
+   "note": "FIXED 2026-12-11: fourth option D (-1, -5/2) added from qandahelp; Myschool carries only 3 options for this question."
+  },
+  {
+   "id": "waec-fma-2021-034",
+   "number": 34,
+   "stem": "Find the equation of the normal to the curve y = 2x² - 5x + 10 at P(1, 7).",
+   "options": {
+    "A": "y + x - 3 = 0",
+    "B": "y - x + 6 = 0",
+    "C": "y - x - 6 = 0",
+    "D": "y - x + 3 = 0"
+   },
+   "correct": "C",
+   "solution": "dy/dx = 4x - 5 = -1 at x = 1, so the normal gradient is 1. Through (1, 7): y - 7 = x - 1, i.e. y - x - 6 = 0."
+  },
+  {
+   "id": "waec-fma-2021-035",
+   "number": 35,
+   "stem": "Find the value of the derivative of y = 3x² (2x + 1) with respect to x at the point x = 2.",
+   "options": {
+    "A": "72",
+    "B": "84",
+    "C": "96",
+    "D": "120"
+   },
+   "correct": "B",
+   "solution": "y = 6x³ + 3x², so dy/dx = 18x² + 6x; at x = 2 this is 72 + 12 = 84."
+  },
+  {
+   "id": "waec-fma-2021-036",
+   "number": 36,
+   "stem": "Find the radius of the circle 2x² - 4x + 2y² - 6y - 2 = 0.",
+   "options": {
+    "A": "17/4",
+    "B": "17/2",
+    "C": "√17/2",
+    "D": "√17/4"
+   },
+   "correct": "C",
+   "solution": "Dividing by 2: x² + y² - 2x - 3y - 1 = 0. The centre is (1, 3/2) and r² = 1 + 9/4 + 1 = 17/4, so r = √17/2.",
+   "note": "FIXED 2026-12-11: option order fixed to qandahelp (correct C). Myschool lists the correct value as D and prints C as '17/√2'."
+  },
+  {
+   "id": "waec-fma-2021-037",
+   "number": 37,
+   "stem": "Given that f: x → x² - x + 1 is defined on the set Q = {x: 0 ≤ x < 20, x is a multiple of 5}, find the range of f.",
+   "options": {
+    "A": "{21, 91, 211}",
+    "B": "{21, 91, 211, 381}",
+    "C": "{1, 21, 91, 211}",
+    "D": "{1, 21, 91, 211, 381}"
+   },
+   "correct": "C",
+   "solution": "Q = {0, 5, 10, 15} (multiples of 5 below 20). f(0) = 1, f(5) = 21, f(10) = 91, f(15) = 211, so the range is {1, 21, 91, 211}.",
+   "note": "FIXED 2026-12-11: options fixed 221 -> 211 throughout (Myschool) and correct fixed A -> C (qandahelp); stem completed - Myschool truncates it at 'defined on the Set Q = { x : 0 ≤ x'."
+  },
+  {
+   "id": "waec-fma-2021-038",
+   "number": 38,
+   "stem": "If (15 - 2x)/((x + 4)(x - 3)) = R/(x + 4) + 9/(7(x - 3)), find the value of R.",
+   "options": {
+    "A": "-32/7",
+    "B": "-23/7",
+    "C": "23/7",
+    "D": "32/7"
+   },
+   "correct": "B",
+   "solution": "Multiplying through: 15 - 2x = R(x - 3) + (9/7)(x + 4). Comparing coefficients of x: -2 = R + 9/7, so R = -23/7 (which also satisfies the constant terms: -3R + 36/7 = 69/7 + 36/7 = 15).",
+   "note": "FIXED 2026-12-11: stem fixed to qandahelp's '9/(7(x - 3))'. Myschool prints '9/(x - 3)', which is inconsistent - no R satisfies 15 - 2x = R(x - 3) + 9(x + 4) (it would need R = -11 from the x coefficients and R = 7 from the constants). Correct B in both sources."
+  },
+  {
+   "id": "waec-fma-2021-039",
+   "number": 39,
+   "stem": "The table shows the distribution of marks obtained by some students in a test. Marks 0-9 10-19 20-29 30-39 40-49; Frequency 4 12 16 6 2. What is the upper class boundary of the upper quartile class?",
+   "options": {
+    "A": "49.5",
+    "B": "39.5",
+    "C": "29.5",
+    "D": "19.5"
+   },
+   "correct": "C",
+   "solution": "Total frequency is 40, so the upper quartile is the 30th value. Cumulative frequencies are 4, 16, 32, 38, 40, so the 30th value lies in the 20-29 class, whose upper class boundary is 29.5.",
+   "hasDiagram": true,
+   "image": "/images/waec/further-mathematics/2021/waec-2021-fma-obj-39.png"
+  },
+  {
+   "id": "waec-fma-2021-040",
+   "number": 40,
+   "stem": "The table shows the distribution of marks obtained by some students in a test. Marks 0-9 10-19 20-29 30-39 40-49; Frequency 4 12 16 6 2. Find the modal class mark.",
+   "options": {
+    "A": "4.5",
+    "B": "14.5",
+    "C": "24.5",
+    "D": "34.5"
+   },
+   "correct": "C",
+   "solution": "The modal class is 20-29 (highest frequency, 16). Its class mark is (20 + 29)/2 = 24.5.",
+   "hasDiagram": true,
+   "image": "/images/waec/further-mathematics/2021/waec-2021-fma-obj-40.png"
+  }
+ ],
+ "qualityFlags": {
+  "fixed": [
+   "waec-fma-2021-002",
+   "waec-fma-2021-003",
+   "waec-fma-2021-005",
+   "waec-fma-2021-007",
+   "waec-fma-2021-010",
+   "waec-fma-2021-012",
+   "waec-fma-2021-013",
+   "waec-fma-2021-014",
+   "waec-fma-2021-015",
+   "waec-fma-2021-016",
+   "waec-fma-2021-018",
+   "waec-fma-2021-020",
+   "waec-fma-2021-021",
+   "waec-fma-2021-022",
+   "waec-fma-2021-023",
+   "waec-fma-2021-025",
+   "waec-fma-2021-028",
+   "waec-fma-2021-029",
+   "waec-fma-2021-031",
+   "waec-fma-2021-032",
+   "waec-fma-2021-033",
+   "waec-fma-2021-036",
+   "waec-fma-2021-037",
+   "waec-fma-2021-038"
+  ],
+  "flagged": [],
+  "notes": [
+   "SHORT 2 RESOLVED: Myschool holds only 38 objective questions for 2021; the 2 missing are Q13 (integral of (4x^3+6x^2-7) from -2 to 3 = 100, option B) and Q28 (G.P. with r = 2, T5 - T1 = 45, sum of first five terms = 93, option C). Both are taken from qandahelp's 40-question listing and recomputed by hand. No over-count: qandahelp carries exactly 40, and 38 of its stems match Myschool stem-for-stem, so there is no foreign block to exclude (unlike 2022, where Myschool held 45 with a 5-question foreign block).",
+   "9japastquestions.com carries NO Further Mathematics 2021 page: its subject listing (checked 2026-12-11) runs 2022-objective, 2022-theory, 2023-objective, 2024-objective, 2025-objective, 2025-theory, and /2021-objective is a 404. DanTops Academy likewise has no Further Mathematics 2021 page (404). The second source for 2021 is therefore the Myschool cross-check copy plus hand recomputation, with gauthmath printed-compilation pages as a third check on Q5, Q12, Q14, Q16, Q19 and Q31.",
+   "Q5 option A fixed from 7/5 (Myschool) to 7/6: qandahelp and the gauthmath printed compilation both carry A = 7/6, giving the clean set {7/6, 6/7, -7/6, -6/7}.",
+   "Q7 option B fixed from 63.167 (Myschool) to 63.617 (qandahelp): (1.998)^6 = 63.61696, i.e. 63.617 to three decimal places. Myschool's 63.167 is a digit transposition of the correct value.",
+   "Q10 option D fixed from 9 (Myschool) to -10.2 (qandahelp). Correct B (-8.0) in both.",
+   "Q12 correct fixed from Myschool '?' to C (-5/12): recomputed, qandahelp marks C, gauthmath's compilation gives -5/12.",
+   "Q14 option C fixed from [-2, 1; 1.5, 1] (Myschool) to [-2, 1; -1.5, 1] (qandahelp, corroborated by the gauthmath compilation).",
+   "Q15 option B fixed from '{3,9.36}' (Myschool, missing comma) to '{3, 9, 36}' (qandahelp).",
+   "Q16 stem fixed from 'smooth plane' (Myschool) to 'rough plane' (qandahelp, corroborated by gauthmath's solution of the same question): a box cannot rest on a smooth incline with no other force. Answer 75 N is unaffected.",
+   "Q17/Q39/Q40 diagrams downloaded as PNG from qandahelp (intro images of questions 17, 39, 40) and served; Q17 shows the die table (Number on die 1-6, Frequency 15, 10, 14, 2, 8, 11) and Q39/Q40 show the same marks table (Marks 0-9..40-49, Frequency 4, 12, 16, 6, 2) - the two marks-table files are byte-identical uploads, saved once per question as in 2022. The tables are also carried in the stem text. The images carry a faint qandahelp.com watermark.",
+   "Q18 option order fixed to qandahelp (A -y/(4x+y-3), B y/(4x+y-3), C -y/(4y+x-3), D y/(4y+x-3)); Myschool lists the correct value -y/(4y+x-3) as D and prints C as the garbled '(y)/(4x+x-3)'. Correct C.",
+   "Q19 (three forces) is internally inconsistent as printed: resolving east (bearings) gives K = 6√3 but resolving north gives K = -2√3, and the true equilibrant of F1+F2 is 2√21 N at bearing ~281°, not KN at 240°. Both Myschool and qandahelp nevertheless mark C (6√3), and jobzilla carries the same stem and angles, so the inconsistency is in the question as carried by every source; no angle was invented to fix it. Served as carried, with the agreed key C.",
+   "Q20 correct fixed A -> B (-9i - j): Myschool marks A (-i - 5j) and prints B as '-9 - j' (missing the i). PR = PQ + QR = 9i + j, so RP = -9i - j.",
+   "Q21 stem fixed from Myschool's garbled 'S = 12t + (5)/(2t²) - t³' to S = 12t + (5/2)t² - t³ (qandahelp's worked explanation); option D fixed from 30.0 m (Myschool, a duplicate of Q22's D) to 24.0 m (qandahelp; S(4) = 24 m).",
+   "Q22 stem fixed the same way as Q21 (S = 12t + (5/2)t² - t³).",
+   "Q23 options B/C/D fixed to qandahelp's set (7x^(5/2)/2 + c, 2x^(5/2)/7 + c, 9x^(9/2)/2 + c); Myschool carries a different distractor set (2x^(9/2) + c, 2x^(5/2)/5, x^4 + c). Correct A (2x^(9/2)/9 + c) in both.",
+   "Q25 option B fixed from 13/15 (Myschool) to 13/65 (qandahelp), keeping all four options over 65. Correct C (-33/65) in both.",
+   "Q29 stem range completed to 0° < x < 360° (qandahelp); Myschool truncates the stem at 'for 0°'.",
+   "Q31 option set and order fixed to Myschool, corroborated by the gauthmath printed compilation (A ~x v z, B ~x v ~z, C ~x ^ ~z, D ~x ^ z; correct C). qandahelp orders the options differently (correct value at B) and carries different distractors (C x ^ ~z, D x ^ z). Gauthmath's OCR of option B reads 'x v ~z'; Myschool's '~x v ~z' is adopted.",
+   "Q32 correct fixed from Myschool '?' to D (32/91): recomputed, qandahelp marks D.",
+   "Q33 fourth option D (-1, -5/2) added from qandahelp; Myschool carries only 3 options for this question.",
+   "Q36 option order fixed to qandahelp (A 17/4, B 17/2, C √17/2, D √17/4); Myschool lists the correct value √17/2 as D and prints C as '17/√2'. Correct C.",
+   "Q37 options fixed 221 -> 211 throughout (Myschool) and correct fixed A -> C (qandahelp); stem completed from qandahelp (Myschool truncates at 'defined on the Set Q = { x : 0 ≤ x'). Q = {0, 5, 10, 15}, f = 1, 21, 91, 211.",
+   "Q38 stem fixed to qandahelp's '9/(7(x - 3))': Myschool's '9/(x - 3)' is inconsistent, admitting no R (x coefficients need R = -11, constants need R = 7), while qandahelp's version gives R = -23/7 consistently. Correct B in both.",
+   "FOUR OPTIONS: every source carries four options (A-D); no fifth option appears in any source. The 2022 booklet states 'Each question is followed by four options lettered A to D'; no 2021 booklet scan was found, so the 4-option format is recorded from the unanimous source evidence, not from a booklet.",
+   "The 2024 disputed stems (Q9, Q25, Q37, Q39 of the 2024 paper) do not recur in this 2021 set. The 2022 foreign block (Myschool Q8-Q12) does not recur here."
+  ],
+  "diagramsSaved": [
+   "/images/waec/further-mathematics/2021/waec-2021-fma-obj-17.png",
+   "/images/waec/further-mathematics/2021/waec-2021-fma-obj-39.png",
+   "/images/waec/further-mathematics/2021/waec-2021-fma-obj-40.png"
+  ],
+  "diagramsNotDownloaded": [],
+  "excludedNonObjective": [
+   "Myschool Q61700",
+   "Myschool Q61701",
+   "Myschool Q61703",
+   "Myschool Q61706",
+   "Myschool Q61707",
+   "Myschool Q61708",
+   "Myschool Q61709",
+   "Myschool Q61710",
+   "Myschool Q61711",
+   "Myschool Q61712",
+   "Myschool Q61713",
+   "Myschool Q61714",
+   "Myschool Q61715",
+   "Myschool Q61716",
+   "Myschool Q61717"
+  ],
+  "duplicates": []
+ }
+}

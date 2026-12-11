@@ -1,0 +1,717 @@
+{
+ "collected": "2026-12-11",
+ "collectedBy": "9japastquestions.com (no account, free)",
+ "collectedSoFar": 50,
+ "diet": "single-paper-per-year (one paper per year; May/June and GCE not split)",
+ "note": "Adopted from the 9japastquestions.com WAEC IRS 2017 Objective paper (50 objective questions, 4 options A-D each - the source shows FOUR options while the real WAEC objective paper is also A-D for IRS; no 5th option invented - with keys and explanations). No second full source exists for 2017: no Myschool cross-check copy, DanTops' 2017 IRS page holds only a 9-question THEORY set (the WASSCE private-candidate theory paper, different from 9JP's 8-question 2017 theory set - a different sitting's theory, not merged), qandahelp's islamic-studies/2017 page is 404 (its IRS index lists 2022-2025 only), examoga islamic-studies 2017 is 404, wikiquestions islamic-religious-studies/2017 is 404, and no poscholars/naijaclass 2017 IRS key was found. Every question was therefore verified against subject knowledge. RE-LISTING CHECK (done first): the 2017 set shares 0/50 exact normalised stems with each adopted IRS year (2018, 2019, 2020, 2021, 2023, 2024, 2025) and 0/50 with every Myschool cross-check IRS year on disk (2016, 2018, 2021, 2022, 2024, 2025); fuzzy matches (ratio >=0.75) are same-topic different questions only (e.g. Q24 Ramy vs 2018 Q37 Tawaf, Q37 Tirmidhi name vs 2019 Q46, Q49 parents vs 2023 Q42) - not a re-listing, unlike IRS 2022. Key fixes (2, both proved): Q1 D->A (father-to-daughter analogy: 'Umar:Hafsah = Muhammad:Zaynab; Aminah reverses it) and Q5 A->B (9JP's own explanation states Hadith is wider than Sunnah). Four questions flagged and excluded: Q7 (alcoholism vs poetry recital both social activities), Q13 (Q.96:8 citation vs surah theme), Q17 (compensation vs refund of dowry duplicate options), Q46 (no option states Q.95:5 precisely). 46 of 50 usable. Q43 and Q49 both test goodness to parents (Q.17:23) with different stems/options - both kept. No figure is referenced by any stem; IRS papers carry 0 figures. All 50 questions have a worked solution.",
+ "optionsObserved": 4,
+ "paper": "WAEC Islamic Religious Studies 2017 Objective",
+ "purpose": "bank",
+ "qualityFlags": {
+  "diagramsNotDownloaded": [],
+  "diagramsSaved": [],
+  "duplicates": [],
+  "excludedNonObjective": "Theory section not collected (objective paper only). 9JP's companion 2017 theory page carries 8 items (Umar b. Abdul Aziz and Hadith; Tafsir definition/types/significance; Matn authentication; social benefits of Sawm; essentials of marriage; Hajj and spread of Islam in West Africa). DanTops' separate 2017 theory set (9 questions, WASSCE PC) was not merged.",
+  "fixed": [
+   "waec-irs-2017-001",
+   "waec-irs-2017-005",
+   "waec-irs-2017-011",
+   "waec-irs-2017-029",
+   "waec-irs-2017-033",
+   "waec-irs-2017-034",
+   "waec-irs-2017-037",
+   "waec-irs-2017-041"
+  ],
+  "flagged": [
+   "waec-irs-2017-007",
+   "waec-irs-2017-013",
+   "waec-irs-2017-017",
+   "waec-irs-2017-046"
+  ],
+  "notes": [
+   "Single-source adoption (9japastquestions only), following the IRS 2019 precedent: no Myschool cross-check copy exists for IRS 2017, DanTops 2017 is theory-only (9 questions, WASSCE PC theory set), qandahelp/examoga/wikiquestions 2017 pages are 404, no expo key found. Verification was by subject knowledge question by question.",
+   "Re-listing check: 0/50 exact normalised stems shared with each adopted IRS year 2018, 2019, 2020, 2021, 2023, 2024, 2025 and with Myschool cross-check 2016/2018/2021/2022/2024/2025; fuzzy >=0.75 hits are same-topic different questions. This set is NOT a re-listing (contrast IRS 2022 = adopted 2025).",
+   "Different-sitting check: DanTops/waeconline 2017 theory (Fatiha, 622 CE, Hadith 7, Hajj types, Shaykh, Qur'an as guidance, Nasr/Kafirun) differs from 9JP 2017 theory (Umar b. Abdul Aziz, Tafsir, Matn criteria, Sawm benefits, marriage essentials, Hajj in West Africa) - two sittings' theory papers exist for 2017; only one objective set was found anywhere (9JP's), adopted as the single 2017 paper per the one-paper-per-year rule.",
+   "Q1 key fix D->A proved by analogy direction, consistent with this paper's other analogies (Q9 Negus/Chosroes, Q18 Ruku'/Sujud, Q24 Ramy/Iftar, Q28 Qur'an/Tawrah, Q47 Tanzil/Dhikr all direction-exact). 9JP's explanation for Aminah is incoherent. Residual risk: if the official WAEC key was D, this differs from it deliberately in favour of the correct analogy.",
+   "Q5 key fix A->B proved by 9JP's own explanation contradicting its key.",
+   "Q3 (Sahih Muslim 9,200): textbook total counting repetitions, as in adopted IRS 2019 Q22; option set admits no other figure.",
+   "Flagged Q7, Q13, Q17, Q46 are excluded from the served set; see each question's flag field."
+  ],
+  "solutionsRewritten": [
+   "waec-irs-2017-011",
+   "waec-irs-2017-029",
+   "waec-irs-2017-037",
+   "waec-irs-2017-041"
+  ]
+ },
+ "questions": [
+  {
+   "correct": "A",
+   "id": "waec-irs-2017-001",
+   "note": "FIXED 2026-12-11: key D->A. 9JP keyed Aminah with an incoherent explanation ('mothers/relatives'); Aminah was the Prophet's mother, which reverses the analogy. Father-to-daughter in both halves gives Zaynab.",
+   "number": 1,
+   "options": {
+    "A": "Zaynab",
+    "B": "Halimah",
+    "C": "Maymunah",
+    "D": "Aminah"
+   },
+   "solution": "'Umar was the father of Hafsah; likewise Muhammad (S.A.W.) was the father of Zaynab.",
+   "stem": "'Umar b. al-Khattab is to Hafsah as Muhammad (S.A.W.) is to"
+  },
+  {
+   "correct": "A",
+   "id": "waec-irs-2017-002",
+   "number": 2,
+   "options": {
+    "A": "extravagant spending during Hajj",
+    "B": "syncretic practices in worship",
+    "C": "interaction with Arab rulers",
+    "D": "empowering his kinsmen"
+   },
+   "solution": "Mansa Musa's lavish spending of Mali's gold on his 1324 Hajj was criticised as extravagance.",
+   "stem": "Mansa Musa of Mali was criticized by some of his subjects for"
+  },
+  {
+   "correct": "A",
+   "id": "waec-irs-2017-003",
+   "number": 3,
+   "options": {
+    "A": "9,200",
+    "B": "12,200",
+    "C": "15,200",
+    "D": "18,200"
+   },
+   "solution": "Sahih Muslim is commonly cited in WAEC textbooks as containing 9,200 traditions counting repetitions (about 4,000 without repetition).",
+   "stem": "The number of traditions in the sahih of Imam Muslim is"
+  },
+  {
+   "correct": "A",
+   "id": "waec-irs-2017-004",
+   "number": 4,
+   "options": {
+    "A": "Muftari",
+    "B": "Mutawatir",
+    "C": "Mawquf",
+    "D": "Munqati'"
+   },
+   "solution": "Mawdu' means fabricated; Muftari likewise denotes a fabricated report.",
+   "stem": "Another name for Mawdu' Hadith is"
+  },
+  {
+   "correct": "B",
+   "id": "waec-irs-2017-005",
+   "note": "FIXED 2026-12-11: key A->B. 9JP keyed A but its own explanation states the opposite ('Sunnah is a part of Hadith. Hadith is wider than Sunnah'), proving B.",
+   "number": 5,
+   "options": {
+    "A": "forms a part of the former",
+    "B": "is wider in scope than the former",
+    "C": "carries more weight than the former",
+    "D": "cannot be used in place of the former"
+   },
+   "solution": "Hadith is wider in scope than Sunnah: it covers reports of the Prophet's sayings, actions, approvals and descriptions, while Sunnah is his normative practice.",
+   "stem": "Sunnah is different from Hadith because the latter"
+  },
+  {
+   "correct": "D",
+   "id": "waec-irs-2017-006",
+   "number": 6,
+   "options": {
+    "A": "record good and bad deeds of man",
+    "B": "are responsible for human sustenance",
+    "C": "guard the gate of Paradise",
+    "D": "question actions of human beings"
+   },
+   "solution": "Munkar and Nakir are the two angels who question the dead in the grave about Allah, His Messenger and the religion.",
+   "stem": "One should be mindful of Munkar and Nakir because they"
+  },
+  {
+   "correct": "A",
+   "flag": "FLAG: ambiguous - alcoholism (A, 9JP's key) and poetry recital (C) are both documented social activities of the Jahiliyyah Arabs; no second source exists to settle the intended key, so the question is excluded rather than guessed.",
+   "id": "waec-irs-2017-007",
+   "number": 7,
+   "options": {
+    "A": "alcoholism",
+    "B": "idol worship",
+    "C": "poetry recital",
+    "D": "astronomy"
+   },
+   "solution": "Alcoholism was widespread in Jahiliyyah society.",
+   "stem": "A social activity of the Jahiliyyah Arabs is"
+  },
+  {
+   "correct": "C",
+   "id": "waec-irs-2017-008",
+   "number": 8,
+   "options": {
+    "A": "persuasion",
+    "B": "boycott",
+    "C": "conspiracy",
+    "D": "persecution"
+   },
+   "solution": "After persuasion, persecution and boycott failed, the Quraysh conspired to assassinate the Prophet, prompting the Hijrah.",
+   "stem": "The last reaction of the Quraysh to the message of Islam was in the form of"
+  },
+  {
+   "correct": "A",
+   "id": "waec-irs-2017-009",
+   "number": 9,
+   "options": {
+    "A": "Persia",
+    "B": "Egypt",
+    "C": "Rome",
+    "D": "Yaman"
+   },
+   "solution": "Chosroes (Kisra) was the ruler of Persia, as the Negus ruled Abyssinia.",
+   "stem": "Negus is to Abyssinia as Chosroes is to"
+  },
+  {
+   "correct": "A",
+   "id": "waec-irs-2017-010",
+   "number": 10,
+   "options": {
+    "A": "describes God as the Greatest and Most High",
+    "B": "admonishes mankind to avoid fornication",
+    "C": "summarizes the entire message of the Qur'an",
+    "D": "stresses respect for constituted authority"
+   },
+   "solution": "Ayatul Kursiyy ends '...and He is the Most High, the Most Great' (al-'Aliyy al-'Azim).",
+   "stem": "The last part of 'Ayatul Kursiyy (Q.2:255) clearly"
+  },
+  {
+   "correct": "D",
+   "id": "waec-irs-2017-011",
+   "note": "FIXED 2026-12-11: solution corrected - 9JP named 'Suratan Nasr and Falaq'; the pair is al-Falaq and an-Nas.",
+   "number": 11,
+   "options": {
+    "A": "Tashahhud",
+    "B": "Mursal",
+    "C": "Tahmid",
+    "D": "Ma'udhatayn"
+   },
+   "solution": "Al-Mu'awwidhatayn are Surah al-Falaq (Q.113) and Surah an-Nas (Q.114), recited for Allah's protection.",
+   "stem": "Muslims usually pray for protection with the"
+  },
+  {
+   "correct": "C",
+   "id": "waec-irs-2017-012",
+   "number": 12,
+   "options": {
+    "A": "fatalism",
+    "B": "atheism",
+    "C": "monotheism",
+    "D": "polytheism"
+   },
+   "solution": "The Shahadah declares the oneness of Allah - monotheism (Tawhid).",
+   "stem": "Kalimatush-Shahadah is significant in the sense that it emphasizes"
+  },
+  {
+   "correct": "C",
+   "flag": "FLAG: citation/stem mismatch - Q.96:8 itself ('to your Lord is the return') dwells on return/Judgement (B), while the surah as a whole dwells on knowledge (C, 9JP's key) and creation (D); no second source to settle the intended reading, so excluded.",
+   "id": "waec-irs-2017-013",
+   "number": 13,
+   "options": {
+    "A": "essence of worship",
+    "B": "Judgement Day",
+    "C": "importance of knowledge",
+    "D": "creation of mankind"
+   },
+   "solution": "Surah al-'Alaq opens with 'Read', stressing the importance of knowledge.",
+   "stem": "Suratul 'Alaq (Q.96:8) is significant for it dwells on the"
+  },
+  {
+   "correct": "A",
+   "id": "waec-irs-2017-014",
+   "number": 14,
+   "options": {
+    "A": "condemns gambling",
+    "B": "upholds respect for authority",
+    "C": "prohibits adultery",
+    "D": "encourages payment of Zakat"
+   },
+   "solution": "Q.5:90-91 forbids intoxicants and gambling as abominations of Satan's handiwork.",
+   "stem": "Suratul Ma'idah (Q5:90-91) is an injunction which"
+  },
+  {
+   "correct": "A",
+   "id": "waec-irs-2017-015",
+   "number": 15,
+   "options": {
+    "A": "peace",
+    "B": "humility",
+    "C": "patience",
+    "D": "tolerance"
+   },
+   "solution": "Surah al-Qadr ends 'Peace it is until the emergence of dawn' (Q.97:5).",
+   "stem": "The message of the angels in the last verse of Suratul Qadr is on"
+  },
+  {
+   "correct": "D",
+   "id": "waec-irs-2017-016",
+   "number": 16,
+   "options": {
+    "A": "an-Nas",
+    "B": "al-Kafirun",
+    "C": "an-Nasr",
+    "D": "al-Falaq"
+   },
+   "solution": "Surah al-Falaq begins 'Say: I seek refuge with the Lord of the Day Break' (Q.113:1).",
+   "stem": "The Lord of the Day Break is referred to in Surah"
+  },
+  {
+   "correct": "C",
+   "flag": "FLAG: duplicate-meaning options - Khul' is effected by compensation (A), normally the refund of the dowry (C, 9JP's key); both A and C state the same condition, so the question is excluded rather than served with two correct options.",
+   "id": "waec-irs-2017-017",
+   "number": 17,
+   "options": {
+    "A": "payment of compensation",
+    "B": "death of husband",
+    "C": "refund of dowry",
+    "D": "intervention of court"
+   },
+   "solution": "In Khul', the wife secures release by returning her dowry (mahr) to the husband.",
+   "stem": "Khul' becomes effective with the"
+  },
+  {
+   "correct": "B",
+   "id": "waec-irs-2017-018",
+   "number": 18,
+   "options": {
+    "A": "Bowing",
+    "B": "Prostration",
+    "C": "Standing",
+    "D": "Recitation"
+   },
+   "solution": "Ruku' is the bending/bowing in Salat; Sujud is prostration.",
+   "stem": "Ruku' is to Bending as Sujud is to"
+  },
+  {
+   "correct": "D",
+   "id": "waec-irs-2017-019",
+   "number": 19,
+   "options": {
+    "A": "1",
+    "B": "2",
+    "C": "3",
+    "D": "4"
+   },
+   "solution": "Salatul-Janazah is performed with four takbirat.",
+   "stem": "The total number of takbirat in Salatul-Janazah is"
+  },
+  {
+   "correct": "D",
+   "id": "waec-irs-2017-020",
+   "number": 20,
+   "options": {
+    "A": "by mutual agreement of the couple",
+    "B": "as a result of the wife's physical disability",
+    "C": "due to sexual incompatibility of the couple",
+    "D": "by comparing one's wife's back with the mother's"
+   },
+   "solution": "Zihar is a husband declaring his wife's back like his mother's back (Q.58:2).",
+   "stem": "Zihar is a kind of divorce which is invoked"
+  },
+  {
+   "correct": "A",
+   "id": "waec-irs-2017-021",
+   "number": 21,
+   "options": {
+    "A": "al-Baqarah (Q2:188)",
+    "B": "al-Ma'idah (Q5:90)",
+    "C": "Isra'il (Q17:23)",
+    "D": "as-Saff (Q61:2)"
+   },
+   "solution": "Q.2:188 forbids consuming one another's wealth unjustly or offering it as bribes - corruption.",
+   "stem": "Corruption as a social vice is condemned in Surah"
+  },
+  {
+   "correct": "C",
+   "id": "waec-irs-2017-022",
+   "number": 22,
+   "options": {
+    "A": "it clots very easily",
+    "B": "it contains no vitamins",
+    "C": "most diseases hide in it",
+    "D": "its digestion is too slow"
+   },
+   "solution": "Blood is prohibited (Q.2:173; Q.5:3); WAEC textbooks give as the reason that diseases are carried in it.",
+   "stem": "Islam forbids the eating of blood because"
+  },
+  {
+   "correct": "D",
+   "id": "waec-irs-2017-023",
+   "number": 23,
+   "options": {
+    "A": "syncretism",
+    "B": "atheism",
+    "C": "polytheism",
+    "D": "monotheism"
+   },
+   "solution": "The Kalimah teaches the oneness of Allah - monotheism.",
+   "stem": "The Kalimah is important because it teaches"
+  },
+  {
+   "correct": "B",
+   "id": "waec-irs-2017-024",
+   "number": 24,
+   "options": {
+    "A": "Salat",
+    "B": "Sawm",
+    "C": "Iman",
+    "D": "Zakat"
+   },
+   "solution": "Ramy (stoning the pillars) is a rite of Hajj; Iftar (breaking the fast) belongs to Sawm.",
+   "stem": "Ramy is to Hajj as Iftar is to"
+  },
+  {
+   "correct": "D",
+   "id": "waec-irs-2017-025",
+   "number": 25,
+   "options": {
+    "A": "Beneficent",
+    "B": "Merciful",
+    "C": "Exalted",
+    "D": "Holy"
+   },
+   "solution": "Al-Quddus means the Most Holy.",
+   "stem": "Al-Quddus as an attribute of Allah means the"
+  },
+  {
+   "correct": "D",
+   "id": "waec-irs-2017-026",
+   "number": 26,
+   "options": {
+    "A": "Wajib",
+    "B": "Mubah",
+    "C": "Halal",
+    "D": "Makruh"
+   },
+   "solution": "An act that is disapproved but not prohibited is Makruh.",
+   "stem": "When an act is not approved in Shari'ah, it is classified as"
+  },
+  {
+   "correct": "C",
+   "id": "waec-irs-2017-027",
+   "number": 27,
+   "options": {
+    "A": "Farewell Pilgrimage",
+    "B": "Battle of Badr",
+    "C": "Conquest of Makkah",
+    "D": "Treaty of Hudaybiyyah"
+   },
+   "solution": "The Prophet quoted Q.17:81 while clearing the idols at the Conquest of Makkah.",
+   "stem": "The verse 'Truth has come and falsehood has vanished' (Q.17:81) was quoted by the Prophet during the"
+  },
+  {
+   "correct": "B",
+   "id": "waec-irs-2017-028",
+   "number": 28,
+   "options": {
+    "A": "Nuh (A.S.)",
+    "B": "Musa (A.S.)",
+    "C": "'Isa (A.S.)",
+    "D": "Adam (A.S.)"
+   },
+   "solution": "The Tawrah was revealed to Musa (A.S.).",
+   "stem": "The Qur'an is to Muhammad (S.A.W.) as Tawrah is to"
+  },
+  {
+   "correct": "C",
+   "id": "waec-irs-2017-029",
+   "note": "FIXED 2026-12-11: stem grammar 'is a state' -> 'in a state'; solution rewritten (9JP: 'Istikharah is prostration doing uncertainty').",
+   "number": 29,
+   "options": {
+    "A": "Tahajjud",
+    "B": "'Istisqa'",
+    "C": "'Istikharah",
+    "D": "Khawf"
+   },
+   "solution": "Salatul-Istikharah is prayed when seeking Allah's guidance in a matter of uncertainty.",
+   "stem": "A Muslim in a state of uncertainty observes Salat"
+  },
+  {
+   "correct": "D",
+   "id": "waec-irs-2017-030",
+   "number": 30,
+   "options": {
+    "A": "husband",
+    "B": "wife",
+    "C": "guardian",
+    "D": "child"
+   },
+   "solution": "Children bear the main negative effects of their parents' divorce.",
+   "stem": "The negative effect of divorce is mainly felt by the"
+  },
+  {
+   "correct": "B",
+   "id": "waec-irs-2017-031",
+   "number": 31,
+   "options": {
+    "A": "Trade",
+    "B": "Tatfif",
+    "C": "Polygamy",
+    "D": "Jizyah"
+   },
+   "solution": "Tatfif - giving short measure/weight - is prohibited (Q.83:1-3).",
+   "stem": "Which of the following is prohibited in Islam?"
+  },
+  {
+   "correct": "D",
+   "id": "waec-irs-2017-032",
+   "number": 32,
+   "options": {
+    "A": "Qiyas",
+    "B": "Kusuf",
+    "C": "Li'an",
+    "D": "Qiran"
+   },
+   "solution": "Iftar belongs to Ramadan fasting; Qiran is a form of Hajj (combining 'Umrah and Hajj).",
+   "stem": "Ramadan is to 'Iftar as Hajj is to"
+  },
+  {
+   "correct": "A",
+   "id": "waec-irs-2017-033",
+   "note": "FIXED 2026-12-11: option D spelling 'Allh' -> 'Allah' (distractor wording otherwise as sourced; key unaffected).",
+   "number": 33,
+   "options": {
+    "A": "Adultery",
+    "B": "Idolatry",
+    "C": "Worship of natural phenomena",
+    "D": "Elevation of the state of Allah's status"
+   },
+   "solution": "Adultery is a grave sin but not shirk (associating partners with Allah).",
+   "stem": "Which of the following is not a form of shirk?"
+  },
+  {
+   "correct": "B",
+   "id": "waec-irs-2017-034",
+   "note": "FIXED 2026-12-11: option C grammar 'people is suspicious character' -> 'people of suspicious character'.",
+   "number": 34,
+   "options": {
+    "A": "a narrator with a weak retentive memory",
+    "B": "an uninterrupted 'Isnad",
+    "C": "people of suspicious character",
+    "D": "a fabricated Matn"
+   },
+   "solution": "A Muttasil Hadith has a continuous, uninterrupted chain (Isnad) of narrators.",
+   "stem": "An Hadith is Muttasil when it has"
+  },
+  {
+   "correct": "D",
+   "id": "waec-irs-2017-035",
+   "number": 35,
+   "options": {
+    "A": "love of one's neighbor",
+    "B": "good manners at all times",
+    "C": "avoidance of unnecessary questioning",
+    "D": "control of temper when provoked"
+   },
+   "solution": "Hadith 16 of an-Nawawi is 'Do not get angry' - control of temper.",
+   "stem": "The Prophet's (S.A.W.) advice in Hadith 16 of an-Nawawi centres on"
+  },
+  {
+   "correct": "D",
+   "id": "waec-irs-2017-036",
+   "number": 36,
+   "options": {
+    "A": "goodness to parents",
+    "B": "commitment to Islam",
+    "C": "physical cleanliness",
+    "D": "good motives"
+   },
+   "solution": "Hadith 1 of an-Nawawi centres on intention/motives: 'Actions are but by intentions.'",
+   "stem": "An-Nawawi's Hadith 1 is unique because it centres on"
+  },
+  {
+   "correct": "D",
+   "id": "waec-irs-2017-037",
+   "note": "FIXED 2026-12-11: option D 'Abu 'Isa Muhammad 'Isa' -> 'Abu 'Isa Muhammad b. 'Isa'; solution corrected (9JP: 'Abu Isa Muhammad b. Sarwa').",
+   "number": 37,
+   "options": {
+    "A": "Sulayman b. al-Ash'ath",
+    "B": "Abdul-Hassan Muslim b. al-Hajjaj",
+    "C": "Abu 'Abdir Rahman Ahmad b. Shu'ayb",
+    "D": "Abu 'Isa Muhammad b. 'Isa"
+   },
+   "solution": "Imam at-Tirmidhi is Abu 'Isa Muhammad b. 'Isa b. Sawrah at-Tirmidhi.",
+   "stem": "The real name of Imam Tirmidhi is"
+  },
+  {
+   "correct": "A",
+   "id": "waec-irs-2017-038",
+   "number": 38,
+   "options": {
+    "A": "Abu-Bakr",
+    "B": "'Umar",
+    "C": "'Uthman",
+    "D": "Abu-Talib"
+   },
+   "solution": "'Aishah was the daughter of Abu Bakr as-Siddiq.",
+   "stem": "'Aisha, the widow of Prophet Muhammad (S.A.W.) was the daughter of"
+  },
+  {
+   "correct": "A",
+   "id": "waec-irs-2017-039",
+   "number": 39,
+   "options": {
+    "A": "sexual promiscuity",
+    "B": "infanticide",
+    "C": "constant raids",
+    "D": "erotic poetry"
+   },
+   "solution": "WAEC textbooks link Jahiliyyah alcoholism to sexual promiscuity.",
+   "stem": "During the Jahiliyyah, alcoholism was partly responsible for"
+  },
+  {
+   "correct": "D",
+   "id": "waec-irs-2017-040",
+   "number": 40,
+   "options": {
+    "A": "confronted the Ta'if idolators",
+    "B": "acted as a spokesman for the Prophet",
+    "C": "was the secretary to the Prophet",
+    "D": "was in the company of the Prophet"
+   },
+   "solution": "Zayd b. Harithah accompanied the Prophet on the journey to Ta'if.",
+   "stem": "Zayd b. Harith is remembered in the Prophet's visit to Ta'if because he"
+  },
+  {
+   "correct": "A",
+   "id": "waec-irs-2017-041",
+   "note": "FIXED 2026-12-11: solution corrected - 9JP said al-Lat 'was placed in the middle of Ka'bah' while keying Ta'if; the shrine was at Ta'if.",
+   "number": 41,
+   "options": {
+    "A": "Ta'if",
+    "B": "Makkah",
+    "C": "Hunayn",
+    "D": "Nakhla"
+   },
+   "solution": "The shrine of al-Lat stood at Ta'if, among the Thaqif.",
+   "stem": "The Jahiliyyah deity al-Lat was located in"
+  },
+  {
+   "correct": "A",
+   "id": "waec-irs-2017-042",
+   "number": 42,
+   "options": {
+    "A": "Tabi'un",
+    "B": "Tabi'ut-Tabi'in",
+    "C": "Muhajirun",
+    "D": "Ansar"
+   },
+   "solution": "The generation after the Sahabah is the Tabi'un.",
+   "stem": "The immediate followers of the sahabah are known as"
+  },
+  {
+   "correct": "B",
+   "id": "waec-irs-2017-043",
+   "number": 43,
+   "options": {
+    "A": "5:90-91",
+    "B": "17:23-24",
+    "C": "61:23-24",
+    "D": "96:1-5"
+   },
+   "solution": "Q.17:23-24 commands kindness and humility towards parents.",
+   "stem": "Good attitude towards parent is the subject matter of Qur'an"
+  },
+  {
+   "correct": "A",
+   "id": "waec-irs-2017-044",
+   "number": 44,
+   "options": {
+    "A": "7 days",
+    "B": "30 days",
+    "C": "60 days",
+    "D": "120 days"
+   },
+   "solution": "The Qur'an is divided into seven Manzil portions; one a day completes it in seven days.",
+   "stem": "A daily recitation of manzil ensures the completion of the Qur'an in"
+  },
+  {
+   "correct": "B",
+   "id": "waec-irs-2017-045",
+   "number": 45,
+   "options": {
+    "A": "Thawr",
+    "B": "Hira",
+    "C": "Sinai",
+    "D": "Nur"
+   },
+   "solution": "The first revelation came in Cave Hira (on Jabal an-Nur).",
+   "stem": "The first revelation of the Holy Qur'an came to the Prophet (S.A.W.) at"
+  },
+  {
+   "correct": "C",
+   "flag": "FLAG: no option states the verse's teaching precisely (man's degradation when he rejects faith); C (9JP's key, 'everything will return to its origin') and D ('no condition is permanent') are both loose paraphrases, so excluded rather than guessed.",
+   "id": "waec-irs-2017-046",
+   "number": 46,
+   "options": {
+    "A": "the end justifies the means",
+    "B": "one reaps what one sows",
+    "C": "everything will return to its origin",
+    "D": "no condition is permanent in life"
+   },
+   "solution": "Q.95:5: 'Then We returned him to the lowest of the low.'",
+   "stem": "'Thumma Radadnahu 'asfala safilin' (Q.95:5) teaches that"
+  },
+  {
+   "correct": "B",
+   "id": "waec-irs-2017-047",
+   "number": 47,
+   "options": {
+    "A": "Criterion",
+    "B": "Reminder",
+    "C": "Light",
+    "D": "Book"
+   },
+   "solution": "Adh-Dhikr, a name of the Qur'an, means the Reminder.",
+   "stem": "at-Tanzil is to the revelation as adh-Dhikr is to the"
+  },
+  {
+   "correct": "B",
+   "id": "waec-irs-2017-048",
+   "number": 48,
+   "options": {
+    "A": "sacred months of Hajj",
+    "B": "beneficiaries of Zakat",
+    "C": "pillars of Islam",
+    "D": "articles of faith"
+   },
+   "solution": "Q.9:60 lists the categories entitled to Zakat.",
+   "stem": "Suratut-Tawbah (Q.9:60) contains an injunction which specifies the"
+  },
+  {
+   "correct": "D",
+   "id": "waec-irs-2017-049",
+   "number": 49,
+   "options": {
+    "A": "Q.2:255",
+    "B": "Q.2:282",
+    "C": "Q.5:90",
+    "D": "Q.17:23"
+   },
+   "solution": "Q.17:23 commands good treatment of parents. (Same topic as Q43, different option set - both kept.)",
+   "stem": "Goodness to parents is emphasized in"
+  },
+  {
+   "correct": "C",
+   "id": "waec-irs-2017-050",
+   "number": 50,
+   "options": {
+    "A": "directly derived from the Hadith",
+    "B": "indirectly derived from the Hadith",
+    "C": "a deduction from the Qur'an and Hadith",
+    "D": "consensus of opinion arrived at by scholars"
+   },
+   "solution": "Qiyas is analogical deduction from the Qur'an and Hadith; consensus is Ijma'.",
+   "stem": "Qiyas as a source of Shari'ah is"
+  }
+ ],
+ "source": "9japastquestions.com/questions/waec/islamic-religious-studies-irs/2017-objective (objective Q1-Q50) - collected free with no account, verified and fixed 2026-12-11",
+ "subject": "Islamic Religious Studies",
+ "subjectSlug": "islamic-religious-studies",
+ "totalQuestions": 50,
+ "type": "objective",
+ "year": 2017
+}
