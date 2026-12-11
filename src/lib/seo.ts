@@ -68,6 +68,13 @@ export const SUBJECT_INDEX_SEO: SeoPage = {
   path: "/subjects",
 };
 
+export const WAEC_SEO: SeoPage = {
+  title: "WAEC / GCE Past Questions — Practise Online | Tech Genius",
+  description:
+    "WAEC / GCE past questions online: over 200 real past papers across 22 subjects, 2016 to 2025. Pick a subject and year, practise timed or untimed, review answers.",
+  path: "/waec-past-questions",
+};
+
 /**
  * One landing page per JAMB subject: the subject's own title,
  * description and canonical path, built from the single SUBJECTS
@@ -100,6 +107,7 @@ export const PUBLIC_PAGES: SeoPage[] = [
   MOCK_SEO,
   PRACTICE_SEO,
   SUBJECT_INDEX_SEO,
+  WAEC_SEO,
   ...SUBJECT_PAGE_SEOS,
 ];
 
