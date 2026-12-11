@@ -1,0 +1,810 @@
+{
+ "paper": "WAEC Economics 2020 Objective",
+ "subject": "Economics",
+ "subjectSlug": "economics",
+ "year": 2020,
+ "type": "objective",
+ "diet": "single-paper-per-year (one paper per year; May/June and GCE not split)",
+ "source": "https://www.9japastquestions.com/questions/waec/economics/2020-objective — collected free with no account, verified and fixed 2026-12-10; cross-checked question by question against https://qandahelp.com/waec-ssce-internal/economics/2020, https://www.examoga.com/waec/economics?year=2020, https://dantopsacademy.com.ng/questions/waec/economics/2020, the WikiQuestions 2020 Economics WAEC SSCE (School Candidates) May/June paper text, and the Myschool cross-check copy (papers/myschool-crosscheck/waec-eco-2020-objective.json, Myschool Q1782–Q1830)",
+ "collected": "2026-12-10",
+ "collectedBy": "9japastquestions.com (no account, free), cross-checked against qandahelp.com, examoga.com, DanTops Academy, WikiQuestions and Myschool",
+ "totalQuestions": 50,
+ "collectedSoFar": 50,
+ "optionsObserved": 4,
+ "purpose": "bank",
+ "note": "Adopted into the WAEC bank 2026-12-10 after question-by-question verification against qandahelp.com, examoga.com, DanTops Academy, WikiQuestions (May/June paper text) and the Myschool cross-check copy. Full 50/50 objective questions -- no shortfall (the Myschool variant holds only 49; Q27 population growth is restored here from 9japastquestions/qandahelp/WikiQuestions). 9japastquestions shows FOUR options (A–D) while real WAEC papers have five; this paper is a 4-option version. Question order follows 9japastquestions/qandahelp/WikiQuestions (= May/June order); Myschool/DanTops scramble Q12-Q15, Q33-Q36 and Q46-Q49. Fixes (8 marked-answer decisions: 4 changed and 4 kept against the shared-lineage key; 7 solutions rewritten; 14 text cleanups): Q14 B->A (elasticity 25/12.5 = 2.00), Q20 B->C (AFC $100/10 = $10.00), Q26 kept D (backward-bending labour supply; shared key A is wrong), Q27 D->A (population growth = natural increase + net migration), Q29 kept C (urban-rural migration; shared key D is wrong), Q33 kept B (NNP at factor cost formula; shared key D is a garbled-option artifact), Q35 kept D (subsistence production; shared key C is wrong), Q49 A->C (IBRD foremost objective is long-term capital/loans); solutions rewritten for Q14, Q20, Q26, Q27, Q29, Q35, Q49; text cleanups Q4, Q5, Q15, Q21, Q22, Q23, Q24, Q28, Q31, Q33, Q35, Q41, Q43, Q44. One question flagged: Q7 (Figure 3 / S1-S2 label ambiguity -- see its flag; excluded from the served set, 49 usable). Diagrams: Q5 component bar chart (Figure 1), Q6 demand shift D1D1->D2D2 (Figure 2), Q7 demand/supply curves (Figure 3), Q8 excess supply YZ (Figure 4), all downloaded from 9japastquestions and verified visually; Q21/Q22 total-revenue table is written into the stems so those questions are self-contained. Set conflict NOT merged: the Myschool/examoga/DanTops variant is a 49-question version of the same paper (Q27 absent; Q48 worded 'Free trade is one in which', key B) -- recorded here, not merged; DanTops Q50/Q51 are Section A theory questions (workers table; PPC figure), not objective questions.",
+ "questions": [
+  {
+   "id": "waec-eco-2020-001",
+   "number": 1,
+   "myschoolQ": 1782,
+   "stem": "Which of the following is central to the definition of Economics?",
+   "options": {
+    "A": "Resources",
+    "B": "Wants",
+    "C": "Scarcity",
+    "D": "Capital"
+   },
+   "correct": "C",
+   "solution": "Scarcity is the central problem of economics -- unlimited wants against limited resources -- so scarcity is central to its definition."
+  },
+  {
+   "id": "waec-eco-2020-002",
+   "number": 2,
+   "myschoolQ": 1783,
+   "stem": "When the production possibility curve shifts outwards, the economy experiences",
+   "options": {
+    "A": "growth",
+    "B": "over-production",
+    "C": "inefficient use of resources",
+    "D": "under-production"
+   },
+   "correct": "A",
+   "solution": "An outward shift of the production possibility curve shows that more output combinations are attainable, indicating economic growth."
+  },
+  {
+   "id": "waec-eco-2020-003",
+   "number": 3,
+   "myschoolQ": 1784,
+   "stem": "Land as a factor of production is made useful through the",
+   "options": {
+    "A": "application of human effort",
+    "B": "acts of nature",
+    "C": "application of fertilizer",
+    "D": "use of machines"
+   },
+   "correct": "A",
+   "solution": "Land, as a natural resource, becomes economically useful only when human effort (labour) is applied to it."
+  },
+  {
+   "id": "waec-eco-2020-004",
+   "number": 4,
+   "myschoolQ": 1785,
+   "stem": "In a free market economy, resources are allocated through the",
+   "options": {
+    "A": "government department",
+    "B": "price mechanism",
+    "C": "trade union",
+    "D": "state planning committee"
+   },
+   "correct": "B",
+   "solution": "In a free market economy, the price mechanism (interaction of demand and supply) determines how resources are allocated, without government direction.",
+   "note": "FIXED 2026-12-10: option B 'price mechanisms' (Myschool/examoga plural) corrected to 'price mechanism' (9japastquestions/qandahelp/WikiQuestions). Key (B) unchanged."
+  },
+  {
+   "id": "waec-eco-2020-005",
+   "number": 5,
+   "myschoolQ": 1786,
+   "stem": "The diagram in figure 1 above depicts a",
+   "options": {
+    "A": "simple bar chart",
+    "B": "complex bar chart",
+    "C": "component bar chart",
+    "D": "multiple bar chart"
+   },
+   "correct": "C",
+   "solution": "A component (compound) bar chart divides each bar into sub-sections representing different components of the total, as shown in Figure 1 (each year's bar is split into two parts).",
+   "image": "/images/waec/economics/2020/waec-2020-eco-obj-05.webp",
+   "hasDiagram": true,
+   "diagramNote": "Figure 1: component bar chart, Tonnes '000 by year 2001-2003, each bar split into two components; figure downloaded from 9japastquestions and verified visually.",
+   "note": "FIXED 2026-12-10: option D 'Pictogram bar chart' (Myschool/examoga lineage) corrected to 'multiple bar chart' (9japastquestions/WikiQuestions May/June paper). Key (C) unchanged."
+  },
+  {
+   "id": "waec-eco-2020-006",
+   "number": 6,
+   "myschoolQ": 1787,
+   "stem": "The figure above shows the change in demand for Commodity X which is a normal good. Use it to answer the question that follows. Which of the following caused the change in demand from D₁D₁ to D₂D₂?",
+   "options": {
+    "A": "Fall in the income of consumers",
+    "B": "Rise in the price of a substitute",
+    "C": "Rise in the price of a complement",
+    "D": "Fall in the supply of commodity X"
+   },
+   "correct": "B",
+   "solution": "A rise in the price of a substitute good increases demand for commodity X, shifting the demand curve rightward from D₁D₁ to D₂D₂. (For a normal good, a fall in income would shift demand left, not right.)",
+   "image": "/images/waec/economics/2020/waec-2020-eco-obj-06.webp",
+   "hasDiagram": true,
+   "diagramNote": "Figure 2: demand curves D₁D₁ and D₂D₂, rightward shift (increase in demand); figure downloaded from 9japastquestions and verified visually."
+  },
+  {
+   "id": "waec-eco-2020-007",
+   "number": 7,
+   "myschoolQ": 1788,
+   "stem": "The curves D₀D₀ and S₀S₀ are the initial demand and supply curves respectively. What happens when government provides subsidy to producers?",
+   "options": {
+    "A": "The supply curve will shift from S₀S₀ to S₂S₂",
+    "B": "The supply curve will shift from S₀S₀ to S₁S₁",
+    "C": "The demand curve will shift from D₀D₀ to D₁D₁",
+    "D": "The supply curve will shift from S₁S₁ to S₀S₀"
+   },
+   "correct": "B",
+   "solution": "A government subsidy to producers reduces their cost of production, increasing supply and shifting the supply curve rightward; all four key sources record the rightward shift as S₀S₀ to S₁S₁ (option B).",
+   "image": "/images/waec/economics/2020/waec-2020-eco-obj-07.webp",
+   "hasDiagram": true,
+   "diagramNote": "Figure 3: demand curves D₀D₀, D₁D₁, D₂D₂ and supply curves S₀S₀, S₁S₁, S₂S₂ with initial equilibrium P₀, q₀; figure downloaded from 9japastquestions and verified visually. See flag on the S₁/S₂ label positions.",
+   "flag": "FIGURE-KEY AMBIGUITY: the Figure 3 scan appears to place S₁S₁ LEFT of S₀S₀ (S₂S₂ right), so a subsidy (rightward shift) would read S₀S₀ to S₂S₂ (option A); all four key sources record B (S₀S₀ to S₁S₁) and DanTops' working says the rightward shift is to S₁S₁. Myschool users have publicly debated A vs B. Key kept at B; excluded from the served set until the figure/key is resolved against a clean scan of the paper.",
+   "note": "Figure verified 2026-12-10: Figure 3 shows demand curves D₀D₀, D₁D₁, D₂D₂ and supply curves S₀S₀, S₁S₁, S₂S₂ with initial equilibrium P₀, q₀. See flag: the Figure 3 scan appears to place S₁S₁ to the LEFT of S₀S₀ (S₂S₂ to the right), which would make the rightward shift S₀S₀ to S₂S₂ (option A); Myschool users have publicly debated A vs B on this question. Key kept at B (unanimous recorded key) and the question flagged/excluded pending resolution against a clean scan."
+  },
+  {
+   "id": "waec-eco-2020-008",
+   "number": 8,
+   "myschoolQ": 1789,
+   "stem": "In figure 4 above, YZ represents",
+   "options": {
+    "A": "excess demand",
+    "B": "excess supply",
+    "C": "equilibrium quantity",
+    "D": "equilibrium price"
+   },
+   "correct": "B",
+   "solution": "YZ is the horizontal gap at a price above equilibrium (P₂) between quantity demanded (q₁, point Y on the demand curve) and quantity supplied (q₃, point Z on the supply curve) -- quantity supplied exceeds quantity demanded, i.e. excess supply.",
+   "image": "/images/waec/economics/2020/waec-2020-eco-obj-08.webp",
+   "hasDiagram": true,
+   "diagramNote": "Figure 4: demand and supply curves with equilibrium P₂, q₂; YZ is the horizontal segment at a price above P₂ between q₁ (demand) and q₃ (supply); figure downloaded from 9japastquestions and verified visually."
+  },
+  {
+   "id": "waec-eco-2020-009",
+   "number": 9,
+   "myschoolQ": 1790,
+   "stem": "Goods are described as inferior if their demand",
+   "options": {
+    "A": "decreases as price falls",
+    "B": "increases as income rises",
+    "C": "decreases as income increases",
+    "D": "increases as price increases"
+   },
+   "correct": "C",
+   "solution": "An inferior good is one whose demand decreases as consumer income increases, as consumers switch to superior substitutes."
+  },
+  {
+   "id": "waec-eco-2020-010",
+   "number": 10,
+   "myschoolQ": 1791,
+   "stem": "A consumer is in equilibrium when",
+   "options": {
+    "A": "his market supply is equal to his market demand",
+    "B": "he maximizes satisfaction from spending his income",
+    "C": "the market is also in equilibrium",
+    "D": "he has consumed all he wants"
+   },
+   "correct": "B",
+   "solution": "A consumer reaches equilibrium when they allocate their income across goods in a way that maximizes total satisfaction (utility)."
+  },
+  {
+   "id": "waec-eco-2020-011",
+   "number": 11,
+   "myschoolQ": 1792,
+   "stem": "Goods that are abundant in supply usually have low",
+   "options": {
+    "A": "total utility",
+    "B": "marginal utility",
+    "C": "average utility",
+    "D": "time utility"
+   },
+   "correct": "B",
+   "solution": "When goods are abundant, the marginal utility (additional satisfaction from one more unit) tends to be low, since wants are already largely satisfied."
+  },
+  {
+   "id": "waec-eco-2020-012",
+   "number": 12,
+   "myschoolQ": 1795,
+   "stem": "An increase in supply means that",
+   "options": {
+    "A": "more is sold at different prices",
+    "B": "more is sold at the same price",
+    "C": "there is a leftward shift of the supply curve",
+    "D": "there is a movement along the supply curve"
+   },
+   "correct": "B",
+   "solution": "An increase in supply (a rightward shift of the supply curve) means more quantity is offered for sale at the same price level.",
+   "note": "Question order follows 9japastquestions/qandahelp/WikiQuestions (Q12 here); Myschool/DanTops place this stem at Q14 (scrambled order, same set)."
+  },
+  {
+   "id": "waec-eco-2020-013",
+   "number": 13,
+   "myschoolQ": 1793,
+   "stem": "If an increase in the price of crude oil led to an increase in the prices of kerosene and grease, then kerosene and grease are in",
+   "options": {
+    "A": "joint supply",
+    "B": "competitive supply",
+    "C": "market supply",
+    "D": "composite supply"
+   },
+   "correct": "A",
+   "solution": "Kerosene and grease are joint products derived from crude oil; when the price of crude oil rises, the supply/prices of its joint products move together (joint supply).",
+   "note": "Question order follows 9japastquestions/qandahelp/WikiQuestions (Q13 here); Myschool/DanTops place this stem at Q12."
+  },
+  {
+   "id": "waec-eco-2020-014",
+   "number": 14,
+   "myschoolQ": 1796,
+   "stem": "A seller increased the quantity he offered for sale from 200 units to 250 units when the price of his product increased by 12.5%. What is the price elasticity of supply of his product?",
+   "options": {
+    "A": "2.00",
+    "B": "1.50",
+    "C": "1.00",
+    "D": "0.50"
+   },
+   "correct": "A",
+   "solution": "Price elasticity of supply = % change in quantity supplied ÷ % change in price = 25% ÷ 12.5% = 2.00.",
+   "note": "FIXED 2026-12-10: marked answer corrected B->A -- 9japastquestions keys B (1.50) but its own working gives 25% ÷ 12.5%, and 25 ÷ 12.5 = 2.00; Myschool/DanTops key A with the same working (DanTops: (250-200)/200 x 100 = 25, 25/12.5 = 2). Solution rewritten. Question order follows 9japastquestions/qandahelp/WikiQuestions (Q14 here); Myschool/DanTops place this stem at Q15."
+  },
+  {
+   "id": "waec-eco-2020-015",
+   "number": 15,
+   "myschoolQ": 1794,
+   "stem": "If an increase in the supply of beef increased the supply of hides, then beef and hides are in",
+   "options": {
+    "A": "competitive supply",
+    "B": "joint supply",
+    "C": "composite supply",
+    "D": "joint demand"
+   },
+   "correct": "B",
+   "solution": "Hides and beef are by-products from the same source (cattle); an increase in one's supply is associated with an increase in the other's supply -- joint supply.",
+   "note": "FIXED 2026-12-10: stem direction corrected to 'supply of beef increased the supply of hides' (Myschool/qandahelp/WikiQuestions); 9japastquestions flips it to 'supply of hides increased the supply of beef'. Key (B) unchanged. Question order follows 9japastquestions/qandahelp/WikiQuestions (Q15 here); Myschool/DanTops place this stem at Q13."
+  },
+  {
+   "id": "waec-eco-2020-016",
+   "number": 16,
+   "myschoolQ": 1797,
+   "stem": "If a beef market is in equilibrium at $4.00 per kg, an increase in price to $6.00 per kg may cause",
+   "options": {
+    "A": "surplus in the market",
+    "B": "shortage in the market",
+    "C": "black market to come into operation",
+    "D": "rationing to be introduced"
+   },
+   "correct": "A",
+   "solution": "At a price above equilibrium, quantity supplied exceeds quantity demanded, resulting in a surplus (excess supply) in the market."
+  },
+  {
+   "id": "waec-eco-2020-017",
+   "number": 17,
+   "myschoolQ": 1798,
+   "stem": "A large firm may experience diseconomies of scale if there is",
+   "options": {
+    "A": "difficulty in coordinating decisions",
+    "B": "division of labour in production",
+    "C": "employment of more specialists",
+    "D": "decrease in the cost of production"
+   },
+   "correct": "A",
+   "solution": "As a firm grows very large, coordination and communication become difficult, leading to inefficiencies (diseconomies of scale) despite increased size."
+  },
+  {
+   "id": "waec-eco-2020-018",
+   "number": 18,
+   "myschoolQ": 1799,
+   "stem": "Increasing returns to scale suggests that",
+   "options": {
+    "A": "a firm can make profit by reducing output",
+    "B": "a firm can make more profit by increasing output",
+    "C": "as the producer reduces the quantity of raw materials used, the marginal product will double",
+    "D": "as the producer increases the quantity of raw materials used, the marginal product will fall"
+   },
+   "correct": "B",
+   "solution": "Increasing returns to scale means that as output increases, cost per unit reduces; if the producer sells at the same price, more profit will be made by increasing output."
+  },
+  {
+   "id": "waec-eco-2020-019",
+   "number": 19,
+   "myschoolQ": 1800,
+   "stem": "One feature of the average fixed cost (AFC) of production is that it",
+   "options": {
+    "A": "falls continuously but is never equal to zero",
+    "B": "is U-shaped and intersects the Y-axis",
+    "C": "rises and falls faster than the marginal cost",
+    "D": "is always higher than the average variable cost"
+   },
+   "correct": "A",
+   "solution": "Average fixed cost continuously falls as output rises (since fixed costs are spread over more units), but never reaches zero because total fixed cost is constant and positive."
+  },
+  {
+   "id": "waec-eco-2020-020",
+   "number": 20,
+   "myschoolQ": 1801,
+   "stem": "If the average fixed cost (AFC) of producing 5 bags of rice is $20.00, the average fixed cost of producing 10 bags will be",
+   "options": {
+    "A": "$2.00",
+    "B": "$4.00",
+    "C": "$10.00",
+    "D": "$20.00"
+   },
+   "correct": "C",
+   "solution": "Total fixed cost = AFC x output = $20 x 5 = $100 (constant). At 10 bags, AFC = $100/10 = $10.00.",
+   "note": "FIXED 2026-12-10: marked answer corrected B->C -- 9japastquestions keys B ($4.00) but its own explanation computes $10.00 (option C); Myschool/DanTops key C with the same working (TFC = $20 x 5 = $100; $100/10 = $10.00). Solution rewritten."
+  },
+  {
+   "id": "waec-eco-2020-021",
+   "number": 21,
+   "myschoolQ": 1802,
+   "stem": "The table below shows the total revenue schedule of a firm. Use the information to answer the question that follows. Output (units): 50, 60, 70, 80, 90; Total revenue (TR) $: 85, 102, 119, 136, 153. What is the unit price of the firm's output?",
+   "options": {
+    "A": "$10.00",
+    "B": "$2.70",
+    "C": "$2.00",
+    "D": "$1.70"
+   },
+   "correct": "D",
+   "solution": "Price = Total Revenue ÷ Output = $85 ÷ 50 = $1.70.",
+   "note": "FIXED 2026-12-10: stem completed with the total revenue table in text (Myschool wording) so the question is self-contained -- 9japastquestions truncates the stem to '(Table: Output 50, Total Revenue $85)'. Key (D) unchanged."
+  },
+  {
+   "id": "waec-eco-2020-022",
+   "number": 22,
+   "myschoolQ": 1803,
+   "stem": "The table below shows the total revenue schedule of a firm. Use the information to answer the question that follows. Output (units): 50, 60, 70, 80, 90; Total revenue (TR) $: 85, 102, 119, 136, 153. What is the firm's marginal revenue?",
+   "options": {
+    "A": "$153.00",
+    "B": "$17.00",
+    "C": "$1.70",
+    "D": "$0.80"
+   },
+   "correct": "C",
+   "solution": "Marginal revenue = change in total revenue ÷ change in output = (102-85)/(60-50) = 17/10 = $1.70.",
+   "note": "FIXED 2026-12-10: stem completed with the total revenue table in text (Myschool wording) so the question is self-contained; option D '$O.80' (Myschool, letter O) corrected to '$0.80'. Key (C) unchanged."
+  },
+  {
+   "id": "waec-eco-2020-023",
+   "number": 23,
+   "myschoolQ": 1804,
+   "stem": "Organization and entrepreneurship are vested in different persons in a",
+   "options": {
+    "A": "cooperative society",
+    "B": "sole proprietorship",
+    "C": "partnership",
+    "D": "public company"
+   },
+   "correct": "D",
+   "solution": "In a public company, ownership (shareholders) is separated from management (professional managers/directors) who provide the organizational/entrepreneurial function.",
+   "note": "FIXED 2026-12-10: stem typo 'diferrent' (Myschool/DanTops) corrected to 'different' (9japastquestions). Key (D) unchanged."
+  },
+  {
+   "id": "waec-eco-2020-024",
+   "number": 24,
+   "myschoolQ": 1805,
+   "stem": "The public sector in a mixed economy is not always efficient because of",
+   "options": {
+    "A": "bureaucratic practices",
+    "B": "the desire to make huge profit",
+    "C": "annual planning of activities",
+    "D": "the activities of shareholders"
+   },
+   "correct": "A",
+   "solution": "Public sector enterprises are often characterized by bureaucratic red tape and inefficiency, unlike the profit-driven private sector.",
+   "note": "FIXED 2026-12-10: stem completed to 'is not always efficient because of' (9japastquestions/qandahelp/WikiQuestions) -- Myschool/DanTops truncate it to 'is not always because of'; option B 'the desire to make huge change' (Myschool) corrected to 'the desire to make huge profit' (9japastquestions). The duplicate option label flagged on the Myschool copy (source tags a, b, c, c) does not occur in 9japastquestions -- no option text is lost. Key (A) unchanged."
+  },
+  {
+   "id": "waec-eco-2020-025",
+   "number": 25,
+   "myschoolQ": 1806,
+   "stem": "Which function of the wholesaler enables him to stabilize prices?",
+   "options": {
+    "A": "Warehousing goods",
+    "B": "Advertising the goods",
+    "C": "Granting credit to retailers",
+    "D": "Transporting goods"
+   },
+   "correct": "A",
+   "solution": "By warehousing (storing) goods, the wholesaler can regulate supply to the market over time, helping to stabilize prices."
+  },
+  {
+   "id": "waec-eco-2020-026",
+   "number": 26,
+   "myschoolQ": 1807,
+   "stem": "In the long run, as individuals receive higher wages, it causes",
+   "options": {
+    "A": "demand for food to decrease",
+    "B": "demand for leisure to decrease",
+    "C": "supply of normal goods to decrease",
+    "D": "supply of labour to decrease"
+   },
+   "correct": "D",
+   "solution": "At high wage rates the income effect can dominate: workers value leisure more than extra income and supply fewer hours -- the backward-bending supply curve of labour -- so the supply of labour decreases. (Engel's law concerns the PROPORTION of income spent on food, not the level of food demand, so it does not make option A correct.)",
+   "note": "FIXED 2026-12-10: marked answer kept at D (9japastquestions) against the Myschool/examoga/DanTops shared key A ('demand for food to decrease') -- DanTops' own explanation invokes Engel's law but concedes the backward-bending labour supply curve can reduce labour supplied (option D); DeeepSolve also keys D. Food is a normal good, so higher wages do not decrease the demand for food. Solution rewritten."
+  },
+  {
+   "id": "waec-eco-2020-027",
+   "number": 27,
+   "stem": "Population growth rate can be calculated as",
+   "options": {
+    "A": "birth rate - death rate - emigrants+immigrants",
+    "B": "birth rate - death rate + immigration rate",
+    "C": "birth rate - death rate",
+    "D": "birth rate - death rate + immigrants"
+   },
+   "correct": "A",
+   "solution": "Population growth rate = (birth rate - death rate) + (immigrants - emigrants): the natural increase plus net migration. Option A is the only one that adds immigrants and subtracts emigrants.",
+   "note": "FIXED 2026-12-10: marked answer corrected D->A -- 9japastquestions keys D ('birth rate - death rate + immigrants') but its own explanation states the full formula (natural growth plus net migration = immigration rate minus emigration rate), which omits emigrants in D; Green Bridge CBT and Academial both key A for this exact question with the working (Births - Deaths) + (Immigrants - Emigrants). This question is ABSENT from the Myschool/examoga/DanTops 49-question variant (no myschoolQ) -- it is restored here from 9japastquestions/qandahelp/WikiQuestions. Transcription variance: WikiQuestions/qandahelp render option A as 'birth rate - death rate - emigrants - immigrants' (minus before immigrants); that reading would leave NO correct option, so the 9japastquestions reading ('- emigrants+immigrants') is adopted. Solution rewritten."
+  },
+  {
+   "id": "waec-eco-2020-028",
+   "number": 28,
+   "myschoolQ": 1808,
+   "stem": "Labour productivity is defined as",
+   "options": {
+    "A": "output per man hour",
+    "B": "average output per labour input",
+    "C": "the maximum number of hours worked",
+    "D": "total output of labour"
+   },
+   "correct": "A",
+   "solution": "Labour productivity is measured as output per unit of labour input, typically expressed as output per man hour.",
+   "note": "Option B wording follows 9japastquestions ('average output per labour input'); Myschool shortens it to 'average Output'. Key (A) unchanged."
+  },
+  {
+   "id": "waec-eco-2020-029",
+   "number": 29,
+   "myschoolQ": 1809,
+   "stem": "Which of the following problems has the least effect on agricultural productivity in West Africa?",
+   "options": {
+    "A": "Incidence of pests and diseases",
+    "B": "Unfavourable weather conditions",
+    "C": "Urban-rural migration",
+    "D": "Illiteracy"
+   },
+   "correct": "C",
+   "solution": "Urban-rural migration moves people INTO rural areas, adding farm labour; pests, bad weather and illiteracy all directly cut farm output, so urban-rural migration has the least effect on agricultural productivity.",
+   "note": "FIXED 2026-12-10: marked answer kept at C (9japastquestions) against the Myschool/examoga/DanTops shared key D ('Illiteracy') -- DanTops' own explanation concedes urban-rural migration 'isn't the dominant issue' (i.e. has the least effect) and confuses it with rural-urban drift, then defers to its recorded key D; illiteracy is a major, direct drag on West African farm productivity (low adoption of modern techniques). Solution rewritten."
+  },
+  {
+   "id": "waec-eco-2020-030",
+   "number": 30,
+   "myschoolQ": 1810,
+   "stem": "The location of iron and steel industry at a place is due to",
+   "options": {
+    "A": "easy access to raw materials",
+    "B": "access to cheap labour",
+    "C": "government policy",
+    "D": "good infrastructure"
+   },
+   "correct": "A",
+   "solution": "Iron and steel industries are typically located near sources of raw materials (iron ore, coal) due to the high cost/weight of transporting these bulky inputs."
+  },
+  {
+   "id": "waec-eco-2020-031",
+   "number": 31,
+   "myschoolQ": 1811,
+   "stem": "Import substitution as a strategy of industrialization is the",
+   "options": {
+    "A": "replacement of locally produced goods with imported ones",
+    "B": "development of local firms to produce local goods that are imported",
+    "C": "establishment of firms to process imported raw materials",
+    "D": "act of using local inputs to produce goods for export"
+   },
+   "correct": "B",
+   "solution": "Import substitution industrialization involves developing local firms to produce goods domestically that were previously imported, reducing reliance on imports.",
+   "note": "FIXED 2026-12-10: option B wording follows 9japastquestions ('development of local firms to produce local goods that are imported'); Myschool garbles it as 'development of locally produced goods with imported ones'. Key (B) unchanged."
+  },
+  {
+   "id": "waec-eco-2020-032",
+   "number": 32,
+   "myschoolQ": 1812,
+   "stem": "Which of the following are intermediate products?",
+   "options": {
+    "A": "Cement and steel",
+    "B": "Furniture and shirt",
+    "C": "Handkerchief and shoe",
+    "D": "Table and door"
+   },
+   "correct": "A",
+   "solution": "Intermediate products are goods used as inputs for further production rather than consumed directly, such as cement and steel."
+  },
+  {
+   "id": "waec-eco-2020-033",
+   "number": 33,
+   "myschoolQ": 1813,
+   "stem": "How is NNP at factor cost derived from GNP at market prices?",
+   "options": {
+    "A": "GNP - Depreciation + Indirect taxes + Subsidies",
+    "B": "GNP - Depreciation - Indirect taxes + Subsidies",
+    "C": "GNP + Depreciation + Indirect taxes - Subsidies",
+    "D": "GNP + Depreciation - Indirect taxes + Subsidies"
+   },
+   "correct": "B",
+   "solution": "NNP at factor cost = GNP at market prices - Depreciation - Indirect taxes + Subsidies (removing depreciation to get NNP, then adjusting from market prices to factor cost).",
+   "note": "FIXED 2026-12-10: marked answer kept at B (9japastquestions) against the Myschool/examoga/DanTops shared key D -- DanTops' own explanation states the formula as 'GNP_mp - Depreciation - Indirect taxes + Subsidies (Option B; note typographic omission in prompt options, recorded key indicates Option D)'; the shared-lineage options are garbled (minus signs eaten: 'GNP Depreciation - Indirect taxes'). Options C/D wording follows qandahelp/WikiQuestions. Solution kept."
+  },
+  {
+   "id": "waec-eco-2020-034",
+   "number": 34,
+   "myschoolQ": 1816,
+   "stem": "Which of the following factors may lead to the underestimation of national income figures?",
+   "options": {
+    "A": "Availability of skilled statisticians",
+    "B": "High volume of exports",
+    "C": "Emigration of skilled workers to foreign countries",
+    "D": "Subsistence production"
+   },
+   "correct": "D",
+   "solution": "Subsistence production (goods produced and consumed within the household, not sold in the market) is typically not captured in national income accounts, leading to under-estimation.",
+   "note": "FIXED 2026-12-10: marked answer kept at D (9japastquestions) against the Myschool/examoga/DanTops shared key C ('Emigration of skilled workers') -- DanTops' own explanation argues D ('Large subsistence production ... escapes monetary recording and underestimates GDP') while its recorded key repeats C. Question order follows 9japastquestions/qandahelp/WikiQuestions (Q34 here); Myschool/DanTops place this stem at Q35. Solution rewritten."
+  },
+  {
+   "id": "waec-eco-2020-035",
+   "number": 35,
+   "myschoolQ": 1814,
+   "stem": "Inflation may occur if",
+   "options": {
+    "A": "a rate of productivity is higher than wage rate",
+    "B": "prices fluctuate during a particular season of the year",
+    "C": "wage increase is granted without an increase in productivity",
+    "D": "the government embarks on restrictive monetary policies"
+   },
+   "correct": "C",
+   "solution": "When wages increase without a corresponding increase in productivity/production, purchasing power rises while goods remain scarce, leading to inflation (too much money chasing few goods).",
+   "note": "FIXED 2026-12-10: option C wording follows Myschool/qandahelp ('without an increase in productivity'); 9japastquestions reads 'without increase in production'. Option D completed from Myschool/WikiQuestions ('the government embarks on restrictive monetary policies') -- 9japastquestions shows D as '(see explanation)'. Key (C) unchanged. Question order follows 9japastquestions/qandahelp/WikiQuestions (Q35 here); Myschool/DanTops place this stem at Q33."
+  },
+  {
+   "id": "waec-eco-2020-036",
+   "number": 36,
+   "myschoolQ": 1815,
+   "stem": "Money would cease to be a good store of value when",
+   "options": {
+    "A": "prices of goods and services are falling slowly",
+    "B": "there is high level of unemployment",
+    "C": "prices of goods and services are rising rapidly",
+    "D": "prices of goods and services are rising slowly"
+   },
+   "correct": "C",
+   "solution": "When prices rise rapidly (high inflation), money loses its value quickly, making it an unreliable store of value since it can't be used to serve that function.",
+   "note": "Question order follows 9japastquestions/qandahelp/WikiQuestions (Q36 here); Myschool/DanTops place this stem at Q34."
+  },
+  {
+   "id": "waec-eco-2020-037",
+   "number": 37,
+   "myschoolQ": 1817,
+   "stem": "Governments in West Africa can curtail inflation by",
+   "options": {
+    "A": "purchasing securities in the open market",
+    "B": "selling securities in the open market",
+    "C": "encouraging importation of goods from all countries",
+    "D": "encouraging banks to lend for consumption"
+   },
+   "correct": "B",
+   "solution": "Selling securities in the open market (open market operations) reduces the money supply in circulation, helping to curb/curtail inflation."
+  },
+  {
+   "id": "waec-eco-2020-038",
+   "number": 38,
+   "myschoolQ": 1818,
+   "stem": "The central bank can reduce the ability of commercial banks to give out loans by",
+   "options": {
+    "A": "raising the bank rate",
+    "B": "reducing special deposit",
+    "C": "reducing the liquidity ratio",
+    "D": "issuing more currency"
+   },
+   "correct": "A",
+   "solution": "Raising the bank rate makes it more expensive/less attractive for commercial banks to borrow and lend, reducing their capacity/willingness to give out loans."
+  },
+  {
+   "id": "waec-eco-2020-039",
+   "number": 39,
+   "myschoolQ": 1819,
+   "stem": "Tools of monetary policy do not include",
+   "options": {
+    "A": "open market operations",
+    "B": "reserve requirement",
+    "C": "bank rate",
+    "D": "tax and public expenditure"
+   },
+   "correct": "D",
+   "solution": "Tax and public expenditure are tools of fiscal policy, not monetary policy; monetary policy tools include open market operations, reserve requirements, and the bank rate."
+  },
+  {
+   "id": "waec-eco-2020-040",
+   "number": 40,
+   "myschoolQ": 1820,
+   "stem": "During inflation, the appropriate fiscal measure to adopt is to",
+   "options": {
+    "A": "increase indirect taxes",
+    "B": "increase direct taxes",
+    "C": "reduce personal income tax",
+    "D": "increase government expenditure"
+   },
+   "correct": "B",
+   "solution": "During inflation, increasing direct taxes reduces disposable income and spending power, helping to check inflation, unlike the other options which would worsen it."
+  },
+  {
+   "id": "waec-eco-2020-041",
+   "number": 41,
+   "myschoolQ": 1821,
+   "stem": "Mr. X and Mrs. Y pay $500.00 and $1,400.00 as taxes on their earnings of $5,000.00 and $7,000.00 respectively. The system of taxation employed is",
+   "options": {
+    "A": "specific tax",
+    "B": "proportional tax",
+    "C": "regressive tax",
+    "D": "progressive tax"
+   },
+   "correct": "D",
+   "solution": "Mr X pays 500/5000=10%, while Mrs Y pays 1400/7000=20% -- the tax rate increases as income increases, which is a progressive tax system.",
+   "note": "FIXED 2026-12-10: stem '$5,000.00' restored (Myschool/DanTops typo 'S5,000.00'); WikiQuestions typos the second figure as '$7,060.00' -- $7,000.00 follows 9japastquestions/qandahelp/Myschool. Key (D) unchanged."
+  },
+  {
+   "id": "waec-eco-2020-042",
+   "number": 42,
+   "myschoolQ": 1822,
+   "stem": "Expenditure on food takes a large proportion of the incomes of people in",
+   "options": {
+    "A": "industrialized countries",
+    "B": "advanced countries",
+    "C": "developing countries",
+    "D": "capitalist countries"
+   },
+   "correct": "C",
+   "solution": "In developing countries, investment and income levels are low, so consumption (especially on food, a basic necessity) takes up a larger proportion of income."
+  },
+  {
+   "id": "waec-eco-2020-043",
+   "number": 43,
+   "myschoolQ": 1823,
+   "stem": "A country should embark on development planning to ensure that",
+   "options": {
+    "A": "it becomes popular among the comity of nations",
+    "B": "it also does what others are doing",
+    "C": "its scarce productive resources are efficiently utilized",
+    "D": "the nation is able to contribute its own quota to international organizations"
+   },
+   "correct": "C",
+   "solution": "Development planning helps manage a country's scarce resources by making appropriate forecasts for all resources and their efficient allocation/utilization.",
+   "note": "FIXED 2026-12-10: option A 'community of nations' (9japastquestions) corrected to 'comity of nations' (Myschool/qandahelp/WikiQuestions). Key (C) unchanged."
+  },
+  {
+   "id": "waec-eco-2020-044",
+   "number": 44,
+   "myschoolQ": 1824,
+   "stem": "A country is allowed to import just 50,000 tonnes of rice annually. This describes",
+   "options": {
+    "A": "devaluation",
+    "B": "tariff",
+    "C": "embargo",
+    "D": "quota"
+   },
+   "correct": "D",
+   "solution": "A quota is a government-imposed limit on the quantity of a good that can be imported (or exported) within a given period, as described here.",
+   "note": "WikiQuestions typos the figure as '50,060 tonnes' -- 50,000 follows 9japastquestions/qandahelp/Myschool. Key (D) unchanged."
+  },
+  {
+   "id": "waec-eco-2020-045",
+   "number": 45,
+   "myschoolQ": 1825,
+   "stem": "Dumping is selling goods in a foreign market at a price",
+   "options": {
+    "A": "below what is sold at the home market",
+    "B": "above what is sold at the home market",
+    "C": "equal to what is sold at the home market",
+    "D": "equal to the cost of producing goods"
+   },
+   "correct": "A",
+   "solution": "Dumping is the act of selling a product in a foreign country at a price lower than what is charged for the same product in the home/domestic market."
+  },
+  {
+   "id": "waec-eco-2020-046",
+   "number": 46,
+   "myschoolQ": 1826,
+   "stem": "The principle of comparative advantage encourages a country to",
+   "options": {
+    "A": "produce only consumer goods",
+    "B": "engage in trade if it can produce a commodity at a lower cost",
+    "C": "specialize in the production of all goods sufficient for its needs",
+    "D": "try as much as possible to be self-sufficient"
+   },
+   "correct": "B",
+   "solution": "The principle of comparative advantage states that a country should specialize in and trade goods it can produce at a relatively lower opportunity cost compared to other countries."
+  },
+  {
+   "id": "waec-eco-2020-047",
+   "number": 47,
+   "myschoolQ": 1828,
+   "stem": "In order to discourage the importation of manufactured goods, a country should adopt",
+   "options": {
+    "A": "import promotion strategy",
+    "B": "export led strategy",
+    "C": "liberal foreign exchange strategy",
+    "D": "import substitution strategy"
+   },
+   "correct": "D",
+   "solution": "An import substitution strategy is aimed at encouraging local firms to produce goods domestically instead of importing them, thereby discouraging importation.",
+   "note": "Option C follows 9japastquestions ('liberal foreign exchange strategy'); Myschool shortens it to 'liberal foreign exchange'. Key (D) unchanged."
+  },
+  {
+   "id": "waec-eco-2020-048",
+   "number": 48,
+   "myschoolQ": 1829,
+   "stem": "A free trade area is one in which",
+   "options": {
+    "A": "each member operates its own barriers against non-members",
+    "B": "factors of production are mobile",
+    "C": "members adopt a common external tariff against non-members",
+    "D": "members adopt common fiscal and economic policies"
+   },
+   "correct": "A",
+   "solution": "In a free trade area, trade barriers are removed among member countries, but each member retains and operates its own independent barriers/tariffs against non-member countries.",
+   "note": "Adopted stem is the May/June wording 'A free trade area is one in which' (9japastquestions/qandahelp/WikiQuestions, key A). The Myschool/examoga/DanTops variant words it 'Free trade is one in which' and keys B ('factors of production are mobile') -- recorded here, NOT merged; it is a different wording of the same slot, not a second paper. Question order follows 9japastquestions/qandahelp/WikiQuestions (Q48 here); Myschool/DanTops place the IBRD stem at Q46 and this stem at Q48."
+  },
+  {
+   "id": "waec-eco-2020-049",
+   "number": 49,
+   "myschoolQ": 1827,
+   "stem": "The foremost objective of the International Bank of Reconstruction and Development (IBRD) is to",
+   "options": {
+    "A": "help promote private and public investments",
+    "B": "assist members achieve balance of payments stability",
+    "C": "grant long term loans for infrastructure",
+    "D": "maintain stability of foreign exchange"
+   },
+   "correct": "C",
+   "solution": "The IBRD's foremost objective is to provide long-term capital to member countries for economic reconstruction and development -- long-term loans for infrastructure and productive projects.",
+   "note": "FIXED 2026-12-10: marked answer corrected A->C -- 9japastquestions keys A ('help promote private and public investments') but Myschool/DanTops/jobzilla key C, and the textbook objective list puts first 'to provide long-run capital to member countries for economic reconstruction and development', which is option C; promoting investment is a secondary objective. DanTops' explanation: 'The major objective of the International Bank of Reconstruction and Development is to provide long-term capital to members countries for economic reconstruction and development.' Solution rewritten. Question order follows 9japastquestions/qandahelp/WikiQuestions (Q49 here); Myschool/DanTops place this stem at Q46."
+  },
+  {
+   "id": "waec-eco-2020-050",
+   "number": 50,
+   "myschoolQ": 1830,
+   "stem": "The exploitation of mineral resources constitutes which form of production?",
+   "options": {
+    "A": "Primary production",
+    "B": "Secondary production",
+    "C": "Tertiary production",
+    "D": "Services production"
+   },
+   "correct": "A",
+   "solution": "Primary production is the extraction of raw materials directly from their natural sources; thus, exploration/exploitation of mineral resources falls under primary production."
+  }
+ ],
+ "qualityFlags": {
+  "fixed": [
+   "waec-eco-2020-004",
+   "waec-eco-2020-005",
+   "waec-eco-2020-014",
+   "waec-eco-2020-015",
+   "waec-eco-2020-020",
+   "waec-eco-2020-021",
+   "waec-eco-2020-022",
+   "waec-eco-2020-023",
+   "waec-eco-2020-024",
+   "waec-eco-2020-026",
+   "waec-eco-2020-027",
+   "waec-eco-2020-028",
+   "waec-eco-2020-029",
+   "waec-eco-2020-031",
+   "waec-eco-2020-033",
+   "waec-eco-2020-034",
+   "waec-eco-2020-035",
+   "waec-eco-2020-041",
+   "waec-eco-2020-043",
+   "waec-eco-2020-044",
+   "waec-eco-2020-049"
+  ],
+  "flagged": [
+   "waec-eco-2020-007"
+  ],
+  "notes": [
+   "Adopted set is the May/June 2020 paper (9japastquestions + qandahelp + WikiQuestions agree on all 50 stems in the same order). The Myschool/examoga/DanTops variant holds 49 objective questions (Q27 population growth absent) and words Q48 as 'Free trade is one in which' (key B) -- recorded, not merged.",
+   "Myschool, examoga and DanTops share one data lineage (same order, same typos); their agreement counts as one vote. Their shared keys are wrong on Q26, Q29, Q32, Q35; 9japastquestions is wrong on Q14, Q20, Q27 and Q49. DanTops' worked explanations contradict its own recorded keys on Q28, Q32 and Q35 -- the working was trusted.",
+   "Q27 option A transcription varies: WikiQuestions/qandahelp render it 'birth rate - death rate - emigrants - immigrants'; the 9japastquestions reading ('- emigrants+immigrants') is adopted because it is the only reading with a correct option (Green Bridge CBT and Academial both key A).",
+   "Q33 options C/D wording follows qandahelp/WikiQuestions; 9japastquestions garbles the signs in C/D. Key (B) is unambiguous in all sources.",
+   "Q7 is flagged (Figure 3 S1/S2 label ambiguity) and excluded from the served set; 49 of 50 questions usable."
+  ],
+  "diagramsSaved": [
+   "/images/waec/economics/2020/waec-2020-eco-obj-05.webp",
+   "/images/waec/economics/2020/waec-2020-eco-obj-06.webp",
+   "/images/waec/economics/2020/waec-2020-eco-obj-07.webp",
+   "/images/waec/economics/2020/waec-2020-eco-obj-08.webp"
+  ],
+  "diagramsNotDownloaded": [],
+  "excludedNonObjective": "Theory questions not collected — objective paper only. Myschool Q1831–Q1838 are theory (8 questions); DanTops Q50–Q51 are the Section A theory questions (workers table; PPC figure) and Q52–Q57 are Section B theory; WikiQuestions Sections A/B list the same 8 theory questions.",
+  "duplicates": [],
+  "solutionsRewritten": [
+   "waec-eco-2020-014",
+   "waec-eco-2020-020",
+   "waec-eco-2020-026",
+   "waec-eco-2020-027",
+   "waec-eco-2020-029",
+   "waec-eco-2020-035",
+   "waec-eco-2020-049"
+  ]
+ }
+}

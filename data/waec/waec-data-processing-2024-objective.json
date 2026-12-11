@@ -1,0 +1,606 @@
+{
+ "collected": "2026-12-11",
+ "collectedBy": "qandahelp.com (no account, free); cross-checked against Myschool and 9japastquestions.com",
+ "collectedSoFar": 40,
+ "diet": "single-paper-per-year (one paper per year; May/June and GCE not split)",
+ "note": "WAEC Data Processing Paper 1 (Objective) is a 40-question paper, not 50: the WAEC syllabus examination scheme says Paper 1 is forty multiple-choice objective questions for 1 hour and 40 marks; qandahelp lists 40 of 40 and 9japastquestions lists 40 questions for this paper; the exam sat Friday 3 May 2024 (Data Processing 1, 11:30 am-12:30 pm). No questions were invented. Stems: qandahelp and Myschool agree on all 40; 9japastquestions carries three foreign questions at Q6-Q8 (an e-government platform question, an ICT-in-medicine question keyed GPS, and a pointing-device question) that appear in neither of the other two sources and are not in this paper - they were not merged (see report). Myschool has Q31/Q32 swapped against both other sources; the adopted order is eye strain Q31, database administrator Q32. Keys: 34 of 40 are unanimous across all three sources. Disputed keys were decided on subject knowledge plus the figure where one exists - Q10 A (staff retraining; Myschool/9ja B is wrong because computers cut long-run running costs), Q15 A (an examination body; the 'exams' subdomain names it - qandahelp's B is a generic suffix reading, and the live site could not be checked: the domain resolves but returns empty replies), Q20 D (Figure 2 is the Sort & Filter icon, A-Z plus funnel - 9ja's B is wrong), Q36 D (no duplicate rows; Myschool/9ja C is definitionally false - a column's entries share one domain), Q39 D (all three statements are backup goals). The leaked expo keys (naijaclass 01-10 ABADBBAADA, 11-20 BAACBBCCDC, 21-30 CBBBDCCDDB, 31-40 CDCDACBADC; examgreat '2024/2025' 1ABACBDAADB, 11BBBABBDCDC, 21ABADBDDDDD, 31CCDDBBBDBD) disagree with the adopted set on several questions and are wrong on checkable ones (Q12, Q20, Q36), so neither was adopted. Figures verified by viewing the scans: Q11 Figure 1 communication model (sender to receiver), Q20 Figure 2 Sort & Filter icon, Q21 Figure 3 Excel sheet (IGR is column C), Q23/Q24 Figure 4 Customers/Orders/Products (one primary key each), Q26 Figure 5 CorelDraw toolbox (IV = Freehand tool), Q35 Figure 6 Student and Subject tables. Adopted into the WAEC bank 2026-12-11 after verification.",
+ "optionsObserved": 4,
+ "paper": "WAEC Data Processing 2024 Objective",
+ "purpose": "bank",
+ "qualityFlags": {
+  "diagramsNotDownloaded": [],
+  "diagramsSaved": [
+   "waec-2024-dpr-obj-11.jpg",
+   "waec-2024-dpr-obj-20.jpg",
+   "waec-2024-dpr-obj-21.jpg",
+   "waec-2024-dpr-obj-23.png",
+   "waec-2024-dpr-obj-24.jpg",
+   "waec-2024-dpr-obj-26.jpg",
+   "waec-2024-dpr-obj-35.jpg"
+  ],
+  "duplicates": [],
+  "excludedNonObjective": "Theory questions not collected - objective paper only; Myschool lists 6 theory/practical items (Myschool Q450-Q455) under 'waec 2024' which were excluded.",
+  "fixed": [
+   "waec-dpr-2024-002",
+   "waec-dpr-2024-004",
+   "waec-dpr-2024-007",
+   "waec-dpr-2024-010",
+   "waec-dpr-2024-011",
+   "waec-dpr-2024-015",
+   "waec-dpr-2024-016",
+   "waec-dpr-2024-017",
+   "waec-dpr-2024-020",
+   "waec-dpr-2024-021",
+   "waec-dpr-2024-022",
+   "waec-dpr-2024-023",
+   "waec-dpr-2024-024",
+   "waec-dpr-2024-025",
+   "waec-dpr-2024-026",
+   "waec-dpr-2024-031",
+   "waec-dpr-2024-032",
+   "waec-dpr-2024-035",
+   "waec-dpr-2024-036",
+   "waec-dpr-2024-039"
+  ],
+  "flagged": [],
+  "notes": [
+   "Q1 option A kept as printed in two sources ('Gottfied Leibnitz.'); qandahelp prints 'Gottfried Leibnitz.'. Spelling does not affect the key.",
+   "Q6-Q8: 9japastquestions carries three foreign questions at these slots (e-government platform, ICT in medicine keyed GPS, pointing device/trackball) that are in neither Myschool nor qandahelp; the Myschool/qandahelp stems were adopted and the foreign ones were not merged. The foreign Q6 key (e-learning) and Q7 key (GPS) are wrong on subject knowledge in any case.",
+   "Q10: key changed B to A (staff retraining) - see note. Myschool and 9japastquestions share the B key (shared lineage, one vote); qandahelp A plus subject knowledge plus the naijaclass expo key (A) support A.",
+   "Q15: key kept A (an examination body) against qandahelp B and the naijaclass expo key B - see note. The live site could not be checked (domain resolves to 198.18.19.101 but returns empty replies).",
+   "Q20: key kept D (Sort & Filter) against 9japastquestions B - Figure 2 shows A-Z with a funnel; qandahelp's explanation agrees.",
+   "Q21: option texts taken from qandahelp (cleanest); Myschool's D reads 'the click on user' and 9ja's D is garbled. Key D in all three sources.",
+   "Q24: option B taken from qandahelp ('CustomerId, OrderId and ProductId'); Myschool prints 'Customerld, Orderld, Productld.' (lowercase L for I) and 9ja prints 'OrderId, OrderDetailId'. Key B in all three sources.",
+   "Q31/Q32: order is eye strain Q31, database administrator Q32 (qandahelp + 9japastquestions); Myschool has them swapped.",
+   "Q36: key changed C to D (no duplicate rows) - see note. Myschool and 9japastquestions share the C key (shared lineage, one vote); qandahelp D plus subject knowledge support D.",
+   "Q39: key changed C to D (I, II and III) - see note. Myschool and 9japastquestions share the C key (shared lineage, one vote); qandahelp D plus subject knowledge support D.",
+   "Q40: option C ('Machines are physically close to each other') is also descriptively true of parallel databases, but D (shared-nothing architecture) is the architecture answer all three sources mark.",
+   "9japastquestions attaches duplicated images to Q12 and Q19 (copies of the Q11 and Q20 figures); those questions have no figure in the real paper and no image was adopted for them.",
+   "2025 Q8/Q30 flag check: the 2025 bank file carries no flags (qualityFlags.flagged is empty), so there is no flagged 2025 stem to re-check; the 2024 Q30 stem (preventive maintenance, rugs) is the same stem family as 2025 Q30 and its key C is unanimous across all three 2024 sources, and 2024 has no right-click-mouse question like 2025 Q8."
+  ],
+  "solutionsRewritten": [
+   "waec-dpr-2024-010",
+   "waec-dpr-2024-015",
+   "waec-dpr-2024-020",
+   "waec-dpr-2024-021",
+   "waec-dpr-2024-027",
+   "waec-dpr-2024-036",
+   "waec-dpr-2024-039"
+  ]
+ },
+ "questions": [
+  {
+   "correct": "A",
+   "id": "waec-dpr-2024-001",
+   "number": 1,
+   "options": {
+    "A": "Gottfied Leibnitz.",
+    "B": "Herman Hollerith.",
+    "C": "John Von Neumann.",
+    "D": "William Schickard."
+   },
+   "solution": "The Stepped Reckoner was developed by Gottfried Wilhelm Leibniz; it was a mechanical calculator that could add, subtract, multiply and divide.",
+   "stem": "The Stepped Reckoner was developed by"
+  },
+  {
+   "correct": "B",
+   "id": "waec-dpr-2024-002",
+   "number": 2,
+   "options": {
+    "A": "25",
+    "B": "37",
+    "C": "45",
+    "D": "211"
+   },
+   "solution": "100101 in binary is 1×2^5 + 1×2^2 + 1×2^0 = 32 + 4 + 1 = 37 in denary.",
+   "stem": "The binary number 100101₂ can be written in denary as"
+  },
+  {
+   "correct": "A",
+   "id": "waec-dpr-2024-003",
+   "number": 3,
+   "options": {
+    "A": "collection of data.",
+    "B": "communication of information.",
+    "C": "conversion of data.",
+    "D": "manipulation of data."
+   },
+   "solution": "Data processing begins with the collection of the data that will be worked on; collation, conversion and manipulation come later.",
+   "stem": "The first stage in computer data processing procedure is"
+  },
+  {
+   "correct": "D",
+   "id": "waec-dpr-2024-004",
+   "number": 4,
+   "options": {
+    "A": "involves special skill.",
+    "B": "deals only with simple data.",
+    "C": "is completely error-free.",
+    "D": "handles complex data."
+   },
+   "solution": "Electronic data processing can handle complex and cumbersome data that would be impossible to process manually.",
+   "stem": "One advantage of electronic data processing is that it"
+  },
+  {
+   "correct": "B",
+   "id": "waec-dpr-2024-005",
+   "number": 5,
+   "options": {
+    "A": "analogue computer.",
+    "B": "digital computer.",
+    "C": "hybrid computer.",
+    "D": "versatile computer."
+   },
+   "solution": "A digital computer counts in discrete form (digits); an analogue computer counts in continuous form, and a hybrid combines both.",
+   "stem": "The type of computer that has the ability of counting in discrete form is referred to as"
+  },
+  {
+   "correct": "D",
+   "id": "waec-dpr-2024-006",
+   "number": 6,
+   "options": {
+    "A": "it uses few system resources.",
+    "B": "manufacturing time is reduced.",
+    "C": "designers do not need training to use it.",
+    "D": "3D designs are easily produced with it."
+   },
+   "solution": "Computer Aided Design (CAD) lets designers create and modify designs on a computer, so 3D designs are easily produced with it.",
+   "stem": "One reason for using Computer Aided Design in manufacturing is that"
+  },
+  {
+   "correct": "A",
+   "id": "waec-dpr-2024-007",
+   "number": 7,
+   "options": {
+    "A": "converts voice and video data into a digital signal and transfers it over the Internet.",
+    "B": "converts voice and video data into a digital signal and broadcasts it via a transmitter.",
+    "C": "is a voice over communication system which is cyber-attack proof.",
+    "D": "is a circuit-switched data communication system."
+   },
+   "solution": "Voice Over IP (VoIP) converts voice and video into digital signals and transfers them over the Internet; it is packet-switched, not circuit-switched, and it is not attack-proof.",
+   "stem": "Which one of the following statements is true about Voice Over IP? It"
+  },
+  {
+   "correct": "A",
+   "id": "waec-dpr-2024-008",
+   "number": 8,
+   "options": {
+    "A": "Cache, RAM and Register",
+    "B": "Cache, Register and ROM",
+    "C": "Flash Drive, ROM and Hard Disk Drive",
+    "D": "RAM, Register and Zip Drive"
+   },
+   "solution": "During processing the computer needs very fast temporary storage: cache memory, RAM and registers. ROM, flash drives, hard disks and Zip drives are not used to hold data while it is being processed.",
+   "stem": "Which one of the following sets of devices can be used to store data during processing?"
+  },
+  {
+   "correct": "D",
+   "id": "waec-dpr-2024-009",
+   "number": 9,
+   "options": {
+    "A": "collation",
+    "B": "interpretation",
+    "C": "execution",
+    "D": "analysis"
+   },
+   "solution": "Inspecting, transforming and modelling data to obtain useful information is data analysis.",
+   "stem": "The process of inspecting, transforming and modeling data to get useful information is known as"
+  },
+  {
+   "correct": "A",
+   "id": "waec-dpr-2024-010",
+   "number": 10,
+   "options": {
+    "A": "need for staff retraining.",
+    "B": "increased running cost in the long run.",
+    "C": "the increase in storage space.",
+    "D": "redundancy of computers in the long run."
+   },
+   "solution": "Introducing computers means workers must be retrained to use the new systems and software. Computers reduce running costs in the long run, and more storage space is an advantage, not a disadvantage.",
+   "stem": "One disadvantage of using computer for information processing is"
+  },
+  {
+   "correct": "B",
+   "id": "waec-dpr-2024-011",
+   "number": 11,
+   "options": {
+    "A": "information processing",
+    "B": "information transmission",
+    "C": "modulation",
+    "D": "synchronization"
+   },
+   "solution": "Figure 1 shows an Information Source (sender, encoding, information sent) passing a message to a Receiver (information received, decoding) — the communication model, i.e. information transmission.",
+   "stem": "The diagram in Figure 1 illustrates a process called",
+   "image": "/images/waec/data-processing/2024/waec-2024-dpr-obj-11.jpg"
+  },
+  {
+   "correct": "D",
+   "id": "waec-dpr-2024-012",
+   "number": 12,
+   "options": {
+    "A": "decodes sender's signal by interpretation",
+    "B": "encodes interpreted data by using machine language",
+    "C": "broadcasts synchronous signals",
+    "D": "launches signal into the air"
+   },
+   "solution": "The transmitter is the component that launches (sends out) the signal into the air or transmission medium; the receiver decodes it.",
+   "stem": "The transmitter in communication is the component that"
+  },
+  {
+   "correct": "A",
+   "id": "waec-dpr-2024-013",
+   "number": 13,
+   "options": {
+    "A": "VGA projector",
+    "B": "Laserjet printer",
+    "C": "Folder",
+    "D": "File"
+   },
+   "solution": "Printers, folders and files are routinely shared over a network; a VGA projector is a display device that is not usually shared that way.",
+   "stem": "Which of the following resources is not usually shared in a network?"
+  },
+  {
+   "correct": "C",
+   "id": "waec-dpr-2024-014",
+   "number": 14,
+   "options": {
+    "A": "amount of RAM, amount of data and time of backup.",
+    "B": "amount of RAM, type of data and frequency of backup.",
+    "C": "media to use, amount of data and frequency of backup.",
+    "D": "media to use, type of data and time of backup."
+   },
+   "solution": "When planning a backup system you decide which media to use, how much data is involved and how often backups are taken; the amount of RAM is not a backup-planning factor.",
+   "stem": "Factors to be considered when creating a backup system in a computer network include"
+  },
+  {
+   "correct": "A",
+   "id": "waec-dpr-2024-015",
+   "number": 15,
+   "options": {
+    "A": "an examination body",
+    "B": "a Nigerian-based learning institution",
+    "C": "an educational institution in Niger",
+    "D": "a research institution in Niger"
+   },
+   "solution": "The domain name itself says it: “exams” plus .edu.ng is the website of an examination body in Nigeria. Niger (the country) is ruled out by .ng, and a learning institution is the generic reading, not what “exams” names.",
+   "stem": "The URL www.exams.edu.ng represents the website of"
+  },
+  {
+   "correct": "B",
+   "id": "waec-dpr-2024-016",
+   "number": 16,
+   "options": {
+    "A": "interconnect devices on the Internet",
+    "B": "retrieve email from a mail server",
+    "C": "transfer file from a server to a client",
+    "D": "send email from one user to another."
+   },
+   "solution": "POP is the application-layer protocol email clients use to retrieve email from a mail server; SMTP sends mail, FTP transfers files.",
+   "stem": "The Post Office Protocol (POP) is used to"
+  },
+  {
+   "correct": "C",
+   "id": "waec-dpr-2024-017",
+   "number": 17,
+   "options": {
+    "A": "Restart Windows",
+    "B": "Shut Down Windows",
+    "C": "Windows Security",
+    "D": "Windows Task Manager"
+   },
+   "solution": "On Windows 7, Ctrl + Alt + Del opens the Windows Security screen, from which the user can lock the computer, switch user, log off, change a password or start Task Manager.",
+   "stem": "A user working on a computer that is running on Windows 7 issued the command “Ctrl + Alt + Del” while typing a document. What interface is expected to be displayed on the screen?"
+  },
+  {
+   "correct": "C",
+   "id": "waec-dpr-2024-018",
+   "number": 18,
+   "options": {
+    "A": "Edit menu",
+    "B": "Format menu",
+    "C": "Insert menu",
+    "D": "View menu"
+   },
+   "solution": "In MS Word, Header and Footer are inserted from the Insert tab/menu.",
+   "stem": "Header and Footer are added to a document in MS Word by just clicking on the"
+  },
+  {
+   "correct": "D",
+   "id": "waec-dpr-2024-019",
+   "number": 19,
+   "options": {
+    "A": "copied into the clipboard.",
+    "B": "cut into the clipboard.",
+    "C": "deleted from the storage.",
+    "D": "highlighted on the screen."
+   },
+   "solution": "Shift + click selects the text between the insertion point and the click, so that text is highlighted on the screen; nothing is copied, cut or deleted.",
+   "stem": "A typist positioned the insertion point at the beginning of a line of text in a word processor and then pressed down the Shift key and clicked at the opposite end of the text. What would be the result of this action? The text will be"
+  },
+  {
+   "correct": "D",
+   "id": "waec-dpr-2024-020",
+   "number": 20,
+   "options": {
+    "A": "automatically add up selected values",
+    "B": "create label that spans multiple columns.",
+    "C": "spot trends and patterns in user's data using bars, columns and icons.",
+    "D": "organize data for easy analysis."
+   },
+   "solution": "Figure 2 shows A–Z with a funnel: the Excel Sort & Filter icon, used to sort and filter data so it can be organised for easy analysis. AutoSum adds values, Merge & Center spans columns, and conditional formatting spots trends.",
+   "stem": "The Microsoft Excel menu bar icon shown in Figure 2 is used to",
+   "image": "/images/waec/data-processing/2024/waec-2024-dpr-obj-20.jpg"
+  },
+  {
+   "correct": "D",
+   "id": "waec-dpr-2024-021",
+   "number": 21,
+   "options": {
+    "A": "right-click on cell C1 and then click on insert.",
+    "B": "right-click on cell D1 and then click on insert.",
+    "C": "right-click on column C and then click on insert.",
+    "D": "right-click on column D and then click on insert."
+   },
+   "solution": "In Figure 3 the IGR column is column C, so a new column to its right is inserted by right-clicking on column D itself and choosing Insert.",
+   "stem": "To add a new column to the right of the IGR column on the interface in Figure 3, the user would",
+   "image": "/images/waec/data-processing/2024/waec-2024-dpr-obj-21.jpg"
+  },
+  {
+   "correct": "B",
+   "id": "waec-dpr-2024-022",
+   "number": 22,
+   "options": {
+    "A": "uniquely identify tuples in a table.",
+    "B": "provide a link between data in two tables.",
+    "C": "uniquely identify an entity occurrence.",
+    "D": "uniquely identify each record in a table."
+   },
+   "solution": "A foreign key is a field in one table that refers to the primary key of another table, providing the link between the data in the two tables; uniquely identifying records is the primary key's job.",
+   "stem": "The function of the foreign key in a database is to"
+  },
+  {
+   "correct": "A",
+   "id": "waec-dpr-2024-023",
+   "number": 23,
+   "options": {
+    "A": "3",
+    "B": "4",
+    "C": "5",
+    "D": "12"
+   },
+   "solution": "Figure 4 has three tables (Customers, Orders, Products) and each has exactly one primary key marked with the key symbol — CustomerId, OrderId and ProductId — so there are 3 primary keys.",
+   "stem": "How many primary keys exist in Figure 4?",
+   "image": "/images/waec/data-processing/2024/waec-2024-dpr-obj-23.png"
+  },
+  {
+   "correct": "B",
+   "id": "waec-dpr-2024-024",
+   "number": 24,
+   "options": {
+    "A": "Customers, Orders and Products",
+    "B": "CustomerId, OrderId and ProductId",
+    "C": "CustomerId, FirstName, LastName and DateCreated",
+    "D": "Customers, CustomerId, FirstName, LastName and DateCreated"
+   },
+   "solution": "In Figure 4 the key symbol marks CustomerId in Customers, OrderId in Orders and ProductId in Products; the other lists name tables or non-key fields.",
+   "stem": "Which of the following lists contains the primary keys in Figure 4?",
+   "image": "/images/waec/data-processing/2024/waec-2024-dpr-obj-24.jpg"
+  },
+  {
+   "correct": "D",
+   "id": "waec-dpr-2024-025",
+   "number": 25,
+   "options": {
+    "A": "Macromedia Dreamweaver",
+    "B": "iWeb",
+    "C": "Front page",
+    "D": "Adobe pagemaker"
+   },
+   "solution": "Dreamweaver, iWeb and FrontPage are web design packages; Adobe PageMaker is a desktop publishing package, not a web design tool.",
+   "stem": "Web design packages include the following except"
+  },
+  {
+   "correct": "C",
+   "id": "waec-dpr-2024-026",
+   "number": 26,
+   "options": {
+    "A": "shape objects",
+    "B": "select and transform objects",
+    "C": "draw lines and curves",
+    "D": "create texts"
+   },
+   "solution": "In the CorelDraw toolbox in Figure 5, IV is the Freehand tool (pen squiggle), used to draw lines and curves. I is the Pick tool (select and transform), II the Shape tool, VII the Text tool.",
+   "stem": "The part labelled IV in Figure 5 is used to",
+   "image": "/images/waec/data-processing/2024/waec-2024-dpr-obj-26.jpg"
+  },
+  {
+   "correct": "C",
+   "id": "waec-dpr-2024-027",
+   "number": 27,
+   "options": {
+    "A": "covering the monitor with antiglare.",
+    "B": "cleaning the monitor with alcohol.",
+    "C": "unplugging the power supply cable.",
+    "D": "using a vacuum cleaner to dust the monitor casing."
+   },
+   "solution": "Always unplug the power supply cable before cleaning a monitor: it prevents electric shock and protects the monitor from damage. Alcohol can damage screens, and a vacuum cleaner is not the safety precaution.",
+   "stem": "One precautionary measure taken when cleaning a monitor is"
+  },
+  {
+   "correct": "D",
+   "id": "waec-dpr-2024-028",
+   "number": 28,
+   "options": {
+    "A": "Gaining access into school database to change one's grades",
+    "B": "Gaining access into government database to alter personal details",
+    "C": "Logging into a friend's social media account to read inbox messages",
+    "D": "Signing into school e-library to read e-books"
+   },
+   "solution": "Only signing into the school e-library to read e-books is legitimate use; accessing databases to change grades or details, or reading someone else's inbox, is unauthorised and unethical.",
+   "stem": "Which one of the following practices is considered ethical?"
+  },
+  {
+   "correct": "D",
+   "id": "waec-dpr-2024-029",
+   "number": 29,
+   "options": {
+    "A": "adaptive measures",
+    "B": "corrective measures",
+    "C": "perfective measures",
+    "D": "preventive measures"
+   },
+   "solution": "Proper network implementation and good ICT policies are put in place beforehand to stop problems happening, i.e. preventive measures, not fixes applied after a fault.",
+   "stem": "Proper network implementation and good ICT policies are types of"
+  },
+  {
+   "correct": "C",
+   "id": "waec-dpr-2024-030",
+   "number": 30,
+   "options": {
+    "A": "good ventilation.",
+    "B": "proper illumination.",
+    "C": "the use of rugs.",
+    "D": "the use of tiles."
+   },
+   "solution": "Good ventilation, proper illumination and tiled floors are preventive maintenance measures for a computer room; rugs are not — they trap dust and can generate static electricity that damages components.",
+   "stem": "Preventive maintenance measures in the computer room include the following options except"
+  },
+  {
+   "correct": "D",
+   "id": "waec-dpr-2024-031",
+   "number": 31,
+   "options": {
+    "A": "adjusting the brightness of the monitor",
+    "B": "adjusting the height of the screen.",
+    "C": "blinking of eyes often.",
+    "D": "relaxing the body regularly."
+   },
+   "solution": "Adjusting brightness, adjusting screen height and blinking often are all measures against eye strain; relaxing the body regularly is general wellbeing, not an eye-strain measure.",
+   "stem": "Measures taken to avoid eye strain include the following except"
+  },
+  {
+   "correct": "D",
+   "id": "waec-dpr-2024-032",
+   "number": 32,
+   "options": {
+    "A": "controlling and monitoring user access to the database.",
+    "B": "enrolling users and maintaining system security.",
+    "C": "maintaining archived data",
+    "D": "maintaining connection between local network and the Internet."
+   },
+   "solution": "Controlling user access, enrolling users and maintaining security and archived data are DBA tasks; maintaining the connection between the local network and the Internet is a network administrator's job.",
+   "stem": "A database administrator is responsible for the following tasks except"
+  },
+  {
+   "correct": "C",
+   "id": "waec-dpr-2024-033",
+   "number": 33,
+   "options": {
+    "A": "dormant phase.",
+    "B": "execution phase",
+    "C": "propagation phase",
+    "D": "trigger phase."
+   },
+   "solution": "A virus copies (replicates) itself into other programs or disk areas during the propagation phase; in the dormant phase it waits, and in the execution phase it carries out its payload.",
+   "stem": "A computer virus replicates itself into other programs or certain areas on the disk during the"
+  },
+  {
+   "correct": "D",
+   "id": "waec-dpr-2024-034",
+   "number": 34,
+   "options": {
+    "A": "Rootkit virus",
+    "B": "Spyware",
+    "C": "Trojan horse",
+    "D": "Worm"
+   },
+   "solution": "A worm is malware that copies and replicates itself across a computer network by exploiting security flaws, without needing a host program; a Trojan horse does not self-replicate.",
+   "stem": "A malware that copies and replicates itself using computer network and security flaws is"
+  },
+  {
+   "correct": "C",
+   "id": "waec-dpr-2024-035",
+   "number": 35,
+   "options": {
+    "A": "RegNo, Name and Age",
+    "B": "Musa, Uche and Bayo",
+    "C": "Student and Subject",
+    "D": "Maths, Eng and DP"
+   },
+   "solution": "Figure 6 shows two tables titled “Table: Student” and “Table: Subject”; the tables are the entities, so they are named Student and Subject. RegNo, Name, Age, Maths, Eng and DP are attributes, and Musa, Uche and Bayo are values.",
+   "stem": "The entities in Figure 6 are named",
+   "image": "/images/waec/data-processing/2024/waec-2024-dpr-obj-35.jpg"
+  },
+  {
+   "correct": "D",
+   "id": "waec-dpr-2024-036",
+   "number": 36,
+   "options": {
+    "A": "All the tables in a database have a common name",
+    "B": "A table may contain repeating groups",
+    "C": "Entries in a column are from different domains based on datatype",
+    "D": "There are no duplicate rows in a table."
+   },
+   "solution": "In a proper relational table there are no duplicate rows: each row represents a unique record. Entries in a column come from the same domain (datatype), not different domains, and a table may not contain repeating groups.",
+   "stem": "Which one of the following statements is true about database tables?"
+  },
+  {
+   "correct": "B",
+   "id": "waec-dpr-2024-037",
+   "number": 37,
+   "options": {
+    "A": "given a key",
+    "B": "sorted in a particular order",
+    "C": "stored as they come",
+    "D": "recorded in any storage medium"
+   },
+   "solution": "Sequential files are stored sorted in a particular (key) order, while serial files are stored as they come, in arrival order.",
+   "stem": "The major difference between serial and sequential files is that sequential files are"
+  },
+  {
+   "correct": "D",
+   "id": "waec-dpr-2024-038",
+   "number": 38,
+   "options": {
+    "A": "Master file and serial file",
+    "B": "Random file and master file",
+    "C": "Reference file and random file",
+    "D": "Transaction file and master file"
+   },
+   "solution": "Transaction files and master files are both classifications of computer files (by function); serial, random and reference describe file organisation or access, not this classification pair.",
+   "stem": "Which one of the following pairs contains computer file classification?"
+  },
+  {
+   "correct": "D",
+   "id": "waec-dpr-2024-039",
+   "number": 39,
+   "options": {
+    "A": "I and II only",
+    "B": "I and III only",
+    "C": "II and III only",
+    "D": "I, II and III"
+   },
+   "solution": "All three support the goals of data backup: backup is making a duplicate copy (I), it is kept for future reference (II), and it protects against data loss when the original is damaged, deleted or corrupted (III).",
+   "stem": "Which of the following statements support the goals of data backup? I. Need for duplication II. Need for future reference III. Protection against data loss"
+  },
+  {
+   "correct": "D",
+   "id": "waec-dpr-2024-040",
+   "number": 40,
+   "options": {
+    "A": "Communication cost and problems cannot be ignored",
+    "B": "Machines can be far from each other",
+    "C": "Machines are physically close to each other",
+    "D": "It is usually associated with shared-nothing architecture"
+   },
+   "solution": "Parallel databases are usually built on shared-nothing architecture, in which each processor has its own memory and disks; machines being far apart is a distributed-database trait.",
+   "stem": "Which of the following characteristics is associated with the architecture of parallel database?"
+  }
+ ],
+ "source": "https://qandahelp.com/waec-ssce-internal/data-processing/2024 (questions 1-40, stems + keys + explanations) - collected free with no account, verified and fixed 2026-12-11; cross-checked question by question against https://www.9japastquestions.com/questions/waec/data-processing/2024-objective and the Myschool cross-check copy papers/myschool-crosscheck/waec-dap-2024-objective.json",
+ "subject": "Data Processing",
+ "subjectSlug": "data-processing",
+ "totalQuestions": 40,
+ "type": "objective",
+ "year": 2024
+}

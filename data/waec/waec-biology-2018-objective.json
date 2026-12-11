@@ -1,0 +1,820 @@
+{
+ "paper": "WAEC Biology 2018 Objective",
+ "subject": "Biology",
+ "subjectSlug": "biology",
+ "year": 2018,
+ "type": "objective",
+ "diet": "single-paper-per-year (StudentFirst serves one paper per year; May/June and GCE not split)",
+ "source": "myschool.ng/classroom/biology?exam_type=waec (Myschool Q1655-Q1703) - verified and fixed by subagent 2026-12-11; cross-checked question by question against 9japastquestions.com, qandahelp.com, examoga.com and dantopsacademy.com; Q42 (heterozygous parent mouse) is absent from Myschool/examoga/DanTops and was recovered from 9japastquestions.com and qandahelp.com",
+ "collected": "2026-12-11",
+ "collectedBy": "Myschool (myschool.ng) primary, no sign-in; 9japastquestions.com, qandahelp.com, examoga.com and dantopsacademy.com cross-check, no sign-in",
+ "totalQuestions": 50,
+ "collectedSoFar": 50,
+ "optionsObserved": 4,
+ "purpose": "bank",
+ "note": "Adopted into the WAEC bank 2026-12-11 after question-by-question verification. Myschool shows FOUR options (A-D) while real WAEC papers have five; this paper is a 4-option version. Myschool holds only 49 objective questions for 2018 — the missing question is paper Q42 ('Which parent mouse is heterozygous for coat colour?', key D, L), recovered from 9JP and qandahelp, which both carry the full 50-question paper in the same order; Myschool's Q42-Q49 are paper Q43-Q50, so the numbering here follows the real paper, not Myschool. No 2024-style mislabelling trap for 2018: the 9japastquestions 'WAEC Biology 2018' page IS the same paper as Myschool's for Q1-Q41 and Q43-Q50, and qandahelp carries the same 50-question set. Two Myschool keys corrected from the cross-check evidence: Q3 key C->D (Spirogyra is at the tissue level; 9JP and the qandahelp FAQ agree, DanTops' explanation is factually wrong) and Q10 key C->B (red-ink experiment = ascent of water through the xylem; 9JP and the qandahelp FAQ agree, DanTops' own explanation argues for B while its recorded key marks C). Spelling/wording repairs: Q9 'vetebra'->'vertebra' (all four options), Q10 'colored'->'coloured', Q11 stray trailing ' A' dropped and 'decolorised'->'decolourised', Q12 'carbondioxide'->'carbon dioxide', Q22 'plant and animals nutrition'->'plant and animal nutrition', Q36 'disease ic caused'->'disease is caused' and 'poliomyelitus'->'poliomyelitis', Q37 'disease'->'diseases' and 'prevents extinction'->'prevents the extinction', Q38 'transferred'->'transfused', Q39 'prevent X'->'prevent patient X', Q50 'Which of the following is not a social insect?'->'Which of the following insects is not a social insect?'. Shared intro lines added from the printed paper for all grouped questions (Q7-8, Q19-20, Q27-28, Q38-39, Q42-43, Q47-48). Diagrams downloaded and localised in figures/ (11 figures: Q7-8 hydrotropism, Q19-20 butterfly life cycle, Q27-28 soil capillarity, Q30 aquarium, Q42-43 mice coat colour, Q47-48 Lamarck giraffes); the Q27/Q28 figure is the labelled qandahelp redraw because Myschool's Q27 figure is base64-embedded and is not present in the local raw Myschool fetch. 50 usable; 0 flagged.",
+ "questions": [
+  {
+   "id": "waec-bio-2018-001",
+   "number": 1,
+   "myschoolQ": 1655,
+   "stem": "The scientist who introduced binomial nomenclature in the classification of organisms was",
+   "options": {
+    "a": "Charles Darwin",
+    "b": "Carolus Linnaeus",
+    "c": "John Ray",
+    "d": "Louis Pasteur"
+   },
+   "correct": "b"
+  },
+  {
+   "id": "waec-bio-2018-002",
+   "number": 2,
+   "myschoolQ": 1656,
+   "stem": "Which of the following statements is true about arthropods?",
+   "options": {
+    "a": "Prothorax bears only legs",
+    "b": "Mesothorax bears only legs",
+    "c": "Metathorax bears only wings",
+    "d": "Prothorax bears only wings"
+   },
+   "correct": "a",
+   "note": "Option C kept as Myschool's 'Metathorax bears only wings' per qandahelp; 9JP alone reads 'Metathorax bears only legs'. Both are false distractors; key A (prothorax bears only legs) either way."
+  },
+  {
+   "id": "waec-bio-2018-003",
+   "number": 3,
+   "myschoolQ": 1657,
+   "stem": "What level of organization is Spirogyra?",
+   "options": {
+    "a": "Organ system",
+    "b": "Organ",
+    "c": "Cell",
+    "d": "Tissue"
+   },
+   "correct": "d",
+   "note": "FIXED 2026-12-11: key C->D (Tissue) and option A 'System'->'Organ system'. 9JP keys D with the explanation that Spirogyra is a filamentous alga at the tissue level of organization; the qandahelp FAQ keys D ('tissue level of organization'). Myschool/examoga record C; DanTops also records C but its explanation is factually wrong (it calls Spirogyra unicellular)."
+  },
+  {
+   "id": "waec-bio-2018-004",
+   "number": 4,
+   "myschoolQ": 1658,
+   "stem": "The streaming movement of cytoplasm within the Paramecium is known as",
+   "options": {
+    "a": "Transpiration",
+    "b": "Digestion",
+    "c": "Cyclosis",
+    "d": "Osmosis"
+   },
+   "correct": "c",
+   "note": "Stem kept as Myschool's 'within the Paramecium' (examoga/DanTops agree); 9JP and qandahelp drop the article ('within Paramecium')."
+  },
+  {
+   "id": "waec-bio-2018-005",
+   "number": 5,
+   "myschoolQ": 1659,
+   "stem": "Which of the following organelles is found only in plant cells?",
+   "options": {
+    "a": "Mitochondria",
+    "b": "Ribosomes",
+    "c": "Lysosomes",
+    "d": "Plastids"
+   },
+   "correct": "d"
+  },
+  {
+   "id": "waec-bio-2018-006",
+   "number": 6,
+   "myschoolQ": 1660,
+   "stem": "Active transport differs from diffusion in that active transport",
+   "options": {
+    "a": "is a very fast process",
+    "b": "allows the movement of substances against concentration gradient",
+    "c": "takes place in both light and dark reaction of photosynthesis",
+    "d": "occurs in both plant and animal tissues"
+   },
+   "correct": "b",
+   "note": "Option C kept as Myschool's 'takes place' (grammatically correct); 9JP reads 'take place'. Key B unchanged."
+  },
+  {
+   "id": "waec-bio-2018-007",
+   "number": 7,
+   "myschoolQ": 1661,
+   "stem": "The diagrams below are illustrations of an experimental set-up to demonstrate a type of tropic response in plants. Study them and answer questions 7 and 8. The type of response demonstrated is",
+   "options": {
+    "a": "phototropism",
+    "b": "geotropism",
+    "c": "hydrotropism",
+    "d": "thigmotropism"
+   },
+   "correct": "c",
+   "image": "/images/waec/biology/2018/waec-2018-bio-obj-07.jpeg",
+   "note": "Figure verified: porous clay pot of water in dry soil, roots bending toward it, against a well-watered control — hydrotropism. Myschool/examoga/9JP/qandahelp FAQ/DanTops all key C. Shared intro added from the printed paper (qandahelp FAQ); 'above'->'below' per the 2019/2020 precedent."
+  },
+  {
+   "id": "waec-bio-2018-008",
+   "number": 8,
+   "myschoolQ": 1662,
+   "stem": "The diagrams below are illustrations of an experimental set-up to demonstrate a type of tropic response in plants. Study them and answer questions 7 and 8. The conclusion drawn from the experiment is that",
+   "options": {
+    "a": "shoots of plants are negatively thigmotropic",
+    "b": "shoots of plants are negatively geotropic",
+    "c": "shoots of plants are positively phototropic",
+    "d": "roots of plants are positively hydrotropic"
+   },
+   "correct": "d",
+   "image": "/images/waec/biology/2018/waec-2018-bio-obj-08.jpeg",
+   "note": "Figure verified (same set-up as Q7): roots grow toward the moist porous pot — roots are positively hydrotropic. Myschool/examoga/9JP/qandahelp FAQ/DanTops all key D. Shared intro added from the printed paper (qandahelp FAQ)."
+  },
+  {
+   "id": "waec-bio-2018-009",
+   "number": 9,
+   "myschoolQ": 1663,
+   "stem": "The odontoid process is found on the",
+   "options": {
+    "a": "axis vertebra",
+    "b": "atlas vertebra",
+    "c": "thoracic vertebra",
+    "d": "sacral vertebra"
+   },
+   "correct": "a",
+   "note": "FIXED 2026-12-11: 'vetebra'->'vertebra' in all four options per 9JP and qandahelp. Key A unchanged."
+  },
+  {
+   "id": "waec-bio-2018-010",
+   "number": 10,
+   "myschoolQ": 1664,
+   "stem": "A seedling was made to stand in a solution of red ink for three hours and a transverse section of the stem was examined under the microscope. The process being investigated was",
+   "options": {
+    "a": "the importance of micro elements to plants",
+    "b": "ascent of water through the xylem",
+    "c": "diffusion of coloured substances",
+    "d": "distribution of food in plants"
+   },
+   "correct": "b",
+   "note": "FIXED 2026-12-11: key C->B (ascent of water through the xylem) and option C 'colored'->'coloured'. 9JP keys B ('the red ink experiment demonstrates that xylem vessels are responsible for the upward conduction of water'); the qandahelp FAQ keys B ('the red colour will be seen mainly in the xylem vessels'); DanTops' own explanation argues for B while its recorded key marks C."
+  },
+  {
+   "id": "waec-bio-2018-011",
+   "number": 11,
+   "myschoolQ": 1665,
+   "stem": "Which of the following structures would carry out cellular respiration?",
+   "options": {
+    "a": "germinating seed",
+    "b": "decolourised leaf",
+    "c": "dry leaf",
+    "d": "boiled cowpea"
+   },
+   "correct": "a",
+   "note": "FIXED 2026-12-11: stray trailing ' A' dropped from the stem (an option-A artefact, also in the DanTops/qandahelp listings) and option B 'decolorised'->'decolourised' per 9JP and qandahelp. Key A (germinating seed) unchanged; 9JP's option A 'germination' is a garble of the same answer."
+  },
+  {
+   "id": "waec-bio-2018-012",
+   "number": 12,
+   "myschoolQ": 1666,
+   "stem": "Which of the following is NOT an excretory product of animals?",
+   "options": {
+    "a": "carbon dioxide",
+    "b": "urea",
+    "c": "sweat",
+    "d": "oxygen"
+   },
+   "correct": "d",
+   "note": "FIXED 2026-12-11: option A 'carbondioxide'->'carbon dioxide' per 9JP and qandahelp. Key D unchanged."
+  },
+  {
+   "id": "waec-bio-2018-013",
+   "number": 13,
+   "myschoolQ": 1667,
+   "stem": "An example of homeostasis in living organisms is",
+   "options": {
+    "a": "cooling effect resulting from evaporation of water from the body surface",
+    "b": "root hairs of a plant growing towards the source of light",
+    "c": "changing of the body colour of chameleon to match the colour of the foliage on which it is resting",
+    "d": "the release of phosphorus into the phloem of a plant growing in a phosphorus-deficient soil"
+   },
+   "correct": "d",
+   "note": "Key D kept. Myschool/examoga/DanTops/9JP all key D (release of phosphorus into the phloem under deficiency maintains the plant's internal balance); the qandahelp FAQ alone keys A (evaporative cooling) and does not address option D. No change: the majority lineages agree on D."
+  },
+  {
+   "id": "waec-bio-2018-014",
+   "number": 14,
+   "myschoolQ": 1668,
+   "stem": "Ultrafiltration in the kidney takes place in the",
+   "options": {
+    "a": "Renal vein",
+    "b": "Medulla",
+    "c": "Loop of Henle",
+    "d": "Bowman's Capsule"
+   },
+   "correct": "d"
+  },
+  {
+   "id": "waec-bio-2018-015",
+   "number": 15,
+   "myschoolQ": 1669,
+   "stem": "The thyroid gland is found at the base of the",
+   "options": {
+    "a": "Midbrain",
+    "b": "Kidney",
+    "c": "Neck",
+    "d": "Liver"
+   },
+   "correct": "c",
+   "note": "Stem kept as Myschool's 'is found at the base of the' (examoga/DanTops agree); 9JP and qandahelp read 'is located at the base'. Key C unchanged."
+  },
+  {
+   "id": "waec-bio-2018-016",
+   "number": 16,
+   "myschoolQ": 1670,
+   "stem": "Which of the following statements about the response of neurones to stimulus is correct?",
+   "options": {
+    "a": "Neurons respond to stimulus of any strength",
+    "b": "Neurons respond to all stimuli applied in rapid succession",
+    "c": "Neurons respond more rapidly during the absolute refraction period",
+    "d": "Intensity of stimulus must reach a threshold value before the neurons can be excited"
+   },
+   "correct": "d",
+   "note": "Option C 'absolute refraction period' kept exactly as printed — every source (Myschool/examoga/9JP/qandahelp/DanTops) carries it, though the correct term is 'refractory period'. Key D unchanged."
+  },
+  {
+   "id": "waec-bio-2018-017",
+   "number": 17,
+   "myschoolQ": 1671,
+   "stem": "Which of the following practices may lead to infection of the eye? Use of",
+   "options": {
+    "a": "contact lenses",
+    "b": "convex lenses",
+    "c": "biconcave lenses",
+    "d": "concave lenses"
+   },
+   "correct": "a"
+  },
+  {
+   "id": "waec-bio-2018-018",
+   "number": 18,
+   "myschoolQ": 1672,
+   "stem": "The structures for gaseous exchange in breathing roots are",
+   "options": {
+    "a": "stomata",
+    "b": "lenticels",
+    "c": "cuticle",
+    "d": "mitochondria"
+   },
+   "correct": "b"
+  },
+  {
+   "id": "waec-bio-2018-019",
+   "number": 19,
+   "myschoolQ": 1673,
+   "stem": "The diagram below is an illustration of the life cycle of an insect. Study it and answer questions 19 and 20. The adult insect in this life cycle is",
+   "options": {
+    "a": "Housefly",
+    "b": "Butterfly",
+    "c": "Cockroach",
+    "d": "Mosquito"
+   },
+   "correct": "b",
+   "image": "/images/waec/biology/2018/waec-2018-bio-obj-19.jpeg",
+   "note": "Figure verified: Egg -> Larva (caterpillar) -> Pupa (chrysalis on a twig, silk pad) -> Adult — a butterfly life cycle. Key B kept: Myschool/examoga/DanTops and the qandahelp FAQ all key B (Butterfly); 9JP alone keys D (mosquito) with a wrong explanation. Stem repaired from 'The adult fly in this cycle is called' per the qandahelp FAQ; shared intro added from the printed paper."
+  },
+  {
+   "id": "waec-bio-2018-020",
+   "number": 20,
+   "myschoolQ": 1674,
+   "stem": "The diagram below is an illustration of the life cycle of an insect. Study it and answer questions 19 and 20. The larva is also known as",
+   "options": {
+    "a": "Nymph",
+    "b": "Caterpillar",
+    "c": "Maggot",
+    "d": "Chrysalis"
+   },
+   "correct": "b",
+   "image": "/images/waec/biology/2018/waec-2018-bio-obj-20.jpeg",
+   "note": "Figure verified (same life cycle as Q19): the larva is a caterpillar. Key B kept: Myschool/examoga/DanTops and the qandahelp FAQ all key caterpillar (C in qandahelp's option order); 9JP alone keys B (maggot). Myschool option order kept (B caterpillar, C maggot) against 9JP/qandahelp (B maggot, C caterpillar) — same answer. Shared intro added from the printed paper."
+  },
+  {
+   "id": "waec-bio-2018-021",
+   "number": 21,
+   "myschoolQ": 1675,
+   "stem": "The source of energy required by plants during food production is",
+   "options": {
+    "a": "Photosynthesis",
+    "b": "Chlorophyll",
+    "c": "Sunlight",
+    "d": "Microorganisms"
+   },
+   "correct": "c"
+  },
+  {
+   "id": "waec-bio-2018-022",
+   "number": 22,
+   "myschoolQ": 1676,
+   "stem": "One major difference between plant and animal nutrition is the ability of plants to synthesize",
+   "options": {
+    "a": "Food for plants and animals",
+    "b": "Water for plants",
+    "c": "Water for animals",
+    "d": "Food for plants only"
+   },
+   "correct": "a",
+   "note": "FIXED 2026-12-11: stem 'plant and animals nutrition'->'plant and animal nutrition' per 9JP and qandahelp. Myschool option set kept (9JP moves 'plants to synthesize' into option A). Key A unchanged."
+  },
+  {
+   "id": "waec-bio-2018-023",
+   "number": 23,
+   "myschoolQ": 1677,
+   "stem": "By what process is starch converted into maltose?",
+   "options": {
+    "a": "Hydrolysis",
+    "b": "Condensation",
+    "c": "Translocation",
+    "d": "Photosynthesis"
+   },
+   "correct": "a"
+  },
+  {
+   "id": "waec-bio-2018-024",
+   "number": 24,
+   "myschoolQ": 1678,
+   "stem": "The ascent of water in tall trees is mainly due to",
+   "options": {
+    "a": "adhesive forces",
+    "b": "transpiration pull",
+    "c": "root pressure",
+    "d": "cohesive forces"
+   },
+   "correct": "b"
+  },
+  {
+   "id": "waec-bio-2018-025",
+   "number": 25,
+   "myschoolQ": 1679,
+   "stem": "The duodenum of a person was surgically removed. Which of the following substances would have their digestion affected?",
+   "options": {
+    "a": "starch and protein only",
+    "b": "starch and lipids",
+    "c": "starch, peptones and maltose",
+    "d": "starch, protein and lipids"
+   },
+   "correct": "d"
+  },
+  {
+   "id": "waec-bio-2018-026",
+   "number": 26,
+   "myschoolQ": 1680,
+   "stem": "Which of the following dental formulae represents the dentition in rabbits?",
+   "options": {
+    "a": "I2/1 C0/0 P3/2 M3/3",
+    "b": "I2/2 C1/1 P2/2 M3/3",
+    "c": "I1/2 C0/0 P2/3 M3/3",
+    "d": "I2/1 C0/1 P3/2 M3/3"
+   },
+   "correct": "a"
+  },
+  {
+   "id": "waec-bio-2018-027",
+   "number": 27,
+   "myschoolQ": 1681,
+   "stem": "The diagram below is an illustration of an experimental set-up to demonstrate a property of soil. Study it and answer questions 27 and 28. The property of soil demonstrated is",
+   "options": {
+    "a": "particle size",
+    "b": "capillarity",
+    "c": "colour",
+    "d": "texture"
+   },
+   "correct": "b",
+   "image": "/images/waec/biology/2018/waec-2018-bio-obj-27.jpeg",
+   "note": "Figure: three soil columns (sandy, powdered clayey, ground loamy) in glass tubes standing in a water trough — capillarity. Myschool's figure for this question is base64-embedded and is not present in the local raw Myschool fetch, so the labelled qandahelp redraw was used instead (it matches the qandahelp FAQ explanation: water rises from the trough through the cotton wool). Myschool/examoga/9JP/qandahelp FAQ/DanTops all key B. Shared intro added from the printed paper (qandahelp FAQ)."
+  },
+  {
+   "id": "waec-bio-2018-028",
+   "number": 28,
+   "myschoolQ": 1682,
+   "stem": "The diagram below is an illustration of an experimental set-up to demonstrate a property of soil. Study it and answer questions 27 and 28. Which of the following statements would be a correct observation at the end of the experiment? Water moves",
+   "options": {
+    "a": "highest in sandy soil",
+    "b": "lowest in loamy soil",
+    "c": "to the same level in all soil types",
+    "d": "highest in clayey soil"
+   },
+   "correct": "d",
+   "image": "/images/waec/biology/2018/waec-2018-bio-obj-28.jpeg",
+   "note": "Figure verified (same set-up as Q27): water rises highest in clayey soil (smallest pores, strongest capillarity). Myschool/examoga/9JP/qandahelp FAQ/DanTops all key D. Shared intro added from the printed paper (qandahelp FAQ)."
+  },
+  {
+   "id": "waec-bio-2018-029",
+   "number": 29,
+   "myschoolQ": 1683,
+   "stem": "The most important factor(s) that influence(s) the ecological niche of an organism is/ are the",
+   "options": {
+    "a": "water, light and predator-prey relationship",
+    "b": "food and water availability",
+    "c": "physical environment",
+    "d": "competition for food and space"
+   },
+   "correct": "d"
+  },
+  {
+   "id": "waec-bio-2018-030",
+   "number": 30,
+   "myschoolQ": 1684,
+   "stem": "The diagram below is an illustration of organisms in an air-tight aquarium. The most important factor needed by the organisms is",
+   "options": {
+    "a": "light energy",
+    "b": "low humidity",
+    "c": "oxygen",
+    "d": "nitrate"
+   },
+   "correct": "a",
+   "image": "/images/waec/biology/2018/waec-2018-bio-obj-30.jpeg",
+   "note": "Figure verified: air-tight tank with water plants, fish and snail — light energy drives photosynthesis, which replenishes the oxygen. Myschool/examoga/9JP/qandahelp FAQ/DanTops all key A. 'above'->'below' and the missing space after 'aquarium.' fixed."
+  },
+  {
+   "id": "waec-bio-2018-031",
+   "number": 31,
+   "myschoolQ": 1685,
+   "stem": "Which of the following instruments is used to determine the turbidity of water?",
+   "options": {
+    "a": "hygrometer",
+    "b": "hydrometer",
+    "c": "secchi disc",
+    "d": "rain gauge"
+   },
+   "correct": "c"
+  },
+  {
+   "id": "waec-bio-2018-032",
+   "number": 32,
+   "myschoolQ": 1686,
+   "stem": "In an ecosystem, the least efficient energy transfer link is from the",
+   "options": {
+    "a": "secondary consumers to decomposers",
+    "b": "sun to producers",
+    "c": "primary consumers to secondary consumers",
+    "d": "producer to primary consumers"
+   },
+   "correct": "b",
+   "note": "Key B kept (sun to producers — plants capture only ~1-2% of solar energy). Myschool/examoga/DanTops and the qandahelp FAQ all key B; 9JP alone keys A (secondary consumers to decomposers) with a weak explanation."
+  },
+  {
+   "id": "waec-bio-2018-033",
+   "number": 33,
+   "myschoolQ": 1687,
+   "stem": "Xerophytes have the following characteristics aimed at conserving water except",
+   "options": {
+    "a": "thick cuticle",
+    "b": "broad leaf surfaces",
+    "c": "sunken stomata",
+    "d": "waxy cuticle"
+   },
+   "correct": "b"
+  },
+  {
+   "id": "waec-bio-2018-034",
+   "number": 34,
+   "myschoolQ": 1688,
+   "stem": "An association between living organisms in which one lives on and feeds at the expense of the other is known as",
+   "options": {
+    "a": "commensalism",
+    "b": "predation",
+    "c": "parasitism",
+    "d": "mutualism"
+   },
+   "correct": "c"
+  },
+  {
+   "id": "waec-bio-2018-035",
+   "number": 35,
+   "myschoolQ": 1689,
+   "stem": "When large numbers of organisms share limited space and resources, the immediate result is",
+   "options": {
+    "a": "extinction",
+    "b": "emigration",
+    "c": "competition",
+    "d": "immigration"
+   },
+   "correct": "c"
+  },
+  {
+   "id": "waec-bio-2018-036",
+   "number": 36,
+   "myschoolQ": 1690,
+   "stem": "Which of the following disease is caused by a bacterium?",
+   "options": {
+    "a": "ringworm",
+    "b": "poliomyelitis",
+    "c": "syphilis",
+    "d": "malaria"
+   },
+   "correct": "c",
+   "note": "FIXED 2026-12-11: stem 'disease ic caused'->'disease is caused' and option B 'poliomyelitus'->'poliomyelitis' per 9JP and qandahelp. Key C (syphilis) unchanged."
+  },
+  {
+   "id": "waec-bio-2018-037",
+   "number": 37,
+   "myschoolQ": 1691,
+   "stem": "Conservation of wildlife is necessary mainly because",
+   "options": {
+    "a": "wild species cannot resist diseases better than their domesticated species",
+    "b": "many predator wild animals help in the control of pests",
+    "c": "it prevents the extinction of species",
+    "d": "many people derive pleasure from observing wild animals"
+   },
+   "correct": "c",
+   "note": "FIXED 2026-12-11: option A 'disease'->'diseases' and option C 'prevents extinction'->'prevents the extinction' per 9JP and qandahelp. Key C unchanged."
+  },
+  {
+   "id": "waec-bio-2018-038",
+   "number": 38,
+   "myschoolQ": 1692,
+   "stem": "Two unconscious patients X and Y whose blood group genotypes are AO and AB respectively were transfused with blood from the same donor. Patient X immediately showed signs of difficulty in breathing while patient Y showed no negative reaction. Patients X and Y were likely transfused with blood of genotype",
+   "options": {
+    "a": "OO",
+    "b": "AO",
+    "c": "BO",
+    "d": "AA"
+   },
+   "correct": "c",
+   "note": "Shared intro added from the printed paper (9JP gives the full scenario: X genotype AO, Y genotype AB, same donor, X reacted, Y did not) and 'transferred'->'transfused' per 9JP. Key C (BO) unchanged: X (group A) reacted to B antigen, Y (group AB) did not. Myschool/examoga/qandahelp/DanTops/9JP all key C."
+  },
+  {
+   "id": "waec-bio-2018-039",
+   "number": 39,
+   "myschoolQ": 1693,
+   "stem": "What should the hospital have done to prevent patient X from showing the symptom described above? Patient X should have",
+   "options": {
+    "a": "undergone an agglutination test",
+    "b": "been asked for the blood group",
+    "c": "been screened for HIV",
+    "d": "undergone malaria test"
+   },
+   "correct": "a",
+   "note": "FIXED 2026-12-11: 'prevent X from showing'->'prevent patient X from showing' per 9JP and qandahelp. Key A (agglutination test) unchanged."
+  },
+  {
+   "id": "waec-bio-2018-040",
+   "number": 40,
+   "myschoolQ": 1694,
+   "stem": "The greatest contribution to genetic studies was made by",
+   "options": {
+    "a": "Gregor Mendel",
+    "b": "Thomas Morgan",
+    "c": "Charles Darwin",
+    "d": "Robert Hooke"
+   },
+   "correct": "a"
+  },
+  {
+   "id": "waec-bio-2018-041",
+   "number": 41,
+   "myschoolQ": 1695,
+   "stem": "The exchange of genes between homologous chromosomes is called",
+   "options": {
+    "a": "crossing over",
+    "b": "back cross",
+    "c": "test cross",
+    "d": "mutation"
+   },
+   "correct": "a"
+  },
+  {
+   "id": "waec-bio-2018-042",
+   "number": 42,
+   "myschoolQ": null,
+   "stem": "The diagrams below are illustrations of the inheritance of coat colour in mice. J, K, L, M and N are parents. The cross between two parent mice gave rise to offspring P, Q, R and S. Study the diagrams and answer questions 42 and 43. Which parent mouse is heterozygous for coat colour?",
+   "options": {
+    "a": "M",
+    "b": "J",
+    "c": "K",
+    "d": "L"
+   },
+   "correct": "d",
+   "image": "/images/waec/biology/2018/waec-2018-bio-obj-42.jpeg",
+   "note": "RECOVERED 2026-12-11: this question is MISSING from Myschool (and from examoga/DanTops, which share its lineage) — Myschool holds only 49 objective questions for 2018. It is paper Q42 in both 9JP and qandahelp, with the same options and key D (L). The qandahelp FAQ proves it: L (black) x M (white, bb) gives black and white offspring 1:1, so L must be Bb heterozygous; the figure confirms it (offspring R from L x M are mixed black and white, while J x K gives all black and M x N gives all white). The qandahelp FAQ also supplies the shared intro ('Study the diagrams and answer questions 42 and 43'), which is why Myschool's numbering runs one behind from Q42 on: Myschool Q42 is paper Q43, ... Myschool Q49 is paper Q50."
+  },
+  {
+   "id": "waec-bio-2018-043",
+   "number": 43,
+   "myschoolQ": 1696,
+   "stem": "The diagrams below are illustrations of the inheritance of coat colour in mice. J, K, L, M and N are parents. The cross between two parent mice gave rise to offspring P, Q, R and S. Study the diagrams and answer questions 42 and 43. Which of the offspring are all homozygous?",
+   "options": {
+    "a": "P",
+    "b": "Q",
+    "c": "S",
+    "d": "R"
+   },
+   "correct": "c",
+   "image": "/images/waec/biology/2018/waec-2018-bio-obj-43.jpeg",
+   "note": "Figure verified: J (white female) x K (black male) -> P all black; K x L (black female) -> Q all black; L x M (white male) -> R mixed black and white; M x N (white female) -> S all white. S are all white (bb x bb -> all bb, homozygous recessive). Myschool/examoga/DanTops/9JP/qandahelp FAQ all key C. Shared intro added from the printed paper (qandahelp FAQ)."
+  },
+  {
+   "id": "waec-bio-2018-044",
+   "number": 44,
+   "myschoolQ": 1697,
+   "stem": "Genes that remain linked are those",
+   "options": {
+    "a": "close to each other on the chromosomes",
+    "b": "on the same locus on the chromosomes",
+    "c": "on the homologous chromosomes",
+    "d": "which are allelic pair"
+   },
+   "correct": "a",
+   "note": "Key A kept (genes close to each other on the chromosomes remain linked). Myschool/examoga/DanTops and the qandahelp FAQ key A; 9JP marks B but its own explanation says 'located close together on the same chromosome' — the option A wording."
+  },
+  {
+   "id": "waec-bio-2018-045",
+   "number": 45,
+   "myschoolQ": 1698,
+   "stem": "A plant cell has 14 chromosomes prior to mitosis. What is the number of chromosomes in the daughter cells?",
+   "options": {
+    "a": "14",
+    "b": "56",
+    "c": "28",
+    "d": "7"
+   },
+   "correct": "a",
+   "note": "Option B kept as '56' (Myschool/examoga/DanTops/qandahelp); 9JP's '6' is a parse artefact. Key A (14 chromosomes after mitosis) unchanged."
+  },
+  {
+   "id": "waec-bio-2018-046",
+   "number": 46,
+   "myschoolQ": 1699,
+   "stem": "The chemical bond that holds the bases of the two strands of DNA together is",
+   "options": {
+    "a": "oxygen bond",
+    "b": "hydrogen bond",
+    "c": "electrovalent bond",
+    "d": "covalent bond"
+   },
+   "correct": "b"
+  },
+  {
+   "id": "waec-bio-2018-047",
+   "number": 47,
+   "myschoolQ": 1700,
+   "stem": "The diagram below is an illustration of one of the theories of evolution. Study it and answer questions 47 and 48. Who proposed the theory in the illustration?",
+   "options": {
+    "a": "Louis Pasteur",
+    "b": "Gregor Mendel",
+    "c": "Robert Hooke",
+    "d": "Jean Lamarck"
+   },
+   "correct": "d",
+   "image": "/images/waec/biology/2018/waec-2018-bio-obj-47.jpeg",
+   "note": "Figure verified: giraffes with progressively longer necks over time, reaching higher tree leaves — Lamarck's use and disuse. Myschool/examoga/9JP/qandahelp FAQ/DanTops all key D. Shared intro added from the printed paper (qandahelp FAQ)."
+  },
+  {
+   "id": "waec-bio-2018-048",
+   "number": 48,
+   "myschoolQ": 1701,
+   "stem": "The diagram below is an illustration of one of the theories of evolution. Study it and answer questions 47 and 48. The theory supports",
+   "options": {
+    "a": "natural selection",
+    "b": "struggle for survival",
+    "c": "independent assortment",
+    "d": "the use and disuse of body parts"
+   },
+   "correct": "d",
+   "image": "/images/waec/biology/2018/waec-2018-bio-obj-48.jpeg",
+   "note": "Figure verified (same giraffe figure as Q47): the theory is use and disuse of body parts. Myschool/examoga/9JP/DanTops all key D. Myschool option order kept (A natural selection, B struggle for survival) against 9JP's swapped order — same answer. Shared intro added from the printed paper (qandahelp FAQ)."
+  },
+  {
+   "id": "waec-bio-2018-049",
+   "number": 49,
+   "myschoolQ": 1702,
+   "stem": "In evolution, fossils are naturally preserved in",
+   "options": {
+    "a": "rocks",
+    "b": "water",
+    "c": "chemicals",
+    "d": "trees"
+   },
+   "correct": "a"
+  },
+  {
+   "id": "waec-bio-2018-050",
+   "number": 50,
+   "myschoolQ": 1703,
+   "stem": "Which of the following insects is not a social insect?",
+   "options": {
+    "a": "termite",
+    "b": "housefly",
+    "c": "honeybee",
+    "d": "ant"
+   },
+   "correct": "b",
+   "note": "FIXED 2026-12-11: stem 'Which of the following is not a social insect?'->'Which of the following insects is not a social insect?' per 9JP and qandahelp. Key B (housefly) unchanged."
+  }
+ ],
+ "qualityFlags": {
+  "fixed": [
+   "waec-bio-2018-003",
+   "waec-bio-2018-007",
+   "waec-bio-2018-008",
+   "waec-bio-2018-009",
+   "waec-bio-2018-010",
+   "waec-bio-2018-011",
+   "waec-bio-2018-012",
+   "waec-bio-2018-013",
+   "waec-bio-2018-019",
+   "waec-bio-2018-020",
+   "waec-bio-2018-022",
+   "waec-bio-2018-027",
+   "waec-bio-2018-028",
+   "waec-bio-2018-030",
+   "waec-bio-2018-036",
+   "waec-bio-2018-037",
+   "waec-bio-2018-038",
+   "waec-bio-2018-039",
+   "waec-bio-2018-043",
+   "waec-bio-2018-047",
+   "waec-bio-2018-048",
+   "waec-bio-2018-050"
+  ],
+  "flagged": [],
+  "notes": [
+   "waec-bio-2018-002",
+   "waec-bio-2018-003",
+   "waec-bio-2018-004",
+   "waec-bio-2018-006",
+   "waec-bio-2018-007",
+   "waec-bio-2018-008",
+   "waec-bio-2018-009",
+   "waec-bio-2018-010",
+   "waec-bio-2018-011",
+   "waec-bio-2018-012",
+   "waec-bio-2018-013",
+   "waec-bio-2018-015",
+   "waec-bio-2018-016",
+   "waec-bio-2018-019",
+   "waec-bio-2018-020",
+   "waec-bio-2018-022",
+   "waec-bio-2018-027",
+   "waec-bio-2018-028",
+   "waec-bio-2018-030",
+   "waec-bio-2018-032",
+   "waec-bio-2018-036",
+   "waec-bio-2018-037",
+   "waec-bio-2018-038",
+   "waec-bio-2018-039",
+   "waec-bio-2018-042",
+   "waec-bio-2018-043",
+   "waec-bio-2018-044",
+   "waec-bio-2018-045",
+   "waec-bio-2018-047",
+   "waec-bio-2018-048",
+   "waec-bio-2018-050"
+  ],
+  "diagramsSaved": [
+   "/images/waec/biology/2018/waec-2018-bio-obj-07.jpeg",
+   "/images/waec/biology/2018/waec-2018-bio-obj-08.jpeg",
+   "/images/waec/biology/2018/waec-2018-bio-obj-19.jpeg",
+   "/images/waec/biology/2018/waec-2018-bio-obj-20.jpeg",
+   "/images/waec/biology/2018/waec-2018-bio-obj-27.jpeg",
+   "/images/waec/biology/2018/waec-2018-bio-obj-28.jpeg",
+   "/images/waec/biology/2018/waec-2018-bio-obj-30.jpeg",
+   "/images/waec/biology/2018/waec-2018-bio-obj-42.jpeg",
+   "/images/waec/biology/2018/waec-2018-bio-obj-43.jpeg",
+   "/images/waec/biology/2018/waec-2018-bio-obj-47.jpeg",
+   "/images/waec/biology/2018/waec-2018-bio-obj-48.jpeg"
+  ],
+  "diagramsNotDownloaded": [
+   "waec-bio-2018-027"
+  ],
+  "excludedNonObjective": [
+   "Myschool Q1753-Q1757, Q1910-Q1916, Q1923-Q1926, Q2093: 17 theory/practical items in the Myschool WAEC Biology 2018 listing, not objective questions"
+  ],
+  "duplicates": [],
+  "crossSourceDifferences": [
+   "Q2 option C: Myschool/qandahelp 'Metathorax bears only wings'; 9JP alone 'Metathorax bears only legs' — both are false distractors; key A either way",
+   "Q3: Myschool/examoga/DanTops record C (Cell); 9JP and the qandahelp FAQ key D (Tissue) with the explanation that Spirogyra is a filamentous alga at the tissue level — key corrected C->D; DanTops' explanation is factually wrong (it calls Spirogyra unicellular)",
+   "Q4: Myschool/examoga/DanTops 'within the Paramecium'; 9JP/qandahelp 'within Paramecium' — Myschool wording kept",
+   "Q6 option C: Myschool/examoga/DanTops/qandahelp 'takes place'; 9JP 'take place' — Myschool wording kept",
+   "Q10: Myschool/examoga record C (diffusion of coloured substances); 9JP and the qandahelp FAQ key B (ascent of water through the xylem); DanTops' own explanation argues for B while its recorded key marks C — key corrected C->B",
+   "Q11: Myschool/DanTops/qandahelp 'Which of the following structures would carry out cellular respiration? A' (stray trailing ' A'); 9JP 'Which of the following structures would carry out respiration?' — 'cellular' kept, trailing ' A' dropped as an option artefact; option A 'germinating seed' kept, 9JP's 'germination' is a garble",
+   "Q12: Myschool 'carbondioxide'; 9JP/qandahelp 'carbon dioxide' — spelling fixed; stem kept as Myschool's 'Which of the following is NOT an excretory product of animals?' against 9JP/qandahelp 'Which of the following substances is not an excretory product of animals?'",
+   "Q13: Myschool/examoga/DanTops/9JP key D (phosphorus release into the phloem under deficiency); the qandahelp FAQ alone keys A (evaporative cooling) and does not address option D — key D kept on the majority lineages",
+   "Q15: Myschool/examoga/DanTops 'is found at the base of the'; 9JP/qandahelp 'is located at the base of the' — Myschool wording kept",
+   "Q16 option C: every source carries 'absolute refraction period' (the correct term is 'refractory period') — kept exactly as printed",
+   "Q19: Myschool/examoga/DanTops key B (Butterfly) and the qandahelp FAQ keys B with the life cycle Egg -> caterpillar -> pupa (chrysalis on a twig, silk pad) -> adult; 9JP alone keys D (mosquito) — the figure proves butterfly, key B kept",
+   "Q20: Myschool/examoga/DanTops key B (Caterpillar); qandahelp FAQ keys C (caterpillar) in its own option order (B maggot, C caterpillar); 9JP keys B (maggot) — the figure proves caterpillar; Myschool option order kept (B caterpillar, C maggot)",
+   "Q22: Myschool/examoga/DanTops 'plant and animals nutrition'; 9JP/qandahelp 'plant and animal nutrition' — stem fixed; 9JP moves 'plants to synthesize' into option A, Myschool option set kept",
+   "Q25 options B/C: Myschool/examoga/DanTops 'starch and lipids' / 'starch, peptones and maltose'; 9JP adds ' only' to both — Myschool wording kept",
+   "Q26: Myschool plain-text dental formulae kept; 9JP's superscript/subscript rendering garbles option B ('I1 1/2' for I2/2)",
+   "Q32: Myschool/examoga/DanTops and the qandahelp FAQ key B (sun to producers, ~1-2% efficient); 9JP alone keys A (secondary consumers to decomposers) — key B kept",
+   "Q38: Myschool/examoga/DanTops/qandahelp 'transferred with blood'; 9JP 'transfused with blood' (and its full intro uses 'transfused') — 'transfused' adopted; key C (BO) everywhere",
+   "Q42: ABSENT from Myschool/examoga/DanTops — recovered from 9JP and qandahelp, which agree on stem, options (M/J/K/L) and key D (L); the qandahelp FAQ proves L heterozygous (L x M gives black and white 1:1) and the figure confirms it",
+   "Q43 (Myschool Q42): all sources key C (S — all white, homozygous recessive); qandahelp FAQ proves it (M and N both white bb x bb -> all bb)",
+   "Q44 (Myschool Q43): Myschool/examoga/DanTops and the qandahelp FAQ key A (close to each other on the chromosomes); 9JP marks B but its own explanation says 'located close together on the same chromosome' — key A kept",
+   "Q45 (Myschool Q44): Myschool/examoga/DanTops/qandahelp option B '56'; 9JP's '6' is a parse artefact — '56' kept",
+   "Q48 (Myschool Q47): Myschool option order A natural selection, B struggle for survival; 9JP swaps them — key D (use and disuse) either way; Myschool order kept",
+   "examoga.com mirrors the Myschool data for this paper (identical 'vetebra'/'carbondioxide'/'disease ic' typos, identical Q3/Q10/Q13 keys, same 49-question set with a theory item as its Q50) — it confirms the set and keys but is not an independent lineage",
+   "DanTops mirrors Myschool stems/options/numbering throughout (49 objective + 17 theory/practical); its Q10 explanation argues for the corrected key B while its recorded key marks C, and its Q3 explanation is factually wrong (calls Spirogyra unicellular)",
+   "9JP's 'WAEC Biology 2018' page IS the same paper as Myschool's for Q1-Q41 and Q43-Q50 (same stems, same order, same diagram groups) — no 2024-style mislabelling trap for 2018 — but its marked keys slip on Q19 (mosquito), Q20 (maggot), Q32, Q44 (each contradicted by its own explanation or the figure) and it is wrong on Q3 and Q10; its media images are clean redraws, duplicated across each diagram group (Q6/Q7, Q18/Q19, Q26/Q27, Q41/Q42, Q46/Q47) and its Q29 image is the Q30 aquarium figure mis-attached",
+   "Shared intros: qandahelp FAQ pages carry the printed-paper intros ('Study them/it and answer questions 7 and 8 / 19 and 20 / 27 and 28 / 42 and 43 / 47 and 48'); the Q38-39 intro is the scenario itself, given in full by 9JP; the printed-paper convention is 'below', adopted here for all diagram questions per the 2019/2020 precedent",
+   "Numbering: real paper order (9JP/qandahelp), which is Myschool listing order Q1655-Q1703 shifted by one from Q42 on — Myschool Q42 is paper Q43, ..., Myschool Q49 is paper Q50; the recovered Q42 sits between paper Q41 and Q43",
+   "Q27 figure: Myschool's figure is base64-embedded in the question and is not present in the local raw Myschool fetch (no Q1681 record in myschool-fetch/biology), so the labelled qandahelp redraw was saved as waec-2018-bio-obj-27.jpeg and -28.jpeg; the 9JP redraw of the same set-up (three soil columns over a water trough) agrees with it"
+  ]
+ }
+}

@@ -1,0 +1,641 @@
+{
+ "collected": "2026-12-11",
+ "collectedBy": "qandahelp.com (no account, free); cross-checked against Myschool, 9japastquestions.com and poscholars.com",
+ "collectedSoFar": 40,
+ "diet": "single-paper-per-year (one paper per year; May/June and GCE not split)",
+ "note": "WAEC Data Processing Paper 1 (Objective) is a 40-question paper, not 50: the WAEC syllabus examination scheme says Paper 1 is forty multiple-choice objective questions for 1 hour and 40 marks; qandahelp lists 40 of 40, 9japastquestions lists 40 questions and poscholars lists 40 questions for this paper. No questions were invented. ORDER: the adopted order is qandahelp / 9japastquestions / poscholars (all three agree); the Myschool cross-check copy holds the same 39 stems but in a scrambled order, and the paper's own figure cross-references (questions 13/14, 15/16, 20/21, 22/23, 35/36) prove the adopted order is the real paper order. MISSING QUESTION RECOVERED: Myschool holds only 39 objective questions and lacks the Ctrl+J alignment question; it is adopted at position 18 from qandahelp, 9japastquestions and poscholars, which all agree on its stem, options (alignment diagrams) and key C. Keys: 29 of 40 are unanimous across the stem-carrying sources (allowing for option-order differences). Disputed keys were decided on the figure where one exists, on subject knowledge, or on the primary source's own explanation - Q9 C (interpretation, not analysis), Q10 A (analysis, not collection), Q15 B (Inbox is II in Figure 2; poscholars alone keys I), Q17 D (operating system, not memory unit), Q20 B (=COUNTA(A2:A5): the identification numbers are text, so COUNT would return 0 - qandahelp's own explanation proves COUNTA, Myschool keys it, and jobzilla.ng corroborates COUNTA; 9japastquestions/poscholars key COUNT), Q21 C (the =COUNTIF(E2:E5,\"<500,000\") option; the formula is unanimous in substance across all sources, but the LETTER differs because the option orders differ - qandahelp places it at C, the other sources at D - see report), Q23 A (one-to-many: the PRODUCTS table carries a USER_LOGIN field), Q27 B (recover the system disk from an image file), Q33 B (downloading before scanning; poscholars alone keys C), Q40 D (huge resources is a drawback, not an advantage). 9japastquestions carries one reworded/foreign question at Q37 (a different random-access stem) that is NOT in this paper - the Myschool/poscholars/qandahelp stem (speed of access, relatively fast) was adopted. No foreign set at Q6-Q8 in 2023 (unlike 2024). Figures verified by viewing the scans/redraws: Q12 Figure 1 radio mast, Q15/Q16 Figure 2 email interface (Inbox II, New I), Q18 alignment diagrams (C justified), Q20/Q21 Figure 3 Excel sheet (four individuals; net salaries 820000, 720000, 305000, 410000), Q22/Q23 Figure 4 ER diagram (5 entities; PRODUCTS carries USER_LOGIN), Q24 Figure 5 PowerPoint ribbon (II = Animations tab), Q35/Q36 Table 1 (House Yellow twice, Age 15 twice). Adopted into the WAEC bank 2026-12-11 after verification.",
+ "optionsObserved": 4,
+ "paper": "WAEC Data Processing 2023 Objective",
+ "purpose": "bank",
+ "qualityFlags": {
+  "diagramsNotDownloaded": [],
+  "diagramsSaved": [
+   "waec-2023-dpr-obj-12.jpg",
+   "waec-2023-dpr-obj-15.jpg",
+   "waec-2023-dpr-obj-16.jpg",
+   "waec-2023-dpr-obj-18.png",
+   "waec-2023-dpr-obj-20.png",
+   "waec-2023-dpr-obj-21.png",
+   "waec-2023-dpr-obj-22.png",
+   "waec-2023-dpr-obj-23.png",
+   "waec-2023-dpr-obj-24.png",
+   "waec-2023-dpr-obj-35.webp",
+   "waec-2023-dpr-obj-36.webp"
+  ],
+  "duplicates": [],
+  "excludedNonObjective": "Theory questions not collected - objective paper only; Myschool lists 4 theory/practical items (Myschool Q406-Q409) under 'waec 2023' which were excluded.",
+  "fixed": [
+   "waec-dpr-2023-004",
+   "waec-dpr-2023-006",
+   "waec-dpr-2023-014",
+   "waec-dpr-2023-015",
+   "waec-dpr-2023-020",
+   "waec-dpr-2023-021",
+   "waec-dpr-2023-022",
+   "waec-dpr-2023-023",
+   "waec-dpr-2023-026",
+   "waec-dpr-2023-029",
+   "waec-dpr-2023-035",
+   "waec-dpr-2023-036"
+  ],
+  "flagged": [],
+  "notes": [
+   "Q18 is the question Myschool lacks: recovered at position 18 from qandahelp, 9japastquestions and poscholars (all three agree on stem, key C and the alignment-diagram options); it is not in the Myschool cross-check copy at all.",
+   "Q6 stem 'services' (qandahelp) against 'seminar' in Myschool, 9japastquestions and poscholars (shared-lineage typo); 'services' adopted.",
+   "Q21: the correct formula =COUNTIF(E2:E5,\"<500,000\") is unanimous in substance (qandahelp's explanation and 9japastquestions' explanation both state it); the LETTER differs by source because the option orders differ - qandahelp places it at C (with D as the '>500,000' variant), while 9japastquestions, poscholars, Myschool, jobzilla and akaehilem place the correct COUNTIF at D in their orderings (their option texts are truncated/garbled). Adopted order is qandahelp's (cleanest, both COUNTIF variants printed), key C.",
+   "Q20: key is B (=COUNTA(A2:A5)) in the adopted (qandahelp) option order. The identification numbers WASC/LPT/001-004 are text, so =COUNT(A2:A5) returns 0 and only COUNTA returns 4. Decided on Excel fact plus qandahelp's own explanation (which reasons COUNTA and explicitly rejects COUNT), Myschool's key (c, COUNTA in its order) and jobzilla.ng, which keys COUNTA with the same reasoning; 9japastquestions and poscholars key COUNT (bare letters, no reasoning). The adopted option order is qandahelp's (A COUNT, B COUNTA, C COUNTIF, D SUM).",
+   "Unanimity: 29 of 40 keys are unanimous across the stem-carrying sources (allowing for option-order differences); the 11 disputed keys are Q9, Q10, Q15, Q17, Q20, Q21, Q23, Q27, Q33, Q37 and Q40 (see note).",
+   "Extra corroboration found by web search (not primary sources): jobzilla.ng keys Q20 COUNTA (with the same text-IDs reasoning) and Q21 COUNTIF(E2:E5, '<500,000'); akaehilem.com also gives Q21 as COUNTIF(E2:E5, '<500000').",
+   "Q18: qandahelp's redrawn options read B right-aligned / D centred, while the 9japastquestions photo scan appears to show B centred / D right-aligned; the key (C, justified) is the same in both, and the adopted option descriptions follow the adopted (qandahelp) figure.",
+   "Q37: 9japastquestions alone carries a reworded stem ('Random access file organization, when compared to other file organization methods, is' with different options); the Myschool/poscholars/qandahelp stem ('The speed of access to files in a random access file compared to other file organization methods is', relatively fast) was adopted and the 9japastquestions variant was not merged.",
+   "Q40: key changed to D (huge resources) against 9japastquestions/poscholars B (high availability) - high availability IS an advantage of parallel databases, so B cannot be the 'except' answer; qandahelp's explanation agrees.",
+   "Q15: key is B (II); Myschool, qandahelp and 9japastquestions all mark II - Figure 2 labels the Inbox II and the New button I; received messages live in the Inbox. Poscholars alone keys I.",
+   "Q23: key kept A (one-to-many) against 9japastquestions/poscholars C (many-to-many) - the PRODUCTS table in Figure 4 carries a USER_LOGIN field, so each product belongs to one user.",
+   "Q9/Q10: kept as a deliberate pair - Q9 drawing inference = interpretation (C), Q10 detailed evaluation = analysis (A); 9japastquestions/poscholars swap them (analysis/collection).",
+   "Figures: Q12/Q15/Q16 use the Myschool photo scans; Q18/Q20/Q21/Q22/Q23/Q24 use qandahelp's high-resolution redraws (faint qandahelp.com watermark, otherwise faithful and verified against the scans); Q35/Q36 use the 9japastquestions scan (qandahelp's Table 1 redraw is clipped at the bottom row). Paired questions share one figure file each (identical bytes under two names, as in 2024).",
+   "No second sitting detected: qandahelp, 9japastquestions and poscholars carry the same 40-question paper stem-for-stem (except 9japastquestions Q37, above); no GCE/second-set merge.",
+   "2024 foreign-set trap does not apply to 2023: 9japastquestions Q6-Q8 match the other sources (e-government, CAT, trackball)."
+  ],
+  "solutionsRewritten": [
+   "waec-dpr-2023-001",
+   "waec-dpr-2023-002",
+   "waec-dpr-2023-003",
+   "waec-dpr-2023-004",
+   "waec-dpr-2023-005",
+   "waec-dpr-2023-006",
+   "waec-dpr-2023-007",
+   "waec-dpr-2023-008",
+   "waec-dpr-2023-009",
+   "waec-dpr-2023-010",
+   "waec-dpr-2023-011",
+   "waec-dpr-2023-012",
+   "waec-dpr-2023-013",
+   "waec-dpr-2023-014",
+   "waec-dpr-2023-015",
+   "waec-dpr-2023-016",
+   "waec-dpr-2023-017",
+   "waec-dpr-2023-018",
+   "waec-dpr-2023-019",
+   "waec-dpr-2023-020",
+   "waec-dpr-2023-021",
+   "waec-dpr-2023-022",
+   "waec-dpr-2023-023",
+   "waec-dpr-2023-024",
+   "waec-dpr-2023-025",
+   "waec-dpr-2023-026",
+   "waec-dpr-2023-027",
+   "waec-dpr-2023-028",
+   "waec-dpr-2023-029",
+   "waec-dpr-2023-030",
+   "waec-dpr-2023-031",
+   "waec-dpr-2023-032",
+   "waec-dpr-2023-033",
+   "waec-dpr-2023-034",
+   "waec-dpr-2023-035",
+   "waec-dpr-2023-036",
+   "waec-dpr-2023-037",
+   "waec-dpr-2023-038",
+   "waec-dpr-2023-039",
+   "waec-dpr-2023-040"
+  ]
+ },
+ "questions": [
+  {
+   "correct": "D",
+   "id": "waec-dpr-2023-001",
+   "number": 1,
+   "options": {
+    "A": "second generation computers.",
+    "B": "third generation computers.",
+    "C": "fourth generation computers.",
+    "D": "fifth generation computers."
+   },
+   "solution": "Fifth-generation computers (from the 2010s onward) are built around artificial intelligence, expert systems and natural language processing.",
+   "stem": "Artificial intelligence is a feature of"
+  },
+  {
+   "correct": "C",
+   "id": "waec-dpr-2023-002",
+   "number": 2,
+   "options": {
+    "A": "Ada Lovelace and Charles Babbage.",
+    "B": "Blaise Pascal.",
+    "C": "Charles Babbage.",
+    "D": "Blaise Pascal and Ada Lovelace."
+   },
+   "solution": "Charles Babbage designed the Difference Engine and the Analytical Engine in the 1800s.",
+   "stem": "The Difference Engine and the Analytical Engine were invented by"
+  },
+  {
+   "correct": "D",
+   "id": "waec-dpr-2023-003",
+   "number": 3,
+   "options": {
+    "A": "Bit",
+    "B": "Byte",
+    "C": "Field",
+    "D": "Record"
+   },
+   "solution": "Data elements grow in size as Bit < Byte < Field < Record < File < Database, so the record is the largest of the options listed.",
+   "stem": "Which of the following data elements ranks highest in size?"
+  },
+  {
+   "correct": "A",
+   "id": "waec-dpr-2023-004",
+   "number": 4,
+   "options": {
+    "A": "data.",
+    "B": "information.",
+    "C": "statistics.",
+    "D": "specimen."
+   },
+   "solution": "A questionnaire is a data-collection instrument: it is administered to collect data.",
+   "stem": "The aim of administering questionnaire is to collect"
+  },
+  {
+   "correct": "A",
+   "id": "waec-dpr-2023-005",
+   "number": 5,
+   "options": {
+    "A": "Analogue computer",
+    "B": "Digital computer",
+    "C": "Mainframe computer",
+    "D": "Microcomputer"
+   },
+   "solution": "An analogue computer represents data as variable, continuous physical quantities; a digital computer uses discrete values.",
+   "stem": "Which of the following computer types represents data as variable and continuous values?"
+  },
+  {
+   "correct": "B",
+   "id": "waec-dpr-2023-006",
+   "number": 6,
+   "options": {
+    "A": "e-library.",
+    "B": "e-government.",
+    "C": "e-commerce.",
+    "D": "e-learning."
+   },
+   "solution": "e-government is the use of digital technology to deliver government information and services to citizens.",
+   "stem": "A digital platform for the delivery of public sector information and services to citizens is called"
+  },
+  {
+   "correct": "C",
+   "id": "waec-dpr-2023-007",
+   "number": 7,
+   "options": {
+    "A": "global positioning system.",
+    "B": "seismic software.",
+    "C": "computerized axial tomography.",
+    "D": "optical character recognition."
+   },
+   "solution": "Computerized axial tomography (a CAT scan) is a medical imaging application of ICT.",
+   "stem": "One application of ICT in medicine is"
+  },
+  {
+   "correct": "D",
+   "id": "waec-dpr-2023-008",
+   "number": 8,
+   "options": {
+    "A": "keyboard.",
+    "B": "monitor.",
+    "C": "plotter.",
+    "D": "trackball."
+   },
+   "solution": "A trackball is a pointing device that rolls to move the cursor on the screen.",
+   "stem": "A pointing device that controls cursor movement on the screen is"
+  },
+  {
+   "correct": "C",
+   "id": "waec-dpr-2023-009",
+   "number": 9,
+   "options": {
+    "A": "analysis.",
+    "B": "collation.",
+    "C": "interpretation.",
+    "D": "organization."
+   },
+   "solution": "Drawing an inference (a conclusion) from a piece of information is interpretation; analysis is the detailed evaluation of data (see question 10).",
+   "stem": "The process of drawing inference from a piece of information is called"
+  },
+  {
+   "correct": "A",
+   "id": "waec-dpr-2023-010",
+   "number": 10,
+   "options": {
+    "A": "analysis.",
+    "B": "collection.",
+    "C": "interpretation.",
+    "D": "organization."
+   },
+   "solution": "The information-processing stage that produces a detailed evaluation of data is analysis.",
+   "stem": "The information processing stage that produces detailed evaluation of data is"
+  },
+  {
+   "correct": "B",
+   "id": "waec-dpr-2023-011",
+   "number": 11,
+   "options": {
+    "A": "baud.",
+    "B": "bandwidth.",
+    "C": "byte.",
+    "D": "broadband."
+   },
+   "solution": "Bandwidth is the volume of data that can be sent from one point to another in a given time period.",
+   "stem": "The volume of data that can be sent from one point to another in a given time period is called"
+  },
+  {
+   "correct": "D",
+   "id": "waec-dpr-2023-012",
+   "number": 12,
+   "options": {
+    "A": "audio transmission",
+    "B": "ethernet connection",
+    "C": "infrared transmission",
+    "D": "radio transmission."
+   },
+   "solution": "Figure 1 shows a radio mast (communication tower), which sends and receives signals through the air using radio waves: radio transmission.",
+   "stem": "The equipment shown in Figure 1 is used for",
+   "image": "/images/waec/data-processing/2023/waec-2023-dpr-obj-12.jpg"
+  },
+  {
+   "correct": "A",
+   "id": "waec-dpr-2023-013",
+   "number": 13,
+   "options": {
+    "A": "LAN",
+    "B": "MAN",
+    "C": "PAN",
+    "D": "WAN"
+   },
+   "solution": "The hostel, the school portal, the school WiFi and the ISP are all inside the school premises, so the network is a Local Area Network (LAN).",
+   "stem": "Use the information below to answer questions 13 and 14. A student in the school hostel was able to upload some personal details on the school portal via the school's WiFi. The ISP and the hostel are both domiciled in the school premises. What type of network is illustrated above?"
+  },
+  {
+   "correct": "A",
+   "id": "waec-dpr-2023-014",
+   "number": 14,
+   "options": {
+    "A": "internet exchange point.",
+    "B": "server farms.",
+    "C": "subscriber end points.",
+    "D": "switch racks."
+   },
+   "solution": "An internet exchange point is the physical infrastructure through which internet traffic is exchanged between ISPs.",
+   "stem": "Use the information below to answer questions 13 and 14. A student in the school hostel was able to upload some personal details on the school portal via the school's WiFi. The ISP and the hostel are both domiciled in the school premises. The physical infrastructure through which internet traffic are exchanged between the ISPs in the school illustrated above and other ISPs is called"
+  },
+  {
+   "correct": "B",
+   "id": "waec-dpr-2023-015",
+   "number": 15,
+   "options": {
+    "A": "I.",
+    "B": "II.",
+    "C": "III.",
+    "D": "IV."
+   },
+   "solution": "In Figure 2, received messages are kept in the Inbox, which is labelled II.",
+   "stem": "Figure 2 is an e-mail application interface. Use it to answer questions 15 and 16. New message received are saved in the part labelled",
+   "image": "/images/waec/data-processing/2023/waec-2023-dpr-obj-15.jpg"
+  },
+  {
+   "correct": "A",
+   "id": "waec-dpr-2023-016",
+   "number": 16,
+   "options": {
+    "A": "I.",
+    "B": "II.",
+    "C": "III.",
+    "D": "IV."
+   },
+   "solution": "In Figure 2, the “New” button, labelled I, is clicked to compose and send an e-mail.",
+   "stem": "Figure 2 is an e-mail application interface. Use it to answer questions 15 and 16. To send an e-mail, the user must click on the part labelled",
+   "image": "/images/waec/data-processing/2023/waec-2023-dpr-obj-16.jpg"
+  },
+  {
+   "correct": "D",
+   "id": "waec-dpr-2023-017",
+   "number": 17,
+   "options": {
+    "A": "application software.",
+    "B": "browsers.",
+    "C": "memory unit.",
+    "D": "operating system."
+   },
+   "solution": "The operating system allocates and de-allocates computing resources (memory, processor time, input/output devices) to programs.",
+   "stem": "The allocation and de-allocation of computing resources in a computer is the function of"
+  },
+  {
+   "correct": "C",
+   "id": "waec-dpr-2023-018",
+   "number": 18,
+   "options": {
+    "A": "Text aligned to the left (lines flush left, ragged right edge)",
+    "B": "Text aligned to the right (lines flush right, ragged left edge)",
+    "C": "Text justified (lines even on both the left and right edges)",
+    "D": "Text centred (lines centred)"
+   },
+   "solution": "Ctrl+J applies Justify alignment in MS Word: both the left and right edges are straight, which is option C.",
+   "stem": "Which of the following alignment styles can be achieved when the command Ctrl + J is executed in MS Word?",
+   "image": "/images/waec/data-processing/2023/waec-2023-dpr-obj-18.png"
+  },
+  {
+   "correct": "A",
+   "id": "waec-dpr-2023-019",
+   "number": 19,
+   "options": {
+    "A": "hanging indent.",
+    "B": "left indent.",
+    "C": "left margin.",
+    "D": "right indent."
+   },
+   "solution": "The hanging indent indents the second and subsequent lines of a paragraph while the first line stays in place.",
+   "stem": "The ruler feature in MS Word that is used to indent the second and subsequent lines of a paragraph is"
+  },
+  {
+   "correct": "B",
+   "id": "waec-dpr-2023-020",
+   "number": 20,
+   "options": {
+    "A": "=COUNT(A2:A5)",
+    "B": "=COUNTA(A2:A5)",
+    "C": "=COUNTIF(A2:A5)",
+    "D": "=SUM(A2:A5)"
+   },
+   "solution": "The identification numbers in column A (WASC/LPT/001, WASC/LPT/002, ...) are text, not numbers, so =COUNT(A2:A5) would return 0; =COUNTA(A2:A5) counts the non-empty cells and returns 4.",
+   "stem": "Figure 3 is a Microsoft Excel Worksheet. Use it to answer questions 20 and 21. What formula will correctly display the total number of individuals involved in the computation as shown in Figure 3?",
+   "image": "/images/waec/data-processing/2023/waec-2023-dpr-obj-20.png"
+  },
+  {
+   "correct": "C",
+   "id": "waec-dpr-2023-021",
+   "number": 21,
+   "options": {
+    "A": "=COUNTA(E2:E5)",
+    "B": "=COUNT(E2:E5)",
+    "C": "=COUNTIF(E2:E5,\"<500,000\")",
+    "D": "=COUNTIF(E2:E5,\">500,000\")"
+   },
+   "solution": "Net salary is column E; two people earn under ₦500,000 (₦305,000 and ₦410,000), so a conditional count is needed: =COUNTIF(E2:E5,\"<500,000\").",
+   "stem": "Figure 3 is a Microsoft Excel Worksheet. Use it to answer questions 20 and 21. What formula will calculate the total number of individuals who earn less than ₦500,000 from the table as shown in Figure 3?",
+   "image": "/images/waec/data-processing/2023/waec-2023-dpr-obj-21.png"
+  },
+  {
+   "correct": "B",
+   "id": "waec-dpr-2023-022",
+   "number": 22,
+   "options": {
+    "A": "3",
+    "B": "5",
+    "C": "25",
+    "D": "30"
+   },
+   "solution": "Figure 4 has five tables (entities): PRODUCTS, USERS, SALE_DETAIL_TMP, SALE_DETAIL and SALE.",
+   "stem": "Figure 4 is an entity relationship diagram in MS Access. Use it to answer questions 22 and 23. How many entities are listed in Figure 4?",
+   "image": "/images/waec/data-processing/2023/waec-2023-dpr-obj-22.png"
+  },
+  {
+   "correct": "A",
+   "id": "waec-dpr-2023-023",
+   "number": 23,
+   "options": {
+    "A": "One-to-many",
+    "B": "One-to-one",
+    "C": "Many-to-many",
+    "D": "Many-to-one"
+   },
+   "solution": "The PRODUCTS table carries a USER_LOGIN field, so each product belongs to one user while one user can have many products: a one-to-many relationship.",
+   "stem": "Figure 4 is an entity relationship diagram in MS Access. Use it to answer questions 22 and 23. What kind of relationship exists between users and products as shown in Figure 4?",
+   "image": "/images/waec/data-processing/2023/waec-2023-dpr-obj-23.png"
+  },
+  {
+   "correct": "B",
+   "id": "waec-dpr-2023-024",
+   "number": 24,
+   "options": {
+    "A": "I",
+    "B": "II",
+    "C": "III",
+    "D": "IV"
+   },
+   "solution": "In Figure 5, label II points at the Animations tab, which applies motion effects to the objects of a slide.",
+   "stem": "Figure 5 is an MS PowerPoint application interface. The part used to apply motion effect to different objects of a slide is labelled",
+   "image": "/images/waec/data-processing/2023/waec-2023-dpr-obj-24.png"
+  },
+  {
+   "correct": "D",
+   "id": "waec-dpr-2023-025",
+   "number": 25,
+   "options": {
+    "A": "graphic designs.",
+    "B": "intranet communication.",
+    "C": "surfing the internet.",
+    "D": "web design."
+   },
+   "solution": "Macromedia Dreamweaver is a web design application.",
+   "stem": "Macromedia Dreamweaver application is used for"
+  },
+  {
+   "correct": "B",
+   "id": "waec-dpr-2023-026",
+   "number": 26,
+   "options": {
+    "A": "ellipse tool.",
+    "B": "marque tool.",
+    "C": "rectangle tool.",
+    "D": "text tool."
+   },
+   "solution": "The ellipse, rectangle and text tools are in the CorelDraw toolbox; the marque tool belongs to image editors like Photoshop, not CorelDraw.",
+   "stem": "The following features are found in the toolbox of CorelDraw application except"
+  },
+  {
+   "correct": "B",
+   "id": "waec-dpr-2023-027",
+   "number": 27,
+   "options": {
+    "A": "backup deleted users file.",
+    "B": "recover the system disk from an image file.",
+    "C": "restore the system to an earlier time.",
+    "D": "update the application packages."
+   },
+   "solution": "After a crash, the startup (recovery) disk boots the computer so the system disk can be recovered from an image file.",
+   "stem": "When performing computer recovery operations after System crash, the startup disk is used to"
+  },
+  {
+   "correct": "D",
+   "id": "waec-dpr-2023-028",
+   "number": 28,
+   "options": {
+    "A": "Change the location of the computer",
+    "B": "Delete some files",
+    "C": "Hit the system unit with a blower",
+    "D": "Perform maintenance procedure"
+   },
+   "solution": "Slowness, freezing and dust call for a maintenance procedure (cleaning, checks, ventilation), not moving the computer or hitting it with a blower.",
+   "stem": "A computer system under use was found to be unusually slow, freezes often and very dusty. What is needed to correct this problem?"
+  },
+  {
+   "correct": "D",
+   "id": "waec-dpr-2023-029",
+   "number": 29,
+   "options": {
+    "A": "exposure of vulnerability in websites.",
+    "B": "respect for intellectual property.",
+    "C": "use of polite words on other users.",
+    "D": "use of other people's computer without due permission."
+   },
+   "solution": "Using someone else’s computer without due permission is unethical; respecting intellectual property and using polite words are ethical practices.",
+   "stem": "Computer ethical practices include the following, except"
+  },
+  {
+   "correct": "D",
+   "id": "waec-dpr-2023-030",
+   "number": 30,
+   "options": {
+    "A": "Magnet",
+    "B": "Screw driver",
+    "C": "Surge protector",
+    "D": "Wrist strap"
+   },
+   "solution": "A wrist strap grounds the technician and protects components against electrostatic discharge.",
+   "stem": "Which of the following devices is needed by a technician for protection against electrostatic discharge?"
+  },
+  {
+   "correct": "C",
+   "id": "waec-dpr-2023-031",
+   "number": 31,
+   "options": {
+    "A": "back ache.",
+    "B": "repetitive strain injury.",
+    "C": "blurred vision.",
+    "D": "stiffness of the wrist."
+   },
+   "solution": "A CRT monitor without an antiglare screen causes glare and flicker, leading to blurred vision.",
+   "stem": "People who use Cathode Ray Tube monitor without antiglare screen are susceptible to"
+  },
+  {
+   "correct": "C",
+   "id": "waec-dpr-2023-032",
+   "number": 32,
+   "options": {
+    "A": "tests and detects vulnerabilities on hardware devices and software.",
+    "B": "handles packet sniffing in a network.",
+    "C": "designs, implements and maintains a database.",
+    "D": "performs data entry in a database."
+   },
+   "solution": "A database administrator designs, implements and maintains a database.",
+   "stem": "Database Administrator is a professional who"
+  },
+  {
+   "correct": "B",
+   "id": "waec-dpr-2023-033",
+   "number": 33,
+   "options": {
+    "A": "regular updating of antivirus.",
+    "B": "downloading e-mail attachment before scanning it.",
+    "C": "avoiding the installation of pirated software.",
+    "D": "avoiding booting the computer with disks in it."
+   },
+   "solution": "Downloading an e-mail attachment before scanning it is not a precaution — it is the risky behaviour; the other three options are genuine precautions.",
+   "stem": "The following precautionary measures are taken against virus infection except"
+  },
+  {
+   "correct": "B",
+   "id": "waec-dpr-2023-034",
+   "number": 34,
+   "options": {
+    "A": "adware.",
+    "B": "antivirus.",
+    "C": "antiglare.",
+    "D": "logic bomb."
+   },
+   "solution": "Antivirus software detects computer malware.",
+   "stem": "Computer malware is detected by"
+  },
+  {
+   "correct": "C",
+   "id": "waec-dpr-2023-035",
+   "number": 35,
+   "options": {
+    "A": "the same datatype.",
+    "B": "only strings and numbers respectively.",
+    "C": "duplicate values.",
+    "D": "different datatypes."
+   },
+   "solution": "House (Yellow twice) and Age (15 twice) both contain duplicate values, so neither column can uniquely identify a record as a primary key.",
+   "stem": "Use Table 1 to answer questions 35 and 36. Columns 2 and 3 in Table 1 cannot be used as primary key because both fields contain",
+   "image": "/images/waec/data-processing/2023/waec-2023-dpr-obj-35.webp"
+  },
+  {
+   "correct": "D",
+   "id": "waec-dpr-2023-036",
+   "number": 36,
+   "options": {
+    "A": "18/001, 18/002, 18/003.",
+    "B": "Yellow, Blue, Yellow.",
+    "C": "14, 15, 15.",
+    "D": "Reg. No, House, Age."
+   },
+   "solution": "Attributes are the column headings (field names): Reg. No, House and Age; the other options are data values held under those attributes.",
+   "stem": "Use Table 1 to answer questions 35 and 36. The attributes in Table 1 are",
+   "image": "/images/waec/data-processing/2023/waec-2023-dpr-obj-36.webp"
+  },
+  {
+   "correct": "A",
+   "id": "waec-dpr-2023-037",
+   "number": 37,
+   "options": {
+    "A": "relatively fast.",
+    "B": "slow.",
+    "C": "the same.",
+    "D": "very slow."
+   },
+   "solution": "Random access goes directly to the required record instead of reading from the start, so access is relatively fast.",
+   "stem": "The speed of access to files in a random access file compared to other file organization methods is"
+  },
+  {
+   "correct": "A",
+   "id": "waec-dpr-2023-038",
+   "number": 38,
+   "options": {
+    "A": "sequential file organization.",
+    "B": "random file organization.",
+    "C": "indexed-sequential file organization.",
+    "D": "hashed file organization."
+   },
+   "solution": "Sequential file organization stores records in the order in which they arrive.",
+   "stem": "A type of file organization that stores data in the order of their arrival is called"
+  },
+  {
+   "correct": "D",
+   "id": "waec-dpr-2023-039",
+   "number": 39,
+   "options": {
+    "A": "availability.",
+    "B": "consistency.",
+    "C": "integrity.",
+    "D": "normalization."
+   },
+   "solution": "Availability, integrity and consistency describe data security; normalization is a database-design technique for reducing duplication.",
+   "stem": "The following terms describe the importance of data security except data"
+  },
+  {
+   "correct": "D",
+   "id": "waec-dpr-2023-040",
+   "number": 40,
+   "options": {
+    "A": "greater flexibility.",
+    "B": "high availability.",
+    "C": "high performance.",
+    "D": "huge resources."
+   },
+   "solution": "Parallel databases offer high performance, high availability and greater flexibility; needing huge resources is a drawback (a requirement), not an advantage.",
+   "stem": "Advantages of parallel database include the following except"
+  }
+ ],
+ "source": "https://qandahelp.com/waec-ssce-internal/data-processing/2023 (questions 1-40, stems + keys + explanations) - collected free with no account, verified and fixed 2026-12-11; cross-checked question by question against https://www.9japastquestions.com/questions/waec/data-processing/2023-objective, https://poscholars.com/2023-WAEC(WASSCE)-pdf-past-questions-and-answers-for-data-processing/ and the Myschool cross-check copy papers/myschool-crosscheck/waec-dap-2023-objective.json",
+ "subject": "Data Processing",
+ "subjectSlug": "data-processing",
+ "totalQuestions": 40,
+ "type": "objective",
+ "year": 2023
+}
