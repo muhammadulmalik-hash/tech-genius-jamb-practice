@@ -116,6 +116,22 @@ type Stage = "ready" | "taking" | "paywall";
  * there). `signal` lets a stale prefetch be aborted when the
  * student moves on before it lands.
  */
+/**
+ * A question fetch the server answered with an error status.
+ * The status is carried on the error so the display fetch can
+ * tell a refusal (a 4xx — never worth retrying) from a server
+ * failure (a 5xx — worth another try on a slow connection).
+ */
+class QuestionFetchError extends Error {
+  readonly status: number;
+
+  constructor(status: number) {
+    super(`Question ${status}`);
+    this.name = "QuestionFetchError";
+    this.status = status;
+  }
+}
+
 async function fetchQuestionStem(
   sessionKey: string,
   index: number,
@@ -131,14 +147,68 @@ async function fetchQuestionStem(
       needsSubscription?: unknown;
     };
     if (data.needsSubscription === true) return null;
-    throw new Error(`Question ${res.status}`);
+    throw new QuestionFetchError(res.status);
   }
-  if (!res.ok) throw new Error(`Question ${res.status}`);
+  if (!res.ok) throw new QuestionFetchError(res.status);
   const data = (await res.json()) as { question?: ClientQuestion };
   if (!data.question || typeof data.question !== "object") {
     throw new Error("Bad question");
   }
   return data.question;
+}
+
+/**
+ * How long the display fetch waits before each automatic
+ * retry: three retries after the first attempt, a second,
+ * then two, then four apart. On a very slow connection a
+ * single dropped request used to land the student on the
+ * "Could not load this question" card at once; riding out a
+ * few seconds of bad network first covers most of those,
+ * and the card — with its manual retry — is still there
+ * when every attempt has failed.
+ */
+const QUESTION_FETCH_RETRY_DELAYS_MS = [1000, 2000, 4000];
+
+/**
+ * Fetch a question for display, retrying transient failures
+ * automatically. Only the display fetch retries: a prefetch
+ * stays silent on failure, and the background view-recording
+ * fetch for a prefetched stem keeps its re-record-on-return
+ * behaviour.
+ *
+ * A 402 is never retried — fetchQuestionStem returns null for
+ * it (the view budget is spent), and null is returned to the
+ * caller at once so the subscribe prompt shows immediately.
+ * Any other 4xx is a refusal, not a connection problem, and
+ * is not retried either. Network failures, 5xx responses and
+ * unreadable payloads are retried after the delays above.
+ *
+ * `isCancelled` is the display effect's own flag: once the
+ * student has moved to another question, no further attempt
+ * is made for this one — a retry already waiting out its
+ * delay is abandoned when the delay ends, and the caller
+ * ignores the failure it then sees, exactly as it ignores a
+ * stale fetch today. A successful attempt returns the stem
+ * and the caller records the view once, as before: retries
+ * change nothing about the view accounting.
+ */
+async function fetchQuestionStemForDisplay(
+  sessionKey: string,
+  index: number,
+  isCancelled: () => boolean,
+): Promise<ClientQuestion | null> {
+  for (let attempt = 0; ; attempt += 1) {
+    try {
+      return await fetchQuestionStem(sessionKey, index, false);
+    } catch (error) {
+      const delay = QUESTION_FETCH_RETRY_DELAYS_MS[attempt];
+      const refusal =
+        error instanceof QuestionFetchError && error.status < 500;
+      if (delay === undefined || refusal || isCancelled()) throw error;
+      await new Promise((resolve) => setTimeout(resolve, delay));
+      if (isCancelled()) throw error;
+    }
+  }
 }
 
 /**
@@ -1018,7 +1088,8 @@ export default function ExamRoom({
   // from the pinned exam on the server. On a legacy resume the
   // questions are already in the restored exam and nothing is
   // fetched. A failed fetch leaves the answers alone — the
-  // student retries from the card below, and moving to another
+  // display fetch retries transient failures automatically
+  // before the retry card below shows, and moving to another
   // question fetches that one instead. A 402 with
   // needsSubscription is NOT a failure: the free view budget is
   // spent, so the room shows the subscribe prompt for this
@@ -1076,11 +1147,15 @@ export default function ExamRoom({
         cancelled = true;
       };
     }
-    // Not loaded: fetch it as before — the question appears
-    // only when its stem arrives, and a failure shows the retry
-    // card.
+    // Not loaded: fetch it for display — the question appears
+    // only when its stem arrives. A transient failure (a
+    // dropped request on a slow connection, a 5xx) is retried
+    // automatically a few times while the loading card stays
+    // up; only when every attempt has failed does the retry
+    // card show. A 402 is never retried: the subscribe prompt
+    // shows at once, as before.
     setLoadError(null);
-    fetchQuestionStem(sessionKey, index, false)
+    fetchQuestionStemForDisplay(sessionKey, index, () => cancelled)
       .then((question) => {
         if (cancelled) return;
         if (question === null) {
