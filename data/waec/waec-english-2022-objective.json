@@ -1,0 +1,1032 @@
+{
+  "paper": "WAEC English Language 2022 Objective",
+  "subject": "English Language",
+  "subjectSlug": "english",
+  "year": 2022,
+  "type": "objective",
+  "diet": "single-paper-per-year (one paper per year; May/June and GCE not split) — adopted set is the May/June 2022 paper",
+  "source": "WikiQuestions '2022 English Language WAEC SSCE (School Candidates) May/June' Paper 1 (beta.wikiquestions.org/waec-ssce/english-language/2022/) for stems/option order/cloze passage; qandahelp.com/waec-ssce-internal/english-language/2022 (80 questions, same set/order) and Myschool cross-check copy papers/myschool-crosscheck/waec-eng-2022-objective.json (79 questions — Q60 missing) for keys; 9japastquestions.com/questions/waec/english-language/2022-objective and DanTops Academy as further cross-checks (see note)",
+  "collected": "2026-12-11",
+  "collectedBy": "free sources other than StudentFirst (user-authorised 2026-12-11): WikiQuestions + qandahelp + Myschool cross-check copy + 9japastquestions + DanTops",
+  "totalQuestions": 80,
+  "collectedSoFar": 80,
+  "optionsObserved": 4,
+  "purpose": "bank",
+  "note": "Paper 1 only, 80 objective questions (antonyms 1-10, lexis 11-20, interpretation 21-30, synonyms 31-40, structure 41-70, cloze 71-80); Oral English excluded. Real English Paper 1 options are A-D, so optionsObserved is 4 with no missing fifth option. Underlined target words are shown in brackets. The complete cloze passage (medical register passage, WikiQuestions/qandahelp) is attached to each of Q71-80 so shuffled serving works. Set identity: WikiQuestions labels this May/June 2022 and qandahelp/Myschool carry the same 80 stems in the same order (Myschool missing Q60 only). 9japastquestions' 2022 page claims 120 questions: it is a truncated/mangled Paper 1 (Q41-Q46 missing, several garbled option sets, Q56 correct option dropped) followed by Oral English items from its Q64 — used only as a cross-check, never as primary, and its oral items are excluded. DanTops numbers the same paper with an offset in places (its Q71 is gap 72) and shares lineage with the Myschool key on Q17. Fixes (evidence-proved, see question notes): Q16 chronicles->memoirs, Q17 retaliate->recoil. Four questions flagged and excluded: Q6 (strict/conservative), Q20 (strong/tough/firm, sources split), Q33 (disheartening/dismaying/annoying), Q54 (best/best as/well as). No figures in this paper.",
+  "questions": [
+    {
+      "id": "waec-eng-2022-001",
+      "number": 1,
+      "stem": "Choose the option that is most nearly opposite in meaning to the underlined word (shown in brackets) and that will correctly fill the gap in the sentence: Obi's family is known for their (audacity), so one is surprised at his ______.",
+      "options": {
+        "A": "cowardice",
+        "B": "irritability",
+        "C": "moodiness",
+        "D": "insolence"
+      },
+      "correct": "A",
+      "note": "Myschool spells option B 'irritabilty'; corrected spelling adopted."
+    },
+    {
+      "id": "waec-eng-2022-002",
+      "number": 2,
+      "stem": "Choose the option that is most nearly opposite in meaning to the underlined word (shown in brackets) and that will correctly fill the gap in the sentence: Bayo is (careless) in his ways while Tayo is ______.",
+      "options": {
+        "A": "lovable",
+        "B": "meticulous",
+        "C": "difficult",
+        "D": "reserved"
+      },
+      "correct": "B"
+    },
+    {
+      "id": "waec-eng-2022-003",
+      "number": 3,
+      "stem": "Choose the option that is most nearly opposite in meaning to the underlined word (shown in brackets) and that will correctly fill the gap in the sentence: In this country, the law against armed robbery is (stringent) whereas that against smoking in public places is ______.",
+      "options": {
+        "A": "accurate",
+        "B": "complex",
+        "C": "lax",
+        "D": "easy"
+      },
+      "correct": "C"
+    },
+    {
+      "id": "waec-eng-2022-004",
+      "number": 4,
+      "stem": "Choose the option that is most nearly opposite in meaning to the underlined word (shown in brackets) and that will correctly fill the gap in the sentence: The purpose of education is to (facilitate) progress, not to ______ it.",
+      "options": {
+        "A": "prevent",
+        "B": "impede",
+        "C": "stampede",
+        "D": "restrain"
+      },
+      "correct": "B",
+      "note": "qandahelp garbles the stem word order; WikiQuestions/Myschool wording adopted. 'Impede' is the direct opposite of facilitate."
+    },
+    {
+      "id": "waec-eng-2022-005",
+      "number": 5,
+      "stem": "Choose the option that is most nearly opposite in meaning to the underlined word (shown in brackets) and that will correctly fill the gap in the sentence: These days, many people concentrate on (temporal) things to the detriment of the ______.",
+      "options": {
+        "A": "tangible",
+        "B": "durable",
+        "C": "unchanging",
+        "D": "spiritual"
+      },
+      "correct": "D"
+    },
+    {
+      "id": "waec-eng-2022-006",
+      "number": 6,
+      "stem": "Choose the option that is most nearly opposite in meaning to the underlined word (shown in brackets) and that will correctly fill the gap in the sentence: While your parents are ______, mine are (liberal) in their views.",
+      "options": {
+        "A": "strict",
+        "B": "intimidating",
+        "C": "conservative",
+        "D": "discerning"
+      },
+      "correct": "C",
+      "flag": "AMBIGUOUS/DISPUTED: Myschool marks C 'conservative' (the direct antonym of liberal in views); 9japastquestions marks A 'strict', which also fits the sentence perfectly. Two options are defensible, so the question is excluded from the served set."
+    },
+    {
+      "id": "waec-eng-2022-007",
+      "number": 7,
+      "stem": "Choose the option that is most nearly opposite in meaning to the underlined word (shown in brackets) and that will correctly fill the gap in the sentence: The judge expected (direct) answers, but the accused was ______.",
+      "options": {
+        "A": "illusive",
+        "B": "secretive",
+        "C": "delusive",
+        "D": "evasive"
+      },
+      "correct": "D",
+      "note": "9japastquestions option C reads 'elusive'; WikiQuestions/Myschool/qandahelp 'delusive' adopted."
+    },
+    {
+      "id": "waec-eng-2022-008",
+      "number": 8,
+      "stem": "Choose the option that is most nearly opposite in meaning to the underlined word (shown in brackets) and that will correctly fill the gap in the sentence: Kofi is (generous), whereas his wife is ______.",
+      "options": {
+        "A": "sparing",
+        "B": "stingy",
+        "C": "unkind",
+        "D": "harsh"
+      },
+      "correct": "B"
+    },
+    {
+      "id": "waec-eng-2022-009",
+      "number": 9,
+      "stem": "Choose the option that is most nearly opposite in meaning to the underlined word (shown in brackets) and that will correctly fill the gap in the sentence: His manners are (uncouth), while his wife's are ______.",
+      "options": {
+        "A": "clever",
+        "B": "classic",
+        "C": "refined",
+        "D": "purified"
+      },
+      "correct": "C",
+      "note": "9japastquestions option A reads 'a clever'; WikiQuestions/Myschool 'clever' adopted."
+    },
+    {
+      "id": "waec-eng-2022-010",
+      "number": 10,
+      "stem": "Choose the option that is most nearly opposite in meaning to the underlined word (shown in brackets) and that will correctly fill the gap in the sentence: The (peak) of Mount Everest is about six miles from its ______.",
+      "options": {
+        "A": "base",
+        "B": "depth",
+        "C": "source",
+        "D": "root"
+      },
+      "correct": "A"
+    },
+    {
+      "id": "waec-eng-2022-011",
+      "number": 11,
+      "stem": "Choose the word that best completes the sentence: The recent floods in some countries have ______ many lives.",
+      "options": {
+        "A": "claimed",
+        "B": "drowned",
+        "C": "buried",
+        "D": "injured"
+      },
+      "correct": "A"
+    },
+    {
+      "id": "waec-eng-2022-012",
+      "number": 12,
+      "stem": "Choose the word that best completes the sentence: He does not smoke so the gift of an ashtray will not be quite ______.",
+      "options": {
+        "A": "admirable",
+        "B": "applicable",
+        "C": "appropriate",
+        "D": "attractive"
+      },
+      "correct": "C"
+    },
+    {
+      "id": "waec-eng-2022-013",
+      "number": 13,
+      "stem": "Choose the word that best completes the sentence: The reviewer did an excellent job at the book ______.",
+      "options": {
+        "A": "launch",
+        "B": "premiere",
+        "C": "session",
+        "D": "briefing"
+      },
+      "correct": "A"
+    },
+    {
+      "id": "waec-eng-2022-014",
+      "number": 14,
+      "stem": "Choose the word that best completes the sentence: The governor filed an ______ against the ruling of the tribunal.",
+      "options": {
+        "A": "injunction",
+        "B": "objection",
+        "C": "application",
+        "D": "appeal"
+      },
+      "correct": "D"
+    },
+    {
+      "id": "waec-eng-2022-015",
+      "number": 15,
+      "stem": "Choose the word that best completes the sentence: At the terminus, all passengers on the train will have to ______.",
+      "options": {
+        "A": "alight",
+        "B": "disembark",
+        "C": "descend",
+        "D": "dismount"
+      },
+      "correct": "A",
+      "note": "9japastquestions marks B 'disembark'; Myschool marks A 'alight', the correct register for leaving a train (disembark is for ships/aircraft). A kept."
+    },
+    {
+      "id": "waec-eng-2022-016",
+      "number": 16,
+      "stem": "Choose the word that best completes the sentence: Reading the ______ of the famous king, one would see that he had many things to hide.",
+      "options": {
+        "A": "memoirs",
+        "B": "chronicles",
+        "C": "life",
+        "D": "monument"
+      },
+      "correct": "A",
+      "note": "FIXED 2026-12-11: Myschool marks B 'chronicles'; qandahelp and 9japastquestions mark A 'memoirs' — a king's own written record revealing what he had to hide. Correct recorded as A memoirs."
+    },
+    {
+      "id": "waec-eng-2022-017",
+      "number": 17,
+      "stem": "Choose the word that best completes the sentence: The smaller boys had always drawn back in fear when the bully raised a fist, but this time they did not ______.",
+      "options": {
+        "A": "advance",
+        "B": "agree",
+        "C": "retaliate",
+        "D": "recoil"
+      },
+      "correct": "D",
+      "note": "FIXED 2026-12-11: Myschool (and DanTops' recorded key) mark C 'retaliate', but DanTops' own explanation, qandahelp, 9japastquestions and poscholars all give D 'recoil' — 'drawn back in fear' defines recoil, and 'but this time they did not' negates it. Correct recorded as D recoil."
+    },
+    {
+      "id": "waec-eng-2022-018",
+      "number": 18,
+      "stem": "Choose the word that best completes the sentence: The old man prayed for the ______ of his sins before he died.",
+      "options": {
+        "A": "omission",
+        "B": "commission",
+        "C": "permission",
+        "D": "remission"
+      },
+      "correct": "D",
+      "note": "qandahelp option order A omission/B commission/C permission; 9japastquestions garbles the set. Answer 'remission' agreed."
+    },
+    {
+      "id": "waec-eng-2022-019",
+      "number": 19,
+      "stem": "Choose the word that best completes the sentence: Inflation has caused the cost of goods to ______.",
+      "options": {
+        "A": "escalate",
+        "B": "ascend",
+        "C": "intensify",
+        "D": "progress"
+      },
+      "correct": "A",
+      "note": "9japastquestions garbles options B/C ('tensify'); WikiQuestions/Myschool set adopted."
+    },
+    {
+      "id": "waec-eng-2022-020",
+      "number": 20,
+      "stem": "Choose the word that best completes the sentence: The economy of the country has remained ______ despite the crisis.",
+      "options": {
+        "A": "strong",
+        "B": "realistic",
+        "C": "tough",
+        "D": "firm"
+      },
+      "correct": "A",
+      "flag": "AMBIGUOUS: Myschool, DanTops and poscholars mark A 'strong'; 9japastquestions marks B 'realistic'. 'Strong', 'tough' and 'firm' all collocate with an economy remaining so despite a crisis, so no single option is uniquely correct; excluded from the served set."
+    },
+    {
+      "id": "waec-eng-2022-021",
+      "number": 21,
+      "stem": "Choose the interpretation that is most appropriate for the sentence: The principal raised eyebrows at the student's explanation. This means that the principal",
+      "options": {
+        "A": "was unhappy about the explanation.",
+        "B": "rejected the explanation.",
+        "C": "considered the explanation.",
+        "D": "was surprised by the explanation."
+      },
+      "correct": "D"
+    },
+    {
+      "id": "waec-eng-2022-022",
+      "number": 22,
+      "stem": "Choose the interpretation that is most appropriate for the sentence: Mary made a clean breast of everything. This means that Mary",
+      "options": {
+        "A": "won everyone over.",
+        "B": "told the whole truth.",
+        "C": "did everything efficiently.",
+        "D": "changed the way things were done."
+      },
+      "correct": "B"
+    },
+    {
+      "id": "waec-eng-2022-023",
+      "number": 23,
+      "stem": "Choose the interpretation that is most appropriate for the sentence: Had it not rained, I would have visited you. This means that",
+      "options": {
+        "A": "I visited you even though it rained.",
+        "B": "it did not rain so I visited you.",
+        "C": "it rained so I did not visit you.",
+        "D": "because it did not rain, I visited you."
+      },
+      "correct": "C",
+      "note": "9japastquestions option set/order differs; WikiQuestions/Myschool/qandahelp set adopted, answer word agreed."
+    },
+    {
+      "id": "waec-eng-2022-024",
+      "number": 24,
+      "stem": "Choose the interpretation that is most appropriate for the sentence: I hadn't finished talking to Halima, when she snapped my head off. This means that she",
+      "options": {
+        "A": "gave me a sharp slap.",
+        "B": "rudely interrupted me.",
+        "C": "hissed at me.",
+        "D": "ordered me to stop talking."
+      },
+      "correct": "B"
+    },
+    {
+      "id": "waec-eng-2022-025",
+      "number": 25,
+      "stem": "Choose the interpretation that is most appropriate for the sentence: Franca's behaviour towards Edward leaves much to be desired. This means that Franca's behaviour was",
+      "options": {
+        "A": "unsatisfactory.",
+        "B": "appreciated.",
+        "C": "commendable.",
+        "D": "unexpected."
+      },
+      "correct": "A"
+    },
+    {
+      "id": "waec-eng-2022-026",
+      "number": 26,
+      "stem": "Choose the interpretation that is most appropriate for the sentence: The teacher truly had his heart in the right place. This means that he was",
+      "options": {
+        "A": "kind and considerate.",
+        "B": "sharp and thorough.",
+        "C": "simple and modest.",
+        "D": "focused and direct."
+      },
+      "correct": "A"
+    },
+    {
+      "id": "waec-eng-2022-027",
+      "number": 27,
+      "stem": "Choose the interpretation that is most appropriate for the sentence: Only teachers could afford a car. This means that",
+      "options": {
+        "A": "teachers could afford a car and nothing else.",
+        "B": "teachers and nobody else could afford a car.",
+        "C": "teachers and others could afford a car.",
+        "D": "few teachers could afford a car."
+      },
+      "correct": "B"
+    },
+    {
+      "id": "waec-eng-2022-028",
+      "number": 28,
+      "stem": "Choose the interpretation that is most appropriate for the sentence: The night watchman was given the marching orders because of his negligence. This means that he was",
+      "options": {
+        "A": "promoted.",
+        "B": "dismissed.",
+        "C": "counselled.",
+        "D": "suspended."
+      },
+      "correct": "B",
+      "note": "9japastquestions option order differs (A dismissed); WikiQuestions/Myschool/qandahelp order adopted."
+    },
+    {
+      "id": "waec-eng-2022-029",
+      "number": 29,
+      "stem": "Choose the interpretation that is most appropriate for the sentence: My friend is as dull as ditchwater. This means that my friend is",
+      "options": {
+        "A": "dark in complexion.",
+        "B": "extremely boring.",
+        "C": "not intelligent.",
+        "D": "not a troublemaker."
+      },
+      "correct": "B"
+    },
+    {
+      "id": "waec-eng-2022-030",
+      "number": 30,
+      "stem": "Choose the interpretation that is most appropriate for the sentence: The director sees Tim as the joker in the pack. This means that the director considers Tim to be",
+      "options": {
+        "A": "unpredictable.",
+        "B": "humorous.",
+        "C": "nonchalant.",
+        "D": "unimportant."
+      },
+      "correct": "A",
+      "note": "9japastquestions option D reads 'undependable'; WikiQuestions/Myschool 'unimportant' adopted. Answer agreed."
+    },
+    {
+      "id": "waec-eng-2022-031",
+      "number": 31,
+      "stem": "Choose the word or group of words that is nearest in meaning to the underlined word (shown in brackets) as it is used in the sentence: The president of the student union said it was (strategic) to boycott classes to press home their demands.",
+      "options": {
+        "A": "acceptable",
+        "B": "ethical",
+        "C": "practical",
+        "D": "tactical"
+      },
+      "correct": "D"
+    },
+    {
+      "id": "waec-eng-2022-032",
+      "number": 32,
+      "stem": "Choose the word or group of words that is nearest in meaning to the underlined word (shown in brackets) as it is used in the sentence: The (proscription) of the political parties was one of the steps taken by the military.",
+      "options": {
+        "A": "launching",
+        "B": "expulsion",
+        "C": "banning",
+        "D": "removal"
+      },
+      "correct": "C"
+    },
+    {
+      "id": "waec-eng-2022-033",
+      "number": 33,
+      "stem": "Choose the word or group of words that is nearest in meaning to the underlined word (shown in brackets) as it is used in the sentence: Farmers sometimes go through the (frustrating) experience of having to watch their produce rot.",
+      "options": {
+        "A": "disheartening",
+        "B": "dismaying",
+        "C": "annoying",
+        "D": "frightening"
+      },
+      "correct": "C",
+      "flag": "AMBIGUOUS/DISPUTED: Myschool marks C 'annoying'; 9japastquestions (with a different option set) marks 'disheartening'. 'Disheartening', 'dismaying' and 'annoying' are all near-synonyms of frustrating here; excluded from the served set."
+    },
+    {
+      "id": "waec-eng-2022-034",
+      "number": 34,
+      "stem": "Choose the word or group of words that is nearest in meaning to the underlined word (shown in brackets) as it is used in the sentence: The acrobatic displays left the spectators (stunned).",
+      "options": {
+        "A": "amused",
+        "B": "enticed",
+        "C": "astonished",
+        "D": "elated"
+      },
+      "correct": "C",
+      "note": "Myschool option B reads 'anticed', 9japastquestions 'astounded' in a different order; WikiQuestions 'enticed' adopted."
+    },
+    {
+      "id": "waec-eng-2022-035",
+      "number": 35,
+      "stem": "Choose the word or group of words that is nearest in meaning to the underlined word (shown in brackets) as it is used in the sentence: Binetou looked quite (resplendent) in that red dress.",
+      "options": {
+        "A": "expensive",
+        "B": "stunning",
+        "C": "respectable",
+        "D": "conspicuous"
+      },
+      "correct": "B",
+      "note": "WikiQuestions stem typo 'locked' corrected to 'looked' (all other sources)."
+    },
+    {
+      "id": "waec-eng-2022-036",
+      "number": 36,
+      "stem": "Choose the word or group of words that is nearest in meaning to the underlined word (shown in brackets) as it is used in the sentence: It is foolish to depend entirely on (mundane) things.",
+      "options": {
+        "A": "imported",
+        "B": "material",
+        "C": "attractive",
+        "D": "expensive"
+      },
+      "correct": "B"
+    },
+    {
+      "id": "waec-eng-2022-037",
+      "number": 37,
+      "stem": "Choose the word or group of words that is nearest in meaning to the underlined word (shown in brackets) as it is used in the sentence: Only a (pragmatic) approach will solve this problem.",
+      "options": {
+        "A": "constant",
+        "B": "careful",
+        "C": "practical",
+        "D": "drastic"
+      },
+      "correct": "C"
+    },
+    {
+      "id": "waec-eng-2022-038",
+      "number": 38,
+      "stem": "Choose the word or group of words that is nearest in meaning to the underlined word (shown in brackets) as it is used in the sentence: The governor (rebutted) all the allegations against him.",
+      "options": {
+        "A": "rejected",
+        "B": "removed",
+        "C": "revoked",
+        "D": "refuted"
+      },
+      "correct": "D"
+    },
+    {
+      "id": "waec-eng-2022-039",
+      "number": 39,
+      "stem": "Choose the word or group of words that is nearest in meaning to the underlined word (shown in brackets) as it is used in the sentence: He was jailed for failing to obey the court (injunction).",
+      "options": {
+        "A": "law",
+        "B": "order",
+        "C": "fine",
+        "D": "proceedings"
+      },
+      "correct": "B"
+    },
+    {
+      "id": "waec-eng-2022-040",
+      "number": 40,
+      "stem": "Choose the word or group of words that is nearest in meaning to the underlined word (shown in brackets) as it is used in the sentence: The World Bank made funds available to the government for poverty (alleviation).",
+      "options": {
+        "A": "reduction",
+        "B": "removal",
+        "C": "termination",
+        "D": "elimination"
+      },
+      "correct": "A"
+    },
+    {
+      "id": "waec-eng-2022-041",
+      "number": 41,
+      "stem": "Choose the word or group of words that best completes the sentence: The two players protested against the ______.",
+      "options": {
+        "A": "fitness twice-weekly practice",
+        "B": "practice fitness twice-weekly",
+        "C": "twice-weekly practice fitness",
+        "D": "twice-weekly fitness practice"
+      },
+      "correct": "D",
+      "note": "This and Q42-Q46 are absent from 9japastquestions' truncated 2022 listing; WikiQuestions/qandahelp/Myschool agree."
+    },
+    {
+      "id": "waec-eng-2022-042",
+      "number": 42,
+      "stem": "Choose the word or group of words that best completes the sentence: If I ______ what actually happened, I would have punished him.",
+      "options": {
+        "A": "had heard",
+        "B": "have had",
+        "C": "had had",
+        "D": "have heard"
+      },
+      "correct": "A",
+      "note": "Option order follows Myschool/qandahelp; WikiQuestions duplicates 'have heard' at B and D."
+    },
+    {
+      "id": "waec-eng-2022-043",
+      "number": 43,
+      "stem": "Choose the word or group of words that best completes the sentence: She was certainly going to the cinema, ______?",
+      "options": {
+        "A": "isn't she",
+        "B": "isn't it",
+        "C": "wasn't it",
+        "D": "wasn't she"
+      },
+      "correct": "D"
+    },
+    {
+      "id": "waec-eng-2022-044",
+      "number": 44,
+      "stem": "Choose the word or group of words that best completes the sentence: Their ______ house is by the side of the road.",
+      "options": {
+        "A": "father-in-law's",
+        "B": "father's-in-law",
+        "C": "fathers'-in-law",
+        "D": "father-in-laws"
+      },
+      "correct": "A",
+      "note": "WikiQuestions option C 'fathers'-in-law' adopted (Myschool 'fathers-in-law')."
+    },
+    {
+      "id": "waec-eng-2022-045",
+      "number": 45,
+      "stem": "Choose the word or group of words that best completes the sentence: He ______ his ideas very clearly at meetings.",
+      "options": {
+        "A": "puts out",
+        "B": "puts across",
+        "C": "puts away",
+        "D": "puts in"
+      },
+      "correct": "B"
+    },
+    {
+      "id": "waec-eng-2022-046",
+      "number": 46,
+      "stem": "Choose the word or group of words that best completes the sentence: Remember to return it to Ruth; ______ hers.",
+      "options": {
+        "A": "is",
+        "B": "it's",
+        "C": "it",
+        "D": "its"
+      },
+      "correct": "B"
+    },
+    {
+      "id": "waec-eng-2022-047",
+      "number": 47,
+      "stem": "Choose the word or group of words that best completes the sentence: I want to know your religious ______.",
+      "options": {
+        "A": "believe",
+        "B": "believing",
+        "C": "beliefs",
+        "D": "believes"
+      },
+      "correct": "C"
+    },
+    {
+      "id": "waec-eng-2022-048",
+      "number": 48,
+      "stem": "Choose the word or group of words that best completes the sentence: The student did the assignment, but not ______ the way I had expected.",
+      "options": {
+        "A": "just",
+        "B": "quite",
+        "C": "hardly",
+        "D": "as"
+      },
+      "correct": "B",
+      "note": "9japastquestions garbles stem/options; WikiQuestions/Myschool/qandahelp adopted."
+    },
+    {
+      "id": "waec-eng-2022-049",
+      "number": 49,
+      "stem": "Choose the word or group of words that best completes the sentence: Bola invited Joe and ______ to the show.",
+      "options": {
+        "A": "I",
+        "B": "myself",
+        "C": "me",
+        "D": "himself"
+      },
+      "correct": "C",
+      "note": "9japastquestions stem name 'Dola'; WikiQuestions/Myschool/qandahelp 'Bola' adopted."
+    },
+    {
+      "id": "waec-eng-2022-050",
+      "number": 50,
+      "stem": "Choose the word or group of words that best completes the sentence: Highlights ______ the events will be televised today.",
+      "options": {
+        "A": "of",
+        "B": "for",
+        "C": "in",
+        "D": "on"
+      },
+      "correct": "A",
+      "note": "9japastquestions option B is a garbled 'B'; WikiQuestions/Myschool set adopted."
+    },
+    {
+      "id": "waec-eng-2022-051",
+      "number": 51,
+      "stem": "Choose the word or group of words that best completes the sentence: When the fire alarm went off, we all ______ the door.",
+      "options": {
+        "A": "made at",
+        "B": "made to",
+        "C": "made after",
+        "D": "made for"
+      },
+      "correct": "D"
+    },
+    {
+      "id": "waec-eng-2022-052",
+      "number": 52,
+      "stem": "Choose the word or group of words that best completes the sentence: Jane has stopped smoking, ______?",
+      "options": {
+        "A": "hasn't she",
+        "B": "didn't she",
+        "C": "isn't it",
+        "D": "hadn't she"
+      },
+      "correct": "A",
+      "note": "WikiQuestions/qandahelp option C 'isn't it' adopted (Myschool 'isn't she')."
+    },
+    {
+      "id": "waec-eng-2022-053",
+      "number": 53,
+      "stem": "Choose the word or group of words that best completes the sentence: Graduates find it difficult to secure ______ nowadays.",
+      "options": {
+        "A": "an employment",
+        "B": "employment",
+        "C": "employments",
+        "D": "few employments"
+      },
+      "correct": "B"
+    },
+    {
+      "id": "waec-eng-2022-054",
+      "number": 54,
+      "stem": "Choose the word or group of words that best completes the sentence: I'll try to convince him as ______ I can.",
+      "options": {
+        "A": "best",
+        "B": "best as",
+        "C": "the best",
+        "D": "well as"
+      },
+      "correct": "A",
+      "flag": "AMBIGUOUS/DISPUTED: Myschool marks B 'best as' ('as best as I can'); 9japastquestions marks A 'best' ('as best I can'); D 'well as' ('as well as I can') is also standard. No single uniquely correct option; excluded from the served set."
+    },
+    {
+      "id": "waec-eng-2022-055",
+      "number": 55,
+      "stem": "Choose the word or group of words that best completes the sentence: ______ were classmates in the university.",
+      "options": {
+        "A": "His sister and I",
+        "B": "Me and his sister",
+        "C": "I and his sister",
+        "D": "His sister and me"
+      },
+      "correct": "A"
+    },
+    {
+      "id": "waec-eng-2022-056",
+      "number": 56,
+      "stem": "Choose the word or group of words that best completes the sentence: Their shop stocks ______ overwhelming variety of goods.",
+      "options": {
+        "A": "any",
+        "B": "every",
+        "C": "an",
+        "D": "each"
+      },
+      "correct": "C",
+      "note": "9japastquestions drops the correct option 'an' entirely; WikiQuestions/Myschool/qandahelp set adopted."
+    },
+    {
+      "id": "waec-eng-2022-057",
+      "number": 57,
+      "stem": "Choose the word or group of words that best completes the sentence: It's a miracle that the child didn't die after the illness, ______?",
+      "options": {
+        "A": "did she",
+        "B": "isn't it",
+        "C": "didn't she",
+        "D": "wasn't it"
+      },
+      "correct": "B",
+      "note": "9japastquestions marks 'did he' (not in the real option set); Myschool/WikiQuestions mark B 'isn't it'."
+    },
+    {
+      "id": "waec-eng-2022-058",
+      "number": 58,
+      "stem": "Choose the word or group of words that best completes the sentence: It is always good to live ______ one's means.",
+      "options": {
+        "A": "within",
+        "B": "under",
+        "C": "with",
+        "D": "through"
+      },
+      "correct": "A",
+      "note": "9japastquestions garbles this item (no gap, modal options); WikiQuestions/Myschool/qandahelp adopted."
+    },
+    {
+      "id": "waec-eng-2022-059",
+      "number": 59,
+      "stem": "Choose the word or group of words that best completes the sentence: How I wish she ______ the books before Tunde arrived.",
+      "options": {
+        "A": "sees",
+        "B": "had seen",
+        "C": "has seen",
+        "D": "saw"
+      },
+      "correct": "B"
+    },
+    {
+      "id": "waec-eng-2022-060",
+      "number": 60,
+      "stem": "Choose the word or group of words that best completes the sentence: He is certainly the ______ man in this party.",
+      "options": {
+        "A": "most offended",
+        "B": "more offended",
+        "C": "very offended",
+        "D": "much offended"
+      },
+      "correct": "A",
+      "note": "Absent from the Myschool cross-check copy (its 79 questions skip this item, which is why its numbering shifts after Q59); taken from WikiQuestions/qandahelp, qandahelp marking A 'most offended' (superlative after 'the'). 9japastquestions marks 'very offended' from a truncated 3-option set."
+    },
+    {
+      "id": "waec-eng-2022-061",
+      "number": 61,
+      "stem": "Choose the word or group of words that best completes the sentence: To ______ did you speak?",
+      "options": {
+        "A": "whose",
+        "B": "whom",
+        "C": "who",
+        "D": "which"
+      },
+      "correct": "B"
+    },
+    {
+      "id": "waec-eng-2022-062",
+      "number": 62,
+      "stem": "Choose the word or group of words that best completes the sentence: ______ all probability, the strike will be called off today.",
+      "options": {
+        "A": "Through",
+        "B": "In",
+        "C": "By",
+        "D": "At"
+      },
+      "correct": "B"
+    },
+    {
+      "id": "waec-eng-2022-063",
+      "number": 63,
+      "stem": "Choose the word or group of words that best completes the sentence: Amao ______ his master in every way.",
+      "options": {
+        "A": "takes after",
+        "B": "takes over",
+        "C": "takes up",
+        "D": "takes on"
+      },
+      "correct": "A",
+      "note": "WikiQuestions/9japastquestions option D 'takes on' adopted (Myschool 'takes in')."
+    },
+    {
+      "id": "waec-eng-2022-064",
+      "number": 64,
+      "stem": "Choose the word or group of words that best completes the sentence: He ran ______ that the defenders couldn't catch up with him.",
+      "options": {
+        "A": "very fast",
+        "B": "much faster",
+        "C": "so faster",
+        "D": "so fast"
+      },
+      "correct": "D",
+      "note": "9japastquestions duplicates 'so fast' at C and D; WikiQuestions/Myschool set adopted."
+    },
+    {
+      "id": "waec-eng-2022-065",
+      "number": 65,
+      "stem": "Choose the word or group of words that best completes the sentence: I told them I would come back as soon as I ______.",
+      "options": {
+        "A": "should",
+        "B": "can",
+        "C": "could",
+        "D": "will"
+      },
+      "correct": "C"
+    },
+    {
+      "id": "waec-eng-2022-066",
+      "number": 66,
+      "stem": "Choose the word or group of words that best completes the sentence: Isn't it high time we ______?",
+      "options": {
+        "A": "started eating",
+        "B": "start eating",
+        "C": "had started eating",
+        "D": "start to eat"
+      },
+      "correct": "A"
+    },
+    {
+      "id": "waec-eng-2022-067",
+      "number": 67,
+      "stem": "Choose the word or group of words that best completes the sentence: The reason he gave, ______, was most unconvincing.",
+      "options": {
+        "A": "which he had no money",
+        "B": "since he had no money",
+        "C": "that he had no money",
+        "D": "for he had no money"
+      },
+      "correct": "C"
+    },
+    {
+      "id": "waec-eng-2022-068",
+      "number": 68,
+      "stem": "Choose the word or group of words that best completes the sentence: Sometimes minor incidents in our lives stand out because we cherish ______.",
+      "options": {
+        "A": "it",
+        "B": "many",
+        "C": "none",
+        "D": "them"
+      },
+      "correct": "D",
+      "note": "qandahelp option C reads 'is none'; WikiQuestions/Myschool 'none' adopted."
+    },
+    {
+      "id": "waec-eng-2022-069",
+      "number": 69,
+      "stem": "Choose the word or group of words that best completes the sentence: An act of cleanliness is to dispose ______ useless items.",
+      "options": {
+        "A": "away",
+        "B": "of",
+        "C": "with",
+        "D": "off"
+      },
+      "correct": "B"
+    },
+    {
+      "id": "waec-eng-2022-070",
+      "number": 70,
+      "stem": "Choose the word or group of words that best completes the sentence: Two of his ______ left for Europe.",
+      "options": {
+        "A": "friends",
+        "B": "friend's",
+        "C": "friends'",
+        "D": "friend"
+      },
+      "correct": "A"
+    },
+    {
+      "id": "waec-eng-2022-071",
+      "number": 71,
+      "stem": "In the following passage, the numbered gaps indicate missing words. Four options are given in columns lettered A to D. Choose the word that is the most suitable to fill each numbered gap in the passage.\n\nWithin the last quarter of the twentieth century, medical experts have been laying emphasis on .....71..... rather than .....72..... measures. Through primary health care programmes, people have been taught about these. When an individual .....73..... a disease, he has to see a doctor for .....74...... At times, the doctor finds it difficult to .....75..... the disease during the initial examination of the patient because many diseases have similar .....76...... When this happens, the patient is either asked to go to the .....77..... for one test or the other or he would have .....78..... taken to help the doctor find out what is happening internally. It is after all these, and sometimes more, that the doctor can .....79..... some drugs for the individual and perhaps give him some .....80...... To save yourself and everyone else from this headache, it is advisable to pay heed to public health programmes.\n\nGap 71: choose the most suitable word.",
+      "options": {
+        "A": "effective",
+        "B": "protective",
+        "C": "defensive",
+        "D": "preventive"
+      },
+      "correct": "D"
+    },
+    {
+      "id": "waec-eng-2022-072",
+      "number": 72,
+      "stem": "In the following passage, the numbered gaps indicate missing words. Four options are given in columns lettered A to D. Choose the word that is the most suitable to fill each numbered gap in the passage.\n\nWithin the last quarter of the twentieth century, medical experts have been laying emphasis on .....71..... rather than .....72..... measures. Through primary health care programmes, people have been taught about these. When an individual .....73..... a disease, he has to see a doctor for .....74...... At times, the doctor finds it difficult to .....75..... the disease during the initial examination of the patient because many diseases have similar .....76...... When this happens, the patient is either asked to go to the .....77..... for one test or the other or he would have .....78..... taken to help the doctor find out what is happening internally. It is after all these, and sometimes more, that the doctor can .....79..... some drugs for the individual and perhaps give him some .....80...... To save yourself and everyone else from this headache, it is advisable to pay heed to public health programmes.\n\nGap 72: choose the most suitable word.",
+      "options": {
+        "A": "curative",
+        "B": "healing",
+        "C": "corrective",
+        "D": "anaesthetic"
+      },
+      "correct": "A"
+    },
+    {
+      "id": "waec-eng-2022-073",
+      "number": 73,
+      "stem": "In the following passage, the numbered gaps indicate missing words. Four options are given in columns lettered A to D. Choose the word that is the most suitable to fill each numbered gap in the passage.\n\nWithin the last quarter of the twentieth century, medical experts have been laying emphasis on .....71..... rather than .....72..... measures. Through primary health care programmes, people have been taught about these. When an individual .....73..... a disease, he has to see a doctor for .....74...... At times, the doctor finds it difficult to .....75..... the disease during the initial examination of the patient because many diseases have similar .....76...... When this happens, the patient is either asked to go to the .....77..... for one test or the other or he would have .....78..... taken to help the doctor find out what is happening internally. It is after all these, and sometimes more, that the doctor can .....79..... some drugs for the individual and perhaps give him some .....80...... To save yourself and everyone else from this headache, it is advisable to pay heed to public health programmes.\n\nGap 73: choose the most suitable word.",
+      "options": {
+        "A": "acquires",
+        "B": "contracts",
+        "C": "contacts",
+        "D": "develops"
+      },
+      "correct": "B"
+    },
+    {
+      "id": "waec-eng-2022-074",
+      "number": 74,
+      "stem": "In the following passage, the numbered gaps indicate missing words. Four options are given in columns lettered A to D. Choose the word that is the most suitable to fill each numbered gap in the passage.\n\nWithin the last quarter of the twentieth century, medical experts have been laying emphasis on .....71..... rather than .....72..... measures. Through primary health care programmes, people have been taught about these. When an individual .....73..... a disease, he has to see a doctor for .....74...... At times, the doctor finds it difficult to .....75..... the disease during the initial examination of the patient because many diseases have similar .....76...... When this happens, the patient is either asked to go to the .....77..... for one test or the other or he would have .....78..... taken to help the doctor find out what is happening internally. It is after all these, and sometimes more, that the doctor can .....79..... some drugs for the individual and perhaps give him some .....80...... To save yourself and everyone else from this headache, it is advisable to pay heed to public health programmes.\n\nGap 74: choose the most suitable word.",
+      "options": {
+        "A": "consultation",
+        "B": "interaction",
+        "C": "discussion",
+        "D": "instruction"
+      },
+      "correct": "A"
+    },
+    {
+      "id": "waec-eng-2022-075",
+      "number": 75,
+      "stem": "In the following passage, the numbered gaps indicate missing words. Four options are given in columns lettered A to D. Choose the word that is the most suitable to fill each numbered gap in the passage.\n\nWithin the last quarter of the twentieth century, medical experts have been laying emphasis on .....71..... rather than .....72..... measures. Through primary health care programmes, people have been taught about these. When an individual .....73..... a disease, he has to see a doctor for .....74...... At times, the doctor finds it difficult to .....75..... the disease during the initial examination of the patient because many diseases have similar .....76...... When this happens, the patient is either asked to go to the .....77..... for one test or the other or he would have .....78..... taken to help the doctor find out what is happening internally. It is after all these, and sometimes more, that the doctor can .....79..... some drugs for the individual and perhaps give him some .....80...... To save yourself and everyone else from this headache, it is advisable to pay heed to public health programmes.\n\nGap 75: choose the most suitable word.",
+      "options": {
+        "A": "explain",
+        "B": "discover",
+        "C": "diagnose",
+        "D": "detect"
+      },
+      "correct": "C"
+    },
+    {
+      "id": "waec-eng-2022-076",
+      "number": 76,
+      "stem": "In the following passage, the numbered gaps indicate missing words. Four options are given in columns lettered A to D. Choose the word that is the most suitable to fill each numbered gap in the passage.\n\nWithin the last quarter of the twentieth century, medical experts have been laying emphasis on .....71..... rather than .....72..... measures. Through primary health care programmes, people have been taught about these. When an individual .....73..... a disease, he has to see a doctor for .....74...... At times, the doctor finds it difficult to .....75..... the disease during the initial examination of the patient because many diseases have similar .....76...... When this happens, the patient is either asked to go to the .....77..... for one test or the other or he would have .....78..... taken to help the doctor find out what is happening internally. It is after all these, and sometimes more, that the doctor can .....79..... some drugs for the individual and perhaps give him some .....80...... To save yourself and everyone else from this headache, it is advisable to pay heed to public health programmes.\n\nGap 76: choose the most suitable word.",
+      "options": {
+        "A": "signs",
+        "B": "indications",
+        "C": "symptoms",
+        "D": "dues"
+      },
+      "correct": "C",
+      "note": "qandahelp option D reads 'clues'; WikiQuestions/Myschool 'dues' adopted. Myschool option C singular 'symptom'; plural adopted."
+    },
+    {
+      "id": "waec-eng-2022-077",
+      "number": 77,
+      "stem": "In the following passage, the numbered gaps indicate missing words. Four options are given in columns lettered A to D. Choose the word that is the most suitable to fill each numbered gap in the passage.\n\nWithin the last quarter of the twentieth century, medical experts have been laying emphasis on .....71..... rather than .....72..... measures. Through primary health care programmes, people have been taught about these. When an individual .....73..... a disease, he has to see a doctor for .....74...... At times, the doctor finds it difficult to .....75..... the disease during the initial examination of the patient because many diseases have similar .....76...... When this happens, the patient is either asked to go to the .....77..... for one test or the other or he would have .....78..... taken to help the doctor find out what is happening internally. It is after all these, and sometimes more, that the doctor can .....79..... some drugs for the individual and perhaps give him some .....80...... To save yourself and everyone else from this headache, it is advisable to pay heed to public health programmes.\n\nGap 77: choose the most suitable word.",
+      "options": {
+        "A": "pharmacy",
+        "B": "infirmary",
+        "C": "ward",
+        "D": "laboratory"
+      },
+      "correct": "D"
+    },
+    {
+      "id": "waec-eng-2022-078",
+      "number": 78,
+      "stem": "In the following passage, the numbered gaps indicate missing words. Four options are given in columns lettered A to D. Choose the word that is the most suitable to fill each numbered gap in the passage.\n\nWithin the last quarter of the twentieth century, medical experts have been laying emphasis on .....71..... rather than .....72..... measures. Through primary health care programmes, people have been taught about these. When an individual .....73..... a disease, he has to see a doctor for .....74...... At times, the doctor finds it difficult to .....75..... the disease during the initial examination of the patient because many diseases have similar .....76...... When this happens, the patient is either asked to go to the .....77..... for one test or the other or he would have .....78..... taken to help the doctor find out what is happening internally. It is after all these, and sometimes more, that the doctor can .....79..... some drugs for the individual and perhaps give him some .....80...... To save yourself and everyone else from this headache, it is advisable to pay heed to public health programmes.\n\nGap 78: choose the most suitable word.",
+      "options": {
+        "A": "an image",
+        "B": "an x-ray",
+        "C": "a film",
+        "D": "a photograph"
+      },
+      "correct": "B"
+    },
+    {
+      "id": "waec-eng-2022-079",
+      "number": 79,
+      "stem": "In the following passage, the numbered gaps indicate missing words. Four options are given in columns lettered A to D. Choose the word that is the most suitable to fill each numbered gap in the passage.\n\nWithin the last quarter of the twentieth century, medical experts have been laying emphasis on .....71..... rather than .....72..... measures. Through primary health care programmes, people have been taught about these. When an individual .....73..... a disease, he has to see a doctor for .....74...... At times, the doctor finds it difficult to .....75..... the disease during the initial examination of the patient because many diseases have similar .....76...... When this happens, the patient is either asked to go to the .....77..... for one test or the other or he would have .....78..... taken to help the doctor find out what is happening internally. It is after all these, and sometimes more, that the doctor can .....79..... some drugs for the individual and perhaps give him some .....80...... To save yourself and everyone else from this headache, it is advisable to pay heed to public health programmes.\n\nGap 79: choose the most suitable word.",
+      "options": {
+        "A": "prescribe",
+        "B": "write",
+        "C": "select",
+        "D": "dictate"
+      },
+      "correct": "A"
+    },
+    {
+      "id": "waec-eng-2022-080",
+      "number": 80,
+      "stem": "In the following passage, the numbered gaps indicate missing words. Four options are given in columns lettered A to D. Choose the word that is the most suitable to fill each numbered gap in the passage.\n\nWithin the last quarter of the twentieth century, medical experts have been laying emphasis on .....71..... rather than .....72..... measures. Through primary health care programmes, people have been taught about these. When an individual .....73..... a disease, he has to see a doctor for .....74...... At times, the doctor finds it difficult to .....75..... the disease during the initial examination of the patient because many diseases have similar .....76...... When this happens, the patient is either asked to go to the .....77..... for one test or the other or he would have .....78..... taken to help the doctor find out what is happening internally. It is after all these, and sometimes more, that the doctor can .....79..... some drugs for the individual and perhaps give him some .....80...... To save yourself and everyone else from this headache, it is advisable to pay heed to public health programmes.\n\nGap 80: choose the most suitable word.",
+      "options": {
+        "A": "concoction",
+        "B": "syringes",
+        "C": "additives",
+        "D": "injections"
+      },
+      "correct": "D"
+    }
+  ],
+  "qualityFlags": {
+    "fixed": [
+      "waec-eng-2022-016",
+      "waec-eng-2022-017"
+    ],
+    "flagged": [
+      "waec-eng-2022-006",
+      "waec-eng-2022-020",
+      "waec-eng-2022-033",
+      "waec-eng-2022-054"
+    ],
+    "notes": [
+      "9japastquestions 2022 page: 120 items = truncated Paper 1 (63 items, Q41-Q46 absent) + Oral English from its Q64; oral items excluded, not merged.",
+      "Myschool cross-check copy has 79 questions: real Q60 (most offended) is absent, so its Q60-Q79 are real Q61-Q80.",
+      "Examoga: no English Language paper found (search 2026-12-11; prior scout also found English absent), so it could not cross-check this paper."
+    ],
+    "diagramsSaved": [],
+    "diagramsNotDownloaded": [],
+    "excludedNonObjective": "Oral English excluded (including 9japastquestions items 64-120); theory questions not collected — objective Paper 1 only.",
+    "duplicates": []
+  }
+}

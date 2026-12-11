@@ -1,0 +1,630 @@
+{
+ "paper": "WAEC Further Mathematics 2016 Objective",
+ "subject": "Further Mathematics",
+ "subjectSlug": "further-mathematics",
+ "year": 2016,
+ "type": "objective",
+ "diet": "single-paper-per-year (one paper per year; May/June and GCE not split)",
+ "source": "https://myschool.ng/classroom/further-mathematics?exam_type=waec&exam_year=2016 (Myschool Q50389-Q53768, cross-check copy: 40 objective, 15 theory excluded) + https://www.qandahelp.com/waec-ssce-internal/further-maths/2016 (all 40 questions in the same order, with worked explanations; Q10 = ID 54094, Q15 = 54098, Q23 = 54105, Q38 = 54120 read individually) + https://quizzerweb.com.ng/study/370/further-mathematics/1-4 (WAEC/GCE 2016 Further Mathematics, same lineage as Myschool: identical truncations and mixed-number spacing losses, counts as one vote with it) — collected free with no account, verified question by question and fixed 2026-12-11. NOTE: 9japastquestions.com has NO Further Mathematics 2016 page (checked 2026-12-11: its Further Mathematics pages run 2022-objective, 2023-objective, 2024-objective, 2025-objective, 2025-theory); examoga.com has no Further Mathematics subject page (checked 2026-12-11); no DanTops Academy Further Mathematics 2016 paper found (checked 2026-12-11 via search); no edmaths 2016 paper found.",
+ "collected": "2026-12-11",
+ "collectedBy": "Myschool cross-check copy + qandahelp.com + quizzerweb.com.ng (no account, free)",
+ "totalQuestions": 40,
+ "collectedSoFar": 40,
+ "optionsObserved": 4,
+ "purpose": "bank",
+ "note": "Adopted into the WAEC bank 2026-12-11 after question-by-question verification against qandahelp (40 questions, same order as Myschool — no order swap, no over-count, no foreign block), the Myschool cross-check copy (40) and quizzerweb (40, same lineage as Myschool), with every answer recomputed by hand. Myschool's key was WRONG on Q38 only (y-component of forces at bearings 060°/330°: B marked, resolving as polar angles; correct C, (5 + 3√3)N, by the bearing convention used in the adopted 2020/2022/2025 papers and marked by qandahelp). FLAGGED: Q10 only — the first factor is (2t - 3s) per the Myschool lineage (key A) but (2t + 3s) per qandahelp (key D); both are internally consistent and no third source settles the sign, so Q10 is EXCLUDED from the served set (39 usable). Fixes: Q1 stem completed (Myschool truncates it); Q9 qandahelp's 'x³ + 2x + m' rejected (its m = -15/8 is not an option); Q14/Q18/Q19/Q28 mixed numbers restored (Myschool drops the spaces: '21/2', '-21/2', '38/9', '-61/12'); Q23 repeated-label defect cleared with quizzerweb's clean C/D order; Q37 stem completed with 'Find the value of v.' (qandahelp); notation/units normalised on Q6/Q8/Q26/Q29/Q30/Q31/Q39/Q40. Diagrams: none — no question in any source references a diagram. FOUR OPTIONS: every source carries four options (A-D) and no fifth option appears anywhere; the 2022 booklet states 'Each question is followed by four options lettered A to D' and no 2016 booklet scan was found, so the 4-option format is recorded from the unanimous source evidence and no fifth option was invented.",
+ "questions": [
+  {
+   "id": "waec-fma-2016-001",
+   "number": 1,
+   "stem": "If P = {x : -2 < x < 5} and Q = {x : -5 < x < 2} are subsets of μ = {x : -5 ≤ x ≤ 5}, where x is a real number, find P ∪ Q.",
+   "options": {
+    "A": "{x : -5 < x < 5}",
+    "B": "{x : -5 ≤ x ≤ 5}",
+    "C": "{x : -5 ≤ x < 5}",
+    "D": "{x : -5 < x ≤ 5}"
+   },
+   "correct": "A",
+   "solution": "P covers (-2, 5) and Q covers (-5, 2), so P ∪ Q = {x : -5 < x < 5}.",
+   "note": "FIXED 2026-12-11: stem completed — the Myschool cross-check copy truncates it to 'If P = {x : -2'; quizzerweb and qandahelp both carry the full stem (qandahelp prints the universal set as U, quizzerweb as μ; μ kept). Key A agreed by all sources."
+  },
+  {
+   "id": "waec-fma-2016-002",
+   "number": 2,
+   "stem": "Express (8 - 3√6)/(2√3 + 3√2) in the form p√3 + q√2.",
+   "options": {
+    "A": "7√3 - (17√2)/3",
+    "B": "7√2 - (17√3)/3",
+    "C": "-7√2 + (17√3)/3",
+    "D": "-7√3 - (17√2)/3"
+   },
+   "correct": "B",
+   "solution": "Multiply numerator and denominator by (2√3 - 3√2): the numerator becomes 34√3 - 42√2 and the denominator 12 - 18 = -6, giving 7√2 - (17√3)/3."
+  },
+  {
+   "id": "waec-fma-2016-003",
+   "number": 3,
+   "stem": "An operation * is defined on the set, R, of real numbers by p * q = p + q + 2pq. If the identity element is 0, find the value of p for which the operation has no inverse.",
+   "options": {
+    "A": "(-1)/2",
+    "B": "0",
+    "C": "2/3",
+    "D": "2"
+   },
+   "correct": "A",
+   "solution": "The inverse t of p satisfies p + t + 2pt = 0, so t = -p/(1 + 2p), which is undefined when 1 + 2p = 0, i.e. p = -1/2."
+  },
+  {
+   "id": "waec-fma-2016-004",
+   "number": 4,
+   "stem": "Consider the statements: p : Musa is short, q : Musa is brilliant. Which of the following represents the statement \"Musa is short but not brilliant\"?",
+   "options": {
+    "A": "p ∨ q",
+    "B": "p ∨ ~q",
+    "C": "p ∧ ~q",
+    "D": "p ∧ q"
+   },
+   "correct": "C",
+   "solution": "\"Short but not brilliant\" is p and not-q, i.e. p ∧ ~q."
+  },
+  {
+   "id": "waec-fma-2016-005",
+   "number": 5,
+   "stem": "If f(x) = 4/x - 1, x ≠ 0, find f⁻¹(7).",
+   "options": {
+    "A": "(-3)/7",
+    "B": "0",
+    "C": "1/2",
+    "D": "4"
+   },
+   "correct": "C",
+   "solution": "f(x) = 7 gives 4/x = 8, so x = 1/2; hence f⁻¹(7) = 1/2."
+  },
+  {
+   "id": "waec-fma-2016-006",
+   "number": 6,
+   "stem": "If y = 4x - 1, list the range of the domain {-2 ≤ x ≤ 2}, where x is an integer.",
+   "options": {
+    "A": "{-9, -1, 2, 3, 4}",
+    "B": "{-9, -2, 0, 1, 7}",
+    "C": "{-5, -4, -3, -2}",
+    "D": "{-9, -5, -1, 3, 7}"
+   },
+   "correct": "D",
+   "solution": "x = -2, -1, 0, 1, 2 gives y = -9, -5, -1, 3, 7.",
+   "note": "FIXED 2026-12-11: option A spacing normalised ('2,3' in the Myschool copy). qandahelp prints option B as '{-9, -2, 0.1, 7}' (comma garbled to a decimal point); Myschool/quizzerweb set kept. Key D agreed."
+  },
+  {
+   "id": "waec-fma-2016-007",
+   "number": 7,
+   "stem": "Factorize completely: x² + x²y + 3x - 10y + 3xy - 10.",
+   "options": {
+    "A": "(x + 2)(x + 5)(y + 1)",
+    "B": "(x + 2)(x - 5)(y + 1)",
+    "C": "(x - 2)(x + 5)(y + 1)",
+    "D": "(x - 2)(x - 5)(y + 1)"
+   },
+   "correct": "C",
+   "solution": "x² + x²y + 3x + 3xy - 10y - 10 = (x² + 3x - 10)(y + 1) = (x - 2)(x + 5)(y + 1)."
+  },
+  {
+   "id": "waec-fma-2016-008",
+   "number": 8,
+   "stem": "If the solution set of x² + kx - 5 = 0 is {-1, 5}, find the value of k.",
+   "options": {
+    "A": "-6",
+    "B": "-4",
+    "C": "4",
+    "D": "5"
+   },
+   "correct": "B",
+   "solution": "(x + 1)(x - 5) = x² - 4x - 5, so k = -4.",
+   "note": "FIXED 2026-12-11: solution set written with braces {-1, 5} (qandahelp); Myschool/quizzerweb print '(-1, 5)'. Key B agreed."
+  },
+  {
+   "id": "waec-fma-2016-009",
+   "number": 9,
+   "stem": "The remainder when x³ - 2x + m is divided by x - 1 is equal to the remainder when 2x³ + x - m is divided by 2x + 1. Find the value of m.",
+   "options": {
+    "A": "(-7)/8",
+    "B": "(-3)/8",
+    "C": "1/8",
+    "D": "5/8"
+   },
+   "correct": "C",
+   "solution": "The remainders are 1 - 2 + m = m - 1 and 2(-1/2)³ + (-1/2) - m = -3/4 - m. Equating: 2m = 1/4, so m = 1/8.",
+   "note": "FIXED 2026-12-11: qandahelp prints the first polynomial as x³ + 2x + m, which gives m = -15/8 — not among its own options; Myschool/quizzerweb 'x³ - 2x + m' is the only version consistent with the option set. Key C agreed in substance."
+  },
+  {
+   "id": "waec-fma-2016-010",
+   "number": 10,
+   "stem": "If (2t - 3s)(t - s) = 0, find t/s.",
+   "options": {
+    "A": "3/2 or 1",
+    "B": "3/2 or -1",
+    "C": "(-3)/2 or -1",
+    "D": "(-3)/2 or 1"
+   },
+   "correct": "A",
+   "solution": "2t - 3s = 0 gives t/s = 3/2, and t - s = 0 gives t/s = 1.",
+   "note": "NOTE 2026-12-11: recorded as Myschool's version; see flag.",
+   "flag": "STEM_DISPUTED: the first factor is (2t - 3s) per Myschool/quizzerweb (same lineage, key A: 3/2 or 1) but (2t + 3s) per qandahelp (key D: -3/2 or 1). Both versions are internally consistent with the shared option set and no third source was found to settle the sign, so this question is excluded from the served set."
+  },
+  {
+   "id": "waec-fma-2016-011",
+   "number": 11,
+   "stem": "Solve for x in the equation 5ˣ × 5ˣ⁺¹ = 25.",
+   "options": {
+    "A": "-2",
+    "B": "(-1)/2",
+    "C": "1/2",
+    "D": "2"
+   },
+   "correct": "C",
+   "solution": "5ˣ × 5ˣ⁺¹ = 5²ˣ⁺¹ = 25 = 5², so 2x + 1 = 2 and x = 1/2."
+  },
+  {
+   "id": "waec-fma-2016-012",
+   "number": 12,
+   "stem": "If log₁₀y + 3log₁₀x ≥ log₁₀x, express y in terms of x.",
+   "options": {
+    "A": "y ≥ 1/x",
+    "B": "y ≤ 1/x",
+    "C": "y ≤ 1/(x²)",
+    "D": "y ≥ 1/(x²)"
+   },
+   "correct": "D",
+   "solution": "log₁₀y ≥ log₁₀x - 3log₁₀x = -2log₁₀x = log₁₀(1/x²), so y ≥ 1/x²."
+  },
+  {
+   "id": "waec-fma-2016-013",
+   "number": 13,
+   "stem": "Simplify (ⁿP₅)/(ⁿC₅).",
+   "options": {
+    "A": "80",
+    "B": "90",
+    "C": "110",
+    "D": "120"
+   },
+   "correct": "D",
+   "solution": "ⁿP₅/ⁿC₅ = 5! = 120."
+  },
+  {
+   "id": "waec-fma-2016-014",
+   "number": 14,
+   "stem": "Given n = 3, evaluate (1)/((n-1)!) - (1)/((n+1)!)",
+   "options": {
+    "A": "12",
+    "B": "2 1/2",
+    "C": "2",
+    "D": "11/24"
+   },
+   "correct": "D",
+   "solution": "1/(2!) - 1/(4!) = 1/2 - 1/24 = 11/24.",
+   "note": "FIXED 2026-12-11: option B is the mixed number 2 1/2 (quizzerweb/qandahelp); the Myschool copy drops the space, reading '21/2'. Key D agreed."
+  },
+  {
+   "id": "waec-fma-2016-015",
+   "number": 15,
+   "stem": "Find the coefficient of x³ in the expansion of [1/3(2 + x)]⁶.",
+   "options": {
+    "A": "135/729",
+    "B": "149/729",
+    "C": "152/729",
+    "D": "160/729"
+   },
+   "correct": "D",
+   "solution": "The x³ coefficient is (1/3⁶) × ⁶C₃ × 2³ = (20 × 8)/729 = 160/729.",
+   "note": "FIXED 2026-12-11: option-order difference recorded — qandahelp swaps C and D (C = 160/729, its key C); Myschool/quizzerweb order kept, key D. The correct value 160/729 is agreed everywhere."
+  },
+  {
+   "id": "waec-fma-2016-016",
+   "number": 16,
+   "stem": "Find the fourth term in the expansion of (3x - y)⁶.",
+   "options": {
+    "A": "-540x³y³",
+    "B": "-540x⁴y²",
+    "C": "-27x³y³",
+    "D": "540x⁴y²"
+   },
+   "correct": "A",
+   "solution": "The fourth term is ⁶C₃(3x)³(-y)³ = 20 × 27x³ × (-y³) = -540x³y³."
+  },
+  {
+   "id": "waec-fma-2016-017",
+   "number": 17,
+   "stem": "The 3rd and 6th terms of a geometric progression (G.P.) are 8/3 and 64/81 respectively, find the common ratio.",
+   "options": {
+    "A": "1/3",
+    "B": "2/3",
+    "C": "3/4",
+    "D": "4/3"
+   },
+   "correct": "B",
+   "solution": "r³ = (64/81)/(8/3) = 8/27, so r = 2/3."
+  },
+  {
+   "id": "waec-fma-2016-018",
+   "number": 18,
+   "stem": "Given that -6, -2 1/2, ..., 71 is a linear sequence, calculate the number of terms in the sequence.",
+   "options": {
+    "A": "20",
+    "B": "21",
+    "C": "22",
+    "D": "23"
+   },
+   "correct": "D",
+   "solution": "The common difference is -2 1/2 - (-6) = 3 1/2. From -6 + (n - 1)(7/2) = 71, (n - 1)(7/2) = 77, so n - 1 = 22 and n = 23.",
+   "note": "FIXED 2026-12-11: second term is the mixed number -2 1/2 (quizzerweb/qandahelp); the Myschool copy drops the space, reading '-21/2', which makes the sequence decrease and never reach 71. Key D agreed."
+  },
+  {
+   "id": "waec-fma-2016-019",
+   "number": 19,
+   "stem": "If |m-2, m+1; m+4, m-2| = -27, find the value of m.",
+   "options": {
+    "A": "3 8/9",
+    "B": "3",
+    "C": "2 1/2",
+    "D": "2"
+   },
+   "correct": "B",
+   "solution": "(m - 2)² - (m + 1)(m + 4) = (m² - 4m + 4) - (m² + 5m + 4) = -9m = -27, so m = 3.",
+   "note": "FIXED 2026-12-11: options A and C are the mixed numbers 3 8/9 and 2 1/2 (quizzerweb); the Myschool copy drops the spaces ('38/9', '21/2'). qandahelp's option C reads 2 1/9 instead of 2 1/2; Myschool/quizzerweb set kept. Key B agreed."
+  },
+  {
+   "id": "waec-fma-2016-020",
+   "number": 20,
+   "stem": "If P = [1, 2; 5, 1] and Q = [0, 1; 1, 3], find PQ.",
+   "options": {
+    "A": "[5, 1; 16, 5]",
+    "B": "[2, 16; 1, 10]",
+    "C": "[2, 7; 1, 8]",
+    "D": "[2, 5; -1, -8]"
+   },
+   "correct": "C",
+   "solution": "PQ = [1×0 + 2×1, 1×1 + 2×3; 5×0 + 1×1, 5×1 + 1×3] = [2, 7; 1, 8]."
+  },
+  {
+   "id": "waec-fma-2016-021",
+   "number": 21,
+   "stem": "Evaluate cos 75°, leaving the answer in surd form.",
+   "options": {
+    "A": "(√2)/(2)(√3 + 1)",
+    "B": "(√2)/(4)(√3 - 1)",
+    "C": "(√2)/(4)(√3 + 1)",
+    "D": "(√2)/(2)(√3 - 1)"
+   },
+   "correct": "B",
+   "solution": "cos 75° = cos(45° + 30°) = cos45°cos30° - sin45°sin30° = (√2/2)(√3/2) - (√2/2)(1/2) = (√2/4)(√3 - 1)."
+  },
+  {
+   "id": "waec-fma-2016-022",
+   "number": 22,
+   "stem": "Given that tan x = 5/12, and tan y = 3/4, find tan (x + y).",
+   "options": {
+    "A": "16/33",
+    "B": "33/56",
+    "C": "33/16",
+    "D": "56/33"
+   },
+   "correct": "D",
+   "solution": "tan(x + y) = (5/12 + 3/4)/(1 - (5/12)(3/4)) = (14/12)/(33/48) = 56/33."
+  },
+  {
+   "id": "waec-fma-2016-023",
+   "number": 23,
+   "stem": "Find the equation of the line which passes through (-4, 3) and parallel to line y = 2x + 5.",
+   "options": {
+    "A": "y = 2x + 11",
+    "B": "y = 3x + 11",
+    "C": "y = 2x - 11",
+    "D": "y = 3x - 5"
+   },
+   "correct": "A",
+   "solution": "A line parallel to y = 2x + 5 has gradient 2; through (-4, 3): y - 3 = 2(x + 4), so y = 2x + 11.",
+   "note": "FIXED 2026-12-11: the Myschool copy repeats option labels (a,b,b,c) and records the options by position, swapping C and D; quizzerweb's clean labels (C = y = 2x - 11, D = y = 3x - 5, matching qandahelp's C/D) are adopted, clearing the cross-check flag on this question. qandahelp's option B reads y = 5x + 3 against Myschool/quizzerweb y = 3x + 11; the Myschool lineage set is kept. Key A agreed by all sources."
+  },
+  {
+   "id": "waec-fma-2016-024",
+   "number": 24,
+   "stem": "Points E(-2, -1) and F(3, 2) are the ends of the diameter of a circle. Find the equation of the circle.",
+   "options": {
+    "A": "x² + y² - 5x + 3 = 0",
+    "B": "x² + y² - 2x - 6y - 13 = 0",
+    "C": "x² + y² - x + 5y - 6 = 0",
+    "D": "x² + y² - x - y - 8 = 0"
+   },
+   "correct": "D",
+   "solution": "The centre is the midpoint (1/2, 1/2) and r² = (5/2)² + (3/2)² = 34/4, so (x - 1/2)² + (y - 1/2)² = 34/4, i.e. x² + y² - x - y - 8 = 0."
+  },
+  {
+   "id": "waec-fma-2016-025",
+   "number": 25,
+   "stem": "The lines 2y + 3x - 16 = 0 and 7y - 2x - 6 = 0 intersect at point P. Find the coordinates of P.",
+   "options": {
+    "A": "(4, 2)",
+    "B": "(4, -2)",
+    "C": "(-4, 2)",
+    "D": "(-4, -2)"
+   },
+   "correct": "A",
+   "solution": "Solving 3x + 2y = 16 with -2x + 7y = 6 gives x = 4, y = 2, so P = (4, 2)."
+  },
+  {
+   "id": "waec-fma-2016-026",
+   "number": 26,
+   "stem": "Find lim_(x → 3) (2x² + x - 21)/(x - 3).",
+   "options": {
+    "A": "0",
+    "B": "1",
+    "C": "7",
+    "D": "13"
+   },
+   "correct": "D",
+   "solution": "2x² + x - 21 = (2x + 7)(x - 3), so the limit is 2(3) + 7 = 13.",
+   "note": "FIXED 2026-12-11: limit notation normalised from the Myschool copy's 'limlimits_(x → 3)'. Key D agreed."
+  },
+  {
+   "id": "waec-fma-2016-027",
+   "number": 27,
+   "stem": "Find the gradient of the normal to the curve y = x³ - x² at the point where x = 2.",
+   "options": {
+    "A": "(-1)/8",
+    "B": "1/8",
+    "C": "(-1)/24",
+    "D": "1"
+   },
+   "correct": "A",
+   "solution": "dy/dx = 3x² - 2x, which at x = 2 is 12 - 4 = 8, so the normal's gradient is -1/8.",
+   "note": "FIXED 2026-12-11: option-order difference recorded — qandahelp swaps B and C (B = -1/24, C = 1/8); Myschool/quizzerweb order kept. Key A agreed everywhere."
+  },
+  {
+   "id": "waec-fma-2016-028",
+   "number": 28,
+   "stem": "Find the minimum value of y = 3x² - x - 6.",
+   "options": {
+    "A": "-6 1/6",
+    "B": "-6 1/12",
+    "C": "-6",
+    "D": "0"
+   },
+   "correct": "B",
+   "solution": "The minimum is at x = 1/6, where y = 3(1/36) - 1/6 - 6 = -73/12 = -6 1/12.",
+   "note": "FIXED 2026-12-11: options A and B are the mixed numbers -6 1/6 and -6 1/12 (quizzerweb/qandahelp); the Myschool copy drops the spaces ('-61/6', '-61/12'). Key B agreed."
+  },
+  {
+   "id": "waec-fma-2016-029",
+   "number": 29,
+   "stem": "The radius of a circle increases at a rate of 0.5 cm s⁻¹. Find the rate of change in the area of the circle with radius 7 cm. [π = 22/7]",
+   "options": {
+    "A": "11 cm² s⁻¹",
+    "B": "22 cm² s⁻¹",
+    "C": "33 cm² s⁻¹",
+    "D": "44 cm² s⁻¹"
+   },
+   "correct": "B",
+   "solution": "dA/dt = 2πr(dr/dt) = 2 × (22/7) × 7 × 0.5 = 22 cm² s⁻¹.",
+   "note": "FIXED 2026-12-11: units spaced. qandahelp garbles the given rate as '0.5 cm²s-¹'; Myschool/quizzerweb '0.5 cm s⁻¹' kept. Key B agreed."
+  },
+  {
+   "id": "waec-fma-2016-030",
+   "number": 30,
+   "stem": "Find an expression for y given that dy/dx = x²√x.",
+   "options": {
+    "A": "(x^(2/7))/7 + c",
+    "B": "(2x^(3/2))/7 + c",
+    "C": "(2x^(7/2))/7 + c",
+    "D": "(x^(7/2))/7 + c"
+   },
+   "correct": "C",
+   "solution": "x²√x = x^(5/2), and ∫x^(5/2) dx = x^(7/2)/(7/2) + c = (2x^(7/2))/7 + c.",
+   "note": "FIXED 2026-12-11: stem written as 'dy/dx' (Myschool copy: '(d y)/(d x)') and the stray leading '1' dropped from options A and D ('1x^(2/7)/7' in Myschool/quizzerweb). Key C agreed."
+  },
+  {
+   "id": "waec-fma-2016-031",
+   "number": 31,
+   "stem": "Given that n = 10 and Σ d² = 20, calculate the Spearman's rank correlation coefficient.",
+   "options": {
+    "A": "0.121",
+    "B": "0.733",
+    "C": "0.879",
+    "D": "0.979"
+   },
+   "correct": "C",
+   "solution": "ρ = 1 - 6Σd²/(n(n² - 1)) = 1 - 120/990 ≈ 0.879.",
+   "note": "FIXED 2026-12-11: 'Spearman's' capitalised. qandahelp prints option A as 0.1211 against Myschool/quizzerweb 0.121; Myschool set kept. Key C agreed."
+  },
+  {
+   "id": "waec-fma-2016-032",
+   "number": 32,
+   "stem": "Find the variance of 11, 12, 13, 14 and 15.",
+   "options": {
+    "A": "2",
+    "B": "3",
+    "C": "√2",
+    "D": "13"
+   },
+   "correct": "A",
+   "solution": "The mean is 13 and the squared deviations sum to 4 + 1 + 0 + 1 + 4 = 10, so the variance is 10/5 = 2.",
+   "note": "FIXED 2026-12-11: option-set difference recorded — qandahelp's option C reads 2√3 against Myschool/quizzerweb √2; Myschool set kept. Key A agreed everywhere."
+  },
+  {
+   "id": "waec-fma-2016-033",
+   "number": 33,
+   "stem": "A fair coin is tossed 3 times. Find the probability of obtaining exactly 2 heads.",
+   "options": {
+    "A": "1/8",
+    "B": "3/8",
+    "C": "5/8",
+    "D": "7/8"
+   },
+   "correct": "B",
+   "solution": "P(exactly 2 heads) = ³C₂(1/2)³ = 3/8."
+  },
+  {
+   "id": "waec-fma-2016-034",
+   "number": 34,
+   "stem": "A box contains 14 white balls and 6 black balls. Find the probability of first drawing a black ball and then a white ball without replacement.",
+   "options": {
+    "A": "0.21",
+    "B": "0.22",
+    "C": "0.30",
+    "D": "0.70"
+   },
+   "correct": "B",
+   "solution": "(6/20) × (14/19) = 84/380 ≈ 0.22."
+  },
+  {
+   "id": "waec-fma-2016-035",
+   "number": 35,
+   "stem": "Given that r = 3i + 4j and t = -5i + 12j, find the acute angle between them.",
+   "options": {
+    "A": "14.3°",
+    "B": "55.9°",
+    "C": "59.5°",
+    "D": "75.6°"
+   },
+   "correct": "C",
+   "solution": "r·t = -15 + 48 = 33, |r| = 5 and |t| = 13, so cos θ = 33/65 and θ ≈ 59.5°."
+  },
+  {
+   "id": "waec-fma-2016-036",
+   "number": 36,
+   "stem": "Find the unit vector in the direction of -2i + 5j.",
+   "options": {
+    "A": "(1)/(√29)(2i + 5j)",
+    "B": "(1)/(√29)(-2i + 5j)",
+    "C": "1/29(2i - 5j)",
+    "D": "1/29(-2i - 5j)"
+   },
+   "correct": "B",
+   "solution": "|-2i + 5j| = √(4 + 25) = √29, so the unit vector is (1/√29)(-2i + 5j).",
+   "note": "FIXED 2026-12-11: option-set difference recorded — qandahelp's option C reads (1/√29)(2i - 5j) against Myschool/quizzerweb 1/29(2i - 5j); Myschool set kept. Key B agreed everywhere."
+  },
+  {
+   "id": "waec-fma-2016-037",
+   "number": 37,
+   "stem": "A body of mass 10 kg moving with a velocity of 5 m s⁻¹ collides with another body of mass 15 kg moving in the same direction as the first with a velocity of 2 m s⁻¹. After collision, the two bodies move together with a common velocity v m s⁻¹. Find the value of v.",
+   "options": {
+    "A": "3.2",
+    "B": "5.3",
+    "C": "7.0",
+    "D": "8.0"
+   },
+   "correct": "A",
+   "solution": "Conservation of momentum: 10 × 5 + 15 × 2 = (10 + 15)v, so 80 = 25v and v = 3.2 m s⁻¹.",
+   "note": "FIXED 2026-12-11: stem completed with 'Find the value of v.' (qandahelp) — the Myschool/quizzerweb stem ends at 'common velocity v m s⁻¹.' with no question asked; units spaced. Key A agreed."
+  },
+  {
+   "id": "waec-fma-2016-038",
+   "number": 38,
+   "stem": "A force 10N acts in the direction 060° and another force 6N acts in the direction 330°. Find the y component of their resultant force.",
+   "options": {
+    "A": "(3 + 3√3)N",
+    "B": "(-3 + 5√3)N",
+    "C": "(5 + 3√3)N",
+    "D": "(5 + 5√3)N"
+   },
+   "correct": "C",
+   "solution": "Directions are bearings, so the y (north) component of a force F at bearing θ is F cos θ: 10 cos 60° + 6 cos 330° = 5 + 3√3, giving (5 + 3√3)N.",
+   "note": "FIXED 2026-12-11: correct B -> C. Myschool/quizzerweb mark B, resolving the three-figure directions as polar angles from the x-axis (y = F sin θ); WAEC three-figure directions are bearings (y = F cos θ), as in the adopted 2020 Q30 (horizontal component 230 sin 65°), 2022 Q37 (x = R sin θ, y = R cos θ) and 2025 Q34 papers, and qandahelp marks C with the bearing working. qandahelp's option B is garbled as (3 + 5√5)N; Myschool's option set is kept."
+  },
+  {
+   "id": "waec-fma-2016-039",
+   "number": 39,
+   "stem": "A man of mass 80 kg stands in a lift. If the lift moves upwards with acceleration 0.5 m s⁻², calculate the reaction from the floor of the lift on the man. [g = 10 m s⁻²]",
+   "options": {
+    "A": "760N",
+    "B": "800N",
+    "C": "805N",
+    "D": "840N"
+   },
+   "correct": "D",
+   "solution": "R - mg = ma, so R = m(g + a) = 80 × 10.5 = 840N.",
+   "note": "FIXED 2026-12-11: units spaced in the stem. Key D agreed."
+  },
+  {
+   "id": "waec-fma-2016-040",
+   "number": 40,
+   "stem": "A ball falls from a height of 18 m above the ground. Find the speed with which the ball hits the ground. [g = 10 m s⁻²]",
+   "options": {
+    "A": "9 m s⁻¹",
+    "B": "9.49 m s⁻¹",
+    "C": "13.42 m s⁻¹",
+    "D": "18.97 m s⁻¹"
+   },
+   "correct": "D",
+   "solution": "v² = 2gh = 2 × 10 × 18 = 360, so v = √360 ≈ 18.97 m s⁻¹.",
+   "note": "FIXED 2026-12-11: units spaced. Key D agreed."
+  }
+ ],
+ "qualityFlags": {
+  "fixed": [
+   "waec-fma-2016-001",
+   "waec-fma-2016-006",
+   "waec-fma-2016-008",
+   "waec-fma-2016-009",
+   "waec-fma-2016-014",
+   "waec-fma-2016-015",
+   "waec-fma-2016-018",
+   "waec-fma-2016-019",
+   "waec-fma-2016-023",
+   "waec-fma-2016-026",
+   "waec-fma-2016-027",
+   "waec-fma-2016-028",
+   "waec-fma-2016-029",
+   "waec-fma-2016-030",
+   "waec-fma-2016-031",
+   "waec-fma-2016-032",
+   "waec-fma-2016-036",
+   "waec-fma-2016-037",
+   "waec-fma-2016-038",
+   "waec-fma-2016-039",
+   "waec-fma-2016-040"
+  ],
+  "flagged": [
+   "waec-fma-2016-010"
+  ],
+  "notes": [
+   "No over-count, no shortfall, no foreign block, no order swap: Myschool, qandahelp and quizzerweb each carry the same 40 stems in the same order. Paper 1 is genuinely 40 questions.",
+   "Genuineness: normalised-stem overlap against the adopted 2017/2018/2019 papers is empty — no shared question, so this is a distinct 2016 sitting, not a re-listing.",
+   "Myschool's key was WRONG on Q38 only: B = (-3 + 5√3)N marked (three-figure directions resolved as polar angles, y = F sin θ); WAEC directions are bearings (y = F cos θ), giving C = (5 + 3√3)N, as marked by qandahelp and as resolved in the adopted 2020 Q30, 2022 Q37 and 2025 Q34 papers.",
+   "Q10 FLAGGED (STEM_DISPUTED) and excluded from the served set: (2t - 3s) per Myschool/quizzerweb (key A) vs (2t + 3s) per qandahelp (key D); both internally consistent, no third source found (9japastquestions, examoga, DanTops and edmaths carry no 2016 Further Mathematics paper; SchoolNGR's sequence skips 2016). Recorded as Myschool's version with key A.",
+   "Q9 settled against qandahelp: its stem x³ + 2x + m gives m = -15/8, which is not among its options; Myschool/quizzerweb x³ - 2x + m gives the marked 1/8. Q1 stem completed from quizzerweb/qandahelp (Myschool truncates after '{x : -2'). Q37 stem completed from qandahelp ('Find the value of v.').",
+   "Mixed numbers restored where the Myschool copy drops the space: Q14 B = 2 1/2, Q18 second term -2 1/2 (as '-21/2' the sequence decreases and never reaches 71), Q19 A = 3 8/9 and C = 2 1/2, Q28 A = -6 1/6 and B = -6 1/12 (the marked -73/12).",
+   "Option sets/order differ between the Myschool lineage and qandahelp at Q15 (C/D swapped, key letter differs, value agreed), Q19 (C), Q23 (B; C/D order from quizzerweb), Q27 (B/C swapped), Q31 (A), Q32 (C), Q36 (C) and Q38 (B garbled on qandahelp); Myschool's printed set kept in each case and the difference recorded in the question note. The correct value is never in dispute except at Q38, settled by the bearing convention.",
+   "Diagrams: none. No question in the Myschool cross-check copy, qandahelp or quizzerweb references a diagram or table image, so no figure was downloaded and none is missing.",
+   "FOUR OPTIONS: every source carries four options (A-D); no fifth option appears in any source. The 2022 booklet states 'Each question is followed by four options lettered A to D'; no 2016 booklet scan was found, so the 4-option format is recorded from the unanimous source evidence, not from a booklet."
+  ],
+  "diagramsSaved": [],
+  "diagramsNotDownloaded": [],
+  "excludedNonObjective": [
+   "Myschool Q53702",
+   "Myschool Q53703",
+   "Myschool Q53704",
+   "Myschool Q53705",
+   "Myschool Q53706",
+   "Myschool Q53713",
+   "Myschool Q53717",
+   "Myschool Q53739",
+   "Myschool Q53744",
+   "Myschool Q53747",
+   "Myschool Q53758",
+   "Myschool Q53765",
+   "Myschool Q53766",
+   "Myschool Q53767",
+   "Myschool Q53768"
+  ],
+  "duplicates": [],
+  "optionSetsDiffer": [
+   "waec-fma-2016-015",
+   "waec-fma-2016-019",
+   "waec-fma-2016-023",
+   "waec-fma-2016-027",
+   "waec-fma-2016-031",
+   "waec-fma-2016-032",
+   "waec-fma-2016-036",
+   "waec-fma-2016-038"
+  ]
+ }
+}

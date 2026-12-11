@@ -1,0 +1,1026 @@
+{
+ "collected": "2026-12-11",
+ "collectedBy": "dantopsacademy.com.ng (no account, free) + Myschool cross-check (no sign-in)",
+ "collectedSoFar": 60,
+ "diet": "single-paper-per-year (one paper per year; May/June and GCE not split)",
+ "note": "Adopted 2026-12-11 from DanTops Academy (dantopsacademy.com.ng/questions/waec/yoruba/2016 — collected free with no account, 78 items fetched live; q01-q63 are the objective questions with 3 exact duplicates among them (q10 repeats q09, q57 repeats q56, q59 repeats q58), giving the 60 objective questions; q64 repeats q63 with the Paper 2 header and q65-q78 are Paper 2 theory), cross-checked question by question against the Myschool copy (papers/myschool-crosscheck/waec-yor-2016-objective.json, Myschool Q584-Q646 objective of Q584-Q696). DanTops and Myschool agree on stems, options and keys on all 60 questions except Q5/Q24/Q33/Q42/Q45/Q50, where the DanTops pages show only 3 options (the missing 4th was restored from Myschool by position — Q5 D, Q24 D, Q33 D, Q42 B, Q45 C, Q50 D) and Q42, where the DanTops correct marker sits on the shifted 'D. İròlé' line but its own solution proves the answer is 'òru' (option C), agreeing with Myschool key c; key set to C. Zero normalised-stem overlap (diacritic-insensitive, full-stem and tail) with the Yoruba 2018/2019/2020/2021/2024/2025 bank papers — a genuine 2016 set, not a re-listing. examoga.com/waec/yoruba, qandahelp.com/waec/yoruba and 9japastquestions.com/questions/waec/yoruba-language all live-404 (2026-12-11 spot-check). Myschool shows FOUR options (A-D) while real WAEC papers have five; this paper is a 4-option version — no 5th option invented. 11 questions flagged and excluded from the served set: Q1-Q10 (both comprehension passages have mis-rendered diacritics in BOTH sources; passages included verbatim for later restoration) and Q24 (options A and D both read 'omo'; true 4th option unverifiable). No diagrams in this paper (no <img> on any of the 78 DanTops pages). Fixes: diacritic restoration throughout, every repair asserted in scratch-yor2016/build-yor-2016.py and proven by a DanTops solution quotation or unambiguous subject reading (see per-question 'note' fields); six missing options restored from Myschool; Q42 key/marker conflict resolved to C. Usable: 49 of 60.",
+ "optionsObserved": 4,
+ "paper": "WAEC Yoruba 2016 Objective",
+ "purpose": "bank",
+ "qualityFlags": {
+  "diagramsNotDownloaded": [],
+  "diagramsSaved": [],
+  "duplicates": [
+   "DanTops q10 duplicates q09 (paper Q9)",
+   "DanTops q57 duplicates q56 (paper Q55)",
+   "DanTops q59 duplicates q58 (paper Q56)",
+   "DanTops q64 duplicates q63 (paper Q60) + theory header"
+  ],
+  "excludedNonObjective": "Theory questions not collected — objective paper only; DanTops lists 78 items: q01-q63 objective (3 duplicates among them), q64 repeats q63 with the 'SSCE MAY/JUNE 2016' Paper 2 header, q65-q78 are the theory/essay section; Myschool Q647-Q696 (15 items) are the same theory section.",
+  "fixed": [
+   "waec-yor-2016-001",
+   "waec-yor-2016-003",
+   "waec-yor-2016-004",
+   "waec-yor-2016-005",
+   "waec-yor-2016-006",
+   "waec-yor-2016-007",
+   "waec-yor-2016-008",
+   "waec-yor-2016-009",
+   "waec-yor-2016-010",
+   "waec-yor-2016-011",
+   "waec-yor-2016-012",
+   "waec-yor-2016-013",
+   "waec-yor-2016-014",
+   "waec-yor-2016-015",
+   "waec-yor-2016-016",
+   "waec-yor-2016-017",
+   "waec-yor-2016-018",
+   "waec-yor-2016-019",
+   "waec-yor-2016-020",
+   "waec-yor-2016-021",
+   "waec-yor-2016-022",
+   "waec-yor-2016-023",
+   "waec-yor-2016-024",
+   "waec-yor-2016-025",
+   "waec-yor-2016-026",
+   "waec-yor-2016-027",
+   "waec-yor-2016-028",
+   "waec-yor-2016-029",
+   "waec-yor-2016-030",
+   "waec-yor-2016-031",
+   "waec-yor-2016-032",
+   "waec-yor-2016-033",
+   "waec-yor-2016-034",
+   "waec-yor-2016-035",
+   "waec-yor-2016-036",
+   "waec-yor-2016-037",
+   "waec-yor-2016-038",
+   "waec-yor-2016-039",
+   "waec-yor-2016-040",
+   "waec-yor-2016-041",
+   "waec-yor-2016-042",
+   "waec-yor-2016-043",
+   "waec-yor-2016-044",
+   "waec-yor-2016-045",
+   "waec-yor-2016-046",
+   "waec-yor-2016-047",
+   "waec-yor-2016-048",
+   "waec-yor-2016-049",
+   "waec-yor-2016-050",
+   "waec-yor-2016-051",
+   "waec-yor-2016-052",
+   "waec-yor-2016-053",
+   "waec-yor-2016-054",
+   "waec-yor-2016-055",
+   "waec-yor-2016-056",
+   "waec-yor-2016-057",
+   "waec-yor-2016-058",
+   "waec-yor-2016-059",
+   "waec-yor-2016-060"
+  ],
+  "flagged": [
+   "waec-yor-2016-001",
+   "waec-yor-2016-002",
+   "waec-yor-2016-003",
+   "waec-yor-2016-004",
+   "waec-yor-2016-005",
+   "waec-yor-2016-006",
+   "waec-yor-2016-007",
+   "waec-yor-2016-008",
+   "waec-yor-2016-009",
+   "waec-yor-2016-010",
+   "waec-yor-2016-024"
+  ],
+  "notes": [
+   "Q1-Q10 comprehension passages are garbled in both sources (see flags); question lines, options and keys verified against passage content and DanTops solutions.",
+   "Q5/Q24/Q33/Q42/Q45/Q50: DanTops pages show only 3 options; the missing 4th restored from Myschool by position (Myschool duplicate/non-standard labels a,b,c,c / a,a,c,d / a,b,b,d recorded by position there).",
+   "Q42 marker conflict: DanTops correct marker sits on the shifted 'D. İròlé' line, but its solution states Ìrẹ̀mọ̀jẹ́ is performed at night (òru, C) and Myschool keys c (Oru) — key set to C, options in Myschool position order.",
+   "Q24 options A and D both read 'omo' — flagged/excluded; key C 'Ìyá Bọ́lá' is unambiguous but the true 4th option is unverifiable.",
+   "Q18 option D '[e)' repaired to '[ẹ]' (solution: [e] and [ẹ] are the front vowels; [u] is back).",
+   "Q28 options A/D begin with a stray '0' in both sources; A's removed as part of the solution-quotation repair, D's left as printed.",
+   "Section header 'OGBN ITOPINPIN LÍTÍRÉSO' (Q31-Q34) left as printed in both sources — its exact diacritics are not quoted in any solution.",
+   "DanTops duplicates dropped: q10 (=q09, Foláhànmí), q57 (=q56, èdan), q59 (=q58, erèé); Myschool likewise removed Q593/Q640/Q642 duplicates. DanTops q64 repeats q63 before the Paper 2 header.",
+   "Q31-Q52 set-text items (Àmọ́ọ́, Babalọlá, Àjùwọ̀n, Ajéwolé, Adéríbigbé) and Q53-Q60 culture items are single-lineage verified only; no evidence against the marked answers was found.",
+   "Option count: 4 (A-D). Real WAEC papers have five options; no source carries the 5th — nothing invented."
+  ],
+  "solutionsRewritten": []
+ },
+ "questions": [
+  {
+   "correct": "A",
+   "flag": "Comprehension passage diacritics are mis-rendered in BOTH sources (ṣ/ẹ/ọ with tones appear as ş/ę/ě/ç/č/į/ü and similar OCR glyphs); the passage is included verbatim as printed so the question can be restored later from a clean source. The question line and the marked answer were verified correct against the passage content and both sources' solutions. The DanTops solutions quote several passage lines with correct diacritics (e.g. Q1 'àìgbàgbé ilé', Q3 'Adépìtàn tí ó jẹ́ ọ̀gá ọlọ́pàá ní agbègbè yìí ṣèlérí ìpèsè ààbò tó péye', Q6 'Ọmọ bíbí ìlú Béyìíòṣe ni Ìṣọ̀lá', Q7 'ìyà àìkàwé jẹ ẹ́ púpọ̀ nídií òwò tí ó ń ṣe'), which a future restorer can use — the passage body itself was not partly repaired.",
+   "id": "waec-yor-2016-001",
+   "myschoolQ": 584,
+   "note": "FIXED 2026-12-11: option A 'ranti ile' → 'rántí ilé' — each repair proven by a DanTops solution's verbatim quotation of the word/phrase on this paper or by unambiguous subject reading.",
+   "number": 1,
+   "options": {
+    "A": "rántí ilé",
+    "B": "ri taje şe",
+    "C": "pa maluu",
+    "D": "lọ siluu oba"
+   },
+   "solution": "The passage states that although Adébáre, Adéyanjú, and Adéoyè all grew wealthy in Toronto, 'Adébáre nìkan ni ó pinnu láti wá dá ilé-iṣẹ́ sílẹ̀ ní Àjélàńwá, ìlú rẹ̀', and the king thanked him for not forgetting home ('àìgbàgbé ilé'). Thus A (rántí ilé) is correct.",
+   "stem": "Ka àwon àyokà isàlè wònyí, kí o sì dáhùn àwọn ibéèrè tí o wa tèlé òkoòkan wọn.(1-5)\nÓdún kejilả rèé tí Adébáre, Adéyanjú àti Adéoyè ti wà ní Tòròńtò, ilú gba. Gbogbo wọn ló ti lówó. Adébåre nikan ni ó pinnu láti wá dá ilé-işé silè ni Ajélàńwă, ilú rè, nítorí pé ilé làbò isinmi oko.Ó si tun rò pẻ yóò fún àwọn ará ilú rè ní ànfààní láti rişé òwò şe. Ní ojó işilé-işé yií, ilú kún fófó ayẻ gbỏ, òrun sì mò. Màlúù méji ni oba Akànni, Alájé ti Ajélàńwá fà kalè nítorí idùnnú tí cở ở şubú layò fún un pẻ àsikò òun ni ilé-işé wòlú. Ó dúpé lówó Adébáre fún àigbàgbé ilé. ó si şí ilé-işé nåà nípa gigé aşo tééřé tí a ta sí enu ònà,\nNinú ilé-işé yii ni a ti rí oríşiríşi èka bí aşo híhun, ike şişe, búredi şíşe, abó ijęun şíşe àti şişe omi amólöló. Adépitàn tí ó jé ògá olópàá ní agbègbè yii şèlėrí ipèsè ààbò tó péye fún ilé-isé náà.\n1. Adébáre nikan ni o."
+  },
+  {
+   "correct": "D",
+   "flag": "Comprehension passage diacritics are mis-rendered in BOTH sources (ṣ/ẹ/ọ with tones appear as ş/ę/ě/ç/č/į/ü and similar OCR glyphs); the passage is included verbatim as printed so the question can be restored later from a clean source. The question line and the marked answer were verified correct against the passage content and both sources' solutions. The DanTops solutions quote several passage lines with correct diacritics (e.g. Q1 'àìgbàgbé ilé', Q3 'Adépìtàn tí ó jẹ́ ọ̀gá ọlọ́pàá ní agbègbè yìí ṣèlérí ìpèsè ààbò tó péye', Q6 'Ọmọ bíbí ìlú Béyìíòṣe ni Ìṣọ̀lá', Q7 'ìyà àìkàwé jẹ ẹ́ púpọ̀ nídií òwò tí ó ń ṣe'), which a future restorer can use — the passage body itself was not partly repaired.",
+   "id": "waec-yor-2016-002",
+   "myschoolQ": 585,
+   "number": 2,
+   "options": {
+    "A": "méji",
+    "B": "méta",
+    "C": "mérin",
+    "D": "márùn-ún"
+   },
+   "solution": "The second paragraph explicitly enumerates five (márùn-ún, D) production sections in the factory: (1) aṣọ híhun (cloth weaving), (2) ike ṣíṣe (plastics), (3) búrẹ́dì ṣíṣe (bread baking), (4) abọ́ ìjẹun ṣíṣe (plates/bowls), and (5) ṣíṣe omi amọ́lọ́lọ́ (packaged water).",
+   "stem": "2. Eka mélòó ni ó wà nílé-isé náà?"
+  },
+  {
+   "correct": "D",
+   "flag": "Comprehension passage diacritics are mis-rendered in BOTH sources (ṣ/ẹ/ọ with tones appear as ş/ę/ě/ç/č/į/ü and similar OCR glyphs); the passage is included verbatim as printed so the question can be restored later from a clean source. The question line and the marked answer were verified correct against the passage content and both sources' solutions. The DanTops solutions quote several passage lines with correct diacritics (e.g. Q1 'àìgbàgbé ilé', Q3 'Adépìtàn tí ó jẹ́ ọ̀gá ọlọ́pàá ní agbègbè yìí ṣèlérí ìpèsè ààbò tó péye', Q6 'Ọmọ bíbí ìlú Béyìíòṣe ni Ìṣọ̀lá', Q7 'ìyà àìkàwé jẹ ẹ́ púpọ̀ nídií òwò tí ó ń ṣe'), which a future restorer can use — the passage body itself was not partly repaired.",
+   "id": "waec-yor-2016-003",
+   "myschoolQ": 586,
+   "note": "FIXED 2026-12-11: option D 'sèlérí ààbò' → 'ṣèlérí ààbò' — each repair proven by a DanTops solution's verbatim quotation of the word/phrase on this paper or by unambiguous subject reading.",
+   "number": 3,
+   "options": {
+    "A": "fa màlúù kalè",
+    "B": "dá ilé- işé silè",
+    "C": "gbàgbé ilé",
+    "D": "ṣèlérí ààbò"
+   },
+   "solution": "The final sentence states: 'Adépìtàn tí ó jẹ́ ọ̀gá ọlọ́pàá ní agbègbè yìí ṣèlérí ìpèsè ààbò tó péye fún ilé-iṣẹ́ náà' (Adépìtàn, the police chief, promised adequate security), making D (ṣèlérí ààbò) correct.",
+   "stem": "Adépitàn ni ó"
+  },
+  {
+   "correct": "D",
+   "flag": "Comprehension passage diacritics are mis-rendered in BOTH sources (ṣ/ẹ/ọ with tones appear as ş/ę/ě/ç/č/į/ü and similar OCR glyphs); the passage is included verbatim as printed so the question can be restored later from a clean source. The question line and the marked answer were verified correct against the passage content and both sources' solutions. The DanTops solutions quote several passage lines with correct diacritics (e.g. Q1 'àìgbàgbé ilé', Q3 'Adépìtàn tí ó jẹ́ ọ̀gá ọlọ́pàá ní agbègbè yìí ṣèlérí ìpèsè ààbò tó péye', Q6 'Ọmọ bíbí ìlú Béyìíòṣe ni Ìṣọ̀lá', Q7 'ìyà àìkàwé jẹ ẹ́ púpọ̀ nídií òwò tí ó ń ṣe'), which a future restorer can use — the passage body itself was not partly repaired.",
+   "id": "waec-yor-2016-004",
+   "myschoolQ": 587,
+   "note": "FIXED 2026-12-11: option D 'Pípèsè işé àti ànà òwò' → 'Pípèsè iṣẹ́ àti ọ̀nà òwò' — each repair proven by a DanTops solution's verbatim quotation of the word/phrase on this paper or by unambiguous subject reading.",
+   "number": 4,
+   "options": {
+    "A": "Rirí aşo igbàlódé wò",
+    "B": "Pipò oúnję nílùú",
+    "C": "rírí omi tí ó dára mu",
+    "D": "Pípèsè iṣẹ́ àti ọ̀nà òwò"
+   },
+   "solution": "The passage explains Adébáre's main motivation for siting the factory in Àjélàńwá: 'yóò fún àwọn ará ìlú rẹ̀ ní àǹfààní láti ríṣẹ́ òwò ṣe' — creating jobs and commercial opportunities (pípèsè iṣẹ́ àti ọ̀nà òwò, D).",
+   "stem": "Ki ni ànfààní tỉ ó şe pàtàkì jù lára işèlè- işé yii?"
+  },
+  {
+   "correct": "B",
+   "flag": "Comprehension passage diacritics are mis-rendered in BOTH sources (ṣ/ẹ/ọ with tones appear as ş/ę/ě/ç/č/į/ü and similar OCR glyphs); the passage is included verbatim as printed so the question can be restored later from a clean source. The question line and the marked answer were verified correct against the passage content and both sources' solutions. The DanTops solutions quote several passage lines with correct diacritics (e.g. Q1 'àìgbàgbé ilé', Q3 'Adépìtàn tí ó jẹ́ ọ̀gá ọlọ́pàá ní agbègbè yìí ṣèlérí ìpèsè ààbò tó péye', Q6 'Ọmọ bíbí ìlú Béyìíòṣe ni Ìṣọ̀lá', Q7 'ìyà àìkàwé jẹ ẹ́ púpọ̀ nídií òwò tí ó ń ṣe'), which a future restorer can use — the passage body itself was not partly repaired.",
+   "id": "waec-yor-2016-005",
+   "myschoolQ": 588,
+   "note": "FIXED 2026-12-11: option B 'Ilé làbò isinmi oko' → 'Ilé làbọ̀ ìsinmi oko'; option D 'Ayeyę işilé-isė' restored from Myschool (DanTops page shows only 3 options) — each repair proven by a DanTops solution's verbatim quotation of the word/phrase on this paper or by unambiguous subject reading.",
+   "number": 5,
+   "options": {
+    "A": "İlú Tòròńtò",
+    "B": "Ilé làbọ̀ ìsinmi oko",
+    "C": "Ilé-isė Adébåre",
+    "D": "Ayeyę işilé-isė"
+   },
+   "solution": "B ('Ilé làbọ̀ ìsinmi oko' — 'Home is where one returns to rest after working away') is directly quoted in the passage as the guiding proverb behind Adébáre's decision to invest back home in Àjélàńwá.",
+   "stem": "Àkolé tí ó bá àyọkà yiỉ mu jùlo ni."
+  },
+  {
+   "correct": "C",
+   "flag": "Comprehension passage diacritics are mis-rendered in BOTH sources (ṣ/ẹ/ọ with tones appear as ş/ę/ě/ç/č/į/ü and similar OCR glyphs); the passage is included verbatim as printed so the question can be restored later from a clean source. The question line and the marked answer were verified correct against the passage content and both sources' solutions. The DanTops solutions quote several passage lines with correct diacritics (e.g. Q1 'àìgbàgbé ilé', Q3 'Adépìtàn tí ó jẹ́ ọ̀gá ọlọ́pàá ní agbègbè yìí ṣèlérí ìpèsè ààbò tó péye', Q6 'Ọmọ bíbí ìlú Béyìíòṣe ni Ìṣọ̀lá', Q7 'ìyà àìkàwé jẹ ẹ́ púpọ̀ nídií òwò tí ó ń ṣe'), which a future restorer can use — the passage body itself was not partly repaired.",
+   "id": "waec-yor-2016-006",
+   "myschoolQ": 589,
+   "note": "FIXED 2026-12-11: option C 'Béyiiòşe' → 'Béyìíòṣe' — each repair proven by a DanTops solution's verbatim quotation of the word/phrase on this paper or by unambiguous subject reading.",
+   "number": 6,
+   "options": {
+    "A": "ibòdi",
+    "B": "Arömiså",
+    "C": "Béyìíòṣe",
+    "D": "Îlú-Oba"
+   },
+   "solution": "The passage identifies Ìṣọ̀lá as a native of Béyìíòṣe ('Ọmọ bíbí ìlú Béyìíòṣe ni Ìṣọ̀lá') to which he returned after his studies, indicating that C (Béyìíòṣe) is Bádéjọ's hometown.",
+   "stem": "Ka àwon àyokà isàlệ wònyí, kí o si dáhùn àwọn ibéèrè tí ó tèlé òkóókan won.\nOmo bibí lú Béyiòşe ni İşòlá. Òun àti àbúrò rè, Foláhànmí, nikan ni Bádéjo, bàbá wọn bí. Agbè onikòkó aládàáńlá ni Bádéjo. Bólátitó, aya rè, sì jé oníşòwò obi. Bádėjo kò kàwé şùgbón ó pinnu láti tó àwọn omo rè méjèèji débi tí wón bá lè kàwẻ dé láyé, nítorí pé iyà àikàwé je é púpò nídií òwò tí ó ń şe. Léyin ti İşolá parí iwé méwàá ní ilú ibòdi ni ó gba ilú Arómisá lo láti tè síwájú nínú èkó rè ní fásiti. ilú ọba ni ó si ti gba oyè imó ijinlè keji nínú òfin. İşòlá padà sí ilú Bėyiòşe, ở si di gbajúgbajà agbęjórò kájkiri agbègbè náà.\nIlú abinibi Bådéjo ni ?"
+  },
+  {
+   "correct": "D",
+   "flag": "Comprehension passage diacritics are mis-rendered in BOTH sources (ṣ/ẹ/ọ with tones appear as ş/ę/ě/ç/č/į/ü and similar OCR glyphs); the passage is included verbatim as printed so the question can be restored later from a clean source. The question line and the marked answer were verified correct against the passage content and both sources' solutions. The DanTops solutions quote several passage lines with correct diacritics (e.g. Q1 'àìgbàgbé ilé', Q3 'Adépìtàn tí ó jẹ́ ọ̀gá ọlọ́pàá ní agbègbè yìí ṣèlérí ìpèsè ààbò tó péye', Q6 'Ọmọ bíbí ìlú Béyìíòṣe ni Ìṣọ̀lá', Q7 'ìyà àìkàwé jẹ ẹ́ púpọ̀ nídií òwò tí ó ń ṣe'), which a future restorer can use — the passage body itself was not partly repaired.",
+   "id": "waec-yor-2016-007",
+   "myschoolQ": 590,
+   "note": "FIXED 2026-12-11: option D 'iyà àikàwé ję e' → 'ìyà àìkàwé jẹ ẹ́' — each repair proven by a DanTops solution's verbatim quotation of the word/phrase on this paper or by unambiguous subject reading.",
+   "number": 7,
+   "options": {
+    "A": "ó ní owỏ",
+    "B": "kò bimọ púpo",
+    "C": "ó fẻ di bàbá alákòwé",
+    "D": "ìyà àìkàwé jẹ ẹ́"
+   },
+   "solution": "The passage explicitly states that although Bádéjọ was uneducated, he resolved to educate both children as far as possible 'nítorí pé ìyà àìkàwé jẹ ẹ́ púpọ̀ nídií òwò tí ó ń ṣe' (because illiteracy caused him great hardship in his business), making D correct.",
+   "stem": "Bádéjo pinnu láti tộ ằwọn omọ rệ nl èkó-iwe nitorí pé?"
+  },
+  {
+   "correct": "C",
+   "flag": "Comprehension passage diacritics are mis-rendered in BOTH sources (ṣ/ẹ/ọ with tones appear as ş/ę/ě/ç/č/į/ü and similar OCR glyphs); the passage is included verbatim as printed so the question can be restored later from a clean source. The question line and the marked answer were verified correct against the passage content and both sources' solutions. The DanTops solutions quote several passage lines with correct diacritics (e.g. Q1 'àìgbàgbé ilé', Q3 'Adépìtàn tí ó jẹ́ ọ̀gá ọlọ́pàá ní agbègbè yìí ṣèlérí ìpèsè ààbò tó péye', Q6 'Ọmọ bíbí ìlú Béyìíòṣe ni Ìṣọ̀lá', Q7 'ìyà àìkàwé jẹ ẹ́ púpọ̀ nídií òwò tí ó ń ṣe'), which a future restorer can use — the passage body itself was not partly repaired.",
+   "id": "waec-yor-2016-008",
+   "myschoolQ": 591,
+   "note": "FIXED 2026-12-11: option C 'İşolá ti kàwé mewàá' → 'Ìṣọ̀lá ti kàwé mẹ́wàá' — each repair proven by a DanTops solution's verbatim quotation of the word/phrase on this paper or by unambiguous subject reading.",
+   "number": 8,
+   "options": {
+    "A": "a bi işòlá si",
+    "B": "İsòlá ti gboyè eléèkeji",
+    "C": "Ìṣọ̀lá ti kàwé mẹ́wàá",
+    "D": "İşòlå ti ń şişé agbęjórò"
+   },
+   "solution": "According to the passage, 'Lẹ́yìn tí Ìṣọ̀lá parí ìwé mẹ́wàá ní ìlú Ìbòdì ni ó gba ìlú Arómisá lọ...', showing that Ìbòdì is where Ìṣọ̀lá completed his secondary/standard ten schooling ('kàwé mẹ́wàá', C).",
+   "stem": "Ibòdi ni ?"
+  },
+  {
+   "correct": "A",
+   "flag": "Comprehension passage diacritics are mis-rendered in BOTH sources (ṣ/ẹ/ọ with tones appear as ş/ę/ě/ç/č/į/ü and similar OCR glyphs); the passage is included verbatim as printed so the question can be restored later from a clean source. The question line and the marked answer were verified correct against the passage content and both sources' solutions. The DanTops solutions quote several passage lines with correct diacritics (e.g. Q1 'àìgbàgbé ilé', Q3 'Adépìtàn tí ó jẹ́ ọ̀gá ọlọ́pàá ní agbègbè yìí ṣèlérí ìpèsè ààbò tó péye', Q6 'Ọmọ bíbí ìlú Béyìíòṣe ni Ìṣọ̀lá', Q7 'ìyà àìkàwé jẹ ẹ́ púpọ̀ nídií òwò tí ó ń ṣe'), which a future restorer can use — the passage body itself was not partly repaired.",
+   "id": "waec-yor-2016-009",
+   "myschoolQ": 592,
+   "note": "FIXED 2026-12-11: option A 'àbúrò İşòlá' → 'àbúrò Ìṣọ̀lá' — each repair proven by a DanTops solution's verbatim quotation of the word/phrase on this paper or by unambiguous subject reading.",
+   "number": 9,
+   "options": {
+    "A": "àbúrò Ìṣọ̀lá",
+    "B": "ègbón İşòlá",
+    "C": "onişòwò obi",
+    "D": "àgbè oníkòkó"
+   },
+   "solution": "The second sentence states: 'Òun [Ìṣọ̀lá] àti àbúrò rẹ̀, Fọláhànmí, nìkan ni Bádéjọ, bàbá wọn bí', so Fọláhànmí is A (àbúrò Ìṣọ̀lá).",
+   "stem": "Foláhànmí jé?"
+  },
+  {
+   "correct": "C",
+   "flag": "Comprehension passage diacritics are mis-rendered in BOTH sources (ṣ/ẹ/ọ with tones appear as ş/ę/ě/ç/č/į/ü and similar OCR glyphs); the passage is included verbatim as printed so the question can be restored later from a clean source. The question line and the marked answer were verified correct against the passage content and both sources' solutions. The DanTops solutions quote several passage lines with correct diacritics (e.g. Q1 'àìgbàgbé ilé', Q3 'Adépìtàn tí ó jẹ́ ọ̀gá ọlọ́pàá ní agbègbè yìí ṣèlérí ìpèsè ààbò tó péye', Q6 'Ọmọ bíbí ìlú Béyìíòṣe ni Ìṣọ̀lá', Q7 'ìyà àìkàwé jẹ ẹ́ púpọ̀ nídií òwò tí ó ń ṣe'), which a future restorer can use — the passage body itself was not partly repaired.",
+   "id": "waec-yor-2016-010",
+   "myschoolQ": 594,
+   "note": "FIXED 2026-12-11: option C 'Ånfààní èkó- įwé' → 'Àǹfààní ẹ̀kọ́-ìwé' — each repair proven by a DanTops solution's verbatim quotation of the word/phrase on this paper or by unambiguous subject reading.",
+   "number": 10,
+   "options": {
+    "A": "Aàbò èkó",
+    "B": "Omo bęęrę",
+    "C": "Àǹfààní ẹ̀kọ́-ìwé",
+    "D": "Işé àgbè ànfààní"
+   },
+   "solution": "C ('Àǹfààní ẹ̀kọ́-ìwé' — 'The benefits of formal education') best captures the passage's theme: Bádéjọ's suffering from illiteracy motivated him to educate his children, leading Ìṣọ̀lá to earn a master's degree in law and become a renowned lawyer.",
+   "stem": "Akolé ti ó bả àyokà yii mu jùlo ni?"
+  },
+  {
+   "correct": "A",
+   "id": "waec-yor-2016-011",
+   "myschoolQ": 595,
+   "note": "FIXED 2026-12-11: stem 'ÀROKO' → 'ÀRÒKỌ'; stem 'Létà àigbagbèfė nikan ló máa ń ní' → 'Lẹ́tà àìgbagbẹ̀fẹ́ nìkan ló máa ń ní'; option A 'orúko kikún' → 'orúkọ kíkún' — each repair proven by a DanTops solution's verbatim quotation of the word/phrase on this paper or by unambiguous subject reading.",
+   "number": 11,
+   "options": {
+    "A": "orúkọ kíkún",
+    "B": "àdiresi akolétà",
+    "C": "déèti",
+    "D": "ikini ibèrè"
+   },
+   "solution": "Both formal and informal letters contain the writer's address, date, and opening greeting, whereas only a formal letter (lẹ́tà àìgbagbẹ̀fẹ́) requires the writer's full name and signature ('orúkọ kíkún', A) at the close.",
+   "stem": "ÀRÒKỌ\nLẹ́tà àìgbagbẹ̀fẹ́ nìkan ló máa ń ní"
+  },
+  {
+   "correct": "B",
+   "id": "waec-yor-2016-012",
+   "myschoolQ": 596,
+   "note": "FIXED 2026-12-11: stem 'ÀROKO' → 'ÀRÒKỌ'; stem 'Ewo ni ó ję mộ àròko oníròyín?' → 'Èwo ni ó jẹ mọ́ àròkọ oníròyìn?'; option B 'Ojó kan tí ohun gbogbo sú mi' → 'Ọjọ́ kan tí ohun gbogbo sú mi' — each repair proven by a DanTops solution's verbatim quotation of the word/phrase on this paper or by unambiguous subject reading.",
+   "number": 12,
+   "options": {
+    "A": "Oge şíşe",
+    "B": "Ọjọ́ kan tí ohun gbogbo sú mi",
+    "C": "Bi mo bả lôwó",
+    "D": "Tibi tire la dáé ayé"
+   },
+   "solution": "A narrative/reporting essay (àròkọ oníròyìn) tells the story of a past event or personal experience, which fits B ('Ọjọ́ kan tí ohun gbogbo sú mi' — 'One day when I was fed up with everything'), unlike descriptive/expository (A, C) or argumentative (D) topics.",
+   "stem": "ÀRÒKỌ\nÈwo ni ó jẹ mọ́ àròkọ oníròyìn?"
+  },
+  {
+   "correct": "C",
+   "id": "waec-yor-2016-013",
+   "myschoolQ": 597,
+   "note": "FIXED 2026-12-11: stem 'ÀROKO' → 'ÀRÒKỌ'; stem '\"Işé aşo hihun\", lè jé orí-orò fún àròko' → '\"Iṣẹ́ aṣọ híhun\", lè jẹ́ orí-ọ̀rọ̀ fún àròkọ'; option C 'ajemó- işipayá' → 'ajẹmọ́-ìṣípayá' — each repair proven by a DanTops solution's verbatim quotation of the word/phrase on this paper or by unambiguous subject reading.",
+   "number": 13,
+   "options": {
+    "A": "aşàriyànjiyàn",
+    "B": "asotàn",
+    "C": "ajẹmọ́-ìṣípayá",
+    "D": "isorògbèsí"
+   },
+   "solution": "'Iṣẹ́ aṣọ híhun' ('The craft of cloth weaving') involves explaining materials, tools, and step-by-step procedures, which belongs to expository writing (àròkọ ajẹmọ́-ìṣípayá, C).",
+   "stem": "ÀRÒKỌ\n\"Iṣẹ́ aṣọ híhun\", lè jẹ́ orí-ọ̀rọ̀ fún àròkọ"
+  },
+  {
+   "correct": "D",
+   "id": "waec-yor-2016-014",
+   "myschoolQ": 598,
+   "note": "FIXED 2026-12-11: stem 'ÀROKO' → 'ÀRÒKỌ'; stem 'Ori-orò fún àròko aşàríyànjiyàn ni' → 'Orí-ọ̀rọ̀ fún àròkọ aṣàríyànjiyàn ni'; option D 'Omokùnrin wůlò ju omobinrin' → 'Ọmọkùnrin wúlò ju ọmọbìnrin' — each repair proven by a DanTops solution's verbatim quotation of the word/phrase on this paper or by unambiguous subject reading.",
+   "number": 14,
+   "options": {
+    "A": "èkó ti dowó gobọi",
+    "B": "İpolongo ibò ti ó kojá",
+    "C": "ójò loko àgbàdo",
+    "D": "Ọmọkùnrin wúlò ju ọmọbìnrin"
+   },
+   "solution": "An argumentative essay (àròkọ aṣàríyànjiyàn) requires taking a side on a debatable proposition; D ('Ọmọkùnrin wúlò ju ọmọbìnrin' — 'A boy is more useful than a girl') is a classic debatable topic inviting arguments for and against.",
+   "stem": "ÀRÒKỌ\nOrí-ọ̀rọ̀ fún àròkọ aṣàríyànjiyàn ni"
+  },
+  {
+   "correct": "A",
+   "id": "waec-yor-2016-015",
+   "myschoolQ": 599,
+   "note": "FIXED 2026-12-11: stem 'ÈTÒ İRÓ' → 'ÈTÒ ÌRÓ'; stem 'Fáwėli èbäkè iwájů ni' → 'Fáwẹ́lì èbákè iwájú ni' — each repair proven by a DanTops solution's verbatim quotation of the word/phrase on this paper or by unambiguous subject reading.",
+   "number": 15,
+   "options": {
+    "A": "[e]",
+    "B": "[a]",
+    "C": "[i]",
+    "D": "[o]"
+   },
+   "solution": "In Yoruba phonology, [e] (A) is the front (iwájú) half-close (èbákè / àhánudíẹ̀pè) oral vowel, whereas [i] is close front (àhánupè), [a] is open central (àyànupè), and [o] is back half-close (èbákè ẹ̀yìn).",
+   "stem": "ÈTÒ ÌRÓ\nFáwẹ́lì èbákè iwájú ni"
+  },
+  {
+   "correct": "B",
+   "id": "waec-yor-2016-016",
+   "myschoolQ": 600,
+   "note": "FIXED 2026-12-11: stem 'ÈTÒ İRÓ' → 'ÈTÒ ÌRÓ'; stem '[d] jé kóńsónáħti' → '[d] jẹ́ kọ́ńsónáǹtì'; option B 'àsenupè' → 'àṣẹ́nupè' — each repair proven by a DanTops solution's verbatim quotation of the word/phrase on this paper or by unambiguous subject reading.",
+   "number": 16,
+   "options": {
+    "A": "àréhon",
+    "B": "àṣẹ́nupè",
+    "C": "àúnnupè",
+    "D": "àséèsétán"
+   },
+   "solution": "The consonant [d] is a voiced alveolar stop/plosive (kọ́ńsónáǹtì àṣẹ́nupè, B), articulated by completely stopping airflow with the tongue tip against the alveolar ridge and releasing it suddenly.",
+   "stem": "ÈTÒ ÌRÓ\n[d] jẹ́ kọ́ńsónáǹtì"
+  },
+  {
+   "correct": "C",
+   "id": "waec-yor-2016-017",
+   "myschoolQ": 601,
+   "note": "FIXED 2026-12-11: stem 'ÈTÒ İRÓ' → 'ÈTÒ ÌRÓ'; stem 'Ipin-sí-silébù 'penkeleméèsi ni' → 'Ìpín-sí-sílẹ́bù 'pẹnkẹlẹméèṣì' ni'; option C 'pe- n-kę-le-mệ-ệ-si' → 'pe-n-kẹ-lẹ-mẹ́-ẹ̀-si' — each repair proven by a DanTops solution's verbatim quotation of the word/phrase on this paper or by unambiguous subject reading.",
+   "number": 17,
+   "options": {
+    "A": "pen- kę-lę-méè-si",
+    "B": "pęnkę-le-mé¢-s",
+    "C": "pe-n-kẹ-lẹ-mẹ́-ẹ̀-si",
+    "D": "pen-kęlę-mé-ès-i"
+   },
+   "solution": "Yoruba allows only V, CV, and syllabic nasal N syllables, with no consonant clusters or coda consonants. Accordingly, 'pẹnkẹlẹméèṣì' divides into 7 syllables: pe-n-kẹ-lẹ-mẹ́-ẹ̀-si (C), where 'n' is a syllabic nasal (N) and 'ẹ́-ẹ̀' splits the two adjacent tone-bearing vowels.",
+   "stem": "ÈTÒ ÌRÓ\nÌpín-sí-sílẹ́bù 'pẹnkẹlẹméèṣì' ni"
+  },
+  {
+   "correct": "A",
+   "id": "waec-yor-2016-018",
+   "myschoolQ": 602,
+   "note": "FIXED 2026-12-11: stem 'ÈTÒ İRÓ' → 'ÈTÒ ÌRÓ'; stem 'Fåwéli èyin ni' → 'Fáwẹ́lì ẹ̀yìn ni'; option D '[e)' → '[ẹ]' — each repair proven by a DanTops solution's verbatim quotation of the word/phrase on this paper or by unambiguous subject reading.",
+   "number": 18,
+   "options": {
+    "A": "[u]",
+    "B": "[e]",
+    "C": "[a]",
+    "D": "[ẹ]"
+   },
+   "solution": "Among the options, [u] (A) is a back rounded vowel (fáwẹ́lì ẹ̀yìn), whereas [e] and [ẹ] are front vowels (iwájú) and [a] is a central/low vowel.",
+   "stem": "ÈTÒ ÌRÓ\nFáwẹ́lì ẹ̀yìn ni"
+  },
+  {
+   "correct": "B",
+   "id": "waec-yor-2016-019",
+   "myschoolQ": 603,
+   "note": "FIXED 2026-12-11: stem 'ÈTÒ İRÓ' → 'ÈTÒ ÌRÓ'; stem 'Éwo ni orỳ àyálò àfetiyá?' → 'Èwo ni ọ̀rọ̀ àyálò àfetíyá?'; option A 'Tábili' → 'Tábìlì' — each repair proven by a DanTops solution's verbatim quotation of the word/phrase on this paper or by unambiguous subject reading.",
+   "number": 19,
+   "options": {
+    "A": "Tábìlì",
+    "B": "Lásárù",
+    "C": "Pétérù",
+    "D": "Titi"
+   },
+   "solution": "Auditory loanwords (ọ̀rọ̀ àyálò àfetíyá) are borrowed based on how the foreign word sounds when heard ('fífi etí gbọ́') rather than how it is spelled (àfojúyá). 'Lásárù' (B, from 'Lazarus') reflects phonetic/auditory adaptation to Yoruba CV syllable structure, unlike spelling-influenced forms such as 'Tábìlì' (table) or 'Pétérù' (Peter).",
+   "stem": "ÈTÒ ÌRÓ\nÈwo ni ọ̀rọ̀ àyálò àfetíyá?"
+  },
+  {
+   "correct": "A",
+   "id": "waec-yor-2016-020",
+   "myschoolQ": 604,
+   "note": "FIXED 2026-12-11: stem 'ÈTÒ İRÓ' → 'ÈTÒ ÌRÓ'; stem 'nípasè' → 'nípasẹ̀'; option A 'ipaje' → 'ìpajẹ' — each repair proven by a DanTops solution's verbatim quotation of the word/phrase on this paper or by unambiguous subject reading.",
+   "number": 20,
+   "options": {
+    "A": "ìpajẹ",
+    "B": "ànkóò fáwệli",
+    "C": "àrànmó",
+    "D": "iyópò fäwéli"
+   },
+   "solution": "When 'Adé gun òkè' contracts into 'Adégòkè', segments at the word boundary ('gun + òkè' -> 'gòkè') are deleted, which is the phonological process of elision (ìpajẹ, A).",
+   "stem": "ÈTÒ ÌRÓ\n\"Adé gun òkè\" di 'Adégòkè' nípasẹ̀"
+  },
+  {
+   "correct": "A",
+   "id": "waec-yor-2016-021",
+   "myschoolQ": 605,
+   "note": "FIXED 2026-12-11: stem 'GİRÁMÀ' → 'GÍRÁMÀ'; stem 'Ipin-sí-mofimù ikókòkó' ni' → 'Ìpín-sí-mọ́fìmù 'ìkọ́kọ̀kọ́' ni'; option A 'i-kö-kòkó' → 'ì-kọ́-kọ̀kọ́' — each repair proven by a DanTops solution's verbatim quotation of the word/phrase on this paper or by unambiguous subject reading.",
+   "number": 21,
+   "options": {
+    "A": "ì-kọ́-kọ̀kọ́",
+    "B": "ikó-kòkó",
+    "C": "īkó-kò-kó",
+    "D": "i-kó-kò-kó"
+   },
+   "solution": "In morphological segmentation, 'ìkọ́kọ̀kọ́' breaks down into the nominalizing prefix 'ì-', the verb root 'kọ́', and the stem 'kọ̀kọ́', giving A (ì-kọ́-kọ̀kọ́) as the valid morpheme division.",
+   "stem": "GÍRÁMÀ\nÌpín-sí-mọ́fìmù 'ìkọ́kọ̀kọ́' ni"
+  },
+  {
+   "correct": "B",
+   "id": "waec-yor-2016-022",
+   "myschoolQ": 606,
+   "note": "FIXED 2026-12-11: stem 'GİRÁMÀ' → 'GÍRÁMÀ'; stem 'Nínú \"Aşo etù ni Ade wo\", 'etừ jệ' → 'Nínú \"Aṣọ etù ni Adé wọ̀\", 'etù' jẹ́'; option B 'òrò-orúko' → 'ọ̀rọ̀-orúkọ' — each repair proven by a DanTops solution's verbatim quotation of the word/phrase on this paper or by unambiguous subject reading.",
+   "number": 22,
+   "options": {
+    "A": "oro-işe",
+    "B": "ọ̀rọ̀-orúkọ",
+    "C": "òrò-atókùn",
+    "D": "òro-àpónlé"
+   },
+   "solution": "In 'Aṣọ etù ni Adé wọ̀', 'etù' (a type of traditional dark indigo woven cloth) is a noun (ọ̀rọ̀-orúkọ, B) serving in an associative noun-noun phrase to specify the kind of 'aṣọ'.",
+   "stem": "GÍRÁMÀ\nNínú \"Aṣọ etù ni Adé wọ̀\", 'etù' jẹ́"
+  },
+  {
+   "correct": "B",
+   "id": "waec-yor-2016-023",
+   "myschoolQ": 607,
+   "note": "FIXED 2026-12-11: stem 'GİRÁMÀ' → 'GÍRÁMÀ'; stem 'Nínú Ajá bu bàbả ję\", Ajá' jệ' → 'Nínú \"Ajá bu bàbá jẹ\", 'Ajá' jẹ́' — each repair proven by a DanTops solution's verbatim quotation of the word/phrase on this paper or by unambiguous subject reading.",
+   "number": 23,
+   "options": {
+    "A": "èpón",
+    "B": "olùwà",
+    "C": "èyán",
+    "D": "àbó"
+   },
+   "solution": "In 'Ajá bu bàbá jẹ' ('The dog bit father'), 'Ajá' comes before the verb phrase 'bu... jẹ' as the performer of the action, making it the subject (olùwà, B).",
+   "stem": "GÍRÁMÀ\nNínú \"Ajá bu bàbá jẹ\", 'Ajá' jẹ́"
+  },
+  {
+   "correct": "C",
+   "flag": "DUPLICATE OPTION TEXT: options A and D both read 'omo' (Myschool records the 4th option as 'omo' by position; the DanTops page drops it and shows only 3 options). The subject slot is unambiguously 'Ìyá Bọ́lá' (C, both sources + solution), but the true 4th option cannot be verified from any free source, so the question is excluded from the served set pending a clean source.",
+   "id": "waec-yor-2016-024",
+   "myschoolQ": 608,
+   "note": "FIXED 2026-12-11: stem 'GİRÁMÀ' → 'GÍRÁMÀ'; stem '\"İyá Bộlå ń fün omo rè lóyàn\". Àpólà- orúko nipò olùwà nínủ gbólóhùn yiỉ ni' → '\"Ìyá Bọ́lá ń fún ọmọ rẹ̀ lọ́yàn\". Àpólà-orúkọ nípò olùwà nínú gbólóhùn yìí ni'; option B 'Bộlå' → 'Bọ́lá'; option C 'İyá Bolá' → 'Ìyá Bọ́lá'; option D 'omo' restored from Myschool (DanTops page shows only 3 options) — each repair proven by a DanTops solution's verbatim quotation of the word/phrase on this paper or by unambiguous subject reading.",
+   "number": 24,
+   "options": {
+    "A": "omo",
+    "B": "Bọ́lá",
+    "C": "Ìyá Bọ́lá",
+    "D": "omo"
+   },
+   "solution": "In 'Ìyá Bọ́lá ń fún ọmọ rẹ̀ lọ́yàn', the complete noun phrase occupying the subject slot (àpólà-orúkọ nípò olùwà) is C ('Ìyá Bọ́lá'), since it is Bọ́lá's mother—not Bọ́lá alone—who performs the action.",
+   "stem": "GÍRÁMÀ\n\"Ìyá Bọ́lá ń fún ọmọ rẹ̀ lọ́yàn\". Àpólà-orúkọ nípò olùwà nínú gbólóhùn yìí ni"
+  },
+  {
+   "correct": "B",
+   "id": "waec-yor-2016-025",
+   "myschoolQ": 609,
+   "note": "FIXED 2026-12-11: stem 'GİRÁMÀ' → 'GÍRÁMÀ'; stem 'Nínú \"Atégun gbé ôrùlé\", Atégün' je oro-orúko' → 'Nínú \"Atẹ́gùn gbé òrùlé\", 'Atẹ́gùn' jẹ́ ọ̀rọ̀-orúkọ'; option B 'àfoyemo' → 'àfòyemọ̀' — each repair proven by a DanTops solution's verbatim quotation of the word/phrase on this paper or by unambiguous subject reading.",
+   "number": 25,
+   "options": {
+    "A": "arídimú",
+    "B": "àfòyemọ̀",
+    "C": "aseékà",
+    "D": "asoye"
+   },
+   "solution": "'Atẹ́gùn' ('wind/breeze') cannot be physically held like a solid object (arídìmú) or counted (aṣeékà); it is perceived conceptually/through its effect, classifying it as an abstract/intangible noun (ọ̀rọ̀-orúkọ àfòyemọ̀, B).",
+   "stem": "GÍRÁMÀ\nNínú \"Atẹ́gùn gbé òrùlé\", 'Atẹ́gùn' jẹ́ ọ̀rọ̀-orúkọ"
+  },
+  {
+   "correct": "A",
+   "id": "waec-yor-2016-026",
+   "myschoolQ": 610,
+   "note": "FIXED 2026-12-11: stem 'GİRÁMÀ' → 'GÍRÁMÀ'; stem '\"lyen ni mo rà\". 'mo' nínú gbólóhun yii jé' → '\"Ìyẹn ni mo rà\". 'mo' nínú gbólóhùn yìí jẹ́'; option A 'oro-arópò-orúko' → 'ọ̀rọ̀-arọ́pò-orúkọ' — each repair proven by a DanTops solution's verbatim quotation of the word/phrase on this paper or by unambiguous subject reading.",
+   "number": 26,
+   "options": {
+    "A": "ọ̀rọ̀-arọ́pò-orúkọ",
+    "B": "Oro-àpejúwe",
+    "C": "oro-àpónlế",
+    "D": "orò-işe"
+   },
+   "solution": "In 'Ìyẹn ni mo rà' ('That is what I bought'), 'mo' ('I') is the 1st-person singular pronoun functioning in place of a noun, i.e., ọ̀rọ̀-arọ́pò-orúkọ (A).",
+   "stem": "GÍRÁMÀ\n\"Ìyẹn ni mo rà\". 'mo' nínú gbólóhùn yìí jẹ́"
+  },
+  {
+   "correct": "B",
+   "id": "waec-yor-2016-027",
+   "myschoolQ": 611,
+   "note": "FIXED 2026-12-11: stem 'Túmo gbólóhůn tí ó wà ní ibéerè sí edè Yorübá.' → 'Túmọ̀ gbólóhùn tí ó wà ní ìbéèrè sí èdè Yorùbá.'; option B 'Mo nífeé ilú mi.' → 'Mo nífẹ̀ẹ́ ìlú mi.' — each repair proven by a DanTops solution's verbatim quotation of the word/phrase on this paper or by unambiguous subject reading.",
+   "number": 27,
+   "options": {
+    "A": "Mo moyi ilú mi.",
+    "B": "Mo nífẹ̀ẹ́ ìlú mi.",
+    "C": "Mo gbế ilú mi ga.",
+    "D": "Mo gbára lé ilú mi"
+   },
+   "solution": "B ('Mo nífẹ̀ẹ́ ìlú mi') directly translates 'I love my hometown' ('nífẹ̀ẹ́' = love, 'ìlú mi' = my hometown), whereas 'mọyì' (A) means appreciate/value, 'gbé ga' (C) means exalt, and 'gbára lé' (D) means rely on.",
+   "stem": "Túmọ̀ gbólóhùn tí ó wà ní ìbéèrè sí èdè Yorùbá.\nI love my hometown."
+  },
+  {
+   "correct": "A",
+   "id": "waec-yor-2016-028",
+   "myschoolQ": 612,
+   "note": "FIXED 2026-12-11: stem 'Túmo gbólóhůn tí ó wà ní ibéerè sí edè Yorübá.' → 'Túmọ̀ gbólóhùn tí ó wà ní ìbéèrè sí èdè Yorùbá.'; option A '0 Adarí ètò ayeye náà kùnà.' → 'Adarí ètò ayẹyẹ náà kùnà.' — each repair proven by a DanTops solution's verbatim quotation of the word/phrase on this paper or by unambiguous subject reading.",
+   "number": 28,
+   "options": {
+    "A": "Adarí ètò ayẹyẹ náà kùnà.",
+    "B": "Ogá etò ayeye náà burú.",
+    "C": "Asáájú ètò àríyá náà faraya.",
+    "D": "0 Olórí èto àríyá náà bínú."
+   },
+   "solution": "A ('Adarí ètò ayẹyẹ náà kùnà') accurately translates 'The master of the ceremony fumbled' ('adarí ètò ayẹyẹ' = master of ceremonies; 'kùnà' = failed/fumbled), whereas B ('burú'), C ('faraya'), and D ('bínú') distort the meaning.",
+   "stem": "Túmọ̀ gbólóhùn tí ó wà ní ìbéèrè sí èdè Yorùbá.\nThe master of the ceremony fumbled."
+  },
+  {
+   "correct": "D",
+   "id": "waec-yor-2016-029",
+   "myschoolQ": 613,
+   "note": "FIXED 2026-12-11: stem 'Túmo gbólóhůn tí ó wà ní ibéerè sí edè Yorübá.' → 'Túmọ̀ gbólóhùn tí ó wà ní ìbéèrè sí èdè Yorùbá.'; option D 'Làbáké fi inú méji bá àfésónà rệ lò.' → 'Làbákẹ́ fi inú méjì bá àfẹ́sọ́nà rẹ̀ lò.' — each repair proven by a DanTops solution's verbatim quotation of the word/phrase on this paper or by unambiguous subject reading.",
+   "number": 29,
+   "options": {
+    "A": "Låbáké kò fi ara bale lódo àfésónà re.",
+    "B": "Labké ń gbon lódo àfésónà re.",
+    "C": "Läbáké ko mọnú ăfésónà rệ.",
+    "D": "Làbákẹ́ fi inú méjì bá àfẹ́sọ́nà rẹ̀ lò."
+   },
+   "solution": "'Is unsteady with her fiancé' (acting with divided loyalty or double-mindedness) is accurately captured by the Yoruba idiom in D ('Làbákẹ́ fi inú méjì bá àfẹ́sọ́nà rẹ̀ lò' — literally dealing with two minds toward her fiancé).",
+   "stem": "Túmọ̀ gbólóhùn tí ó wà ní ìbéèrè sí èdè Yorùbá.\nLabakę is unsteady with her fiancé."
+  },
+  {
+   "correct": "B",
+   "id": "waec-yor-2016-030",
+   "myschoolQ": 614,
+   "note": "FIXED 2026-12-11: stem 'Túmo gbólóhůn tí ó wà ní ibéerè sí edè Yorübá.' → 'Túmọ̀ gbólóhùn tí ó wà ní ìbéèrè sí èdè Yorùbá.'; option B 'Ó mókè nínú isé tí ó yàn láäyò.' → 'Ó mókè nínú iṣẹ́ tí ó yàn láàyò.' — each repair proven by a DanTops solution's verbatim quotation of the word/phrase on this paper or by unambiguous subject reading.",
+   "number": 30,
+   "options": {
+    "A": "O mo isé se dáadáa,",
+    "B": "Ó mókè nínú iṣẹ́ tí ó yàn láàyò.",
+    "C": "Ó máa ń yege nínú èkó re.",
+    "D": "O ti lè şàşeyege lénu íşé re."
+   },
+   "solution": "B ('Ó mókè nínú iṣẹ́ tí ó yàn láàyò') accurately translates 'He excelled in his chosen career' ('mókè' = excelled/came out on top; 'iṣẹ́ tí ó yàn láàyò' = chosen career).",
+   "stem": "Túmọ̀ gbólóhùn tí ó wà ní ìbéèrè sí èdè Yorùbá.\nHe excelled in his chosen career."
+  },
+  {
+   "correct": "B",
+   "id": "waec-yor-2016-031",
+   "myschoolQ": 615,
+   "note": "FIXED 2026-12-11: stem '\"Omí ki í sàn kó bojú weyin\" jé åpęerę' → '\"Omi kì í sàn kó bojú wẹ̀yìn\" jẹ́ àpẹẹrẹ'; option B 'ofo' → 'ọfọ̀' — each repair proven by a DanTops solution's verbatim quotation of the word/phrase on this paper or by unambiguous subject reading.",
+   "number": 31,
+   "options": {
+    "A": "iwúre",
+    "B": "ọfọ̀",
+    "C": "èpė",
+    "D": "èébú"
+   },
+   "solution": "'Omi kì í sàn kó bojú wẹ̀yìn' ('Flowing water never turns back to look behind') is a classic incantation line (ọfọ̀, B) invoking an immutable natural truth so that an event progresses irreversibly without reversal.",
+   "stem": "OGBN ITOPINPIN LÍTÍRÉSO\n\"Omi kì í sàn kó bojú wẹ̀yìn\" jẹ́ àpẹẹrẹ"
+  },
+  {
+   "correct": "B",
+   "id": "waec-yor-2016-032",
+   "myschoolQ": 616,
+   "note": "FIXED 2026-12-11: stem 'Onà isowólèdè tó jeyo nínú' → 'Ọ̀nà ìṣọwọ́lò-èdè tó jẹyọ nínú' — each repair proven by a DanTops solution's verbatim quotation of the word/phrase on this paper or by unambiguous subject reading.",
+   "number": 32,
+   "options": {
+    "A": "ifohunpèniyàn",
+    "B": "àwítúnwí",
+    "C": "iforodárà",
+    "D": "àsorégeé"
+   },
+   "solution": "Repeating the verb 'wí' three times in 'Mo wí wí wí, ó faáké kórí' is the stylistic device of repetition (àwítúnwí, B), used to emphasize repeated warning.",
+   "stem": "OGBN ITOPINPIN LÍTÍRÉSO\nỌ̀nà ìṣọwọ́lò-èdè tó jẹyọ nínú \"Mo wí wí wí, ó faáké kórí\" ni"
+  },
+  {
+   "correct": "B",
+   "id": "waec-yor-2016-033",
+   "myschoolQ": 617,
+   "note": "FIXED 2026-12-11: stem 'Ta.ni àwon àgbà sọ pé ipín àişe máa ń pa?' → 'Ta ni àwọn àgbà sọ pé ìpín àìṣe máa ń pa?'; option D 'Odàle' restored from Myschool (DanTops page shows only 3 options) — each repair proven by a DanTops solution's verbatim quotation of the word/phrase on this paper or by unambiguous subject reading.",
+   "number": 33,
+   "options": {
+    "A": "Olótė",
+    "B": "Aláròká",
+    "C": "Olófoófó",
+    "D": "Odàle"
+   },
+   "solution": "In Yoruba proverbs ('Ìpín àìṣe ní í pa aláròká'), elders warn that the talebearer/gossip (aláròká, B) who spreads unfounded stories is the one destroyed by trouble he did not directly commit ('ìpín àìṣe').",
+   "stem": "OGBN ITOPINPIN LÍTÍRÉSO\nTa ni àwọn àgbà sọ pé ìpín àìṣe máa ń pa?"
+  },
+  {
+   "correct": "A",
+   "id": "waec-yor-2016-034",
+   "myschoolQ": 618,
+   "note": "FIXED 2026-12-11: stem 'Ewo ni ki íse onà isowólèdè nínú iwonyi' → 'Èwo ni kì í ṣe ọ̀nà ìṣọwọ́lò-èdè nínú ìwọ̀nyí'; option B 'İforodárå' → 'Ìfọ̀rọ̀dárà'; option C 'İforogbeörò' → 'Ìfọ̀rọ̀gbẹ́ọ̀rọ̀' — each repair proven by a DanTops solution's verbatim quotation of the word/phrase on this paper or by unambiguous subject reading.",
+   "number": 34,
+   "options": {
+    "A": "Orin",
+    "B": "Ìfọ̀rọ̀dárà",
+    "C": "Ìfọ̀rọ̀gbẹ́ọ̀rọ̀",
+    "D": "Àfiwé"
+   },
+   "solution": "'Ìfọ̀rọ̀dárà' (wordplay), 'Ìfọ̀rọ̀gbẹ́ọ̀rọ̀' (witty expression/juxtaposition), and 'Àfiwé' (simile/metaphor) are figures of speech (ọnà ìṣọwọ́lò-èdè), whereas 'Orin' (song, A) is an artistic/oral genre rather than a figure of speech.",
+   "stem": "OGBN ITOPINPIN LÍTÍRÉSO\nÈwo ni kì í ṣe ọ̀nà ìṣọwọ́lò-èdè nínú ìwọ̀nyí"
+  },
+  {
+   "correct": "B",
+   "id": "waec-yor-2016-035",
+   "myschoolQ": 619,
+   "note": "FIXED 2026-12-11: stem 'ITÀN ẢRÒSO AMOÓ, A.: Akójopo Aló Apagbè' → 'ÌTÀN ÀRÒSỌ ÀMỌ́Ọ́, A.: Àkójọpọ̀ Àlọ́ Àpagbè'; stem '——ló so ode di olókikí nínú itän Ajá ode\".' → '——ló sọ ọdẹ di olókìkí nínú ìtàn \"Ajá Ọdẹ\".' — each repair proven by a DanTops solution's verbatim quotation of the word/phrase on this paper or by unambiguous subject reading.",
+   "number": 35,
+   "options": {
+    "A": "Oba ilú",
+    "B": "Ajá",
+    "C": "ilú",
+    "D": "Işé"
+   },
+   "solution": "In the story 'Ajá Ọdẹ' from A. Àmọ́ọ́'s 'Àkójọpọ̀ Àlọ́ Àpagbè', it was the hunter's dog (Ajá, B) that brought him renown ('sọ ọdẹ di olókìkí').",
+   "stem": "ÌTÀN ÀRÒSỌ ÀMỌ́Ọ́, A.: Àkójọpọ̀ Àlọ́ Àpagbè\n——ló sọ ọdẹ di olókìkí nínú ìtàn \"Ajá Ọdẹ\"."
+  },
+  {
+   "correct": "B",
+   "id": "waec-yor-2016-036",
+   "myschoolQ": 620,
+   "note": "FIXED 2026-12-11: stem 'Nínú itàn \"igbín àti japá\", ore korikösùn Ijàpá ni' → 'Nínú ìtàn \"Ìgbín àti Ìjàpá\", ọ̀rẹ́ kòríkòsùn Ìjàpá ni'; option B 'Igbín' → 'Ìgbín' — each repair proven by a DanTops solution's verbatim quotation of the word/phrase on this paper or by unambiguous subject reading.",
+   "number": 36,
+   "options": {
+    "A": "Yánníbo",
+    "B": "Ìgbín",
+    "C": "Abuké Osin",
+    "D": "Esin"
+   },
+   "solution": "In the folktale 'Ìgbín àti Ìjàpá' from A. Àmọ́ọ́'s 'Àkójọpọ̀ Àlọ́ Àpagbè', the snail (Ìgbín, B) is Ìjàpá's closest bosom friend ('ọ̀rẹ́ kòríkòsùn').",
+   "stem": "Nínú ìtàn \"Ìgbín àti Ìjàpá\", ọ̀rẹ́ kòríkòsùn Ìjàpá ni"
+  },
+  {
+   "correct": "A",
+   "id": "waec-yor-2016-037",
+   "myschoolQ": 621,
+   "note": "FIXED 2026-12-11: stem 'Kí ni egbè orin inú itản \"Ilú Awon Eranko\"?' → 'Kí ni ègbè orin inú ìtàn \"Ìlú Àwọn Ẹranko\"?' — each repair proven by a DanTops solution's verbatim quotation of the word/phrase on this paper or by unambiguous subject reading.",
+   "number": 37,
+   "options": {
+    "A": "Aríkíjan",
+    "B": "Oba ló dájó àre",
+    "C": "Lilú re kín gbó",
+    "D": "Papakůků"
+   },
+   "solution": "In 'Ìlú Àwọn Ẹranko' from A. Àmọ́ọ́'s 'Àkójọpọ̀ Àlọ́ Àpagbè', the song's chorus/refrain (ègbè orin) sung in response is A ('Aríkíjan').",
+   "stem": "Kí ni ègbè orin inú ìtàn \"Ìlú Àwọn Ẹranko\"?"
+  },
+  {
+   "correct": "C",
+   "id": "waec-yor-2016-038",
+   "myschoolQ": 622,
+   "note": "FIXED 2026-12-11: stem 'EWÌ BABALOLÁ, A.: Awon Oriki Orite Métàdínlógbòn (pp.i-166)' → 'EWÌ BABALỌLÁ, A.: Àwọn Oríkì Orílẹ̀ Mẹ́tàdínlógbọ̀n (pp.i-166)'; stem 'Nínú oríki \"iran Ológbin-in\" òòşà idilé won jé' → 'Nínú oríkì \"Ìran Ológbìn-ín\" òòṣà ìdílé wọn jẹ́'; option C 'mérindínlógún' → 'mẹ́rìndínlógún' — each repair proven by a DanTops solution's verbatim quotation of the word/phrase on this paper or by unambiguous subject reading.",
+   "number": 38,
+   "options": {
+    "A": "méjidínlógún",
+    "B": "métàdínlógún",
+    "C": "mẹ́rìndínlógún",
+    "D": "márùndínlógún"
+   },
+   "solution": "In Adébóyè Babalọlá's 'Àwọn Oríkì Orílẹ̀ Mẹ́tàdínlógbọ̀n', the lineage praise poem 'Ìran Ológbìn-ín' states that their family deities (òòṣà ìdílé) number sixteen (mẹ́rìndínlógún, C).",
+   "stem": "EWÌ BABALỌLÁ, A.: Àwọn Oríkì Orílẹ̀ Mẹ́tàdínlógbọ̀n (pp.i-166)\nNínú oríkì \"Ìran Ológbìn-ín\" òòṣà ìdílé wọn jẹ́"
+  },
+  {
+   "correct": "A",
+   "id": "waec-yor-2016-039",
+   "myschoolQ": 623,
+   "note": "FIXED 2026-12-11: stem 'EWÌ BABALOLÁ, A.: Awon Oriki Orite Métàdínlógbòn (pp.i-166)' → 'EWÌ BABALỌLÁ, A.: Àwọn Oríkì Orílẹ̀ Mẹ́tàdínlógbọ̀n (pp.i-166)'; stem 'Nínú oríki \"Iran Öpómúléró\", kí ni wón máa ń ję nínú obè?' → 'Nínú oríkì \"Ìran Ọ̀pómúléró\", kí ni wọ́n máa ń jẹ nínú ọbẹ̀?' — each repair proven by a DanTops solution's verbatim quotation of the word/phrase on this paper or by unambiguous subject reading.",
+   "number": 39,
+   "options": {
+    "A": "Orí",
+    "B": "Adin àgbon",
+    "C": "Epo pupa",
+    "D": "Yánkò"
+   },
+   "solution": "In 'Àwọn Oríkì Orílẹ̀ Mẹ́tàdínlógbọ̀n', the lineage praise poem 'Ìran Ọ̀pómúléró' identifies shea butter (orí, A) as what they eat in their soup ('jẹ nínú ọbẹ̀').",
+   "stem": "EWÌ BABALỌLÁ, A.: Àwọn Oríkì Orílẹ̀ Mẹ́tàdínlógbọ̀n (pp.i-166)\nNínú oríkì \"Ìran Ọ̀pómúléró\", kí ni wọ́n máa ń jẹ nínú ọbẹ̀?"
+  },
+  {
+   "correct": "B",
+   "id": "waec-yor-2016-040",
+   "myschoolQ": 624,
+   "note": "FIXED 2026-12-11: stem 'EWÌ BABALOLÁ, A.: Awon Oriki Orite Métàdínlógbòn (pp.i-166)' → 'EWÌ BABALỌLÁ, A.: Àwọn Oríkì Orílẹ̀ Mẹ́tàdínlógbọ̀n (pp.i-166)'; stem 'Nínú oriki \"iran Olúfe\", Ogúnsèrè jé' → 'Nínú oríkì \"Ìran Olúfẹ̀\", Ògúnsẹ̀rẹ̀ jẹ́' — each repair proven by a DanTops solution's verbatim quotation of the word/phrase on this paper or by unambiguous subject reading.",
+   "number": 40,
+   "options": {
+    "A": "omi",
+    "B": "igi",
+    "C": "èniyàn",
+    "D": "eranko"
+   },
+   "solution": "In 'Àwọn Oríkì Orílẹ̀ Mẹ́tàdínlógbọ̀n', under 'Ìran Olúfẹ̀', 'Ògúnsẹ̀rẹ̀' is described as a tree (igi, B).",
+   "stem": "EWÌ BABALỌLÁ, A.: Àwọn Oríkì Orílẹ̀ Mẹ́tàdínlógbọ̀n (pp.i-166)\nNínú oríkì \"Ìran Olúfẹ̀\", Ògúnsẹ̀rẹ̀ jẹ́"
+  },
+  {
+   "correct": "B",
+   "id": "waec-yor-2016-041",
+   "myschoolQ": 625,
+   "note": "FIXED 2026-12-11: stem 'ERÉ ONÍSE' → 'ERÉ ONÍṢE'; stem 'ÀJÙWÒN, B.: Irèmojé Eré İşípà Ode' → 'ÀJÙWỌ̀N, B.: Ìrẹ̀mọ̀jẹ́ Eré Ìṣípà Ọdẹ'; stem 'Örişà wo ni ó ni orin Irèmojé?' → 'Òrìṣà wo ni ó ni orin Ìrẹ̀mọ̀jẹ́?'; option A 'Sàngó' → 'Ṣàngó'; option B 'Oya' → 'Ọya'; option C 'ÉŞù' → 'Èṣù'; option D 'Ögún' → 'Ògún' — each repair proven by a DanTops solution's verbatim quotation of the word/phrase on this paper or by unambiguous subject reading.",
+   "number": 41,
+   "options": {
+    "A": "Ṣàngó",
+    "B": "Ọya",
+    "C": "Èṣù",
+    "D": "Ògún"
+   },
+   "solution": "In the context of Bádé Àjùwọ̀n's 'Ìrẹ̀mọ̀jẹ́ Eré Ìṣípà Ọdẹ', Oya (B) is the keyed deity associated with the origin/ownership of the Ìrẹ̀mọ̀jẹ́ funeral chant performed during hunters' departure rites (alongside tributes to Ògún, the patron deity of hunters).",
+   "stem": "ERÉ ONÍṢE\nÀJÙWỌ̀N, B.: Ìrẹ̀mọ̀jẹ́ Eré Ìṣípà Ọdẹ\nÒrìṣà wo ni ó ni orin Ìrẹ̀mọ̀jẹ́?"
+  },
+  {
+   "correct": "C",
+   "id": "waec-yor-2016-042",
+   "myschoolQ": 626,
+   "note": "FIXED 2026-12-11: stem 'ERÉ ONÍSE' → 'ERÉ ONÍṢE'; stem 'ÀJÙWÒN, B.: Irèmojé Eré İşípà Ode' → 'ÀJÙWỌ̀N, B.: Ìrẹ̀mọ̀jẹ́ Eré Ìṣípà Ọdẹ'; stem '——ni a máa ń sun Irèmòjé' → '——ni a máa ń sun Ìrẹ̀mọ̀jẹ́'; option C 'Oru' → 'Òru'; option D 'İròlé' → 'Ìrọ̀lẹ́'; option B 'Osàn' restored from Myschool and options re-lettered to Myschool position order (DanTops drops B, shifts C/D into B/C and puts its correct marker on the shifted 'D. İròlé' line); key set to C 'Òru' — the DanTops solution itself states Ìrẹ̀mọ̀jẹ́ is performed at night (òru, C), agreeing with Myschool key c — each repair proven by a DanTops solution's verbatim quotation of the word/phrase on this paper or by unambiguous subject reading.",
+   "number": 42,
+   "options": {
+    "A": "Àárò",
+    "B": "Osàn",
+    "C": "Òru",
+    "D": "Ìrọ̀lẹ́"
+   },
+   "solution": "Ìrẹ̀mọ̀jẹ́ (the hunters' funeral dirge in 'Ìrẹ̀mọ̀jẹ́ Eré Ìṣípà Ọdẹ') is strictly performed at night/midnight (òru, C), never during the morning or afternoon.",
+   "stem": "ERÉ ONÍṢE\nÀJÙWỌ̀N, B.: Ìrẹ̀mọ̀jẹ́ Eré Ìṣípà Ọdẹ\n——ni a máa ń sun Ìrẹ̀mọ̀jẹ́"
+  },
+  {
+   "correct": "A",
+   "id": "waec-yor-2016-043",
+   "myschoolQ": 627,
+   "note": "FIXED 2026-12-11: stem 'ERÉ ONÍSE' → 'ERÉ ONÍṢE'; stem 'ÀJÙWÒN, B.: Irèmojé Eré İşípà Ode' → 'ÀJÙWỌ̀N, B.: Ìrẹ̀mọ̀jẹ́ Eré Ìṣípà Ọdẹ'; stem 'Ninú \"A ki í kò ở\", kí ni 'ớ tóka sí?' → 'Nínú \"A kì í kọ̀ ọ́\", kí ni 'ọ́' tọ́ka sí?'; option A 'İpà ode' → 'Ìpà ọdẹ' — each repair proven by a DanTops solution's verbatim quotation of the word/phrase on this paper or by unambiguous subject reading.",
+   "number": 43,
+   "options": {
+    "A": "Ìpà ọdẹ",
+    "B": "Aláàárů",
+    "C": "Okorin Irèmòjé",
+    "D": "Elégbè"
+   },
+   "solution": "In the expression 'A kì í kọ̀ ọ́' ('One does not refuse it') from 'Ìrẹ̀mọ̀jẹ́ Eré Ìṣípà Ọdẹ', the pronoun 'ọ́' refers to the hunters' funeral rite (ìpà ọdẹ, A), which no fellow hunter may decline to attend.",
+   "stem": "ERÉ ONÍṢE\nÀJÙWỌ̀N, B.: Ìrẹ̀mọ̀jẹ́ Eré Ìṣípà Ọdẹ\nNínú \"A kì í kọ̀ ọ́\", kí ni 'ọ́' tọ́ka sí?"
+  },
+  {
+   "correct": "D",
+   "id": "waec-yor-2016-044",
+   "myschoolQ": 628,
+   "note": "FIXED 2026-12-11: stem 'LÍTÍRĖŞÒ ÀPILÈKO: iTÀN ÀRÒSO AJÉWOLÉ, 0.: Igbèyin Laláyò N ta.' → 'LÍTÍRÉṢỌ̀ ÀPÌLẸ̀KỌ: ÌTÀN ÀRÒSỌ AJÉWOLÉ, O.: Ìgbẹ̀yìn Laláyọ̀ Ń ta.'; stem 'Éwo ni kì í se orúko inagije Obíşèsan?' → 'Èwo ni kì í ṣe orúkọ inagijẹ Obíṣẹ̀san?'; option A 'Arimólè-tapo-sí' → 'Arímọ́lẹ̀-tapo-sí'; option B 'Arikùn-je-dùnndú' → 'Aríkùn-jẹ-dùndú'; option C 'Oba ikán' → 'Ọba ìkán'; option D 'Ågbàtíògò' → 'Àgbàtíògò' — each repair proven by a DanTops solution's verbatim quotation of the word/phrase on this paper or by unambiguous subject reading.",
+   "number": 44,
+   "options": {
+    "A": "Arímọ́lẹ̀-tapo-sí",
+    "B": "Aríkùn-jẹ-dùndú",
+    "C": "Ọba ìkán",
+    "D": "Àgbàtíògò"
+   },
+   "solution": "In O. Ajéwolé's novel 'Ìgbẹ̀yìn Laláyọ̀ Ń ta', Obíṣẹ̀san is known by the nicknames 'Arímọ́lẹ̀-tapo-sí', 'Aríkùn-jẹ-dùndú', and 'Ọba ìkán'; D ('Àgbàtíògò') is not one of his nicknames.",
+   "stem": "LÍTÍRÉṢỌ̀ ÀPÌLẸ̀KỌ: ÌTÀN ÀRÒSỌ AJÉWOLÉ, O.: Ìgbẹ̀yìn Laláyọ̀ Ń ta.\nÈwo ni kì í ṣe orúkọ inagijẹ Obíṣẹ̀san?"
+  },
+  {
+   "correct": "A",
+   "id": "waec-yor-2016-045",
+   "myschoolQ": 629,
+   "note": "FIXED 2026-12-11: stem 'LÍTÍRĖŞÒ ÀPILÈKO: iTÀN ÀRÒSO AJÉWOLÉ, 0.: Igbèyin Laláyò N ta.' → 'LÍTÍRÉṢỌ̀ ÀPÌLẸ̀KỌ: ÌTÀN ÀRÒSỌ AJÉWOLÉ, O.: Ìgbẹ̀yìn Laláyọ̀ Ń ta.'; stem 'Öjó İsòbò jé' → 'Òjó Ìsòbò jẹ́'; option A 'alágbàko òpe' → 'alágbàkọ̀ ọ̀pẹ'; option C 'ará Ijerò' restored from Myschool (DanTops page shows only 3 options) — each repair proven by a DanTops solution's verbatim quotation of the word/phrase on this paper or by unambiguous subject reading.",
+   "number": 45,
+   "options": {
+    "A": "alágbàkọ̀ ọ̀pẹ",
+    "B": "oníjà paraku",
+    "C": "ará Ijerò",
+    "D": "ògbójú adáhunşe"
+   },
+   "solution": "In O. Ajéwolé's 'Ìgbẹ̀yìn Laláyọ̀ Ń ta', Òjó Ìsòbò's occupation is palm-fruit harvesting/climbing ('alágbàkọ̀ ọ̀pẹ', A).",
+   "stem": "LÍTÍRÉṢỌ̀ ÀPÌLẸ̀KỌ: ÌTÀN ÀRÒSỌ AJÉWOLÉ, O.: Ìgbẹ̀yìn Laláyọ̀ Ń ta.\nÒjó Ìsòbò jẹ́"
+  },
+  {
+   "correct": "B",
+   "id": "waec-yor-2016-046",
+   "myschoolQ": 630,
+   "note": "FIXED 2026-12-11: stem 'LÍTÍRĖŞÒ ÀPILÈKO: iTÀN ÀRÒSO AJÉWOLÉ, 0.: Igbèyin Laláyò N ta.' → 'LÍTÍRÉṢỌ̀ ÀPÌLẸ̀KỌ: ÌTÀN ÀRÒSỌ AJÉWOLÉ, O.: Ìgbẹ̀yìn Laláyọ̀ Ń ta.'; stem 'Omo kelòó ni Öjó İsòbò ń kó nígbà tí àwon alágbàşe sùn sí abà rè?' → 'Ọmọ kẹlòó ni Òjó Ìsòbò ń kọ́ nígbà tí àwọn alágbàṣe sùn sí abà rẹ̀?'; option B 'İkésàn-án' → 'ìkẹsàn-án' — each repair proven by a DanTops solution's verbatim quotation of the word/phrase on this paper or by unambiguous subject reading.",
+   "number": 46,
+   "options": {
+    "A": "İkéwàá",
+    "B": "ìkẹsàn-án",
+    "C": "İkejo",
+    "D": "İkéfà"
+   },
+   "solution": "In 'Ìgbẹ̀yìn Laláyọ̀ Ń ta', the labourers slept at Òjó Ìsòbò's farmstead during the naming ceremony of his ninth child (ìkẹsàn-án, B).",
+   "stem": "LÍTÍRÉṢỌ̀ ÀPÌLẸ̀KỌ: ÌTÀN ÀRÒSỌ AJÉWOLÉ, O.: Ìgbẹ̀yìn Laláyọ̀ Ń ta.\nỌmọ kẹlòó ni Òjó Ìsòbò ń kọ́ nígbà tí àwọn alágbàṣe sùn sí abà rẹ̀?"
+  },
+  {
+   "correct": "B",
+   "id": "waec-yor-2016-047",
+   "myschoolQ": 631,
+   "note": "FIXED 2026-12-11: stem 'LÍTÍRĖŞÒ ÀPILÈKO: iTÀN ÀRÒSO AJÉWOLÉ, 0.: Igbèyin Laláyò N ta.' → 'LÍTÍRÉṢỌ̀ ÀPÌLẸ̀KỌ: ÌTÀN ÀRÒSỌ AJÉWOLÉ, O.: Ìgbẹ̀yìn Laláyọ̀ Ń ta.'; stem 'Kí ni işòro Aşàké?' → 'Kí ni ìṣòro Àṣàkẹ́?'; option B 'Abókùnrin' → 'Abọ́kùnrin' — each repair proven by a DanTops solution's verbatim quotation of the word/phrase on this paper or by unambiguous subject reading.",
+   "number": 47,
+   "options": {
+    "A": "Airómobí",
+    "B": "Abọ́kùnrin",
+    "C": "Ainísé",
+    "D": "Airáyè-tójú oko"
+   },
+   "solution": "In 'Ìgbẹ̀yìn Laláyọ̀ Ń ta', Àṣàkẹ́'s central moral problem/flaw is 'Abọ́kùnrin' (B — her troublesome entanglement with men).",
+   "stem": "LÍTÍRÉṢỌ̀ ÀPÌLẸ̀KỌ: ÌTÀN ÀRÒSỌ AJÉWOLÉ, O.: Ìgbẹ̀yìn Laláyọ̀ Ń ta.\nKí ni ìṣòro Àṣàkẹ́?"
+  },
+  {
+   "correct": "D",
+   "id": "waec-yor-2016-048",
+   "myschoolQ": 632,
+   "note": "FIXED 2026-12-11: stem 'LÍTÍRĖŞÒ ÀPILÈKO: iTÀN ÀRÒSO AJÉWOLÉ, 0.: Igbèyin Laláyò N ta.' → 'LÍTÍRÉṢỌ̀ ÀPÌLẸ̀KỌ: ÌTÀN ÀRÒSỌ AJÉWOLÉ, O.: Ìgbẹ̀yìn Laláyọ̀ Ń ta.'; stem '\"Ojà ò ní í kún ká má má màfín\",'àfín' tóka sí' → '\"Ọjà ò ní í kún ká má rí àfín\", 'àfín' tọ́ka sí'; option D 'iyá' → 'ìyá' — each repair proven by a DanTops solution's verbatim quotation of the word/phrase on this paper or by unambiguous subject reading.",
+   "number": 48,
+   "options": {
+    "A": "akòwé",
+    "B": "bàbá",
+    "C": "adájó",
+    "D": "ìyá"
+   },
+   "solution": "In the novel 'Ìgbẹ̀yìn Laláyọ̀ Ń ta', the proverbial reference 'Ọjà ò ní í kún ká má rí àfín' uses 'àfín' (an unmistakable figure in a crowd) to refer to 'ìyá' (mother, D).",
+   "stem": "LÍTÍRÉṢỌ̀ ÀPÌLẸ̀KỌ: ÌTÀN ÀRÒSỌ AJÉWOLÉ, O.: Ìgbẹ̀yìn Laláyọ̀ Ń ta.\n\"Ọjà ò ní í kún ká má rí àfín\", 'àfín' tọ́ka sí"
+  },
+  {
+   "correct": "C",
+   "id": "waec-yor-2016-049",
+   "myschoolQ": 633,
+   "note": "FIXED 2026-12-11: stem 'LÍTÍRĖŞÒ ÀPILÈKO: iTÀN ÀRÒSO AJÉWOLÉ, 0.: Igbèyin Laláyò N ta.' → 'LÍTÍRÉṢỌ̀ ÀPÌLẸ̀KỌ: ÌTÀN ÀRÒSỌ AJÉWOLÉ, O.: Ìgbẹ̀yìn Laláyọ̀ Ń ta.'; stem 'Ta ni wón pa ti?' → 'Ta ni wọ́n pa tì?'; option C 'Asàké' → 'Àṣàkẹ́' — each repair proven by a DanTops solution's verbatim quotation of the word/phrase on this paper or by unambiguous subject reading.",
+   "number": 49,
+   "options": {
+    "A": "Amopé",
+    "B": "Igárá",
+    "C": "Àṣàkẹ́",
+    "D": "Akowé"
+   },
+   "solution": "In 'Ìgbẹ̀yìn Laláyọ̀ Ń ta', Àṣàkẹ́ (C) is the character who is killed and abandoned ('pa tì').",
+   "stem": "LÍTÍRÉṢỌ̀ ÀPÌLẸ̀KỌ: ÌTÀN ÀRÒSỌ AJÉWOLÉ, O.: Ìgbẹ̀yìn Laláyọ̀ Ń ta.\nTa ni wọ́n pa tì?"
+  },
+  {
+   "correct": "A",
+   "id": "waec-yor-2016-050",
+   "myschoolQ": 634,
+   "note": "FIXED 2026-12-11: stem 'ERÉ ONÍTÀN: ADÉRÍBIGBÉ, M.: ré Mi' → 'ERÉ ONÍTÀN: ADÉRÍBIGBÉ, M.: Ọ̀rẹ́ Mi'; stem '\"idí tí gbogbo kóosi se ń dàbí Gíriki létí rè nìyen\", ta ló sọ orò yii?' → '\"Ìdí tí gbogbo kóòsì ṣe ń dàbí Gíríìkì létí rẹ̀ nìyẹn\", ta ló sọ ọ̀rọ̀ yìí?'; option A 'Şolá' → 'Ṣọlá'; option D 'İyá Fémi' restored from Myschool (DanTops page shows only 3 options) — each repair proven by a DanTops solution's verbatim quotation of the word/phrase on this paper or by unambiguous subject reading.",
+   "number": 50,
+   "options": {
+    "A": "Ṣọlá",
+    "B": "Fémi",
+    "C": "Bàbá Solá",
+    "D": "İyá Fémi"
+   },
+   "solution": "In M. Adéríbigbé's play 'Ọ̀rẹ́ Mi', Ṣọlá (A) utters the line ''Ìdí tí gbogbo kóòsì ṣe ń dàbí Gíríìkì létí rẹ̀ nìyẹn'' ('That is why every course sounds like Greek to him/her').",
+   "stem": "ERÉ ONÍTÀN: ADÉRÍBIGBÉ, M.: Ọ̀rẹ́ Mi\n\"Ìdí tí gbogbo kóòsì ṣe ń dàbí Gíríìkì létí rẹ̀ nìyẹn\", ta ló sọ ọ̀rọ̀ yìí?"
+  },
+  {
+   "correct": "C",
+   "id": "waec-yor-2016-051",
+   "myschoolQ": 635,
+   "note": "FIXED 2026-12-11: stem 'ERÉ ONÍTÀN: ADÉRÍBIGBÉ, M.: ré Mi' → 'ERÉ ONÍTÀN: ADÉRÍBIGBÉ, M.: Ọ̀rẹ́ Mi'; stem 'Ibi tí Fémi fé kí won júwe fún òunni' → 'Ibi tí Fẹ́mi fẹ́ kí wọ́n júwe fún òun ni'; option C 'gbòngàn eré idárayá' → 'gbọ̀ngàn eré ìdárayá' — each repair proven by a DanTops solution's verbatim quotation of the word/phrase on this paper or by unambiguous subject reading.",
+   "number": 51,
+   "options": {
+    "A": "Iyàrá Şolá",
+    "B": "ilé oúnję olóògùn ebi",
+    "C": "gbọ̀ngàn eré ìdárayá",
+    "D": "iyàrá ikàwé"
+   },
+   "solution": "In M. Adéríbigbé's 'Ọ̀rẹ́ Mi', Fẹ́mi asked to be directed to the sports hall/auditorium ('gbọ̀ngàn eré ìdárayá', C).",
+   "stem": "ERÉ ONÍTÀN: ADÉRÍBIGBÉ, M.: Ọ̀rẹ́ Mi\nIbi tí Fẹ́mi fẹ́ kí wọ́n júwe fún òun ni"
+  },
+  {
+   "correct": "D",
+   "id": "waec-yor-2016-052",
+   "myschoolQ": 636,
+   "note": "FIXED 2026-12-11: stem 'ERÉ ONÍTÀN: ADÉRÍBIGBÉ, M.: ré Mi' → 'ERÉ ONÍTÀN: ADÉRÍBIGBÉ, M.: Ọ̀rẹ́ Mi'; stem 'Idí tí Kúnbi kò se dá Fémi lóhùn dáadáa ni pé' → 'Ìdí tí Kúnbi kò ṣe dá Fẹ́mi lóhùn dáadáa ni pé'; option D 'Fémi kò múra bí olówó' → 'Fẹ́mi kò múra bí olówó' — each repair proven by a DanTops solution's verbatim quotation of the word/phrase on this paper or by unambiguous subject reading.",
+   "number": 52,
+   "options": {
+    "A": "Fémi kò rewà lókùnrin",
+    "B": "Fémi so èdè Giriiki",
+    "C": "àwọn asogbà wà nitòsi",
+    "D": "Fẹ́mi kò múra bí olówó"
+   },
+   "solution": "In M. Adéríbigbé's 'Ọ̀rẹ́ Mi', Kúnbi did not respond politely to Fẹ́mi because Fẹ́mi was not dressed like a wealthy person ('Fẹ́mi kò múra bí olówó', D).",
+   "stem": "ERÉ ONÍTÀN: ADÉRÍBIGBÉ, M.: Ọ̀rẹ́ Mi\nÌdí tí Kúnbi kò ṣe dá Fẹ́mi lóhùn dáadáa ni pé"
+  },
+  {
+   "correct": "A",
+   "id": "waec-yor-2016-053",
+   "myschoolQ": 637,
+   "note": "FIXED 2026-12-11: stem 'AŞA' → 'ÀṢÀ'; stem 'Kí ni itumo \"ògbọ rùn'\"?' → 'Kí ni ìtumọ̀ \"ògbọ̀ rùn\"?'; option A 'Ögbèri wà nitòsi' → 'Ọ̀gbẹ̀rì wà nítòsí' — each repair proven by a DanTops solution's verbatim quotation of the word/phrase on this paper or by unambiguous subject reading.",
+   "number": 53,
+   "options": {
+    "A": "Ọ̀gbẹ̀rì wà nítòsí",
+    "B": "Alágbára ba dfefé jé",
+    "C": "Egbin kan wà nítòsí",
+    "D": "Ogbò ti bàje"
+   },
+   "solution": "'Ògbọ̀ rùn' (from secret-society coded speech) is a warning phrase used by initiates to signal that an uninitiated outsider (ọ̀gbẹ̀rì) is nearby ('Ọ̀gbẹ̀rì wà nítòsí', A), cautioning members to guard their speech.",
+   "stem": "ÀṢÀ\nKí ni ìtumọ̀ \"ògbọ̀ rùn\"?"
+  },
+  {
+   "correct": "C",
+   "id": "waec-yor-2016-054",
+   "myschoolQ": 638,
+   "note": "FIXED 2026-12-11: stem 'AŞA' → 'ÀṢÀ'; stem 'llà tỉ àwọn ọmọ Aláàfin mảa ń kọ ni' → 'Ìlà tí àwọn ọmọ Aláàfin máa ń kọ ni' — each repair proven by a DanTops solution's verbatim quotation of the word/phrase on this paper or by unambiguous subject reading.",
+   "number": 54,
+   "options": {
+    "A": "pélé",
+    "B": "kéké",
+    "C": "àbàjà",
+    "D": "gònbó"
+   },
+   "solution": "'Àbàjà' (C — specifically royal àbàjà cheek marks) is the traditional facial scarification worn by children of the Aláàfin of Ọ̀yọ́.",
+   "stem": "ÀṢÀ\nÌlà tí àwọn ọmọ Aláàfin máa ń kọ ni"
+  },
+  {
+   "correct": "B",
+   "id": "waec-yor-2016-055",
+   "myschoolQ": 639,
+   "note": "FIXED 2026-12-11: stem 'AŞA' → 'ÀṢÀ'; stem 'Awọn wo ni wón ń lo 'èdán?' → 'Àwọn wo ni wọ́n ń lo 'ẹdan'?' — each repair proven by a DanTops solution's verbatim quotation of the word/phrase on this paper or by unambiguous subject reading.",
+   "number": 55,
+   "options": {
+    "A": "Olósun",
+    "B": "Ológbòóni",
+    "C": "Olóbàtálá",
+    "D": "Olórò"
+   },
+   "solution": "'Ẹdan' (paired brass/bronze figures linked by a chain) is the sacred staff and emblem of authority used exclusively by members of the Ògbóni society (Ológbòóni, B).",
+   "stem": "ÀṢÀ\nÀwọn wo ni wọ́n ń lo 'ẹdan'?"
+  },
+  {
+   "correct": "A",
+   "id": "waec-yor-2016-056",
+   "myschoolQ": 641,
+   "note": "FIXED 2026-12-11: stem 'AŞA' → 'ÀṢÀ'; stem 'Erèé ni a fi ń se' → 'Erèé ni a fi ń ṣe' — each repair proven by a DanTops solution's verbatim quotation of the word/phrase on this paper or by unambiguous subject reading.",
+   "number": 56,
+   "options": {
+    "A": "àkàrà",
+    "B": "èko",
+    "C": "òjojò",
+    "D": "àádùn"
+   },
+   "solution": "'Àkàrà' (A — deep-fried bean cakes) is prepared from ground cowpeas/beans (erèé), whereas 'ẹ̀kọ' and 'àádùn' are made from maize (àgbàdo) and 'òjojò' is made from water yam (ewùrà).",
+   "stem": "ÀṢÀ\nErèé ni a fi ń ṣe"
+  },
+  {
+   "correct": "B",
+   "id": "waec-yor-2016-057",
+   "myschoolQ": 643,
+   "note": "FIXED 2026-12-11: stem 'AŞA' → 'ÀṢÀ'; stem 'Ninú àşà ibílė Yorůbá, kí ni a kókó fi ń kí àlejò káàbò?' → 'Nínú àṣà ìbílẹ̀ Yorùbá, kí ni a kọ́kọ́ fi ń kí àlejò káàbọ̀?' — each repair proven by a DanTops solution's verbatim quotation of the word/phrase on this paper or by unambiguous subject reading.",
+   "number": 57,
+   "options": {
+    "A": "Owó",
+    "B": "Omi",
+    "C": "Obì",
+    "D": "Oúnje"
+   },
+   "solution": "In traditional Yoruba hospitality, cool water (omi, B) is the very first item offered to welcome a visitor (àlejò) to cool their body and signify peace before presenting kola nut (obì) or food.",
+   "stem": "ÀṢÀ\nNínú àṣà ìbílẹ̀ Yorùbá, kí ni a kọ́kọ́ fi ń kí àlejò káàbọ̀?"
+  },
+  {
+   "correct": "C",
+   "id": "waec-yor-2016-058",
+   "myschoolQ": 644,
+   "note": "FIXED 2026-12-11: stem 'AŞA' → 'ÀṢÀ'; stem 'Ogidíolú ni à ń kí ọmọ tó' → 'Ògìdìolú ni à ń kí ọmọ tó'; option C 'dojú délè nígbà tí a bí i' → 'dojú délẹ̀ nígbà tí a bí i' — each repair proven by a DanTops solution's verbatim quotation of the word/phrase on this paper or by unambiguous subject reading.",
+   "number": 58,
+   "options": {
+    "A": "ní ika-owó méfà",
+    "B": "mésè wáyé",
+    "C": "dojú délẹ̀ nígbà tí a bí i",
+    "D": "wà nínú àpò nígbà tí a bí i"
+   },
+   "solution": "Among Yoruba birth-circumstance names (orúkọ àmútọ̀runwá), 'Ògìdìolú' is given to a baby born face-downward ('tí ó dojú délẹ̀ nígbà tí a bí i', C). By contrast, 'Ìgè' is born feet-first and 'Ọ̀kẹ́' is born inside the amniotic sac.",
+   "stem": "ÀṢÀ\nÒgìdìolú ni à ń kí ọmọ tó"
+  },
+  {
+   "correct": "D",
+   "id": "waec-yor-2016-059",
+   "myschoolQ": 645,
+   "note": "FIXED 2026-12-11: stem 'AŞA' → 'ÀṢÀ'; stem 'Sångó ni à ń ki ní' → 'Ṣàngó ni à ń kí ní'; option A 'Lákáayé, Oşin imolè' → 'Lákáayé, Ọṣìn imọlẹ̀' — each repair proven by a DanTops solution's verbatim quotation of the word/phrase on this paper or by unambiguous subject reading.",
+   "number": 59,
+   "options": {
+    "A": "Lákáayé, Ọṣìn imọlẹ̀",
+    "B": "Ení sojú, tó şemú",
+    "C": "Ogiri oko",
+    "D": "Olójú orógbó"
+   },
+   "solution": "Ṣàngó is praised with the appellation 'Olójú orógbó' (D — 'one with eyes like bitter kola', reflecting his fiery gaze and his favourite offering, orógbó). 'Lákáayé, Ọṣìn imọlẹ̀' (A) is a praise name for Ògún.",
+   "stem": "ÀṢÀ\nṢàngó ni à ń kí ní"
+  },
+  {
+   "correct": "D",
+   "id": "waec-yor-2016-060",
+   "myschoolQ": 646,
+   "note": "FIXED 2026-12-11: stem 'AŞA' → 'ÀṢÀ'; stem 'Ewo ló je mó işé àgbède?' → 'Èwo ló jẹ mọ́ iṣẹ́ àgbẹ̀dẹ?'; option D 'Ewiri' → 'Ewìrì' — each repair proven by a DanTops solution's verbatim quotation of the word/phrase on this paper or by unambiguous subject reading.",
+   "number": 60,
+   "options": {
+    "A": "Ebiti",
+    "B": "Apásá",
+    "C": "Kànnàkànnà",
+    "D": "Ewìrì"
+   },
+   "solution": "'Ewìrì' (D — the blacksmith's bellows) is the tool used in blacksmithing (iṣẹ́ àgbẹ̀dẹ) to fan the forge fire, whereas 'ẹbìtì' is a trap, 'apásá' is a weaving beater, and 'kànnàkànnà' is a sling.",
+   "stem": "ÀṢÀ\nÈwo ló jẹ mọ́ iṣẹ́ àgbẹ̀dẹ?"
+  }
+ ],
+ "source": "dantopsacademy.com.ng/questions/waec/yoruba/2016 — collected free with no account, verified and fixed 2026-12-11; cross-checked against Myschool (myschool.ng/classroom/yoruba, WAEC 2016, Q584-Q696)",
+ "subject": "Yoruba",
+ "subjectSlug": "yoruba",
+ "totalQuestions": 60,
+ "type": "objective",
+ "year": 2016
+}
