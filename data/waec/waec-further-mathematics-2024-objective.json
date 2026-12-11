@@ -1,0 +1,605 @@
+{
+ "paper": "WAEC Further Mathematics 2024 Objective",
+ "subject": "Further Mathematics",
+ "subjectSlug": "further-mathematics",
+ "year": 2024,
+ "type": "objective",
+ "diet": "single-paper-per-year (one paper per year; May/June and GCE not split)",
+ "source": "https://www.9japastquestions.com/questions/waec/further-mathematics/2024-objective and https://www.qandahelp.com/waec-ssce-internal/further-maths/2024 (cross-checked question by question; individual qandahelp pages for Q9, Q19, Q20 and Q39) \u2014 collected free with no account, verified and fixed 2026-12-10; answer key cross-checked against the joescholars.com WAEC 2024 Further Mathematics OBJ key (1-10: BAAABBCCBB, 11-20: ABCBADACDD, 21-30: ACCDCBCCCC, 31-40: CCAAAADDCA)",
+ "collected": "2026-12-10",
+ "collectedBy": "9japastquestions.com + qandahelp.com (no account, free)",
+ "totalQuestions": 40,
+ "collectedSoFar": 40,
+ "optionsObserved": 4,
+ "purpose": "bank",
+ "note": "Adopted into the WAEC bank 2026-12-10 after question-by-question verification against qandahelp (all 40 stems + options A-C in the listing, individual pages for Q9/Q19/Q20/Q39) and a WAEC answer key. 9japastquestions shows FOUR options (A-D) while real WAEC papers have five; this paper is a 4-option version. Further Mathematics Paper 1 is 40 questions, so 40/40 is complete. FIXED: Q8 stem (log2 x = 2, log_x 128); Q13 |P| -32 -> -34; Q15 stem (at x = -1) and option layout; Q19 option set and correct B -> D; Q20 option D 12 m -> 32 m; Q26 option C 210 -> 120; Q34 option B; Q37 correct A -> D (45 deg, acute angle between line and x-axis); Q40 stem 7 -> -7. FLAGGED and excluded from the served set: Q9 (worked value -2 3/4 is not among the options in either source), Q29 (permutation 95040 vs key's 792 \u2014 disputed), Q39 (option sets disagree between sources; key says C, qandahelp's clean set says D). Diagrams: Q17 (dice addition table), Q22 (inclined plane, 30 deg), Q30 (triangle XYZ) downloaded as WebP and served; each scan itself carries the WAEC key letter (17. A, 22. C, 30. C), confirming the answers.",
+ "questions": [
+  {
+   "id": "waec-fma-2024-001",
+   "number": 1,
+   "stem": "If 5/\u221a2 \u2212 \u221a8/8 = m\u221a2, find the value of m.",
+   "options": {
+    "A": "12/5",
+    "B": "9/4",
+    "C": "7/3",
+    "D": "5/2"
+   },
+   "correct": "B",
+   "solution": "5/\u221a2 = 5\u221a2/2 and \u221a8/8 = 2\u221a2/8 = \u221a2/4, so (5/2 \u2212 1/4)\u221a2 = 9\u221a2/4, giving m = 9/4."
+  },
+  {
+   "id": "waec-fma-2024-002",
+   "number": 2,
+   "stem": "Given that f: x \u2192 \u221ax and g: x \u2192 25 \u2212 x\u00b2, find the value of f\u2218g(3).",
+   "options": {
+    "A": "4",
+    "B": "3",
+    "C": "2",
+    "D": "1"
+   },
+   "correct": "A",
+   "solution": "g(3) = 25 \u2212 9 = 16, so f\u2218g(3) = f(16) = \u221a16 = 4."
+  },
+  {
+   "id": "waec-fma-2024-003",
+   "number": 3,
+   "stem": "If \u221ax \u2212 6/\u221ax = 1, find the value of x.",
+   "options": {
+    "A": "9",
+    "B": "16",
+    "C": "25",
+    "D": "36"
+   },
+   "correct": "A",
+   "solution": "Multiplying through by \u221ax: x \u2212 \u221ax \u2212 6 = 0. Let u = \u221ax: u\u00b2 \u2212 u \u2212 6 = 0, so (u \u2212 3)(u + 2) = 0. Since u = \u221ax \u2265 0, u = 3 and x = 9."
+  },
+  {
+   "id": "waec-fma-2024-004",
+   "number": 4,
+   "stem": "If 5x + 7 \u2261 P(x + 3) + Q(x \u2212 1) (identity), find the value of P.",
+   "options": {
+    "A": "3",
+    "B": "2",
+    "C": "1",
+    "D": "0"
+   },
+   "correct": "A",
+   "solution": "Put x = 1: 5(1) + 7 = P(4) + Q(0), so 12 = 4P and P = 3."
+  },
+  {
+   "id": "waec-fma-2024-005",
+   "number": 5,
+   "stem": "A binary operation * is defined on the set of real numbers, \u211d by x * y = (y\u00b2 \u2212 x\u00b2)/2xy, x, y \u2260 0. Evaluate \u22123 * 2.",
+   "options": {
+    "A": "13/12",
+    "B": "5/12",
+    "C": "\u22125/12",
+    "D": "\u221213/12"
+   },
+   "correct": "B",
+   "solution": "\u22123 * 2 = (2\u00b2 \u2212 (\u22123)\u00b2)/(2(\u22123)(2)) = (4 \u2212 9)/(\u221212) = (\u22125)/(\u221212) = 5/12."
+  },
+  {
+   "id": "waec-fma-2024-006",
+   "number": 6,
+   "stem": "If h(x) = x\u00b2 + px + 2 is divided by (x + 3), the remainder is 5, find p.",
+   "options": {
+    "A": "1",
+    "B": "2",
+    "C": "3",
+    "D": "4"
+   },
+   "correct": "B",
+   "solution": "By the remainder theorem, h(\u22123) = 5: (\u22123)\u00b2 + p(\u22123) + 2 = 5, so 9 \u2212 3p + 2 = 5, giving 3p = 6 and p = 2."
+  },
+  {
+   "id": "waec-fma-2024-007",
+   "number": 7,
+   "stem": "If the nth term of a linear sequence (A.P) is (5n \u2212 2), find the sum of the first 12 terms of the sequence.",
+   "options": {
+    "A": "120",
+    "B": "183",
+    "C": "366",
+    "D": "732"
+   },
+   "correct": "C",
+   "solution": "First term a = 5(1) \u2212 2 = 3; 12th term U12 = 5(12) \u2212 2 = 58. S12 = (12/2)(3 + 58) = 6(61) = 366."
+  },
+  {
+   "id": "waec-fma-2024-008",
+   "number": 8,
+   "stem": "If log\u2082 x = 2, evaluate log\u2093 128.",
+   "options": {
+    "A": "7",
+    "B": "2",
+    "C": "7/2",
+    "D": "2/7"
+   },
+   "correct": "C",
+   "solution": "log\u2082 x = 2 gives x = 2\u00b2 = 4. Then log\u2084 128 = log\u2082 128 / log\u2082 4 = 7/2.",
+   "note": "FIXED 2026-12-10: 9japastquestions garbles the stem as 'log(2 base x)=2, evaluate log(x base 4)^128'. qandahelp gives the clean stem 'If log\u2082 x = 2, evaluate log\u2093 128', which the working (x = 4, log\u2084 128 = 7/2) confirms. Options unchanged."
+  },
+  {
+   "id": "waec-fma-2024-009",
+   "number": 9,
+   "stem": "Evaluate: (cos\u00b2 300\u00b0 \u2212 4sin\u00b2 120\u00b0)/tan\u00b2 135\u00b0.",
+   "options": {
+    "A": "\u22123\u00bc",
+    "B": "\u22123\u00be",
+    "C": "\u22122\u00bc",
+    "D": "\u22123\u00bc"
+   },
+   "correct": "B",
+   "solution": "cos 300\u00b0 = 1/2, so cos\u00b2 300\u00b0 = 1/4; sin 120\u00b0 = \u221a3/2, so 4sin\u00b2 120\u00b0 = 3; tan 135\u00b0 = \u22121, so tan\u00b2 135\u00b0 = 1. The value is (1/4 \u2212 3)/1 = \u221211/4 = \u22122\u00be.",
+   "note": "FLAGGED 2026-12-10: the worked value is \u22122\u00be (\u221211/4), which is not among the options as carried by either source: 9japastquestions gives B \u22123/4 and D \u22123/4 (duplicated), qandahelp gives B \u22123\u00be and D \u22123\u00bc (duplicating A). The joescholars WAEC answer key marks B, but B's printed value is wrong in both transcriptions, so no letter can be served.",
+   "flag": "NO_CORRECT_OPTION"
+  },
+  {
+   "id": "waec-fma-2024-010",
+   "number": 10,
+   "stem": "If f(x) = (2 \u2212 x)/x, x \u2260 0, find the inverse of f.",
+   "options": {
+    "A": "2/(x \u2212 1), x \u2260 1",
+    "B": "2/(x + 1), x \u2260 \u22121",
+    "C": "2/(1 \u2212 x), x \u2260 1",
+    "D": "x/(2 + x), x \u2260 \u22122"
+   },
+   "correct": "B",
+   "solution": "Let y = (2 \u2212 x)/x. Then xy = 2 \u2212 x, so xy + x = 2, x(y + 1) = 2 and x = 2/(y + 1). Hence f\u207b\u00b9(x) = 2/(x + 1), x \u2260 \u22121."
+  },
+  {
+   "id": "waec-fma-2024-011",
+   "number": 11,
+   "stem": "Solve: 2^(2x) \u2212 5(2^x) + 4 = 0.",
+   "options": {
+    "A": "x = 0 and 2",
+    "B": "x = 1 and 2",
+    "C": "x = 0 and 1",
+    "D": "x = 2 and 4"
+   },
+   "correct": "A",
+   "solution": "Let u = 2\u02e3: u\u00b2 \u2212 5u + 4 = 0, so (u \u2212 4)(u \u2212 1) = 0. Then 2\u02e3 = 4 = 2\u00b2 or 2\u02e3 = 1 = 2\u2070, giving x = 2 or x = 0."
+  },
+  {
+   "id": "waec-fma-2024-012",
+   "number": 12,
+   "stem": "If p = (2, 4)\u1d40 and q = (10, \u22121)\u1d40, find a vector r such that 2p \u2212 3r = q.",
+   "options": {
+    "A": "(\u221226, 11)\u1d40",
+    "B": "(\u22122, 3)\u1d40",
+    "C": "(2, 3)\u1d40",
+    "D": "(6, \u22129)\u1d40"
+   },
+   "correct": "B",
+   "solution": "2(2, 4)\u1d40 \u2212 3r = (10, \u22121)\u1d40, so 3r = (4 \u2212 10, 8 \u2212 (\u22121)) = (\u22126, 9) and r = (\u22122, 3)\u1d40."
+  },
+  {
+   "id": "waec-fma-2024-013",
+   "number": 13,
+   "stem": "Given that P = [[m + 1, m \u2212 1], [m + 4, m \u2212 8]] and |P| = \u221234, find the value of m.",
+   "options": {
+    "A": "5",
+    "B": "4",
+    "C": "3",
+    "D": "2"
+   },
+   "correct": "C",
+   "solution": "|P| = (m + 1)(m \u2212 8) \u2212 (m + 4)(m \u2212 1) = (m\u00b2 \u2212 7m \u2212 8) \u2212 (m\u00b2 + 3m \u2212 4) = \u221210m \u2212 4. Setting \u221210m \u2212 4 = \u221234 gives 10m = 30, so m = 3.",
+   "note": "FIXED 2026-12-10: 9japastquestions prints |P| = \u221232, which gives m = 2.8 \u2014 not among the options \u2014 and its own explanation contradicts itself ('\u221234 wait \u221232', then '\u221210m = \u221228' yet 'm = 3'). qandahelp prints |P| = \u221234, which gives m = 3 (option C), and the joescholars WAEC answer key marks C."
+  },
+  {
+   "id": "waec-fma-2024-014",
+   "number": 14,
+   "stem": "Given that r = i + 2j and n = \u2212i + 3j, find |2n \u2212 r|.",
+   "options": {
+    "A": "8.5",
+    "B": "5.0",
+    "C": "4.0",
+    "D": "3.6"
+   },
+   "correct": "B",
+   "solution": "2n \u2212 r = 2(\u2212i + 3j) \u2212 (i + 2j) = \u22123i + 4j. |2n \u2212 r| = \u221a((\u22123)\u00b2 + 4\u00b2) = \u221a25 = 5.0."
+  },
+  {
+   "id": "waec-fma-2024-015",
+   "number": 15,
+   "stem": "The gradient of the curve y = mx\u00b2 + 3x \u2212 1 at x = \u22121 is 9. Find the value of m.",
+   "options": {
+    "A": "\u22123",
+    "B": "\u22125/4",
+    "C": "5/4",
+    "D": "3"
+   },
+   "correct": "A",
+   "solution": "dy/dx = 2mx + 3. At x = \u22121: 2m(\u22121) + 3 = 9, so \u22122m = 6 and m = \u22123.",
+   "note": "FIXED 2026-12-10: 9japastquestions garbles the option layout (letters run together) and adds a spurious point (\u22121, 1) to the stem \u2014 the point (\u22121, 1) is not on the curve for m = \u22123 (y = \u22123 \u2212 3 \u2212 1 = \u22127). qandahelp gives the clean stem 'at x = \u22121' and option set A \u22123, B \u22125/4, C 5/4 (D 3 from 9japastquestions); the working gives m = \u22123."
+  },
+  {
+   "id": "waec-fma-2024-016",
+   "number": 16,
+   "stem": "If kx\u00b2 is a term in the binomial expansion of (1 \u2212 2x)\u2074, find the value of k.",
+   "options": {
+    "A": "\u221224",
+    "B": "\u22128",
+    "C": "8",
+    "D": "24"
+   },
+   "correct": "D",
+   "solution": "(1 \u2212 2x)\u2074 = 1 + 4(\u22122x) + 6(\u22122x)\u00b2 + 4(\u22122x)\u00b3 + (\u22122x)\u2074. The x\u00b2 term is 6(\u22122x)\u00b2 = 6(4x\u00b2) = 24x\u00b2, so k = 24."
+  },
+  {
+   "id": "waec-fma-2024-017",
+   "number": 17,
+   "stem": "A fair dice is thrown twice. Find the probability that the sum obtained will be a factor of 12.",
+   "options": {
+    "A": "1/3",
+    "B": "5/18",
+    "C": "1/9",
+    "D": "7/18"
+   },
+   "correct": "A",
+   "solution": "The sums of two dice run from 2 to 12; the factors of 12 among them are 2, 3, 4, 6 and 12. The addition table shows 12 of the 36 equally likely outcomes give such a sum, so the probability is 12/36 = 1/3.",
+   "hasDiagram": true,
+   "image": "/images/waec/further-mathematics/2024/waec-2024-fma-obj-17.webp",
+   "note": "Diagram downloaded and verified 2026-12-10: the scanned addition table shades exactly the 12 factor sums (2, 3, 4, 6, 12) out of 36, and the scan itself marks '17. A:'."
+  },
+  {
+   "id": "waec-fma-2024-018",
+   "number": 18,
+   "stem": "A body of mass 42 kg increases its speed from 15 ms\u207b\u00b9 to 43 ms\u207b\u00b9 in 12 seconds. Find the force acting on the body.",
+   "options": {
+    "A": "203 N",
+    "B": "150 N",
+    "C": "98 N",
+    "D": "52 N"
+   },
+   "correct": "C",
+   "solution": "Acceleration = (43 \u2212 15)/12 = 28/12 = 7/3 ms\u207b\u00b2. Force = mass \u00d7 acceleration = 42 \u00d7 7/3 = 98 N."
+  },
+  {
+   "id": "waec-fma-2024-019",
+   "number": 19,
+   "stem": "Given that M and N are two sets. Which of the following is the same as (M \u2229 N)\u2032?",
+   "options": {
+    "A": "M\u2032 \u2229 N\u2032",
+    "B": "M\u2032 \u222a N",
+    "C": "M \u2229 N\u2032",
+    "D": "M\u2032 \u222a N\u2032"
+   },
+   "correct": "D",
+   "solution": "By De Morgan's law, (M \u2229 N)\u2032 = M\u2032 \u222a N\u2032.",
+   "note": "FIXED 2026-12-10: 9japastquestions marks B ('M\u2032 UNION N\u2032') and prints D as a duplicate of A ('M\u2032 INTERSECT N\u2032'). qandahelp's option set puts the De Morgan result at D, and the joescholars WAEC answer key also marks D."
+  },
+  {
+   "id": "waec-fma-2024-020",
+   "number": 20,
+   "stem": "A particle starts from rest and accelerates at 4 ms\u207b\u00b2. Find the distance covered after 4 seconds.",
+   "options": {
+    "A": "12 m",
+    "B": "14 m",
+    "C": "18 m",
+    "D": "32 m"
+   },
+   "correct": "D",
+   "solution": "u = 0, a = 4 ms\u207b\u00b2, t = 4 s. s = ut + (1/2)at\u00b2 = 0 + (1/2)(4)(4\u00b2) = 2 \u00d7 16 = 32 m.",
+   "note": "FIXED 2026-12-10: 9japastquestions prints D as '12 m' (duplicating A) and notes the computed 32 m matches no option. qandahelp gives D = 32 m with the correct working, and the joescholars WAEC answer key marks D."
+  },
+  {
+   "id": "waec-fma-2024-021",
+   "number": 21,
+   "stem": "Find the range of values of x for which 9x \u2212 1 > 14x\u00b2.",
+   "options": {
+    "A": "1/7 < x < 1/2",
+    "B": "\u22121/7 < x < 1/2",
+    "C": "x \u2264 \u22121/7 or x \u2265 1/2",
+    "D": "x \u2264 1/7 or x \u2265 1/2"
+   },
+   "correct": "A",
+   "solution": "9x \u2212 1 > 14x\u00b2 gives 14x\u00b2 \u2212 9x + 1 < 0, i.e. (2x \u2212 1)(7x \u2212 1) < 0. The critical points are x = 1/2 and x = 1/7, and the expression is negative between the roots, so 1/7 < x < 1/2."
+  },
+  {
+   "id": "waec-fma-2024-022",
+   "number": 22,
+   "stem": "A particle of mass 40 kg is kept on a smooth plane inclined at an angle of 30\u00b0 to the horizontal by a force up the plane. Find, correct to one decimal place, the magnitude of the normal reaction of the plane on the particle. [Take g = 10 ms\u207b\u00b2].",
+   "options": {
+    "A": "146.0 N",
+    "B": "200.6 N",
+    "C": "346.4 N",
+    "D": "400.3 N"
+   },
+   "correct": "C",
+   "solution": "Normal reaction N = mg cos 30\u00b0 = 40(10)(0.866) = 346.4 N.",
+   "hasDiagram": true,
+   "image": "/images/waec/further-mathematics/2024/waec-2024-fma-obj-22.webp",
+   "note": "Diagram downloaded and verified 2026-12-10: it shows the 30\u00b0 plane, the weight 40(10) = 400 N and the normal reaction N; N = 400 cos 30\u00b0 = 346.4 N, and the scan itself marks '22. C:'."
+  },
+  {
+   "id": "waec-fma-2024-023",
+   "number": 23,
+   "stem": "The point P(\u22123, 5) lies on a line which is perpendicular to 2x \u2212 4y + 3 = 0. Find the equation of the line.",
+   "options": {
+    "A": "y \u2212 2x \u2212 11 = 0",
+    "B": "y \u2212 2x \u2212 1 = 0",
+    "C": "y + 2x + 1 = 0",
+    "D": "y + 2x + 11 = 0"
+   },
+   "correct": "C",
+   "solution": "From 2x \u2212 4y + 3 = 0, y = (1/2)x + 3/4, so the gradient is 1/2. The perpendicular gradient is \u22122. Through (\u22123, 5): y \u2212 5 = \u22122(x + 3), giving y + 2x + 1 = 0."
+  },
+  {
+   "id": "waec-fma-2024-024",
+   "number": 24,
+   "stem": "Find the coefficient of y\u00b2 in the binomial expansion of (y \u2212 2x)\u2075.",
+   "options": {
+    "A": "80x\u00b3",
+    "B": "80x\u00b2",
+    "C": "\u221280x\u00b2",
+    "D": "\u221280x\u00b3"
+   },
+   "correct": "D",
+   "solution": "The term containing y\u00b2 is 10y\u00b2(\u22122x)\u00b3 = 10(\u22128)x\u00b3y\u00b2 = \u221280x\u00b3y\u00b2, so the coefficient of y\u00b2 is \u221280x\u00b3."
+  },
+  {
+   "id": "waec-fma-2024-025",
+   "number": 25,
+   "stem": "Given that f(x) = x\u00b2 + 3x + 1, find the value of x at the turning point.",
+   "options": {
+    "A": "2",
+    "B": "1\u00bd",
+    "C": "\u22121\u00bd",
+    "D": "\u22122"
+   },
+   "correct": "C",
+   "solution": "At the turning point f\u2032(x) = 0. f\u2032(x) = 2x + 3 = 0, so x = \u22123/2 = \u22121\u00bd."
+  },
+  {
+   "id": "waec-fma-2024-026",
+   "number": 26,
+   "stem": "How many three-digit numbers can be formed from the digits 2, 3, 4, 5, 6, 7 and 8 if repetition is not allowed?",
+   "options": {
+    "A": "420",
+    "B": "210",
+    "C": "120",
+    "D": "35"
+   },
+   "correct": "B",
+   "solution": "With 7 digits and no repetition: 7 choices for the first digit, 6 for the second, 5 for the third, giving 7 \u00d7 6 \u00d7 5 = 210 three-digit numbers.",
+   "note": "FIXED 2026-12-10: 9japastquestions prints C as '210' (duplicating B); qandahelp gives C = 120."
+  },
+  {
+   "id": "waec-fma-2024-027",
+   "number": 27,
+   "stem": "If [[6, 4], [7, 5]](2, m)\u1d40 = 2(12, 14.5)\u1d40, find the value of m.",
+   "options": {
+    "A": "5",
+    "B": "4",
+    "C": "3",
+    "D": "2"
+   },
+   "correct": "C",
+   "solution": "(6\u00d72 + 4m, 7\u00d72 + 5m)\u1d40 = (24, 29)\u1d40, so 12 + 4m = 24, giving 4m = 12 and m = 3 (which also checks in the second row: 14 + 15 = 29).",
+   "note": "9japastquestions' explanation misprints the first row as '8(2) + 4m'; the matrix gives 6 \u00d7 2 + 4m = 12 + 4m, and m = 3 checks in both rows."
+  },
+  {
+   "id": "waec-fma-2024-028",
+   "number": 28,
+   "stem": "A body of mass 80 kg moving with a velocity of 25 ms\u207b\u00b9 collides with another body moving in the opposite direction at 10 ms\u207b\u00b9. After collision, both bodies moved with a common velocity of 12.8 ms\u207b\u00b9. Calculate, correct to the nearest whole number, the mass of the second body.",
+   "options": {
+    "A": "33 kg",
+    "B": "38 kg",
+    "C": "43 kg",
+    "D": "47 kg"
+   },
+   "correct": "C",
+   "solution": "By conservation of momentum (opposite direction negative): 80(25) + m\u2082(\u221210) = 80(12.8) + m\u2082(12.8), so 2000 \u2212 1024 = 22.8m\u2082, giving m\u2082 = 976/22.8 \u2248 42.8 \u2248 43 kg."
+  },
+  {
+   "id": "waec-fma-2024-029",
+   "number": 29,
+   "stem": "In how many ways can 12 people be seated on a bench if only 5 spaces are available?",
+   "options": {
+    "A": "95040",
+    "B": "11880",
+    "C": "792",
+    "D": "495"
+   },
+   "correct": "A",
+   "solution": "Seating 5 of the 12 people in 5 distinct spaces is a permutation: 12P5 = 12 \u00d7 11 \u00d7 10 \u00d7 9 \u00d7 8 = 95040 ways.",
+   "note": "FLAGGED 2026-12-10: seating in 5 distinct spaces is a permutation, 12P5 = 95040 (option A, per 9japastquestions' worked solution), but the joescholars WAEC answer key marks C (792 = 12C5, the number of ways to choose 5 people without arranging them). The two readings cannot be settled from the sources, so the question is excluded.",
+   "flag": "ANSWER_DISPUTED"
+  },
+  {
+   "id": "waec-fma-2024-030",
+   "number": 30,
+   "stem": "In triangle XYZ, |XY| = 10 cm, |YZ| = 9 cm and |XZ| = 7 cm. If angle XZY = \u03b1, find the value of cos(\u03b1).",
+   "options": {
+    "A": "11/15",
+    "B": "17/35",
+    "C": "5/21",
+    "D": "7/32"
+   },
+   "correct": "C",
+   "solution": "By the cosine rule, with the side opposite \u03b1 being XY = 10: 10\u00b2 = 9\u00b2 + 7\u00b2 \u2212 2(9)(7)cos \u03b1, so cos \u03b1 = (81 + 49 \u2212 100)/126 = 30/126 = 5/21.",
+   "hasDiagram": true,
+   "image": "/images/waec/further-mathematics/2024/waec-2024-fma-obj-30.webp",
+   "note": "Diagram downloaded and verified 2026-12-10: it shows the triangle with sides 10 cm, 7 cm and 9 cm and angle \u03b1 at Z, matching the stem; the scan itself marks 'C:'."
+  },
+  {
+   "id": "waec-fma-2024-031",
+   "number": 31,
+   "stem": "If y\u00b2 + 2xy \u2212 8 = 0, find dy/dx.",
+   "options": {
+    "A": "dy/dx = (2y + x)/y",
+    "B": "dy/dx = (2y \u2212 x)/(\u2212y)",
+    "C": "dy/dx = \u2212y/(y + x)",
+    "D": "dy/dx = y/(2y \u2212 x)"
+   },
+   "correct": "C",
+   "solution": "Differentiating implicitly: 2y(dy/dx) + 2[x(dy/dx) + y] = 0, so (2y + 2x)(dy/dx) = \u22122y and dy/dx = \u2212y/(y + x)."
+  },
+  {
+   "id": "waec-fma-2024-032",
+   "number": 32,
+   "stem": "The mean of four numbers is 5 and the mean of another three numbers is 12. Find the mean of the seven numbers.",
+   "options": {
+    "A": "10",
+    "B": "9",
+    "C": "8",
+    "D": "7"
+   },
+   "correct": "C",
+   "solution": "Sum of the first four numbers = 5 \u00d7 4 = 20; sum of the next three = 12 \u00d7 3 = 36. Mean of all seven = (20 + 36)/7 = 56/7 = 8."
+  },
+  {
+   "id": "waec-fma-2024-033",
+   "number": 33,
+   "stem": "Find, correct to the nearest degree, the acute angle between 3x \u2212 y \u2212 5 = 0 and 7x \u2212 y \u2212 3 = 0.",
+   "options": {
+    "A": "10\u00b0",
+    "B": "11\u00b0",
+    "C": "24\u00b0",
+    "D": "27\u00b0"
+   },
+   "correct": "A",
+   "solution": "From 3x \u2212 y \u2212 5 = 0, m1 = 3; from 7x \u2212 y \u2212 3 = 0, m2 = 7. tan \u03b8 = (7 \u2212 3)/(1 + 21) = 4/22, so \u03b8 = arctan(0.1818) \u2248 10.3\u00b0, approximately 10\u00b0."
+  },
+  {
+   "id": "waec-fma-2024-034",
+   "number": 34,
+   "stem": "The gradient of a curve is given by 3x\u00b2 \u2212 8x + 2. If the curve passes through P(0, 4), find the equation of the curve.",
+   "options": {
+    "A": "y = x\u00b3 \u2212 4x\u00b2 + 2x + 4",
+    "B": "y = x\u00b3 \u2212 4x\u00b2 + 2x + 2",
+    "C": "y = 3x\u00b3 \u2212 4x\u00b2 + 2x + 4",
+    "D": "y = 3x\u00b3 + 4x\u00b2 + 2x \u2212 4"
+   },
+   "correct": "A",
+   "solution": "Integrating dy/dx = 3x\u00b2 \u2212 8x + 2 gives y = x\u00b3 \u2212 4x\u00b2 + 2x + c. The curve passes through (0, 4), so 4 = c and y = x\u00b3 \u2212 4x\u00b2 + 2x + 4.",
+   "note": "FIXED 2026-12-10: 9japastquestions prints option B as the garbled 'y = x\u00b3 \u2212 4x\u00b2 + 2C + D'; qandahelp gives B = y = x\u00b3 \u2212 4x\u00b2 + 2x + 2."
+  },
+  {
+   "id": "waec-fma-2024-035",
+   "number": 35,
+   "stem": "Given that y = 2x \u2212 1 and \u0394x = 0.1, find \u0394y.",
+   "options": {
+    "A": "0.20",
+    "B": "0.15",
+    "C": "0.10",
+    "D": "0.05"
+   },
+   "correct": "A",
+   "solution": "dy/dx = 2, and dy/dx \u2248 \u0394y/\u0394x, so \u0394y \u2248 2 \u00d7 0.1 = 0.2."
+  },
+  {
+   "id": "waec-fma-2024-036",
+   "number": 36,
+   "stem": "The scores of some students in a class test are 4, 6, 1, 8, 9, 5 and 2. Calculate, correct to one decimal place, the mean deviation of their scores.",
+   "options": {
+    "A": "2.3",
+    "B": "2.7",
+    "C": "5.0",
+    "D": "5.2"
+   },
+   "correct": "A",
+   "solution": "Mean = (1 + 2 + 4 + 5 + 6 + 8 + 9)/7 = 35/7 = 5. Mean deviation = (4 + 3 + 1 + 0 + 1 + 3 + 4)/7 = 16/7 \u2248 2.2857 \u2248 2.3."
+  },
+  {
+   "id": "waec-fma-2024-037",
+   "number": 37,
+   "stem": "The line x + y + 4 = 0 makes an angle of \u03b8 with the x-axis. Find the value of \u03b8.",
+   "options": {
+    "A": "315\u00b0",
+    "B": "225\u00b0",
+    "C": "135\u00b0",
+    "D": "45\u00b0"
+   },
+   "correct": "D",
+   "solution": "From x + y + 4 = 0, y = \u2212x \u2212 4, so the gradient is \u22121. The acute angle between the line and the x-axis is arctan|\u22121| = 45\u00b0.",
+   "note": "FIXED 2026-12-10: 9japastquestions and qandahelp both mark A (315\u00b0), but 315\u00b0 is the direction angle of the vector (1, \u22121), not the angle of the line \u2014 a line has no direction, and the angle between a line and an axis is taken acute, 45\u00b0 (option D). The joescholars WAEC answer key marks D."
+  },
+  {
+   "id": "waec-fma-2024-038",
+   "number": 38,
+   "stem": "The parents of 7 out of 10 students in a class are farmers. If 12 students were selected at random, find the probability that the parents of 8 of them will be farmers.",
+   "options": {
+    "A": "0.0078",
+    "B": "0.0231",
+    "C": "0.0780",
+    "D": "0.2311"
+   },
+   "correct": "D",
+   "solution": "P(farmer parent) = 7/10 = 0.7, P(not farmer) = 0.3. By the binomial formula with n = 12, x = 8: P(X = 8) = 12C8 (0.7)\u2078 (0.3)\u2074 = 495 \u00d7 0.05764801 \u00d7 0.0081 \u2248 0.2311."
+  },
+  {
+   "id": "waec-fma-2024-039",
+   "number": 39,
+   "stem": "In a truth table, if p is true and q is false, which of the following notations is false?",
+   "options": {
+    "A": "[(p \u21d2 q) \u2227 q] \u21d2 q",
+    "B": "[(p \u21d2 q) \u2227 q] \u21d4 q",
+    "C": "[(p \u21d2 q) \u2227 q] \u21d2 p",
+    "D": "[(p \u2228 q) \u2227 q] \u2228 \u00acp"
+   },
+   "correct": "D",
+   "solution": "With p true and q false: (p \u21d2 q) is false, so (p \u21d2 q) \u2227 q is false. A: false \u21d2 false = true. B: false \u21d4 false = true. C: false \u21d2 true = true. D: [(true \u2228 false) \u2227 false] \u2228 \u00actrue = [true \u2227 false] \u2228 false = false \u2228 false = false.",
+   "note": "FLAGGED 2026-12-10: the two sources carry different option sets. qandahelp's set (recorded here) has the unique false option at D. 9japastquestions carries a different set \u2014 A [(p\u21d2q)\u2227q]\u21d2p, B [(p\u21d2q)\u2227q]\u21d4p, C [(p\u21d2q)\u2227q]\u2227p, D [(p\u21d2q)\u2227q]\u2228~p \u2014 in which B, C and D are all false, and marks B. The joescholars WAEC answer key marks C. The real paper's option set cannot be settled, so the question is excluded.",
+   "flag": "OPTION_SET_DISPUTED"
+  },
+  {
+   "id": "waec-fma-2024-040",
+   "number": 40,
+   "stem": "Find the sum of the first 20 terms of the sequence \u22127, \u22123, 1, ...",
+   "options": {
+    "A": "620",
+    "B": "660",
+    "C": "690",
+    "D": "1240"
+   },
+   "correct": "A",
+   "solution": "First term a = \u22127, common difference d = \u22123 \u2212 (\u22127) = 4. S20 = (20/2)[2(\u22127) + 19(4)] = 10[\u221214 + 76] = 10(62) = 620.",
+   "note": "FIXED 2026-12-10: 9japastquestions prints the sequence as '7, \u22123, 1, ...' (dropping the minus sign on 7), which contradicts its own working with a = \u22127 and gives no listed answer (S20 = \u22121760). qandahelp and Ulearngo both give the sequence as '\u22127, \u22123, 1, ...', giving S20 = 620 (option A)."
+  }
+ ],
+ "qualityFlags": {
+  "fixed": [
+   "waec-fma-2024-008",
+   "waec-fma-2024-013",
+   "waec-fma-2024-015",
+   "waec-fma-2024-019",
+   "waec-fma-2024-020",
+   "waec-fma-2024-026",
+   "waec-fma-2024-034",
+   "waec-fma-2024-037",
+   "waec-fma-2024-040"
+  ],
+  "flagged": [
+   "waec-fma-2024-009",
+   "waec-fma-2024-029",
+   "waec-fma-2024-039"
+  ],
+  "notes": [
+   "Q8 stem fixed from qandahelp (log2 x = 2, log_x 128); 9japastquestions' stem is garbled.",
+   "Q13 |P| fixed -32 -> -34 from qandahelp; -32 gives m = 2.8, not an option.",
+   "Q15 stem fixed to 'at x = -1' from qandahelp; 9japastquestions adds a spurious point (-1,1) not on the curve.",
+   "Q19 option set fixed from qandahelp (correct D); 9japastquestions marks B and duplicates A into D. Key agrees D.",
+   "Q20 option D fixed 12 m -> 32 m from qandahelp; the computed distance is 32 m. Key agrees D.",
+   "Q26 option C fixed 210 -> 120 from qandahelp (9japastquestions duplicates B).",
+   "Q34 option B fixed from qandahelp (y = x^3 - 4x^2 + 2x + 2); 9japastquestions prints a garbled '2C + D'.",
+   "Q37 correct fixed A -> D (45 deg): the angle between a line and the x-axis is taken acute; 315 deg is the direction angle of (1,-1), not of the line. Key agrees D.",
+   "Q40 stem fixed 7 -> -7 from qandahelp and Ulearngo; 9japastquestions drops the minus sign, contradicting its own working (a = -7).",
+   "Q9 cannot be fixed: worked value -2 3/4 is not among the options in either source (B differs between sources: -3/4 vs -3 3/4); key marks B but B's printed value is wrong in both.",
+   "Q29 cannot be settled: permutation reading gives 95040 (A) but the WAEC key marks C (792 = 12C5).",
+   "Q39 cannot be settled: qandahelp's set has the unique false option at D, 9japastquestions' set has three false options (B, C, D) and marks B, the key marks C.",
+   "Q17/Q22/Q30 diagrams downloaded as WebP and served; each scan carries the WAEC key letter (17. A, 22. C, 30. C), confirming the answers.",
+   "Q27 note: 9japastquestions' explanation misprints the first row as '8(2)+4m'; the matrix gives 6x2+4m and m = 3 checks in both rows."
+  ],
+  "diagramsSaved": [
+   "/images/waec/further-mathematics/2024/waec-2024-fma-obj-17.webp",
+   "/images/waec/further-mathematics/2024/waec-2024-fma-obj-22.webp",
+   "/images/waec/further-mathematics/2024/waec-2024-fma-obj-30.webp"
+  ],
+  "diagramsNotDownloaded": [],
+  "excludedNonObjective": [],
+  "duplicates": []
+ }
+}

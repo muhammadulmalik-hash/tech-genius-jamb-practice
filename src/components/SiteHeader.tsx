@@ -67,7 +67,7 @@ export default function SiteHeader({ signedIn }: { signedIn: boolean }) {
         )}
         {locked ? (
           <span className="rounded-full bg-amber-50 px-3.5 py-2 text-xs font-bold text-amber-900 ring-1 ring-amber-200">
-            {kind === "practice" ? "Practice in progress" : "Mock exam in progress"}
+            {kind === "practice" ? "Practice in progress" : kind === "waec" ? "WAEC test in progress" : "Mock exam in progress"}
           </span>
         ) : (
           <nav className="flex flex-wrap items-center gap-1 text-sm font-medium" aria-label="Site navigation">

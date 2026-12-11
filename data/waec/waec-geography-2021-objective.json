@@ -1,0 +1,824 @@
+{
+ "collected": "2026-12-11",
+ "collectedBy": "qandahelp.com (no account, free); cross-checked against DanTops Academy (no account, free), Myschool cross-check copy, Skolra (WAEC 2021 Geography, cross-check only), DeeepSolve and Academial (Q44 stem check only)",
+ "collectedSoFar": 50,
+ "diet": "single-paper-per-year (one paper per year; May/June and GCE not split)",
+ "note": "Adopted into the WAEC bank 2026-12-11 after question-by-question verification against the downloaded figures (DAMBO DISTRICT map, Station X table) and Geography subject knowledge. qandahelp shows FOUR options (A-D) while real WAEC papers have five; this paper is a 4-option version. SET AGREEMENT: qandahelp (50 Qs), DanTops (50 objective + 13 theory) and Myschool (50 Qs) carry the same DAMBO DISTRICT / Station X paper, except that DanTops/Myschool rotate the first 17 questions (climate-table block first, map block second) while qandahelp keeps the paper order used in the adopted 2022-2025 papers (map Q1-10, table Q11-14). FIXED: Q2 D (road DAMBO-Hume about 30 km, measured about 780 px = 30 km on the map; DanTops/Myschool B 15 km is below the straight-line distance); Q3 B (uniform slope - contour crossings along A-B equally spaced); Q5 option D 'northwest' (DanTops/Myschool duplicate 'northeast' in C and D); Q12 A (annual rainfall 1511 mm by addition from the table); Q16 C (25.5°C by lapse rate; DanTops/Myschool duplicate 13.5°C in B and C); Q18 A (barchan is depositional); Q19 A (trellis); Q23 B (hydraulic action); Q28 B (iron and nickel); Q29 C (limestone and chalk); Q32 B (I, II and IV); Q36 D (cover-cropping); Q37 D (sex ratio - same value, different option order); Q44 B (stem 'large populations', not qandahelp's 'large plantations'). FLAGGED (excluded from the served set): none - every disputed item was resolved from the figures, the table arithmetic, or subject knowledge corroborated by at least one source's own explanation. Both figures carry a faint qandahelp.com watermark (noted, still usable).",
+ "optionsObserved": 4,
+ "paper": "WAEC Geography 2021 Objective",
+ "purpose": "bank",
+ "qualityFlags": {
+  "diagramsNotDownloaded": [],
+  "diagramsSaved": [
+   "/images/waec/geography/2021/waec-2021-geo-obj-map.png",
+   "/images/waec/geography/2021/waec-2021-geo-obj-table.png"
+  ],
+  "duplicates": [],
+  "excludedNonObjective": [
+   "Myschool Q1879",
+   "Myschool Q1880",
+   "Myschool Q1881",
+   "Myschool Q1882",
+   "Myschool Q1883",
+   "Myschool Q1884",
+   "Myschool Q1885",
+   "Myschool Q1886",
+   "Myschool Q1887",
+   "Myschool Q1888",
+   "Myschool Q1889",
+   "Myschool Q1890",
+   "Myschool Q1891",
+   "DanTops Q51",
+   "DanTops Q52",
+   "DanTops Q53",
+   "DanTops Q54",
+   "DanTops Q55",
+   "DanTops Q56",
+   "DanTops Q57",
+   "DanTops Q58",
+   "DanTops Q59",
+   "DanTops Q60",
+   "DanTops Q61",
+   "DanTops Q62",
+   "DanTops Q63"
+  ],
+  "fixed": [
+   "waec-geo-2021-002",
+   "waec-geo-2021-003",
+   "waec-geo-2021-005",
+   "waec-geo-2021-012",
+   "waec-geo-2021-016",
+   "waec-geo-2021-018",
+   "waec-geo-2021-019",
+   "waec-geo-2021-023",
+   "waec-geo-2021-028",
+   "waec-geo-2021-029",
+   "waec-geo-2021-032",
+   "waec-geo-2021-036",
+   "waec-geo-2021-037",
+   "waec-geo-2021-044"
+  ],
+  "flagged": [],
+  "notes": [
+   "Q1: RF 1:200,000 from the printed linear scale (2 km segment = 1 cm); all three sources agree. The downloaded PNG is a rescaled scan (at its declared 96 dpi the 2 km bar measures about 1.38 cm), so the RF is taken from the sources' printed-scale reading, as in the 2022 adoption.",
+   "Q2: road trace measured on the downloaded map - DAMBO -> Ilo -> Hume about 780 px at 25.8 px/km (scale bar 0-10 km = 258 px) = about 30 km; straight-line DAMBO-Hume alone is 447 px = 17.3 km.",
+   "Q3: contour crossings along line A-B at about 9, 51, 96 and 139 px from A (gaps about 43, 46, 42 px) - equal spacing, uniform slope.",
+   "Q5, Q16: DanTops/Myschool carry duplicated options (Q5 C and D both 'northeast'; Q16 B and C both '13.5°C'); qandahelp's option sets are clean and are adopted.",
+   "Q7: straight-line DAMBO-Ogon measured about 467 px = about 18 km, closest to 20.0 km (all sources agree C).",
+   "Q12: annual rainfall 1511 mm by addition of the twelve monthly values from the Station X table (62+50+56+89+180+189+140+163+228+230+83+41).",
+   "Q18, Q19, Q23, Q28, Q29, Q32, Q36: DanTops' recorded keys copy Myschool's lineage, but DanTops' own worked explanations state the qandahelp answer in each case; the explanation and subject knowledge governed.",
+   "Q37: sex ratio is the agreed value; only the option letter differs because DanTops/Myschool order the options differently.",
+   "Q44: qandahelp's stem ('large plantations') is a transcription error; the real stem ('large populations') is carried by DanTops, Myschool, Skolra, DeeepSolve and Academial. Skolra's own option set differs (its A is 'I, II and IV only'), so Skolra was used for the stem only, not the key; DeeepSolve and Academial confirm B (I and IV only) with this option set.",
+   "Q16, Q44, Q46, Q50: qandahelp truncates its question stems at 150 characters in its structured data; the full stems were completed from DanTops/Myschool.",
+   "DanTops/Myschool rotate the first 17 questions (climate-table block Q1-4, then map block Q8-17); qandahelp keeps the paper order also used in the adopted 2022-2025 papers (map Q1-10, table Q11-14), which is adopted here.",
+   "Map names as labelled on the DAMBO DISTRICT map: DAMBO, Ogon, Ilo, Hume, Apo River. DanTops/Myschool write Ogon as 'Ogoh'.",
+   "Both figures carry a faint qandahelp.com watermark.",
+   "DanTops Q51-Q63 are theory/practical (same 13 items Myschool labels Q1879-Q1891), including two table-based practical questions (Q51, Q57).",
+   "9japastquestions.com carries no Geography 2021 paper (its Geography listing runs 2022-2025 only), so it could not be used as a fourth check."
+  ]
+ },
+ "questions": [
+  {
+   "correct": "A",
+   "diagramNote": "DAMBO DISTRICT topographic map (linear scale 0-10 km; contour interval 100 m); figure saved locally.",
+   "hasDiagram": true,
+   "id": "waec-geo-2021-001",
+   "image": "/images/waec/geography/2021/waec-2021-geo-obj-map.png",
+   "intro": "Study the map of DAMBO DISTRICT and use it to answer questions 1 to 10.",
+   "note": "Linear scale: the 2 km segment of the printed scale bar is 1 cm, i.e. 1 cm = 2 km, RF 1:200,000; qandahelp, DanTops and Myschool all mark A. (The downloaded PNG is a rescaled scan - at its declared 96 dpi the 2 km bar measures about 1.38 cm - so the RF is taken from the sources' printed-scale reading, not from the PNG.)",
+   "number": 1,
+   "options": {
+    "A": "1: 200,000.",
+    "B": "1: 150,000.",
+    "C": "1: 50,000.",
+    "D": "1: 10,000."
+   },
+   "solution": "Option A: 1: 200,000. Correct answer: A: (1:200,000) The linear scale shows that (1 cm) on the map represents (2 km) on the ground. Now convert (2 km) to centimetres: [ 1 km = 100,000 cm ] So, [ 2 km = 200,000 cm ] Therefore, [ 1 cm: 200,000 cm ] [ RF = 1:200,000 ] So the scale of the map in Representative Fraction is (1:200,000).",
+   "stem": "The scale of the map in Representative Fraction (RF) is"
+  },
+  {
+   "correct": "D",
+   "diagramNote": "DAMBO DISTRICT topographic map (linear scale 0-10 km; contour interval 100 m); figure saved locally.",
+   "hasDiagram": true,
+   "id": "waec-geo-2021-002",
+   "image": "/images/waec/geography/2021/waec-2021-geo-obj-map.png",
+   "intro": "Study the map of DAMBO DISTRICT and use it to answer questions 1 to 10.",
+   "note": "FIXED vs DanTops/Myschool (B, 15 km): measured on the downloaded map (scale bar 0-10 km = 258 px, i.e. 25.8 px/km): road trace DAMBO -> Ilo -> Hume is about 780 px = about 30 km. 15 km is impossible - the straight-line DAMBO-Hume distance alone is 447 px = 17.3 km, and a road trace cannot be shorter than the straight line.",
+   "number": 2,
+   "options": {
+    "A": "10 km.",
+    "B": "15 km.",
+    "C": "20 km.",
+    "D": "30 km."
+   },
+   "solution": "Option D: 30 km. Correct answer: D: (30 km) To find distance by road, do not measure a straight line. You must follow the curved road from DAMBO through Ilo, then down to Hume. From the scale: [ 1 cm = 2 km ] Using a thread or strip of paper to follow the road, the map distance is approximately: [ 15 cm ] So the actual ground distance is: [ 15 × 2 = 30 km ] Therefore, the approximate distance between DAMBO and Hume by road is: 30 km",
+   "stem": "What is the approximate distance between the settlements of DAMBO and Hume by road?"
+  },
+  {
+   "correct": "B",
+   "diagramNote": "DAMBO DISTRICT topographic map (linear scale 0-10 km; contour interval 100 m); figure saved locally.",
+   "hasDiagram": true,
+   "id": "waec-geo-2021-003",
+   "image": "/images/waec/geography/2021/waec-2021-geo-obj-map.png",
+   "intro": "Study the map of DAMBO DISTRICT and use it to answer questions 1 to 10.",
+   "note": "FIXED vs DanTops/Myschool (A, convex slope): contour crossings along line A-B measured on the downloaded map (offset parallel scans) fall at about 9, 51, 96 and 139 px from A - gaps of about 43, 46 and 42 px, i.e. essentially equal spacing, which is a uniform slope. A convex slope would show gaps widening towards the top.",
+   "number": 3,
+   "options": {
+    "A": "convex slope.",
+    "B": "uniform slope.",
+    "C": "dip slope.",
+    "D": "concave slope."
+   },
+   "solution": "Option B: uniform slope. Correct answer: B: uniform slope Line (A-B) crosses contour lines that are almost equally spaced. In map reading: [ Close contours = steep slope ] [ Wide contours = gentle slope ] But along line (A-B), the contour spacing does not change much. This means the steepness of the land is fairly constant from (A) to (B). So, line (A-B) is best described as a uniform slope.",
+   "stem": "Line A - B in the mapped area can be best described as"
+  },
+  {
+   "correct": "A",
+   "diagramNote": "DAMBO DISTRICT topographic map (linear scale 0-10 km; contour interval 100 m); figure saved locally.",
+   "hasDiagram": true,
+   "id": "waec-geo-2021-004",
+   "image": "/images/waec/geography/2021/waec-2021-geo-obj-map.png",
+   "intro": "Study the map of DAMBO DISTRICT and use it to answer questions 1 to 10.",
+   "note": "Stem 'southeastern corner' as in qandahelp; DanTops/Myschool write 'southeastern part ... is-----'. The south-eastern corner carries the 'area liable to flooding' symbol, i.e. poorly drained.",
+   "number": 4,
+   "options": {
+    "A": "poorly drained.",
+    "B": "a plantation.",
+    "C": "a lake.",
+    "D": "an ocean."
+   },
+   "solution": "Option A: poorly drained. Correct answer: A: poorly drained The south-eastern corner of the mapped area is the bottom-right part of the map. In that area, we can see the map symbol made of short horizontal broken lines. From the key, this symbol represents: [ Area liable to flooding ] An area liable to flooding usually has excess water and poor water movement, so it is best described as poorly drained. It is not a plantation, lake, or ocean because the map key does not show those features in the south-eastern corner.",
+   "stem": "The southeastern corner of the mapped area is"
+  },
+  {
+   "correct": "D",
+   "diagramNote": "DAMBO DISTRICT topographic map (linear scale 0-10 km; contour interval 100 m); figure saved locally.",
+   "hasDiagram": true,
+   "id": "waec-geo-2021-005",
+   "image": "/images/waec/geography/2021/waec-2021-geo-obj-map.png",
+   "intro": "Study the map of DAMBO DISTRICT and use it to answer questions 1 to 10.",
+   "note": "FIXED option text vs DanTops/Myschool: their options C and D both read 'northeast' (duplicated option) and their key D points at 'northeast'; the 600 m contour - the highest on the map - is in the north-west (upper left), so D is 'northwest' as qandahelp writes it.",
+   "number": 5,
+   "options": {
+    "A": "southwest.",
+    "B": "southeast.",
+    "C": "northeast.",
+    "D": "northwest."
+   },
+   "solution": "Option D: northwest. Correct answer: D: northwest The highest point is found by looking for the highest contour value on the map. On the map, the highest contour shown is: [ 600 m ] This (600 m) contour is located around the upper-left part of the mapped area. On a map: [ upper-left = northwest ] So, the highest point of the mapped area is found in the northwest.",
+   "stem": "The highest point of the mapped area is found in the"
+  },
+  {
+   "correct": "D",
+   "diagramNote": "DAMBO DISTRICT topographic map (linear scale 0-10 km; contour interval 100 m); figure saved locally.",
+   "hasDiagram": true,
+   "id": "waec-geo-2021-006",
+   "image": "/images/waec/geography/2021/waec-2021-geo-obj-map.png",
+   "intro": "Study the map of DAMBO DISTRICT and use it to answer questions 1 to 10.",
+   "note": "Stem 'most popular means of transportation' as in qandahelp; DanTops/Myschool write 'most population means' (typo).",
+   "number": 6,
+   "options": {
+    "A": "river.",
+    "B": "footpath.",
+    "C": "air.",
+    "D": "road."
+   },
+   "solution": "Option D: road. Correct answer: D: road The mapped area shows several roads connecting the main settlements, especially: [ DAMBO → Ilo → Hume ] Roads are also shown with bridges where they cross rivers, meaning people can move from one settlement to another mainly by road. The river is present, but it is not shown as the main transport route. The footpath is limited, and there is no symbol for air transport such as an airport. So, the most popular means of transportation in the mapped area is road.",
+   "stem": "The most popular means of transportation in the mapped area is"
+  },
+  {
+   "correct": "C",
+   "diagramNote": "DAMBO DISTRICT topographic map (linear scale 0-10 km; contour interval 100 m); figure saved locally.",
+   "hasDiagram": true,
+   "id": "waec-geo-2021-007",
+   "image": "/images/waec/geography/2021/waec-2021-geo-obj-map.png",
+   "intro": "Study the map of DAMBO DISTRICT and use it to answer questions 1 to 10.",
+   "note": "Settlement name 'Ogon' as labelled on the map; DanTops/Myschool write 'Ogoh'. Measured straight-line DAMBO-Ogon on the downloaded map: about 467 px = about 18 km, closest to 20.0 km (all sources agree C).",
+   "number": 7,
+   "options": {
+    "A": "5.0 km.",
+    "B": "10.0 km.",
+    "C": "20.0 km.",
+    "D": "26.0 km."
+   },
+   "solution": "Option C: 20.0 km. Correct answer: C: (20.0 km) “As the crow flies” means the straight-line distance, not the road distance. So, we measure directly from DAMBO to Ogon with a ruler. From the map scale: [ 1 cm = 2 km ] The straight-line distance on the map is approximately: [ 10 cm ] Therefore, the real distance is: [ 10 × 2 = 20 km ] So, the distance between DAMBO and Ogon as the crow flies is approximately: 20.0 km",
+   "stem": "The distance between DAMBO and Ogon as the crow flies is approximately."
+  },
+  {
+   "correct": "A",
+   "diagramNote": "DAMBO DISTRICT topographic map (linear scale 0-10 km; contour interval 100 m); figure saved locally.",
+   "hasDiagram": true,
+   "id": "waec-geo-2021-008",
+   "image": "/images/waec/geography/2021/waec-2021-geo-obj-map.png",
+   "intro": "Study the map of DAMBO DISTRICT and use it to answer questions 1 to 10.",
+   "note": "Bearing of Ilo from Hume about 330 degrees (north-west); qandahelp writes the options as 330/210/145/35, DanTops/Myschool as 3.30/2.10/1.45/3.5.",
+   "number": 8,
+   "options": {
+    "A": "330.",
+    "B": "210.",
+    "C": "145.",
+    "D": "35."
+   },
+   "solution": "Option A: 330. Correct answer: A: (330^circ) To find the bearing of Ilo from Hume, start at Hume because Hume is the reference point. Draw or imagine a straight line from: [ Hume → Ilo ] Ilo lies to the north-west of Hume. Bearings are measured clockwise from north, so a north-west direction usually gives a bearing between: [ 270^circ and 360^circ ] Looking at the direction carefully, the line is closer to north than to west, so the bearing is about: [ 330^circ ] Therefore, the bearing of Ilo from Hume is approximately (330^circ).",
+   "stem": "The bearing of Ilo from Hume is about"
+  },
+  {
+   "correct": "A",
+   "diagramNote": "DAMBO DISTRICT topographic map (linear scale 0-10 km; contour interval 100 m); figure saved locally.",
+   "hasDiagram": true,
+   "id": "waec-geo-2021-009",
+   "image": "/images/waec/geography/2021/waec-2021-geo-obj-map.png",
+   "intro": "Study the map of DAMBO DISTRICT and use it to answer questions 1 to 10.",
+   "number": 9,
+   "options": {
+    "A": "dams.",
+    "B": "bridges.",
+    "C": "roads.",
+    "D": "settlements."
+   },
+   "solution": "Option A: dams. Correct answer: A: dams Man-made features are features built by people. On the map, we can clearly see: [ bridges ] [ roads ] [ settlements ] These are all shown in the map key and also appear on the mapped area. But there is no dam symbol shown in the key, and no dam is found on the map. So, the feature that is not found on the mapped area is dams.",
+   "stem": "All the following are man-made features found on the mapped area except"
+  },
+  {
+   "correct": "D",
+   "diagramNote": "DAMBO DISTRICT topographic map (linear scale 0-10 km; contour interval 100 m); figure saved locally.",
+   "hasDiagram": true,
+   "id": "waec-geo-2021-010",
+   "image": "/images/waec/geography/2021/waec-2021-geo-obj-map.png",
+   "intro": "Study the map of DAMBO DISTRICT and use it to answer questions 1 to 10.",
+   "number": 10,
+   "options": {
+    "A": "northeast",
+    "B": "southeast.",
+    "C": "southwest.",
+    "D": "northwest."
+   },
+   "solution": "Option D: northwest. Correct answer: D: northwest To find the direction of DAMBO from Hume, start from Hume and look towards DAMBO. On the map, Hume is in the lower-right part, while DAMBO is towards the left and slightly above it. That means DAMBO lies to the: [ northwest ] of Hume. So, the direction of DAMBO from Hume is northwest.",
+   "stem": "The direction of DAMBO from Hume is"
+  },
+  {
+   "correct": "B",
+   "diagramNote": "Station X monthly mean temperature (°C) and rainfall (mm) table; figure saved locally.",
+   "hasDiagram": true,
+   "id": "waec-geo-2021-011",
+   "image": "/images/waec/geography/2021/waec-2021-geo-obj-table.png",
+   "intro": "Study the table for Station X and use it to answer questions 11 to 14.",
+   "note": "Rainfall row read from the Station X table: October 230 mm is the highest monthly value (September 228 mm).",
+   "number": 11,
+   "options": {
+    "A": "January",
+    "B": "October",
+    "C": "July",
+    "D": "september"
+   },
+   "solution": "Option B: October Correct answer: B: October From the rainfall row: January (= 62 mm) July (= 140 mm) September (= 228 mm) October (= 230 mm) The highest rainfall value in the table is (230 mm), and it occurs in October. So, the month with the highest rainfall is October.",
+   "stem": "Which month in the station has the highest rainfall?"
+  },
+  {
+   "correct": "A",
+   "diagramNote": "Station X monthly mean temperature (°C) and rainfall (mm) table; figure saved locally.",
+   "hasDiagram": true,
+   "id": "waec-geo-2021-012",
+   "image": "/images/waec/geography/2021/waec-2021-geo-obj-table.png",
+   "intro": "Study the table for Station X and use it to answer questions 11 to 14.",
+   "note": "FIXED vs DanTops/Myschool (B, 1504 mm): monthly rainfall from the Station X table sums to 62+50+56+89+180+189+140+163+228+230+83+41 = 1511 mm.",
+   "number": 12,
+   "options": {
+    "A": "1511 mm",
+    "B": "1504 mm",
+    "C": "1254 mm",
+    "D": "1160 mm"
+   },
+   "solution": "Option A: 1511 mm Correct answer: A: (1511 mm) Annual rainfall means the total rainfall for all the (12) months. So we add all the monthly rainfall values: [ 62 + 50 + 56 + 89 + 180 + 189 + 140 + 163 + 228 + 230 + 83 + 41 ] [ = 1511 mm ] Therefore, the annual rainfall for Station X is: 1511 mm",
+   "stem": "What is the annual rainfall for Station X?"
+  },
+  {
+   "correct": "D",
+   "diagramNote": "Station X monthly mean temperature (°C) and rainfall (mm) table; figure saved locally.",
+   "hasDiagram": true,
+   "id": "waec-geo-2021-013",
+   "image": "/images/waec/geography/2021/waec-2021-geo-obj-table.png",
+   "intro": "Study the table for Station X and use it to answer questions 11 to 14.",
+   "note": "Temperature range from the Station X table: highest 30°C (August) minus lowest 16°C (January) = 14°C.",
+   "number": 13,
+   "options": {
+    "A": "2°C",
+    "B": "5°C",
+    "C": "12°C",
+    "D": "14°C"
+   },
+   "solution": "Option D: 14°C Correct answer: D: (14^circC) The range of temperature means: [ Highest temperature - Lowest temperature ] From the table: Highest temperature (= 30^circC) in August Lowest temperature (= 16^circC) in January So, [ 30^circC - 16^circC = 14^circC ] Therefore, the range of temperature for Station X is: 14^circC",
+   "stem": "Calculate the range of temperature for the station"
+  },
+  {
+   "correct": "B",
+   "diagramNote": "Station X monthly mean temperature (°C) and rainfall (mm) table; figure saved locally.",
+   "hasDiagram": true,
+   "id": "waec-geo-2021-014",
+   "image": "/images/waec/geography/2021/waec-2021-geo-obj-table.png",
+   "intro": "Study the table for Station X and use it to answer questions 11 to 14.",
+   "note": "Rainfall peaks June (189 mm) and September-October (228/230 mm) with a dip in July-August - a double maxima regime.",
+   "number": 14,
+   "options": {
+    "A": "The rainfall duration is six months",
+    "B": "The station has a double maxima rainfall",
+    "C": "Rain mainly falls in winter",
+    "D": "The rainfall in the station is uniformly distributed over the months"
+   },
+   "solution": "Option B: The station has a double maxima rainfall Correct answer: B: The station has a double maxima rainfall A double maxima rainfall means rainfall has two main peak periods in the year. From the rainfall row: First high rainfall period: [ May = 180 mm, June = 189 mm ] Then rainfall reduces around July/August: [ July = 140 mm, August = 163 mm ] Then it rises again to another peak: [ September = 228 mm, October = 230 mm ] So, the station has two rainfall peaks, one around June and another around October. Therefore, the true statement is: The station has a double maxima rainfall",
+   "stem": "Which of the following statements is true about rainfall in Station X?"
+  },
+  {
+   "correct": "D",
+   "id": "waec-geo-2021-015",
+   "number": 15,
+   "options": {
+    "A": "impermeable.",
+    "B": "crystalline.",
+    "C": "compact.",
+    "D": "permeable."
+   },
+   "solution": "Option D: permeable. A permeable rock allows water to pass through it and can hold underground water in its pores or cracks. An impermeable rock does the opposite — it does not allow water to pass through easily. So, the rock that can retain underground water is permeable rock.",
+   "stem": "The rock which has the capacity to retain underground water is"
+  },
+  {
+   "correct": "C",
+   "id": "waec-geo-2021-016",
+   "note": "FIXED option set vs DanTops/Myschool: their options B and C both read '13.5°C' (duplicated option). Lapse rate 6.5°C per 1000 m over 3000 m = 19.5°C; 6 + 19.5 = 25.5°C. DanTops' own explanation computes 25.5°C while its recorded key marks C (which in its set is 13.5°C).",
+   "number": 16,
+   "options": {
+    "A": "5.5°C",
+    "B": "13.5°C",
+    "C": "25.5°C",
+    "D": "35.5°C"
+   },
+   "solution": "Option C: 25.5°C In Geography, temperature usually changes with height using the normal lapse rate: [ 6.5^circ C per 1000 m ] The height difference is: [ 3000 m = 3 × 1000 m ] So the temperature difference is: [ 6.5^circ C × 3 = 19.5^circ C ] Since we are moving down from the peak to the foot, temperature increases: [ 6^circ C + 19.5^circ C = 25.5^circ C ] Therefore, the temperature at the foot is (25.5^circ C).",
+   "stem": "The temperature reading at the peak of a volcano is 6°C. What will be the temperature at the foot of the volcano which is 3000 metres from the surrounding low land?"
+  },
+  {
+   "correct": "B",
+   "id": "waec-geo-2021-017",
+   "number": 17,
+   "options": {
+    "A": "March 21.",
+    "B": "December 22.",
+    "C": "September 23.",
+    "D": "June 21."
+   },
+   "solution": "Option B: December 22. The sun is overhead at the Tropic of Capricorn around December 22. Remember this simple guide: [ June 21 → Tropic of Cancer ] [ December 22 → Tropic of Capricorn ] [ March 21 and September 23 → Equator ] So the correct answer is B: December 22.",
+   "stem": "The sun is overhead at the Tropic of Capricorn on"
+  },
+  {
+   "correct": "A",
+   "id": "waec-geo-2021-018",
+   "note": "FIXED vs DanTops/Myschool (B, zeugen): a barchan is a crescent-shaped dune formed by wind deposition; zeugen, rock pedestal and yardang are all wind-erosion forms. DanTops' own explanation says barchan (Option A) while its recorded key marks B.",
+   "number": 18,
+   "options": {
+    "A": "Barchan",
+    "B": "Zeugen",
+    "C": "Rock Pedestal",
+    "D": "Yardang"
+   },
+   "solution": "Option A: Barchan A barchan is a crescent-shaped sand dune formed by wind deposition in desert or arid regions. The others are mainly erosional desert features: Zeugen — erosion Rock pedestal — erosion Yardang — erosion So the depositional feature is Barchan.",
+   "stem": "Which of the following is a depositional feature of an arid region?"
+  },
+  {
+   "correct": "A",
+   "id": "waec-geo-2021-019",
+   "note": "FIXED vs DanTops/Myschool (D, annular): a trellis pattern develops where alternate hard and soft rocks run in bands. DanTops' own explanation says trellis (Option A) while its recorded key marks D.",
+   "number": 19,
+   "options": {
+    "A": "Trellis",
+    "B": "Centripetal",
+    "C": "Radial",
+    "D": "Annular"
+   },
+   "solution": "Option A: Trellis A trellis drainage pattern develops in areas where there are alternate layers of hard and soft rocks. The rivers often flow along the softer rocks, while smaller tributaries join them at almost right angles. So the correct drainage pattern is trellis.",
+   "stem": "Which drainage pattern is best established in the areas of alternate hard and soft rocks"
+  },
+  {
+   "correct": "D",
+   "id": "waec-geo-2021-020",
+   "number": 20,
+   "options": {
+    "A": "8.00 a.m.",
+    "B": "8.00 p.m.",
+    "C": "12.00 a.m.",
+    "D": "12.00 p.m."
+   },
+   "solution": "Option D: 12.00 p.m. The correct answer is D: 12.00 p.m. The Greenwich Meridian is at longitude (0^circ). The place is at (30^circ E). For time calculation: [ 15^circ = 1 hour ] So, [ 30^circ = (30/15) = 2 hours ] Since the place is east of Greenwich, its time is ahead of Greenwich time. [ 10:00 a.m. + 2 hours = 12:00 p.m. ] So, the time at (30^circ E) is 12.00 p.m.",
+   "stem": "The time at the Greenwich Meridian is 10:00 am What would the time at 30°E be?"
+  },
+  {
+   "correct": "C",
+   "id": "waec-geo-2021-021",
+   "number": 21,
+   "options": {
+    "A": "Yardangs and batholiths",
+    "B": "Sandbars and tombolos",
+    "C": "Zeugens and inselbergs",
+    "D": "Barchans and tombolos"
+   },
+   "solution": "Option C: Zeugens and inselbergs The correct answer is C: Zeugens and inselbergs. Zeugens are desert landforms formed mainly by wind erosion. Inselbergs are isolated hills or rock masses commonly found in desert and semi-desert regions. So, both landforms are associated with desert origin. The other options contain landforms that are not desert landforms. For example, tombolos and sandbars are coastal landforms.",
+   "stem": "Which of the following pairs of landforms are of desert origin?"
+  },
+  {
+   "correct": "C",
+   "id": "waec-geo-2021-022",
+   "number": 22,
+   "options": {
+    "A": "Complete daylight for 14 hours",
+    "B": "partial darkness",
+    "C": "equal lengths of day and night",
+    "D": "longer period of twilight"
+   },
+   "solution": "Option C: equal lengths of day and night The correct answer is C: equal lengths of day and night. March (21) is known as an equinox. During an equinox, the sun is overhead at the equator, so most places on Earth experience almost equal day and night. That means: [ Daytime ≈ 12 hours ] [ Night-time ≈ 12 hours ] So, towns in the southern hemisphere experience equal lengths of day and night.",
+   "stem": "On March 21 each year, all towns in the southern hemisphere experience"
+  },
+  {
+   "correct": "B",
+   "id": "waec-geo-2021-023",
+   "note": "FIXED vs DanTops/Myschool (C, saltation): hydraulic action is wave erosion; traction, saltation and suspension are transportation processes. DanTops' own explanation says hydraulic action (Option B) while its recorded key marks C.",
+   "number": 23,
+   "options": {
+    "A": "Traction",
+    "B": "Hydraulic",
+    "C": "Saltation",
+    "D": "Suspension"
+   },
+   "solution": "Option B: Hydraulic The correct answer is B: Hydraulic. Hydraulic action is a process of wave erosion. It happens when powerful sea waves force water and air into cracks in rocks along the coast. The pressure widens the cracks and eventually breaks the rocks apart. The other options — traction, saltation, and suspension — are mainly processes of transportation, not erosion.",
+   "stem": "Which of the following wave actions is a process of erosion?"
+  },
+  {
+   "correct": "D",
+   "id": "waec-geo-2021-024",
+   "number": 24,
+   "options": {
+    "A": "barchans",
+    "B": "zeugens",
+    "C": "yardangs",
+    "D": "Wadis"
+   },
+   "solution": "Option D: Wadis The correct answer is D: Wadis. A wadi is a dry valley or channel found in desert areas. It is formed by occasional running water, especially after sudden desert rainfall. So, even though deserts are dry, short periods of heavy rain can produce landforms such as wadis. Barchans, zeugens, and yardangs are mainly associated with wind action in deserts.",
+   "stem": "A feature produced by water in desert areas is"
+  },
+  {
+   "correct": "A",
+   "id": "waec-geo-2021-025",
+   "number": 25,
+   "options": {
+    "A": "20°E",
+    "B": "20°W",
+    "C": "40°E",
+    "D": "40°W"
+   },
+   "solution": "Option A: 20°E The correct answer is A: (20^circ E). Longitude (20^circ E) almost divides Africa into two fairly equal parts: east and west. This is because Africa stretches from the western side near the Atlantic Ocean to the eastern side near the Indian Ocean, and (20^circ E) passes roughly through the central part of the continent. So, the longitude that almost bisects Africa is: 20^circ E",
+   "stem": "The longitude which almost bisects Africa into two equal halves, east and west, is longitude"
+  },
+  {
+   "correct": "A",
+   "id": "waec-geo-2021-026",
+   "number": 26,
+   "options": {
+    "A": "Humidity and barometer",
+    "B": "Rainfall and rain gauge",
+    "C": "Sunshine and sundial",
+    "D": "Wind Speed and anemometer"
+   },
+   "solution": "Option A: Humidity and barometer The correct answer is A: Humidity and barometer. This pair is wrongly matched. Humidity is the amount of water vapour in the air. It is measured with a hygrometer. A barometer is used to measure atmospheric pressure, not humidity. So the correct matching should be: [ Humidity → Hygrometer ] Atmospheric pressure → Barometer",
+   "stem": "Which of the following elements of weather is matched with the wrong measuring instrument?"
+  },
+  {
+   "correct": "D",
+   "id": "waec-geo-2021-027",
+   "number": 27,
+   "options": {
+    "A": "basalt",
+    "B": "granite",
+    "C": "gabbro",
+    "D": "limestone"
+   },
+   "solution": "Option D: limestone The correct answer is D: limestone. Marble is formed when limestone undergoes metamorphism. Metamorphism means that a rock is changed by heat and pressure inside the Earth. So: [ Limestone xrightarrowheat and pressure Marble ] Therefore, marble is a metamorphosed limestone.",
+   "stem": "Marble is a metamorphosed"
+  },
+  {
+   "correct": "B",
+   "id": "waec-geo-2021-028",
+   "note": "FIXED vs DanTops/Myschool (C, tin and columbite): the inner core (NIFE) is iron and nickel. DanTops' own explanation says iron and nickel (Option B) while its recorded key marks C.",
+   "number": 28,
+   "options": {
+    "A": "Aluminium and Iron",
+    "B": "Iron and Nickel",
+    "C": "Tin and Columbite",
+    "D": "Silicon and Copper"
+   },
+   "solution": "Option B: Iron and Nickel The inner core of the earth is mainly made up of iron and nickel. That is why the inner part of the earth is often described as being rich in metallic minerals. So, the correct pair is: [ Iron and Nickel ] Therefore, the answer is B.",
+   "stem": "Which of the following pairs of minerals form the bulk of the inner core of the earth?"
+  },
+  {
+   "correct": "C",
+   "id": "waec-geo-2021-029",
+   "note": "FIXED vs DanTops/Myschool (B, gabbro and schist): limestone and chalk are both sedimentary; gabbro is igneous and schist metamorphic. DanTops' own explanation says limestone and chalk (Option C) while its recorded key marks B.",
+   "number": 29,
+   "options": {
+    "A": "Graphite and sandstone",
+    "B": "Gabbro and schist",
+    "C": "Limestone and chalk",
+    "D": "Gneiss and granite"
+   },
+   "solution": "Option C: Limestone and chalk Sedimentary rocks are rocks formed from deposited materials, often in layers. Examples include limestone, chalk, sandstone, shale, etc. Let us check the options: * Limestone and chalk are both sedimentary rocks. * Gabbro is igneous, while schist is metamorphic. * Gneiss is metamorphic, while granite is igneous. * Graphite is not usually treated as a common sedimentary rock example in WAEC Geography. So, the correct pair is: [ Limestone and Chalk ] Therefore, the answer is C.",
+   "stem": "Which of the following pairs of rock examples are sedimentary rocks?"
+  },
+  {
+   "correct": "B",
+   "id": "waec-geo-2021-030",
+   "number": 30,
+   "options": {
+    "A": "September 22/23",
+    "B": "June 21",
+    "C": "December 22",
+    "D": "March 21"
+   },
+   "solution": "Option B: June 21 In the Northern Hemisphere, the summer solstice occurs around June 21. This is the time when the Northern Hemisphere is tilted most directly towards the sun, causing the longest day and shortest night of the year. So: [ Northern Hemisphere summer solstice = June 21 ] Therefore, the answer is B.",
+   "stem": "In the Northern hemisphere, summer solstice is experienced on"
+  },
+  {
+   "correct": "A",
+   "id": "waec-geo-2021-031",
+   "note": "Stem normalised: all sources transcribe the longitudes as 'O°' and '450W'; read as 0° and 45°W. 45° / 15° = 3 hours; Accra (0°) is east of 45°W, so 12 noon + 3 hours = 3 p.m.",
+   "number": 31,
+   "options": {
+    "A": "3 p.m.",
+    "B": "5 p.m.",
+    "C": "7 p.m.",
+    "D": "9 p.m."
+   },
+   "solution": "Option A: 3 p.m. The printed (450W) is best read as (45^circ W). Every (15^circ) of longitude gives a time difference of: [ 1 hour ] So for (45^circ): [ (45/15) = 3 hours ] Accra is at (0^circ), which is east of (45^circ W). Places to the east are ahead in time. So: [ 12:00 noon + 3 hours = 3:00 p.m. ] Therefore, the answer is A.",
+   "stem": "What is the time in Accra at longitude 0° when the local time at longitude 45°W is 12 noon"
+  },
+  {
+   "correct": "B",
+   "id": "waec-geo-2021-032",
+   "note": "FIXED vs DanTops/Myschool (C, I, II and III): reafforestation (III) prevents erosion; bush burning, overgrazing and excavation cause it, so I, II and IV only. DanTops' own explanation says I, II and IV (Option B) while its recorded key marks C.",
+   "number": 32,
+   "options": {
+    "A": "I and II only",
+    "B": "I, II and IV only",
+    "C": "I, II and III only",
+    "D": "II, III and IV only"
+   },
+   "solution": "Option B: I, II and IV only Soil erosion happens when the topsoil is removed by agents such as running water or wind. Let us check the statements: I. Bush burning removes vegetation cover, so rain can easily wash away the soil. II. Overgrazing removes grass cover, exposing the soil to erosion. III. Reafforestation means planting trees again. This helps to reduce erosion, not cause it. IV. Excavation exposes loose soil and can lead to erosion. So the causes are: [ I, II, and IV ] Therefore, the answer is B.",
+   "stem": "Which of the following are the possible causes of soil erosion? I. Bush burning II. Overgrazing III. Reafforestation IV. Excavation"
+  },
+  {
+   "correct": "B",
+   "id": "waec-geo-2021-033",
+   "note": "Spelling 'equatorial' as in qandahelp; DanTops/Myschool write 'equitorial'.",
+   "number": 33,
+   "options": {
+    "A": "monsoon",
+    "B": "equatorial",
+    "C": "mediterranean",
+    "D": "desert"
+   },
+   "solution": "Option B: equatorial In Köppen’s classification of climates, Af refers to the tropical rainforest climate, also called the equatorial climate. The letter A means a tropical climate, while f means rainfall occurs throughout the year. So: [ Af = Equatorial climate ] Therefore, the answer is B.",
+   "stem": "In Koppen\\u0027s classification of climates, Af refers to"
+  },
+  {
+   "correct": "D",
+   "id": "waec-geo-2021-034",
+   "note": "Option B 'Fold' as in qandahelp; DanTops/Myschool write 'flow'. The 'lighthouse of the Mediterranean' is Stromboli, a volcanic mountain.",
+   "number": 34,
+   "options": {
+    "A": "Block",
+    "B": "Fold",
+    "C": "Residual",
+    "D": "Volcanic"
+   },
+   "solution": "Option D: Volcanic The mountain described as the “lighthouse of the Mediterranean” is associated with volcanic mountains. This description is commonly linked with volcanic activity around the Mediterranean region, especially because some volcanic mountains are very prominent and can be seen from far away. So the mountain type is: [ Volcanic mountain ] Therefore, the answer is D.",
+   "stem": "Which mountain type is described as the lighthouse of Mediterranean?"
+  },
+  {
+   "correct": "A",
+   "id": "waec-geo-2021-035",
+   "number": 35,
+   "options": {
+    "A": "I, II and III only",
+    "B": "I, II and IV only",
+    "C": "II, III and IV only",
+    "D": "I, III and IV only"
+   },
+   "solution": "Option A: I, II and III only ECOWAS means Economic Community of West African States. Some achievements of ECOWAS include: I. Common market — encouraging trade among member countries. II. Free movement of people — citizens of member states can move more easily within the region. III. Military cooperation — ECOWAS has helped in peacekeeping and conflict control in West Africa. IV. Trade restriction is not an achievement, because ECOWAS aims to reduce trade barriers, not increase them. So the correct achievements are: [ I, II, and III ] Therefore, the answer is A.",
+   "stem": "Which of the following are achievements of the ECOWAS? I. Common market II. Free movement of people III. Military cooperation IV. Trade restriction"
+  },
+  {
+   "correct": "D",
+   "id": "waec-geo-2021-036",
+   "note": "FIXED vs DanTops/Myschool (A, bush fallowing): cover-cropping shields the soil from raindrop impact and adds organic matter. DanTops' own explanation says cover cropping (Option D) while its recorded key marks A.",
+   "number": 36,
+   "options": {
+    "A": "bush fallowing",
+    "B": "monoculture",
+    "C": "Shifting cultivation",
+    "D": "cover-Cropping"
+   },
+   "solution": "Option D: cover-Cropping Soil conservation means protecting the soil from erosion and loss of fertility. Cover-cropping is a good method of soil conservation because cover crops protect the soil surface from direct rainfall and wind. They also help to add organic matter to the soil. So: [ Cover-cropping = soil conservation method ] Therefore, the answer is D.",
+   "stem": "The farming technique which can be adopted as a method of soil conservation is"
+  },
+  {
+   "correct": "D",
+   "id": "waec-geo-2021-037",
+   "note": "Value agreed by all sources (sex ratio); the letter differs only because DanTops/Myschool order the options differently (their C = sex ratio, qandahelp's D = sex ratio).",
+   "number": 37,
+   "options": {
+    "A": "Climate",
+    "B": "Relief",
+    "C": "Soil",
+    "D": "Sex ratio"
+   },
+   "solution": "Option D: Sex ratio Population distribution means how people are spread across an area. Factors that influence population distribution include: * Climate * Relief * Soil * Availability of water * Employment opportunities But sex ratio means the number of males compared with females in a population. It describes the structure of the population, not where people live. Therefore, the answer is D.",
+   "stem": "Which of the following factors does not influence population distribution?"
+  },
+  {
+   "correct": "A",
+   "id": "waec-geo-2021-038",
+   "note": "Stem 'can best be explained by' as in qandahelp; DanTops/Myschool write 'can best be described as'.",
+   "number": 38,
+   "options": {
+    "A": "trans saharan slave trade",
+    "B": "rich fertile soil",
+    "C": "concentration of industries",
+    "D": "presence of mineral resources"
+   },
+   "solution": "Option A: trans saharan slave trade The correct answer is trans-Saharan slave trade. Historically, some parts of the Middle Belt of West Africa had low population density because slave raids and insecurity discouraged permanent settlement. So, people either migrated away or lived in scattered settlements for safety. The other options do not explain low population density: fertile soil, industries, and mineral resources usually attract people, not reduce population.",
+   "stem": "Low population densities of Middle belt of West African countries can best be explained by"
+  },
+  {
+   "correct": "C",
+   "id": "waec-geo-2021-039",
+   "number": 39,
+   "options": {
+    "A": "Port Harcourt",
+    "B": "Takoradi",
+    "C": "Freetown",
+    "D": "Monrovia"
+   },
+   "solution": "Option C: Freetown Freetown in Sierra Leone is known for having one of the best natural harbours in West Africa. A natural harbour is a coastal area where ships can safely anchor without needing much artificial construction. Historically, Freetown’s harbour made it important for trade and sea transport.",
+   "stem": "Which of the following towns has the best natural harbour in West Africa?"
+  },
+  {
+   "correct": "A",
+   "id": "waec-geo-2021-040",
+   "number": 40,
+   "options": {
+    "A": "rural depopulation",
+    "B": "urban depopulation",
+    "C": "rural employment",
+    "D": "rural unemployment"
+   },
+   "solution": "Option A: rural depopulation The correct answer is rural depopulation. When people move from villages to towns and cities, the source region is the rural area they left behind. So, the rural area loses people, especially young and active workers. That loss of people is called rural depopulation.",
+   "stem": "An effect of rural-urban migration on the source region is"
+  },
+  {
+   "correct": "A",
+   "id": "waec-geo-2021-041",
+   "number": 41,
+   "options": {
+    "A": "Primary activities",
+    "B": "Secondary activities",
+    "C": "Tertiary activities",
+    "D": "Large area coverage"
+   },
+   "solution": "Option A: Primary activities Rural settlements are mainly known for primary activities. Primary activities are jobs that involve getting raw materials directly from nature, such as: [ farming, fishing, hunting, lumbering and mining ] So, rural settlements are mostly linked with agriculture and other primary occupations.",
+   "stem": "Which of the following best describes the characteristics of a rural settlement?"
+  },
+  {
+   "correct": "C",
+   "id": "waec-geo-2021-042",
+   "number": 42,
+   "options": {
+    "A": "political rallies",
+    "B": "sporting events",
+    "C": "rural-urban migration",
+    "D": "religious tourism"
+   },
+   "solution": "Option C: rural-urban migration The correct answer is rural-urban migration. Many capital cities in West Africa grow rapidly because people move from villages to cities in search of: [ jobs, education, better health care and better living conditions ] This movement increases the population of capital cities quickly.",
+   "stem": "The most significant factor which accounts for the rapid growth in the population of the capital cities of West Africa is"
+  },
+  {
+   "correct": "B",
+   "id": "waec-geo-2021-043",
+   "note": "Option D 'sandstone': all three sources write 'standtone', which is not a word - the intended rock option is sandstone.",
+   "number": 43,
+   "options": {
+    "A": "granite",
+    "B": "coal",
+    "C": "clay",
+    "D": "sandstone"
+   },
+   "solution": "Option B: coal Coal is a fossil fuel. Fossil fuels are formed from the remains of ancient plants and animals buried under the earth for millions of years. Examples include: [ coal, petroleum and natural gas ] Granite, clay, and sandstone are rocks or earth materials, not fossil fuels.",
+   "stem": "An example of a fossil fuel is"
+  },
+  {
+   "correct": "B",
+   "id": "waec-geo-2021-044",
+   "note": "FIXED vs qandahelp (D, II and IV): qandahelp's stem reads 'I. have large plantations', but the real stem is 'I. have large populations' - DanTops, Myschool, Skolra (WAEC 2021 Geography), DeeepSolve and Academial all carry 'large populations'. With populations, I is true and the answer is I and IV only (B), as DanTops/Myschool mark and DeeepSolve/Academial confirm with this same option set.",
+   "number": 44,
+   "options": {
+    "A": "I and III only",
+    "B": "I and IV only",
+    "C": "II and III only",
+    "D": "II and IV only"
+   },
+   "solution": "Option B: I and IV only Most large cities are characterised by large populations (I) and by being commercial centres (IV). Being an administrative centre (II) is not true of most large cities (for example Lagos is Nigeria's largest city but not the federal capital), and being a religious centre (III) applies only to a few cities. So the characteristics of most large cities are I and IV only.",
+   "stem": "Which of the following are characteristics of most large cities? They I. have large populations II. are administrative centres III. are religious centres IV. are commercial centres"
+  },
+  {
+   "correct": "A",
+   "id": "waec-geo-2021-045",
+   "number": 45,
+   "options": {
+    "A": "ships, electronics and motor vehicles",
+    "B": "warships, ammunition and building materials",
+    "C": "fertilizers, pesticides and combined harvesters",
+    "D": "leather, goods, plastics and pharmaceutical products"
+   },
+   "solution": "Option A: ships, electronics and motor vehicles Japan’s Industrial Belt is famous for producing ships, electronics and motor vehicles. Historically, Japan became a major industrial country after World War II, especially in industries such as: [ shipbuilding, automobiles, electronics and machinery ] So option A best fits the Japanese Industrial Belt.",
+   "stem": "The Industrial Belt of Japan produces"
+  },
+  {
+   "correct": "D",
+   "id": "waec-geo-2021-046",
+   "note": "Stem completed from DanTops/Myschool (qandahelp truncates its stem at 150 characters); 'oof' corrected to 'of', 'climate barriers' rendered as 'climatic barriers' as in qandahelp's visible portion.",
+   "number": 46,
+   "options": {
+    "A": "I and II only",
+    "B": "I and III only",
+    "C": "I and IV only",
+    "D": "II and IV only"
+   },
+   "solution": "Option D: II and IV only The correct answer is II and IV only. Cities often develop on plains because plains usually have: [ II. fertile soils ] and [ IV. terrain with ease of communication ] Flat land makes it easier to build roads, railways, houses, markets, and industries. Plains do not act as climatic barriers, so statement (I) is wrong.",
+   "stem": "Cities of high population densities develop on plains because they I. act as climatic barriers II. have fertile soils III. lack heavy rainfall IV. have terrain with ease of communication"
+  },
+  {
+   "correct": "D",
+   "id": "waec-geo-2021-047",
+   "number": 47,
+   "options": {
+    "A": "slow speed.",
+    "B": "low freight charges.",
+    "C": "adequate space.",
+    "D": "low patronage."
+   },
+   "solution": "Option D: low patronage. A notable problem of air transportation in Tropical Africa is low patronage. Air transport is fast, but many people do not use it regularly because it is expensive. So, compared with road transport, air transport often has fewer passengers and less frequent use.",
+   "stem": "A notable problem of air transportation in tropical Africa is"
+  },
+  {
+   "correct": "D",
+   "id": "waec-geo-2021-048",
+   "note": "Stem 'Which of the following...' as in qandahelp; DanTops/Myschool write 'Wich'.",
+   "number": 48,
+   "options": {
+    "A": "Ocean transport",
+    "B": "Road Transport",
+    "C": "Air transport",
+    "D": "River transport"
+   },
+   "solution": "Option D: River transport River transport is most affected by drought and flood. During drought, river water levels may become too low for boats to move easily. During floods, rivers may overflow and become dangerous for transport. So river transport depends heavily on the amount of water in the river.",
+   "stem": "Which of the following is most affected by drought and flood?"
+  },
+  {
+   "correct": "A",
+   "id": "waec-geo-2021-049",
+   "number": 49,
+   "options": {
+    "A": "I and II only",
+    "B": "II and IV only",
+    "C": "III and IV only",
+    "D": "I and IV only"
+   },
+   "solution": "Option A: I and II only The correct answer is I and II only. Industries are sited in urban areas because they can create: [ I. employment ] and generate: [ II. revenue ] Urban areas also provide markets, labour, transport, electricity, and other services needed by industries. Religious tolerance and “unemployment provision” are not proper reasons for siting industries.",
+   "stem": "The reason for siting industries in urban areas include I. employment II. revenue generation III. religious tolerance IV. unemployment provision"
+  },
+  {
+   "correct": "D",
+   "id": "waec-geo-2021-050",
+   "note": "Stem completed from DanTops/Myschool (qandahelp truncates its stem at 150 characters).",
+   "number": 50,
+   "options": {
+    "A": "I and II only",
+    "B": "II and III only",
+    "C": "II and IV only",
+    "D": "I and IV only"
+   },
+   "solution": "Option D: I and IV only The correct answer is I and IV only. Countries trade with one another because they do not all have the same level of: [ I. technology ] and they do not all have the same: [ IV. natural resources ] For example, one country may have crude oil, while another may have advanced machines. So international trade allows countries to exchange what they have for what they need.",
+   "stem": "Which of the following factors explain the need for international trade? I. Variation in technology II. Uniformity in taste for goods III. Language barrier IV. Difference in natural resources"
+  }
+ ],
+ "source": "https://www.qandahelp.com/waec-ssce-internal/geography/2021 — verified and adopted 2026-12-11",
+ "subject": "Geography",
+ "subjectSlug": "geography",
+ "totalQuestions": 50,
+ "type": "objective",
+ "year": 2021
+}

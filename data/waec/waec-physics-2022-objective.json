@@ -1,0 +1,755 @@
+{
+ "paper": "WAEC Physics 2022 Objective",
+ "subject": "Physics",
+ "subjectSlug": "physics",
+ "year": 2022,
+ "type": "objective",
+ "diet": "single-paper-per-year (StudentFirst serves one paper per year; May/June and GCE not split)",
+ "source": "myschool.ng/classroom/physics?exam_type=waec (2022 block, Myschool Q2125–Q2174) — verified and fixed 2026-12-10, cross-checked against the poscholars.com reproduction of the real WAEC 2022 Physics objective paper (and the gauthmath photo transcription for Q42)",
+ "collected": "2026-12-10",
+ "collectedBy": "Myschool bulk fetch (no account)",
+ "totalQuestions": 50,
+ "collectedSoFar": 50,
+ "optionsObserved": 4,
+ "purpose": "bank",
+ "note": "Adopted into the WAEC bank 2026-12-10 after verification and fixes. Myschool shows FOUR options (A–D) while real WAEC papers have five; this paper is a 4-option version. Myschool shows the correct option letter only — no worked solutions, so questions carry no solution field except where written during fixing. No topic is shown on Myschool, so questions carry no topic field. Diagrams downloaded and localised in figures/ (Q5, Q6); Q6's answer verified from its figure, Q5's marked answer contradicted by its figure. Cross-check against the real paper (poscholars.com reproduction) fixed Myschool transcription errors including Q16's correct letter (d→c), Q23's emf (1.0→1.1 V, which makes the marked 0.30 A correct), Q42's dropped option and Q48's corrupted options. Two questions remain flagged (Q5 diagram answer wrong; Q42 two defensible answers) and are excluded from the served set until the real paper settles them. One online key (poscholars) lists (d) 4 for Q3, but T is proportional to sqrt(L) so the factor is 2 — Myschool's (b) stands, recorded on the question.",
+ "questions": [
+  {
+   "id": "waec-phy-2022-001",
+   "number": 1,
+   "myschoolQ": 2125,
+   "stem": "The area under a force-time graph represents--------",
+   "options": {
+    "a": "change in kinetic energy",
+    "b": "change in momentum",
+    "c": "change in work done",
+    "d": "change in internal energy"
+   },
+   "correct": "b"
+  },
+  {
+   "id": "waec-phy-2022-002",
+   "number": 2,
+   "myschoolQ": 2126,
+   "stem": "From the principle of flotation, a body sinks in a fluid until it displace a quantity equal to its own?",
+   "options": {
+    "a": "density",
+    "b": "mass",
+    "c": "weight",
+    "d": "volume"
+   },
+   "correct": "c"
+  },
+  {
+   "id": "waec-phy-2022-003",
+   "number": 3,
+   "myschoolQ": 2127,
+   "stem": "The length of a simple pendulum is increased by a factor of four. By what factor is its period increase?",
+   "options": {
+    "a": "0.5π",
+    "b": "2",
+    "c": "2π",
+    "d": "4"
+   },
+   "correct": "b",
+   "note": "Answer (b) verified: T is proportional to sqrt(L), so L x 4 gives T x 2. Note: the poscholars.com answer key for this paper lists (d) 4, which is wrong by the pendulum relation."
+  },
+  {
+   "id": "waec-phy-2022-004",
+   "number": 4,
+   "myschoolQ": 2128,
+   "stem": "The linear expansivity, α, and cubic expansivity, γ, of a material are related by the equation?",
+   "options": {
+    "a": "γ=α",
+    "b": "γ=3α",
+    "c": "γ=2α",
+    "d": "γ=1/(3) α"
+   },
+   "correct": "b",
+   "note": "FIXED 2026-12-10: options a/c 'γ=a'/'γ=2a' -> 'γ=α'/'γ=2α' (stem defines α; option b already uses α). Answer (b) γ=3α verified."
+  },
+  {
+   "id": "waec-phy-2022-005",
+   "number": 5,
+   "myschoolQ": 2129,
+   "stem": "Suppose three identical steel balls Q, R, and S, are placed on an undulating ground as illustrated in the diagram above. Which of the balls is/are in neutral equilibrium?",
+   "options": {
+    "a": "S only",
+    "b": "Q only",
+    "c": "R only",
+    "d": "Q and S only"
+   },
+   "correct": "c",
+   "hasDiagram": true,
+   "diagramNote": "Diagram: three steel balls Q, R, S on undulating ground; Q on a slope, R on the slope of a hump, S in a trough; figure saved locally.",
+   "flag": "DIAGRAM_ANSWER_WRONG: Myschool marks (c) 'R only' as in neutral equilibrium, but the figure shows R on the slope of the hump (a crest is unstable, not neutral), Q on a slope (not in equilibrium at all) and S at the bottom of a trough (stable). No ball sits on a flat surface, so no ball is in neutral equilibrium and no option is correct. Corroborated by the poscholars.com reproduction of this paper, whose analysis of the same diagram concludes 'None of the options is strictly correct'. Needs the real paper to settle.",
+   "image": "/images/waec/physics/2022/waec-2022-phy-obj-05.jpeg"
+  },
+  {
+   "id": "waec-phy-2022-006",
+   "number": 6,
+   "myschoolQ": 2130,
+   "stem": "Which of the illustrated graphs above represents a body moving with uniform retardation?",
+   "options": {
+    "a": "A",
+    "b": "B",
+    "c": "C",
+    "d": "D"
+   },
+   "correct": "d",
+   "hasDiagram": true,
+   "diagramNote": "Diagram: four velocity-time graphs A–D; figure saved locally.",
+   "image": "/images/waec/physics/2022/waec-2022-phy-obj-06.jpeg",
+   "note": "Answer (d) verified from the diagram: graph D is a straight line of constant negative slope on a velocity-time graph, i.e. uniform retardation; A curves (retardation decreasing), B rises (acceleration), C is constant velocity."
+  },
+  {
+   "id": "waec-phy-2022-007",
+   "number": 7,
+   "myschoolQ": 2131,
+   "stem": "The correct relationship between the displacement, s, of a particle initially at rest in a linear motion and the time, t, is?",
+   "options": {
+    "a": "s α t⁻²",
+    "b": "s α t⁻¹",
+    "c": "s α t",
+    "d": "s α t²"
+   },
+   "correct": "d"
+  },
+  {
+   "id": "waec-phy-2022-008",
+   "number": 8,
+   "myschoolQ": 2132,
+   "stem": "The joule is equivalent to?",
+   "options": {
+    "a": "Kg m² s⁻¹",
+    "b": "Kg² m s⁻²",
+    "c": "Kg m² s⁻²",
+    "d": "Kg m s⁻¹"
+   },
+   "correct": "c"
+  },
+  {
+   "id": "waec-phy-2022-009",
+   "number": 9,
+   "myschoolQ": 2133,
+   "stem": "Which of the following statement(s) is/are correct about a fixed mass of gas compressed in an inexpansible container; I. The average speed of the molecules increases II. The temperature of the gas increases III. The molecules hit the walls of the container more often than before the compression",
+   "options": {
+    "a": "I only",
+    "b": "I and II only",
+    "c": "I, II, and III only",
+    "d": "I and III"
+   },
+   "correct": "c"
+  },
+  {
+   "id": "waec-phy-2022-010",
+   "number": 10,
+   "myschoolQ": 2134,
+   "stem": "An example of a mechanical wave is---------",
+   "options": {
+    "a": "water waves",
+    "b": "radio waves",
+    "c": "x-rays",
+    "d": "light rays"
+   },
+   "correct": "a"
+  },
+  {
+   "id": "waec-phy-2022-011",
+   "number": 11,
+   "myschoolQ": 2135,
+   "stem": "Which of the following descriptions of the image formed by a plane mirror is not correct. the image is----",
+   "options": {
+    "a": "erect and of the same size as the object",
+    "b": "laterally inverted and of the same size as the object",
+    "c": "erect and bigger than the object",
+    "d": "virtual and of the same size"
+   },
+   "correct": "c",
+   "note": "FIXED 2026-12-10: option d 'virtual and if the same size' -> 'virtual and of the same size'. Answer (c) verified: a plane mirror image is the same size as the object, so 'erect and bigger' is the incorrect description."
+  },
+  {
+   "id": "waec-phy-2022-012",
+   "number": 12,
+   "myschoolQ": 2136,
+   "stem": "The efficiency of a wheel and axle is 100% and the ratio of their radii is 5:1. calculate the effort required to lift a load of mass 20kg using this machine, [g = 10 m s⁻²]",
+   "options": {
+    "a": "20N",
+    "b": "25N",
+    "c": "40N",
+    "d": "100N"
+   },
+   "correct": "c"
+  },
+  {
+   "id": "waec-phy-2022-013",
+   "number": 13,
+   "myschoolQ": 2137,
+   "stem": "A freely suspended compass needle on the earth's surface settles in a plane called----------",
+   "options": {
+    "a": "geographic meridian",
+    "b": "magnetic meridian",
+    "c": "magnetic declination",
+    "d": "isoganals"
+   },
+   "correct": "b"
+  },
+  {
+   "id": "waec-phy-2022-014",
+   "number": 14,
+   "myschoolQ": 2138,
+   "stem": "An object is placed at different distances, u, from a converging lens of focal length, 15.0cm. For what value of u does the lens act as a microscope?",
+   "options": {
+    "a": "u = 15cm only",
+    "b": "u = 30cm only",
+    "c": "u < 15cm only",
+    "d": "u > 30cm only"
+   },
+   "correct": "c",
+   "note": "FIXED 2026-12-10: option c 'M < 15cm only' -> 'u < 15cm only' (stem defines object distance u). Answer (c) verified: a converging lens acts as a microscope/magnifier when the object is within the focal length, u < 15 cm."
+  },
+  {
+   "id": "waec-phy-2022-015",
+   "number": 15,
+   "myschoolQ": 2139,
+   "stem": "The periodic rise and fall in the intensity of sound produced when two notes of nearly equal frequencies are sounded together is called?",
+   "options": {
+    "a": "doppler effect",
+    "b": "beat",
+    "c": "interference",
+    "d": "resonance"
+   },
+   "correct": "b",
+   "note": "FIXED 2026-12-10: stem 'whn' -> 'when'. Answer (b) beats verified."
+  },
+  {
+   "id": "waec-phy-2022-016",
+   "number": 16,
+   "myschoolQ": 2140,
+   "stem": "The power of the lens is +2.5D. What is the radius of the curvature?",
+   "options": {
+    "a": "2.5 cm",
+    "b": "25.0 cm",
+    "c": "40.0 cm",
+    "d": "80.0 cm"
+   },
+   "correct": "c",
+   "note": "FIXED 2026-12-10: correct (d) 80 cm -> (c) 40.0 cm: the real paper's answer key (poscholars.com reproduction of WAEC 2022) gives (c), and the lensmaker relation agrees — f = 1/2.5 = 40 cm, and for an equiconvex glass lens (n = 1.5) R = f = 40 cm. Myschool's (d) assumed R = 2f."
+  },
+  {
+   "id": "waec-phy-2022-017",
+   "number": 17,
+   "myschoolQ": 2141,
+   "stem": "The reason for having a large number of turns in the coil of a moving coil galvanometer is to--------",
+   "options": {
+    "a": "make the deflection of the needle proportional to the current",
+    "b": "increase the sensitivity of the galvanometer",
+    "c": "decrease the magnetic flux produced by the magnet",
+    "d": "make the permanent magnet stronger"
+   },
+   "correct": "b"
+  },
+  {
+   "id": "waec-phy-2022-018",
+   "number": 18,
+   "myschoolQ": 2142,
+   "stem": "Current is passed through two parallel conductors in the same direction. If the conductors are placed near each other, they will------------------",
+   "options": {
+    "a": "move in a circle",
+    "b": "repel each other",
+    "c": "remain stationary",
+    "d": "attract each other"
+   },
+   "correct": "d"
+  },
+  {
+   "id": "waec-phy-2022-019",
+   "number": 19,
+   "myschoolQ": 2143,
+   "stem": "The period of a 10 kHz radio wave traveling at 3.0 x 10⁸ ms⁻¹ is--",
+   "options": {
+    "a": "3.0 x 10⁻⁵s",
+    "b": "1.0 x 10⁻⁴ s",
+    "c": "1.0 x 10⁴s",
+    "d": "3.0 x 10⁴s"
+   },
+   "correct": "b",
+   "note": "FIXED 2026-12-10: stem speed '10⁸ ms⁻¹' -> '3.0 x 10⁸ ms⁻¹' (real paper, poscholars.com reproduction). Answer (b) unchanged: T = 1/f = 1/10⁴ = 1.0 x 10⁻⁴ s."
+  },
+  {
+   "id": "waec-phy-2022-020",
+   "number": 20,
+   "myschoolQ": 2144,
+   "stem": "The magnetic material produced from the chemical combination of metal oxides and has a very high resistance to electric current is called",
+   "options": {
+    "a": "ferrite substance",
+    "b": "paramagnetic substance",
+    "c": "ferromagnetic substance",
+    "d": "diamagnetic substance"
+   },
+   "correct": "a"
+  },
+  {
+   "id": "waec-phy-2022-021",
+   "number": 21,
+   "myschoolQ": 2145,
+   "stem": "A body of mass, M, moving with velocity, V, has a wavelength, X, associated with it. This phenomenon is called----------",
+   "options": {
+    "a": "photoelectric effect",
+    "b": "heisenberg's uncertainty principle",
+    "c": "compton effect",
+    "d": "wave-particles paradox"
+   },
+   "correct": "d"
+  },
+  {
+   "id": "waec-phy-2022-022",
+   "number": 22,
+   "myschoolQ": 2146,
+   "stem": "Which of the following statements about a straight current-carrying wire placed in a uniform magnetic field is correct? The wire experiences ---------------",
+   "options": {
+    "a": "maximum motor force if the current reverses its direction",
+    "b": "no motor force if it is parallel to the field",
+    "c": "no motor force if it is perpendicular to the field",
+    "d": "a motor force with constant direction if either the current or the magnetic field is reversed"
+   },
+   "correct": "b",
+   "note": "FIXED 2026-12-10: option b 'no motor force of it is parallel' -> 'no motor force if it is parallel'. Answer (b) verified: force on a current-carrying wire is zero when parallel to the field (F = BIL sin θ, θ = 0)."
+  },
+  {
+   "id": "waec-phy-2022-023",
+   "number": 23,
+   "myschoolQ": 2147,
+   "stem": "Three cells each of emf, 1.1 V, and internal resistance, 2 Ω, are connected in parallel across a 3Ω resistor. Determine the current in the resistor.",
+   "options": {
+    "a": "0.90A",
+    "b": "0.39A",
+    "c": "0.30A",
+    "d": "0.01A"
+   },
+   "correct": "c",
+   "note": "FIXED 2026-12-10: stem emf '1.0 V' -> '1.1 V' (real paper, poscholars.com reproduction). With 1.1 V the marked answer (c) 0.30 A is correct: three 1.1 V cells in parallel give E = 1.1 V with equivalent internal resistance 2/3 Ω, so I = 1.1/(3 + 2/3) = 0.30 A. Myschool's '1.0 V' made the correct current 0.27 A, which is not among the options."
+  },
+  {
+   "id": "waec-phy-2022-024",
+   "number": 24,
+   "myschoolQ": 2148,
+   "stem": "Which of the following statements about electric potential energy is not correct?",
+   "options": {
+    "a": "The electric potential energy of a positively charged particle increases when it moves to a point of higher potential",
+    "b": "The electric potential energy of a negatively charged particle increases when it moves to a point of lower potential",
+    "c": "The electric potential energy of a positively charged particle decreases when it moves to a point of higher potential",
+    "d": "The work done in taking a charged particle around a closed path in an electric field is zero."
+   },
+   "correct": "c"
+  },
+  {
+   "id": "waec-phy-2022-025",
+   "number": 25,
+   "myschoolQ": 2149,
+   "stem": "A galvanometer with a full-scale deflection of 20 mA is Converted to read 8 V by connecting a 395 Ω resistor in series with it. Determine the internal resistance of the galvanometer",
+   "options": {
+    "a": "2.5Ω",
+    "b": "5.0Ω",
+    "c": "8.0Ω",
+    "d": "10.0Ω"
+   },
+   "correct": "b",
+   "note": "FIXED 2026-12-10: stem 'Converted to read 8 K' -> 'read 8 V': 8 V / 20 mA = 400 Ω total, less the 395 Ω series resistor gives 5 Ω internal resistance, the marked answer (b)."
+  },
+  {
+   "id": "waec-phy-2022-026",
+   "number": 26,
+   "myschoolQ": 2150,
+   "stem": ".An inductor of inductance 10 H is connected across an a.c circuit source of 50 V, 100 Hz. What is the current in the circuit? [π = 3.14]",
+   "options": {
+    "a": "0.200A",
+    "b": "0.070A",
+    "c": "0.050A",
+    "d": "0.008A"
+   },
+   "correct": "d"
+  },
+  {
+   "id": "waec-phy-2022-027",
+   "number": 27,
+   "myschoolQ": 2151,
+   "stem": "The speed of fast-moving neutrons in a nuclear reactor can be reduced by using?",
+   "options": {
+    "a": "graphite rods",
+    "b": "concrete shield",
+    "c": "iron rods",
+    "d": "boron rods"
+   },
+   "correct": "a"
+  },
+  {
+   "id": "waec-phy-2022-028",
+   "number": 28,
+   "myschoolQ": 2152,
+   "stem": "In a series R-L-C circuit at resonance, impedance is----",
+   "options": {
+    "a": "maximum",
+    "b": "minimum",
+    "c": "capacitive",
+    "d": "inductive"
+   },
+   "correct": "b"
+  },
+  {
+   "id": "waec-phy-2022-029",
+   "number": 29,
+   "myschoolQ": 2153,
+   "stem": "A lamp is rated 240 V, 60 W. Determine the resistance of the lamp when lit?",
+   "options": {
+    "a": "120Ω",
+    "b": "240Ω",
+    "c": "540Ω",
+    "d": "960Ω"
+   },
+   "correct": "d"
+  },
+  {
+   "id": "waec-phy-2022-030",
+   "number": 30,
+   "myschoolQ": 2154,
+   "stem": "One major reason why electrical appliances in homes are normally earthed is that the-----------",
+   "options": {
+    "a": "person touching the appliance is safe from electric shock",
+    "b": "appliances are maintained at a higher p.d. than the earth",
+    "c": "appliances are maintained at a lower p.d. than the earth",
+    "d": "appliances are maintained at the same p.d. with that of the earth"
+   },
+   "correct": "a"
+  },
+  {
+   "id": "waec-phy-2022-031",
+   "number": 31,
+   "myschoolQ": 2155,
+   "stem": "In doping an intrinsic semiconductor to produce a p-type semiconductor,",
+   "options": {
+    "a": "the semiconductor is heated up",
+    "b": "a donor element is added",
+    "c": "an acceptor element is added",
+    "d": "the semiconductor is conducted to a battery"
+   },
+   "correct": "c"
+  },
+  {
+   "id": "waec-phy-2022-032",
+   "number": 32,
+   "myschoolQ": 2156,
+   "stem": "Arrange the following radiations in order of increasing ionization of air. I. Alpha II. Gamma III. Beta",
+   "options": {
+    "a": "I < III < II",
+    "b": "II < I < III",
+    "c": "II < III < I",
+    "d": "I < II < III"
+   },
+   "correct": "c",
+   "note": "FIXED 2026-12-10: option (d) 'I < II' -> 'I < II < III' (real paper, poscholars.com reproduction). Answer (c) verified: ionisation of air increases gamma < beta < alpha."
+  },
+  {
+   "id": "waec-phy-2022-033",
+   "number": 33,
+   "myschoolQ": 2157,
+   "stem": "If the kinetic energy of an electron is 100 eV, what is the wavelength of the de-Broglie wave associated with it? [h = 6.6 x 10⁻³⁴ J s, e = 1.6 x 10⁻¹⁹C, mₑ, = 9.1 x 10⁻³¹ kg]",
+   "options": {
+    "a": "1.22 x 10⁻¹⁰m",
+    "b": "4.10 x 10⁻¹⁰m",
+    "c": "3.90 x 10⁻¹⁰m",
+    "d": "5.50 x 10⁻¹⁰m"
+   },
+   "correct": "a",
+   "note": "FIXED 2026-12-10: option (d) '5.50 x 10⁻¹⁴m' -> '5.50 x 10⁻¹⁰m' (real paper, poscholars.com reproduction). Answer (a) verified: λ = h/sqrt(2mE) ≈ 1.22 x 10⁻¹⁰ m."
+  },
+  {
+   "id": "waec-phy-2022-034",
+   "number": 34,
+   "myschoolQ": 2158,
+   "stem": "Gamma rays are produced when?",
+   "options": {
+    "a": "high velocity electrons are abruptly stopped in metals",
+    "b": "energy changes occur within the nuclei of atoms",
+    "c": "energy changes occur within the electronic structure of atoms",
+    "d": "electrons are deflected in very strong magnetic fields"
+   },
+   "correct": "b"
+  },
+  {
+   "id": "waec-phy-2022-035",
+   "number": 35,
+   "myschoolQ": 2159,
+   "stem": "The half-life of a radioactive substance is 15 hours. If at some instance, the sample has a mass of 512 g, calculate the time it will take 7/(8) of the sample to decay",
+   "options": {
+    "a": "15 hours",
+    "b": "30 hours",
+    "c": "45 hours",
+    "d": "60 hours"
+   },
+   "correct": "c"
+  },
+  {
+   "id": "waec-phy-2022-036",
+   "number": 36,
+   "myschoolQ": 2160,
+   "stem": "When the direction of vibration of the particles of a medium is perpendicular to the direction of propagation of a wave, the wave is said to be--------",
+   "options": {
+    "a": "longitudinal",
+    "b": "transverse",
+    "c": "mechanical",
+    "d": "a sound wave"
+   },
+   "correct": "b"
+  },
+  {
+   "id": "waec-phy-2022-037",
+   "number": 37,
+   "myschoolQ": 2161,
+   "stem": "A hunter fires a gun at a point 408 m away from a cliff. If he hears an echo 2.4 s later, determine the speed of the sound wave",
+   "options": {
+    "a": "340 ms⁻¹",
+    "b": "380 m s⁻¹",
+    "c": "400 m s ⁻¹",
+    "d": "680 m s⁻¹"
+   },
+   "correct": "a"
+  },
+  {
+   "id": "waec-phy-2022-038",
+   "number": 38,
+   "myschoolQ": 2162,
+   "stem": "The distance between the fixed points of a mercury-in-glass thermometer is 30 cm. Determine the temperature when the mercury level is 10.5 cm above the lower fixed point",
+   "options": {
+    "a": "28.6°C",
+    "b": "30.0 °C",
+    "c": "35.0 °C",
+    "d": "40.5 °C"
+   },
+   "correct": "c"
+  },
+  {
+   "id": "waec-phy-2022-039",
+   "number": 39,
+   "myschoolQ": 2163,
+   "stem": "Which of the following statements-about electromagnetic waves is not correct?",
+   "options": {
+    "a": "They carry energy as they travel through space",
+    "b": "They travel with the speed of light",
+    "c": "They are longitudinal",
+    "d": "The electric and magnetic fields are at right angles to each other"
+   },
+   "correct": "c"
+  },
+  {
+   "id": "waec-phy-2022-040",
+   "number": 40,
+   "myschoolQ": 2164,
+   "stem": "The diameter of a brass ring at 30 °C is 50.0 cm. To what temperature must this ring be heated to increase its diameter to 50.29 cm? [ linear expansivity of brass = 1.9 x 10⁻⁵ K⁻¹]",
+   "options": {
+    "a": "152.6 °C",
+    "b": "182.6 °C",
+    "c": "306.1 °C",
+    "d": "335.3 °C"
+   },
+   "correct": "d"
+  },
+  {
+   "id": "waec-phy-2022-041",
+   "number": 41,
+   "myschoolQ": 2165,
+   "stem": "Which of the following concepts is a method of heat transfer that does not require a material medium?",
+   "options": {
+    "a": "Conduction",
+    "b": "Diffusion",
+    "c": "Convection",
+    "d": "Radiation"
+   },
+   "correct": "d"
+  },
+  {
+   "id": "waec-phy-2022-042",
+   "number": 42,
+   "myschoolQ": 2166,
+   "stem": "Which of the folowing statements about light travelling from one material medium to another is not correct?",
+   "options": {
+    "a": "The refracted angle is less than the incident angle if the speed is higher in the first material",
+    "b": "It bends away from the normal if the speed is lower in the first material",
+    "c": "Its wavelength does not change",
+    "d": "Its frequency changes"
+   },
+   "correct": "c",
+   "flag": "TWO_DEFENSIBLE_ANSWERS: option set restored from the real paper (poscholars.com reproduction, corroborated by the gauthmath photo transcription): Myschool had dropped option (a) and relabelled, showing only 3 options. The real key gives (c) 'Its wavelength does not change', but (d) 'Its frequency changes' is also a not-correct statement — frequency does not change on refraction — so a student answering (d) would be right by physics and wrong by the key. Excluded from the served set.",
+   "note": "FIXED 2026-12-10: option set restored from the real paper: Myschool's (a) 'Its wavelength does not change' is the real (c); Myschool had dropped the real (a) 'The refracted angle is less than the incident angle if the speed is higher in the first material' entirely. Correct set to (c) per the real key; question stays flagged (see flag)."
+  },
+  {
+   "id": "waec-phy-2022-043",
+   "number": 43,
+   "myschoolQ": 2167,
+   "stem": "The engine of a car provides a forward force of 1240 N and the total resistive force on the car is 800N. If the mass of the car is 1220 kg, determine the distance the car has to travel from the rest before acquiring a speed of 4 m s⁻¹.",
+   "options": {
+    "a": "44.0 m",
+    "b": "22.2 m",
+    "c": "11.1 m",
+    "d": "5.5 m"
+   },
+   "correct": "b"
+  },
+  {
+   "id": "waec-phy-2022-044",
+   "number": 44,
+   "myschoolQ": 2168,
+   "stem": "A quantity of water at 0 °C is heated to 30 °C. For each degree rise in temperature, its density will---------",
+   "options": {
+    "a": "rise steadily",
+    "b": "fall steadily",
+    "c": "fall and then rises",
+    "d": "rise and then falls"
+   },
+   "correct": "d"
+  },
+  {
+   "id": "waec-phy-2022-045",
+   "number": 45,
+   "myschoolQ": 2169,
+   "stem": "A small object of mass 50 g is released from a point A. Determine the velocity of the object when it reaches a point B, a vertical distance of 30m below A. [g = 10 ms⁻²]",
+   "options": {
+    "a": "1.5 ms⁻¹",
+    "b": "6.0 m s⁻¹",
+    "c": "17.3 m s⁻¹",
+    "d": "24.5 m s⁻¹"
+   },
+   "correct": "d",
+   "note": "FIXED 2026-12-10: stem '[g = 10 ms⁻²' -> '[g = 10 ms⁻²]' (closing bracket added). Answer (d) verified: v = sqrt(2gh) = sqrt(600) ≈ 24.5 m/s."
+  },
+  {
+   "id": "waec-phy-2022-046",
+   "number": 46,
+   "myschoolQ": 2170,
+   "stem": "Molecules move in random motion within a liquid. The total internal energy of the liquid depends on all of the following except its?",
+   "options": {
+    "a": "temperature",
+    "b": "mass",
+    "c": "specific heat capacity",
+    "d": "melting point"
+   },
+   "correct": "d"
+  },
+  {
+   "id": "waec-phy-2022-047",
+   "number": 47,
+   "myschoolQ": 2171,
+   "stem": "The viscosity of a fluid depends on the following factors except the?",
+   "options": {
+    "a": "relative motion between the layers of the fluid",
+    "b": "nature of the material of the fluid",
+    "c": "surface area of the fluid in contact",
+    "d": "normal reaction in the fluid"
+   },
+   "correct": "d"
+  },
+  {
+   "id": "waec-phy-2022-048",
+   "number": 48,
+   "myschoolQ": 2172,
+   "stem": "Using venier calipers, which of the following readings gives the correct measurement for the length of a rod?",
+   "options": {
+    "a": "4.1 cm",
+    "b": "4.13cm",
+    "c": "4.125cm",
+    "d": "4.1254cm"
+   },
+   "correct": "b",
+   "note": "FIXED 2026-12-10: options (c) '125 cm' -> '4.125cm' and (d) '1254 cm' -> '4.1254cm' (real paper, poscholars.com reproduction; Myschool had dropped the '4.' prefix). Answer (b) verified: a vernier caliper reads to 0.01 cm, so 4.13 cm."
+  },
+  {
+   "id": "waec-phy-2022-049",
+   "number": 49,
+   "myschoolQ": 2173,
+   "stem": "The basic principle of operation of a beam balance is------------------",
+   "options": {
+    "a": "Hooke's law",
+    "b": "Archimedes principle",
+    "c": "law of flotation",
+    "d": "principle of moments"
+   },
+   "correct": "d"
+  },
+  {
+   "id": "waec-phy-2022-050",
+   "number": 50,
+   "myschoolQ": 2174,
+   "stem": "In which of the following situations is friction not useful?",
+   "options": {
+    "a": "Operation of a grinding machine",
+    "b": "Walking",
+    "c": "Application of brakes",
+    "d": "Moving piston in a sleeve"
+   },
+   "correct": "d"
+  }
+ ],
+ "qualityFlags": {
+  "fixed": [
+   "waec-phy-2022-004",
+   "waec-phy-2022-011",
+   "waec-phy-2022-014",
+   "waec-phy-2022-015",
+   "waec-phy-2022-016",
+   "waec-phy-2022-019",
+   "waec-phy-2022-022",
+   "waec-phy-2022-023",
+   "waec-phy-2022-025",
+   "waec-phy-2022-032",
+   "waec-phy-2022-033",
+   "waec-phy-2022-042",
+   "waec-phy-2022-045",
+   "waec-phy-2022-048"
+  ],
+  "flagged": [
+   "waec-phy-2022-005",
+   "waec-phy-2022-042"
+  ],
+  "notes": [
+   "waec-phy-2022-003",
+   "waec-phy-2022-004",
+   "waec-phy-2022-006",
+   "waec-phy-2022-011",
+   "waec-phy-2022-014",
+   "waec-phy-2022-015",
+   "waec-phy-2022-016",
+   "waec-phy-2022-019",
+   "waec-phy-2022-022",
+   "waec-phy-2022-023",
+   "waec-phy-2022-025",
+   "waec-phy-2022-032",
+   "waec-phy-2022-033",
+   "waec-phy-2022-042",
+   "waec-phy-2022-045",
+   "waec-phy-2022-048"
+  ],
+  "diagramsSaved": [
+   "/images/waec/physics/2022/waec-2022-phy-obj-05.jpeg",
+   "/images/waec/physics/2022/waec-2022-phy-obj-06.jpeg"
+  ],
+  "diagramsNotDownloaded": [],
+  "excludedNonObjective": [
+   "Myschool Q2175",
+   "Myschool Q2176",
+   "Myschool Q2177",
+   "Myschool Q2178",
+   "Myschool Q2179",
+   "Myschool Q2180",
+   "Myschool Q2181",
+   "Myschool Q2182",
+   "Myschool Q2183",
+   "Myschool Q2184",
+   "Myschool Q2185",
+   "Myschool Q2186",
+   "Myschool Q2187",
+   "Myschool Q2188",
+   "Myschool Q2189"
+  ],
+  "duplicates": []
+ }
+}

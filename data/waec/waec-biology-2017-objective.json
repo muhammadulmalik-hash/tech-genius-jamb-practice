@@ -1,0 +1,896 @@
+{
+ "paper": "WAEC Biology 2017 Objective",
+ "subject": "Biology",
+ "subjectSlug": "biology",
+ "year": 2017,
+ "type": "objective",
+ "diet": "single-paper-per-year (StudentFirst serves one paper per year; May/June and GCE not split)",
+ "source": "myschool.ng/classroom/biology?exam_type=waec (Myschool Q1704-Q1752) - verified and fixed by subagent 2026-12-11; cross-checked question by question against 9japastquestions.com, qandahelp.com, examoga.com and dantopsacademy.com; Q4 (arthropod diagram) is absent from Myschool/examoga/DanTops and was recovered from 9japastquestions.com and qandahelp.com, which both number the paper 1-50",
+ "collected": "2026-12-11",
+ "collectedBy": "Myschool (myschool.ng) primary, no sign-in; 9japastquestions.com, qandahelp.com, examoga.com and dantopsacademy.com cross-check, no sign-in",
+ "totalQuestions": 50,
+ "collectedSoFar": 50,
+ "optionsObserved": 4,
+ "purpose": "bank",
+ "note": "Adopted into the WAEC bank 2026-12-11 after question-by-question verification. Myschool shows FOUR options (A-D) while real WAEC papers have five; this paper is a 4-option version. Myschool/examoga/DanTops hold only 49 questions and number them 1-49; the real paper is 50 questions and the missing one is Q4 (arthropod diagram), recovered from 9JP and qandahelp, so real Q5-Q50 are Myschool Q4-Q49 (renumbered +1, not silently). 9JP's 'WAEC Biology 2017' page IS the same paper as Myschool's (same stems, same order apart from the inserted Q4) — no 2024-style mislabelling trap for 2017. Fixes: Q1 'Platyheminthes'->'Platyhelminthes'; Q7 'autotropic/nutritions'->'autotrophic/nutrition'; Q13 option set + key corrected (Myschool lineage copied Q15's options into Q13; true options Lipid/Protein/Salts/Water, key B Protein, per 9JP and the qandahelp FAQ); Q15 'that part'->'the part'; Q19 option C 'suspensory lens'->'suspensory ligaments'; Q29 key C->D (carrying capacity) per 9JP, qandahelp and DanTops' own explanation; Q37 key B->D (representation of numbers belongs to the pyramid of numbers) per 9JP, qandahelp and DanTops' own explanation; Q46 stem 'color/its recessive'->'colour/is recessive'. Key C (dicot stem) kept for Q11 against 9JP's lone B — the figure (vascular bundles in a ring around a pith) and qandahelp/DanTops/examoga all agree. Q28 is FLAGGED and excluded from the served set: Myschool/examoga/9JP/DanTops key D (molars absent in the young) but the qandahelp FAQ keys C (premolars) and strict dental anatomy agrees (milk teeth are incisors, canines and molars; premolars are absent in children); key kept D on the majority plus WAEC's 2018 theory scheme answering 'Molar' to the same phrasing. Shared intro lines added for the grouped questions (Q8-10 skeleton, Q13-15 urinary tubule, Q20-21 sperm, Q26-28 dentition). Diagrams downloaded and localised in figures/ (14 figure questions, 8 unique images; the skeleton figure is the Myschool scan because qandahelp's redraw omits label IV; the rest are qandahelp's clean redraws, verified pixel-for-pixel identical within each group and matching the Myschool scans). 50 questions; 49 usable, 1 flagged.",
+ "questions": [
+  {
+   "id": "waec-bio-2017-001",
+   "number": 1,
+   "myschoolQ": 1704,
+   "stem": "Which of the following groups of animals do not possess a nervous system?",
+   "options": {
+    "a": "Porifera",
+    "b": "Cnidaria",
+    "c": "Platyhelminthes",
+    "d": "Nematoda"
+   },
+   "correct": "a",
+   "solution": "A — Porifera (sponges) have no nervous system; Cnidaria have a nerve net, flatworms and roundworms have nervous systems.",
+   "note": "FIXED 2026-12-11: option C 'Platyheminthes' corrected to 'Platyhelminthes' per 9JP (Myschool/examoga/DanTops carry the typo). Key A (Porifera — sponges have no nervous system) in all sources."
+  },
+  {
+   "id": "waec-bio-2017-002",
+   "number": 2,
+   "myschoolQ": 1705,
+   "stem": "The structural similarities in Paramecium and Euglena are in the",
+   "options": {
+    "a": "shape of locomotory organs",
+    "b": "blunt anterior and pointed posterior",
+    "c": "presence of micro and mega nuclei in both",
+    "d": "presence of anterior and posterior contractile vacuoles"
+   },
+   "correct": "b",
+   "solution": "B — Both Paramecium and Euglena are blunt at the anterior end and pointed at the posterior end.",
+   "note": "Key B in all sources: Paramecium and Euglena are both blunt at the anterior end and pointed at the posterior end. Option C is wrong (only Paramecium has micro- and mega-nuclei); option D is wrong (Euglena has a single contractile vacuole)."
+  },
+  {
+   "id": "waec-bio-2017-003",
+   "number": 3,
+   "myschoolQ": 1706,
+   "stem": "Which of the following organisms cannot exist freely on its own?",
+   "options": {
+    "a": "Chlamydomonas",
+    "b": "Amoeba",
+    "c": "Paramecium",
+    "d": "Plasmodium"
+   },
+   "correct": "d",
+   "solution": "D — Plasmodium is an obligate parasite and cannot live freely on its own.",
+   "note": "Key D (Plasmodium — an obligate parasite, cannot live freely) in all sources."
+  },
+  {
+   "id": "waec-bio-2017-004",
+   "number": 4,
+   "stem": "The Arthropod in the diagram is not an insect because it",
+   "options": {
+    "a": "has a big head which is almost equal to the thorax",
+    "b": "has eight legs and no wings",
+    "c": "does not have visible eyes on its head",
+    "d": "has head, thorax and abdomen"
+   },
+   "correct": "b",
+   "image": "/images/waec/biology/2017/waec-2017-bio-obj-04.jpeg",
+   "solution": "B — The arthropod in the diagram is a spider (arachnid): it has eight legs and no wings, while insects have six legs and usually wings.",
+   "note": "NOTE 2026-12-11: question ABSENT from Myschool/examoga/DanTops (their 49-question set skips it); recovered from 9japastquestions.com and qandahelp.com, which both number it Q4 of the same 50-question paper. Options and key B from 9JP, confirmed by the qandahelp FAQ (B — has eight legs and no wings; the arthropod is an arachnid). Figure verified: the diagram is a spider with eight legs, no wings, cephalothorax + abdomen — not an insect."
+  },
+  {
+   "id": "waec-bio-2017-005",
+   "number": 5,
+   "myschoolQ": 1707,
+   "stem": "Which of the following cell organelles is the site for the production of ATP?",
+   "options": {
+    "a": "Lysosome",
+    "b": "Nucleus",
+    "c": "Mitochondrion",
+    "d": "Ribosome"
+   },
+   "correct": "c",
+   "solution": "C — The mitochondrion is the site of ATP production (respiration).",
+   "note": "Key C (mitochondrion — site of ATP production) in all sources."
+  },
+  {
+   "id": "waec-bio-2017-006",
+   "number": 6,
+   "myschoolQ": 1708,
+   "stem": "An example of osmosis in plants is the",
+   "options": {
+    "a": "movement of water through the xylem",
+    "b": "loss of water vapour from the stomata",
+    "c": "translocation of food through the phloem",
+    "d": "absorption of water from the soil by the root"
+   },
+   "correct": "d",
+   "solution": "D — Absorption of water from the soil by the root is osmosis (water moving into root hairs down a water-potential gradient).",
+   "note": "Key D (absorption of water from the soil by the root) in all sources."
+  },
+  {
+   "id": "waec-bio-2017-007",
+   "number": 7,
+   "myschoolQ": 1709,
+   "stem": "The organism that can carry out both autotrophic and heterotrophic modes of nutrition is",
+   "options": {
+    "a": "Chlamydomonas",
+    "b": "Eudorina",
+    "c": "Euglena",
+    "d": "Spirogyra"
+   },
+   "correct": "c",
+   "solution": "C — Euglena photosynthesises (autotrophic) and also feeds on organic matter (heterotrophic).",
+   "note": "FIXED 2026-12-11: stem 'autotropic' corrected to 'autotrophic' and 'nutritions' to 'nutrition' per 9JP. Option B 'Eudorina' kept as Myschool/examoga/DanTops spell it (9JP 'Endorina' is a typo). Key C (Euglena — photosynthetic yet feeds heterotrophically) in all sources."
+  },
+  {
+   "id": "waec-bio-2017-008",
+   "number": 8,
+   "myschoolQ": 1710,
+   "stem": "The diagram above illustrates a part of the human skeleton. Study it and answer questions 8 to 10. It represents the bones of the",
+   "options": {
+    "a": "upper arm",
+    "b": "lower arm",
+    "c": "upper leg",
+    "d": "lower leg"
+   },
+   "correct": "b",
+   "image": "/images/waec/biology/2017/waec-2017-bio-obj-08.jpeg",
+   "solution": "B — The diagram shows the radius and ulna, the bones of the lower arm (forearm).",
+   "note": "Figure verified: radius + ulna (forearm); Myschool scan used because it carries all four labels I-IV (qandahelp's clean redraw omits label IV). Key B (lower arm) in all sources. Shared intro line added for Q8-10."
+  },
+  {
+   "id": "waec-bio-2017-009",
+   "number": 9,
+   "myschoolQ": 1711,
+   "stem": "Which of the labelled parts articulates with the head of the trochlea to form a hinge joint?",
+   "options": {
+    "a": "I",
+    "b": "II",
+    "c": "III",
+    "d": "IV"
+   },
+   "correct": "b",
+   "image": "/images/waec/biology/2017/waec-2017-bio-obj-09.jpeg",
+   "solution": "B — Part II is the trochlear notch of the ulna, which articulates with the trochlea of the humerus to form the hinge (elbow) joint.",
+   "note": "Figure verified: same skeleton figure; II is the trochlear notch of the ulna, which articulates with the trochlea of the humerus to form the hinge (elbow) joint. Key B in all sources. Shared intro added as Q8."
+  },
+  {
+   "id": "waec-bio-2017-010",
+   "number": 10,
+   "myschoolQ": 1712,
+   "stem": "The labelled part that provides surface for the attachment of the triceps is",
+   "options": {
+    "a": "I",
+    "b": "II",
+    "c": "III",
+    "d": "IV"
+   },
+   "correct": "c",
+   "image": "/images/waec/biology/2017/waec-2017-bio-obj-10.jpeg",
+   "solution": "C — Part III is the olecranon process of the ulna, which provides the surface for attachment of the triceps.",
+   "note": "Figure verified: same skeleton figure; III is the olecranon process of the ulna, where the triceps attaches. Key C in all sources. Shared intro added as Q8."
+  },
+  {
+   "id": "waec-bio-2017-011",
+   "number": 11,
+   "myschoolQ": 1713,
+   "stem": "The diagram above illustrates the transverse section of a",
+   "options": {
+    "a": "dicotyledonous root",
+    "b": "monocotyledonous root",
+    "c": "dicotyledonous stem",
+    "d": "monocotyledonous stem"
+   },
+   "correct": "c",
+   "image": "/images/waec/biology/2017/waec-2017-bio-obj-11.jpeg",
+   "solution": "C — Vascular bundles arranged in a ring around a large central pith is the transverse section of a dicotyledonous stem.",
+   "note": "Figure verified two ways (Myschool scan, qandahelp clean redraw): vascular bundles arranged in a ring around a large central pith — a dicotyledonous stem. Key C in Myschool/examoga/DanTops and the qandahelp FAQ; 9JP alone keys B (monocotyledonous root), which the figure contradicts."
+  },
+  {
+   "id": "waec-bio-2017-012",
+   "number": 12,
+   "myschoolQ": 1714,
+   "stem": "Which of the following actions does not occur during exhalation in man?",
+   "options": {
+    "a": "Thoracic cavity decreases in volume",
+    "b": "Diaphragm flattens",
+    "c": "Ribs move down and in",
+    "d": "Air pressure increases in the thoracic cavity"
+   },
+   "correct": "b",
+   "solution": "B — During exhalation the diaphragm domes upward; it flattens during inhalation, not exhalation.",
+   "note": "Key B in all sources: during exhalation the diaphragm domes upward (it flattens during inhalation), the thoracic cavity decreases in volume, the ribs move down and in, and air pressure rises."
+  },
+  {
+   "id": "waec-bio-2017-013",
+   "number": 13,
+   "myschoolQ": 1715,
+   "stem": "The diagram above is an illustration of the urinary tubule in a mammal. Study it and answer questions 13 to 15. Which of the following substances is found in the part labelled II only?",
+   "options": {
+    "a": "Lipid",
+    "b": "Protein",
+    "c": "Salts",
+    "d": "Water"
+   },
+   "correct": "b",
+   "image": "/images/waec/biology/2017/waec-2017-bio-obj-13.jpeg",
+   "solution": "B — Part II is the afferent arteriole: protein is too large to pass through the glomerular capillaries, so it is found in the blood in part II only, while water and salts enter the filtrate.",
+   "note": "FIXED 2026-12-11: option set and key corrected. Myschool/examoga/DanTops give the options Lipid/Glucose/Urea/Uric acid keyed C (urea) — they copied Q15's option set into this question. The true options are Lipid/Protein/Salts/Water, key B (Protein), per 9JP and the qandahelp FAQ: part II is the afferent arteriole; water and salts pass into Bowman's capsule but protein is too large to be filtered, so protein is found in part II only. Figure verified: qandahelp's clean redraw matches the Myschool scan label-for-label (I glomerulus/Bowman's capsule, II afferent arteriole, III efferent arteriole, IV collecting duct). Shared intro line added for Q13-15."
+  },
+  {
+   "id": "waec-bio-2017-014",
+   "number": 14,
+   "myschoolQ": 1716,
+   "stem": "The part which contains lowest concentration of urea is labelled",
+   "options": {
+    "a": "I",
+    "b": "II",
+    "c": "III",
+    "d": "IV"
+   },
+   "correct": "c",
+   "image": "/images/waec/biology/2017/waec-2017-bio-obj-14.jpeg",
+   "solution": "C — Part III is the efferent arteriole; urea has been filtered out of the blood into Bowman's capsule, so urea concentration is lowest there.",
+   "note": "Figure verified: same urinary-tubule figure; III is the efferent arteriole, the blood leaving the glomerulus after urea has been filtered into Bowman's capsule, so it carries the lowest urea concentration. Key C in all sources. Shared intro added as Q13."
+  },
+  {
+   "id": "waec-bio-2017-015",
+   "number": 15,
+   "myschoolQ": 1717,
+   "stem": "Which of the following substances is greater in concentration in the part labelled IV when compared to the part labelled I?",
+   "options": {
+    "a": "Lipid",
+    "b": "Glucose",
+    "c": "Urea",
+    "d": "Uric acid"
+   },
+   "correct": "c",
+   "image": "/images/waec/biology/2017/waec-2017-bio-obj-15.jpeg",
+   "solution": "C — Urea is most concentrated in part IV (the collecting duct) after water has been reabsorbed along the tubule, compared with part I (glomerulus/Bowman's capsule).",
+   "note": "FIXED 2026-12-11: stem 'that part labelled I' corrected to 'the part labelled I' per 9JP. Figure verified: same urinary-tubule figure; IV is the collecting duct, where urea is most concentrated after water reabsorption, versus I (glomerulus/Bowman's capsule). Key C (urea) in all sources. Shared intro added as Q13."
+  },
+  {
+   "id": "waec-bio-2017-016",
+   "number": 16,
+   "myschoolQ": 1718,
+   "stem": "Deamination of amino acids in the liver produces",
+   "options": {
+    "a": "blood sugar",
+    "b": "glycogen",
+    "c": "bile",
+    "d": "urea"
+   },
+   "correct": "d",
+   "solution": "D — Deamination of amino acids in the liver produces urea.",
+   "note": "Key D (urea — deamination removes the amino group, which the liver converts to urea) in all sources."
+  },
+  {
+   "id": "waec-bio-2017-017",
+   "number": 17,
+   "myschoolQ": 1719,
+   "stem": "Which of the following glands also serves as an exocrine gland?",
+   "options": {
+    "a": "Ovary",
+    "b": "Pancreas",
+    "c": "Adrenal",
+    "d": "Thyroid"
+   },
+   "correct": "b",
+   "solution": "B — The pancreas is both endocrine (islets of Langerhans) and exocrine (pancreatic juice).",
+   "note": "Key B (pancreas — endocrine islets plus exocrine acinar secretion) in all sources."
+  },
+  {
+   "id": "waec-bio-2017-018",
+   "number": 18,
+   "myschoolQ": 1720,
+   "stem": "Which of the following sequences is the correct route of the transmission of impulses along a reflex arc?",
+   "options": {
+    "a": "Receptor→ sensory neuron → synapse → intermediate neuron → synapse → motor neuron → effector",
+    "b": "Receptor → motor neuron → synapse → intermediate neuron → synapse → sensory neuron → effector",
+    "c": "Effector → intermediate neuron → synapse → motor neuron → synapse → sensory neuron → receptor",
+    "d": "Effector → motor neuron → synapse → sensory neuron → synapse → intermediate neuron → receptor"
+   },
+   "correct": "a",
+   "solution": "A — Receptor → sensory neurone → synapse → intermediate neurone → synapse → motor neurone → effector.",
+   "note": "Key A in all sources (receptor -> sensory neurone -> synapse -> intermediate neurone -> synapse -> motor neurone -> effector). 9JP spells 'neurone'; Myschool 'neuron' kept."
+  },
+  {
+   "id": "waec-bio-2017-019",
+   "number": 19,
+   "myschoolQ": 1721,
+   "stem": "When viewing an object that is close to the human eye, the",
+   "options": {
+    "a": "eye lens becomes thin",
+    "b": "ciliary muscles relax",
+    "c": "suspensory ligaments become taut",
+    "d": "eye lens becomes fat"
+   },
+   "correct": "d",
+   "solution": "D — For a close object the ciliary muscles contract, the suspensory ligaments slacken and the eye lens becomes fat (thick), increasing its power.",
+   "note": "FIXED 2026-12-11: option C 'suspensory lens become taut' corrected to 'suspensory ligaments become taut' per 9JP. Key D (eye lens becomes fat/thick — for a close object the ciliary muscles contract, the suspensory ligaments slacken and the lens bulges) in all sources."
+  },
+  {
+   "id": "waec-bio-2017-020",
+   "number": 20,
+   "myschoolQ": 1722,
+   "stem": "The diagram above is an illustration of the human sperm. Study it and answer questions 20 and 21. The part labelled I is the",
+   "options": {
+    "a": "acrosome",
+    "b": "nucleus",
+    "c": "mitochondrion",
+    "d": "tail"
+   },
+   "correct": "a",
+   "image": "/images/waec/biology/2017/waec-2017-bio-obj-20.jpeg",
+   "solution": "A — Part I is the acrosome, the cap at the tip of the sperm head.",
+   "note": "Figure verified two ways (Myschool scan, qandahelp clean redraw): I is the acrosome (cap at the head tip). Key A in all sources. Shared intro line added for Q20-21."
+  },
+  {
+   "id": "waec-bio-2017-021",
+   "number": 21,
+   "myschoolQ": 1723,
+   "stem": "The function of the part labelled II is to",
+   "options": {
+    "a": "fuse the ovum during fertilization",
+    "b": "generate the energy for the sperm to swim to the fallopian tube",
+    "c": "help the sperm to swim forward",
+    "d": "dissolve the membrane of the egg during fertilization"
+   },
+   "correct": "c",
+   "image": "/images/waec/biology/2017/waec-2017-bio-obj-21.jpeg",
+   "solution": "C — Part II is the tail (flagellum), which helps the sperm swim forward.",
+   "note": "Figure verified: same sperm figure; II is the tail (flagellum), which propels the sperm forward. Key C in all sources. Option A 'fuse the ovum during fertilization' kept as Myschool spells it (9JP 'fuse with the ovum'). Shared intro added as Q20."
+  },
+  {
+   "id": "waec-bio-2017-022",
+   "number": 22,
+   "myschoolQ": 1724,
+   "stem": "Which of the following types of placentation is not common amongst syncarpous pistils?",
+   "options": {
+    "a": "Marginal",
+    "b": "Axile",
+    "c": "Parietal",
+    "d": "Free central"
+   },
+   "correct": "a",
+   "solution": "A — Marginal placentation is not common among syncarpous pistils (axile, parietal and free-central are).",
+   "note": "Key A (marginal placentation is not common in syncarpous pistils; axile, parietal and free-central are) in all sources."
+  },
+  {
+   "id": "waec-bio-2017-023",
+   "number": 23,
+   "myschoolQ": 1725,
+   "stem": "The complex energy-rich organic matter which living organisms need for life is",
+   "options": {
+    "a": "water",
+    "b": "air",
+    "c": "food",
+    "d": "mineral salts"
+   },
+   "correct": "c",
+   "solution": "C — Food is the complex energy-rich organic matter living organisms need for life.",
+   "note": "Key C (food — the energy-rich organic matter organisms need for life) in all sources."
+  },
+  {
+   "id": "waec-bio-2017-024",
+   "number": 24,
+   "myschoolQ": 1726,
+   "stem": "Which of the following processes are associated with photosynthesis? I. Energy from sunlight is absorbed II. Carbon dioxide is evolved III. Oxygen is given off IV. Glucose is synthesized",
+   "options": {
+    "a": "I and II only",
+    "b": "I, II and IV only",
+    "c": "I, III and IV only",
+    "d": "I, II, III and IV"
+   },
+   "correct": "c",
+   "solution": "C — I (sunlight absorbed), III (oxygen given off) and IV (glucose synthesized) occur in photosynthesis; II is false because carbon dioxide is taken in, not evolved.",
+   "note": "Key C in Myschool/examoga/DanTops ('I, III and IV only'); 9JP keys B but its option B is the same text ('I, III and IV only') — the two sources only swap the letters of options B and C. Biology: sunlight is absorbed (I), carbon dioxide is taken in not evolved (II is false), oxygen is given off (III), glucose is synthesized (IV). Myschool option order kept."
+  },
+  {
+   "id": "waec-bio-2017-025",
+   "number": 25,
+   "myschoolQ": 1727,
+   "stem": "Which of the following function is associated with calcium in plants? Formation of",
+   "options": {
+    "a": "cell wall",
+    "b": "ribosomes",
+    "c": "proteins",
+    "d": "cell membrane"
+   },
+   "correct": "a",
+   "solution": "A — Calcium is needed for the formation of the cell wall (calcium pectate in the middle lamella).",
+   "note": "Key A (calcium is needed for the formation of the cell wall — calcium pectate in the middle lamella) in all sources. Myschool's stem carries 'Formation of' and the options are bare nouns; 9JP puts 'Formation of' in each option instead. Myschool form kept."
+  },
+  {
+   "id": "waec-bio-2017-026",
+   "number": 26,
+   "myschoolQ": 1728,
+   "stem": "The diagram above shows the dentition of an organism. Study it and answer questions 26 to 28. What organism is this?",
+   "options": {
+    "a": "rabbit",
+    "b": "cat",
+    "c": "frog",
+    "d": "man"
+   },
+   "correct": "d",
+   "image": "/images/waec/biology/2017/waec-2017-bio-obj-26.jpeg",
+   "solution": "D — The dentition (incisors, canines, premolars and molars) is that of a man.",
+   "note": "Figure verified two ways (Myschool scan, qandahelp clean redraw): full adult dentition — 2 incisors (W), 1 canine (X), 2 premolars (Y), 3 molars (Z) per quadrant — the dentition of a man. Key D in all sources. Shared intro line added for Q26-28."
+  },
+  {
+   "id": "waec-bio-2017-027",
+   "number": 27,
+   "myschoolQ": 1729,
+   "stem": "The function of the teeth labelled X is for",
+   "options": {
+    "a": "biting and grasping",
+    "b": "chewing and grinding",
+    "c": "tearing and grasping",
+    "d": "chewing and tearing"
+   },
+   "correct": "c",
+   "image": "/images/waec/biology/2017/waec-2017-bio-obj-27.jpeg",
+   "solution": "C — The teeth labelled X are the canines, used for tearing and grasping.",
+   "note": "Figure verified: same dentition figure; X is the canine, for tearing and grasping. Key C in all sources. Shared intro added as Q26."
+  },
+  {
+   "id": "waec-bio-2017-028",
+   "number": 28,
+   "myschoolQ": 1730,
+   "stem": "The teeth which are absent in the young of the organism are labelled",
+   "options": {
+    "a": "W",
+    "b": "X",
+    "c": "Y",
+    "d": "Z"
+   },
+   "correct": "d",
+   "image": "/images/waec/biology/2017/waec-2017-bio-obj-28.jpeg",
+   "solution": "D (kept, flagged — see note) — the recorded key is Z (molars); the qandahelp FAQ and strict dental anatomy argue for Y (premolars), which are absent from the milk dentition.",
+   "note": "FLAGGED 2026-12-11 — key disputed, kept D but excluded from the served set. Myschool/examoga/9JP/DanTops key D (Z, molars): DanTops' explanation says the permanent molars are absent in the milk dentition, and WAEC's 2018 theory paper (Q60 e(ii)) answers 'Molar' to the same 'tooth not found in an infant' phrasing. Against D: the qandahelp FAQ keys C (Y, premolars) with the correct anatomy — milk teeth are incisors, canines and molars (20 teeth, dental formula 2102/2102); premolars are absent in children and only appear in the permanent dentition, while children DO have (deciduous) molars. 9JP's own explanation for D misstates milk-teeth composition ('incisors, canines and premolars'). The figure is not in doubt (Y = premolars, Z = molars, verified in both the Myschool scan and the qandahelp redraw). Key kept D on the majority of sources plus the WAEC-2018 precedent; the anatomical case for C is recorded here for the parent flow to rule on. Shared intro added as Q26.",
+   "flag": "Key disputed: Myschool/examoga/9JP/DanTops key D (Z, molars) but the qandahelp FAQ keys C (Y, premolars) and strict dental anatomy agrees (milk teeth are incisors, canines and molars; premolars are absent in children). Kept D on the majority of sources plus WAEC's 2018 theory scheme answering 'Molar' to the same phrasing; excluded from the served set pending a ruling."
+  },
+  {
+   "id": "waec-bio-2017-029",
+   "number": 29,
+   "myschoolQ": 1731,
+   "stem": "The number of individuals that the environment can support over a long period of time is its",
+   "options": {
+    "a": "growth rate",
+    "b": "total capacity",
+    "c": "population capacity",
+    "d": "carrying capacity"
+   },
+   "correct": "d",
+   "solution": "D — Carrying capacity is the number of individuals the environment can support over a long period of time.",
+   "note": "FIXED 2026-12-11: key C->D. Myschool/examoga record C ('population capacity') but 9JP and the qandahelp FAQ both key D (carrying capacity), and DanTops' own explanation argues for D ('Option D), not population capacity. Note: the recorded key marks Option C'). Carrying capacity is the number of individuals the environment can support over a long period."
+  },
+  {
+   "id": "waec-bio-2017-030",
+   "number": 30,
+   "myschoolQ": 1732,
+   "stem": "A good site for secondary succession would be",
+   "options": {
+    "a": "a sand dune",
+    "b": "a bare rock",
+    "c": "a land that has just had forest fire",
+    "d": "a stretch of barren land"
+   },
+   "correct": "c",
+   "solution": "C — A land that has just had a forest fire still has soil, so it is a site for secondary succession.",
+   "note": "Key C (a land that has just had a forest fire — soil remains, so secondary succession) in all sources."
+  },
+  {
+   "id": "waec-bio-2017-031",
+   "number": 31,
+   "myschoolQ": 1733,
+   "stem": "A population which exceeds its carrying capacity and then collapses is represented graphically by a",
+   "options": {
+    "a": "bell-shaped curve",
+    "b": "linear curve",
+    "c": "sigmoid curve",
+    "d": "skewed curve"
+   },
+   "correct": "a",
+   "solution": "A — A population that exceeds its carrying capacity and then collapses is represented by a bell-shaped curve.",
+   "note": "Key A (a population that overshoots its carrying capacity and collapses traces a bell-shaped curve) in all sources."
+  },
+  {
+   "id": "waec-bio-2017-032",
+   "number": 32,
+   "myschoolQ": 1734,
+   "stem": "The natural dwelling place of an organism is called its",
+   "options": {
+    "a": "ecological niche",
+    "b": "habitat",
+    "c": "population",
+    "d": "environment"
+   },
+   "correct": "b",
+   "solution": "B — The natural dwelling place of an organism is its habitat.",
+   "note": "Key B (habitat — the natural dwelling place of an organism) in all sources."
+  },
+  {
+   "id": "waec-bio-2017-033",
+   "number": 33,
+   "myschoolQ": 1735,
+   "stem": "Which of the following ecological factors will result in food shortage?",
+   "options": {
+    "a": "Drought",
+    "b": "Low rate of reproduction",
+    "c": "Emigration",
+    "d": "Topography"
+   },
+   "correct": "a",
+   "solution": "A — Drought causes food shortage.",
+   "note": "Key A (drought causes food shortage) in all sources."
+  },
+  {
+   "id": "waec-bio-2017-034",
+   "number": 34,
+   "myschoolQ": 1736,
+   "stem": "Soil permeability refers to",
+   "options": {
+    "a": "how easily water passes through the soil",
+    "b": "the proportion of air in the soil",
+    "c": "the proportion of water the soil holds",
+    "d": "how well water rises up the soil"
+   },
+   "correct": "a",
+   "solution": "A — Soil permeability is how easily water passes through the soil.",
+   "note": "Key A (soil permeability is how easily water passes through the soil) in all sources."
+  },
+  {
+   "id": "waec-bio-2017-035",
+   "number": 35,
+   "myschoolQ": 1737,
+   "stem": "Which of the following groups of organisms do not have members that can be called autotrophs?",
+   "options": {
+    "a": "Protists",
+    "b": "Mosses",
+    "c": "Chlorophyta",
+    "d": "Fungi"
+   },
+   "correct": "d",
+   "solution": "D — Fungi have no autotrophic members (all are heterotrophs); protists, mosses and Chlorophyta all include autotrophs.",
+   "note": "Key D (fungi — no member is an autotroph; protists, mosses and Chlorophyta all include autotrophs) in all sources."
+  },
+  {
+   "id": "waec-bio-2017-036",
+   "number": 36,
+   "myschoolQ": 1738,
+   "stem": "Which of the following pyramids gives the most accurate picture of the relationships between at the various trophic levels in a food chain? A pyramid of",
+   "options": {
+    "a": "numbers",
+    "b": "energy",
+    "c": "biomass",
+    "d": "size"
+   },
+   "correct": "b",
+   "solution": "B — A pyramid of energy gives the most accurate picture of the relationships at the various trophic levels.",
+   "note": "Key B (a pyramid of energy gives the most accurate picture of trophic relationships) in all sources. Myschool's stem carries 'A pyramid of' and the options are bare nouns; 9JP prefixes 'Pyramid of' in each option. Myschool form kept."
+  },
+  {
+   "id": "waec-bio-2017-037",
+   "number": 37,
+   "myschoolQ": 1739,
+   "stem": "Which of the following statements is not associated with pyramids of energy?",
+   "options": {
+    "a": "Efficiency of energy transfer between trophic levels can be studied",
+    "b": "Comparisons of pyramids for different ecosystems can be made",
+    "c": "More accurate comparisons of trophic levels",
+    "d": "Representation of numbers of organisms at different trophic levels"
+   },
+   "correct": "d",
+   "solution": "D — Representation of numbers of organisms at different trophic levels is a feature of a pyramid of numbers, not a pyramid of energy.",
+   "note": "FIXED 2026-12-11: key B->D. Myschool/examoga record B but 9JP and the qandahelp FAQ both key D ('Representation of numbers of organisms at different trophic levels' — that is a pyramid of numbers, not of energy), and DanTops' own explanation argues for D ('Option D). Note: the recorded key marks Option B'). A pyramid of energy DOES allow cross-ecosystem comparisons and trophic-level comparisons, so B is a true statement about pyramids of energy, not the exception."
+  },
+  {
+   "id": "waec-bio-2017-038",
+   "number": 38,
+   "myschoolQ": 1740,
+   "stem": "Which of the following materials is not easily biodegradable?",
+   "options": {
+    "a": "Polythene bag",
+    "b": "Cotton bag",
+    "c": "Hides and Skin bag",
+    "d": "Paper bag"
+   },
+   "correct": "a",
+   "solution": "A — A polythene bag is not easily biodegradable (cotton, hides/skin and paper are).",
+   "note": "Key A (polythene bag — not easily biodegradable) in all sources."
+  },
+  {
+   "id": "waec-bio-2017-039",
+   "number": 39,
+   "myschoolQ": 1741,
+   "stem": "Which of the following pairs of organisms is in a mutualistic relationship?",
+   "options": {
+    "a": "Hydra and Sea anemone",
+    "b": "Hermit crab and Sea anemone",
+    "c": "Dodder plant and Cocoa plant",
+    "d": "Mistletoe and Kolanut"
+   },
+   "correct": "b",
+   "solution": "B — The hermit crab and the sea anemone live in a mutualistic relationship.",
+   "note": "Key B (hermit crab and sea anemone — mutualism) in all sources."
+  },
+  {
+   "id": "waec-bio-2017-040",
+   "number": 40,
+   "myschoolQ": 1742,
+   "stem": "The establishment of game reserves and parks is a method of",
+   "options": {
+    "a": "conserving natural resources",
+    "b": "cultivating game",
+    "c": "controlling pollution",
+    "d": "cultural awareness"
+   },
+   "correct": "a",
+   "solution": "A — Establishing game reserves and parks is a method of conserving natural resources.",
+   "note": "Key A (game reserves and parks conserve natural resources) in all sources."
+  },
+  {
+   "id": "waec-bio-2017-041",
+   "number": 41,
+   "myschoolQ": 1743,
+   "stem": "Which of the following practices is not used in conserving water?",
+   "options": {
+    "a": "Afforestation",
+    "b": "Damming",
+    "c": "Deforestation",
+    "d": "Reforestation"
+   },
+   "correct": "c",
+   "solution": "C — Deforestation is not used in conserving water (afforestation, damming and reforestation are).",
+   "note": "Key C (deforestation is not a water-conservation practice) in all sources."
+  },
+  {
+   "id": "waec-bio-2017-042",
+   "number": 42,
+   "myschoolQ": 1744,
+   "stem": "Which of the following resources cannot be renewed?",
+   "options": {
+    "a": "Air",
+    "b": "Petroleum",
+    "c": "Food crop",
+    "d": "Soil"
+   },
+   "correct": "b",
+   "solution": "B — Petroleum is a non-renewable resource (air, food crops and soil are renewable).",
+   "note": "Key B (petroleum cannot be renewed) in all sources."
+  },
+  {
+   "id": "waec-bio-2017-043",
+   "number": 43,
+   "myschoolQ": 1745,
+   "stem": "The type of variation illustrated above is",
+   "options": {
+    "a": "continuous variation",
+    "b": "discontinuous variation",
+    "c": "morphological variation",
+    "d": "environmental variation"
+   },
+   "correct": "b",
+   "image": "/images/waec/biology/2017/waec-2017-bio-obj-43.jpeg",
+   "solution": "B — Tongue rolling is a discontinuous variation (a discrete, either/or trait).",
+   "note": "Figure verified two ways (Myschool scan, qandahelp clean redraw): a tongue rolled in the mouth — tongue rolling is a discontinuous variation (a discrete either/or trait). Key B in all sources."
+  },
+  {
+   "id": "waec-bio-2017-044",
+   "number": 44,
+   "myschoolQ": 1746,
+   "stem": "Which of the following characters is not a morphological variation?",
+   "options": {
+    "a": "shape of the nose",
+    "b": "colour of skin",
+    "c": "colour of hair",
+    "d": "tongue rolling"
+   },
+   "correct": "d",
+   "solution": "D — Tongue rolling is a physiological variation, not a morphological one (shape of nose, skin colour and hair colour are morphological).",
+   "note": "Key D (tongue rolling is a physiological variation, not a morphological one; shape of nose, skin colour and hair colour are morphological) in all sources."
+  },
+  {
+   "id": "waec-bio-2017-045",
+   "number": 45,
+   "myschoolQ": 1747,
+   "stem": "An apple plant can produce sexually and asexually and it has 40 chromosomes in its leaf cells. How many chromosomes would be in each gamete and somatic cell?",
+   "options": {
+    "a": "20 chromosomes in the gametes and 10 in the somatic cells",
+    "b": "40 chromosomes in the gametes and 20 in the somatic cells",
+    "c": "20 chromosomes in the gametes and 40 in the somatic cells",
+    "d": "40 chromosomes in the gametes and 40 in the somatic cells"
+   },
+   "correct": "c",
+   "solution": "C — Gametes have half the somatic number: 20 chromosomes in the gametes and 40 in the somatic cells.",
+   "note": "Key C in Myschool/examoga/DanTops ('20 chromosomes in the gametes and 40 in the somatic cells'); 9JP keys A but its option A is the same text — the two sources only reorder the options. Biology: leaf (somatic) cells have 40 chromosomes, gametes half that, 20. Myschool option order kept."
+  },
+  {
+   "id": "waec-bio-2017-046",
+   "number": 46,
+   "myschoolQ": 1748,
+   "stem": "Assuming that A is the gene for normal skin colour and is dominant, while a is the gene for albinism and is recessive, what is the likely genotype of the couple which had 50% normal and 50% albino offspring?",
+   "options": {
+    "a": "AA, aa",
+    "b": "Aa, aa",
+    "c": "AA, Aa",
+    "d": "Aa, Aa"
+   },
+   "correct": "b",
+   "solution": "B — Aa × aa gives 50% Aa (normal) and 50% aa (albino) offspring.",
+   "note": "FIXED 2026-12-11: stem 'color' corrected to 'colour' and 'its recessive' corrected to 'is recessive' per 9JP. Key B (Aa x aa gives 50% Aa normal and 50% aa albino) in all sources."
+  },
+  {
+   "id": "waec-bio-2017-047",
+   "number": 47,
+   "myschoolQ": 1749,
+   "stem": "Which of the following statements is true about mutation?",
+   "options": {
+    "a": "Phenotype is not involved",
+    "b": "Genotype is not involved",
+    "c": "Artificial induction is not possible",
+    "d": "Genotype is involved"
+   },
+   "correct": "d",
+   "solution": "D — Mutation involves a change in the genotype.",
+   "note": "Key D (mutation involves a change in the genotype) in all sources."
+  },
+  {
+   "id": "waec-bio-2017-048",
+   "number": 48,
+   "myschoolQ": 1750,
+   "stem": "One of the structural adaptations of mammals for movement on land is the development of the",
+   "options": {
+    "a": "hollow bones",
+    "b": "pentadactyl limb",
+    "c": "fused thoracic bones",
+    "d": "streamlined body"
+   },
+   "correct": "b",
+   "solution": "B — The pentadactyl limb is a structural adaptation of mammals for movement on land.",
+   "note": "Key B (pentadactyl limb — five-digited limb for movement on land) in all sources."
+  },
+  {
+   "id": "waec-bio-2017-049",
+   "number": 49,
+   "myschoolQ": 1751,
+   "stem": "Which of the following is NOT characteristic of social insects?",
+   "options": {
+    "a": "All members are identical",
+    "b": "There is division of labour",
+    "c": "The members dwell in the same habitat",
+    "d": "Some members protect the queen"
+   },
+   "correct": "a",
+   "solution": "A — In social insects the members are not all identical (there is caste differentiation).",
+   "note": "Key A (in social insects members are NOT all identical — castes differ) in all sources."
+  },
+  {
+   "id": "waec-bio-2017-050",
+   "number": 50,
+   "myschoolQ": 1752,
+   "stem": "The gradual cumulative, adaptive and heritable changes in an organism over a long period of time resulting in new species is called",
+   "options": {
+    "a": "adaptation",
+    "b": "survival",
+    "c": "organic evolution",
+    "d": "interspecific competition"
+   },
+   "correct": "c",
+   "solution": "C — Gradual cumulative, adaptive and heritable changes over a long period resulting in new species is organic evolution.",
+   "note": "Key C (organic evolution — gradual cumulative, adaptive, heritable change producing new species) in all sources."
+  }
+ ],
+ "qualityFlags": {
+  "fixed": [
+   "waec-bio-2017-001",
+   "waec-bio-2017-007",
+   "waec-bio-2017-013",
+   "waec-bio-2017-015",
+   "waec-bio-2017-019",
+   "waec-bio-2017-029",
+   "waec-bio-2017-037",
+   "waec-bio-2017-046"
+  ],
+  "flagged": [
+   "waec-bio-2017-028"
+  ],
+  "notes": [
+   "waec-bio-2017-001",
+   "waec-bio-2017-002",
+   "waec-bio-2017-003",
+   "waec-bio-2017-004",
+   "waec-bio-2017-005",
+   "waec-bio-2017-006",
+   "waec-bio-2017-007",
+   "waec-bio-2017-008",
+   "waec-bio-2017-009",
+   "waec-bio-2017-010",
+   "waec-bio-2017-011",
+   "waec-bio-2017-012",
+   "waec-bio-2017-013",
+   "waec-bio-2017-014",
+   "waec-bio-2017-015",
+   "waec-bio-2017-016",
+   "waec-bio-2017-017",
+   "waec-bio-2017-018",
+   "waec-bio-2017-019",
+   "waec-bio-2017-020",
+   "waec-bio-2017-021",
+   "waec-bio-2017-022",
+   "waec-bio-2017-023",
+   "waec-bio-2017-024",
+   "waec-bio-2017-025",
+   "waec-bio-2017-026",
+   "waec-bio-2017-027",
+   "waec-bio-2017-028",
+   "waec-bio-2017-029",
+   "waec-bio-2017-030",
+   "waec-bio-2017-031",
+   "waec-bio-2017-032",
+   "waec-bio-2017-033",
+   "waec-bio-2017-034",
+   "waec-bio-2017-035",
+   "waec-bio-2017-036",
+   "waec-bio-2017-037",
+   "waec-bio-2017-038",
+   "waec-bio-2017-039",
+   "waec-bio-2017-040",
+   "waec-bio-2017-041",
+   "waec-bio-2017-042",
+   "waec-bio-2017-043",
+   "waec-bio-2017-044",
+   "waec-bio-2017-045",
+   "waec-bio-2017-046",
+   "waec-bio-2017-047",
+   "waec-bio-2017-048",
+   "waec-bio-2017-049",
+   "waec-bio-2017-050"
+  ],
+  "diagramsSaved": [
+   "/images/waec/biology/2017/waec-2017-bio-obj-04.jpeg",
+   "/images/waec/biology/2017/waec-2017-bio-obj-08.jpeg",
+   "/images/waec/biology/2017/waec-2017-bio-obj-09.jpeg",
+   "/images/waec/biology/2017/waec-2017-bio-obj-10.jpeg",
+   "/images/waec/biology/2017/waec-2017-bio-obj-11.jpeg",
+   "/images/waec/biology/2017/waec-2017-bio-obj-13.jpeg",
+   "/images/waec/biology/2017/waec-2017-bio-obj-14.jpeg",
+   "/images/waec/biology/2017/waec-2017-bio-obj-15.jpeg",
+   "/images/waec/biology/2017/waec-2017-bio-obj-20.jpeg",
+   "/images/waec/biology/2017/waec-2017-bio-obj-21.jpeg",
+   "/images/waec/biology/2017/waec-2017-bio-obj-26.jpeg",
+   "/images/waec/biology/2017/waec-2017-bio-obj-27.jpeg",
+   "/images/waec/biology/2017/waec-2017-bio-obj-28.jpeg",
+   "/images/waec/biology/2017/waec-2017-bio-obj-43.jpeg"
+  ],
+  "diagramsNotDownloaded": [],
+  "excludedNonObjective": [
+   "Myschool Q1758-Q1762, Q2099-Q2101: 8 theory/practical items in the Myschool WAEC Biology 2017 listing, not objective questions",
+   "DanTops Q50-Q57: 8 theory/practical questions (classification/Binomial system; enzymes; collecting instruments; blood-group cross; smell/egg adaptations; specimens F and G; specimens C, D and E; specimen R), not objective questions"
+  ],
+  "duplicates": [],
+  "crossSourceDifferences": [
+   "Numbering: Myschool/examoga/DanTops number the paper 1-49 (Q4 arthropod missing); 9JP and qandahelp number it 1-50 with the arthropod question at Q4. Real Q5-Q50 = Myschool Q4-Q49.",
+   "Q4: absent from Myschool/examoga/DanTops entirely; recovered from 9JP (options + key B) and qandahelp (FAQ key B, same figure — a spider with eight legs).",
+   "Q1 option C: Myschool/examoga/DanTops 'Platyheminthes' corrected to 'Platyhelminthes' per 9JP.",
+   "Q7 stem: 'autotropic ... nutritions' corrected to 'autotrophic ... nutrition' per 9JP; option B 'Eudorina' kept (9JP 'Endorina' is a typo).",
+   "Q11 key: Myschool/examoga/DanTops/qandahelp C (dicotyledonous stem) kept; 9JP alone keys B (monocotyledonous root) — the figure (bundles in a ring around a pith) contradicts B.",
+   "Q13 options + key: Myschool/examoga/DanTops Lipid/Glucose/Urea/Uric acid keyed C is Q15's option set copied in; true set Lipid/Protein/Salts/Water keyed B (Protein) per 9JP and the qandahelp FAQ (part II is the afferent arteriole; protein is too large to be filtered).",
+   "Q15 stem: 'that part labelled I' corrected to 'the part labelled I' per 9JP.",
+   "Q18 options: 9JP spells 'neurone', Myschool 'neuron' kept; examoga renders the arrows as LaTeX (\\(Receptor\\to ...\\)), Myschool's plain arrows kept.",
+   "Q19 option C: Myschool/examoga 'suspensory lens become taut' corrected to 'suspensory ligaments become taut' per 9JP; option D 'eye lens becomes fat' kept (9JP 'eye lens become fat').",
+   "Q21 option A: Myschool/examoga 'fuse the ovum during fertilization' kept (9JP 'fuse with the ovum').",
+   "Q24: 9JP and Myschool swap the letters of options B and C ('I, III and IV only' vs 'I, II and IV only'); the answer text is the same and Myschool's order/key C kept.",
+   "Q25: 9JP puts 'Formation of' in each option; Myschool keeps it in the stem. Myschool form kept, key A either way.",
+   "Q28 key dispute (FLAGGED): Myschool/examoga/9JP/DanTops D (Z, molars) vs qandahelp C (Y, premolars); see the question note for the full evidence. Key kept D; question excluded from the served set.",
+   "Q29 key: Myschool/examoga C ('population capacity') corrected to D (carrying capacity) per 9JP, the qandahelp FAQ and DanTops' own explanation (which argues for D while its recorded key marks C).",
+   "Q36: 9JP prefixes 'Pyramid of' in each option; Myschool keeps it in the stem. Myschool form kept, key B either way.",
+   "Q37 key: Myschool/examoga B corrected to D per 9JP, the qandahelp FAQ and DanTops' own explanation (which argues for D while its recorded key marks B).",
+   "Q45: 9JP and Myschool order the options differently ('20 in the gametes and 40 in the somatic cells' is Myschool C, 9JP A); the answer text is the same and Myschool's order/key C kept.",
+   "Q46 stem: 'color' corrected to 'colour' and 'its recessive' corrected to 'is recessive' per 9JP.",
+   "Q49 stem: Myschool 'Which of the following is NOT characteristic of social insects?' kept (9JP 'Which of the following traits is not characteristic of social insects?').",
+   "examoga.com mirrors the Myschool data for this paper (same 49 questions, same keys, same Myschool image URLs) — it confirms the set and keys but is not an independent lineage.",
+   "DanTops mirrors Myschool stems/options throughout (same numbering, same 'autotropic' typo); its Q29 and Q37 explanations argue against its own recorded keys, and its Q28 explanation repeats the 'permanent molars absent in milk dentition' claim.",
+   "9JP's 'WAEC Biology 2017' page IS the same paper as Myschool's (all stems match in the same order, plus the arthropod Q4) — no 2024-style mislabelling trap for 2017 — but its Q11 key (B) is wrong against the figure, and its Q28 explanation misstates milk-teeth composition ('incisors, canines and premolars').",
+   "Figures: the skeleton figure (Q8-10) is the Myschool scan (400x162) because qandahelp's clean redraw omits label IV; the other seven unique figures are qandahelp's clean redraws, verified against the Myschool scans (same labels, same layout). The qandahelp redraws carry a faint 'qandahelp.com' watermark."
+  ]
+ }
+}

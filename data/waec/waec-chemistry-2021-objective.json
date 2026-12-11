@@ -1,0 +1,832 @@
+{
+ "collected": "2026-12-10",
+ "collectedBy": "examoga.com (no account, free)",
+ "collectedSoFar": 50,
+ "diet": "single-paper-per-year (one paper per year; May/June and GCE not split)",
+ "note": "Adopted into the WAEC bank 2026-12-10 after verification. Examoga shows FOUR options (A–D) while real WAEC papers have five; this paper is a 4-option version. Examoga carries all 50 objective questions (its 2021 Chemistry listing is 54 questions: 50 objective + 4 theory); the objective set, order and markings agree with the Myschool cross-check copy (Myschool Q1768–Q1817) on all 50, and with 9japastquestions on 45 of 50. Three answers were FIXED on the printed figures, read directly: Q9 (rate of gas evolution vs acid concentration is linear, graph IV — Myschool/examoga mark I, 9japastquestions marks II), Q11 (exothermic dissolution means solubility falls with temperature, graph III — Myschool/examoga/DeeepSolve mark IV), Q41 (activation energy is E_B, reactant level to peak — Myschool/examoga mark E_C). Other fixes: Q8 (option D wording restored), Q14, Q16 (dm² → dm³), Q17, Q18, Q21, Q25 (stem intro + option C), Q26 (option C), Q30 (spacing), Q31 (option D restored), Q34 (option C K⁺ restored), Q35, Q36, Q38, Q47 (symbol typos). 9japastquestions dissents, overruled and recorded per question: Q2 (garbled option set, B and D both NO₂), Q40 (marks A, 'indivisible' — four sources mark D), Q44 (option B 10²¹ vs 10²⁷), Q46 (option B differs), Q49 (marks A — PCl₃ has no vacant orbital; BCl₃ + NH₃ is the dative pair). No Chemistry 2024 Q1-style Myschool marking flip occurred: examoga and Myschool agree on all 50 questions they share. No question remains flagged: 50/50 usable. Diagram figures are the printed figures from 9japastquestions (higher-resolution copies of the figures Myschool attaches for Q7, Q20, Q25 and Q42, whose own JPEGs were also downloaded and match); Q4's figure comes from 9japastquestions (Myschool embeds it as base64 with no figure file) and the Q9–Q11 graphs figure is from 9japastquestions (Myschool attaches none).",
+ "optionsObserved": 4,
+ "paper": "WAEC Chemistry 2021 Objective",
+ "purpose": "bank",
+ "qualityFlags": {
+  "diagramsNotDownloaded": [],
+  "diagramsSaved": [
+   "/images/waec/chemistry/2021/waec-2021-che-obj-04.png",
+   "/images/waec/chemistry/2021/waec-2021-che-obj-07.png",
+   "/images/waec/chemistry/2021/waec-2021-che-obj-09.png",
+   "/images/waec/chemistry/2021/waec-2021-che-obj-10.png",
+   "/images/waec/chemistry/2021/waec-2021-che-obj-11.png",
+   "/images/waec/chemistry/2021/waec-2021-che-obj-20.png",
+   "/images/waec/chemistry/2021/waec-2021-che-obj-25.png",
+   "/images/waec/chemistry/2021/waec-2021-che-obj-26.png",
+   "/images/waec/chemistry/2021/waec-2021-che-obj-41.png",
+   "/images/waec/chemistry/2021/waec-2021-che-obj-42.png",
+   "/images/waec/chemistry/2021/waec-2021-che-obj-43.png"
+  ],
+  "duplicates": [],
+  "excludedNonObjective": "Examoga Q51–Q54 (theory) excluded; Myschool Q1818–Q1822 (theory/practical) excluded.",
+  "fixed": [
+   "waec-che-2021-008",
+   "waec-che-2021-009",
+   "waec-che-2021-011",
+   "waec-che-2021-014",
+   "waec-che-2021-016",
+   "waec-che-2021-017",
+   "waec-che-2021-018",
+   "waec-che-2021-021",
+   "waec-che-2021-025",
+   "waec-che-2021-026",
+   "waec-che-2021-030",
+   "waec-che-2021-031",
+   "waec-che-2021-034",
+   "waec-che-2021-035",
+   "waec-che-2021-036",
+   "waec-che-2021-038",
+   "waec-che-2021-041",
+   "waec-che-2021-047"
+  ],
+  "flagged": [],
+  "notes": [
+   "waec-che-2021-002",
+   "waec-che-2021-004",
+   "waec-che-2021-007",
+   "waec-che-2021-008",
+   "waec-che-2021-009",
+   "waec-che-2021-010",
+   "waec-che-2021-011",
+   "waec-che-2021-014",
+   "waec-che-2021-016",
+   "waec-che-2021-017",
+   "waec-che-2021-018",
+   "waec-che-2021-020",
+   "waec-che-2021-021",
+   "waec-che-2021-025",
+   "waec-che-2021-026",
+   "waec-che-2021-030",
+   "waec-che-2021-031",
+   "waec-che-2021-034",
+   "waec-che-2021-035",
+   "waec-che-2021-036",
+   "waec-che-2021-038",
+   "waec-che-2021-040",
+   "waec-che-2021-041",
+   "waec-che-2021-042",
+   "waec-che-2021-043",
+   "waec-che-2021-044",
+   "waec-che-2021-046",
+   "waec-che-2021-047",
+   "waec-che-2021-049",
+   "waec-che-2021-050"
+  ],
+  "solutionsRewritten": [
+   "waec-che-2021-001",
+   "waec-che-2021-002",
+   "waec-che-2021-003",
+   "waec-che-2021-004",
+   "waec-che-2021-005",
+   "waec-che-2021-006",
+   "waec-che-2021-007",
+   "waec-che-2021-008",
+   "waec-che-2021-009",
+   "waec-che-2021-010",
+   "waec-che-2021-011",
+   "waec-che-2021-012",
+   "waec-che-2021-013",
+   "waec-che-2021-014",
+   "waec-che-2021-015",
+   "waec-che-2021-016",
+   "waec-che-2021-017",
+   "waec-che-2021-018",
+   "waec-che-2021-019",
+   "waec-che-2021-020",
+   "waec-che-2021-021",
+   "waec-che-2021-022",
+   "waec-che-2021-023",
+   "waec-che-2021-024",
+   "waec-che-2021-025",
+   "waec-che-2021-026",
+   "waec-che-2021-027",
+   "waec-che-2021-028",
+   "waec-che-2021-029",
+   "waec-che-2021-030",
+   "waec-che-2021-031",
+   "waec-che-2021-032",
+   "waec-che-2021-033",
+   "waec-che-2021-034",
+   "waec-che-2021-035",
+   "waec-che-2021-036",
+   "waec-che-2021-037",
+   "waec-che-2021-038",
+   "waec-che-2021-039",
+   "waec-che-2021-040",
+   "waec-che-2021-041",
+   "waec-che-2021-042",
+   "waec-che-2021-043",
+   "waec-che-2021-044",
+   "waec-che-2021-045",
+   "waec-che-2021-046",
+   "waec-che-2021-047",
+   "waec-che-2021-048",
+   "waec-che-2021-049",
+   "waec-che-2021-050"
+  ]
+ },
+ "questions": [
+  {
+   "correct": "C",
+   "id": "waec-che-2021-001",
+   "number": 1,
+   "options": {
+    "A": "sucrose",
+    "B": "glucose",
+    "C": "amino acids",
+    "D": "fatty acids"
+   },
+   "solution": "Proteins are polymers of amino acids; dilute mineral acid hydrolyses the peptide bonds to the constituent amino acids.",
+   "stem": "The hydrolysis of proteins by diluting mineral acids produces"
+  },
+  {
+   "correct": "D",
+   "id": "waec-che-2021-002",
+   "number": 2,
+   "options": {
+    "A": "CO",
+    "B": "NO",
+    "C": "H₂O₂",
+    "D": "NO₂"
+   },
+   "solution": "NO₂ dissolves in atmospheric moisture to form nitric acid, which falls as acid rain.",
+   "stem": "Which of the following oxide causes acid rain?",
+   "note": "9japastquestions dissents, overruled: its option set is garbled (B and D are both NO₂, and it marks B). Examoga, Myschool, DeeepSolve and qandahelp agree on C = H₂O₂, D = NO₂, correct D."
+  },
+  {
+   "correct": "B",
+   "id": "waec-che-2021-003",
+   "number": 3,
+   "options": {
+    "A": "C₃H₆",
+    "B": "C₄H₈",
+    "C": "C₂H₄",
+    "D": "CH₂"
+   },
+   "solution": "Empirical formula CH₂ (mass 14); 56/14 = 4, so the molecular formula is (CH₂)₄ = C₄H₈.",
+   "stem": "The ratio of carbon atoms of hydrogen atoms in a hydrocarbon is 1:2. If its molecular mass is 56, what is its molecular formula?"
+  },
+  {
+   "correct": "B",
+   "id": "waec-che-2021-004",
+   "number": 4,
+   "options": {
+    "A": "137",
+    "B": "136",
+    "C": "64",
+    "D": "59"
+   },
+   "solution": "The compound is methyl benzoate, C₆H₅CO₂CH₃ = C₈H₈O₂; R.M.M. = (12×8)+(1×8)+(16×2) = 136.",
+   "stem": "What is the relative molecular mass of the compound below? [H = 1.0; C = 12.0; O = 16.0]",
+   "image": "/images/waec/chemistry/2021/waec-2021-che-obj-04.png",
+   "note": "Figure read directly: methyl benzoate, C₆H₅–C(=O)–O–CH₃ = C₈H₈O₂, R.M.M. 136. Myschool carries no figure for this question (its stem embeds a base64 image); the printed figure was taken from 9japastquestions."
+  },
+  {
+   "correct": "D",
+   "id": "waec-che-2021-005",
+   "number": 5,
+   "options": {
+    "A": "standard electrode potential of hydrogen",
+    "B": "its electrical conductivity",
+    "C": "nature of oxides formed",
+    "D": "relative tendencies of oxidation"
+   },
+   "solution": "Cathodic protection attaches a more reactive metal that oxidises preferentially, so it depends on the relative tendencies of the metals to oxidise.",
+   "stem": "Cathodic protection of metals is based on"
+  },
+  {
+   "correct": "B",
+   "id": "waec-che-2021-006",
+   "number": 6,
+   "options": {
+    "A": "solid MnO₂",
+    "B": "acidified KMnO₄",
+    "C": "acidified FeSO₄",
+    "D": "saturated NaCl(aq)"
+   },
+   "solution": "Acidified KMnO₄ is a strong oxidising agent that oxidises chlorine, removing it from the air.",
+   "stem": "If humid air is polluted by chlorine discharged, the air can be restored by sprinkling"
+  },
+  {
+   "correct": "A",
+   "id": "waec-che-2021-007",
+   "number": 7,
+   "options": {
+    "A": "primary and dihydric",
+    "B": "secondary and monohydric",
+    "C": "tertiary and dihydric",
+    "D": "secondary and dihydric"
+   },
+   "solution": "The structure is HO–CH₂–CH₂–CH₂–OH (propane-1,3-diol): the –OH groups are on primary carbons and there are two of them, so it is a primary dihydric alkanol.",
+   "stem": "The alkanol represented by the structure above is",
+   "image": "/images/waec/chemistry/2021/waec-2021-che-obj-07.png",
+   "note": "Figure read directly: HO–CH₂–CH₂–CH₂–OH (propane-1,3-diol) — OH on carbons 1 and 3, both primary, two OH groups: primary and dihydric."
+  },
+  {
+   "correct": "C",
+   "id": "waec-che-2021-008",
+   "number": 8,
+   "options": {
+    "A": "NaCl and KNO₃",
+    "B": "KCl and NaNO₃",
+    "C": "K₂SO₄ and BaCl₂",
+    "D": "NH₄NO₃ and Na₂CO₃"
+   },
+   "solution": "BaCl₂ + K₂SO₄ → BaSO₄(s) + 2KCl; barium sulfate is insoluble, so a white precipitate forms.",
+   "stem": "Which of the following pairs of compounds would form a precipitate when their aqueous solutions are mixed?",
+   "note": "FIXED 2026-12-10: option B 'KCL' → 'KCl'; option D restored from 9japastquestions/notesforshs ('NH₄NO₃ and Na₂CO₃') — Myschool and examoga print the garbled 'NH₄NO₃ and CO₃'. Correct answer unchanged (C)."
+  },
+  {
+   "correct": "D",
+   "id": "waec-che-2021-009",
+   "number": 9,
+   "options": {
+    "A": "I",
+    "B": "II",
+    "C": "III",
+    "D": "IV"
+   },
+   "solution": "Rate = k[acid] for a fixed ribbon surface, so the rate rises linearly with acid concentration — graph IV. Graph I is the sigmoid titration curve (Q10) and III is the decreasing graph (Q11).",
+   "stem": "Study the graphs below (I, II, III, IV) and use them to answer questions 9 to 11. Which of the graphs illustrates the variation of the rate of evolution of a gas from a given length of magnesium ribbon (y-axis) with an increase in the concentration of the acid added (x-axis)?",
+   "image": "/images/waec/chemistry/2021/waec-2021-che-obj-09.png",
+   "note": "FIXED 2026-12-10: answer A → D. The figure was read directly: I is the S-shaped curve, II rises then levels off, III is a decreasing straight line, IV is an increasing straight line through the origin. Rate = k[acid] for a fixed ribbon surface, so rate rises linearly with concentration — graph IV (qandahelp agrees, D). Myschool and examoga mark A (I), but I is the titration curve that answers Q10; 9japastquestions marks B (II), which would need surface saturation that does not apply to Mg + acid at WAEC level. Stem intro added from 9japastquestions."
+  },
+  {
+   "correct": "A",
+   "id": "waec-che-2021-010",
+   "number": 10,
+   "options": {
+    "A": "I",
+    "B": "II",
+    "C": "III",
+    "D": "IV"
+   },
+   "solution": "pH starts low, rises slowly, then sharply at the equivalence point and levels off — the S-shaped curve I.",
+   "stem": "Which of the graphs illustrates the variation of the pH of a given volume of strong acid solution (y-axis) with the volume of strong base titrated against its (x-axis)?",
+   "image": "/images/waec/chemistry/2021/waec-2021-che-obj-10.png",
+   "note": "Shares the graphs figure with Q9 and Q11 (same printed figure). pH titration curve is the S-shaped graph I; examoga, Myschool and 9japastquestions all mark A."
+  },
+  {
+   "correct": "C",
+   "id": "waec-che-2021-011",
+   "number": 11,
+   "options": {
+    "A": "I",
+    "B": "II",
+    "C": "III",
+    "D": "IV"
+   },
+   "solution": "For an exothermic dissolution, raising the temperature shifts the equilibrium so solubility falls (Le Chatelier) — the decreasing straight line III.",
+   "stem": "Which of the graphs illustrates the variation of the solubility of a salt in water (y-axis), with an increase in temperature (x-axis) if the dissolution process is exothermic?",
+   "image": "/images/waec/chemistry/2021/waec-2021-che-obj-11.png",
+   "note": "FIXED 2026-12-10: answer D → C. The figure was read directly: only graph III decreases. Exothermic dissolution means solubility falls as temperature rises (Le Chatelier), so the decreasing straight line III is the answer (9japastquestions agrees, C). Myschool, examoga and DeeepSolve mark D (IV), the increasing line, which would describe an endothermic dissolution. Shares the graphs figure with Q9 and Q10."
+  },
+  {
+   "correct": "B",
+   "id": "waec-che-2021-012",
+   "number": 12,
+   "options": {
+    "A": "an addition reaction",
+    "B": "an elimination reaction",
+    "C": "an oxidation reaction",
+    "D": "a substitution reaction"
+   },
+   "solution": "Dehydration removes a water molecule from ethanol, an elimination reaction.",
+   "stem": "The formation of ethene from dehydration of ethanol can be described as-------"
+  },
+  {
+   "correct": "A",
+   "id": "waec-che-2021-013",
+   "number": 13,
+   "options": {
+    "A": "ammonia",
+    "B": "carbon (IV) oxide",
+    "C": "chlorine",
+    "D": "nitrogen"
+   },
+   "solution": "Ammonia is extremely soluble in water through hydrogen bonding.",
+   "stem": "Which of the following gasses is highly soluble in water at room temperature"
+  },
+  {
+   "correct": "C",
+   "id": "waec-che-2021-014",
+   "number": 14,
+   "options": {
+    "A": "diatomic",
+    "B": "triatomic",
+    "C": "tetraatomic",
+    "D": "monoatomic"
+   },
+   "solution": "Phosphorus exists as P₄ molecules, so a molecule is tetraatomic.",
+   "stem": "A molecule of phosphorus is",
+   "note": "FIXED 2026-12-10: stem 'A molecular of phosphorus is' → 'A molecule of phosphorus is' (9japastquestions wording; unambiguous typo)."
+  },
+  {
+   "correct": "D",
+   "id": "waec-che-2021-015",
+   "number": 15,
+   "options": {
+    "A": "filtration",
+    "B": "decomposition",
+    "C": "neutralization",
+    "D": "double decomposition"
+   },
+   "solution": "Insoluble salts are made by mixing two soluble salts so the insoluble salt precipitates — double decomposition.",
+   "stem": "The most common method of preparing insoluble salts is by"
+  },
+  {
+   "correct": "C",
+   "id": "waec-che-2021-016",
+   "number": 16,
+   "options": {
+    "A": "0.32",
+    "B": "1.56",
+    "C": "3.13",
+    "D": "31.25"
+   },
+   "solution": "n = PV/RT = (10 × 8.2)/(0.082 × 320) = 82/26.24 ≈ 3.13 mol.",
+   "stem": "What number of moles of oxygen would exert a pressure of 10 atm at 320 K in an 8.2 dm³ cylinder? [R = 0.082 atm dm³ mol⁻¹ K⁻¹]",
+   "note": "FIXED 2026-12-10: stem unit '8.2 dm²' → '8.2 dm³' (9japastquestions, qandahelp and notesforshs all print dm³; the same question in the 2022 paper writes dm³)."
+  },
+  {
+   "correct": "C",
+   "id": "waec-che-2021-017",
+   "number": 17,
+   "options": {
+    "A": "efflorescence",
+    "B": "high melting point",
+    "C": "hygroscopy",
+    "D": "low solubility"
+   },
+   "solution": "Drying agents work by absorbing moisture from the air — hygroscopy.",
+   "stem": "The basic property of salts used as drying agents is by?",
+   "note": "FIXED 2026-12-10: option A 'efforescence' → 'efflorescence' (unambiguous typo)."
+  },
+  {
+   "correct": "A",
+   "id": "waec-che-2021-018",
+   "number": 18,
+   "options": {
+    "A": "blue precipitate is formed which is soluble in excess ammonia",
+    "B": "brick red precipitate is produced which is insoluble in excess ammonia",
+    "C": "white precipitate is formed which is soluble in excess ammonia",
+    "D": "green precipitate is formed which is insoluble in excess ammonia"
+   },
+   "solution": "A few drops of ammonia give a pale blue Cu(OH)₂ precipitate; excess ammonia dissolves it as the deep-blue tetraammine complex.",
+   "stem": "What would be observed when aqueous ammonia is added in drops and then in excess to a solution of copper(II) ions?",
+   "note": "FIXED 2026-12-10: option C 'white precipitate is formed which is excess in ammonia' → 'white precipitate is formed which is soluble in excess ammonia' (9japastquestions wording; the Myschool text is garbled)."
+  },
+  {
+   "correct": "D",
+   "id": "waec-che-2021-019",
+   "number": 19,
+   "options": {
+    "A": "there would be no visible change",
+    "B": "a blue precipitate would be formed",
+    "C": "the resulting solution would become colourless",
+    "D": "a white precipitate would be formed"
+   },
+   "solution": "CuSO₄ + Pb(NO₃)₂ → PbSO₄(s) + Cu(NO₃)₂; lead(II) sulfate is insoluble, so a white precipitate forms.",
+   "stem": "When CuSO₄₍ₐq₎ is added to Pb(NO₃)₂₍ₐq₎--------"
+  },
+  {
+   "correct": "B",
+   "id": "waec-che-2021-020",
+   "number": 20,
+   "options": {
+    "A": "5",
+    "B": "4",
+    "C": "3",
+    "D": "2"
+   },
+   "solution": "The longest continuous carbon chain, including the carboxyl carbon, has 4 carbon atoms.",
+   "stem": "Consider the structure above How many carbon atoms does the parent chain contain?",
+   "image": "/images/waec/chemistry/2021/waec-2021-che-obj-20.png",
+   "note": "Figure read directly: the structure is CH₃–CH(C₂H₅)–C(=O)–OH; the longest continuous chain including the carboxyl carbon is 4 carbons, so the parent chain contains 4."
+  },
+  {
+   "correct": "C",
+   "id": "waec-che-2021-021",
+   "number": 21,
+   "options": {
+    "A": "P and T are increased",
+    "B": "both T and P are decreased",
+    "C": "T is increased and P is decreased",
+    "D": "T is decreased and P is increased"
+   },
+   "solution": "V ∝ T/P, so volume increases when temperature rises and pressure falls.",
+   "stem": "Under which conditions of pressure (p) and temperature (T) would the volume of an inflated balloon increase? When",
+   "note": "FIXED 2026-12-10: stem 'ballon' → 'balloon' (9japastquestions spelling; unambiguous typo)."
+  },
+  {
+   "correct": "A",
+   "id": "waec-che-2021-022",
+   "number": 22,
+   "options": {
+    "A": "they collide without losing energy",
+    "B": "they move randomly in a straight line",
+    "C": "their average kinetic energy is variable",
+    "D": "the distance between them is large compared to their size"
+   },
+   "solution": "In a perfectly elastic collision no kinetic energy is lost.",
+   "stem": "The collision between ideal gas molecules are considered to be perfectly elastic because"
+  },
+  {
+   "correct": "C",
+   "id": "waec-che-2021-023",
+   "number": 23,
+   "options": {
+    "A": "lose electrons easily",
+    "B": "have large atomic radii",
+    "C": "have high effective nuclear charges",
+    "D": "have low atomic numbers"
+   },
+   "solution": "High ionisation energy comes from a high effective nuclear charge holding the electrons tightly.",
+   "stem": "Elements with high ionization energies would-------"
+  },
+  {
+   "correct": "C",
+   "id": "waec-che-2021-024",
+   "number": 24,
+   "options": {
+    "A": "they are present in the same physical state",
+    "B": "they are strong reducing agents",
+    "C": "their reactivity decreases down the group",
+    "D": "they exist as monoatomic molecules"
+   },
+   "solution": "Halogen reactivity decreases down Group VII as atoms get larger and attract an extra electron less strongly.",
+   "stem": "Which of the following statements about Group VII elements is correct?"
+  },
+  {
+   "correct": "D",
+   "id": "waec-che-2021-025",
+   "number": 25,
+   "options": {
+    "A": "B²⁺/B//A/A³⁺",
+    "B": "A³⁺/A//B/B²⁺",
+    "C": "B/B²⁺//A/A³⁺",
+    "D": "A/A³⁺//B²⁺/B"
+   },
+   "solution": "Electrons flow from A to B, so A is the anode (oxidation) and B the cathode (reduction); by convention the anode is written on the left: A/A³⁺//B²⁺/B.",
+   "stem": "Consider the diagram below and use it to answer questions 25 and 26. Which of the following cell notations represent the diagram?",
+   "image": "/images/waec/chemistry/2021/waec-2021-che-obj-25.png",
+   "note": "FIXED 2026-12-10: stem intro added from 9japastquestions ('Consider the diagram below and use it to answer questions 25 and 26'); option C restored to 'B/B²⁺//A/A³⁺' (Myschool and examoga print the garbled 'B/B²⁺/ /A/³⁺'). Figure read directly: electrons flow from electrode A to electrode B, so A is the anode and B the cathode — notation D."
+  },
+  {
+   "correct": "B",
+   "id": "waec-che-2021-026",
+   "number": 26,
+   "options": {
+    "A": "A³⁺(aq) + 3e⁻ → A(s)",
+    "B": "B²⁺(aq) + 2e⁻ → B(s)",
+    "C": "A(s) → A³⁺(aq) + 3e⁻",
+    "D": "B(s) → B²⁺(aq) + 2e⁻"
+   },
+   "solution": "At the cathode reduction occurs: B²⁺ gains 2 electrons to form B(s).",
+   "stem": "Which of the following half reaction equations represent the reaction at the cathode",
+   "image": "/images/waec/chemistry/2021/waec-2021-che-obj-26.png",
+   "note": "FIXED 2026-12-10: option C restored to 'A(s) → A³⁺(aq) + 3e⁻' (Myschool prints 'A(s) → ³⁺(aq) + 3e⁻', dropping the A). Refers to the cell diagram in Q25 (same printed figure)."
+  },
+  {
+   "correct": "A",
+   "id": "waec-che-2021-027",
+   "number": 27,
+   "options": {
+    "A": "its high electronegativity",
+    "B": "the small size of the fluorine atom",
+    "C": "the availability of d-orbitals",
+    "D": "the strong F-F bond"
+   },
+   "solution": "Fluorine's very high electronegativity gives it a strong tendency to gain electrons.",
+   "stem": "The reactivity of fluorine is high because of"
+  },
+  {
+   "correct": "C",
+   "id": "waec-che-2021-028",
+   "number": 28,
+   "options": {
+    "A": "96500 C",
+    "B": "9650 C",
+    "C": "965 C",
+    "D": "9.65 C"
+   },
+   "solution": "1.08 g Ag = 0.01 mol; Ag⁺ + e⁻ → Ag needs 1 F per mole, so charge = 0.01 × 96500 = 965 C.",
+   "stem": "How many coulombs of electricity would liberate 1.08g of Ag from a solution of silver salt? [Ag = 108.0; 1F = 96500 C]"
+  },
+  {
+   "correct": "B",
+   "id": "waec-che-2021-029",
+   "number": 29,
+   "options": {
+    "A": "the nucleus",
+    "B": "electron shells",
+    "C": "nucleons",
+    "D": "neutrons"
+   },
+   "solution": "The Bohr model introduced electrons occupying fixed shells around the nucleus.",
+   "stem": "The Bohr model of the atom proposed the existence of?"
+  },
+  {
+   "correct": "C",
+   "id": "waec-che-2021-030",
+   "number": 30,
+   "options": {
+    "A": "0.01 mol dm⁻³",
+    "B": "0.101 mol dm⁻³",
+    "C": "1.01 mol dm⁻³",
+    "D": "10.0 mol dm⁻³"
+   },
+   "solution": "Moles K₂CO₃ = 14/138 = 0.1014 mol in 0.1 dm³, so solubility = 0.1014/0.1 ≈ 1.01 mol dm⁻³.",
+   "stem": "The 25°C evaporation of a 100 cm³ solution of K₂CO₃ to dryness gave 14g of the salt. What is the solubility of K₂CO₃ at 25°C? [K₂CO₃ = 138]",
+   "note": "Option C spacing normalised ('mol dm ⁻³' → 'mol dm⁻³'). notesforshs marks B (0.101) but its own working gives 0.101 mol in 0.1 dm³ = 1.01 mol dm⁻³, so C stands."
+  },
+  {
+   "correct": "C",
+   "id": "waec-che-2021-031",
+   "number": 31,
+   "options": {
+    "A": "hydrogen chloride gas was released in the reactions in both titrations",
+    "B": "the titer values obtained from the titration are equal",
+    "C": "the titer value obtained by X is twice that of Y",
+    "D": "the titer value obtained by Y is twice that of X"
+   },
+   "solution": "Methyl orange titrates both stages of the carbonate (2 HCl per Na₂CO₃); phenolphthalein stops at the first stage (1 HCl), so X's titre is twice Y's.",
+   "stem": "Student X titrated 25 cm³ of Na₂CO₃ with 0.1 mol dm⁻³ HCl, using methyl orange as indicator. Student Y carried out the same exercise but used phenolphthalein as an indicator. Which of the following statements about the titration is true?",
+   "note": "FIXED 2026-12-10: option D restored from 9japastquestions/notesforshs ('the titer value obtained by Y is twice that of X') — Myschool's copy has a duplicate option label (two options tagged c) and drops it, and examoga's text fetch omits it. Stem 'Na₂CO³' → 'Na₂CO₃' and 'HCI' → 'HCl'."
+  },
+  {
+   "correct": "B",
+   "id": "waec-che-2021-032",
+   "number": 32,
+   "options": {
+    "A": "0.01 mol dm⁻³",
+    "B": "0.05 mol dm⁻³",
+    "C": "0.10 mol dm⁻³",
+    "D": "0.50 mol dm⁻³"
+   },
+   "solution": "Moles KOH = 0.28/56 = 0.005 mol in 0.1 dm³, so concentration = 0.005/0.1 = 0.05 mol dm⁻³.",
+   "stem": "What is the concentration of a solution which contains 0.28g of potassium hydroxide in 100 cm³ of solution [KOH = 56]"
+  },
+  {
+   "correct": "C",
+   "id": "waec-che-2021-033",
+   "number": 33,
+   "options": {
+    "A": "CH₂",
+    "B": "CH₃",
+    "C": "CH₄",
+    "D": "C₂H₄"
+   },
+   "solution": "C:H = 0.160:0.640 = 1:4, so the empirical formula is CH₄.",
+   "stem": "What is the empirical formula of a hydrocarbon containing 0.160 moles of carbon and 0.640 moles of hydrogen"
+  },
+  {
+   "correct": "A",
+   "id": "waec-che-2021-034",
+   "number": 34,
+   "options": {
+    "A": "S²⁻",
+    "B": "Cl⁻",
+    "C": "K⁺",
+    "D": "Ca²⁺"
+   },
+   "solution": "S²⁻ has the same electron count as Cl⁻ but a lower nuclear charge, so its electron cloud is largest; S²⁻ has the largest ionic radius.",
+   "stem": "Which of the following species has the largest ionic radius",
+   "note": "FIXED 2026-12-10: option C restored from 9japastquestions/qandahelp/notesforshs ('K⁺') — Myschool's copy has a duplicate option label (two options tagged a) and drops it, and examoga's text fetch omits it. Option B 'CI⁻' → 'Cl⁻'."
+  },
+  {
+   "correct": "D",
+   "id": "waec-che-2021-035",
+   "number": 35,
+   "options": {
+    "A": "decreases across the periods",
+    "B": "results in the formation of an anion",
+    "C": "causes metallic nuclei to disintegrate",
+    "D": "decreases down the group"
+   },
+   "solution": "Ionisation energy generally increases across a period and decreases down a group.",
+   "stem": "Which of the following statements is correct about ionization energy? It",
+   "note": "FIXED 2026-12-10: option C 'Metalic' → 'Metallic' (unambiguous typo)."
+  },
+  {
+   "correct": "C",
+   "id": "waec-che-2021-036",
+   "number": 36,
+   "options": {
+    "A": "distillation",
+    "B": "evaporation",
+    "C": "crystallization",
+    "D": "filtration"
+   },
+   "solution": "KNO₃ is obtained by crystallisation; evaporation to dryness would decompose it.",
+   "stem": "Potassium trioxonitrate (V) can be obtained from its solution by----------",
+   "note": "FIXED 2026-12-10: option B 'evapoartion' → 'evaporation' (unambiguous typo)."
+  },
+  {
+   "correct": "B",
+   "id": "waec-che-2021-037",
+   "number": 37,
+   "options": {
+    "A": "63.0",
+    "B": "63.6",
+    "C": "65.0",
+    "D": "69.0"
+   },
+   "solution": "R.A.M. = (63×69 + 65×31)/100 = 6362/100 = 63.62 ≈ 63.6.",
+   "stem": "An element, Q, contains 69% of⁶³Q and 31% of ⁶⁵Q. What is the relative atomic mass of Q?"
+  },
+  {
+   "correct": "A",
+   "id": "waec-che-2021-038",
+   "number": 38,
+   "options": {
+    "A": "Cl⁻",
+    "B": "O²⁻",
+    "C": "Mg²⁺",
+    "D": "Al³⁺"
+   },
+   "solution": "O²⁻, Mg²⁺ and Al³⁺ each have 10 electrons (neon configuration); Cl⁻ has 18 electrons (argon configuration), so it is the exception.",
+   "stem": "The following ions have the same electron configuration except ₈O, ₁₂Mg, ₁₃Al, ₁₇Cl",
+   "note": "FIXED 2026-12-10: stem 'AI'/'CI' → 'Al'/'Cl'; options 'CI⁻' → 'Cl⁻', 'AI³⁺' → 'Al³⁺' (capital-I-for-l typos, 9japastquestions spelling)."
+  },
+  {
+   "correct": "B",
+   "id": "waec-che-2021-039",
+   "number": 39,
+   "options": {
+    "A": "a spectra",
+    "B": "an orbital",
+    "C": "a quanta",
+    "D": "a field"
+   },
+   "solution": "An orbital is the region around the nucleus where an electron is most likely to be found.",
+   "stem": "The region around the nucleus where electrons can be located is called?"
+  },
+  {
+   "correct": "D",
+   "id": "waec-che-2021-040",
+   "number": 40,
+   "options": {
+    "A": "are indivisible",
+    "B": "have different charges",
+    "C": "are the lightest particles",
+    "D": "are found in all matter"
+   },
+   "solution": "Protons and electrons are the fundamental constituents of all matter.",
+   "stem": "Protons and electrons are called fundamental particles because they----------",
+   "note": "9japastquestions dissents, overruled: it marks A ('are indivisible') while Myschool, examoga, Skolra and DeeepSolve all mark D ('are found in all matter') — protons and electrons are the fundamental constituents of all matter."
+  },
+  {
+   "correct": "B",
+   "id": "waec-che-2021-041",
+   "number": 41,
+   "options": {
+    "A": "EA",
+    "B": "EB",
+    "C": "EC",
+    "D": "ED"
+   },
+   "solution": "Activation energy is the energy barrier above the reactants — E_B on the diagram (reactant level to peak).",
+   "stem": "Consider the following energy profile diagram and use it to answer questions 41 to 43. The activation energy of the reaction is",
+   "image": "/images/waec/chemistry/2021/waec-2021-che-obj-41.png",
+   "note": "FIXED 2026-12-10: answer C → B. The figure was read directly: E_B is the arrow from the reactant energy level to the peak, which is the activation energy; E_C is the arrow from the product level to the peak (the reverse activation energy). 9japastquestions agrees, B. Myschool and examoga mark C. Stem intro added from 9japastquestions."
+  },
+  {
+   "correct": "D",
+   "id": "waec-che-2021-042",
+   "number": 42,
+   "options": {
+    "A": "EA",
+    "B": "EB",
+    "C": "EC",
+    "D": "ED"
+   },
+   "solution": "Enthalpy change is the difference between the energy of the products and the reactants — E_D on the diagram.",
+   "stem": "The enthalpy change of the reaction is------------",
+   "image": "/images/waec/chemistry/2021/waec-2021-che-obj-42.png",
+   "note": "Refers to the energy profile diagram in Q41 (same printed figure). Enthalpy change is the reactant-to-product energy difference, E_D; examoga, Myschool and 9japastquestions all mark D."
+  },
+  {
+   "correct": "B",
+   "id": "waec-che-2021-043",
+   "number": 43,
+   "options": {
+    "A": "an endothermic reaction",
+    "B": "an exothermic reaction",
+    "C": "a spontaneous reaction",
+    "D": "a redox reaction"
+   },
+   "solution": "The products end at a lower energy than the reactants, so energy is released — an exothermic reaction.",
+   "stem": "The energy profile diagram illustrates-------------",
+   "image": "/images/waec/chemistry/2021/waec-2021-che-obj-43.png",
+   "note": "Refers to the energy profile diagram in Q41 (same printed figure). Products end below reactants, so the reaction is exothermic; all sources mark B. DeeepSolve marks A (endothermic), overruled by the figure."
+  },
+  {
+   "correct": "C",
+   "id": "waec-che-2021-044",
+   "number": 44,
+   "options": {
+    "A": "3.01 x 10²⁰",
+    "B": "3.01 x 10²⁷",
+    "C": "6.02 x 10¹⁹",
+    "D": "6.02 x 10²⁷"
+   },
+   "solution": "Moles O₂ = 2.24/22400 = 1×10⁻⁴ mol; molecules = 1×10⁻⁴ × 6.02×10²³ = 6.02×10¹⁹.",
+   "stem": "How many molecules of oxygen would occupy a volume of 2.24 cm³ at s.t.p? [Molar volume at s.t.p = 22,400 cm³, Avogadro's number = 6.02 x 10²³]",
+   "note": "9japastquestions prints option B as 3.01 × 10²¹; examoga, Myschool, qandahelp and DeeepSolve print 3.01 × 10²⁷. Correct answer C either way."
+  },
+  {
+   "correct": "C",
+   "id": "waec-che-2021-045",
+   "number": 45,
+   "options": {
+    "A": "x > y > z",
+    "B": "x < y < z",
+    "C": "x = y= z",
+    "D": "x < z < y"
+   },
+   "solution": "Isotopes of one element have the same atomic number, so x = y = z.",
+   "stem": "The isotopes of neon are represented by the symbols ²⁰ₓ Ne, ²¹ ᵧ Ne, and ²² z Ne. The relationship between x, y, and z is?"
+  },
+  {
+   "correct": "A",
+   "id": "waec-che-2021-046",
+   "number": 46,
+   "options": {
+    "A": "C₂H₅OH and CH₃OH",
+    "B": "CH₃OH and H₂",
+    "C": "H₂S and CH₄",
+    "D": "NH₃ and SO₂"
+   },
+   "solution": "Both alcohols have –OH groups, so they form hydrogen bonds with each other.",
+   "stem": "Which of the following pairs of molecules form hydrogen bonds?",
+   "note": "9japastquestions prints option B as 'C₆H₆ and Br₂'; examoga, Myschool and DeeepSolve print 'CH₃OH and H₂'. Correct answer A either way."
+  },
+  {
+   "correct": "C",
+   "id": "waec-che-2021-047",
+   "number": 47,
+   "options": {
+    "A": "Br₂ will oxidize Cl⁻",
+    "B": "F₂ has the least tendency to be reduced",
+    "C": "Cl₂ will oxidize I⁻",
+    "D": "I₂ is a stronger oxidizing agent than F₂"
+   },
+   "solution": "A more reactive halogen oxidises the ion of a less reactive one; chlorine oxidises I⁻ to I₂.",
+   "stem": "Which of the following statements about elements in Group VII is correct?",
+   "note": "FIXED 2026-12-10: 'CI⁻' → 'Cl⁻'; option D 'l₂' (lowercase L) → 'I₂'."
+  },
+  {
+   "correct": "D",
+   "id": "waec-che-2021-048",
+   "number": 48,
+   "options": {
+    "A": "have low boiling points",
+    "B": "have mobile electrons",
+    "C": "conduct electricity in the solid state",
+    "D": "dissolve in polar solvent"
+   },
+   "solution": "Electrovalent (ionic) compounds dissolve in polar solvents such as water.",
+   "stem": "Electrovalent compounds normally ------------"
+  },
+  {
+   "correct": "C",
+   "id": "waec-che-2021-049",
+   "number": 49,
+   "options": {
+    "A": "NH₃ and PCl₃",
+    "B": "BCl₃ and AlCl₃",
+    "C": "BCl₃ and NH₃",
+    "D": "H⁺ and AlCl₃"
+   },
+   "solution": "BCl₃ is electron-deficient (only 6 electrons around B) and NH₃ has a lone pair, so NH₃ donates both electrons to form a dative bond: H₃N→BCl₃.",
+   "stem": "A coordinate covalent bond could be formed between?",
+   "note": "9japastquestions dissents, overruled: it marks A (NH₃ and PCl₃) but PCl₃ has a full octet and no vacant orbital for the NH₃ lone pair, while BCl₃ is electron-deficient — the classic dative-bond pair is BCl₃ + NH₃ (C). Myschool, examoga and qandahelp mark C; 9japastquestions' own explanation cites only 'the given answer key'."
+  },
+  {
+   "correct": "A",
+   "id": "waec-che-2021-050",
+   "number": 50,
+   "options": {
+    "A": "Joseph J. Thompson",
+    "B": "James Chadwick",
+    "C": "Amedeo Avogadro",
+    "D": "Ernest Rutherford"
+   },
+   "solution": "J.J. Thomson discovered the electron.",
+   "stem": "Which of the following scientists discovered the electrons?",
+   "note": "Option A keeps the source spelling 'Joseph J. Thompson' as printed."
+  }
+ ],
+ "source": "examoga.com/waec/chemistry?year=2021 (2021 block, pages 1-6) — collected free with no account, verified and fixed 2026-12-10; cross-checked question by question against Myschool (myschool.ng/classroom/chemistry, Myschool Q1768–Q1822), 9japastquestions.com/questions/waec/chemistry/2021-objective and qandahelp.com/waec-ssce-internal/chemistry/2021",
+ "subject": "Chemistry",
+ "subjectSlug": "chemistry",
+ "totalQuestions": 50,
+ "type": "objective",
+ "year": 2021
+}

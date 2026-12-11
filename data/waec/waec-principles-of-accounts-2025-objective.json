@@ -1,0 +1,702 @@
+{
+ "paper": "WAEC Principles of Accounts 2025 Objective",
+ "subject": "Principles of Accounts",
+ "subjectSlug": "principles-of-accounts",
+ "year": 2025,
+ "type": "objective",
+ "diet": "single-paper-per-year (one paper per year; May/June and GCE not split)",
+ "source": "9japastquestions.com/questions/waec/accounting/2025-objective (full 50-question paper) — collected free with no account, verified and fixed 2026-12-10",
+ "collected": "2026-12-10",
+ "collectedBy": "9japastquestions.com (no account, free)",
+ "totalQuestions": 50,
+ "collectedSoFar": 50,
+ "optionsObserved": 4,
+ "purpose": "bank",
+ "note": "Full 50-question paper adopted 2026-12-10 from 9japastquestions.com (WAEC Accounting 2025 Objective, free, no account). Second-source check: qandahelp has no Principles of Accounts / Financial Accounting 2025 paper (only Book Keeping 2025; both guessed slugs 404); examoga has no 2025 Accounts questions (year=2025 returns 0 questions); DanTops has no 2025 Principles of Accounts paper indexed; no Myschool cross-check copy exists for this paper. Every answer was therefore verified against subject knowledge, and Q41-Q50 against the naijaclass.com WAEC 2025 Financial Accounting expo answer key. That expo key agrees with this set on Q41, Q42, Q43, Q45, Q46 and (after the Q50 fix) Q50, but disagrees on Q44 (expo: warrant - that answers a different stem, about the authority to incur expenditure, whereas this stem asks for the document containing monies allocated, i.e. the budget), Q47 (expo: A - see flag), Q48 (expo: GH¢210,000, which is current assets, not working capital) and Q49 (expo: GH¢370,000, unsupported by the company-data table). The 9JP keys were kept on the stem/figure evidence. The expo list gives answers only, no stems, so its Q1-Q40 answers could not be matched to stems and were not used; note also that Q1-Q3 of this set also appear verbatim in generic MCQ banks, so the verbatim-paper provenance of the early questions is less certain than the tail (Q41-Q50), which is anchored to the real paper by the shared company-data table and the expo-key agreement. Fixes: Q2 (solution tidied to state the closing rule correctly), Q26 (key corrected A -> D: the source keyed A although its own explanation says discounts received 'are given to the buyer by the seller', the reverse of option A; solution rewritten), Q50 (key corrected A -> B: net assets are GH¢610,000, not 705,000; the source added current assets instead of working capital; solution rewritten). Two questions remain flagged and are excluded from the served set: Q23 (saleable-condition charges - Trading account vs Profit & Loss) and Q47 (cash-basis feature - A vs D). Q35 has duplicate options B and C ('Capital amount pricing model' twice) exactly as printed by the source; left as observed, never invented - the question is still answerable (A is unambiguously correct). Figure: one company-data table ('Company Data (Q48-Q50)': ordinary shares 130,000; fixed assets 495,000; current assets 210,000; income surplus 225,000; current liabilities 95,000; all GH¢) serves Q48, Q49 and Q50; the same file was attached to Q47 by the source but is irrelevant there and was not attached to Q47 here. Four options (A-D) observed throughout; the real WAEC paper has five options, so this is a 4-option version.",
+ "questions": [
+  {
+   "correct": "C",
+   "id": "waec-acc-2025-001",
+   "number": 1,
+   "options": {
+    "A": "Real accounts only",
+    "B": "Personal accounts only",
+    "C": "All accounts",
+    "D": "Nominal accounts only"
+   },
+   "solution": "Ledger is used to record the double entry of all transactions that occur in the company.",
+   "stem": "Ledger is a principal book that contains."
+  },
+  {
+   "correct": "D",
+   "id": "waec-acc-2025-002",
+   "number": 2,
+   "options": {
+    "A": "By balance b/d",
+    "B": "By balance c/d",
+    "C": "To balance b/d",
+    "D": "To balance c/d"
+   },
+   "solution": "An account with a credit balance is closed by entering the balance on the debit side as 'To balance c/d' (carried down).",
+   "stem": "Accounts that have credit balance are closed by using the statement."
+  },
+  {
+   "correct": "B",
+   "id": "waec-acc-2025-003",
+   "number": 3,
+   "options": {
+    "A": "The last entry of the accounting period was posted on the debit side",
+    "B": "The amount of debit exceeds the amount of the credits",
+    "C": "There are more entries on the debit side than on the credit side",
+    "D": "None of above"
+   },
+   "solution": "When the amount of the debit side is higher than the credit side, such an account is said to have a debit balance, and vice versa.",
+   "stem": "An account is having debit balance is established when."
+  },
+  {
+   "correct": "A",
+   "id": "waec-acc-2025-004",
+   "number": 4,
+   "options": {
+    "A": "Discount received",
+    "B": "Cash received",
+    "C": "Rent Expenses",
+    "D": "Purchases"
+   },
+   "solution": "In the cash book, when a supplier is paid, the discount received will be deducted. Both payment and discount received appear on the credit side of the cash book.",
+   "stem": "Which of the following items will be appearing on the credit side of the ledger account?"
+  },
+  {
+   "correct": "D",
+   "id": "waec-acc-2025-005",
+   "number": 5,
+   "options": {
+    "A": "Cash account",
+    "B": "Balance sheet",
+    "C": "Journal",
+    "D": "Ledger account"
+   },
+   "solution": "As it is always said, the trial balance is a book of ledger balances. Thus, the ledger will be used to prepare the trial balance.",
+   "stem": "Among these, which item is used as the base for preparing trial balance?"
+  },
+  {
+   "correct": "B",
+   "id": "waec-acc-2025-006",
+   "number": 6,
+   "options": {
+    "A": "Balance sheet balances",
+    "B": "Ledger accounts balances",
+    "C": "Cash flow statement balances",
+    "D": "Income statement balances"
+   },
+   "solution": "Since the trial balance shows the balances of the ledger, it is used to test the accuracy of the ledger.",
+   "stem": "Trial balance is used to check the accuracy of"
+  },
+  {
+   "correct": "A",
+   "id": "waec-acc-2025-007",
+   "number": 7,
+   "options": {
+    "A": "No",
+    "B": "Yes",
+    "C": "A transaction cannot be omitted",
+    "D": "None of the above"
+   },
+   "solution": "An omitted transaction will not affect the trial balance since there will be no ledger entry for it.",
+   "stem": "In the books of account, if a transaction is completely omitted, will it affect the trial balance?"
+  },
+  {
+   "correct": "D",
+   "id": "waec-acc-2025-008",
+   "number": 8,
+   "options": {
+    "A": "It is a financial statement",
+    "B": "It records balances of a balance sheet",
+    "C": "It doesn't contribute to the accounting cycle",
+    "D": "It records balances of accounts"
+   },
+   "solution": "The trial balance brings together the balances of the ledgers.",
+   "stem": "What is the trial balance used for?"
+  },
+  {
+   "correct": "A",
+   "id": "waec-acc-2025-009",
+   "number": 9,
+   "options": {
+    "A": "Current Liabilities",
+    "B": "Accumulated Liabilities",
+    "C": "Noncurrent Liabilities",
+    "D": "Accrued Liabilities"
+   },
+   "solution": "Accruals, notes payable and other short-term obligations due on the business are all posted to the current liabilities of the business in the balance sheet.",
+   "stem": "On the balance sheet, accruals, notes payable, and account payable are listed under which category?"
+  },
+  {
+   "correct": "C",
+   "id": "waec-acc-2025-010",
+   "number": 10,
+   "options": {
+    "A": "Earnings on Income Statement",
+    "B": "Payments on Income Statement",
+    "C": "Assets on the Balance Sheet",
+    "D": "Liabilities on the Balance Sheet"
+   },
+   "solution": "Inventories, cash and bank balances and other short-term cash flows or assets are recorded in the current assets section of the business's balance sheet.",
+   "stem": "Inventories, cash and equivalents, and accounts receivables are listed as"
+  },
+  {
+   "correct": "B",
+   "id": "waec-acc-2025-011",
+   "number": 11,
+   "options": {
+    "A": "Supplies",
+    "B": "Land",
+    "C": "Accounts Receivable",
+    "D": "Prepaid Insurance"
+   },
+   "solution": "Land is a long-term asset. Thus, it is regarded as a fixed asset.",
+   "stem": "Which of the following is not a current asset?"
+  },
+  {
+   "correct": "A",
+   "id": "waec-acc-2025-012",
+   "number": 12,
+   "options": {
+    "A": "Preferred Stock",
+    "B": "Debt Liabilities",
+    "C": "Common Liabilities",
+    "D": "Hybrid Stock"
+   },
+   "solution": "Preferred stock has a higher claim on earnings and assets than common stock, so it comes above common stock. Debt has a higher obligation than preferred stock, so it comes below debt.",
+   "stem": "In the situation of bankruptcy, a stock which is recorded above common stock and below debt is"
+  },
+  {
+   "correct": "B",
+   "id": "waec-acc-2025-013",
+   "number": 13,
+   "options": {
+    "A": "Account Receivable",
+    "B": "Account Payable",
+    "C": "Accumulated Liabilities",
+    "D": "Current Liabilities"
+   },
+   "solution": "When supplies are not paid for, the amount owed becomes creditors (accounts payable).",
+   "stem": "A firm buys products but does not pay suppliers instantly. This is recorded as"
+  },
+  {
+   "correct": "D",
+   "id": "waec-acc-2025-014",
+   "number": 14,
+   "options": {
+    "A": "Income and cost for the managers",
+    "B": "Financial conditions of the institutions",
+    "C": "Company's tax liability for a particular year",
+    "D": "All the above"
+   },
+   "solution": "Accounting provides all the information listed above.",
+   "stem": "Accounting provides data or information on"
+  },
+  {
+   "correct": "A",
+   "id": "waec-acc-2025-015",
+   "number": 15,
+   "options": {
+    "A": "Intangible assets",
+    "B": "Fixed assets",
+    "C": "Current assets",
+    "D": "Investments"
+   },
+   "solution": "Assets such as patents, which exist for the long term but are not physical, are referred to as intangible assets.",
+   "stem": "Long term assets without any physical existence but possessing a value are called"
+  },
+  {
+   "correct": "A",
+   "id": "waec-acc-2025-016",
+   "number": 16,
+   "options": {
+    "A": "Current assets",
+    "B": "Fixed assets",
+    "C": "Intangible assets",
+    "D": "Investments"
+   },
+   "solution": "Current assets are assets that can be converted into cash within a short period of time.",
+   "stem": "The assets that can be easily converted into cash within a short period, i.e., 1 year or less, are known as"
+  },
+  {
+   "correct": "C",
+   "id": "waec-acc-2025-017",
+   "number": 17,
+   "options": {
+    "A": "Current assets",
+    "B": "Fixed assets",
+    "C": "Intangible assets",
+    "D": "Investments"
+   },
+   "solution": "Assets such as patents, which exist for the long term but are not physical, are referred to as intangible assets.",
+   "stem": "Copyrights, Patents and Trademarks are examples of"
+  },
+  {
+   "correct": "A",
+   "id": "waec-acc-2025-018",
+   "number": 18,
+   "options": {
+    "A": "Current Liabilities",
+    "B": "Fixed liabilities",
+    "C": "Contingent liabilities",
+    "D": "All the above"
+   },
+   "solution": "Obligations due from the business within a short period of time are referred to as current liabilities.",
+   "stem": "The debts which are to be repaid within a short period (a year or less) are referred to as"
+  },
+  {
+   "correct": "B",
+   "id": "waec-acc-2025-019",
+   "number": 19,
+   "options": {
+    "A": "Cost of goods sold + Opening stock",
+    "B": "Sales – cost of goods sold",
+    "C": "Sales – Purchases",
+    "D": "Net profit – expenses"
+   },
+   "solution": "Gross profit is sales less cost of goods sold.",
+   "stem": "Gross profit is"
+  },
+  {
+   "correct": "A",
+   "id": "waec-acc-2025-020",
+   "number": 20,
+   "options": {
+    "A": "Profit and loss account",
+    "B": "Balance sheet",
+    "C": "Trial balance",
+    "D": "Trading account"
+   },
+   "solution": "Net profit will show in the profit and loss account if the credit side of the account is higher than the debit side.",
+   "stem": "Net profit is calculated in which of the following statements?"
+  },
+  {
+   "correct": "A",
+   "id": "waec-acc-2025-021",
+   "number": 21,
+   "options": {
+    "A": "do this by stocktaking",
+    "B": "deduct the cost of goods sold from sales",
+    "C": "deduct opening stock from the cost of goods sold",
+    "D": "look in the stock account"
+   },
+   "solution": "Stocktaking is used to calculate the remaining stock at the end of a particular period.",
+   "stem": "In order to find out the value of the closing stock at the end of the financial year, we"
+  },
+  {
+   "correct": "D",
+   "id": "waec-acc-2025-022",
+   "number": 22,
+   "options": {
+    "A": "Are bought to be used in the business",
+    "B": "Are expensive items bought for the business",
+    "C": "Are items which will not wear out quickly",
+    "D": "Are of long life and are not purchased specifically for resale"
+   },
+   "solution": "Fixed assets are assets used for the long term, such as buildings, machinery, etc.",
+   "stem": "Which of these best explains fixed assets?"
+  },
+  {
+   "correct": "B",
+   "id": "waec-acc-2025-023",
+   "number": 23,
+   "options": {
+    "A": "Trading account",
+    "B": "Profit & Loss a/c",
+    "C": "Balance Sheet",
+    "D": "None of the above"
+   },
+   "solution": "This is like a packaging cost. It forms part of selling expenses and thus is charged to the profit and loss account.",
+   "stem": "The charges of placing commodities into a saleable condition should be charged to",
+   "flag": "FLAGGED: key disputed. Charges incurred to bring goods into a saleable condition are arguably part of the cost of goods sold (Trading account), not a selling expense; the source keys Profit & Loss a/c. Excluded from the served set pending the official marking scheme."
+  },
+  {
+   "correct": "C",
+   "id": "waec-acc-2025-024",
+   "number": 24,
+   "options": {
+    "A": "Sales Ledger",
+    "B": "Nominal ledger",
+    "C": "Purchases Ledger",
+    "D": "General Ledger"
+   },
+   "solution": "The purchases ledger records all suppliers of the business, so the personal account will be posted there.",
+   "stem": "Suppliers' personal a/c are seen in the"
+  },
+  {
+   "correct": "B",
+   "id": "waec-acc-2025-025",
+   "number": 25,
+   "options": {
+    "A": "Always pay by cash",
+    "B": "Cross your cheques 'Account Payee only, Not Negotiable'",
+    "C": "Always get the money in person before use",
+    "D": "Use the postal service in future"
+   },
+   "solution": "Crossing the cheque makes it more secure.",
+   "stem": "If you want to ensure that your money will be secured if cheques sent are lost in the post, you should"
+  },
+  {
+   "correct": "D",
+   "id": "waec-acc-2025-026",
+   "number": 26,
+   "options": {
+    "A": "Granted by the buyer of goods to the seller",
+    "B": "Deducted when we receive cash",
+    "C": "Given by us when we sell goods on credit",
+    "D": "None of these"
+   },
+   "solution": "Discount received is granted by the seller to the buyer. Option A states the reverse, option B describes no recognised treatment, and option C describes discount allowed (given when we sell goods on credit). None of A-C is correct, so the answer is 'None of these'. The source keyed A, contradicting its own explanation that discounts received 'are given to the buyer by the seller'.",
+   "stem": "Discounts received are"
+  },
+  {
+   "correct": "C",
+   "id": "waec-acc-2025-027",
+   "number": 27,
+   "options": {
+    "A": "The Cash Book",
+    "B": "The Purchases Journal",
+    "C": "The Sales Journal",
+    "D": "The Sales Account"
+   },
+   "solution": "It is the sales journal that first records the sales invoice before it is posted into the ledger.",
+   "stem": "Sales invoices are first entered in"
+  },
+  {
+   "correct": "B",
+   "id": "waec-acc-2025-028",
+   "number": 28,
+   "options": {
+    "A": "Discounts received",
+    "B": "Purchases invoices",
+    "C": "Payments to suppliers",
+    "D": "Trade discounts"
+   },
+   "solution": "Purchases invoices are first recorded in the purchases journal before being posted into the ledger.",
+   "stem": "Which of the following will be entered in the Purchases Journal?"
+  },
+  {
+   "correct": "A",
+   "id": "waec-acc-2025-029",
+   "number": 29,
+   "options": {
+    "A": "Simply deducted from the asset in the Balance Sheet",
+    "B": "Transferred to Profit and Loss Account",
+    "C": "Transferred to the Asset Account",
+    "D": "Transferred to Depreciation Account"
+   },
+   "solution": "If the business records fixed assets at cost in the balance sheet, the balance in the accumulated depreciation account is deducted from the cost of the assets in the balance sheet.",
+   "stem": "At the balance sheet date, the balance on the Accumulated Provision for Depreciation Account is"
+  },
+  {
+   "correct": "A",
+   "id": "waec-acc-2025-030",
+   "number": 30,
+   "options": {
+    "A": "Debit Drawings Account, Credit Purchases Account",
+    "B": "Debit Purchases Account, Credit Stock Account",
+    "C": "Debit Sales Account, Credit Stock Account",
+    "D": "Debit Purchases Account, Credit Drawings Account"
+   },
+   "solution": "Goods withdrawn for personal use no longer form part of purchases, since purchases are for resale. The entry is Dr: Drawings Account, Cr: Purchases Account.",
+   "stem": "If we take goods for our own use, we should"
+  },
+  {
+   "correct": "C",
+   "id": "waec-acc-2025-031",
+   "number": 31,
+   "options": {
+    "A": "No entries at all in the general ledger for items paid by petty cash",
+    "B": "The same number of entries in the general ledger",
+    "C": "Fewer entries made in the general ledger",
+    "D": "More entries made in the general ledger"
+   },
+   "solution": "A petty cash book reduces the burden on the general ledger, as items of little amount are all recorded in the petty cash book.",
+   "stem": "When a petty cash book is kept, there will be"
+  },
+  {
+   "correct": "D",
+   "id": "waec-acc-2025-032",
+   "number": 32,
+   "options": {
+    "A": "The Profit and Loss Account",
+    "B": "A Nominal Account",
+    "C": "The Capital Account",
+    "D": "A Suspense Account"
+   },
+   "solution": "The suspense account is used to record the difference in the trial balance temporarily until the error is discovered.",
+   "stem": "If a trial balance total does not agree, the difference must be entered in"
+  },
+  {
+   "correct": "D",
+   "id": "waec-acc-2025-033",
+   "number": 33,
+   "options": {
+    "A": "Credited to capital accounts",
+    "B": "Debited to capital accounts",
+    "C": "Debited to partners' current accounts",
+    "D": "Credited to partners' current accounts"
+   },
+   "solution": "When a fixed capital account is used in a partnership, a current account must be opened to adjust for transactions between the partners and the business.",
+   "stem": "If it is required to maintain fixed capitals, then the partners' shares of profits must be"
+  },
+  {
+   "correct": "C",
+   "id": "waec-acc-2025-034",
+   "number": 34,
+   "options": {
+    "A": "Long term and short term assets",
+    "B": "Fixed assets",
+    "C": "Long term assets",
+    "D": "Short term assets"
+   },
+   "solution": "The capital budget records expenses and incomes expected to last beyond a single accounting cycle.",
+   "stem": "The capital budget is associated with"
+  },
+  {
+   "correct": "A",
+   "id": "waec-acc-2025-035",
+   "number": 35,
+   "options": {
+    "A": "Capital asset pricing model",
+    "B": "Capital amount pricing model",
+    "C": "Capital amount pricing model",
+    "D": "Capital asset printing model"
+   },
+   "solution": "CAPM means capital asset pricing model.",
+   "stem": "CAPM stands for"
+  },
+  {
+   "correct": "D",
+   "id": "waec-acc-2025-036",
+   "number": 36,
+   "options": {
+    "A": "Financing Activities",
+    "B": "Operating Activities",
+    "C": "Investing Activities",
+    "D": "All of the Above"
+   },
+   "solution": "The cash flow statement records the financing, operating and investing activities of the business.",
+   "stem": "Statement of cash flows includes"
+  },
+  {
+   "correct": "B",
+   "id": "waec-acc-2025-037",
+   "number": 37,
+   "options": {
+    "A": "Decrease in Cash",
+    "B": "Increase in Cash",
+    "C": "Increase in Equity",
+    "D": "Increase in Liabilities"
+   },
+   "solution": "When stocks and bonds are issued, the company receives more cash from its financing activities.",
+   "stem": "A company that issues stocks and bonds to raise funds results in"
+  },
+  {
+   "correct": "C",
+   "id": "waec-acc-2025-038",
+   "number": 38,
+   "options": {
+    "A": "Appreciated Liabilities",
+    "B": "Appreciated Assets",
+    "C": "Depreciation",
+    "D": "Appreciation"
+   },
+   "solution": "The purchase value of an asset divided by its useful life is the depreciation per year on that asset.",
+   "stem": "The purchase value of an asset over its serviceable life is categorised as"
+  },
+  {
+   "correct": "D",
+   "id": "waec-acc-2025-039",
+   "number": 39,
+   "options": {
+    "A": "Statement of Cash Flows",
+    "B": "Statement of Retained Earnings",
+    "C": "Balance Sheet and Income Statement",
+    "D": "All of the Above"
+   },
+   "solution": "All the statements mentioned above form the major financial statements of any company.",
+   "stem": "The basic financial statements include"
+  },
+  {
+   "correct": "D",
+   "id": "waec-acc-2025-040",
+   "number": 40,
+   "options": {
+    "A": "Redemption of Preference Share",
+    "B": "Issue of Preference Share",
+    "C": "Interest Paid",
+    "D": "All the Above"
+   },
+   "solution": "All the mentioned activities fall under the financing activities of the business.",
+   "stem": "Which item comes under financing activities in the cash flow statement?"
+  },
+  {
+   "correct": "B",
+   "id": "waec-acc-2025-041",
+   "number": 41,
+   "options": {
+    "A": "debit Branch Debtors Account, credit Branch Stock Account",
+    "B": "debit Branch Stock Account, credit Returns Inwards Account",
+    "C": "debit Branch Stock Account, credit Branch Debtors Account",
+    "D": "debit Returns Inwards Account, credit Branch Debtors Account"
+   },
+   "solution": "For goods returned, the head office records: debit Branch Stock Account and credit Returns Inwards Account.",
+   "stem": "The accounting entries in the books of head office for goods returned by a customer to a branch are:"
+  },
+  {
+   "correct": "C",
+   "id": "waec-acc-2025-042",
+   "number": 42,
+   "options": {
+    "A": "current liability",
+    "B": "long-term liability",
+    "C": "current asset",
+    "D": "fixed asset"
+   },
+   "solution": "Rent prepaid is an expense prepaid; it is posted to current assets.",
+   "stem": "In a company's balance sheet, rent prepaid is classified as a"
+  },
+  {
+   "correct": "D",
+   "id": "waec-acc-2025-043",
+   "number": 43,
+   "options": {
+    "A": "materiality concept",
+    "B": "duality concept",
+    "C": "entity concept",
+    "D": "prudence concept"
+   },
+   "solution": "The concept of prudence requires an accountant not to overstate profit; hence provision is made for doubtful debts.",
+   "stem": "The accounting concept which underlies providing for doubtful debt is"
+  },
+  {
+   "correct": "A",
+   "id": "waec-acc-2025-044",
+   "number": 44,
+   "options": {
+    "A": "budget",
+    "B": "cash book",
+    "C": "voucher",
+    "D": "warrant"
+   },
+   "solution": "A budget is the document where all expenses and incomes of government are captured.",
+   "stem": "The document which contains monies allocated in public sector is a"
+  },
+  {
+   "correct": "C",
+   "id": "waec-acc-2025-045",
+   "number": 45,
+   "options": {
+    "A": "Debtors",
+    "B": "Furniture",
+    "C": "Copyright",
+    "D": "Cash"
+   },
+   "solution": "Copyright is an asset to a writer but it is intangible because it cannot be seen or touched.",
+   "stem": "Which of the following items is an example of an intangible asset?"
+  },
+  {
+   "correct": "A",
+   "id": "waec-acc-2025-046",
+   "number": 46,
+   "options": {
+    "A": "authorized capital",
+    "B": "paid-up capital",
+    "C": "called-up capital",
+    "D": "issued capital"
+   },
+   "solution": "Authorized capital is the total amount of shares that a company can issue to the public for subscription.",
+   "stem": "The maximum number of shares that a company is allowed by the law to offer to the public for subscription is"
+  },
+  {
+   "correct": "D",
+   "id": "waec-acc-2025-047",
+   "number": 47,
+   "options": {
+    "A": "capital receipts are excluded from income in the accounting year",
+    "B": "it focuses on revenue items only",
+    "C": "trade debtors are recognized in the balance sheet",
+    "D": "capital expenditure items are written off within the accounting year"
+   },
+   "solution": "Cash basis of accounting bases all records on a single write-off; all expenses are written off within the year incurred.",
+   "stem": "One of the features of cash basis of accounting in public sector is that",
+   "flag": "FLAGGED: key disputed. A second source (naijaclass.com WAEC 2025 Financial Accounting expo key) keys A for this question, and both A and D are defensible features of cash-basis public sector accounting, so the official key cannot be settled from the available evidence. Excluded from the served set pending the official marking scheme. (The source also attached the Q48-Q50 company-data table to this question; the table is irrelevant to it and was not attached here.)"
+  },
+  {
+   "correct": "D",
+   "id": "waec-acc-2025-048",
+   "number": 48,
+   "options": {
+    "A": "GH¢390,000",
+    "B": "GH¢285,000",
+    "C": "GH¢210,000",
+    "D": "GH¢115,000"
+   },
+   "solution": "Working capital = Current assets - Current liabilities = 210,000 - 95,000 = 115,000.",
+   "stem": "The working capital is",
+   "image": "/images/waec/principles-of-accounts/2025/waec-2025-acc-obj-48.png"
+  },
+  {
+   "correct": "B",
+   "id": "waec-acc-2025-049",
+   "number": 49,
+   "options": {
+    "A": "GH¢370,000",
+    "B": "GH¢355,000",
+    "C": "GH¢317,000",
+    "D": "GH¢130,000"
+   },
+   "solution": "Shareholders' fund = Ordinary shares + Income surplus = GH¢(130,000+225,000) = GH¢355,000.",
+   "stem": "Total shareholders' fund is",
+   "image": "/images/waec/principles-of-accounts/2025/waec-2025-acc-obj-49.png"
+  },
+  {
+   "correct": "B",
+   "id": "waec-acc-2025-050",
+   "number": 50,
+   "options": {
+    "A": "GH¢705,000",
+    "B": "GH¢610,000",
+    "C": "GH¢400,000",
+    "D": "GH¢115,000"
+   },
+   "solution": "Net assets = Total assets - Total liabilities = (Fixed assets GH¢495,000 + Current assets GH¢210,000) - Current liabilities GH¢95,000 = GH¢610,000; equivalently Fixed assets + Working capital = 495,000 + 115,000 = 610,000. The source keyed A (705,000), which wrongly adds current assets (210,000) instead of working capital (115,000).",
+   "stem": "The net assets of the company is",
+   "image": "/images/waec/principles-of-accounts/2025/waec-2025-acc-obj-50.png"
+  }
+ ],
+ "qualityFlags": {
+  "fixed": [
+   "waec-acc-2025-002",
+   "waec-acc-2025-026",
+   "waec-acc-2025-050"
+  ],
+  "flagged": [
+   "waec-acc-2025-023",
+   "waec-acc-2025-047"
+  ],
+  "notes": [
+   "Q35: options B and C are identical ('Capital amount pricing model') as printed by the source; left exactly as observed - the question is still answerable (A is unambiguously correct).",
+   "Cross-check: naijaclass.com WAEC 2025 Financial Accounting expo key agrees with this set on Q41, Q42, Q43, Q45, Q46 and (after the Q50 fix) Q50, but disagrees on Q44 (expo: warrant), Q47 (expo: A), Q48 (expo: GH¢210,000 = current assets, not working capital) and Q49 (expo: GH¢370,000, unsupported by the company-data table); the 9JP keys were kept on the stem/figure evidence. The expo list gives answers only, no stems, so its Q1-Q40 answers could not be matched to stems and were not used.",
+   "qandahelp has no Principles of Accounts / Financial Accounting 2025 paper (only Book Keeping 2025); examoga has no 2025 Accounts questions (year=2025 returns 0); DanTops has no 2025 Principles of Accounts paper indexed; no Myschool cross-check copy exists for this paper - no second full source exists, so Q1-Q40 were verified against subject knowledge only."
+  ],
+  "diagramsSaved": [
+   "waec-2025-acc-obj-48.png",
+   "waec-2025-acc-obj-49.png",
+   "waec-2025-acc-obj-50.png"
+  ],
+  "diagramsNotDownloaded": [],
+  "excludedNonObjective": "Theory questions not collected — objective paper only; no theory questions appeared in the fetched page.",
+  "duplicates": [],
+  "solutionsRewritten": [
+   "waec-acc-2025-002",
+   "waec-acc-2025-026",
+   "waec-acc-2025-050"
+  ]
+ }
+}

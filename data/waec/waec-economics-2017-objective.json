@@ -1,0 +1,811 @@
+{
+ "paper": "WAEC Economics 2017 Objective",
+ "subject": "Economics",
+ "subjectSlug": "economics",
+ "year": 2017,
+ "type": "objective",
+ "diet": "single-paper-per-year (one paper per year; May/June and GCE not split)",
+ "source": "https://www.9japastquestions.com/questions/waec/economics/2017-objective — collected free with no account, verified and fixed 2026-12-11; cross-checked question by question against the WikiQuestions 2017 Economics WAEC SSCE (School Candidates) May/June paper text, https://www.examoga.com/waec/economics?year=2017, https://dantopsacademy.com.ng/questions/waec/economics/2017, https://www.deeepsolve.com/wassce/economics/2017, EduPadi (2017 WAEC Economics, pages 2 and 4), Skolra (Q19 wording only), Gauthmath (Q36), Jobzilla (Q24 key) and the Myschool cross-check copy (papers/myschool-crosscheck/waec-eco-2017-objective.json, Myschool Q1277–Q1324)",
+ "collected": "2026-12-11",
+ "collectedBy": "9japastquestions.com (no account, free), cross-checked against WikiQuestions, examoga.com, DanTops Academy, DeeepSolve, EduPadi, Skolra, Gauthmath, Jobzilla and Myschool",
+ "totalQuestions": 50,
+ "collectedSoFar": 50,
+ "optionsObserved": 4,
+ "purpose": "bank",
+ "note": "Adopted into the WAEC bank 2026-12-11 after question-by-question verification against WikiQuestions (May/June paper text), examoga.com, DanTops Academy, DeeepSolve, EduPadi, Skolra, Gauthmath, Jobzilla and the Myschool cross-check copy. Full 50/50 objective questions -- the Myschool/examoga/DanTops/Skolra/DeeepSolve variant holds only 47 (Q28 weight-losing industry, Q34 Y=C+I+G+(X-M) formula and Q37 mortgage bank are missing from it; restored from 9japastquestions + WikiQuestions at the same positions, no renumbering) and lists the middlemen-threat stem twice (Myschool Q1305 duplicates Q1304; DanTops Q28/Q29). The Myschool lineage also carries a different question at the Q36 slot ('one of the major functions of money is?' -- medium of exchange); the May/June paper's question there is 'One characteristic of money is that it should be?' (WikiQuestions/9JP/EduPadi), so the functions version is not adopted. 9japastquestions shows FOUR options (A–D) while real WAEC papers have five; this paper is a 4-option version. Question order follows 9japastquestions/WikiQuestions (= May/June order); the Myschool lineage scrambles Q28/Q29 (middlemen at Q28 there) and Q30 (industrial area at Q29 there). Fixes (8 marked-answer decisions: 7 corrected and 1 kept against a dissenting source; Q36 flagged; text cleanups Q2, Q4, Q6, Q8, Q11, Q13, Q17, Q19, Q20, Q22, Q27, Q30, Q35, Q39, Q43, Q45, Q46, Q47, Q48, Q50; 3 questions recovered): Q10 B->A (rightward shift = technology; shared key B price is wrong), Q12 D->C (PES except = consumers' income; shared key D nature of product is wrong), Q17 stem/options restored (9JP garbles the stem and adds 'all of the above'), Q18 D->C (specialization = save time and produce more; shared key D experts in all areas is wrong), Q19 option D corrected to 'Total cost' (Myschool reads 'total revenue' -- no correct option on that set), Q20 option order follows WikiQuestions/Myschool (key B total revenue), Q21 B->D (monopolist determines either price or output; shared key B both is wrong), Q24 kept A (labour force; DeeepSolve keys B supply of labour), Q25 A->B (civil engineer = disguised unemployment; shared key A structural is wrong), Q28/Q34/Q37 recovered from 9JP + WikiQuestions, Q32 D->B (value-added = avoid multiple counting; shared key D is wrong), Q36 D->B (characteristic of money = stable in value; 9JP keys D -- FLAGGED, see question flag). No diagrams/tables in this paper: no figures downloaded. Set identity: May/June 2017 paper (9JP + WikiQuestions agree on all 50 stems in the same order). No second set found: examoga lists 48 (47 objective in Myschool order + 1 theory item), DanTops lists 56 (48 objective incl. the duplicated middlemen stem + 8 theory), Skolra and DeeepSolve hold the same 47; nothing shares almost no stems with the adopted set. qandahelp has no 2017 Economics paper (no qandahelp result in two searches; its year index jumps from 2020 to 2016 as for 2019), so it could not be used for this year.",
+ "questions": [
+  {
+   "id": "waec-eco-2017-001",
+   "number": 1,
+   "myschoolQ": 1277,
+   "stem": "Economics is regarded as a science because",
+   "options": {
+    "A": "its issues can be easily verified by reference to facts",
+    "B": "it adopts scientific methods in making its analysis",
+    "C": "its issues are relevant for national development",
+    "D": "its subject matter studies human behaviour"
+   },
+   "correct": "B",
+   "solution": "A subject is regarded as a science when it adopts systematic, scientific methods of inquiry -- observation, hypothesis, testing against facts and generalisation -- in its analysis, which economics does."
+  },
+  {
+   "id": "waec-eco-2017-002",
+   "number": 2,
+   "myschoolQ": 1278,
+   "stem": "The opportunity cost of a worker going to the university is",
+   "options": {
+    "A": "tuition, fees and books",
+    "B": "boarding and lodging",
+    "C": "the wages given up to attend the university",
+    "D": "transportation and entertainment"
+   },
+   "correct": "C",
+   "solution": "Opportunity cost is the best alternative forgone. A worker who goes to university gives up the wages he would have earned by working, so the forgone wages are the opportunity cost (tuition and living costs are money costs, not the opportunity cost).",
+   "note": "FIXED 2026-12-11: option C wording 'the wages given up to attend the university' (Myschool/WikiQuestions) -- 9japastquestions shortens it to 'attend university'. Key (C) unchanged."
+  },
+  {
+   "id": "waec-eco-2017-003",
+   "number": 3,
+   "myschoolQ": 1279,
+   "stem": "Which of the following items is not an example of circulating capital?",
+   "options": {
+    "A": "Raw material",
+    "B": "Money",
+    "C": "Fuel",
+    "D": "Machinery"
+   },
+   "correct": "D",
+   "solution": "Circulating (working) capital is used up in a single production cycle -- raw materials, fuel and money. Machinery is fixed capital: it lasts many production cycles and is not used up within one accounting year."
+  },
+  {
+   "id": "waec-eco-2017-004",
+   "number": 4,
+   "myschoolQ": 1280,
+   "stem": "In a market economy, the problem of what goods to produce is solved primarily by",
+   "options": {
+    "A": "directives of the government",
+    "B": "the pattern of consumers' spending",
+    "C": "producers of consumer goods",
+    "D": "people producing what they want"
+   },
+   "correct": "B",
+   "solution": "In a market (capitalist) economy there is no central planning; what gets produced is decided by consumer demand, shown by the pattern of consumers' spending -- firms produce what consumers are willing to buy, to maximise profit.",
+   "note": "FIXED 2026-12-11: option B wording 'the pattern of consumers' spending' (9japastquestions/WikiQuestions) -- Myschool drops the apostrophe ('consumers spending'). Key (B) unchanged."
+  },
+  {
+   "id": "waec-eco-2017-005",
+   "number": 5,
+   "myschoolQ": 1281,
+   "stem": "If the weights of five puppies in kilograms are 3.5, 3.0, 4.2, 5.0 and 4.3, then the mean weight of the puppies is",
+   "options": {
+    "A": "3.5 kg",
+    "B": "4.0 kg",
+    "C": "4.2 kg",
+    "D": "5.0 kg"
+   },
+   "correct": "B",
+   "solution": "Mean = (3.5 + 3.0 + 4.2 + 5.0 + 4.3) / 5 = 20.0 / 5 = 4.0 kg."
+  },
+  {
+   "id": "waec-eco-2017-006",
+   "number": 6,
+   "myschoolQ": 1282,
+   "stem": "If the coefficient of cross elasticity of demand for goods Y and Z is positive, the two goods are",
+   "options": {
+    "A": "complements",
+    "B": "substitutes",
+    "C": "luxuries",
+    "D": "inferior"
+   },
+   "correct": "B",
+   "solution": "Cross elasticity of demand = % change in quantity demanded of Y / % change in price of Z. A positive coefficient means that when the price of Z rises, the quantity demanded of Y also rises -- consumers switch from Z to Y -- so Y and Z are substitutes.",
+   "note": "FIXED 2026-12-11: option C 'luxuries' (9japastquestions/WikiQuestions) -- Myschool reads 'luxurious'. Key (B) unchanged."
+  },
+  {
+   "id": "waec-eco-2017-007",
+   "number": 7,
+   "myschoolQ": 1283,
+   "stem": "The difference between demand and wants is in the",
+   "options": {
+    "A": "desire for the commodity",
+    "B": "significance of the commodity",
+    "C": "ability to pay for the commodity",
+    "D": "economic value of the commodity"
+   },
+   "correct": "C",
+   "solution": "A want is a mere desire for a good. Demand is a want backed by the ability (and willingness) to pay for it -- effective demand. The ability to pay is what turns a want into demand."
+  },
+  {
+   "id": "waec-eco-2017-008",
+   "number": 8,
+   "myschoolQ": 1284,
+   "stem": "A demand curve parallel to the Y-axis indicates",
+   "options": {
+    "A": "fairly elastic demand",
+    "B": "perfectly elastic demand",
+    "C": "perfectly inelastic demand",
+    "D": "fairly inelastic demand"
+   },
+   "correct": "C",
+   "solution": "The Y-axis is the price axis. A demand curve parallel to it is vertical: quantity demanded does not change at all however price changes, so price elasticity of demand is zero -- perfectly inelastic demand.",
+   "note": "FIXED 2026-12-11: option C 'perfectly inelastic demand' (9japastquestions/WikiQuestions) -- Myschool shortens it to 'perfectly inelastic'. Key (C) unchanged."
+  },
+  {
+   "id": "waec-eco-2017-009",
+   "number": 9,
+   "myschoolQ": 1285,
+   "stem": "Which of the following is an example of derived demand?",
+   "options": {
+    "A": "Textbook",
+    "B": "Labour",
+    "C": "Staple food",
+    "D": "Mobile phone"
+   },
+   "correct": "B",
+   "solution": "Derived demand is demand for something wanted not for itself but because of what it helps to produce. Labour is demanded by employers because of the goods and services labour produces; textbooks, staple food and mobile phones are wanted directly for consumption."
+  },
+  {
+   "id": "waec-eco-2017-010",
+   "number": 10,
+   "myschoolQ": 1286,
+   "stem": "A rightward shift in the supply curve of a commodity is brought about by an increase in",
+   "options": {
+    "A": "the level of technology",
+    "B": "the price of the commodity",
+    "C": "cost of production",
+    "D": "taxation"
+   },
+   "correct": "A",
+   "solution": "A rightward shift is an increase in supply. Only a change in a determinant of supply shifts the curve: better technology lowers production cost and lets producers supply more at every price. A change in the commodity's own price causes only a movement along the curve, while higher costs or taxes shift supply left.",
+   "note": "FIXED 2026-12-11: marked answer corrected B->A -- the Myschool/examoga/DanTops shared key B ('the price of the commodity') is wrong: price causes a movement along the supply curve, not a shift. 9japastquestions and DeeepSolve both key A with the shift-vs-movement reasoning. Solution rewritten."
+  },
+  {
+   "id": "waec-eco-2017-011",
+   "number": 11,
+   "myschoolQ": 1287,
+   "stem": "Effective supply is the total amount of a commodity",
+   "options": {
+    "A": "from a single producer",
+    "B": "in the warehouses of producers",
+    "C": "offered for sale at a market price",
+    "D": "produced for the market"
+   },
+   "correct": "C",
+   "solution": "Effective supply is the quantity of a commodity that producers actually offer for sale at a given market price (not merely what is produced or stored).",
+   "note": "FIXED 2026-12-11: option C corrected from Myschool's 'offered for sale at a market place' to 'offered for sale at a market price' (9japastquestions/WikiQuestions) -- 'market price' is the textbook phrase. Key (C) unchanged."
+  },
+  {
+   "id": "waec-eco-2017-012",
+   "number": 12,
+   "myschoolQ": 1288,
+   "stem": "Price elasticity of supply can be influenced by the following factors except",
+   "options": {
+    "A": "time period",
+    "B": "cost of production",
+    "C": "size of consumers' income",
+    "D": "nature of the product"
+   },
+   "correct": "C",
+   "solution": "Price elasticity of supply depends on producers' ability to adjust output: the time period, the cost of production, the nature of the product (perishable goods are harder to adjust) and storage/spare capacity. Consumers' income is a determinant of demand, not of supply, so it cannot influence elasticity of supply.",
+   "note": "FIXED 2026-12-11: marked answer corrected D->C -- the Myschool/examoga/DanTops shared key D ('nature of the product') is wrong: perishability/nature of the product does affect how easily supply responds to price. 9japastquestions and DeeepSolve both key C with the demand-vs-supply reasoning. Solution rewritten."
+  },
+  {
+   "id": "waec-eco-2017-013",
+   "number": 13,
+   "myschoolQ": 1289,
+   "stem": "Increase in the supply of a product can be caused by",
+   "options": {
+    "A": "change in tastes and fashion of consumers",
+    "B": "increase in the incomes of consumers",
+    "C": "a fall in the cost of production",
+    "D": "increase in the price of a product"
+   },
+   "correct": "C",
+   "solution": "Supply increases when a determinant of supply improves: a fall in the cost of production raises profitability, so producers supply more at every price. Changes in tastes or incomes shift demand, not supply, and a rise in the product's own price causes only an increase in quantity supplied (movement along the curve).",
+   "note": "FIXED 2026-12-11: option A corrected from Myschool's garbled 'change and taste and fashion of consumers' to 'change in tastes and fashion of consumers' (9japastquestions/WikiQuestions). Key (C) unchanged."
+  },
+  {
+   "id": "waec-eco-2017-014",
+   "number": 14,
+   "myschoolQ": 1290,
+   "stem": "A rational consumer will purchase a commodity whose price is",
+   "options": {
+    "A": "greater than his marginal utility",
+    "B": "less than his marginal utility",
+    "C": "equal to his marginal utility",
+    "D": "equal to his total utility"
+   },
+   "correct": "C",
+   "solution": "A rational consumer is in equilibrium when marginal utility equals price (MUx = Px): he buys more while MUx > Px and less while MUx < Px, stopping where they are equal."
+  },
+  {
+   "id": "waec-eco-2017-015",
+   "number": 15,
+   "myschoolQ": 1291,
+   "stem": "Parallel markets are usually the result of",
+   "options": {
+    "A": "excess supply",
+    "B": "the activities of rich individuals",
+    "C": "price legislation",
+    "D": "inadequate information"
+   },
+   "correct": "C",
+   "solution": "Parallel (black) markets arise when government legislates prices (e.g. a maximum price below equilibrium): the official price creates a shortage, so producers and consumers trade outside the official market at higher prices."
+  },
+  {
+   "id": "waec-eco-2017-016",
+   "number": 16,
+   "myschoolQ": 1292,
+   "stem": "Another term for equilibrium price is",
+   "options": {
+    "A": "price floor",
+    "B": "demand price",
+    "C": "market clearing price",
+    "D": "satisfactory price"
+   },
+   "correct": "C",
+   "solution": "At the equilibrium price, quantity demanded equals quantity supplied, so the market is cleared -- nothing is left unsold and no buyer goes without. Hence equilibrium price is also called the market clearing price."
+  },
+  {
+   "id": "waec-eco-2017-017",
+   "number": 17,
+   "myschoolQ": 1293,
+   "stem": "When a firm is enjoying internal economies of scale, its",
+   "options": {
+    "A": "total cost of production is increasing as output increases",
+    "B": "average fixed cost is rising continuously",
+    "C": "average cost of production decreases as output increases",
+    "D": "average revenue and marginal revenue are decreasing"
+   },
+   "correct": "C",
+   "solution": "Internal economies of scale are the cost advantages a firm gains from its own expansion (bulk buying, specialisation, better machinery). Their result is that average cost of production falls as output rises -- the long-run average cost curve slopes downward over that range.",
+   "note": "FIXED 2026-12-11: stem and option set restored from WikiQuestions/Myschool ('When a firm is enjoying internal economies of scale, its?' with options A total cost increasing / B average fixed cost rising / C average cost decreases / D average revenue and marginal revenue decreasing) -- 9japastquestions garbles the stem ('its total cost of production is increasing as output increases because') and replaces option D with 'all of the above'. Key (C) unchanged; the correct option is the same in both versions."
+  },
+  {
+   "id": "waec-eco-2017-018",
+   "number": 18,
+   "myschoolQ": 1294,
+   "stem": "The specialisation of labour enhances production because people",
+   "options": {
+    "A": "can concentrate on all goods they can produce better",
+    "B": "can efficiently produce their own needs",
+    "C": "can save time and produce more",
+    "D": "become experts in all areas of production"
+   },
+   "correct": "C",
+   "solution": "Specialisation (division of labour) means each worker concentrates on one task instead of doing everything. No time is lost switching between jobs, and skill grows through repetition, so more is produced in the same time. Specialists become experts in one area, not all areas.",
+   "note": "FIXED 2026-12-11: marked answer corrected D->C -- the Myschool/examoga/DanTops shared key D ('become experts in all areas of production') is wrong: specialisation makes a worker expert in one task, not all of them. 9japastquestions and DeeepSolve both key C with the time-saving reasoning. Option A wording follows WikiQuestions ('can concentrate on all goods they can produce better'). Solution rewritten."
+  },
+  {
+   "id": "waec-eco-2017-019",
+   "number": 19,
+   "myschoolQ": 1295,
+   "stem": "Which of the following can be added to a firm's profit to obtain total revenue?",
+   "options": {
+    "A": "Total variable cost",
+    "B": "Total fixed cost",
+    "C": "Marginal cost",
+    "D": "Total cost"
+   },
+   "correct": "D",
+   "solution": "Profit = Total Revenue - Total Cost, so Total Revenue = Profit + Total Cost. Adding total cost (fixed plus variable) to profit gives total revenue.",
+   "note": "FIXED 2026-12-11: option D corrected from Myschool's 'total revenue' to 'Total cost' (9japastquestions/WikiQuestions/Skolra) -- on the Myschool option set there is no correct option at all, which is why DeeepSolve (which carries that garbled set) keys C (marginal cost), an artifact of the garbled set, not a real answer. Key (D). Solution rewritten."
+  },
+  {
+   "id": "waec-eco-2017-020",
+   "number": 20,
+   "myschoolQ": 1296,
+   "stem": "The amount of money that a firm receives from the sale of its output is called",
+   "options": {
+    "A": "total profit",
+    "B": "total revenue",
+    "C": "total cost",
+    "D": "average revenue"
+   },
+   "correct": "B",
+   "solution": "Total revenue (TR = price x quantity sold) is the whole amount a firm receives from selling its output. Total cost is what it spends, total profit is what remains after cost, and average revenue is revenue per unit sold.",
+   "note": "FIXED 2026-12-11: option order follows WikiQuestions/Myschool/DeeepSolve (A total profit, B total revenue, C total cost, D average revenue), key B -- 9japastquestions reorders the options (B total cost, C total revenue) and keys C on that order. Same content, same correct option text."
+  },
+  {
+   "id": "waec-eco-2017-021",
+   "number": 21,
+   "myschoolQ": 1297,
+   "stem": "Which of the following is true of the monopolist?",
+   "options": {
+    "A": "His average revenue curve is horizontal",
+    "B": "He determines both price and output",
+    "C": "His demand and marginal revenue curves are the same",
+    "D": "He determines either price or output"
+   },
+   "correct": "D",
+   "solution": "A monopolist faces the market demand curve, which slopes downward. He can fix the price and let the market decide the quantity, or fix the quantity and let the market decide the price -- but he cannot determine both price and output at once. His average revenue (demand) curve slopes downward, not horizontal, and his marginal revenue curve lies below it.",
+   "note": "FIXED 2026-12-11: marked answer corrected B->D -- the Myschool/examoga/DanTops shared key B ('He determines both price and output') is wrong: a monopolist determines either price or output, not both. 9japastquestions and DeeepSolve both key D. Solution rewritten."
+  },
+  {
+   "id": "waec-eco-2017-022",
+   "number": 22,
+   "myschoolQ": 1298,
+   "stem": "Equity shares form the bulk of the capital of a",
+   "options": {
+    "A": "private company",
+    "B": "public company",
+    "C": "statutory company",
+    "D": "limited partnership"
+   },
+   "correct": "B",
+   "solution": "Equity (ordinary) shares are sold to the general public, so the public limited company -- which can invite the public to buy its shares through the stock exchange -- raises the bulk of its capital that way. A private company cannot offer shares to the public.",
+   "note": "FIXED 2026-12-11: option A 'private company' (9japastquestions/WikiQuestions) -- Myschool reads 'private firm'. Key (B) unchanged."
+  },
+  {
+   "id": "waec-eco-2017-023",
+   "number": 23,
+   "myschoolQ": 1299,
+   "stem": "If a state-owned firm is sold through the stock market, the organisation becomes a",
+   "options": {
+    "A": "partnership",
+    "B": "private company",
+    "C": "public limited company",
+    "D": "public corporation"
+   },
+   "correct": "C",
+   "solution": "Selling a state-owned enterprise through the stock market (privatisation by public offer) turns it into a public limited company, whose shares are held by members of the public."
+  },
+  {
+   "id": "waec-eco-2017-024",
+   "number": 24,
+   "myschoolQ": 1300,
+   "stem": "The total number of people of working age who are willing and prepared to work at a given wage rate is the",
+   "options": {
+    "A": "labour force",
+    "B": "supply of labour",
+    "C": "demand for labour",
+    "D": "occupational demand for labour"
+   },
+   "correct": "A",
+   "solution": "The labour force (working population) is the total number of people of working age who are able and willing to work -- the employed plus the unemployed. It is the aggregate from which the supply of labour is drawn.",
+   "note": "Marked answer kept at A (9japastquestions/Myschool/Jobzilla) against DeeepSolve's B ('supply of labour', argued from the 'at a given wage rate' wording). The stem's 'total number of people of working age' is the labour-force definition; supply of labour is the number willing to work at a specific wage in a specific occupation or period, not the whole working-age population. Split recorded; A has three recorded-key sources behind it."
+  },
+  {
+   "id": "waec-eco-2017-025",
+   "number": 25,
+   "myschoolQ": 1301,
+   "stem": "A civil engineer who accepts to teach elementary science in a primary school because he cannot get a paid engineering job is an example of",
+   "options": {
+    "A": "structural unemployment",
+    "B": "disguised unemployment",
+    "C": "residual unemployment",
+    "D": "frictional unemployment"
+   },
+   "correct": "B",
+   "solution": "The engineer is employed, but in a job far below his skill level -- his talents are under-used. That is disguised unemployment (underemployment): hidden unemployment where a worker's skills are not fully utilised. Structural unemployment is joblessness caused by a mismatch between workers' skills and available jobs, not employment below one's qualification.",
+   "note": "FIXED 2026-12-11: marked answer corrected A->B -- the Myschool/examoga/DanTops shared key A ('structural unemployment') is wrong: the engineer has a job, so he is not structurally unemployed; he is underemployed. 9japastquestions and DeeepSolve both key B with the under-utilisation reasoning. Solution rewritten."
+  },
+  {
+   "id": "waec-eco-2017-026",
+   "number": 26,
+   "myschoolQ": 1302,
+   "stem": "Which of the following is an implication of a large population?",
+   "options": {
+    "A": "Decrease in crime rate",
+    "B": "Increase in food supply",
+    "C": "Decrease in standard of living",
+    "D": "Decrease in cost of living"
+   },
+   "correct": "C",
+   "solution": "A large population strains available resources -- food, housing, jobs, schools and health services -- so output per head falls and the standard of living decreases (other things equal)."
+  },
+  {
+   "id": "waec-eco-2017-027",
+   "number": 27,
+   "myschoolQ": 1303,
+   "stem": "The system of agriculture which involves the cultivation of crops and rearing of animals for family consumption only is termed",
+   "options": {
+    "A": "peasant farming",
+    "B": "plantation agriculture",
+    "C": "commercial farming",
+    "D": "subsistence farming"
+   },
+   "correct": "D",
+   "solution": "Subsistence farming produces food for the farmer's own family, with little or no surplus for sale -- as opposed to commercial farming, which produces for the market, and plantation agriculture, which is large-scale cash-crop production.",
+   "note": "FIXED 2026-12-11: option D 'subsistence farming' (9japastquestions/WikiQuestions) -- Myschool spells it 'subsistent farming'. Key (D) unchanged."
+  },
+  {
+   "id": "waec-eco-2017-028",
+   "number": 28,
+   "stem": "An industry whose product loses considerable weight after processing must be sited close to",
+   "options": {
+    "A": "the source of finance",
+    "B": "a ready market",
+    "C": "a power station",
+    "D": "the source of raw material"
+   },
+   "correct": "D",
+   "solution": "If the finished product weighs much less than the raw material (e.g. sugar cane to sugar, timber to planks), it is cheaper to process near the raw material and transport only the lighter finished product than to haul the bulky raw material to the market.",
+   "note": "RECOVERED: this question is missing from the whole Myschool/examoga/DanTops/Skolra/DeeepSolve 47-question lineage; restored from 9japastquestions + WikiQuestions (Q28 in the May/June paper order) at the same position, no renumbering. No myschoolQ."
+  },
+  {
+   "id": "waec-eco-2017-029",
+   "number": 29,
+   "myschoolQ": 1304,
+   "stem": "Which of the following is a threat to the existence of middlemen?",
+   "options": {
+    "A": "Consumers' cooperative societies",
+    "B": "Producers' cooperative societies",
+    "C": "Sales agents",
+    "D": "Large scale producers"
+   },
+   "correct": "A",
+   "solution": "Consumers' cooperative societies buy goods in bulk directly from producers or wholesalers and sell to their members, cutting out the wholesaler and retailer -- the middlemen -- altogether.",
+   "note": "Question order follows 9japastquestions/WikiQuestions (Q29 here); Myschool/DanTops list this stem at Q28 and then list it AGAIN (Myschool Q1305 duplicates Q1304; DanTops Q28/Q29) -- the duplicate was removed in the cross-check file and is not a second question."
+  },
+  {
+   "id": "waec-eco-2017-030",
+   "number": 30,
+   "myschoolQ": 1306,
+   "stem": "In an industrial area, the location of industries is particularly influenced by",
+   "options": {
+    "A": "extent of the division of labour",
+    "B": "external economies",
+    "C": "internal economies",
+    "D": "nearness to financial institution"
+   },
+   "correct": "B",
+   "solution": "Firms cluster in an industrial area to enjoy external economies of scale -- the advantages that accrue to a firm from locating near other related firms (shared skilled labour, suppliers, transport, services). Internal economies come from a firm's own size, not its location.",
+   "note": "FIXED 2026-12-11: option B 'external economies' (WikiQuestions/Myschool) -- 9japastquestions expands it to 'external economies of scale'. Key (B) unchanged. Question order follows 9japastquestions/WikiQuestions (Q30 here); Myschool/DanTops place this stem at Q29."
+  },
+  {
+   "id": "waec-eco-2017-031",
+   "number": 31,
+   "myschoolQ": 1307,
+   "stem": "Which of the following is a transfer income?",
+   "options": {
+    "A": "Dividends",
+    "B": "Rent",
+    "C": "Pensions",
+    "D": "Interest"
+   },
+   "correct": "C",
+   "solution": "A transfer income is received without a corresponding good or service being provided in return. Pensions are paid to retired workers for no current work, so they are transfer income; dividends, rent and interest are factor incomes earned from capital and land."
+  },
+  {
+   "id": "waec-eco-2017-032",
+   "number": 32,
+   "myschoolQ": 1308,
+   "stem": "The value-added method used in measuring national income is to",
+   "options": {
+    "A": "measure output at factor cost",
+    "B": "avoid multiple counting of output",
+    "C": "deduct depreciation of capital assets",
+    "D": "add net factor income from abroad"
+   },
+   "correct": "B",
+   "solution": "The value-added method counts, at each stage of production, only the value a firm adds to its inputs (value of output minus cost of intermediate goods). That avoids counting the same output several times over as it passes from firm to firm -- the double/multiple counting problem.",
+   "note": "FIXED 2026-12-11: marked answer corrected D->B -- the Myschool/examoga/DanTops shared key D ('add net factor income from abroad') is wrong: adding net factor income from abroad converts domestic product to national product, it is not the purpose of the value-added method. 9japastquestions and DeeepSolve both key B with the double-counting reasoning. Solution rewritten."
+  },
+  {
+   "id": "waec-eco-2017-033",
+   "number": 33,
+   "myschoolQ": 1309,
+   "stem": "Which of the following is most likely to be of benefit to a debtor?",
+   "options": {
+    "A": "Inflation",
+    "B": "Deflation",
+    "C": "Revaluation",
+    "D": "Monetization"
+   },
+   "correct": "A",
+   "solution": "During inflation money loses purchasing power, so a debtor repays the same nominal amount with money worth less in real terms than what he borrowed -- the real burden of the debt falls. Deflation does the opposite and benefits the creditor."
+  },
+  {
+   "id": "waec-eco-2017-034",
+   "number": 34,
+   "stem": "The formula Y = C + I + G + (X - M) will be appropriate for measuring national income using the",
+   "options": {
+    "A": "income approach",
+    "B": "expenditure approach",
+    "C": "output approach",
+    "D": "factor approach"
+   },
+   "correct": "B",
+   "solution": "Y = C + I + G + (X - M) adds up consumption (C), investment (I), government spending (G) and net exports (X - M) -- the spending of every agent in the economy. That is the expenditure approach to measuring national income.",
+   "note": "RECOVERED: this question is missing from the whole Myschool/examoga/DanTops/Skolra/DeeepSolve 47-question lineage; restored from 9japastquestions + WikiQuestions (Q34 in the May/June paper order, where WikiQuestions renders the formula as 'Y = C +1 + G + (X-M)' -- the '1' is a typo for I) at the same position, no renumbering. No myschoolQ."
+  },
+  {
+   "id": "waec-eco-2017-035",
+   "number": 35,
+   "myschoolQ": 1310,
+   "stem": "A measure of the value of money in an economy is the",
+   "options": {
+    "A": "size of workers' income",
+    "B": "general price level",
+    "C": "total level of savings",
+    "D": "total amount of loans granted by the banks"
+   },
+   "correct": "B",
+   "solution": "The value of money is its purchasing power, which is measured by the general price level: the higher the price level, the less one unit of money can buy, so the value of money moves inversely with the general price level.",
+   "note": "FIXED 2026-12-11: options A/B restored in full -- 'size of workers' income' and 'general price level' (9japastquestions/WikiQuestions); Myschool truncates them to 'size of workers' and 'general price'. Key (B) unchanged."
+  },
+  {
+   "id": "waec-eco-2017-036",
+   "number": 36,
+   "stem": "One characteristic of money is that it should be",
+   "options": {
+    "A": "a standard for deferred payment",
+    "B": "stable in value",
+    "C": "a store of value",
+    "D": "acceptable by the central bank"
+   },
+   "correct": "B",
+   "solution": "A quality of good money is stability of value: its purchasing power should not change sharply, so that it can be relied on for transactions and for holding wealth over time. Standard for deferred payment and store of value are functions of money, not characteristics; acceptability by the central bank is not a defining characteristic of money.",
+   "flag": "Recorded key (9japastquestions) says D ('acceptable by the central bank'); adopted B ('stable in value') on Gauthmath's solution of this exact question plus the textbook qualities of good money. If the official WAEC marking scheme ever surfaces, re-check Q36.",
+   "note": "FIXED 2026-12-11: marked answer corrected D->B -- 9japastquestions keys D ('acceptable by the central bank'), but that is not a defining characteristic of money; Gauthmath, solving this exact paper's Q36, keys B with the reasoning that stability is the defining characteristic and D is not, and the textbook qualities of good money list stability of value. The Myschool/examoga/DanTops/DeeepSolve lineage carries a DIFFERENT question at this slot ('one of the major functions of money is?' -- medium of exchange, Myschool Q1311); that version is a lineage artifact, not in the May/June paper text (WikiQuestions, 9japastquestions and EduPadi all carry the characteristic version), so it is not adopted. No myschoolQ."
+  },
+  {
+   "id": "waec-eco-2017-037",
+   "number": 37,
+   "stem": "A financial institution that specializes in giving loans using real assets as collateral security is a",
+   "options": {
+    "A": "development bank",
+    "B": "insurance company",
+    "C": "central bank",
+    "D": "mortgage bank"
+   },
+   "correct": "D",
+   "solution": "A mortgage bank lends for the purchase or development of property, taking the real asset (land or buildings) itself as collateral security for the loan.",
+   "note": "RECOVERED: this question is missing from the whole Myschool/examoga/DanTops/Skolra/DeeepSolve 47-question lineage; restored from 9japastquestions + WikiQuestions (Q37 in the May/June paper order) at the same position, no renumbering. No myschoolQ."
+  },
+  {
+   "id": "waec-eco-2017-038",
+   "number": 38,
+   "myschoolQ": 1312,
+   "stem": "The function that distinguishes commercial banks from the central bank is that the former",
+   "options": {
+    "A": "is a lender of last resort",
+    "B": "accepts deposits from the public",
+    "C": "services the public debt",
+    "D": "regulates foreign exchange"
+   },
+   "correct": "B",
+   "solution": "Commercial banks deal directly with the general public, accepting deposits from them; the central bank does not. Lender of last resort, servicing the public debt and regulating foreign exchange are central-bank functions."
+  },
+  {
+   "id": "waec-eco-2017-039",
+   "number": 39,
+   "myschoolQ": 1313,
+   "stem": "Direct taxes include",
+   "options": {
+    "A": "excise duty",
+    "B": "ad valorem tax",
+    "C": "specific tax",
+    "D": "capital gains tax"
+   },
+   "correct": "D",
+   "solution": "Direct taxes are levied directly on the income or wealth of a person or firm. Capital gains tax is charged on the profit from selling an asset, so it is a direct tax; excise duty, ad valorem tax and specific tax are indirect taxes levied on goods.",
+   "note": "FIXED 2026-12-11: option D 'capital gains tax' (9japastquestions/WikiQuestions) -- Myschool reads 'capital gain tax'. Key (D) unchanged."
+  },
+  {
+   "id": "waec-eco-2017-040",
+   "number": 40,
+   "myschoolQ": 1314,
+   "stem": "The control of aggregate demand through changes in government spending and tax rates is referred to as",
+   "options": {
+    "A": "monetary policy",
+    "B": "government policy",
+    "C": "income policy",
+    "D": "fiscal policy"
+   },
+   "correct": "D",
+   "solution": "Fiscal policy is the use of government spending and taxation to influence aggregate demand and the level of economic activity. Monetary policy uses interest rates and the money supply; income policy controls wages and prices directly."
+  },
+  {
+   "id": "waec-eco-2017-041",
+   "number": 41,
+   "myschoolQ": 1315,
+   "stem": "Which of the following is not a feature of economic underdevelopment?",
+   "options": {
+    "A": "Monocultural economy",
+    "B": "High productivity",
+    "C": "Low life expectancy",
+    "D": "Income inequality"
+   },
+   "correct": "B",
+   "solution": "Underdeveloped economies are marked by low productivity (alongside monocultural production, low life expectancy and income inequality). High productivity is a feature of developed, not underdeveloped, economies."
+  },
+  {
+   "id": "waec-eco-2017-042",
+   "number": 42,
+   "myschoolQ": 1316,
+   "stem": "One way of speeding up the economic development of a country is by encouraging",
+   "options": {
+    "A": "the consumption of consumer goods",
+    "B": "early marriages",
+    "C": "the importation of more consumer goods",
+    "D": "savings and investment"
+   },
+   "correct": "D",
+   "solution": "Savings provide the funds for investment, which builds capital (factories, roads, machinery, farms), raises productivity and output, and so speeds up economic development. Consumption and importing consumer goods do not build productive capacity."
+  },
+  {
+   "id": "waec-eco-2017-043",
+   "number": 43,
+   "myschoolQ": 1317,
+   "stem": "Dumping in international trade occurs when a foreign firm sells",
+   "options": {
+    "A": "above its cost of production at home and abroad",
+    "B": "below its cost of production at home and abroad",
+    "C": "more goods to a country than the country has need of",
+    "D": "below its cost of production in a foreign market"
+   },
+   "correct": "D",
+   "solution": "Dumping is selling in a foreign market at a price below the cost of production (or below the home-market price), usually to drive out local competitors.",
+   "note": "FIXED 2026-12-11: stem restored to 'Dumping in international trade occurs...' (9japastquestions/WikiQuestions) -- Myschool drops 'trade'. Option B restored to 'below its cost of production at home and abroad' (Myschool) -- 9japastquestions/WikiQuestions truncate it to 'below its cost of production at home and production'. Key (D) unchanged."
+  },
+  {
+   "id": "waec-eco-2017-044",
+   "number": 44,
+   "myschoolQ": 1318,
+   "stem": "Infant industries can be described as",
+   "options": {
+    "A": "newly established industries",
+    "B": "industries enjoying tax holidays",
+    "C": "industries producing baby products",
+    "D": "newly commercialised industries"
+   },
+   "correct": "A",
+   "solution": "Infant industries are newly established industries that have not yet grown strong enough to compete with established foreign firms -- the usual justification for protecting them with tariffs until they mature."
+  },
+  {
+   "id": "waec-eco-2017-045",
+   "number": 45,
+   "myschoolQ": 1319,
+   "stem": "Modern international trade is based on the principle of",
+   "options": {
+    "A": "absolute cost advantage",
+    "B": "comparative cost advantage",
+    "C": "terms of trade",
+    "D": "balance of trade"
+   },
+   "correct": "B",
+   "solution": "Modern trade theory (Ricardo) holds that countries gain by specialising in goods for which they have the lowest opportunity cost -- comparative cost advantage -- even if another country is better at producing everything. Absolute advantage cannot explain trade in that case.",
+   "note": "FIXED 2026-12-11: option B 'comparative cost advantage' (9japastquestions/WikiQuestions) -- Myschool shortens it to 'comparative advantage'. Key (B) unchanged."
+  },
+  {
+   "id": "waec-eco-2017-046",
+   "number": 46,
+   "myschoolQ": 1320,
+   "stem": "Which of the following items is recorded in a country's current account section of the balance of payments?",
+   "options": {
+    "A": "Investment income",
+    "B": "Foreign direct investment",
+    "C": "Long-term capital flows",
+    "D": "Long-term loans"
+   },
+   "correct": "A",
+   "solution": "The current account records trade in goods and services, income flows (investment income, wages) and current transfers. Investment income -- profits, dividends and interest earned abroad -- belongs there; foreign direct investment, long-term capital flows and long-term loans are capital-account items.",
+   "note": "FIXED 2026-12-11: stem restored to 'Which of the following items is recorded in a country's current account section of the balance of payments?' (9japastquestions/WikiQuestions) -- Myschool garbles it as 'which of the following terms of trade is recorded...'. Key (A) unchanged."
+  },
+  {
+   "id": "waec-eco-2017-047",
+   "number": 47,
+   "myschoolQ": 1321,
+   "stem": "One problem facing the economic integration of countries in West Africa is the",
+   "options": {
+    "A": "presence of large and developed markets",
+    "B": "uneven development among West African countries",
+    "C": "existence of different central banks in the countries",
+    "D": "failure of labour to move freely in the region"
+   },
+   "correct": "B",
+   "solution": "West African countries are at very uneven levels of development, so the benefits of integration are shared unequally -- stronger economies fear being drained and weaker ones fear domination -- which obstructs integration. Different central banks are normal for sovereign states, and free movement of labour is a goal of ECOWAS, not the root problem.",
+   "note": "FIXED 2026-12-11: option D corrected to 'failure of labour to move freely in the region' (9japastquestions/WikiQuestions) -- Myschool garbles it as 'fairly of labour to move freely in the country'. Key (B) unchanged."
+  },
+  {
+   "id": "waec-eco-2017-048",
+   "number": 48,
+   "myschoolQ": 1322,
+   "stem": "One objective of the Organisation of Petroleum Exporting Countries (OPEC) is to",
+   "options": {
+    "A": "harmonise and stabilize oil prices",
+    "B": "ensure excess supply of oil to consuming countries",
+    "C": "subsidise oil prices in member countries",
+    "D": "assist member countries to exploit oil resources"
+   },
+   "correct": "A",
+   "solution": "OPEC is a cartel of oil producers whose main objective is to coordinate members' petroleum policies -- controlling output -- in order to harmonise and stabilise oil prices in the international market.",
+   "note": "FIXED 2026-12-11: stem corrected to 'Organisation of Petroleum Exporting Countries (OPEC)' (Myschool reads 'organisation of patroleum exporting countries') and option A to 'harmonise and stabilize oil prices' (Myschool reads 'oil prizes'). Key (A) unchanged."
+  },
+  {
+   "id": "waec-eco-2017-049",
+   "number": 49,
+   "myschoolQ": 1323,
+   "stem": "Which of the following resources is renewable?",
+   "options": {
+    "A": "Coal",
+    "B": "Iron ore",
+    "C": "Rice",
+    "D": "Limestone"
+   },
+   "correct": "C",
+   "solution": "Rice is renewable: it can be grown again each season through cultivation. Coal, iron ore and limestone are non-renewable -- they take millions of years to form and are exhausted once used."
+  },
+  {
+   "id": "waec-eco-2017-050",
+   "number": 50,
+   "myschoolQ": 1324,
+   "stem": "The negative effects of mining in West Africa does not include",
+   "options": {
+    "A": "reafforestation in rural communities",
+    "B": "land degradation",
+    "C": "destruction of farmlands",
+    "D": "pollution of water bodies"
+   },
+   "correct": "A",
+   "solution": "Mining causes land degradation, destruction of farmlands and pollution of water bodies. Reafforestation (replanting trees) is a positive, remedial activity, not a negative effect of mining.",
+   "note": "FIXED 2026-12-11: stem corrected to '...in West Africa...' (Myschool garbles it as 'in wast A frica'). Key (A) unchanged."
+  }
+ ],
+ "qualityFlags": {
+  "fixed": [
+   "waec-eco-2017-002",
+   "waec-eco-2017-004",
+   "waec-eco-2017-006",
+   "waec-eco-2017-008",
+   "waec-eco-2017-010",
+   "waec-eco-2017-011",
+   "waec-eco-2017-012",
+   "waec-eco-2017-013",
+   "waec-eco-2017-017",
+   "waec-eco-2017-018",
+   "waec-eco-2017-019",
+   "waec-eco-2017-020",
+   "waec-eco-2017-021",
+   "waec-eco-2017-022",
+   "waec-eco-2017-024",
+   "waec-eco-2017-025",
+   "waec-eco-2017-027",
+   "waec-eco-2017-028",
+   "waec-eco-2017-030",
+   "waec-eco-2017-032",
+   "waec-eco-2017-034",
+   "waec-eco-2017-035",
+   "waec-eco-2017-036",
+   "waec-eco-2017-037",
+   "waec-eco-2017-039",
+   "waec-eco-2017-043",
+   "waec-eco-2017-045",
+   "waec-eco-2017-046",
+   "waec-eco-2017-047",
+   "waec-eco-2017-048",
+   "waec-eco-2017-050"
+  ],
+  "flagged": [
+   "waec-eco-2017-036"
+  ],
+  "notes": [
+   "Adopted set is the May/June 2017 paper (9japastquestions + WikiQuestions agree on all 50 stems in the same order). The Myschool/examoga/DanTops/Skolra/DeeepSolve variant holds only 47 stems in Myschool order (Q28 weight-losing industry, Q34 Y=C+I+G+(X-M) formula, Q37 mortgage bank missing; restored from 9japastquestions + WikiQuestions at the same positions, no renumbering) and lists the middlemen-threat stem twice (Myschool Q1305 duplicates Q1304; DanTops Q28/Q29) -- recorded, not a second set; examoga's 48th item and DanTops' extra 8 are theory questions.",
+   "Myschool, examoga, DanTops, Skolra and DeeepSolve share one data lineage (same 47 stems, same order, same typos); their agreement counts as one vote. Their shared keys are wrong on Q10, Q12, Q18, Q21, Q25 and Q32; 9japastquestions is wrong on Q36. DeeepSolve's worked explanations agree with 9japastquestions on Q10, Q12, Q18, Q21, Q25 and Q32. DeeepSolve keys C (marginal cost) on Q19 only because it carries the garbled Myschool option set (option D reads 'total revenue' there, so no correct option exists on that set) -- the real option D is 'Total cost' (WikiQuestions/9japastquestions/Skolra).",
+   "Q24 (labour force) is a two-way split: 9japastquestions, Myschool and Jobzilla key A (labour force); DeeepSolve keys B (supply of labour) on the 'at a given wage rate' wording. A adopted -- the stem's 'total number of people of working age' is the labour-force definition; supply of labour is the number willing to work at a specific wage in a specific occupation or period.",
+   "Q36 (characteristic of money) is FLAGGED: 9japastquestions keys D ('acceptable by the central bank'); B ('stable in value') adopted on Gauthmath's solution of this exact paper's Q36 plus the textbook qualities of good money (stability of value is a defining quality; acceptability by the central bank is not). If the official WAEC marking scheme ever surfaces, re-check Q36.",
+   "The Myschool-lineage question 'one of the major functions of money is?' (medium of exchange, Myschool Q1311; DanTops Q35; DeeepSolve) is a lineage artifact, not in the May/June paper: WikiQuestions, 9japastquestions and EduPadi all carry 'One characteristic of money is that it should be?' at that slot. It is not adopted and is not counted among the 50.",
+   "qandahelp has no 2017 Economics paper (no qandahelp result in two searches; its year index jumps from 2020 to 2016 as for 2019); WikiQuestions (full paper text), DeeepSolve (47 with worked reasoning), EduPadi, Gauthmath (Q36) and Jobzilla (Q24) served as the additional independent sources for this year.",
+   "No diagrams or tables in this paper (Myschool cross-check records 0 diagrams for Economics 2017; the 9JP and WikiQuestions texts carry no figures) -- no figures downloaded.",
+   "1 question flagged (Q36); 49 of 50 questions usable."
+  ],
+  "diagramsSaved": [],
+  "diagramsNotDownloaded": [],
+  "excludedNonObjective": "Theory questions not collected — objective paper only. Myschool Q1381–Q1388 are theory (8 questions); DanTops Q49–Q56 are theory (8 questions: Section A deep-freezer price-elasticity data response and apples demand/supply data response, Section B land, subsistence farming, perfect/monopolistic competition, inflation, economic development, free trade area/common market); WikiQuestions Sections A/B list the same theory questions; 9japastquestions lists the theory paper separately (23 sub-questions).",
+  "duplicates": [
+   "Myschool Q1305 duplicates Q1304 (middlemen-threat stem listed twice; removed in the cross-check file); DanTops lists the same stem twice (Q28/Q29). Only one copy adopted (paper Q29)."
+  ],
+  "solutionsRewritten": [
+   "waec-eco-2017-010",
+   "waec-eco-2017-012",
+   "waec-eco-2017-018",
+   "waec-eco-2017-019",
+   "waec-eco-2017-021",
+   "waec-eco-2017-025",
+   "waec-eco-2017-032",
+   "waec-eco-2017-036"
+  ]
+ }
+}

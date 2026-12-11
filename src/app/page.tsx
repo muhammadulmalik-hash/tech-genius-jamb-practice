@@ -4,7 +4,6 @@ import JsonLd from "@/components/JsonLd";
 import MockPicker from "@/components/MockPicker";
 import FaqAccordion from "@/components/FaqAccordion";
 import { HOME_SEO, faqJsonLd, pageMetadata, softwareApplicationJsonLd } from "@/lib/seo";
-import { SUBJECTS } from "@/lib/jamb";
 import { getCurrentUser } from "@/lib/auth";
 
 export const metadata: Metadata = pageMetadata(HOME_SEO);
@@ -54,24 +53,18 @@ export default async function HomePage() {
         </div>
       </section>
 
-      {/* Practice by subject */}
+      {/* WAEC / GCE */}
       <section className="mt-8">
-        <p className="eyebrow">Practice by subject</p>
-        <h2 className="section-title mt-1">Or practise one subject at a time</h2>
-        <div className="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
-          {SUBJECTS.map((subject) => (
-            <Link
-              key={subject.slug}
-              href={`/practice?subject=${subject.slug}`}
-              className="card !p-5 transition-shadow hover:shadow-[var(--shadow-lift)]"
-            >
-              <p className="font-bold text-tg-blue-deep">{subject.name}</p>
-              <p className="mt-1 text-sm text-slate-600">
-                Practise with answers and explanations.
-              </p>
-              <p className="mt-2 text-sm font-bold text-tg-blue">Practise →</p>
-            </Link>
-          ))}
+        <p className="eyebrow">WAEC / GCE</p>
+        <h2 className="section-title mt-1">Past questions by subject and year</h2>
+        <p className="mt-2 max-w-2xl text-sm leading-relaxed text-slate-600">
+          Take a real WAEC paper as a practice test — pick a subject and a year, answer the
+          paper, and review every question with a worked solution.
+        </p>
+        <div className="mt-4">
+          <Link href="/waec" className="btn btn-primary">
+            WAEC / GCE past questions →
+          </Link>
         </div>
       </section>
 

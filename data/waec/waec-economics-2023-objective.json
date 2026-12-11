@@ -1,0 +1,763 @@
+{
+ "paper": "WAEC Economics 2023 Objective",
+ "subject": "Economics",
+ "subjectSlug": "economics",
+ "year": 2023,
+ "type": "objective",
+ "diet": "single-paper-per-year (one paper per year; May/June and GCE not split)",
+ "source": "https://www.9japastquestions.com/questions/waec/economics/2023-objective — collected free with no account, verified and fixed 2026-12-10; cross-checked question by question against https://qandahelp.com/waec-ssce-internal/economics/2023, https://www.examoga.com/waec/economics?year=2023, https://dantopsacademy.com.ng/questions/waec/economics/2023 and the Myschool cross-check copy (papers/myschool-crosscheck/waec-eco-2023-objective.json, Myschool Q1957–Q2014)",
+ "collected": "2026-12-10",
+ "collectedBy": "9japastquestions.com (no account, free), cross-checked against qandahelp.com, examoga.com, DanTops Academy and Myschool",
+ "totalQuestions": 50,
+ "collectedSoFar": 50,
+ "optionsObserved": 4,
+ "purpose": "bank",
+ "note": "Adopted into the WAEC bank 2026-12-10 after question-by-question verification against qandahelp.com, examoga.com, DanTops Academy and the Myschool cross-check copy. Full 50/50 objective questions — no shortfall. All four stem-carrying sources carry the SAME 50-question set (no second-set conflict, unlike Economics 2025); question order follows 9japastquestions/qandahelp, which agree with each other. 9japastquestions shows FOUR options (A–D) while real WAEC papers have five; this paper is a 4-option version. Fixes (5 marked answers settled by the economics + a second source, 3 text cleanups): Q2 D->A (warehousing is tertiary, not 'intermediate production'), Q7 'price inelastic'->'perfectly price inelastic', Q10 A/B->C (composite supply — see Q10 note; the official WAEC key itself was disputed on this item), Q18 A->B (total fixed cost curve is horizontal), Q23 C->B (perpetual existence rests on the company being a corporate entity); Q31 'tax exceptions'->'tax exemptions', Q34 '$50 ... $10 m'->'$50m ... $10m', Q38 option set restored (Myschool/examoga duplicate option label resolved from 9japastquestions). No questions flagged — every dispute was settled by the second source, the subject, or the diagrams. Diagrams: Q16 total product curve (MP negative at S, past the peak R) and Q41 tax curves (W rising with income = progressive) downloaded from 9japastquestions and localised; both answers verified by reading the figures.",
+ "questions": [
+  {
+   "id": "waec-eco-2023-001",
+   "number": 1,
+   "myschoolQ": 1974,
+   "stem": "The study of economics is mainly concerned with how to",
+   "options": {
+    "A": "rank individuals' wants given the abundant resources",
+    "B": "make choice when resources are inadequate",
+    "C": "satisfy every member of all societies",
+    "D": "produce all the goods needed by everyone"
+   },
+   "correct": "B",
+   "solution": "Economics is fundamentally about knowing how to rationalise scarce resources among unlimited wants — i.e. making choices when resources are inadequate."
+  },
+  {
+   "id": "waec-eco-2023-002",
+   "number": 2,
+   "myschoolQ": 1973,
+   "stem": "Warehousing is an economic activity that falls under",
+   "options": {
+    "A": "tertiary production",
+    "B": "intermediate production",
+    "C": "secondary production",
+    "D": "primary production"
+   },
+   "correct": "A",
+   "solution": "Warehousing deals with storage and distribution, which is a service — a tertiary production activity.",
+   "note": "FIXED 2026-12-10: marked answer corrected D->A (Myschool/examoga/DanTops key) — warehousing is a service (storage and distribution), i.e. tertiary production; 'intermediate production' is not a stage of production in the WAEC syllabus (primary, secondary, tertiary). 9japastquestions and poscholars agree on tertiary."
+  },
+  {
+   "id": "waec-eco-2023-003",
+   "number": 3,
+   "myschoolQ": 1971,
+   "stem": "Which of the following items is not classified as working capital?",
+   "options": {
+    "A": "Equipment",
+    "B": "Fuel",
+    "C": "Money to pay wages",
+    "D": "Semi-finished goods"
+   },
+   "correct": "A",
+   "solution": "Equipment is a fixed/capital asset, not working capital; fuel, wages and semi-finished goods are consumed in the production cycle as working capital."
+  },
+  {
+   "id": "waec-eco-2023-004",
+   "number": 4,
+   "myschoolQ": 1969,
+   "stem": "An economic system is mainly concerned with",
+   "options": {
+    "A": "handling situations of abundant resources",
+    "B": "studying the relationship between ends and means",
+    "C": "the establishment of economic laws",
+    "D": "the allocation of scarce resources between alternative ends"
+   },
+   "correct": "D",
+   "solution": "An economic system deals with how resources of the economy are allocated in satisfying the various competing/alternative wants of the economy."
+  },
+  {
+   "id": "waec-eco-2023-005",
+   "number": 5,
+   "myschoolQ": 2001,
+   "stem": "The marks obtained by 9 students in a class test are recorded below: 9, 8, 7, 5, 7, 6, 8, 9 and 7. What is the median mark?",
+   "options": {
+    "A": "7",
+    "B": "7.5",
+    "C": "8",
+    "D": "8.5"
+   },
+   "correct": "A",
+   "solution": "Arranging in order: 5, 6, 7, 7, 7, 8, 8, 9, 9 — the middle (5th) value is 7."
+  },
+  {
+   "id": "waec-eco-2023-006",
+   "number": 6,
+   "myschoolQ": 1958,
+   "stem": "The demand for a factor input as a result of the demand for its output is known as",
+   "options": {
+    "A": "complementary demand",
+    "B": "competitive demand",
+    "C": "derived demand",
+    "D": "market demand"
+   },
+   "correct": "C",
+   "solution": "Derived demand is the demand for a factor of production because of the demand for the output it helps produce, e.g. demand for labour when building a house."
+  },
+  {
+   "id": "waec-eco-2023-007",
+   "number": 7,
+   "myschoolQ": 1972,
+   "stem": "If the demand for a commodity remains constant as price increases, the commodity is said to be",
+   "options": {
+    "A": "price elastic",
+    "B": "unit price elastic",
+    "C": "price inelastic",
+    "D": "perfectly price inelastic"
+   },
+   "correct": "D",
+   "solution": "When changes in price do not affect the quantity demanded of a commodity at all, demand is perfectly price inelastic (elasticity of demand = 0).",
+   "note": "FIXED 2026-12-10: marked answer corrected from 'price inelastic' (Myschool/examoga/DanTops key) to 'perfectly price inelastic' — demand that does not change at all as price changes has elasticity 0; DanTops' own explanation says 'perfectly price inelastic' while marking 'price inelastic'. 9japastquestions agrees on perfectly price inelastic."
+  },
+  {
+   "id": "waec-eco-2023-008",
+   "number": 8,
+   "myschoolQ": 2000,
+   "stem": "When more of the tax on a product is borne by the buyer than the seller, the commodity involved has",
+   "options": {
+    "A": "elastic demand",
+    "B": "fairly inelastic demand",
+    "C": "perfectly elastic demand",
+    "D": "perfectly inelastic demand"
+   },
+   "correct": "B",
+   "solution": "When the seller transfers a large tax burden to the buyer, the goods the seller sells can be said to be fairly inelastic in demand."
+  },
+  {
+   "id": "waec-eco-2023-009",
+   "number": 9,
+   "myschoolQ": 1984,
+   "stem": "A fall in the price of a normal commodity which has elastic demand will result in",
+   "options": {
+    "A": "a fall in quantity demanded",
+    "B": "an increase in revenue",
+    "C": "a fall in demand",
+    "D": "a decrease in revenue"
+   },
+   "correct": "B",
+   "solution": "For a price-elastic good, a fall in price leads to a proportionally larger increase in quantity demanded, thereby increasing total revenue."
+  },
+  {
+   "id": "waec-eco-2023-010",
+   "number": 10,
+   "myschoolQ": 1961,
+   "stem": "The supply of light could be met using a candle, lantern and gas lamp. This is an example of a",
+   "options": {
+    "A": "complementary supply",
+    "B": "joint supply",
+    "C": "composite supply",
+    "D": "abnormal supply"
+   },
+   "correct": "C",
+   "solution": "Candle, lantern and gas lamp are alternative sources that all meet the same want (light) — this is composite supply: a want met from two or more different sources. It is not joint supply (the goods are not produced together from one process) and not complementary supply (they are used as alternatives, not together).",
+   "note": "FIXED 2026-12-10: marked answer corrected to C 'composite supply'. Myschool/examoga/DanTops mark A 'complementary supply' and 9japastquestions (May/June page) marks B 'joint supply'; both are wrong on the economics, and DanTops' own explanation contradicts its key (it argues 'joint supply' while marking 'complementary'). Composite supply is the textbook definition that fits (alternative sources meeting one want), and 9japastquestions' own GCE Economics 2023 page marks C composite supply for this same item, noting the official WAEC key itself marked the item as having no correct answer among the options given; a worked analysis (DeeepSolve) also concludes D/C composite supply. The WAEC past-question PDF reproduced on poscholars likewise records this item's answer as 'technical' (disputed key)."
+  },
+  {
+   "id": "waec-eco-2023-011",
+   "number": 11,
+   "myschoolQ": 1998,
+   "stem": "Petrol and kerosene are jointly obtained from crude oil. If the supply of petrol increases, the",
+   "options": {
+    "A": "supply of kerosene will fall",
+    "B": "cost of crude oil production has increased",
+    "C": "supply of kerosene will rise",
+    "D": "supply of kerosene will remain unchanged"
+   },
+   "correct": "C",
+   "solution": "Since both petrol and kerosene come from a single raw material (crude oil), an increase in output of one will definitely lead to an increase in the output of the other (joint supply)."
+  },
+  {
+   "id": "waec-eco-2023-012",
+   "number": 12,
+   "myschoolQ": 1959,
+   "stem": "If the government stops subsidy on cocoa production, the supply curve of cocoa will",
+   "options": {
+    "A": "shift to the right",
+    "B": "become vertical",
+    "C": "shift to the left",
+    "D": "remain unchanged"
+   },
+   "correct": "C",
+   "solution": "Removing a subsidy raises the cost of production, causing the price of the goods to rise; this is shown as a leftward shift in the supply curve, ceteris paribus."
+  },
+  {
+   "id": "waec-eco-2023-013",
+   "number": 13,
+   "myschoolQ": 1970,
+   "stem": "When the marginal utility from the consumption of commodity X (MUx) is greater than the price of commodity X (Px), a rational consumer should",
+   "options": {
+    "A": "consume more of commodity X",
+    "B": "reduce consumption of commodity X",
+    "C": "consume the same quantity of commodity X",
+    "D": "strive to remain in disequilibrium"
+   },
+   "correct": "A",
+   "solution": "When marginal utility exceeds price, a rational consumer is expected to consume more of the product until the marginal utility equals the price of the product."
+  },
+  {
+   "id": "waec-eco-2023-014",
+   "number": 14,
+   "myschoolQ": 1986,
+   "stem": "When the demand for a commodity increases while supply remains unchanged, the equilibrium price and quantity will",
+   "options": {
+    "A": "remain constant",
+    "B": "decrease",
+    "C": "increase",
+    "D": "turn negative"
+   },
+   "correct": "C",
+   "solution": "An increase in demand with unchanged supply raises both the equilibrium price and equilibrium quantity."
+  },
+  {
+   "id": "waec-eco-2023-015",
+   "number": 15,
+   "myschoolQ": 1999,
+   "stem": "The fixing of maximum prices by government is mainly on",
+   "options": {
+    "A": "inferior goods",
+    "B": "luxury goods",
+    "C": "imported capital goods",
+    "D": "selected essential goods"
+   },
+   "correct": "D",
+   "solution": "Governments intervene by fixing maximum price and minimum price on only essential products such as foods and drugs."
+  },
+  {
+   "id": "waec-eco-2023-016",
+   "number": 16,
+   "myschoolQ": 1965,
+   "stem": "At what point on the total product curve shown below will marginal product be negative?",
+   "options": {
+    "A": "P",
+    "B": "Q",
+    "C": "R",
+    "D": "S"
+   },
+   "correct": "D",
+   "solution": "On the total product curve, marginal product becomes negative once the total product curve starts to fall — this begins after the peak R, at point S.",
+   "image": "/images/waec/economics/2023/waec-2023-eco-obj-16.webp",
+   "hasDiagram": true,
+   "diagramNote": "Total product curve against quantity of variable input, with points P and Q on the rising section, R at the peak and S on the falling section; figure saved locally.",
+   "note": "Diagram verified 2026-12-10: the figure shows the total product curve rising through P and Q, peaking at R and falling at S, so marginal product is negative at S."
+  },
+  {
+   "id": "waec-eco-2023-017",
+   "number": 17,
+   "myschoolQ": 1978,
+   "stem": "A small scale firm located within an industrial estate will enjoy",
+   "options": {
+    "A": "government protection and funding",
+    "B": "technological economies of scale",
+    "C": "external economies of scale",
+    "D": "financial economies of scale"
+   },
+   "correct": "C",
+   "solution": "When firms are located in the same industrial estate, they tend to enjoy shared external economies of scale."
+  },
+  {
+   "id": "waec-eco-2023-018",
+   "number": 18,
+   "myschoolQ": 1977,
+   "stem": "The total fixed cost curve is",
+   "options": {
+    "A": "vertical",
+    "B": "horizontal",
+    "C": "downward sloping",
+    "D": "upward sloping"
+   },
+   "correct": "B",
+   "solution": "Total fixed cost remains the same no matter the quantity of output, so it remains horizontal on a cost-output graph.",
+   "note": "FIXED 2026-12-10: marked answer corrected A->B (Myschool/examoga/DanTops key) — total fixed cost does not change with output, so the curve is a horizontal line parallel to the output axis; a vertical curve would mean cost changing while output stays fixed. DanTops' own explanation ('the total fixed cost does not change with the level of output') proves horizontal. 9japastquestions agrees on horizontal."
+  },
+  {
+   "id": "waec-eco-2023-019",
+   "number": 19,
+   "myschoolQ": 1993,
+   "stem": "If a firm retrenches some of its factory workers its",
+   "options": {
+    "A": "fixed cost is likely to increase",
+    "B": "marginal cost may increase",
+    "C": "average fixed cost may increase",
+    "D": "variable cost will decline"
+   },
+   "correct": "D",
+   "solution": "Labour cost is a variable cost; retrenchment will lead to a decrease in the variable cost of the company."
+  },
+  {
+   "id": "waec-eco-2023-020",
+   "number": 20,
+   "myschoolQ": 1960,
+   "stem": "A monopolist may enjoy abnormal profit only if its",
+   "options": {
+    "A": "marginal cost exceeds marginal revenue",
+    "B": "demand curve is perfectly elastic",
+    "C": "price exceeds average total cost",
+    "D": "expenditure on advertisement increases"
+   },
+   "correct": "C",
+   "solution": "When the price of a market exceeds its average cost, the firm enjoys abnormal profit for as long as that situation remains."
+  },
+  {
+   "id": "waec-eco-2023-021",
+   "number": 21,
+   "myschoolQ": 1996,
+   "stem": "The average revenue curve of a firm in a perfect market is the same as the",
+   "options": {
+    "A": "supply curve of the firm",
+    "B": "demand curve of the firm",
+    "C": "total revenue curve",
+    "D": "average cost curve of the firm"
+   },
+   "correct": "B",
+   "solution": "In a perfectly competitive market, the average revenue curve is the same as the demand curve facing the firm."
+  },
+  {
+   "id": "waec-eco-2023-022",
+   "number": 22,
+   "myschoolQ": 1976,
+   "stem": "Resources are pooled for the mutual benefit of its members mainly in a",
+   "options": {
+    "A": "joint stock company",
+    "B": "partnership",
+    "C": "private company",
+    "D": "cooperative society"
+   },
+   "correct": "D",
+   "solution": "A cooperative society pools resources for the mutual benefit of its members."
+  },
+  {
+   "id": "waec-eco-2023-023",
+   "number": 23,
+   "myschoolQ": 2005,
+   "stem": "A joint stock company enjoys perpetual existence because",
+   "options": {
+    "A": "it is formed by a minimum of seven members",
+    "B": "it is a corporate entity",
+    "C": "its shares are easily transferable",
+    "D": "there is a higher degree of specialization"
+   },
+   "correct": "B",
+   "solution": "A joint stock company is a separate legal entity (a corporate entity) — a legal person distinct from its members — so it continues to exist even when members change or die. Easy transfer of shares is a separate feature, not the reason for perpetual existence.",
+   "note": "FIXED 2026-12-10: marked answer corrected C->B (9japastquestions key) — perpetual succession rests on the company being a separate legal entity; Myschool, examoga and DanTops all mark B, and DanTops' explanation confirms it ('the company is a legal person separate from its members'). Option D completed from 9japastquestions: Myschool/examoga truncate it as 'its shares are easily'."
+  },
+  {
+   "id": "waec-eco-2023-024",
+   "number": 24,
+   "myschoolQ": 1987,
+   "stem": "Consumers have access to a variety of goods through the activities of the",
+   "options": {
+    "A": "advertising agencies",
+    "B": "wholesalers",
+    "C": "retailers",
+    "D": "mass media"
+   },
+   "correct": "C",
+   "solution": "Retailers store varieties of products in their stores, giving consumers the opportunity to access a variety of products at a time."
+  },
+  {
+   "id": "waec-eco-2023-025",
+   "number": 25,
+   "myschoolQ": 1990,
+   "stem": "The rate of growth of population is",
+   "options": {
+    "A": "the difference between birth rate and death rate",
+    "B": "birth rate less death rate plus net migration",
+    "C": "initial population plus number of births and net migration",
+    "D": "the number of immigrants plus number of births"
+   },
+   "correct": "B",
+   "solution": "The growth rate of population is calculated as net migration plus birth rate minus death rate."
+  },
+  {
+   "id": "waec-eco-2023-026",
+   "number": 26,
+   "myschoolQ": 1988,
+   "stem": "The Malthusian theory of population is best illustrated when",
+   "options": {
+    "A": "both population and food supply increase at the same rate",
+    "B": "population increases much faster than food supply",
+    "C": "the size of the population and available resources are equal",
+    "D": "food supply increases much faster than population growth"
+   },
+   "correct": "B",
+   "solution": "Malthus's theory postulated that population grows at a geometric rate while food production grows at an arithmetic rate, so population growth will outgrow food production."
+  },
+  {
+   "id": "waec-eco-2023-027",
+   "number": 27,
+   "myschoolQ": 1985,
+   "stem": "The dependency ratio of a country is the",
+   "options": {
+    "A": "total active population who depends on government for survival",
+    "B": "number of children who depends on their parents for survival",
+    "C": "the children and aged who rely on the active population for support",
+    "D": "people who are cared for by their extended families"
+   },
+   "correct": "C",
+   "solution": "The dependency ratio is the ratio of the non-working population to the working population."
+  },
+  {
+   "id": "waec-eco-2023-028",
+   "number": 28,
+   "myschoolQ": 1981,
+   "stem": "When job vacancies are publicized, the government is mainly trying to solve the problem of",
+   "options": {
+    "A": "residual unemployment",
+    "B": "frictional unemployment",
+    "C": "technological unemployment",
+    "D": "cyclical unemployment"
+   },
+   "correct": "B",
+   "solution": "Publicizing job vacancies helps match job seekers with available jobs faster, which addresses frictional unemployment (the temporary unemployment during job transitions)."
+  },
+  {
+   "id": "waec-eco-2023-029",
+   "number": 29,
+   "myschoolQ": 1994,
+   "stem": "Many workers are employed in the agricultural sector of developing countries because",
+   "options": {
+    "A": "they practice mechanized system of farming",
+    "B": "labour intensive method is mostly adopted",
+    "C": "wages in the sector is high",
+    "D": "abnormal profits are made"
+   },
+   "correct": "B",
+   "solution": "One of the major reasons the agricultural sector employs the largest number of labourers in developing countries is because they are basically labour intensive."
+  },
+  {
+   "id": "waec-eco-2023-030",
+   "number": 30,
+   "myschoolQ": 1962,
+   "stem": "Industries are sometimes located in areas which are not profitable so as to",
+   "options": {
+    "A": "encourage rural-urban migration",
+    "B": "be able to reap internal economies of scale",
+    "C": "be able to even-out development",
+    "D": "bring about external economies of scale"
+   },
+   "correct": "C",
+   "solution": "At times, government mandates businesses to situate in a particular area to even out the development of a country/region."
+  },
+  {
+   "id": "waec-eco-2023-031",
+   "number": 31,
+   "myschoolQ": 1992,
+   "stem": "One factor that may not promote industrial development is",
+   "options": {
+    "A": "granting old firms tax exemptions",
+    "B": "local firms entering into partnerships with foreign firms",
+    "C": "setting up industrial estates with modern amenities",
+    "D": "granting capital to firms at reasonable interest rates"
+   },
+   "correct": "A",
+   "solution": "When old firms are granted tax exemptions, it will not be easy for new firms to enter the industry, which does not promote industrial development.",
+   "note": "FIXED 2026-12-10: option A 'tax exceptions' (9japastquestions spelling) corrected to 'tax exemptions' (Myschool/examoga wording)."
+  },
+  {
+   "id": "waec-eco-2023-032",
+   "number": 32,
+   "myschoolQ": 1966,
+   "stem": "National income is calculated mainly to",
+   "options": {
+    "A": "determine how income is to be shared",
+    "B": "help firms generate more funds",
+    "C": "determine the level of sectoral performance",
+    "D": "determine aid to be received from other nations"
+   },
+   "correct": "C",
+   "solution": "National income calculation shows how the government spends, and the performance of the private as well as foreign sector; thus, it shows sectoral performance."
+  },
+  {
+   "id": "waec-eco-2023-033",
+   "number": 33,
+   "myschoolQ": 1964,
+   "stem": "To overcome the problem of double counting under the expenditure approach,",
+   "options": {
+    "A": "value added method is used",
+    "B": "only spending on final goods are considered",
+    "C": "proper accounting standards must be used",
+    "D": "spending on intermediate goods and inputs are considered"
+   },
+   "correct": "B",
+   "solution": "When the expenditure approach is used in computing national income, only expenditures on final goods will be considered to avoid the problem of double counting."
+  },
+  {
+   "id": "waec-eco-2023-034",
+   "number": 34,
+   "myschoolQ": 1989,
+   "stem": "The Net National Product (NNP) of a country is $50m while the depreciation allowance is $10m. The Gross National Product (GNP) is",
+   "options": {
+    "A": "$30m",
+    "B": "$40m",
+    "C": "$60m",
+    "D": "$500m"
+   },
+   "correct": "C",
+   "solution": "NNP = GNP − depreciation, so GNP = NNP + depreciation = $50m + $10m = $60m.",
+   "note": "FIXED 2026-12-10: stem '$50 while the depreciation allowance is $10 m' (9japastquestions) corrected to '$50m ... $10m' (Myschool/examoga wording)."
+  },
+  {
+   "id": "waec-eco-2023-035",
+   "number": 35,
+   "myschoolQ": 1991,
+   "stem": "The price level and the value of money are",
+   "options": {
+    "A": "inversely related",
+    "B": "directly related",
+    "C": "not related",
+    "D": "positively related"
+   },
+   "correct": "A",
+   "solution": "The higher the price level, the lower the value of money — thus, price level and value of money are inversely related."
+  },
+  {
+   "id": "waec-eco-2023-036",
+   "number": 36,
+   "myschoolQ": 1968,
+   "stem": "Money is able to function more as a medium of exchange when",
+   "options": {
+    "A": "more people engage in subsistence production",
+    "B": "there is a fall in production",
+    "C": "there is specialization of labour",
+    "D": "individuals and nations are self-sufficient"
+   },
+   "correct": "C",
+   "solution": "Through specialisation, people will need money to exchange for goods to ensure production flow, thus money functions more as a medium of exchange."
+  },
+  {
+   "id": "waec-eco-2023-037",
+   "number": 37,
+   "myschoolQ": 1982,
+   "stem": "An indication that there is inflation in a country is that",
+   "options": {
+    "A": "there is a decrease in the demand for goods and services",
+    "B": "there are too many goods in circulation",
+    "C": "the same amount of money buys lower quantity of goods",
+    "D": "people prefer to lend than to borrow"
+   },
+   "correct": "C",
+   "solution": "When a large volume of money causes few goods to be bought/acquired in an economy, it is said to be inflation — the same money buys a lower quantity of goods."
+  },
+  {
+   "id": "waec-eco-2023-038",
+   "number": 38,
+   "myschoolQ": 1997,
+   "stem": "The most liquid asset among the following is",
+   "options": {
+    "A": "shares",
+    "B": "bonds",
+    "C": "cash",
+    "D": "cheque"
+   },
+   "correct": "C",
+   "solution": "The easier the acceptance of an asset, the more liquid it is; cash is generally acceptable by all, making it the most liquid asset.",
+   "note": "FIXED 2026-12-10: option set restored from 9japastquestions — Myschool/examoga carry a duplicate option label (two options tagged 'a': bonds and cheque) and examoga's rendering drops the cheque option entirely; all four options (shares, bonds, cash, cheque) are present here. This resolves the Myschool cross-check flag on this question (duplicate option label)."
+  },
+  {
+   "id": "waec-eco-2023-039",
+   "number": 39,
+   "myschoolQ": 1980,
+   "stem": "Commercial banks help in economic development mainly by",
+   "options": {
+    "A": "acting as intermediaries between lenders and borrowers",
+    "B": "giving financial advice to the government",
+    "C": "acting as trustees and executors of wills",
+    "D": "serving as custodians of valuables"
+   },
+   "correct": "A",
+   "solution": "Commercial banks help finance from one section of the economy to another where there is deficit finance, thereby promoting economic growth and development.",
+   "note": "Myschool/examoga carry this stem as 'Commericial banks' with the correct option garbled as 'acting as intermediaries between government and borowers'; the clean wording here follows 9japastquestions."
+  },
+  {
+   "id": "waec-eco-2023-040",
+   "number": 40,
+   "myschoolQ": 1995,
+   "stem": "Taxes levied on goods and services by governments are called",
+   "options": {
+    "A": "direct taxes",
+    "B": "corporate taxes",
+    "C": "indirect taxes",
+    "D": "poll taxes"
+   },
+   "correct": "C",
+   "solution": "Taxes on goods are considered indirect taxes because they are not imposed directly on the person paying it."
+  },
+  {
+   "id": "waec-eco-2023-041",
+   "number": 41,
+   "myschoolQ": 1975,
+   "stem": "The curve labelled W shows the",
+   "options": {
+    "A": "proportional tax",
+    "B": "progressive tax",
+    "C": "specific tax",
+    "D": "regressive tax"
+   },
+   "correct": "B",
+   "solution": "Curve W is progressive because the higher the income, the higher the tax rate.",
+   "image": "/images/waec/economics/2023/waec-2023-eco-obj-41.webp",
+   "hasDiagram": true,
+   "diagramNote": "Tax Rate against Income, with three curves: W rising with income, U falling with income and V flat; figure saved locally.",
+   "note": "Diagram verified 2026-12-10: the figure plots Tax Rate against Income; curve W rises as income rises (progressive), curve U falls (regressive) and curve V is flat (proportional), so W is the progressive tax."
+  },
+  {
+   "id": "waec-eco-2023-042",
+   "number": 42,
+   "myschoolQ": 1983,
+   "stem": "An example of government's recurrent expenditure is",
+   "options": {
+    "A": "the cost of building a school",
+    "B": "paying salaries of workers",
+    "C": "purchase of new vehicles",
+    "D": "electrification projects in rural areas"
+   },
+   "correct": "B",
+   "solution": "Salaries are a recurrent expenditure because they appear in the budget from time to time."
+  },
+  {
+   "id": "waec-eco-2023-043",
+   "number": 43,
+   "myschoolQ": 2004,
+   "stem": "A country is described as developing if",
+   "options": {
+    "A": "the population is decreasing",
+    "B": "there is low labour supply",
+    "C": "the contribution of tertiary sector to national income is high",
+    "D": "the income per head is low"
+   },
+   "correct": "D",
+   "solution": "When the income per head of a country is low, such a country is regarded as developing."
+  },
+  {
+   "id": "waec-eco-2023-044",
+   "number": 44,
+   "myschoolQ": 2002,
+   "stem": "Tariffs, quotas and embargoes are examples of",
+   "options": {
+    "A": "foreign exchange policies",
+    "B": "trade restriction policies",
+    "C": "fiscal policies",
+    "D": "monetary policies"
+   },
+   "correct": "B",
+   "solution": "Tariffs, quotas and embargoes are some of the instruments used by government to regulate importation — trade restriction policies."
+  },
+  {
+   "id": "waec-eco-2023-045",
+   "number": 45,
+   "myschoolQ": 2003,
+   "stem": "Trade protection will assist economic growth in developing countries if it can",
+   "options": {
+    "A": "eliminate importation of all commodities",
+    "B": "generate enough revenue through export duties",
+    "C": "effectively safeguard newly established firms",
+    "D": "allow the importation of cheaper goods people want"
+   },
+   "correct": "C",
+   "solution": "Trade protection will be effective if the country can protect its infant firms and make them more productive."
+  },
+  {
+   "id": "waec-eco-2023-046",
+   "number": 46,
+   "myschoolQ": 1963,
+   "stem": "A government may cause a favourable change in her invisible trade account by",
+   "options": {
+    "A": "increasing the export of her primary products",
+    "B": "imposing high tariff on exports",
+    "C": "developing tourism and other services",
+    "D": "encouraging people to go for medical treatment abroad"
+   },
+   "correct": "C",
+   "solution": "If the government develops the tourism sector, more invisible trade will be experienced, and this will improve income generated from invisible trade."
+  },
+  {
+   "id": "waec-eco-2023-047",
+   "number": 47,
+   "myschoolQ": 1979,
+   "stem": "Country M enjoys absolute advantage over country N in the production of commodities X and Y, if country M",
+   "options": {
+    "A": "can produce only commodity Y cheaper than country N",
+    "B": "is more efficient than country N in producing both commodities X and Y",
+    "C": "is inefficient in the production of both commodities X and Y",
+    "D": "and country N are efficient in the production of both goods"
+   },
+   "correct": "B",
+   "solution": "A country is said to have absolute advantage over another if it can produce a product or more products more effectively/efficiently compared with its counterpart."
+  },
+  {
+   "id": "waec-eco-2023-048",
+   "number": 48,
+   "myschoolQ": 2006,
+   "stem": "Which of the following is not a problem facing the Economic Community of West African States (ECOWAS)?",
+   "options": {
+    "A": "Language barriers",
+    "B": "Production of the same commodities",
+    "C": "Poor transportation and communication",
+    "D": "Inadequate supply of labour"
+   },
+   "correct": "D",
+   "solution": "Labour supply is not a problem to ECOWAS; in fact, there is excess supply of labour among member states."
+  },
+  {
+   "id": "waec-eco-2023-049",
+   "number": 49,
+   "myschoolQ": 1967,
+   "stem": "Assisting members to solve temporary balance of payments problems is the reason for the establishment of the",
+   "options": {
+    "A": "World Bank",
+    "B": "International Monetary Fund",
+    "C": "African Development Bank",
+    "D": "Economic Commission for Africa"
+   },
+   "correct": "B",
+   "solution": "One of the major functions of the IMF is to assist member countries to mitigate against their temporary balance of payments deficiencies."
+  },
+  {
+   "id": "waec-eco-2023-050",
+   "number": 50,
+   "myschoolQ": 1957,
+   "stem": "Which of the following is a non-renewable natural resource?",
+   "options": {
+    "A": "Cocoa",
+    "B": "Oil palm",
+    "C": "Coal",
+    "D": "Rubber"
+   },
+   "correct": "C",
+   "solution": "Coal is not renewable because once used, it takes an entirely different, extremely long geological process to be replenished, unlike agricultural products like cocoa, oil palm, and rubber."
+  }
+ ],
+ "qualityFlags": {
+  "fixed": [
+   "waec-eco-2023-002",
+   "waec-eco-2023-007",
+   "waec-eco-2023-010",
+   "waec-eco-2023-018",
+   "waec-eco-2023-023",
+   "waec-eco-2023-031",
+   "waec-eco-2023-034",
+   "waec-eco-2023-038"
+  ],
+  "flagged": [],
+  "notes": [],
+  "diagramsSaved": [
+   "/images/waec/economics/2023/waec-2023-eco-obj-16.webp",
+   "/images/waec/economics/2023/waec-2023-eco-obj-41.webp"
+  ],
+  "diagramsNotDownloaded": [],
+  "excludedNonObjective": "Theory questions not collected — objective paper only. 9japastquestions lists a separate 2023 Theory paper (8 questions); Myschool Q2007–Q2014 are theory (8 questions); DanTops Q51–Q58 are theory (8 questions); examoga Q51 is the Paper 2 Q1 data-response theory question (equilibrium position of a firm), mislabelled as objective on the site.",
+  "duplicates": [],
+  "solutionsRewritten": [
+   "waec-eco-2023-002",
+   "waec-eco-2023-007",
+   "waec-eco-2023-010",
+   "waec-eco-2023-018",
+   "waec-eco-2023-023"
+  ]
+ }
+}

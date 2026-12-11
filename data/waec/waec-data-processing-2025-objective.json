@@ -1,0 +1,580 @@
+{
+ "collected": "2026-12-10",
+ "collectedBy": "9japastquestions.com (no account, free)",
+ "collectedSoFar": 40,
+ "diet": "single-paper-per-year (one paper per year; May/June and GCE not split)",
+ "note": "WAEC Data Processing Paper 1 (Objective) is a 40-question paper, not 50: the adopted source lists all 40 questions, qandahelp lists 40 of 40, and the WAEC syllabus/exam format gives 40 multiple-choice questions for 1 hour. No questions were invented. CONFLICT: the leaked 'expo' answer key circulating for 2025 (examguard/naijaclass: 01-10 BDDACCADBB, 11-20 ACCBBCBBBB, 21-30 CCDBCBBCCD, 31-40 ABCBCACCDA) disagrees with this paper's keys on about 15 of 40 questions. That key is NOT adopted: its Q2 answer (D) is arithmetically wrong (A0B hex = 101000001011 = C), its Q13 answer (C, Laser jet) contradicts the Bluetooth figure, and its Q15/Q21/Q31/Q33/Q34/Q36/Q38/Q39/Q40 answers are all wrong against the paper's own figures and standard subject knowledge. It most likely belongs to a different 2025 diet (GCE) or is simply an unreliable leaked key. The adopted set is the one on which two stem-carrying sources agree (9japastquestions + qandahelp, identical stems question by question), with every key checked against subject knowledge and the scanned paper figures. Figures verified by viewing the scans: Q11 Figure 1 Information Cycle (X = feedback loop), Q13/Q14 Figure 2 (Bluetooth symbol central), Q15/Q16 Figure 3 (email client; III = Drafts), Q18/Q19 Page Setup dialog, Q20 Figure 5 (clipboard Copy icon), Q21 Figure 6 (EKITI is row 6), Q26 Figure 7 CorelDraw toolbox (VII = polygon/shape tool). Q18/Q19 key reading: the two questions are a pair testing the two 'Apply to' values - Q18 (next few pages only) uses 'This point forward' (IV), Q19 (revert the document) uses 'Whole document' (III); the scan is too blurry to read the III/IV leader-line targets directly, so this rests on the paired design plus the primary source's keys. Q26 solution rewritten: the source called VII the 'Shape Tool'; the scan shows VII is the polygon (triangle) tool, so the solution now says polygon tool - the key (A, shape objects) is unchanged and is the only option that fits. Adopted into the WAEC bank 2026-12-10 after verification.",
+ "optionsObserved": 4,
+ "paper": "WAEC Data Processing 2025 Objective",
+ "purpose": "bank",
+ "qualityFlags": {
+  "diagramsNotDownloaded": [],
+  "diagramsSaved": [
+   "waec-2025-dpr-obj-11.webp",
+   "waec-2025-dpr-obj-13.webp",
+   "waec-2025-dpr-obj-14.webp",
+   "waec-2025-dpr-obj-15.webp",
+   "waec-2025-dpr-obj-16.webp",
+   "waec-2025-dpr-obj-18.webp",
+   "waec-2025-dpr-obj-19.webp",
+   "waec-2025-dpr-obj-20.webp",
+   "waec-2025-dpr-obj-21.webp",
+   "waec-2025-dpr-obj-26.webp"
+  ],
+  "duplicates": [],
+  "excludedNonObjective": "Theory questions not collected — objective paper only; no theory questions appeared in the fetched pages.",
+  "fixed": [
+   "waec-dpr-2025-026"
+  ],
+  "flagged": [],
+  "notes": [
+   "Q7 stem reads 'Personal Digital Assistance devices' in both sources (the paper's own wording; the standard term is 'Personal Digital Assistant'); kept verbatim, does not affect the key.",
+   "Q22 stem ends with a stray word 'Determine' in both sources; kept verbatim, does not affect the key.",
+   "Q18/Q19: the Page Setup scan is too blurry to read which 'Apply to' entry the III/IV leader lines point to; the keys follow the paired design of the two questions (Q18 next few pages = 'This point forward', Q19 revert document = 'Whole document') and the primary source's keys.",
+   "Q26: source explanation called VII the 'Shape Tool'; the scan shows the polygon (triangle) tool, so the solution was rewritten to say polygon tool. Key unchanged (A).",
+   "Expo-key conflict (examguard/naijaclass 2025 key) disagrees on ~15/40 and is wrong on verifiable questions (Q2 arithmetic, Q13 figure); not adopted - see note.",
+   "Figures for Q13/Q14 are the same scan (Figure 2), Q15/Q16 the same scan (Figure 3), Q18/Q19 the same scan (Page Setup dialog); each question gets its own per-question file per bank convention."
+  ],
+  "solutionsRewritten": [
+   "waec-dpr-2025-026"
+  ]
+ },
+ "questions": [
+  {
+   "correct": "B",
+   "id": "waec-dpr-2025-001",
+   "number": 1,
+   "options": {
+    "A": "Blaise Pascal",
+    "B": "Charles Babbage",
+    "C": "Herman Hollerith",
+    "D": "John Von Neumann"
+   },
+   "solution": "The Difference Engine was conceptualized and designed by Charles Babbage, an English mathematician, philosopher, and mechanical engineer, in the early 1820s.",
+   "stem": "The Difference Engine was developed by"
+  },
+  {
+   "correct": "C",
+   "id": "waec-dpr-2025-002",
+   "number": 2,
+   "options": {
+    "A": "101001011",
+    "B": "101101010",
+    "C": "101000001011",
+    "D": "101100001010"
+   },
+   "solution": "To convert the hexadecimal number A0B to binary, each hex digit is replaced by its 4-bit binary equivalent: A=1010, 0=0000, B=1011. Combining gives 1010 0000 1011 = 101000001011.",
+   "stem": "Convert A0B(hex) to a number in binary."
+  },
+  {
+   "correct": "D",
+   "id": "waec-dpr-2025-003",
+   "number": 3,
+   "options": {
+    "A": "animations",
+    "B": "graphics",
+    "C": "pictures",
+    "D": "sounds"
+   },
+   "solution": "Audio data are produced from sound waves by converting them into electrical signals, then digitizing those signals into data.",
+   "stem": "Audio data are produced from"
+  },
+  {
+   "correct": "A",
+   "id": "waec-dpr-2025-004",
+   "number": 4,
+   "options": {
+    "A": "568",
+    "B": "B2",
+    "C": "#10.00",
+    "D": "Twenty-five"
+   },
+   "solution": "568 is a numeric value made up entirely of digits and can be used in mathematical operations like addition or averaging. The other options contain letters or symbols and are not pure numeric data.",
+   "stem": "Which of the following variables is an example of numeric data?"
+  },
+  {
+   "correct": "C",
+   "id": "waec-dpr-2025-005",
+   "number": 5,
+   "options": {
+    "A": "fifth generation",
+    "B": "fourth generation",
+    "C": "second generation",
+    "D": "third generation"
+   },
+   "solution": "The Second Generation of computers (mid-1950s to mid-1960s) introduced transistors, which were smaller, faster, and more energy-efficient than vacuum tubes used in the First Generation.",
+   "stem": "The generation of computers in which transistor was first introduced is the"
+  },
+  {
+   "correct": "C",
+   "id": "waec-dpr-2025-006",
+   "number": 6,
+   "options": {
+    "A": "Computer Aided Learning",
+    "B": "Computer Aided Manufacturing",
+    "C": "Computerized Axial Tomography",
+    "D": "Optical Character Recognition"
+   },
+   "solution": "Computerized Axial Tomography (CAT or CT scan) is a medical imaging technique that uses computers and X-rays to create detailed images of the body, a direct application of ICT in medicine.",
+   "stem": "One application of ICT in medicine is"
+  },
+  {
+   "correct": "B",
+   "id": "waec-dpr-2025-007",
+   "number": 7,
+   "options": {
+    "A": "are light weight and are very expensive",
+    "B": "are very portable and can be used everywhere",
+    "C": "have limited capabilities when compared to desktop and laptop computers",
+    "D": "have small keyboard for input operation"
+   },
+   "solution": "PDAs and their modern equivalents like smartphones and tablets became popular because they are small, lightweight, and easy to carry, allowing users to access data, check emails, schedule tasks, and use apps on the go.",
+   "stem": "Which one of the following reasons justifies the prevalence of Personal Digital Assistance devices? They"
+  },
+  {
+   "correct": "D",
+   "id": "waec-dpr-2025-008",
+   "number": 8,
+   "options": {
+    "A": "Closing of the current windows",
+    "B": "Display of dialog box",
+    "C": "Minimizing of active windows",
+    "D": "Opening of contextual menus"
+   },
+   "solution": "When you right-click with a computer mouse, it typically opens a contextual menu - a small menu that shows options related to the item clicked (e.g. file, folder, text, or desktop).",
+   "stem": "Which one of the following actions can be achieved by right-clicking a computer mouse?"
+  },
+  {
+   "correct": "D",
+   "id": "waec-dpr-2025-009",
+   "number": 9,
+   "options": {
+    "A": "data collation",
+    "B": "data mining",
+    "C": "information gathering",
+    "D": "data processing"
+   },
+   "solution": "Data processing is the correct term for the manipulation of digitized data by a computer or other digital devices. It involves steps such as collecting, storing, retrieving, analyzing, and presenting data to make it useful.",
+   "stem": "The manipulation of digitized information by computer or other digital equipment is known as"
+  },
+  {
+   "correct": "A",
+   "id": "waec-dpr-2025-010",
+   "number": 10,
+   "options": {
+    "A": "Act of saving document",
+    "B": "Changing of information detectable by an observer",
+    "C": "Conversion of raw data into information",
+    "D": "Process that describes everything that happens to a piece of information"
+   },
+   "solution": "Saving a document is a single action and does not by itself describe the broader process of information processing, which involves collecting, changing, converting, and handling data end-to-end.",
+   "stem": "Which one of the following statements does not explain information processing?"
+  },
+  {
+   "correct": "C",
+   "id": "waec-dpr-2025-011",
+   "image": "/images/waec/data-processing/2025/waec-2025-dpr-obj-11.webp",
+   "number": 11,
+   "options": {
+    "A": "analysis",
+    "B": "evaluation",
+    "C": "feedback",
+    "D": "retreat"
+   },
+   "solution": "The part labelled X in Figure 1 (Information Cycle) is called feedback - it is the loop that returns output information back into the cycle to refine future input or decision-making.",
+   "stem": "The part labelled X in Figure 1 is called"
+  },
+  {
+   "correct": "C",
+   "id": "waec-dpr-2025-012",
+   "number": 12,
+   "options": {
+    "A": "Facsimile",
+    "B": "Radio",
+    "C": "Television",
+    "D": "Walkie-Talkie"
+   },
+   "solution": "Television transmits both visual (video) and audio (sound) information, making it the correct answer.",
+   "stem": "Which one of the following gadgets allows the transmission of both visual and audio information?"
+  },
+  {
+   "correct": "A",
+   "id": "waec-dpr-2025-013",
+   "image": "/images/waec/data-processing/2025/waec-2025-dpr-obj-13.webp",
+   "number": 13,
+   "options": {
+    "A": "Bluetooth",
+    "B": "Ethernet",
+    "C": "Laser jet",
+    "D": "Optical Fibre"
+   },
+   "solution": "Figure 2 shows multiple devices (e.g. headphones, phones, laptops, printer) connected wirelessly to a central symbol representing Bluetooth, a short-range wireless technology used to connect devices.",
+   "stem": "The underlying technology in the network connection in Figure 2 is called"
+  },
+  {
+   "correct": "B",
+   "id": "waec-dpr-2025-014",
+   "image": "/images/waec/data-processing/2025/waec-2025-dpr-obj-14.webp",
+   "number": 14,
+   "options": {
+    "A": "cost of maintenance is high",
+    "B": "distance covered is short",
+    "C": "resources that can be shared are selective",
+    "D": "weather can affect the rate of data sharing"
+   },
+   "solution": "Bluetooth has a limited range (typically about 10 meters), making distance covered a known limitation of the network type shown.",
+   "stem": "One limitation of the network type in Figure 2 is that"
+  },
+  {
+   "correct": "C",
+   "id": "waec-dpr-2025-015",
+   "image": "/images/waec/data-processing/2025/waec-2025-dpr-obj-15.webp",
+   "number": 15,
+   "options": {
+    "A": "creating new sites",
+    "B": "creating portable documents",
+    "C": "sending and receiving e-mails",
+    "D": "sending and receiving SMS"
+   },
+   "solution": "The interface in Figure 3 is an email interface, clearly used for sending and receiving emails, as seen from the email client layout used for managing email communications.",
+   "stem": "The interface in Figure 3 is used for"
+  },
+  {
+   "correct": "C",
+   "id": "waec-dpr-2025-016",
+   "image": "/images/waec/data-processing/2025/waec-2025-dpr-obj-16.webp",
+   "number": 16,
+   "options": {
+    "A": "keeping draft portable documents",
+    "B": "keeping unfinished sites",
+    "C": "saving unsent e-mails",
+    "D": "saving sent SMS"
+   },
+   "solution": "Part III in Figure 3 is the Drafts folder, which stores emails that are composed but not yet sent.",
+   "stem": "The part labelled III in Figure 3 is used for"
+  },
+  {
+   "correct": "B",
+   "id": "waec-dpr-2025-017",
+   "number": 17,
+   "options": {
+    "A": "file is uninstalled from the computer",
+    "B": "permanently deleted from the computer",
+    "C": "deleted and sent to the Recycle bin",
+    "D": "selected and kept in the clipboard"
+   },
+   "solution": "In Windows, holding the Shift key while deleting a file (i.e. Shift + Delete) bypasses the Recycle Bin, permanently deleting the file from the system unless special recovery software is used.",
+   "stem": "What happens when the Shift key is pressed down while deleting a file from the computer in windows?"
+  },
+  {
+   "correct": "B",
+   "id": "waec-dpr-2025-018",
+   "image": "/images/waec/data-processing/2025/waec-2025-dpr-obj-18.webp",
+   "number": 18,
+   "options": {
+    "A": "I, III and V",
+    "B": "I, IV and V",
+    "C": "II, III and V",
+    "D": "II, IV and V"
+   },
+   "solution": "To change page orientation to landscape for the next few pages only: click on Landscape (labelled I), then in “Apply to” select “This point forward” (labelled IV), then click OK (labelled V).",
+   "stem": "A user who was typing a document in portrait orientation decided to complete the next few pages in landscape orientation. Which one of the following options illustrates the correct order of steps the user must follow by clicking on the labelled parts to achieve this?"
+  },
+  {
+   "correct": "A",
+   "id": "waec-dpr-2025-019",
+   "image": "/images/waec/data-processing/2025/waec-2025-dpr-obj-19.webp",
+   "number": 19,
+   "options": {
+    "A": "I, III and V",
+    "B": "I, IV and V",
+    "C": "V, II, III and V",
+    "D": "II, IV and V"
+   },
+   "solution": "To revert the document to portrait orientation: select Portrait (labelled I), then in “Apply to” select “Whole document” (labelled III), then click OK (labelled V).",
+   "stem": "Which one of these options gives the correct order of steps to revert to portrait orientation after typing in landscape orientation for a while?"
+  },
+  {
+   "correct": "A",
+   "id": "waec-dpr-2025-020",
+   "image": "/images/waec/data-processing/2025/waec-2025-dpr-obj-20.webp",
+   "number": 20,
+   "options": {
+    "A": "A copy of the selection is put on the clipboard",
+    "B": "A label that spans multiple columns is created",
+    "C": "Content on the clipboard is added to the insertion point",
+    "D": "Selected range of cells is quickly converted to a table with its own style"
+   },
+   "solution": "The icon in Figure 5 represents the Copy function in Excel, which places selected content onto the clipboard.",
+   "stem": "What happens when a user clicks on the Microsoft Excel menu bar icon shown in Figure 5?"
+  },
+  {
+   "correct": "D",
+   "id": "waec-dpr-2025-021",
+   "image": "/images/waec/data-processing/2025/waec-2025-dpr-obj-21.webp",
+   "number": 21,
+   "options": {
+    "A": "right-click on cell A5 and then click on insert",
+    "B": "right-click on cell A6 and then click on insert",
+    "C": "right-click on row 5 and then click on insert",
+    "D": "right-click on row 6 and then click on insert"
+   },
+   "solution": "To insert a row above EKITI (row 6), the user must right-click on row 6 itself, then choose Insert.",
+   "stem": "To add a new row above EKITI on the MS Excel interface shown in Figure 6, the user would"
+  },
+  {
+   "correct": "A",
+   "id": "waec-dpr-2025-022",
+   "number": 22,
+   "options": {
+    "A": "how forms will be used",
+    "B": "how tables will be related",
+    "C": "the data needed",
+    "D": "the purpose of the database"
+   },
+   "solution": "How forms will be used is not part of the core database design phase in Microsoft Access; design focuses on purpose, data needed, and table relationships, while forms are built afterward.",
+   "stem": "Which one of the following points is not considered when designing a database in Microsoft Access? Determine"
+  },
+  {
+   "correct": "C",
+   "id": "waec-dpr-2025-023",
+   "number": 23,
+   "options": {
+    "A": "Datasheet view",
+    "B": "Design View",
+    "C": "Table insertion",
+    "D": "Table wizard"
+   },
+   "solution": "Tables in Access are created (not “inserted”) using Datasheet View, Design View, or the Table Wizard. “Table insertion” is not a standard method in Access.",
+   "stem": "Tables in Microsoft Access are created using the following methods except"
+  },
+  {
+   "correct": "B",
+   "id": "waec-dpr-2025-024",
+   "number": 24,
+   "options": {
+    "A": "Ctrl + H",
+    "B": "Ctrl + M",
+    "C": "Alt + H",
+    "D": "Alt + M"
+   },
+   "solution": "Ctrl + M is the most universally recognized shortcut in PowerPoint for inserting a new slide.",
+   "stem": "The keyboard shortcut for adding a new slide to Microsoft PowerPoint application is"
+  },
+  {
+   "correct": "C",
+   "id": "waec-dpr-2025-025",
+   "number": 25,
+   "options": {
+    "A": "CSS",
+    "B": "MS Outlook",
+    "C": "MS Publisher",
+    "D": "SPSS"
+   },
+   "solution": "MS Publisher is a desktop publishing tool by Microsoft that includes basic web design capabilities, allowing users to create simple web pages or convert publications to HTML format.",
+   "stem": "An example of web design software is"
+  },
+  {
+   "correct": "A",
+   "id": "waec-dpr-2025-026",
+   "image": "/images/waec/data-processing/2025/waec-2025-dpr-obj-26.webp",
+   "number": 26,
+   "options": {
+    "A": "shape objects",
+    "B": "select and transform objects",
+    "C": "draw lines and curves",
+    "D": "create texts"
+   },
+   "solution": "In the CorelDraw toolbox (Figure 7), VII is the polygon tool, used to draw and shape polygon objects. The Pick tool (I) selects and transforms objects, the Freehand tool (IV) draws lines and curves, and the Text tool (VIII) creates text.",
+   "stem": "The part labelled VII in Figure 7 is used to"
+  },
+  {
+   "correct": "B",
+   "id": "waec-dpr-2025-027",
+   "number": 27,
+   "options": {
+    "A": "bad connection",
+    "B": "dirty mouse ball",
+    "C": "driver error",
+    "D": "hardware failure"
+   },
+   "solution": "Erratic mouse pointer movement is most commonly caused by a dirty mouse ball (traditional ball mice) or dirty optical sensor (optical/laser mice), where dust or debris disrupts motion tracking.",
+   "stem": "The erratic movement of the mouse pointer is usually caused by"
+  },
+  {
+   "correct": "C",
+   "id": "waec-dpr-2025-028",
+   "number": 28,
+   "options": {
+    "A": "cleaning with dripping wet cloth",
+    "B": "cleaning with iron brush",
+    "C": "using compressed air",
+    "D": "using hot air"
+   },
+   "solution": "Compressed air safely blows dust, crumbs, and debris out from between keys without physical contact, avoiding damage to sensitive components.",
+   "stem": "The suitable method of removing particles from the keyboard is by"
+  },
+  {
+   "correct": "B",
+   "id": "waec-dpr-2025-029",
+   "number": 29,
+   "options": {
+    "A": "Ensure that antivirus is updated regularly",
+    "B": "Do not click on links in e-mails from unknown sources",
+    "C": "Do not download from untrusted sites",
+    "D": "Use a strong password at all times"
+   },
+   "solution": "Phishing is a cyberattack that tricks users into clicking malicious links or revealing sensitive information (like passwords or bank details), often through fake emails; avoiding suspicious links directly addresses this.",
+   "stem": "Which one of the following statements is true about preventing phishing?"
+  },
+  {
+   "correct": "D",
+   "id": "waec-dpr-2025-030",
+   "number": 30,
+   "options": {
+    "A": "good ventilation",
+    "B": "maintaining dust-free environment",
+    "C": "proper illumination",
+    "D": "the use of rugs on the floor"
+   },
+   "solution": "The use of rugs on the floor is incorrect because rugs can generate static electricity (harmful to electronic components) and trap dust that can harm hardware.",
+   "stem": "Preventive maintenance measures in the computer room include the following except"
+  },
+  {
+   "correct": "B",
+   "id": "waec-dpr-2025-031",
+   "number": 31,
+   "options": {
+    "A": "restart the computer first",
+    "B": "turn off the computer and disconnect from power source",
+    "C": "use antiglare cover to protect the screen",
+    "D": "use multimeter tester for earthing"
+   },
+   "solution": "Safety is paramount when cleaning computer hardware. Powering off and disconnecting eliminates risks of electric shock, short circuits from liquids/conductive materials, and hardware damage from accidental button presses or static discharge.",
+   "stem": "When cleaning the computer system, it is advisable to"
+  },
+  {
+   "correct": "B",
+   "id": "waec-dpr-2025-032",
+   "number": 32,
+   "options": {
+    "A": "designs flowcharts",
+    "B": "designs and implements new computer-based solutions",
+    "C": "trains computer users on new solutions",
+    "D": "writes complex computer programs"
+   },
+   "solution": "A systems analyst is primarily responsible for analyzing business/technical requirements, designing solutions (software, workflows, databases), and overseeing implementation, coordinating with developers, testing, and deployment.",
+   "stem": "A system analyst is a professional who"
+  },
+  {
+   "correct": "D",
+   "id": "waec-dpr-2025-033",
+   "number": 33,
+   "options": {
+    "A": "Boot sector virus",
+    "B": "Logic bomb",
+    "C": "Polymorphic virus",
+    "D": "Trojan horse"
+   },
+   "solution": "Trojan horses are malicious programs that disguise themselves as legitimate programs to trick users into installing them, but they do not replicate like a true virus, so they are not technically viruses.",
+   "stem": "Which one of the following programs is not a type of virus?"
+  },
+  {
+   "correct": "A",
+   "id": "waec-dpr-2025-034",
+   "number": 34,
+   "options": {
+    "A": "dormant phase",
+    "B": "execution phase",
+    "C": "propagation phase",
+    "D": "trigger phase"
+   },
+   "solution": "In the dormant phase, the virus enters the system silently, remains inactive, and waits for a specific condition or trigger (like a date, action, or event) before moving to the execution phase.",
+   "stem": "The computer virus accesses the user's computer and waits for a trigger during the"
+  },
+  {
+   "correct": "C",
+   "id": "waec-dpr-2025-035",
+   "number": 35,
+   "options": {
+    "A": "default constraint",
+    "B": "index constraint",
+    "C": "integrity constraint",
+    "D": "unique constraint"
+   },
+   "solution": "An integrity constraint in SQL is used to ensure the accuracy and consistency of data in a relational database, enforcing rules such as valid data entries and referential integrity.",
+   "stem": "The SQL constraint used to ensure the accuracy and consistency of data in a relational database is called"
+  },
+  {
+   "correct": "B",
+   "id": "waec-dpr-2025-036",
+   "number": 36,
+   "options": {
+    "A": "both primary and foreign key fields should have multiple key index",
+    "B": "both primary and foreign key fields should have unique key index",
+    "C": "only the foreign key field should have a unique index",
+    "D": "only the primary key field should have a unique index"
+   },
+   "solution": "A one-to-one relationship in a database means each record in Table A relates to exactly one record in Table B, and vice versa. This requires both the primary key and the foreign key to have a unique index so each value appears only once in both tables.",
+   "stem": "To create a one-to-one relationship in a database, it is necessary that"
+  },
+  {
+   "correct": "C",
+   "id": "waec-dpr-2025-037",
+   "number": 37,
+   "options": {
+    "A": "it is more efficient",
+    "B": "it requires less storage space",
+    "C": "risk of corrupted data is much less",
+    "D": "speed of processing is high"
+   },
+   "solution": "Manual (physical/paper-based) files are immune to software glitches, malware, viruses, hardware failures (e.g. disk crashes), and cybersecurity breaches, so the risk of corrupted data is much less compared to computer files.",
+   "stem": "An advantage of manual file over computer file is that"
+  },
+  {
+   "correct": "D",
+   "id": "waec-dpr-2025-038",
+   "number": 38,
+   "options": {
+    "A": "the file is corrupt",
+    "B": "the file is shared",
+    "C": "the removable storage device is corrupt",
+    "D": "there is a link to the file"
+   },
+   "solution": "When a file changes to a shortcut icon on a removable storage device, it typically means the original file has been replaced or hidden and a shortcut (link) pointing to the file (or a malicious program) has been created, often caused by a shortcut virus.",
+   "stem": "A user observed that a certain file in a removable storage device changed to a shortcut icon. This implies that"
+  },
+  {
+   "correct": "A",
+   "id": "waec-dpr-2025-039",
+   "number": 39,
+   "options": {
+    "A": "simplicity",
+    "B": "secrecy",
+    "C": "integrity",
+    "D": "availability"
+   },
+   "solution": "Secure database design prioritizes secrecy (preventing unauthorized access), integrity (keeping data accurate and unaltered), and availability (ensuring data is accessible when required) - the CIA triad. Simplicity is not a core security objective.",
+   "stem": "The objectives to consider while designing a secure database application include the following except"
+  },
+  {
+   "correct": "D",
+   "id": "waec-dpr-2025-040",
+   "number": 40,
+   "options": {
+    "A": "Better response",
+    "B": "Lower communication cost",
+    "C": "Improved reliability",
+    "D": "Need for complex software"
+   },
+   "solution": "Distributed databases store data across multiple physical locations but are managed as a single database, offering advantages like better response, lower communication cost, and improved reliability. The need for complex software is a drawback, not an advantage.",
+   "stem": "Which one of the following features is not an advantage of a distributed database?"
+  }
+ ],
+ "source": "https://www.9japastquestions.com/questions/waec/data-processing/2025-objective (questions 1-40) - collected free with no account, verified and fixed 2026-12-10; cross-checked question by question against https://qandahelp.com/waec-ssce-internal/data-processing/2025",
+ "subject": "Data Processing",
+ "subjectSlug": "data-processing",
+ "totalQuestions": 40,
+ "type": "objective",
+ "year": 2025
+}

@@ -1,0 +1,770 @@
+{
+ "collected": "2026-12-10",
+ "collectedBy": "qandahelp.com (no account, free)",
+ "collectedSoFar": 50,
+ "diet": "single-paper-per-year (one paper per year; May/June and GCE not split)",
+ "note": "Adopted into the WAEC bank 2026-12-10 after question-by-question verification against the downloaded figures (IJAMO DISTRICT map, Station Q table, limestone-cave diagram) and Geography subject knowledge. qandahelp shows FOUR options (A–D) while real WAEC papers have five; this paper is a 4-option version. SET MISMATCH: DanTops Academy's 2025 Geography set (34 Qs, Dambo/Hume map) is a DIFFERENT question set from this qandahelp paper (IJAMO map) — the two sources disagree on what the 2025 paper contains, and DanTops cannot cross-check these questions; no DanTops questions were used. DanTops Q1 does confirm the same map scale (1 cm = 2 km, RF 1:200,000). This qandahelp set is adopted as collected and verified. FIXED: Q10 correct A→B (spot height; site's explanation was Q9's text pasted verbatim, solution rewritten); Q18 option B typo 'Arctic of circle'→'Arctic Circle'. Q14 and Q38 carry duplicate-meaning distractor pairs (relief = orographic; service = tertiary) but both duplicates are wrong for their stems and the marked answers are uniquely correct, so they are kept, not flagged. FLAGGED (excluded from the served set): Q7 (stem asks Ofa–Yot distance but no settlement 'Ofa' is on the IJAMO map, and its explanation is about intervisibility of KUSH/Musa, settlements not on this map; marked C unverifiable); Q12 (explanation answers a different question from values not in the table, and no standard dry-season count from the table gives the marked 5); Q45 (ECOWAS membership: 15 as set vs 12 after the 29 Jan 2025 withdrawals, no date framing in the stem — cannot be settled).",
+ "optionsObserved": 4,
+ "paper": "WAEC Geography 2025 Objective",
+ "purpose": "bank",
+ "questions": [
+  {
+   "correct": "C",
+   "diagramNote": "IJAMO DISTRICT topographic map (scale 1:200,000); figure saved locally.",
+   "hasDiagram": true,
+   "id": "waec-geo-2025-001",
+   "intro": "Study the map of IJAMO DISTRICT and use it to answer questions 1 to 10",
+   "number": 1,
+   "options": {
+    "A": "one centimeter on the map represents half kilometers on the ground",
+    "B": "one centimeters on the map represents one kilometre on the ground",
+    "C": "one centimeter on the map represents two kilometers on the ground",
+    "D": "one centimeter on the map represents three kilometers on the ground"
+   },
+   "solution": "Option C: one centimeter on the map represents two kilometers on the ground. The map scale is given as: 1:200,000. This means: 1 cm on the map = 200,000 cm on the ground. Now convert centimetres to kilometres: 100,000 cm = 1 km. So, 200,000 cm = 2 km. Therefore, the statement scale is: 1 cm on the map represents 2 km on the ground. So the correct option is C.",
+   "stem": "The scale of the map in statement form is",
+   "image": "/images/waec/geography/2025/waec-2025-geo-obj-map.png",
+   "note": "Answer (C) verified against the downloaded map: scale printed 1:200,000, so 1 cm = 200,000 cm = 2 km."
+  },
+  {
+   "correct": "C",
+   "diagramNote": "IJAMO DISTRICT topographic map (scale 1:200,000); figure saved locally.",
+   "hasDiagram": true,
+   "id": "waec-geo-2025-002",
+   "intro": "Study the map of IJAMO DISTRICT and use it to answer questions 1 to 10",
+   "number": 2,
+   "options": {
+    "A": "32°",
+    "B": "58°",
+    "C": "302°",
+    "D": "350°"
+   },
+   "solution": "Option C: 302°. To find the bearing of Ebie from Oze, imagine standing at Oze and looking towards Ebie. Ebie is located to the north-west of Oze on the map. Bearings are measured clockwise from North. So: 0° or 360° = North; 270° = West. Since Ebie is between north and west, the bearing must be between 270° and 360°. Among the options, the only reasonable north-west bearing is 302°. So the approximate bearing of Ebie from Oze is 302°.",
+   "stem": "What is the approximate bearing of Ebie from Oze?",
+   "image": "/images/waec/geography/2025/waec-2025-geo-obj-map.png",
+   "note": "Answer (C) verified against the downloaded map: Ebie lies north-west of Oze (measured bearing ~291 deg from the settlement centres; 302 deg is the only north-west option)."
+  },
+  {
+   "correct": "A",
+   "diagramNote": "IJAMO DISTRICT topographic map (scale 1:200,000); figure saved locally.",
+   "hasDiagram": true,
+   "id": "waec-geo-2025-003",
+   "intro": "Study the map of IJAMO DISTRICT and use it to answer questions 1 to 10",
+   "number": 3,
+   "options": {
+    "A": "1: 100,000",
+    "B": "1: 200,000",
+    "C": "1: 300,000",
+    "D": "1:400,000"
+   },
+   "solution": "Option A: 1: 100,000. The original map scale is: 1:200,000. This means: 1 cm on the map represents 200,000 cm on the ground. If the map is enlarged to twice its original size, every distance on the map becomes twice as long. So the new scale denominator is divided by 2: 200,000/2 = 100,000. Therefore, the new Representative Fraction is: 1:100,000. So the correct option is A.",
+   "stem": "What will be the new scale of the map in Representative Fraction if the map is enlarged to twice its original size?",
+   "image": "/images/waec/geography/2025/waec-2025-geo-obj-map.png",
+   "note": "Answer (A) verified: enlarging 2x halves the RF denominator, 200,000/2 = 100,000."
+  },
+  {
+   "correct": "C",
+   "diagramNote": "IJAMO DISTRICT topographic map (scale 1:200,000); figure saved locally.",
+   "hasDiagram": true,
+   "id": "waec-geo-2025-004",
+   "intro": "Study the map of IJAMO DISTRICT and use it to answer questions 1 to 10",
+   "number": 4,
+   "options": {
+    "A": "5",
+    "B": "4",
+    "C": "2",
+    "D": "1"
+   },
+   "solution": "Option C: 2. River Momi has two tributaries joining it on the map: River Eko and River Ose. A tributary is a smaller river or stream that flows into a larger river. On the map, both R. Eko and R. Ose flow into R. Momi, so the number of tributaries is 2. So the correct answer is C.",
+   "stem": "How many tributaries has River Momi?",
+   "image": "/images/waec/geography/2025/waec-2025-geo-obj-map.png",
+   "note": "Answer (C) verified against the downloaded map: R. Eko and R. Ose both join R. Momi (2 tributaries)."
+  },
+  {
+   "correct": "B",
+   "diagramNote": "IJAMO DISTRICT topographic map (scale 1:200,000); figure saved locally.",
+   "hasDiagram": true,
+   "id": "waec-geo-2025-005",
+   "intro": "Study the map of IJAMO DISTRICT and use it to answer questions 1 to 10",
+   "number": 5,
+   "options": {
+    "A": "fishing",
+    "B": "agriculture",
+    "C": "mining",
+    "D": "botany"
+   },
+   "solution": "Option B: agriculture. IJAMO settlement is surrounded by symbols for scattered cultivation on the map. Scattered cultivation means the land is being used for growing crops, so the people are likely involved in farming. Fishing would be more likely if the settlement was mainly beside a large river or lake. Mining would require evidence such as quarry or mineral symbols, which are not shown. Botany is the study of plants, not a common occupation shown by map evidence. So, the likely occupation of the people of IJAMO settlement is agriculture.",
+   "stem": "What is the likely occupation of the people of IJAMO settlement",
+   "image": "/images/waec/geography/2025/waec-2025-geo-obj-map.png",
+   "note": "Answer (B) verified against the downloaded map: IJAMO is surrounded by scattered-cultivation symbols."
+  },
+  {
+   "correct": "B",
+   "diagramNote": "IJAMO DISTRICT topographic map (scale 1:200,000); figure saved locally.",
+   "hasDiagram": true,
+   "id": "waec-geo-2025-006",
+   "intro": "Study the map of IJAMO DISTRICT and use it to answer questions 1 to 10",
+   "number": 6,
+   "options": {
+    "A": "1101 km²",
+    "B": "832 km²",
+    "C": "823 km²",
+    "D": "332 km²"
+   },
+   "solution": "Option B: 832 km². Correct answer: B: (832 km²). The scale of the map is: 1:200,000. This means: 1 cm on the map = 200,000 cm on the ground. Convert 200,000 cm to kilometres: 200,000 cm = 2 km. So: 1 cm = 2 km. From the map, the mapped area is approximately: 20.4 cm × 10.2 cm. Convert both to real ground distances: 20.4 × 2 = 40.8 km; 10.2 × 2 = 20.4 km. Now find the area: Area = 40.8 × 20.4 = 832.32 km². Approximately: 832 km². So the answer is B: (832 km²).",
+   "stem": "The area of the map is approximately",
+   "image": "/images/waec/geography/2025/waec-2025-geo-obj-map.png",
+   "note": "Answer (B) verified: 20.4 cm x 10.2 cm on the map (frame ratio in the figure matches) x 2 km/cm gives 40.8 x 20.4 = 832.32 km2, approx. 832 km2."
+  },
+  {
+   "correct": "C",
+   "diagramNote": "IJAMO DISTRICT topographic map (scale 1:200,000); figure saved locally.",
+   "hasDiagram": true,
+   "id": "waec-geo-2025-007",
+   "intro": "Study the map of IJAMO DISTRICT and use it to answer questions 1 to 10",
+   "number": 7,
+   "options": {
+    "A": "7 kilometers",
+    "B": "10 kilometers",
+    "C": "15 kilometers",
+    "D": "17 kilometers"
+   },
+   "solution": "Option C: 15 kilometers. Two settlements are intervisible when you can see one from the other without a high landform blocking the view. From KUSH to Musa, the line of sight passes across closely spaced contour lines and higher ground around about (200 m) to (250 m). These close contours show a steep highland/ridge between them. That high ground blocks the view, so Musa is not intervisible from KUSH. Oju and Danki are along the road direction with no major high ridge blocking the view, while Kalu is not as clearly blocked as Musa. Therefore, the exception is Musa.",
+   "stem": "The distance in kilometres as the crow flies from Ofa to Yot is approximately",
+   "image": "/images/waec/geography/2025/waec-2025-geo-obj-map.png",
+   "flag": "EXPLANATION_MISMATCH + STEM_UNANSWERABLE: the stem asks the Ofa–Yot distance, but no settlement 'Ofa' appears on the IJAMO DISTRICT map (settlements are Ego, Ebie, Oze, Yot, Olia, Asebe, IJAMO, Foda); the explanation body is about intervisibility of KUSH/Musa, settlements not on this map at all. Marked answer C (15 km) recorded as shown but unverifiable.",
+   "stemIncomplete": true
+  },
+  {
+   "correct": "B",
+   "diagramNote": "IJAMO DISTRICT topographic map (scale 1:200,000); figure saved locally.",
+   "hasDiagram": true,
+   "id": "waec-geo-2025-008",
+   "intro": "Study the map of IJAMO DISTRICT and use it to answer questions 1 to 10",
+   "number": 8,
+   "options": {
+    "A": "Ijamo",
+    "B": "Oze",
+    "C": "Foda",
+    "D": "Asebe"
+   },
+   "solution": "Option B: Oze. Correct answer: B: Oze. On the map, settlements are represented by small square symbols. To find the second largest settlement, we compare the number of settlement squares in the options. Ijamo has the highest number of squares, so it is the largest settlement. After Ijamo, Oze has more settlement squares than Asebe and Foda. So the order is approximately: Ijamo > Oze > Asebe > Foda. Therefore, the second largest settlement on the mapped area is Oze.",
+   "stem": "The second largest settlement on the mapped area is",
+   "image": "/images/waec/geography/2025/waec-2025-geo-obj-map.png",
+   "note": "Answer (B) verified against the downloaded map by counting settlement squares: IJAMO ~20 (largest), Oze 7, Ebie 6, Ego ~5."
+  },
+  {
+   "correct": "A",
+   "diagramNote": "IJAMO DISTRICT topographic map (scale 1:200,000); figure saved locally.",
+   "hasDiagram": true,
+   "id": "waec-geo-2025-009",
+   "intro": "Study the map of IJAMO DISTRICT and use it to answer questions 1 to 10",
+   "number": 9,
+   "options": {
+    "A": "northern part of the mapped area",
+    "B": "western part of the mapped area",
+    "C": "southern part of the mapped area",
+    "D": "eastern part of the mapped area"
+   },
+   "solution": "Option A: northern part of the mapped area. Correct answer: A: northern part of the mapped area. Ebie settlement is shown close to the top of the map. On maps, the top part represents the north, especially since the north arrow on the right points upward. So, because Ebie is located near the upper part of the mapped area, it is in the northern part of the mapped area. Therefore, the correct answer is A.",
+   "stem": "Ebie settlement is located in the",
+   "image": "/images/waec/geography/2025/waec-2025-geo-obj-map.png",
+   "note": "Answer (A) verified against the downloaded map: Ebie is at the top (north) of the mapped area."
+  },
+  {
+   "correct": "B",
+   "diagramNote": "IJAMO DISTRICT topographic map (scale 1:200,000); figure saved locally.",
+   "hasDiagram": true,
+   "id": "waec-geo-2025-010",
+   "intro": "Study the map of IJAMO DISTRICT and use it to answer questions 1 to 10",
+   "number": 10,
+   "options": {
+    "A": "hachure",
+    "B": "spot height",
+    "C": "benchmark",
+    "D": "valley"
+   },
+   "solution": "Option B: spot height. The symbol •845 is a dot with a height figure (845 m) in the north-eastern part of the mapped area. A dot with a figure giving the height of a point is a spot height. A hachure is a short line used to show steep slopes, not a numbered dot, and a benchmark is marked BM. So the correct option is B.",
+   "stem": "The symbol •845 in the northeastern part of the mapped area is known as",
+   "image": "/images/waec/geography/2025/waec-2025-geo-obj-map.png",
+   "note": "FIXED 2026-12-10: correct A->B — the site marked A (hachure) but pasted Q9's explanation verbatim; a dot with a height figure (•845) is a spot height by definition, and a hachure is a short slope tick, never a numbered dot. Solution rewritten; the 845 figure is visible in the north-eastern corner of the downloaded map."
+  },
+  {
+   "correct": "A",
+   "diagramNote": "Station Q temperature/rainfall table; figure saved locally.",
+   "hasDiagram": true,
+   "id": "waec-geo-2025-011",
+   "intro": "The table shows the temperature and rainfall distribution of Station Q. Study and use it to answer questions 11 to 13",
+   "number": 11,
+   "options": {
+    "A": "14°C",
+    "B": "21°C",
+    "C": "27°C",
+    "D": "35°C"
+   },
+   "solution": "Option A: 14°C. Annual range of temperature means: Highest temperature - Lowest temperature. From the table: Highest temperature = 35°C in December; Lowest temperature = 21°C in January. So, 35°C - 21°C = 14°C. Therefore, the annual range of temperature for Station Q is 14°C.",
+   "stem": "What is the annual range of temperature for station Q",
+   "image": "/images/waec/geography/2025/waec-2025-geo-obj-table.png",
+   "note": "Answer (A) verified against the downloaded table: highest 35 degC (Dec), lowest 21 degC (Jan); 35 - 21 = 14 degC."
+  },
+  {
+   "correct": "B",
+   "diagramNote": "Station Q temperature/rainfall table; figure saved locally.",
+   "hasDiagram": true,
+   "id": "waec-geo-2025-012",
+   "intro": "The table shows the temperature and rainfall distribution of Station Q. Study and use it to answer questions 11 to 13",
+   "number": 12,
+   "options": {
+    "A": "10",
+    "B": "5",
+    "C": "4",
+    "D": "2"
+   },
+   "solution": "Option B: 5. The annual range of temperature means: Highest monthly temperature - Lowest monthly temperature. From the table: Highest temperature = 28°C; Lowest temperature = 26°C. So, 28°C - 26°C = 2°C. Therefore, the annual range of temperature is 2°C.",
+   "stem": "How many months of dry season has the station?",
+   "image": "/images/waec/geography/2025/waec-2025-geo-obj-table.png",
+   "flag": "EXPLANATION_MISMATCH + ANSWER_UNSUPPORTED: the explanation answers a different question (annual range of temperature, 2°C) using values (highest 28°C, lowest 26°C) that do not appear in the Station Q table; the table as read gives rainfall 0, 0, 11, 13, 71, 121, 211, 302, 130, 12, 0, 0 mm, for which no standard dry-season count gives 5 (zero-rain months = 4; months under 25 mm = 7; Nov–Apr = 6). Marked answer B (5) kept as shown but unsupported."
+  },
+  {
+   "correct": "B",
+   "diagramNote": "Station Q temperature/rainfall table; figure saved locally.",
+   "hasDiagram": true,
+   "id": "waec-geo-2025-013",
+   "intro": "The table shows the temperature and rainfall distribution of Station Q. Study and use it to answer questions 11 to 13",
+   "number": 13,
+   "options": {
+    "A": "726 mm",
+    "B": "871 mm",
+    "C": "360 mm",
+    "D": "148 mm"
+   },
+   "solution": "Option B: 871 mm. Annual rainfall means the total rainfall for all the 12 months in a year. From the table: 0 + 0 + 11 + 13 + 71 + 121 + 211 + 302 + 130 + 12 + 0 + 0. Now add step by step: 11 + 13 = 24; 24 + 71 = 95; 95 + 121 = 216; 216 + 211 = 427; 427 + 302 = 729; 729 + 130 = 859; 859 + 12 = 871. So, the annual rainfall recorded at Station Q is 871 mm.",
+   "stem": "The annual rainfall recorded at Station Q is",
+   "image": "/images/waec/geography/2025/waec-2025-geo-obj-table.png",
+   "note": "Answer (B) verified against the downloaded table: monthly rainfall 0+0+11+13+71+121+211+302+130+12+0+0 = 871 mm."
+  },
+  {
+   "correct": "D",
+   "id": "waec-geo-2025-014",
+   "number": 14,
+   "options": {
+    "A": "convectional rainfall",
+    "B": "relief rainfall",
+    "C": "orographic",
+    "D": "frontal rainfall"
+   },
+   "solution": "Option D: frontal rainfall. Frontal rainfall occurs when two air masses with different characteristics meet. For example, a warm moist air mass may meet a cold dry air mass. The warm air is forced to rise over the cold air. As it rises, it cools, condenses, forms clouds, and rainfall occurs. So, rainfall caused by the meeting of different air masses is called frontal rainfall.",
+   "stem": "Which of the following types of rainfall occurs when air masses of different characteristics meet and their air mixes",
+   "note": "NOTE 2026-12-10: options B (relief rainfall) and C (orographic) name the same rainfall type, but both are wrong for this stem — rainfall from meeting air masses is frontal (D), which is uniquely correct — so the question is kept, not flagged."
+  },
+  {
+   "correct": "A",
+   "id": "waec-geo-2025-015",
+   "number": 15,
+   "options": {
+    "A": "blow hole",
+    "B": "tombolo",
+    "C": "beach",
+    "D": "spit"
+   },
+   "solution": "Option A: blow hole. The correct coastal feature is a blow hole. A blow hole is formed by wave erosion. Waves attack a weakness in a cliff and form a cave. Over time, the cave may extend upward until it reaches the top of the cliff. When waves enter the cave, air is compressed and expanded repeatedly. This helps to enlarge the opening. So a feature that connects the top of a cliff to the sea and has a narrow chimney-like opening is a blow hole.",
+   "stem": "Which coastal feature has the following characteristics? I. produced by wave erosion II. enlarges through alternate compression and expansion of air III. connects the top of the cliff to the sea IV. has narrow, chimney like opening"
+  },
+  {
+   "correct": "B",
+   "id": "waec-geo-2025-016",
+   "number": 16,
+   "options": {
+    "A": "growing very short and in layers",
+    "B": "lying dormant during the long drought",
+    "C": "having shallow roots which spread near the surface",
+    "D": "having evergreen leaves"
+   },
+   "solution": "Option B: lying dormant during the long drought. Savanna regions usually have a long dry season and a short wet season. During the long dry season, many savanna grasses become dry and stop growing actively. This is called being dormant. When rainfall returns, the grasses grow again quickly. So, the grass adapts to the savanna climate by lying dormant during the long drought.",
+   "stem": "The grass in the Savanna regions has adapted to the climate by"
+  },
+  {
+   "correct": "C",
+   "id": "waec-geo-2025-017",
+   "number": 17,
+   "options": {
+    "A": "isohaline",
+    "B": "isohyet",
+    "C": "isobar",
+    "D": "isoneph"
+   },
+   "solution": "Option C: isobar. A line joining places of equal atmospheric pressure on a map is called an isobar. Let us compare the options: Isohyet joins places of equal rainfall. Isohaline joins places of equal salinity. Isoneph joins places of equal cloud cover. Isobar joins places of equal atmospheric pressure. Therefore, the correct answer is isobar.",
+   "stem": "A line drawn on maps joining places of equal atmospheric pressure is called"
+  },
+  {
+   "correct": "D",
+   "id": "waec-geo-2025-018",
+   "number": 18,
+   "options": {
+    "A": "Tropic of cancer",
+    "B": "Arctic of circle",
+    "C": "Antarctic circle",
+    "D": "Tropic of Capricorn"
+   },
+   "solution": "Option D: Tropic of Capricorn. On 22nd December, the sun is overhead at midday along the Tropic of Capricorn. This is called the December solstice. At this time, the Southern Hemisphere receives more direct sunlight, while the Northern Hemisphere experiences winter. So, on 22nd December, the overhead sun is at the Tropic of Capricorn.",
+   "stem": "On the 22nd of December, the sun is overhead at midday along the",
+   "note": "FIXED 2026-12-10: option B typo 'Arctic of circle' -> 'Arctic Circle'. Marked answer D verified: on 22 December the sun is overhead at the Tropic of Capricorn."
+  },
+  {
+   "correct": "D",
+   "id": "waec-geo-2025-019",
+   "number": 19,
+   "options": {
+    "A": "25.5°C",
+    "B": "32.5°C",
+    "C": "35.9°C",
+    "D": "39.5°C"
+   },
+   "solution": "Option D: 39.5°C. Correct answer: D: (39.5°C). In Geography, temperature usually decreases by about 6.5°C per 1000 m. This is called the environmental lapse rate. The mountain height is 5000 m. So, the temperature difference is: (5000/1000) × 6.5 = 5 × 6.5 = 32.5°C. The top of the mountain is colder, while the foot is warmer. Temperature at the foot: 7°C + 32.5°C = 39.5°C. Therefore, the temperature at the foot of the mountain is 39.5°C.",
+   "stem": "The temperature at the top of a mountain is 7°C. What will be the temperature at the foot of the mountain if it is 5000 metres above the sea level"
+  },
+  {
+   "correct": "A",
+   "id": "waec-geo-2025-020",
+   "number": 20,
+   "options": {
+    "A": "21st June and 22nd December",
+    "B": "21st March and 23rd December",
+    "C": "21st March and 21st June",
+    "D": "23rd September and 22nd December"
+   },
+   "solution": "Option A: 21st June and 22nd December. Solstices occur around 21st June and 22nd December. On 21st June, the sun is overhead at the Tropic of Cancer. On 22nd December, the sun is overhead at the Tropic of Capricorn. These two dates are known as the June solstice and the December solstice. So, the correct pair is 21st June and 22nd December.",
+   "stem": "On which of the following pairs of dates do solstices occur"
+  },
+  {
+   "correct": "B",
+   "id": "waec-geo-2025-021",
+   "number": 21,
+   "options": {
+    "A": "block disintegration",
+    "B": "hydrolysis",
+    "C": "exfoliation",
+    "D": "salt wedging"
+   },
+   "solution": "Option B: hydrolysis. Hydrolysis is a process of chemical weathering. Chemical weathering happens when rocks are broken down by chemical reactions. In hydrolysis, water reacts chemically with minerals in rocks, causing the rocks to decompose or change. The other options are mainly physical weathering processes: Block disintegration is physical weathering. Exfoliation is physical weathering. Salt wedging is physical weathering. Therefore, the correct answer is hydrolysis.",
+   "stem": "Which of the following is a process of chemical weathering"
+  },
+  {
+   "correct": "B",
+   "id": "waec-geo-2025-022",
+   "number": 22,
+   "options": {
+    "A": "folding",
+    "B": "faulting",
+    "C": "vulcanicity",
+    "D": "residual mountain"
+   },
+   "solution": "Option B: faulting. Rift valleys are formed mainly by faulting. Faulting occurs when forces inside the earth cause cracks or fractures in the earth's crust. When the land between two faults sinks down, a rift valley is formed. So, rift valleys are landforms associated with faulting.",
+   "stem": "Rift valleys are landforms associated with"
+  },
+  {
+   "correct": "B",
+   "id": "waec-geo-2025-023",
+   "number": 23,
+   "options": {
+    "A": "I and II only",
+    "B": "I and III only",
+    "C": "II and III only",
+    "D": "III and IV only"
+   },
+   "solution": "Option B: I and III only. In hot deserts, wind erosion wears away rocks and shapes the land mainly by abrasion and deflation. (I.) Zeugen — produced by wind erosion, especially where softer rock is worn away faster than harder rock. (III.) Yardang — also produced by wind erosion, forming long, narrow ridges shaped by strong prevailing winds. But: (II.) Seif is a sand dune, so it is mainly formed by wind deposition, not erosion. (IV.) Barchan is also a crescent-shaped sand dune formed by wind deposition. So the wind erosion landforms are Zeugen and Yardang, which are (I) and (III).",
+   "stem": "Which of the following pairs of landforms are produced by wind erosion in hot desert? I. Zeugen II. Seif III. Yardang IV. Barchan"
+  },
+  {
+   "correct": "C",
+   "id": "waec-geo-2025-024",
+   "number": 24,
+   "options": {
+    "A": "sun comes between the earth and the moon",
+    "B": "moon comes between the sun and the moon",
+    "C": "earth comes between the sun and the moon",
+    "D": "sun misses its orbit"
+   },
+   "solution": "Option C: earth comes between the sun and the moon. A lunar eclipse occurs when the earth comes between the sun and the moon. The arrangement is: Sun → Earth → Moon. The earth blocks sunlight from reaching the moon. As a result, the earth's shadow falls on the moon. So, a lunar eclipse occurs when the earth comes between the sun and the moon.",
+   "stem": "A lunar eclipse occurs when the"
+  },
+  {
+   "correct": "C",
+   "id": "waec-geo-2025-025",
+   "number": 25,
+   "options": {
+    "A": "prevent evaporation of water from the earth's surface",
+    "B": "absorb the carbon dioxide in the atmosphere",
+    "C": "absorb ultraviolet radiation from the sun",
+    "D": "absorb water vapour from the atmosphere"
+   },
+   "solution": "Option C: absorb ultraviolet radiation from the sun. The most useful function of the ozone layer is that it absorbs ultraviolet radiation from the sun. Ultraviolet radiation can be harmful to living things. It can damage the skin, eyes, and plants. The ozone layer acts like a protective shield in the atmosphere. So, the ozone layer helps protect life on earth by absorbing ultraviolet radiation.",
+   "stem": "The most useful function of the ozone layer in the atmosphere is to"
+  },
+  {
+   "correct": "C",
+   "id": "waec-geo-2025-026",
+   "number": 26,
+   "options": {
+    "A": "mantle, crust and core",
+    "B": "crust, core and mantle",
+    "C": "core, mantle and crust",
+    "D": "mantle, core and crust"
+   },
+   "solution": "Option C: core, mantle and crust. The internal structure of the earth, from the innermost part to the outermost part, is: Core → Mantle → Crust. The core is the innermost layer. The mantle lies between the core and the crust. The crust is the outermost layer where we live. Therefore, the correct sequence is: core, mantle and crust.",
+   "stem": "Which of the following is the correct sequence of the components of the internal structure of the earth"
+  },
+  {
+   "correct": "B",
+   "id": "waec-geo-2025-027",
+   "number": 27,
+   "options": {
+    "A": "Mars",
+    "B": "Mercury",
+    "C": "Venus",
+    "D": "Earth"
+   },
+   "solution": "Option B: Mercury. Mercury is both the smallest planet and the closest planet to the Sun in the present solar system. Historically, Pluto was once counted as a planet, but since 2006, Pluto has been classified as a dwarf planet. So among the eight planets, Mercury is the smallest. So the correct answer is B: Mercury.",
+   "stem": "The smallest and closest planet to the sun in the solar system is"
+  },
+  {
+   "correct": "B",
+   "id": "waec-geo-2025-028",
+   "number": 28,
+   "options": {
+    "A": "5:00a.m",
+    "B": "5:00p.m",
+    "C": "4:00 p.m",
+    "D": "4:00 a.m"
+   },
+   "solution": "Option B: 5:00p.m. Town A is at 134°E and Town B is at 120°W. Since one town is in the east and the other is in the west, we add the longitudes: 134° + 120° = 254°. Every 15° of longitude gives 1 hour time difference: 254/15 ≈ 17 hours. Town A is in the east, so it is ahead of Town B. So, Town B is about 17 hours behind Town A. 10:00am - 17 hours = 5:00pm. This is 5:00pm of the previous day, but the option only gives the time. So the correct answer is B: 5:00p.m.",
+   "stem": "If someone in Town A located on longitude 134°E telephones a friend in Town B located on longitude 120°W at 10:00am, at what time will his friend in Town B receive the call"
+  },
+  {
+   "correct": "D",
+   "id": "waec-geo-2025-029",
+   "number": 29,
+   "options": {
+    "A": "sheet erosion",
+    "B": "vertical erosion",
+    "C": "lateral erosion",
+    "D": "headward erosion"
+   },
+   "solution": "Option D: headward erosion. A river valley increases in length through headward erosion. Headward erosion means the river cuts backward towards its source. This makes the valley grow longer. Vertical erosion deepens the valley. Lateral erosion widens the valley. Headward erosion lengthens the valley. So the correct answer is D: headward erosion.",
+   "stem": "A river's valley increases in length through the process of"
+  },
+  {
+   "correct": "A",
+   "id": "waec-geo-2025-030",
+   "number": 30,
+   "options": {
+    "A": "lopolith",
+    "B": "lava cone",
+    "C": "crater",
+    "D": "composite cone"
+   },
+   "solution": "Option A: lopolith. An intrusive volcanic feature forms when magma cools and solidifies inside the earth's crust. A lopolith is an intrusive igneous feature. It is usually saucer-shaped. The others, such as lava cone, crater, and composite cone, are mainly extrusive volcanic features because they form on the earth's surface. So the correct answer is A: lopolith.",
+   "stem": "Which of the following is an intrusive volcanic feature?"
+  },
+  {
+   "correct": "B",
+   "id": "waec-geo-2025-031",
+   "number": 31,
+   "options": {
+    "A": "annual range of temperature is more than 50°C",
+    "B": "a concentration of rainfall in winter and a dry warm summer",
+    "C": "temperature range from 28°C in summer to 17°C in winter",
+    "D": "annual rainfall is less than 250mm"
+   },
+   "solution": "Option B: a concentration of rainfall in winter and a dry warm summer. A major characteristic of the Mediterranean climate is dry warm summers and rainfall in winter. This climate is common around the Mediterranean Sea, parts of California, central Chile, South Africa, and southwestern Australia. The key phrase to remember is: Mediterranean climate = wet winter and dry summer. So the correct answer is B: a concentration of rainfall in winter and a dry warm summer.",
+   "stem": "A major characteristic of the Mediterranean climate is"
+  },
+  {
+   "correct": "D",
+   "diagramNote": "Interior view of a limestone cave with landform X marked; figure saved locally.",
+   "hasDiagram": true,
+   "id": "waec-geo-2025-032",
+   "intro": "The diagram shows the interior view of a limestone cave. Study and use it to answer question 32",
+   "number": 32,
+   "options": {
+    "A": "stalagmite",
+    "B": "grike",
+    "C": "clint",
+    "D": "stalactite"
+   },
+   "solution": "Option D: stalactite. The landform marked (X) is hanging down from the roof of the limestone cave. A stalactite is formed when water containing dissolved limestone drips from the cave roof. As the water evaporates, it leaves behind calcium carbonate, and the deposit grows downward from the ceiling. Remember it this way: Stalactite = holds tight to the ceiling. Stalagmite = grows up from the ground. So, since (X) is hanging from the cave roof, it is a stalactite.",
+   "stem": "The landform marked X is",
+   "image": "/images/waec/geography/2025/waec-2025-geo-obj-32.png",
+   "note": "Answer (D) verified against the downloaded figure: X points to a deposit hanging down from the cave roof, a stalactite (grike/clint are limestone-pavement features, not cave deposits)."
+  },
+  {
+   "correct": "B",
+   "id": "waec-geo-2025-033",
+   "number": 33,
+   "options": {
+    "A": "metamorphic rock",
+    "B": "igneous rock",
+    "C": "sedimentary rock",
+    "D": "fossilized rock"
+   },
+   "solution": "Option B: igneous rock. Gabbro is an example of an igneous rock. It forms when magma cools and solidifies beneath the earth's surface. Because it forms underground, gabbro is also called an intrusive igneous rock. So the correct answer is B: igneous rock.",
+   "stem": "Gabbro is an example of"
+  },
+  {
+   "correct": "D",
+   "id": "waec-geo-2025-034",
+   "number": 34,
+   "options": {
+    "A": "abrasion",
+    "B": "attrition",
+    "C": "traction",
+    "D": "deflation"
+   },
+   "solution": "Option D: deflation. The process described is deflation. Deflation occurs when strong winds lift and blow away loose sand and dust particles from the desert surface. This lowers the surface of the desert over time. Abrasion means wind uses sand particles to wear away rocks. Attrition means particles collide and become smaller. Traction means particles roll along the ground. Deflation means wind removes loose particles. So the correct answer is D: deflation.",
+   "stem": "The process by which strong winds lower the surface of deserts by lifting and blowing away of loose sand particles is known as"
+  },
+  {
+   "correct": "A",
+   "id": "waec-geo-2025-035",
+   "number": 35,
+   "options": {
+    "A": "pollution",
+    "B": "balance",
+    "C": "interaction",
+    "D": "intervention"
+   },
+   "solution": "Option A: pollution. The introduction of harmful substances into the environment is called environmental pollution. For example, smoke, sewage, oil spills, plastics, and poisonous chemicals can pollute the environment. So the correct answer is A: pollution.",
+   "stem": "The introduction of harmful substances into the environment is known as environmental"
+  },
+  {
+   "correct": "B",
+   "id": "waec-geo-2025-036",
+   "number": 36,
+   "options": {
+    "A": "unemployment",
+    "B": "administration",
+    "C": "food crop supply",
+    "D": "trade deficit"
+   },
+   "solution": "Option B: administration. Urban settlements provide several services to rural settlements, such as administration, banking, education, hospitals, markets, and communication services. Rural areas usually supply food crops and raw materials to urban areas, while urban areas provide administrative and service functions to rural areas. So the correct answer is B: administration.",
+   "stem": "Which of the following is a function of urban settlements to rural settlements"
+  },
+  {
+   "correct": "C",
+   "id": "waec-geo-2025-037",
+   "number": 37,
+   "options": {
+    "A": "colonial ties",
+    "B": "differences in climate",
+    "C": "similarity of products",
+    "D": "political instability"
+   },
+   "solution": "Option C: similarity of products. The correct answer is similarity of products. Most West African countries produce and export similar primary products such as cocoa, groundnuts, palm oil, crude oil, timber and minerals. Because their products are similar, one country may not have much need to buy from another country nearby. For example, if two countries both produce cocoa, trade between them will be low because they are offering almost the same thing. Historically, during the colonial period, many West African countries were also made to trade more with Europe than with one another. But from the options given, the major direct reason is similarity of products.",
+   "stem": "A major reason for low volume of trade among West African countries is"
+  },
+  {
+   "correct": "C",
+   "id": "waec-geo-2025-038",
+   "number": 38,
+   "options": {
+    "A": "service industry",
+    "B": "primary industry",
+    "C": "secondary industry",
+    "D": "tertiary industry"
+   },
+   "solution": "Option C: secondary industry. The correct answer is secondary industry. A secondary industry is an industry that changes raw materials into finished or semi-finished goods. Raw materials may come from: Agriculture: cotton, cocoa, rubber; Mining: iron ore, gold, crude oil; Fishing: fish and other seafood. For example, a textile factory uses cotton from agriculture to make clothes. A steel factory uses iron ore from mining to make steel. So, industries that use raw materials from agriculture, mining and fishing are secondary industries.",
+   "stem": "Which of the following classes of industry uses raw materials from agriculture, mining and fishing?",
+   "note": "NOTE 2026-12-10: options A (service industry) and D (tertiary industry) name the same class, but both are wrong for this stem — industries using raw materials from agriculture, mining and fishing are secondary (C), which is uniquely correct — so the question is kept, not flagged."
+  },
+  {
+   "correct": "D",
+   "id": "waec-geo-2025-039",
+   "number": 39,
+   "options": {
+    "A": "limited number of airports in Africa",
+    "B": "discomfort of travelling by air",
+    "C": "high airline operation taxes",
+    "D": "expensive nature of travelling by air"
+   },
+   "solution": "Option D: expensive nature of travelling by air. The correct answer is expensive nature of travelling by air. Air transport is usually the fastest means of transportation, but it is also very costly. Many people in Africa prefer road, rail or water transport because air tickets are too expensive for the average person. So, even though air transport saves time, it is less patronized because many people cannot afford it. Therefore, the major reason is the expensive nature of travelling by air.",
+   "stem": "One major reason for which air transportation is less patronized in Africa is due to the"
+  },
+  {
+   "correct": "A",
+   "id": "waec-geo-2025-040",
+   "number": 40,
+   "options": {
+    "A": "educating couples on the need to give birth to fewer children",
+    "B": "advising its citizens to emigrate to other countries and return to their home country a year later",
+    "C": "sensitizing its citizens to engage in agriculture",
+    "D": "discouraging rural-urban migration"
+   },
+   "solution": "Option A: educating couples on the need to give birth to fewer children. The correct answer is educating couples on the need to give birth to fewer children. Over-population means the number of people in a country is too high compared with available resources like food, jobs, houses, schools and hospitals. One effective way to solve this problem is through population education and family planning. When couples understand the benefits of having fewer children, they can plan their families better. This helps to reduce pressure on national resources and improves the standard of living.",
+   "stem": "One of the most effective ways of solving the problem of over-population in any country is by"
+  },
+  {
+   "correct": "C",
+   "id": "waec-geo-2025-041",
+   "number": 41,
+   "options": {
+    "A": "function",
+    "B": "location",
+    "C": "size",
+    "D": "shape"
+   },
+   "solution": "Option C: size. The correct answer is size. Farmsteads, hamlets, villages and towns are classified according to how large or small the settlements are. A farmstead is usually very small. A hamlet is bigger than a farmstead but smaller than a village. A village is larger than a hamlet. A town is larger than a village. So, this classification is based on size, not function, location or shape.",
+   "stem": "Farmsteads, hamlets, villages and town are classification of settlements based on"
+  },
+  {
+   "correct": "A",
+   "id": "waec-geo-2025-042",
+   "number": 42,
+   "options": {
+    "A": "I and II only",
+    "B": "II and IV only",
+    "C": "III and IV only",
+    "D": "I and IV only"
+   },
+   "solution": "Option A: I and II only. The correct answer is I and II only. Industries are established in urban centres mainly because they create: I. Employment — people get jobs in factories, offices and related businesses. II. Revenue generation — industries pay taxes and help the government earn money. Religious tolerance is not a major reason for establishing industries. Unemployment is a problem industries may help to reduce, but it is not listed here as a positive reason in the same way as employment. So the correct pair is I and II only.",
+   "stem": "Which of the following pairs are reasons for establishing industries in urban centre? I. Employment II. Revenue generation III. Religious tolerance IV. Unemployment"
+  },
+  {
+   "correct": "C",
+   "id": "waec-geo-2025-043",
+   "number": 43,
+   "options": {
+    "A": "mining equipment",
+    "B": "manufacturing goods",
+    "C": "agricultural products",
+    "D": "automobile"
+   },
+   "solution": "Option C: agricultural products. The correct answer is agricultural products. Most developing countries sell mainly primary products in the global market. These include agricultural goods such as cocoa, coffee, cotton, rubber, palm oil and groundnuts. Historically, many developing countries, especially in Africa, were colonial economies that produced raw materials for industries in Europe. This pattern still affects their exports today. So, most developing countries offer mainly agricultural products for sale in the global market.",
+   "stem": "Which of the following types of goods is offered for sale at the global market by most developing countries"
+  },
+  {
+   "correct": "A",
+   "id": "waec-geo-2025-044",
+   "number": 44,
+   "options": {
+    "A": "tourism",
+    "B": "commerce",
+    "C": "banking",
+    "D": "refugee"
+   },
+   "solution": "Option A: tourism. A resort is a place where people go for relaxation, recreation and holidays. So, the term resort is usually associated with tourism. Examples include beach resorts, mountain resorts and holiday resorts.",
+   "stem": "The term resort is usually associated with"
+  },
+  {
+   "correct": "A",
+   "id": "waec-geo-2025-045",
+   "number": 45,
+   "options": {
+    "A": "12 countries",
+    "B": "13 countries",
+    "C": "15 countries",
+    "D": "16 countries"
+   },
+   "solution": "Option A: 12 countries. ECOWAS membership is now a current-affairs issue. Historically, many Geography textbooks taught that ECOWAS had 15 countries. But Burkina Faso, Mali and Niger formally withdrew from ECOWAS on January 29, 2025. ECOWAS' current member-states page now lists 12 member countries. So, for the 2025/current context: 15 - 3 = 12. Therefore, the correct answer is 12 countries.",
+   "stem": "The membership of the Economic Community of West African States (ECOWAS) consists of",
+   "flag": "ANSWER_SUSPECT: the stem carries no date framing; 15 (option C) is the membership as the paper was set and as textbooks teach, while 12 (option A) is the membership after Burkina Faso, Mali and Niger withdrew on 29 Jan 2025, before the May/June sitting. Which the marking scheme expects cannot be settled from the question's wording. Marked answer A (12) kept as shown."
+  },
+  {
+   "correct": "C",
+   "id": "waec-geo-2025-046",
+   "number": 46,
+   "options": {
+    "A": "20 persons per square kilometer",
+    "B": "50 persons per square kilometer",
+    "C": "200 persons per square kilometers",
+    "D": "5,000 person per square kilometers"
+   },
+   "solution": "Option C: 200 persons per square kilometers. Population density means the number of people living in one square kilometre. The formula is: Population density = Total population / Total land area. Given: Population = 100,000,000; Land area = 500,000 km². So: Population density = 100,000,000 / 500,000. Cancel the zeros: = 200. Therefore, the population density is 200 persons per km².",
+   "stem": "Calculate the number of persons per square kilometers if a given country has a population of 100 million and a total land area of 500,000 km²"
+  },
+  {
+   "correct": "A",
+   "id": "waec-geo-2025-047",
+   "number": 47,
+   "options": {
+    "A": "existence of tertiary education institutions",
+    "B": "nearness to market",
+    "C": "nearness to source of raw materials",
+    "D": "government policy on industrialization"
+   },
+   "solution": "Option A: existence of tertiary education institutions. The main factors considered when siting industries include: nearness to raw materials, nearness to market, transport, power supply, labour, capital, and government policy. The existence of tertiary education institutions may help provide skilled workers, but it is not usually a primary factor in siting industries in Tropical Africa. So, the option that is not a primary factor is existence of tertiary education institutions.",
+   "stem": "Which of the following is not a primary factor to be considered in the siting of industries in Tropical Africa"
+  },
+  {
+   "correct": "C",
+   "id": "waec-geo-2025-048",
+   "number": 48,
+   "options": {
+    "A": "coal and nuclear",
+    "B": "natural gas and diesel",
+    "C": "hydro power and solar",
+    "D": "nuclear and natural gas"
+   },
+   "solution": "Option C: hydro power and solar. A renewable source of energy is one that can be naturally replaced and does not easily get exhausted. Hydro power comes from moving water, and solar energy comes from the sun. Both can be renewed naturally. But coal, natural gas, diesel and nuclear fuels are generally classified as non-renewable because they can be depleted. So, the renewable pair is hydro power and solar.",
+   "stem": "Which of the following pairs are renewable source of energy"
+  },
+  {
+   "correct": "B",
+   "id": "waec-geo-2025-049",
+   "number": 49,
+   "options": {
+    "A": "the produce is mainly for home consumption",
+    "B": "it is capital intensive",
+    "C": "simple farm tools and method are used",
+    "D": "it is labour intensive"
+   },
+   "solution": "Option B: it is capital intensive. Subsistence farming is farming mainly for family or home consumption, not mainly for sale. It usually has these features: simple farm tools are used; family labour is common; it is labour intensive; little capital is used; output is usually small. So, saying it is capital intensive is not correct. Capital intensive means it uses a lot of money, machines and modern equipment. Therefore, the option that is not a characteristic of subsistence farming is it is capital intensive.",
+   "stem": "Which of the following is not a characteristic of subsistence farming"
+  },
+  {
+   "correct": "D",
+   "id": "waec-geo-2025-050",
+   "number": 50,
+   "options": {
+    "A": "printing",
+    "B": "food processing",
+    "C": "house-hold goods",
+    "D": "ship building"
+   },
+   "solution": "Option D: ship building. A heavy industry produces large goods or uses heavy raw materials, large machines and a lot of capital. Examples include ship building, iron and steel production, automobile manufacturing and heavy machinery production. Printing, food processing and household goods are generally lighter industries. So, an example of heavy industry is ship building.",
+   "stem": "An example of heavy industry is"
+  }
+ ],
+ "source": "https://www.qandahelp.com/waec-ssce-internal/geography/2025 — verified and adopted 2026-12-10",
+ "subject": "Geography",
+ "subjectSlug": "geography",
+ "totalQuestions": 50,
+ "type": "objective",
+ "year": 2025,
+ "qualityFlags": {
+  "fixed": [
+   "waec-geo-2025-010",
+   "waec-geo-2025-018"
+  ],
+  "flagged": [
+   "waec-geo-2025-007",
+   "waec-geo-2025-012",
+   "waec-geo-2025-045"
+  ],
+  "notes": [
+   "Q14 and Q38 duplicate-distractor flags removed: in each case both duplicates are wrong for the stem and the marked answer is uniquely correct (see the questions' notes).",
+   "Q2 bearing measured ~291 deg from settlement centres on the downloaded map; 302 deg (C) is the only north-west option.",
+   "Q12: Station Q table read directly from the downloaded figure — temperatures 21,24,26,32,31,29,27,25,27,27,26,35 degC; rainfall 0,0,11,13,71,121,211,302,130,12,0,0 mm."
+  ],
+  "diagramsSaved": [
+   "/images/waec/geography/2025/waec-2025-geo-obj-map.png",
+   "/images/waec/geography/2025/waec-2025-geo-obj-table.png",
+   "/images/waec/geography/2025/waec-2025-geo-obj-32.png"
+  ],
+  "diagramsNotDownloaded": [],
+  "excludedNonObjective": [],
+  "duplicates": [],
+  "solutionsRewritten": [
+   "waec-geo-2025-010"
+  ]
+ }
+}

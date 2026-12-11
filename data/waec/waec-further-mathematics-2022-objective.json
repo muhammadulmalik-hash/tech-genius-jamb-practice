@@ -1,0 +1,637 @@
+{
+ "paper": "WAEC Further Mathematics 2022 Objective",
+ "subject": "Further Mathematics",
+ "subjectSlug": "further-mathematics",
+ "year": 2022,
+ "type": "objective",
+ "diet": "single-paper-per-year (one paper per year; May/June and GCE not split)",
+ "source": "https://myschool.ng/classroom/further-mathematics?exam_type=waec&exam_year=2022 (Myschool Q65944-Q66874, cross-check copy) + https://www.qandahelp.com/waec-ssce-internal/further-maths/2022 (listing + 8 individual question pages) + https://www.9japastquestions.com/questions/waec/further-mathematics/2022-objective (all 40 questions) + https://anyflip.com/yxqed/kuat/basic/ (scan of the WASSCE (SC) 2022 Further Mathematics Paper 1 booklet, stcharlesedu) — collected free with no account, verified question by question and fixed 2026-12-11. NOTE: 9japastquestions' '2022' page is the genuine 2022 paper (unlike its mislabelled '2023' page, which is the 2024 paper).",
+ "collected": "2026-12-11",
+ "collectedBy": "Myschool + qandahelp.com + 9japastquestions.com + AnyFlip booklet scan (no account, free)",
+ "totalQuestions": 40,
+ "collectedSoFar": 40,
+ "optionsObserved": 4,
+ "purpose": "bank",
+ "note": "Adopted into the WAEC bank 2026-12-11 after question-by-question verification against qandahelp, 9japastquestions and a scan of the actual WASSCE (SC) 2022 Paper 1 booklet (Paper Code 402112, '[40 marks]'), with every answer recomputed by hand. OVER-COUNT RESOLVED: Myschool holds 45 objective questions for 2022 but the real paper is 40; the extra 5 (Myschool Q8-Q12: line intercepts, semi-interquartile range, integral from -1 to 0, GP 36/p/9-4/q, differentiating (5x^3+x^2)/x) form one contiguous block and appear in NO other source — qandahelp and 9japastquestions both carry exactly the 40 adopted here, and the booklet scan's Q7-Q21 match the adopted numbering exactly (its Q8 is the partial-fractions question, Myschool Q13). The 5 are valid Further Maths questions but are NOT in the May/June 2022 Paper 1; most plausibly they are the GCE (Nov/Dec) 2022 sitting mixed into Myschool's 2022 listing under the same year label (the same second-set trap as Further Mathematics 2025) — a web search for the GP stem found no sitting attribution, so this is recorded as the best-supported explanation, not a proven fact. The adopted numbering follows qandahelp/9japastquestions (Myschool 1-7, then Myschool 13-45 renumbered 8-40). FOUR OPTIONS: the booklet itself instructs 'Each question is followed by four options lettered A to D', so this paper genuinely has 4 options — the usual 'real WAEC has five' assumption does not hold here. Myschool's key was WRONG on Q20 (bearing: A 053 deg marked; correct is C 037 deg), Q37 (equilibrant: B marked; correct is C) and on the LETTER (not the value) of Q9, Q31 and Q38, where Myschool lists the options in a different order from the booklet/qandahelp/9japastquestions. FIXED: Q5 stem (wrestlers typo); Q8 stem completed + option D 17 -> -23; Q9 option order (booklet) + correct A -> B; Q10 stem rewritten from garbled integral notation; Q11 stem rewritten from garbled matrix equation; Q15 stem completed (find ...); Q20 correct A -> C + option A 053 deg -> 063 deg; Q24 option A 'x 1' -> 'x < -1 or x > 1'; Q25 option B 10 -> -10; Q27 option A 1/2 m/s -> -1/2 ms-1 (sign convention — see note); Q30 stem range completed (0 deg < theta < 180 deg); Q31 option order + C/D fixed + correct A -> B; Q34 stem ('is' added); Q35 stem ('force F N'); Q36 stem (1/alpha, 1/beta); Q37 correct B -> C + option B fixed; Q38 option order + correct A -> D; Q40 stem ('positive value'). FLAGGED: none — all 40 are usable, 0 excluded from the served set. Diagrams: Q22/Q23 share the hunters distance/frequency table; the table is carried in the stem text AND downloaded as PNG from qandahelp for both questions (both images verified: Distance 3-8 km, Frequency 5, 4, x, 9, 2x, 1). The 2024 disputed stems (Q9, Q25, Q37, Q39 of the 2024 paper) do not recur in this 2022 set.",
+ "questions": [
+  {
+   "id": "waec-fma-2022-001",
+   "number": 1,
+   "stem": "A binary operation ∆ is defined on the set of real numbers R, by x ∆ y = √(x + y − xy/4), where x, y ∈ R. Find the value of 4 ∆ 3.",
+   "options": {
+    "A": "16",
+    "B": "8",
+    "C": "4",
+    "D": "2"
+   },
+   "correct": "D",
+   "solution": "4 ∆ 3 = √(4 + 3 − (4)(3)/4) = √(7 − 3) = √4 = 2."
+  },
+  {
+   "id": "waec-fma-2022-002",
+   "number": 2,
+   "stem": "Simplify [(3√6 + √54) / (√5(3√5))]⁻¹.",
+   "options": {
+    "A": "5√3/6",
+    "B": "3√15/6",
+    "C": "5√6/12",
+    "D": "5√3/12"
+   },
+   "correct": "C",
+   "solution": "√54 = 3√6, so the numerator is 6√6 and the denominator is √5 × 3√5 = 15. (6√6/15)⁻¹ = 15/(6√6) = 5√6/12."
+  },
+  {
+   "id": "waec-fma-2022-003",
+   "number": 3,
+   "stem": "If log₁₀(3x − 1) + log₁₀ 4 = log₁₀(9x + 2), find the value of x.",
+   "options": {
+    "A": "1/3",
+    "B": "1",
+    "C": "2",
+    "D": "3"
+   },
+   "correct": "C",
+   "solution": "4(3x − 1) = 9x + 2, so 12x − 4 = 9x + 2 and x = 2."
+  },
+  {
+   "id": "waec-fma-2022-004",
+   "number": 4,
+   "stem": "Simplify (9 × 3ⁿ⁺¹ − 3ⁿ⁺²) / (3ⁿ⁺¹ − 3ⁿ).",
+   "options": {
+    "A": "3",
+    "B": "9",
+    "C": "27",
+    "D": "81"
+   },
+   "correct": "B",
+   "solution": "Factoring out 3ⁿ: numerator 3ⁿ(27 − 9) = 18·3ⁿ, denominator 3ⁿ(3 − 1) = 2·3ⁿ, so the ratio is 18/2 = 9."
+  },
+  {
+   "id": "waec-fma-2022-005",
+   "number": 5,
+   "stem": "Consider the following statements: x: All wrestlers are strong; y: Some wrestlers are not weightlifters. Which of the following is a valid conclusion?",
+   "options": {
+    "A": "All strong wrestlers are weightlifters",
+    "B": "Some strong wrestlers are not weightlifters",
+    "C": "Some weak wrestlers are weightlifters",
+    "D": "All weightlifters are wrestlers"
+   },
+   "correct": "B",
+   "solution": "Some wrestlers (who are all strong) are not weightlifters, so some strong wrestlers are not weightlifters."
+  },
+  {
+   "id": "waec-fma-2022-006",
+   "number": 6,
+   "stem": "The functions f: x → 2x² + 3x − 7 and g: x → 5x² + 7x − 6 are defined on the set of real numbers, R. Find the values of x for which 3f(x) = g(x).",
+   "options": {
+    "A": "x = −3 or −5",
+    "B": "x = −3 or 5",
+    "C": "x = 3 or −5",
+    "D": "x = 3 or 5"
+   },
+   "correct": "C",
+   "solution": "3(2x² + 3x − 7) = 5x² + 7x − 6 gives x² + 2x − 15 = 0, i.e. (x + 5)(x − 3) = 0, so x = 3 or x = −5."
+  },
+  {
+   "id": "waec-fma-2022-007",
+   "number": 7,
+   "stem": "Express 4π/5 radians in degrees.",
+   "options": {
+    "A": "288°",
+    "B": "200°",
+    "C": "144°",
+    "D": "120°"
+   },
+   "correct": "C",
+   "solution": "(4π/5) × (180/π) = 4 × 180/5 = 144°."
+  },
+  {
+   "id": "waec-fma-2022-008",
+   "number": 8,
+   "stem": "Given that (8x + m)/(x² − 3x − 4) ≡ 5/(x + 1) + 3/(x − 4), find the value of m.",
+   "options": {
+    "A": "23",
+    "B": "17",
+    "C": "−17",
+    "D": "−23"
+   },
+   "correct": "C",
+   "solution": "5/(x + 1) + 3/(x − 4) = [5(x − 4) + 3(x + 1)]/((x + 1)(x − 4)) = (8x − 17)/((x + 1)(x − 4)), so m = −17.",
+   "note": "FIXED 2026-12-11: Myschool prints option D as 17 (a duplicate of B) and cuts the stem before 'find the value of m'. The real paper's D is −23 (WASSCE (SC) 2022 booklet scan + 9japastquestions), and the full stem is from 9japastquestions and qandahelp, which agree."
+  },
+  {
+   "id": "waec-fma-2022-009",
+   "number": 9,
+   "stem": "If x² + y² − 2x − 6y + 5 = 0, evaluate dy/dx when x = 3 and y = 2.",
+   "options": {
+    "A": "−2",
+    "B": "2",
+    "C": "4",
+    "D": "−4"
+   },
+   "correct": "B",
+   "solution": "Differentiating implicitly: 2x + 2y(dy/dx) − 2 − 6(dy/dx) = 0, so dy/dx = (2 − 2x)/(2y − 6). At x = 3, y = 2: dy/dx = (−4)/(−2) = 2.",
+   "note": "FIXED 2026-12-11: Myschool lists the options as A 2 (marked), B −2, C −4, D 4. The booklet scan, qandahelp and 9japastquestions all carry A −2, B 2, C 4, D −4, so the correct value 2 is option B, not A."
+  },
+  {
+   "id": "waec-fma-2022-010",
+   "number": 10,
+   "stem": "Evaluate ∫₀¹ x²(x³ + 2)³ dx.",
+   "options": {
+    "A": "56/12",
+    "B": "65/12",
+    "C": "12",
+    "D": "65"
+   },
+   "correct": "B",
+   "solution": "Let u = x³ + 2, so du = 3x² dx. The integral is (1/3)∫₂³ u³ du = [u⁴/12]₂³ = (81 − 16)/12 = 65/12.",
+   "note": "FIXED 2026-12-11: Myschool prints the stem as the garbled 'Evaluate{1₀^∫} x²(x³+2)³'. The integral ∫₀¹ x²(x³ + 2)³ dx is from qandahelp and 9japastquestions, which agree."
+  },
+  {
+   "id": "waec-fma-2022-011",
+   "number": 11,
+   "stem": "Given that [[2, −3], [1, 4]] [[−6], [k]] = [[3], [−26]], find the value of k.",
+   "options": {
+    "A": "−8",
+    "B": "−5",
+    "C": "−4",
+    "D": "−3"
+   },
+   "correct": "B",
+   "solution": "From the first row: 2(−6) − 3k = 3, giving −12 − 3k = 3, so k = −5 (which also satisfies the second row: −6 + 4(−5) = −26).",
+   "note": "FIXED 2026-12-11: Myschool prints the stem as the garbled 'Given |2, -3; 1, 4| |-6; k| |3; -26| = 15. Solve for k.' (the '= 15' is spurious). The matrix equation is from qandahelp and 9japastquestions, which agree."
+  },
+  {
+   "id": "waec-fma-2022-012",
+   "number": 12,
+   "stem": "A linear transformation T is defined by T: (x, y) → (3x − y, x + 4y). Find the image of (2, −1) under T.",
+   "options": {
+    "A": "(7, −2)",
+    "B": "(5, −2)",
+    "C": "(−2, 7)",
+    "D": "(−7, 2)"
+   },
+   "correct": "A",
+   "solution": "T(2, −1) = (3(2) − (−1), 2 + 4(−1)) = (7, −2)."
+  },
+  {
+   "id": "waec-fma-2022-013",
+   "number": 13,
+   "stem": "Evaluate ⁴P₂ + ⁴C₂ − ⁴P₃.",
+   "options": {
+    "A": "18",
+    "B": "6",
+    "C": "−6",
+    "D": "−18"
+   },
+   "correct": "C",
+   "solution": "⁴P₂ = 12, ⁴C₂ = 6, ⁴P₃ = 24, so 12 + 6 − 24 = −6."
+  },
+  {
+   "id": "waec-fma-2022-014",
+   "number": 14,
+   "stem": "Find the coefficient of x² in the binomial expansion of (x + 2/x²)⁵.",
+   "options": {
+    "A": "10",
+    "B": "40",
+    "C": "32",
+    "D": "80"
+   },
+   "correct": "A",
+   "solution": "The general term is ⁵C_r x^(5−3r) 2^r. For the power of x to be 2, 5 − 3r = 2, so r = 1 and the coefficient is ⁵C₁ × 2 = 10."
+  },
+  {
+   "id": "waec-fma-2022-015",
+   "number": 15,
+   "stem": "Given that P = {x: x is a multiple of 5}, Q = {x: x is a multiple of 3} and R = {x: x is an odd number} are subsets of μ = {x: 20 ≤ x ≤ 35}, find (P ∪ Q) ∩ R.",
+   "options": {
+    "A": "{20, 21, 25, 30, 33}",
+    "B": "{21, 25, 27, 33, 35}",
+    "C": "{20, 21, 25, 27, 33, 35}",
+    "D": "{21, 25, 27, 30, 33, 35}"
+   },
+   "correct": "B",
+   "solution": "P = {20, 25, 30, 35}, Q = {21, 24, 27, 30, 33}, R = {21, 23, 25, 27, 29, 31, 33, 35}. P ∪ Q = {20, 21, 24, 25, 27, 30, 33, 35}; intersecting with R gives {21, 25, 27, 33, 35}.",
+   "note": "FIXED 2026-12-11: Myschool ends the stem at '(P⋃Q)∩R.' without the instruction. The full stem ('find (P ∪ Q) ∩ R', μ = {x: 20 ≤ x ≤ 35}) is from the booklet scan, qandahelp and 9japastquestions; 9japastquestions' '20 ≤ x < 35' is a transcription error — with 35 excluded, the correct set {21, 25, 27, 33} is not among any source's options, and its own explanation contradicts its mark."
+  },
+  {
+   "id": "waec-fma-2022-016",
+   "number": 16,
+   "stem": "A particle moving with a velocity of 5 ms⁻¹ accelerates at 2 ms⁻². Find the distance it covers in 4 seconds.",
+   "options": {
+    "A": "16 m",
+    "B": "26 m",
+    "C": "36 m",
+    "D": "46 m"
+   },
+   "correct": "C",
+   "solution": "s = ut + ½at² = 5(4) + ½(2)(4²) = 20 + 16 = 36 m."
+  },
+  {
+   "id": "waec-fma-2022-017",
+   "number": 17,
+   "stem": "If Uₙ = kn² + pn, U₁ = −1, U₅ = 15, find the values of k and p.",
+   "options": {
+    "A": "k = −1, p = 2",
+    "B": "k = −1, p = −2",
+    "C": "k = 1, p = −2",
+    "D": "k = 1, p = 2"
+   },
+   "correct": "C",
+   "solution": "U₁: k + p = −1. U₅: 25k + 5p = 15. Substituting p = −1 − k gives 20k = 20, so k = 1 and p = −2."
+  },
+  {
+   "id": "waec-fma-2022-018",
+   "number": 18,
+   "stem": "In how many ways can six persons be paired?",
+   "options": {
+    "A": "5",
+    "B": "10",
+    "C": "15",
+    "D": "25"
+   },
+   "correct": "C",
+   "solution": "The number of ways to split 6 people into 3 unordered pairs is 6!/(2³ × 3!) = 720/48 = 15.",
+   "note": "FIXED 2026-12-11: Myschool prints option D as 20. The booklet scan and 9japastquestions both carry D = 25."
+  },
+  {
+   "id": "waec-fma-2022-019",
+   "number": 19,
+   "stem": "Solve: 3^(2x−2) − 28(3^(x−2)) + 3 = 0.",
+   "options": {
+    "A": "x = −2 or x = 1",
+    "B": "x = 0 or x = −3",
+    "C": "x = 2 or x = 1",
+    "D": "x = 0 or x = 3"
+   },
+   "correct": "D",
+   "solution": "Dividing through by 3⁻² and letting y = 3ˣ gives y² − 28y + 27 = 0, i.e. (y − 27)(y − 1) = 0, so 3ˣ = 27 or 3ˣ = 1, giving x = 3 or x = 0."
+  },
+  {
+   "id": "waec-fma-2022-020",
+   "number": 20,
+   "stem": "Given that P = (−4, −5) and Q = (2, 3), express PQ in the form (k, θ), where k is the magnitude and θ is the bearing.",
+   "options": {
+    "A": "(10 units, 063°)",
+    "B": "(9 units, 049°)",
+    "C": "(10 units, 037°)",
+    "D": "(9 units, 027°)"
+   },
+   "correct": "C",
+   "solution": "PQ = Q − P = (6, 8), so |PQ| = √(36 + 64) = 10 units. The bearing is the angle from the y-axis: tan⁻¹(6/8) ≈ 36.87° ≈ 037°.",
+   "note": "FIXED 2026-12-11: Myschool marks A (10 units, 053°) and prints A as 053°. The bearing of (6, 8) is arctan(6/8) ≈ 37°, so the correct option is C (10 units, 037°); the booklet scan, qandahelp and 9japastquestions all carry A as (10 units, 063°) and mark C."
+  },
+  {
+   "id": "waec-fma-2022-021",
+   "number": 21,
+   "stem": "If PQ = −2i + 5j and RQ = −i − 7j, find PR.",
+   "options": {
+    "A": "−3i + 12j",
+    "B": "−3i − 12j",
+    "C": "−i + 12j",
+    "D": "i − 12j"
+   },
+   "correct": "C",
+   "solution": "QR = −RQ = i + 7j, so PR = PQ + QR = (−2i + 5j) + (i + 7j) = −i + 12j."
+  },
+  {
+   "id": "waec-fma-2022-022",
+   "number": 22,
+   "stem": "The table shows the distribution of the distance (in km) covered by 40 hunters while hunting. Distance (km) 3 4 5 6 7 8; Frequency 5 4 x 9 2x 1. If a hunter is selected at random, find the probability that the hunter covered at least 6 km.",
+   "options": {
+    "A": "3/5",
+    "B": "2/5",
+    "C": "3/8",
+    "D": "9/40"
+   },
+   "correct": "A",
+   "solution": "Frequencies sum to 40: 5 + 4 + x + 9 + 2x + 1 = 40, giving 3x = 21 and x = 7. P(at least 6 km) = (9 + 2(7) + 1)/40 = 24/40 = 3/5.",
+   "hasDiagram": true,
+   "image": "/images/waec/further-mathematics/2022/waec-2022-fma-obj-22.png"
+  },
+  {
+   "id": "waec-fma-2022-023",
+   "number": 23,
+   "stem": "The table shows the distribution of the distance (in km) covered by 40 hunters while hunting. Distance (km) 3 4 5 6 7 8; Frequency 5 4 x 9 2x 1. What is the mode of the distribution?",
+   "options": {
+    "A": "5",
+    "B": "6",
+    "C": "7",
+    "D": "8"
+   },
+   "correct": "C",
+   "solution": "With x = 7, the frequencies are 5, 4, 7, 9, 14, 1 for distances 3–8 km. The highest frequency (14) corresponds to 7 km, so the mode is 7.",
+   "hasDiagram": true,
+   "image": "/images/waec/further-mathematics/2022/waec-2022-fma-obj-23.png"
+  },
+  {
+   "id": "waec-fma-2022-024",
+   "number": 24,
+   "stem": "If g(x) = √(1 − x²), find the domain of g(x).",
+   "options": {
+    "A": "x < −1 or x > 1",
+    "B": "x ≤ −1 or x ≥ 1",
+    "C": "−1 ≤ x ≤ 1",
+    "D": "−1 < x < 1"
+   },
+   "correct": "C",
+   "solution": "g(x) is defined when 1 − x² ≥ 0, i.e. (1 − x)(1 + x) ≥ 0, which holds for −1 ≤ x ≤ 1.",
+   "note": "FIXED 2026-12-11: Myschool prints option A as the truncated 'x 1'. The full option 'x < −1 or x > 1' is from qandahelp and 9japastquestions, which agree."
+  },
+  {
+   "id": "waec-fma-2022-025",
+   "number": 25,
+   "stem": "Find the coefficient of x³y² in the binomial expansion of (x − 2y)⁵.",
+   "options": {
+    "A": "−80",
+    "B": "−10",
+    "C": "40",
+    "D": "80"
+   },
+   "correct": "C",
+   "solution": "The term in x³y² is ⁵C₂x³(−2y)² = 10x³(4y²) = 40x³y², so the coefficient is 40.",
+   "note": "FIXED 2026-12-11: Myschool prints option B as 10. qandahelp and 9japastquestions both carry B = −10."
+  },
+  {
+   "id": "waec-fma-2022-026",
+   "number": 26,
+   "stem": "The first, second and third terms of an exponential sequence (G.P.) are (x − 4), (x + 2) and (3x + 1) respectively. Find the values of x.",
+   "options": {
+    "A": "−1/2, 8",
+    "B": "1/2, −8",
+    "C": "−1/2, −8",
+    "D": "1/2, 8"
+   },
+   "correct": "A",
+   "solution": "For a G.P., (x + 2)/(x − 4) = (3x + 1)/(x + 2). Cross-multiplying: (x + 2)² = (x − 4)(3x + 1), which simplifies to 2x² − 15x − 8 = 0, i.e. (2x + 1)(x − 8) = 0, so x = −1/2 or x = 8.",
+   "note": "9japastquestions prints option B as '1/2, −1'; Myschool and qandahelp both carry '1/2, −8'."
+  },
+  {
+   "id": "waec-fma-2022-027",
+   "number": 27,
+   "stem": "A body of mass 18 kg moving with velocity 4 ms⁻¹ collides with another body of mass 6 kg moving in the opposite direction with velocity 10 ms⁻¹. If they stick together after the collision, find their common velocity.",
+   "options": {
+    "A": "−1/2 ms⁻¹",
+    "B": "1/3 ms⁻¹",
+    "C": "2 ms⁻¹",
+    "D": "3 ms⁻¹"
+   },
+   "correct": "A",
+   "solution": "By conservation of momentum, taking the 6 kg body's direction as positive: 18(−4) + 6(10) = 24v, so −12 = 24v and v = −1/2 ms⁻¹. The magnitude is 1/2 m/s; the sign depends on the positive direction chosen.",
+   "note": "FIXED 2026-12-11: Myschool prints option A as '1/2 m/s'. qandahelp and 9japastquestions both carry A as '−1/2 ms⁻¹' and qandahelp marks A. The computed speed is 1/2 m/s; the sign follows the chosen positive direction (qandahelp takes the 6 kg body's direction as positive). 9japastquestions marks no option and notes no option equals +1/2 — it computed with the opposite convention."
+  },
+  {
+   "id": "waec-fma-2022-028",
+   "number": 28,
+   "stem": "The mean heights of three groups of students consisting of 20, 16 and 14 students each are 1.67 m, 1.50 m and 1.40 m respectively. Find the mean height of all the students.",
+   "options": {
+    "A": "1.63 m",
+    "B": "1.54 m",
+    "C": "1.52 m",
+    "D": "1.42 m"
+   },
+   "correct": "B",
+   "solution": "Total height = 20(1.67) + 16(1.50) + 14(1.40) = 33.4 + 24 + 19.6 = 77 m. Total students = 50. Mean = 77/50 = 1.54 m.",
+   "note": "9japastquestions swaps options B and C (B 1.52, C 1.54 marked); Myschool and qandahelp both carry B = 1.54, which is adopted."
+  },
+  {
+   "id": "waec-fma-2022-029",
+   "number": 29,
+   "stem": "Find, correct to the nearest degree, the acute angle formed by the lines y = 2x + 5 and 2y = x − 6.",
+   "options": {
+    "A": "76°",
+    "B": "53°",
+    "C": "37°",
+    "D": "14°"
+   },
+   "correct": "C",
+   "solution": "Gradients: m₁ = 2 and m₂ = 1/2. θ = tan⁻¹[(m₁ − m₂)/(1 + m₁m₂)] = tan⁻¹(1.5/2) = tan⁻¹(0.75) ≈ 37°."
+  },
+  {
+   "id": "waec-fma-2022-030",
+   "number": 30,
+   "stem": "Solve: 4sin²θ + 1 = 2, where 0° < θ < 180°.",
+   "options": {
+    "A": "60°, 120°",
+    "B": "30°, 150°",
+    "C": "30°, 120°",
+    "D": "60°, 150°"
+   },
+   "correct": "B",
+   "solution": "4sin²θ = 1, so sin²θ = 1/4 and sin θ = 1/2 (θ in (0°, 180°)), giving θ = 30° or θ = 150°.",
+   "note": "FIXED 2026-12-11: Myschool truncates the stem at 'where 0º'. The range 0° < θ < 180° is from qandahelp and 9japastquestions, which agree; Myschool's options print '0r' for 'or'."
+  },
+  {
+   "id": "waec-fma-2022-031",
+   "number": 31,
+   "stem": "Find the range of values of x for which 2x² + 7x − 15 ≥ 0.",
+   "options": {
+    "A": "x ≥ −5 or x ≤ 3/2",
+    "B": "x ≤ −5 or x ≥ 3/2",
+    "C": "−5/3 ≤ x ≤ 3/2",
+    "D": "−3/2 ≤ x ≤ 5"
+   },
+   "correct": "B",
+   "solution": "2x² + 7x − 15 = (2x − 3)(x + 5). This is ≥ 0 when x ≤ −5 or x ≥ 3/2.",
+   "note": "FIXED 2026-12-11: Myschool lists the options in a different order (A 'x ≤ −5 or x ≥ 3/2' marked) and prints C as '−5 ≤ x ≤ 3/5' and D as '3/5 ≤ x ≤ −5'. qandahelp and 9japastquestions both carry A 'x ≥ −5 or x ≤ 3/2', B 'x ≤ −5 or x ≥ 3/2' (marked), C '−5/3 ≤ x ≤ 3/2', D '−3/2 ≤ x ≤ 5', so the correct value is option B."
+  },
+  {
+   "id": "waec-fma-2022-032",
+   "number": 32,
+   "stem": "The probability that a student will graduate from a college is 0.4. If 3 students are selected from the college, what is the probability that at least one student will graduate?",
+   "options": {
+    "A": "0.06",
+    "B": "0.22",
+    "C": "0.78",
+    "D": "0.80"
+   },
+   "correct": "C",
+   "solution": "P(at least one graduates) = 1 − P(none graduate) = 1 − (0.6)³ = 1 − 0.216 = 0.784 ≈ 0.78."
+  },
+  {
+   "id": "waec-fma-2022-033",
+   "number": 33,
+   "stem": "The equation of a circle is given as 2x² + 2y² − x − 3y − 41 = 0. Find the coordinates of its centre.",
+   "options": {
+    "A": "(−1/4, 3/4)",
+    "B": "(1/4, 3/4)",
+    "C": "(−1/2, 3/2)",
+    "D": "(−1/2, −3/2)"
+   },
+   "correct": "B",
+   "solution": "Dividing by 2: x² + y² − (1/2)x − (3/2)y − 41/2 = 0. Comparing with x² + y² + 2gx + 2fy + c = 0: g = −1/4, f = −3/4, so the centre is (−g, −f) = (1/4, 3/4).",
+   "note": "9japastquestions carries C as (1/2, −3/2) and D as (1/4, −3/2); Myschool and qandahelp both carry C (−1/2, 3/2) and D (−1/2, −3/2), which are adopted."
+  },
+  {
+   "id": "waec-fma-2022-034",
+   "number": 34,
+   "stem": "The gradient of a function at any point (x, y) is 2x − 6. If the function passes through (1, 2), find the function.",
+   "options": {
+    "A": "x² − 6x − 5",
+    "B": "x² − 6x + 5",
+    "C": "x² − 6x − 3",
+    "D": "x² − 6x + 7"
+   },
+   "correct": "D",
+   "solution": "Integrating dy/dx = 2x − 6 gives y = x² − 6x + c. Substituting (1, 2): 2 = 1 − 6 + c, so c = 7. Thus y = x² − 6x + 7.",
+   "note": "FIXED 2026-12-11: Myschool prints the stem as 'The gradient of a function at any point (x,y) 2x - 6.' (missing 'is'). qandahelp prints options A and B both as 'x² − 6x + 5' (a duplicated distractor); Myschool and 9japastquestions both carry A = 'x² − 6x − 5', which is adopted."
+  },
+  {
+   "id": "waec-fma-2022-035",
+   "number": 35,
+   "stem": "A particle of mass 3 kg moving along a straight line under the action of a force F N, covers a line distance, d, at time, t, such that d = t² + 3t. Find the magnitude of F at time t.",
+   "options": {
+    "A": "0 N",
+    "B": "2 N",
+    "C": "3(2t + 3) N",
+    "D": "6 N"
+   },
+   "correct": "D",
+   "solution": "Velocity = dd/dt = 2t + 3. Acceleration = d²d/dt² = 2 (constant). Force F = ma = 3 × 2 = 6 N.",
+   "note": "FIXED 2026-12-11: Myschool prints the stem as 'under the action of a F N'. The full wording 'under the action of a force F N' is from qandahelp and 9japastquestions, which agree."
+  },
+  {
+   "id": "waec-fma-2022-036",
+   "number": 36,
+   "stem": "If α and β are the roots of x² + mx − n = 0, where m and n are constants, form the equation whose roots are 1/α and 1/β.",
+   "options": {
+    "A": "mnx² − n²x − m = 0",
+    "B": "mx² − nx + 1 = 0",
+    "C": "nx² − mx + 1 = 0",
+    "D": "nx² − mx − 1 = 0"
+   },
+   "correct": "D",
+   "solution": "α + β = −m, αβ = −n. Sum of the new roots = (α + β)/αβ = m/n; product = 1/αβ = −1/n. The equation x² − (sum)x + product = 0 becomes x² − (m/n)x − (1/n) = 0, or nx² − mx − 1 = 0.",
+   "note": "FIXED 2026-12-11: Myschool prints the stem as 'whose roots are 1 α and 1 β'. The roots 1/α and 1/β are from qandahelp and 9japastquestions, which agree."
+  },
+  {
+   "id": "waec-fma-2022-037",
+   "number": 37,
+   "stem": "A particle is acted upon by forces F = (10 N, 060°), P = (15 N, 120°) and Q = (12 N, 200°). Express the force that will keep the particle in equilibrium in the form xi + yj, where x and y are scalars.",
+   "options": {
+    "A": "17.55i + 13.78j",
+    "B": "17.55i − 13.78j",
+    "C": "−17.55i + 13.78j",
+    "D": "−17.55i − 13.78j"
+   },
+   "correct": "C",
+   "solution": "Resolving with x = R sin θ, y = R cos θ: F = (8.66, 5), P = (12.99, −7.50), Q = (−4.10, −11.28). The resultant is 17.55i − 13.78j, so the equilibrant (the force keeping the particle in equilibrium) is its negative: −17.55i + 13.78j.",
+   "note": "FIXED 2026-12-11: Myschool marks B and prints B as the garbled '17.55j - 13.78i' (the resultant with i and j swapped). The resultant is 17.55i − 13.78j and the equilibrant is −17.55i + 13.78j; qandahelp and 9japastquestions both mark C, which the recomputation confirms."
+  },
+  {
+   "id": "waec-fma-2022-038",
+   "number": 38,
+   "stem": "Evaluate: lim_(x→−2) (x³ + 8)/(x + 2).",
+   "options": {
+    "A": "8",
+    "B": "2",
+    "C": "4",
+    "D": "12"
+   },
+   "correct": "D",
+   "solution": "x³ + 8 = (x + 2)(x² − 2x + 4). Cancelling (x + 2) leaves x² − 2x + 4, which at x = −2 gives 4 + 4 + 4 = 12.",
+   "note": "FIXED 2026-12-11: Myschool lists the options as A 12 (marked), B 8, C 4, D 2. qandahelp and 9japastquestions both carry A 8, B 2, C 4, D 12, so the correct value 12 is option D, not A."
+  },
+  {
+   "id": "waec-fma-2022-039",
+   "number": 39,
+   "stem": "If f(x − 1) = x³ + 3x² + 4x − 5, find f(2).",
+   "options": {
+    "A": "61",
+    "B": "25",
+    "C": "20",
+    "D": "13"
+   },
+   "correct": "A",
+   "solution": "For f(2), set x − 1 = 2, so x = 3. f(2) = 3³ + 3(3²) + 4(3) − 5 = 27 + 27 + 12 − 5 = 61."
+  },
+  {
+   "id": "waec-fma-2022-040",
+   "number": 40,
+   "stem": "The length of the line joining points (x, 4) and (−x, 3) is 7 units. Find the positive value of x.",
+   "options": {
+    "A": "4√3",
+    "B": "2√6",
+    "C": "3√2",
+    "D": "2√3"
+   },
+   "correct": "D",
+   "solution": "Distance = √[(−x − x)² + (3 − 4)²] = 7. Squaring: 4x² + 1 = 49, so x² = 12 and the positive value is x = 2√3.",
+   "note": "FIXED 2026-12-11: Myschool and 9japastquestions print the stem as 'Find the value of x.' qandahelp carries 'Find the positive value of x.' — the fuller wording, since x = ±2√3 and only the positive value is among the options."
+  }
+ ],
+ "qualityFlags": {
+  "fixed": [
+   "waec-fma-2022-005",
+   "waec-fma-2022-008",
+   "waec-fma-2022-009",
+   "waec-fma-2022-010",
+   "waec-fma-2022-011",
+   "waec-fma-2022-015",
+   "waec-fma-2022-020",
+   "waec-fma-2022-024",
+   "waec-fma-2022-025",
+   "waec-fma-2022-027",
+   "waec-fma-2022-030",
+   "waec-fma-2022-031",
+   "waec-fma-2022-034",
+   "waec-fma-2022-035",
+   "waec-fma-2022-036",
+   "waec-fma-2022-037",
+   "waec-fma-2022-038",
+   "waec-fma-2022-040"
+  ],
+  "flagged": [],
+  "notes": [
+   "OVER-COUNT RESOLVED: Myschool holds 45 objective questions for 2022; the 5 excluded are Myschool Q8 (line intercepts -3 and 2), Q9 (semi-interquartile range definition), Q10 (integral of (x+1)(x-2) from -1 to 0), Q11 (GP 36, p, 9/4, q — sum of p and q), Q12 (differentiate (5x^3+x^2)/x). They form one contiguous block (Myschool 8-12), appear in neither qandahelp's 40 nor 9japastquestions' 40, and the booklet scan's Q8 is the partial-fractions question (Myschool Q13), so the block is foreign to the May/June 2022 paper. Most plausible origin: the GCE (Nov/Dec) 2022 sitting mixed into Myschool's 2022 listing (same second-set trap as Further Mathematics 2025); a web search found no direct attribution, so this is the best-supported explanation, not a proven fact. All 5 are valid questions in their own right (keys D, D, D, D, A respectively by recomputation) and are recorded here only so a future worker can re-check them against the GCE paper.",
+   "Q5 stem fixed: Myschool prints 'Some wresters are not weightlifters'; the booklet scan and 9japastquestions both spell 'wrestlers'. 9japastquestions prints option C as 'Some weak wrestlers are NOT weightlifters'; the booklet scan and qandahelp both carry 'Some weak wrestlers are weightlifters', which is adopted.",
+   "Q6: 9japastquestions swaps the f and g labels in the stem (f: 5x^2+7x-6, g: 2x^2+3x-7) and duplicates option C as B; the booklet scan confirms Myschool's assignment (f: 2x^2+3x-7, g: 5x^2+7x-6) and its option set, which is adopted.",
+   "Q8 option D fixed from 17 (a duplicate of B) to -23: the booklet scan and 9japastquestions both carry D = -23.",
+   "Q9 option order fixed from the booklet scan (A -2, B 2, C 4, D -4); Myschool lists A 2 (marked), B -2, C -4, D 4. Correct B (2).",
+   "Q10 stem rewritten from Myschool's garbled 'Evaluate{1_0^integral} x^2(x^3+2)^3' to the integral from 0 to 1 in qandahelp and 9japastquestions.",
+   "Q11 stem rewritten from Myschool's garbled matrix text (with a spurious '= 15') to the matrix equation in qandahelp and 9japastquestions.",
+   "Q15 stem completed ('find (P union Q) intersect R'); 9japastquestions' universal set '20 <= x < 35' is a transcription error — with 35 excluded the correct set {21, 25, 27, 33} is not among any source's options, and 9japastquestions' own explanation contradicts its mark. The booklet scan gives mu = {x: 20 <= x <= 35} and the option set exactly as adopted.",
+   "Q18 option D fixed from 20 to 25: the booklet scan and 9japastquestions both carry D = 25.",
+   "Q20 correct fixed A -> C (10 units, 037 deg): the bearing of PQ = (6, 8) is arctan(6/8) = 36.87 deg; Myschool marks (10 units, 053 deg). Option A fixed 053 deg -> 063 deg (booklet scan, qandahelp, 9japastquestions).",
+   "Q22/Q23 diagrams downloaded as PNG from qandahelp (intro images of questions 22 and 23) and served; both show the same table (Distance 3-8 km, Frequency 5, 4, x, 9, 2x, 1), matching the stem text in Myschool, qandahelp and 9japastquestions. The images carry a faint qandahelp.com watermark.",
+   "Q24 option A fixed from Myschool's truncated 'x 1' to 'x < -1 or x > 1' (qandahelp, 9japastquestions).",
+   "Q25 option B fixed from 10 to -10 (qandahelp, 9japastquestions).",
+   "Q26: 9japastquestions prints option B as '1/2, -1'; Myschool and qandahelp both carry '1/2, -8', which is adopted.",
+   "Q27 option A fixed from Myschool's '1/2 m/s' to '-1/2 ms-1' (qandahelp, 9japastquestions). The computed speed is 1/2 m/s; the sign depends on the positive direction chosen — qandahelp takes the 6 kg body's direction as positive and marks A. 9japastquestions marks no option, having computed +1/2 with the opposite convention.",
+   "Q28: 9japastquestions swaps options B and C (B 1.52, C 1.54 marked); Myschool and qandahelp both carry B = 1.54, which is adopted.",
+   "Q30 stem fixed to '0 deg < theta < 180 deg' from qandahelp and 9japastquestions; Myschool truncates at 'where 0 deg' and prints '0r' for 'or' in the options.",
+   "Q31 option set fixed to qandahelp/9japastquestions (A 'x >= -5 or x <= 3/2', B 'x <= -5 or x >= 3/2', C '-5/3 <= x <= 3/2', D '-3/2 <= x <= 5'); Myschool orders them differently and prints C/D with '3/5' (a garble of 3/2). Correct B.",
+   "Q33: 9japastquestions carries C as (1/2, -3/2) and D as (1/4, -3/2); Myschool and qandahelp both carry C (-1/2, 3/2) and D (-1/2, -3/2), which are adopted.",
+   "Q34 stem fixed ('is' added); qandahelp prints options A and B both as 'x^2 - 6x + 5' (a duplicated distractor) — Myschool and 9japastquestions both carry A = 'x^2 - 6x - 5', which is adopted.",
+   "Q35 stem fixed to 'under the action of a force F N' (qandahelp, 9japastquestions); Myschool prints 'under the action of a F N'.",
+   "Q36 stem fixed to roots 1/alpha and 1/beta (qandahelp, 9japastquestions); Myschool prints '1 alpha and 1 beta'.",
+   "Q37 correct fixed B -> C (-17.55i + 13.78j): Myschool marks B and prints B as the garbled '17.55j - 13.78i'. The resultant is 17.55i - 13.78j and the equilibrant is its negative; qandahelp and 9japastquestions both mark C.",
+   "Q38 option order fixed to qandahelp/9japastquestions (A 8, B 2, C 4, D 12); Myschool lists A 12 (marked), B 8, C 4, D 2. Correct D (12).",
+   "Q40 stem fixed to 'Find the positive value of x.' (qandahelp); Myschool and 9japastquestions print 'Find the value of x.' — the fuller wording, since x = +/-2sqrt(3) and only the positive value is among the options.",
+   "9japastquestions.com's 'Further Mathematics 2022 Objective' page is the genuine 2022 paper (all 40 stems, in the adopted order, with the booklet's Q1-Q21 matching verbatim) — unlike its '2023' page, which is a mislabelled duplicate of the 2024 paper and was not used for 2023.",
+   "The 2024 disputed stems (Q9, Q25, Q37, Q39 of the 2024 paper) do not recur in this 2022 set."
+  ],
+  "diagramsSaved": [
+   "/images/waec/further-mathematics/2022/waec-2022-fma-obj-22.png",
+   "/images/waec/further-mathematics/2022/waec-2022-fma-obj-23.png"
+  ],
+  "diagramsNotDownloaded": [],
+  "excludedNonObjective": [
+   "Myschool Q66811",
+   "Myschool Q66812",
+   "Myschool Q66813",
+   "Myschool Q66814",
+   "Myschool Q66815",
+   "Myschool Q66816",
+   "Myschool Q66817",
+   "Myschool Q66818",
+   "Myschool Q66819",
+   "Myschool Q66821",
+   "Myschool Q66870",
+   "Myschool Q66872",
+   "Myschool Q66873",
+   "Myschool Q66874"
+  ],
+  "duplicates": []
+ }
+}

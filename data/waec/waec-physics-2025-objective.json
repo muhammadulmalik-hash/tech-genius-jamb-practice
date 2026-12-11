@@ -1,0 +1,806 @@
+{
+ "paper": "WAEC Physics 2025 Objective",
+ "subject": "Physics",
+ "subjectSlug": "physics",
+ "year": 2025,
+ "type": "objective",
+ "diet": "single-paper-per-year (StudentFirst serves one paper per year; May/June and GCE not split)",
+ "source": "examoga.com — https://www.examoga.com/waec/physics (pages 1–5), cross-checked and completed from myschool.ng/classroom/physics?exam_type=waec (2025 block, Myschool Q2318–Q2367) — verified and fixed 2026-12-10",
+ "collected": "2026-12-10",
+ "collectedBy": "WAEC verify-and-adopt worker (examoga primary, Myschool recovery)",
+ "totalQuestions": 50,
+ "collectedSoFar": 50,
+ "optionsObserved": 4,
+ "purpose": "bank",
+ "note": "Adopted into the WAEC bank 2026-12-10 after verification and fixes. Myschool shows FOUR options (A–D) while real WAEC papers have five; this paper is a 4-option version. All 10 stems missing from the Examoga fetch (Q21, Q22, Q38, Q40, Q41, Q44, Q46, Q47, Q48, Q50) were recovered from the Myschool copy, options and marked answers agreeing in every case except Q50 (settled from the figure). Fixes: Q3 stem completed, Q25 option spelling, Q27 marked answer (c)->(b) on the physics, Q50 marked answer (d)->(a) from the figure. One question remains flagged (Q35, marked answer dimensionally wrong with the correct expression not among the options) and is excluded from the served set. All 10 diagram figures downloaded and localised in figures/. Q17 kept at (b): the working gives 1.404 cm3 vs the marked 1.42 cm3, the closest option, with both sources agreeing.",
+ "questions": [
+  {
+   "id": "waec-phy-2025-001",
+   "number": 1,
+   "myschoolQ": 2318,
+   "stem": "Which of the following is a fundamental quantity?",
+   "options": {
+    "a": "Torque",
+    "b": "Reactance",
+    "c": "Heat capacity",
+    "d": "Electric current"
+   },
+   "correct": "d",
+   "solution": "Electric current is a fundamental quantity in physics while the rest are not."
+  },
+  {
+   "id": "waec-phy-2025-002",
+   "number": 2,
+   "myschoolQ": 2319,
+   "stem": "A boy cycles continuously through a distance of 1.0km in 5 minutes. Calculate his average speed.",
+   "options": {
+    "a": "0.3m/s",
+    "b": "16.6m/s",
+    "c": "20.0m/s",
+    "d": "3.3m/s"
+   },
+   "correct": "d",
+   "solution": "Average speed = total distance / total time taken. d = 1.0 km = 1000 m. t = 5 minutes = 5 × 60 = 300 seconds. Average speed = 1000/300 = 3.3 m/s."
+  },
+  {
+   "id": "waec-phy-2025-003",
+   "number": 3,
+   "myschoolQ": 2320,
+   "stem": "A student found out from a simple pendulum experiment that 20 oscillations were completed in 38 seconds. What is the period of oscillation of the pendulum?",
+   "options": {
+    "a": "8.0s",
+    "b": "3.8s",
+    "c": "1.9s",
+    "d": "2.0s"
+   },
+   "correct": "c",
+   "solution": "Period of oscillation = time / no. of oscillations = 38/20 = 1.9s.",
+   "note": "FIXED 2026-12-10: stem completed from Myschool — the Examoga fetch stated the experiment but cut off the ask ('What is the period of oscillation of the pendulum?'). Answer (c) verified: period = 38/20 = 1.9 s."
+  },
+  {
+   "id": "waec-phy-2025-004",
+   "number": 4,
+   "myschoolQ": 2321,
+   "stem": "A body of mass 7.5 kg is to be pulled along a plane which is inclined at 30° to the horizontal. If the efficiency of the plane is 75%, what is the minimum force required to pull the body up the plane?",
+   "options": {
+    "a": "20.0N",
+    "b": "50.0N",
+    "c": "75.0N",
+    "d": "5.0N"
+   },
+   "correct": "b",
+   "solution": "Efficiency = MA/VR × 100. But V.R = 1/sinθ = 1/sin 30 = 2. M.A = L/E. Efficiency = MA/VR × 100. 0.75 = M.A/2. 0.75 × 2 = M.A. M.A = 1.5 = (7.5 × 10)/E. 1.5E = 75. E = 75/1.5 = 50N."
+  },
+  {
+   "id": "waec-phy-2025-005",
+   "number": 5,
+   "myschoolQ": 2322,
+   "stem": "The angular speed of an object describes a circle of radius 4m with linear constant speed of 10m/s is",
+   "options": {
+    "a": "2.50 rads⁻¹",
+    "b": "1.58 rads⁻¹",
+    "c": "14.00 rads⁻¹",
+    "d": "40.00 rads⁻¹"
+   },
+   "correct": "a",
+   "solution": "Linear speed = ωr. ω = v/r. ω = 10/4 = 2.5 rads⁻¹."
+  },
+  {
+   "id": "waec-phy-2025-006",
+   "number": 6,
+   "myschoolQ": 2323,
+   "stem": "At what angle to the horizontal must the nozzle of a machine gun be kept when firing to obtain maximum horizontal range of the bullets?",
+   "options": {
+    "a": "0.0°.",
+    "b": "30.0°.",
+    "c": "45.0°",
+    "d": "22.5°"
+   },
+   "correct": "c",
+   "solution": "In a vacuum (where air resistance is ignored), the maximum horizontal range is achieved at an angle of 45º. From R = u²sin2θ/g. Rmax = u²sin2(45)/g = u²/g. ∴ θ = 45º."
+  },
+  {
+   "id": "waec-phy-2025-007",
+   "number": 7,
+   "myschoolQ": 2324,
+   "stem": "Which of the following will reduce the frequency of oscillation of a simple pendulum?",
+   "options": {
+    "a": "Increasing the mass of the bob",
+    "b": "Decreasing the length of the string",
+    "c": "Increasing the length of the string",
+    "d": "Decreasing the mass of the bob."
+   },
+   "correct": "c",
+   "solution": "The frequency (f) of a simple pendulum is the number of oscillations it completes per second and is given by the formula: f = (1/2π)√(g/l), where l is the length of the string and g is the acceleration due to gravity. Because the length l is in the denominator, the frequency is inversely proportional to the square root of the length. Therefore, increasing the length results in a slower swing rate, effectively reducing the frequency."
+  },
+  {
+   "id": "waec-phy-2025-008",
+   "number": 8,
+   "myschoolQ": 2325,
+   "stem": "A car travelling at a uniform speed of 120km/hr passes two stations in 4minutes. Calculate the distance between the two stations.",
+   "options": {
+    "a": "15km",
+    "b": "30km",
+    "c": "8km",
+    "d": "22km"
+   },
+   "correct": "c",
+   "solution": "Uniform speed = 120 km/hr, d = ?, t = 4 minutes = 4/60 = 0.0667 hrs. Distance = speed × time. D = 120 × 0.0667 = 8 km."
+  },
+  {
+   "id": "waec-phy-2025-009",
+   "number": 9,
+   "myschoolQ": 2326,
+   "stem": "A machine has an efficiency of 60%. If the machine is required to overcome a load of 30N with a force of 20N. Calculate its mechanical advantage.",
+   "options": {
+    "a": "1.5",
+    "b": "0.9",
+    "c": "0.7",
+    "d": "2.5"
+   },
+   "correct": "a",
+   "solution": "E = 60%, L = 30N, E = 20N. M.A = L/E = 30/20 = 1.5."
+  },
+  {
+   "id": "waec-phy-2025-010",
+   "number": 10,
+   "myschoolQ": 2327,
+   "stem": "A body weighing 10N in air is partially immersed in water. It displaces water of mass 0.3kg. What is the upthrust on the body?(g = 10m/s²)",
+   "options": {
+    "a": "7.0N",
+    "b": "13.0N",
+    "c": "3.3N",
+    "d": "3.0N"
+   },
+   "correct": "d",
+   "solution": "Upthrust = weight of fluid displaced = mg = 0.3 × 10 = 3.0N."
+  },
+  {
+   "id": "waec-phy-2025-011",
+   "number": 11,
+   "myschoolQ": 2328,
+   "stem": "A mercury-in-glass thermometer reads -20° at the ice point and 100° at the steam point. Calculate the Celsius temperature corresponding to 70° on the thermometer.",
+   "options": {
+    "a": "62.5°C",
+    "b": "50.0°C",
+    "c": "75.0°C",
+    "d": "41.0°C"
+   },
+   "correct": "c",
+   "solution": "100º → 100; 70º → x; -20º → 0. Using the interpolation method: (70 - (-20))/(100 - (-20)) = (x - 0)/(100 - 0). 90/120 = x/100. 120x = 90 × 100 = 9000. x = 9000/120 = 75.0ºC."
+  },
+  {
+   "id": "waec-phy-2025-012",
+   "number": 12,
+   "myschoolQ": 2329,
+   "stem": "A brass rod is 2 m long at a certain temperature. Calculate the linear expansion of the rod for a temperature change of 100 K. (Take linear expansivity of brass as 1.8 × 10⁻⁵ K⁻¹)",
+   "options": {
+    "a": "0.0036 m",
+    "b": "0.360 m",
+    "c": "0.3600 m",
+    "d": "0.1800 m"
+   },
+   "correct": "a",
+   "solution": "L = 2 m; α = 1.8 × 10⁻⁵ K⁻¹; Δθ = 100 K. α = ΔL/(LΔθ). ΔL = αLΔθ. ΔL = 1.8 × 10⁻⁵ × 2 × 100 = 3.6 × 10⁻³. ∴ ΔL = 0.0036 m."
+  },
+  {
+   "id": "waec-phy-2025-013",
+   "number": 13,
+   "myschoolQ": 2330,
+   "stem": "A body of specific heat capacity 450 Jkg⁻¹K⁻¹ falls to the ground from rest through a vertical height of 20 m. Assuming conservation of energy, calculate the change in temperature of the body striking the ground level. (g = 10 ms⁻²)",
+   "options": {
+    "a": "0°C",
+    "b": "2/(9) °C",
+    "c": "4/(9) °C",
+    "d": "9/(4) °C"
+   },
+   "correct": "c",
+   "solution": "c = 450 Jkg⁻¹K⁻¹; h = 20 m; θ = ?; g = 10 ms⁻². mcΔθ = mgh. c × Δθ = g × h. 450 × Δθ = 20 × 10. Δθ = 200/450 = 20/45. ∴ Δθ = 4/9 ºC."
+  },
+  {
+   "id": "waec-phy-2025-014",
+   "number": 14,
+   "myschoolQ": 2331,
+   "stem": "Hot water at temperature of t is added to twice that amount of water at a temperature of 30°C. If the resulting temperature of the mixture is 50°C, calculate t",
+   "options": {
+    "a": "40°C",
+    "b": "80°C",
+    "c": "90°C",
+    "d": "50°C"
+   },
+   "correct": "c",
+   "solution": "Heat loss by hot water = Heat gained by water. mc(t - 50) = 2mc(50 - 30). t - 50 = 2(20). t - 50 = 40. t = 40 + 50. ∴ t = 90°C."
+  },
+  {
+   "id": "waec-phy-2025-015",
+   "number": 15,
+   "myschoolQ": 2332,
+   "stem": "An air bubble of volume 2 cm³ is formed 20 m under water. What will be its volume when it rises to just below the surface of the water if the atmospheric pressure is equivalent to a height of 10 m of water?",
+   "options": {
+    "a": "3 cm³",
+    "b": "4 cm³",
+    "c": "6 cm³",
+    "d": "2 cm³"
+   },
+   "correct": "c",
+   "solution": "P₁ = 20 m + 10 m = 30 m = 3000 cm. V₁ = 2 cm³. P₂ = 10 m = 1000 cm. V₂ = ?. P₁V₁ = P₂V₂. 3000 × 2 = 1000 × V₂. V₂ = (3000 × 2)/1000. ∴ V₂ = 6 cm³."
+  },
+  {
+   "id": "waec-phy-2025-016",
+   "number": 16,
+   "myschoolQ": 2333,
+   "stem": "The pressure of a given mass of gas changes from 200 Nm⁻² to 100 Nm⁻², while its temperature drops from 127°C to -73°C. Calculate the ratio of the final volume of the gas to its initial volume.",
+   "options": {
+    "a": "2.0: 1",
+    "b": "2.4: 1",
+    "c": "1.0: 1",
+    "d": "1.2: 1"
+   },
+   "correct": "c",
+   "solution": "P₁ = 200 Nm⁻²; P₂ = 100 Nm⁻²; T₁ = 127 + 273 = 400 K; T₂ = -73 + 273 = 200 K; V₂/V₁ = ?. P₁V₁/T₁ = P₂V₂/T₂. V₂/V₁ = (P₁T₂)/(P₂T₁). V₂/V₁ = (200 × 200)/(100 × 400) = 1/1 = 1: 1."
+  },
+  {
+   "id": "waec-phy-2025-017",
+   "number": 17,
+   "myschoolQ": 2334,
+   "stem": "The temperature of a glass vessel containing 100 cm³ of mercury is raised from 10°C to 100°C. Calculate the apparent cubic expansion of the mercury. (Real cubic expansivity of mercury = 1.8 × 10⁻⁴ K⁻¹, Cubic expansivity of glass = 2.4 × 10⁻⁵ K⁻¹)",
+   "options": {
+    "a": "1.87 cm³",
+    "b": "1.42 cm³",
+    "c": "14.22 cm³",
+    "d": "0.52 cm³"
+   },
+   "correct": "b",
+   "solution": "The apparent cubic expansion of mercury is the increase in its volume relative to the glass vessel (i.e., the volume of mercury that would overflow). Let: V₀ = 100 cm³ (initial volume of mercury), γm = 1.8 × 10⁻⁴ K⁻¹ (real cubic expansivity of mercury), γg = 2.4 × 10⁻⁵ K⁻¹ (cubic expansivity of glass), Δθ = 100°C - 10°C = 90 K (temperature rise). The coefficient of apparent expansion is γa = γm - γg = 1.8 × 10⁻⁴ - 2.4 × 10⁻⁵ = 1.56 × 10⁻⁴ K⁻¹. The apparent cubic expansion (change in volume) is ΔVa = V₀ × γa × Δθ = 100 × (1.56 × 10⁻⁴) × 90. First compute 1.56 × 10⁻⁴ × 90 = 0.01404, then ΔVa = 100 × 0.01404 = 1.404 cm³. (Alternatively: Real expansion of mercury = 100 × 1.8 × 10⁻⁴ × 90 = 1.62 cm³. Expansion of glass vessel = 100 × 2.4 × 10⁻⁵ × 90 = 0.216 cm³. Apparent expansion = 1.62 - 0.216 = 1.404 cm³.) Thus, the apparent cubic expansion of the mercury is 1.404 cm³.",
+   "note": "NOTE 2026-12-10: the worked solution gives 1.404 cm3 but the marked option (b) is 1.42 cm3 — the closest option, and both sources mark (b). Kept (b); the 1.404 vs 1.42 gap is a source rounding/figure discrepancy, not a different answer."
+  },
+  {
+   "id": "waec-phy-2025-018",
+   "number": 18,
+   "myschoolQ": 2335,
+   "stem": "An iron rod of mass 2 kg and at a temperature of 280°C is dropped into some quantity of water initially at a temperature of 30°C. If the temperature of the mixture is 70°C, calculate the mass of the water. (Neglect heat losses to the surroundings) [Specific heat capacity of iron = 460 Jkg⁻¹K⁻¹] [Specific heat capacity of water = 4200 Jkg⁻¹K⁻¹]",
+   "options": {
+    "a": "1.50 kg",
+    "b": "0.58 kg",
+    "c": "1.15 kg",
+    "d": "0.77 kg"
+   },
+   "correct": "c",
+   "solution": "ms = 2 kg; cs = 460 Jkg⁻¹K⁻¹; mw = ?; cw = 4200 Jkg⁻¹K⁻¹; θ₁ = 280°C; θ₂ = 30°C; θ₃ = 70°C. Heat loss = Heat gained. ms cs (θ₁ - θ₃) = mw cw (θ₃ - θ₂). 2 × 460 × (280 - 70) = mw × 4200 × (70 - 30). 2 × 460 × 210 = mw × 4200 × 40. 193,200 = 168,000 mw. mw = 193200/168000 ≈ 1.15 kg."
+  },
+  {
+   "id": "waec-phy-2025-019",
+   "number": 19,
+   "myschoolQ": 2336,
+   "stem": "How much heat is required to convert 20 g of ice at 0°C to water at the same temperature? [Specific latent heat of ice = 336 Jg⁻¹]",
+   "options": {
+    "a": "1.35 × 10³ J",
+    "b": "6.72 × 10³ J",
+    "c": "5.38 × 10³ J",
+    "d": "7.06 × 10³ J"
+   },
+   "correct": "b",
+   "solution": "The heat required to convert ice at 0°C to water at the same temperature is given by the formula: Q = m × L, where m is the mass of the ice, and L is the specific latent heat of ice. Substituting the given values, we get Q = 20 g × 336 Jg⁻¹ = 6.72 × 10³ J."
+  },
+  {
+   "id": "waec-phy-2025-020",
+   "number": 20,
+   "myschoolQ": 2337,
+   "stem": "When two objects, P and Q, are supplied with the same quantity of heat, the temperature change in P is observed to be twice that in Q. If the masses of P and Q are the same, calculate the ratio of the specific heat capacities of Q to P.",
+   "options": {
+    "a": "4: 1",
+    "b": "2: 1",
+    "c": "1: 2",
+    "d": "1: 1"
+   },
+   "correct": "b",
+   "solution": "ΔθP = 2 × ΔθQ. mP = mQ. cQ/cP = ?. HP = HQ (given), i.e. mP × cP × ΔθP = mQ × cQ × ΔθQ. Since ΔθP = 2 × ΔθQ and mP = mQ: ∴ mQ × cP × 2 × ΔθQ = mQ × cQ × ΔθQ. cP × 2 = cQ. cQ/cP = 2/1. ∴ cQ : cP = 2: 1."
+  },
+  {
+   "id": "waec-phy-2025-021",
+   "number": 21,
+   "myschoolQ": 2338,
+   "stem": "A ray of light is incident on mirror m₁ and after reflection is incident on mirror m₂ as shown in the diagram above. Calculate the angle of reflection of the ray at mirror m₂.",
+   "options": {
+    "a": "60°",
+    "b": "90°",
+    "c": "30°",
+    "d": "120°"
+   },
+   "correct": "c",
+   "hasDiagram": true,
+   "diagramNote": "Diagram: two perpendicular mirrors m1 (vertical) and m2 (horizontal), ray incident on m1 at 30° to the surface; figure downloaded and saved locally.",
+   "note": "FIXED 2026-12-10: stem recovered from Myschool (Examoga fetch had options only). Answer (c) verified from the figure: the ray meets mirror m1 at 30° to the surface, so it leaves m1 at 30° to the vertical and meets mirror m2 at 30° to its normal — angle of reflection 30°.",
+   "image": "/images/waec/physics/2025/waec-2025-phy-obj-21.png"
+  },
+  {
+   "id": "waec-phy-2025-022",
+   "number": 22,
+   "myschoolQ": 2339,
+   "stem": "A ray of light is incident on a body x as shown in the diagram above. What is the refractive index of the body?",
+   "options": {
+    "a": "1.33",
+    "b": "1.63",
+    "c": "1.50",
+    "d": "1.49"
+   },
+   "correct": "b",
+   "hasDiagram": true,
+   "diagramNote": "Diagram: ray incident from air onto body x, 30° to the surface, refracted ray 58° to the surface; figure downloaded and saved locally.",
+   "note": "FIXED 2026-12-10: stem recovered from Myschool (Examoga fetch had options only). Answer (b) verified from the figure: the ray meets the surface at 30°, so angle of incidence i = 60° from the normal; the refracted ray meets the surface at 58°, so r = 32° from the normal. n = sin60°/sin32° = 0.866/0.530 = 1.63.",
+   "image": "/images/waec/physics/2025/waec-2025-phy-obj-22.png"
+  },
+  {
+   "id": "waec-phy-2025-023",
+   "number": 23,
+   "myschoolQ": 2340,
+   "stem": "Light travels in straight lines. In which of the following is this principle manifested? I. Pinhole camera II. Formation of shadows III. Diffraction of light IV. Occurrence of an eclipse.",
+   "options": {
+    "a": "I, II, and III only",
+    "b": "I, II, and IV only",
+    "c": "II, and III only",
+    "d": "I and III only"
+   },
+   "correct": "b",
+   "solution": "Pinhole camera, shadow formation, and the occurrence of an eclipse are a result of the rectilinear propagation of light."
+  },
+  {
+   "id": "waec-phy-2025-024",
+   "number": 24,
+   "myschoolQ": 2341,
+   "stem": "The image of any real object formed by a diverging lens is always",
+   "options": {
+    "a": "magnified",
+    "b": "inverted",
+    "c": "erect",
+    "d": "real"
+   },
+   "correct": "c",
+   "solution": "For all positions of the object formed by a concave (diverging) lens, the image is virtual, erect, and diminished."
+  },
+  {
+   "id": "waec-phy-2025-025",
+   "number": 25,
+   "myschoolQ": 2342,
+   "stem": "Which of the following is not self-luminous?",
+   "options": {
+    "a": "Incandescent fluorescent tube",
+    "b": "Lighted candle",
+    "c": "The moon",
+    "d": "Incadescent electric bulb"
+   },
+   "correct": "c",
+   "note": "FIXED 2026-12-10: option (a) spelling 'Incadescent flourescent' -> 'Incandescent fluorescent'; meaning unchanged. Answer (c) verified: the moon reflects sunlight, it is not self-luminous.",
+   "solution": "The moon is not self-luminous. Self-luminous objects are those that can emit light on their own. The moon does not emit light; it only reflects light from the sun."
+  },
+  {
+   "id": "waec-phy-2025-026",
+   "number": 26,
+   "myschoolQ": 2343,
+   "stem": "An object is placed on the principal axis and at the centre of curvature of a concave mirror. The image of the object formed by the mirror is",
+   "options": {
+    "a": "real and diminished",
+    "b": "at the principal focus",
+    "c": "real, inverted, and magnified",
+    "d": "at the centre of curvature"
+   },
+   "correct": "d",
+   "solution": "When the object is placed exactly at the centre of curvature, the image forms at the same location (centre of curvature), real, inverted, and the same size."
+  },
+  {
+   "id": "waec-phy-2025-027",
+   "number": 27,
+   "myschoolQ": 2344,
+   "stem": "A wire is stretched between two points, 1 m apart. If the speed of the wave generated on plucking the wire is 200 ms⁻¹, what is the minimum frequency which will resonate with the wire?",
+   "options": {
+    "a": "50 Hz",
+    "b": "100 Hz",
+    "c": "200 Hz",
+    "d": "75 Hz"
+   },
+   "correct": "b",
+   "solution": "A wire stretched between two points is fixed at both ends, so the fundamental wavelength is lambda = 2L = 2 x 1 m = 2 m. f = v/lambda = 200/2 = 100 Hz.",
+   "note": "FIXED 2026-12-10: marked answer corrected (c) 200 Hz -> (b) 100 Hz. Both sources marked (c) on the working f = v/lambda with lambda = 1 m, but the fundamental wavelength of a wire 1 m long fixed at both ends is lambda = 2L = 2 m, so f = 200/2 = 100 Hz."
+  },
+  {
+   "id": "waec-phy-2025-028",
+   "number": 28,
+   "myschoolQ": 2345,
+   "stem": "Sixty complete waves pass a particular point in 4s. If the distance between three successive troughs of the waves is 15 m, calculate the speed of the waves.",
+   "options": {
+    "a": "75.0 ms⁻¹",
+    "b": "225.0 ms⁻¹",
+    "c": "300.0 ms⁻¹",
+    "d": "112.5 ms⁻¹"
+   },
+   "correct": "d",
+   "solution": "f = no of oscillation made / t(s) = 60/4 = 15 Hz. This distance equals 2 wavelengths (because there are 3 troughs, each with 2 intervals between them). 2λ = 15. λ = 15/2 = 7.5 m. V = fλ. v = 15 × 7.5 = 112.5 ms⁻¹."
+  },
+  {
+   "id": "waec-phy-2025-029",
+   "number": 29,
+   "myschoolQ": 2346,
+   "stem": "Which of the following media allow(s) the transmission of sound waves through them? I. Air II. Liquid III. Solid",
+   "options": {
+    "a": "II only",
+    "b": "III only",
+    "c": "I, II, and III only",
+    "d": "I only"
+   },
+   "correct": "c",
+   "solution": "Sound waves are mechanical waves, which means they require a medium to travel through. They can travel through all three states of matter: gases (like air), liquids, and solids."
+  },
+  {
+   "id": "waec-phy-2025-030",
+   "number": 30,
+   "myschoolQ": 2347,
+   "stem": "Which of the following wave characteristics can be used to distinguish a transverse wave from a longitudinal wave?",
+   "options": {
+    "a": "Diffraction",
+    "b": "Polarisation",
+    "c": "Refraction",
+    "d": "Reflection"
+   },
+   "correct": "b",
+   "solution": "Polarisation only occurs with a wave whose direction is perpendicular to its vibration (i.e., transverse waves)."
+  },
+  {
+   "id": "waec-phy-2025-031",
+   "number": 31,
+   "myschoolQ": 2348,
+   "stem": "A sound note of frequency 250 Hz and a wavelength 1.3 m is produced at a point near a hill. If the echo of the sound is received 1 second later at that point, how far away is the hill from the point?",
+   "options": {
+    "a": "248.7 m",
+    "b": "261.3 m",
+    "c": "162.5 m",
+    "d": "131.3 m"
+   },
+   "correct": "c",
+   "solution": "f = 250 Hz; λ = 1.3 m; t = 1 s; d = ?. v = fλ = 250 × 1.3 = 325 ms⁻¹. v = 2d/t. ∴ d = (v × t)/2 = (325 × 1)/2 = 162.5 m."
+  },
+  {
+   "id": "waec-phy-2025-032",
+   "number": 32,
+   "myschoolQ": 2349,
+   "stem": "The period of a wave is 0.02 seconds. Calculate its wavelength if its speed is 330 ms⁻¹",
+   "options": {
+    "a": "3.3 m",
+    "b": "4.0 m",
+    "c": "6.6 m",
+    "d": "5.0 m"
+   },
+   "correct": "c",
+   "solution": "T = 0.02 s; λ = ?; v = 330 ms⁻¹. f = 1/T = 1/0.02 = 50 Hz. But v = fλ. λ = v/f = 330/50 = 6.6 m."
+  },
+  {
+   "id": "waec-phy-2025-033",
+   "number": 33,
+   "myschoolQ": 2350,
+   "stem": "An alternating voltage with a frequency of 50 Hz has a period of",
+   "options": {
+    "a": "0.02 s",
+    "b": "0.20 s",
+    "c": "0.05 s",
+    "d": "0.50 s"
+   },
+   "correct": "a",
+   "solution": "The period of a wave is the reciprocal of its frequency. Therefore, period = 1/frequency. Substituting the given frequency, we get period = 1/50 Hz = 0.02 s."
+  },
+  {
+   "id": "waec-phy-2025-034",
+   "number": 34,
+   "myschoolQ": 2351,
+   "stem": "A listener can detect the instrument from which a note is being sounded because different instruments produce the same note with different",
+   "options": {
+    "a": "Loudness",
+    "b": "Pitches",
+    "c": "Frequencies",
+    "d": "Overtones"
+   },
+   "correct": "d",
+   "solution": "Quality (overtones) is a characteristic note of a musical instrument that distinguishes it from another note of the same pitch and loudness produced by another instrument."
+  },
+  {
+   "id": "waec-phy-2025-035",
+   "number": 35,
+   "myschoolQ": 2352,
+   "stem": "What is the escape velocity of a body on the surface of the Earth of radius R if the gravitational constant is G and the mass of the Earth is M? (Neglect energy losses to the surroundings)",
+   "options": {
+    "a": "√(2GR²)",
+    "b": "√(2GR)",
+    "c": "√(2GM)",
+    "d": "√(2G/R)"
+   },
+   "correct": "c",
+   "flag": "MARKED_ANSWER_WRONG: both sources mark (c) √(2GM), but that is dimensionally wrong — escape velocity is ve = √(2gR) = √(2GM/R), since g = GM/R² so gR = GM/R, not GM as the source's explanation claims. The correct expression √(2GM/R) is not among the options, so no letter can be marked correct. Excluded until the real paper settles it.",
+   "solution": "ve = √(2gR). Since gR = GM. ∴ ve = √(2GM).",
+   "note": "FIXED 2026-12-10: option (a) missing closing parenthesis '√(2GR²' -> '√(2GR²)'. The marked answer itself is NOT fixed — see flag."
+  },
+  {
+   "id": "waec-phy-2025-036",
+   "number": 36,
+   "myschoolQ": 2353,
+   "stem": "A charge of 1.6 × 10⁻¹⁰ C is placed in a uniform electric field of intensity 2.0 × 10⁵ NC⁻¹. What is the magnitude of the electric force exerted on the charge?",
+   "options": {
+    "a": "3.2 × 10⁻⁵ N.",
+    "b": "3.2 × 10⁵ N.",
+    "c": "1.8 × 10⁻⁵ N.",
+    "d": "1.8 × 10⁵ N."
+   },
+   "correct": "a",
+   "solution": "The force exerted on a charge in an electric field is given by the formula F = qE, where F is the force, q is the charge, and E is the electric field intensity. Given: the charge q is 1.6 × 10⁻¹⁰ C, and the electric field intensity E is 2.0 × 10⁵ NC⁻¹. Substituting these values into the formula gives F = (1.6 × 10⁻¹⁰ C) × (2.0 × 10⁵ NC⁻¹) = 3.2 × 10⁻⁵ N."
+  },
+  {
+   "id": "waec-phy-2025-037",
+   "number": 37,
+   "myschoolQ": 2354,
+   "stem": "A balloon containing 546 cm³ of air is heated from 0°C to 10°C. If the pressure is kept constant, what will be its volume at 10°C?",
+   "options": {
+    "a": "556 cm³",
+    "b": "526 cm³",
+    "c": "546 cm³",
+    "d": "566 cm³"
+   },
+   "correct": "d",
+   "solution": "Using Charles' law: V₁/T₁ = V₂/T₂. 546/(0 + 273) = V₂/(10 + 273). V₂ = (546 × 283)/273 = 566 cm³."
+  },
+  {
+   "id": "waec-phy-2025-038",
+   "number": 38,
+   "myschoolQ": 2355,
+   "stem": "Calculate the inductance L of the COIL in the circuit shown above",
+   "options": {
+    "a": "3.8 H",
+    "b": "0.4 H",
+    "c": "0.6 H",
+    "d": "14.4 H"
+   },
+   "correct": "c",
+   "hasDiagram": true,
+   "diagramNote": "Diagram: figure from Myschool; downloaded and saved locally.",
+   "note": "FIXED 2026-12-10: stem recovered from Myschool (Examoga fetch had options only). Answer (c) verified from the figure: ammeter reads 2 A, supply 240 V at 100/π Hz, so XL = V/I = 120 Ω and L = XL/(2πf) = 120/200 = 0.6 H.",
+   "image": "/images/waec/physics/2025/waec-2025-phy-obj-38.png"
+  },
+  {
+   "id": "waec-phy-2025-039",
+   "number": 39,
+   "myschoolQ": 2356,
+   "stem": "Calculate the electric potential at a distance of 20.0cm from a point charge of 0.015 C placed in air of permittivity. [ take 1/(4π ε₀) = 9.0 x 10⁹Nm²C⁻²]",
+   "options": {
+    "a": "6.75 x 10⁶V",
+    "b": "3.40 x 10⁵V",
+    "c": "3.40 x 10⁹V",
+    "d": "6.75 x 10⁸V"
+   },
+   "correct": "d",
+   "solution": "Given: r = 20 cm = 0.20 m, K = 1/(4πε₀) = 9.0 × 10⁹ Nm²C⁻², q = 0.015 C. The electrical potential V = kq/r. V = (9.0 × 10⁹ × 0.015)/0.20 = (1.35 × 10⁸)/0.20 = 6.75 × 10⁸ V."
+  },
+  {
+   "id": "waec-phy-2025-040",
+   "number": 40,
+   "myschoolQ": 2357,
+   "stem": "A series R - L - C circuit is shown in the diagram above. Which of the following vector diagrams correctly represents the phase relationship among I, V, V_F, V_C, and V_L, if V_C is greater than V_L and the symbols have their usual meaning?",
+   "options": {
+    "a": "A",
+    "b": "B",
+    "c": "C",
+    "d": "D"
+   },
+   "correct": "a",
+   "hasDiagram": true,
+   "diagramNote": "Diagram: series R-L-C circuit plus four phasor diagrams A–D; figure downloaded and saved locally.",
+   "note": "FIXED 2026-12-10: stem recovered from Myschool (Examoga fetch had placeholder options only). Options A–D are the four phasor diagrams in the figure. Answer (a) verified: with VC > VL the net reactive voltage VC − VL points down, so total V lags I — diagram A, the only one with V below the I/VR axis and VL up / VC down.",
+   "image": "/images/waec/physics/2025/waec-2025-phy-obj-40.png"
+  },
+  {
+   "id": "waec-phy-2025-041",
+   "number": 41,
+   "myschoolQ": 2358,
+   "stem": "If the current in the resistor R is 0.05 A, calculate the p.d across the inductor.",
+   "options": {
+    "a": "2.5 V",
+    "b": "49.0 V",
+    "c": "25.0 V",
+    "d": "50.0 V"
+   },
+   "correct": "a",
+   "hasDiagram": true,
+   "diagramNote": "Diagram: figure from Myschool; downloaded and saved locally.",
+   "note": "FIXED 2026-12-10: stem recovered from Myschool (Examoga fetch had options only). Answer (a) verified from the figure: L = 0.25 H, f = 100/π Hz, so XL = 2πfL = 50 Ω and VL = I·XL = 0.05 × 50 = 2.5 V.",
+   "image": "/images/waec/physics/2025/waec-2025-phy-obj-41.png"
+  },
+  {
+   "id": "waec-phy-2025-042",
+   "number": 42,
+   "myschoolQ": 2359,
+   "stem": "A capacitor of capacitance 25μF is connected to an a.c power source of frequency 200/π Hz. Calculate the reactance of the capacitor.",
+   "options": {
+    "a": "100.00 Ω",
+    "b": "0.02 Ω",
+    "c": "0.01 Ω",
+    "d": "50.00 Ω"
+   },
+   "correct": "a",
+   "solution": "XC = 1/(2πfC) = 1/(2π × (200/π) × 25 × 10⁻⁶) = 1/(2 × 200 × 25 × 10⁻⁶) = 1/10⁻² = 10² = 100 Ω. ∴ XC = 100 Ω."
+  },
+  {
+   "id": "waec-phy-2025-043",
+   "number": 43,
+   "myschoolQ": 2360,
+   "stem": "The energy stored in a capacitor of capacitance 5μF is 40 J. Calculate the voltage applied across its terminals.",
+   "options": {
+    "a": "6 V",
+    "b": "200 V",
+    "c": "16 V",
+    "d": "4000 V"
+   },
+   "correct": "d",
+   "solution": "E = (1/2)QV; But, Q = CV. ∴ E = (1/2)CV². 40 = (1/2) × 5 × 10⁻⁶ × V². V² = (2 × 40)/(5 × 10⁻⁶). V² = 16 × 10⁶. ∴ V = √(16 × 10⁶) = 4000 V."
+  },
+  {
+   "id": "waec-phy-2025-044",
+   "number": 44,
+   "myschoolQ": 2361,
+   "stem": "The effective capacitance between points X and Y in the diagram above is 1.0μ F. What is the value of the capacitance?",
+   "options": {
+    "a": "5.0 μ",
+    "b": "4.0 μ",
+    "c": "3.0 μ",
+    "d": "1.0 μ"
+   },
+   "correct": "d",
+   "hasDiagram": true,
+   "diagramNote": "Diagram: figure from Myschool; downloaded and saved locally.",
+   "note": "FIXED 2026-12-10: stem recovered from Myschool (Examoga fetch had options only). Answer (d) verified from the figure: the two C capacitors in parallel give 2C, in series with 2 μF; 1/Ceff = 1/(2C) + 1/2 with Ceff = 1.0 μF gives 2C = 2 μF, so C = 1.0 μF.",
+   "image": "/images/waec/physics/2025/waec-2025-phy-obj-44.png"
+  },
+  {
+   "id": "waec-phy-2025-045",
+   "number": 45,
+   "myschoolQ": 2362,
+   "stem": "Calculate the quantity of charge flowing through a conductor if a current of 10 A passes through the conductor for 10 s.",
+   "options": {
+    "a": "10 C",
+    "b": "15 C",
+    "c": "100 C",
+    "d": "20 C"
+   },
+   "correct": "c",
+   "solution": "The quantity of charge flowing through a conductor is given by the formula Q = It. Substituting the given values, we get Q = 10 × 10 = 100 C."
+  },
+  {
+   "id": "waec-phy-2025-046",
+   "number": 46,
+   "myschoolQ": 2363,
+   "stem": "An alternating current, having a waveform shown in the diagram above, is represented by the equation X = Xₒ sinωt. Which of the following represents Xₒ?",
+   "options": {
+    "a": "OS",
+    "b": "PQ",
+    "c": "RT",
+    "d": "OR"
+   },
+   "correct": "b",
+   "hasDiagram": true,
+   "diagramNote": "Diagram: figure from Myschool; downloaded and saved locally.",
+   "note": "FIXED 2026-12-10: stem recovered from Myschool (Examoga fetch had options only). Answer (b) verified from the figure: X = X₀ sin ωt, so X₀ is the peak value — the vertical segment PQ from the peak P down to the time axis at Q.",
+   "image": "/images/waec/physics/2025/waec-2025-phy-obj-46.png"
+  },
+  {
+   "id": "waec-phy-2025-047",
+   "number": 47,
+   "myschoolQ": 2364,
+   "stem": "What is the potential difference between X and Y in the diagram above if the battery is of negligible internal resistance?",
+   "options": {
+    "a": "3.0V",
+    "b": "12.5V",
+    "c": "5.8V",
+    "d": "5.0V"
+   },
+   "correct": "a",
+   "hasDiagram": true,
+   "diagramNote": "Diagram: figure from Myschool; downloaded and saved locally.",
+   "note": "FIXED 2026-12-10: stem recovered from Myschool (Examoga fetch had options only). Answer (a) verified from the figure: the voltmeter reads 2 V across the 0.8 Ω resistor, so V_XY = 5 V − 2 V = 3.0 V. (Same figure as Q48.)",
+   "image": "/images/waec/physics/2025/waec-2025-phy-obj-47.png"
+  },
+  {
+   "id": "waec-phy-2025-048",
+   "number": 48,
+   "myschoolQ": 2365,
+   "stem": "Calculate the current in the 3 Ω resistor in Question 47.",
+   "options": {
+    "a": "0.4 A",
+    "b": "0.3 A",
+    "c": "1.5 A",
+    "d": "1.0 A"
+   },
+   "correct": "d",
+   "hasDiagram": true,
+   "diagramNote": "Diagram: figure from Myschool; downloaded and saved locally.",
+   "note": "FIXED 2026-12-10: stem recovered from Myschool (Examoga fetch had options only). Answer (d) verified from the figure (same circuit as Q47): V_XY = 3.0 V across the 3 Ω resistor, so I = 3.0/3 = 1.0 A.",
+   "image": "/images/waec/physics/2025/waec-2025-phy-obj-48.png"
+  },
+  {
+   "id": "waec-phy-2025-049",
+   "number": 49,
+   "myschoolQ": 2366,
+   "stem": "A given wire of resistance 10 Ω has a length of 5 m and a cross-sectional area of 4.0 × 10⁻³ m². Calculate the conductivity of the wire.",
+   "options": {
+    "a": "2.50 × 10² Ω⁻¹m⁻¹",
+    "b": "2.02 × 10² Ω⁻¹m⁻¹",
+    "c": "1.25 × 10² Ω⁻¹m⁻¹",
+    "d": "0.80 × 10² Ω⁻¹m⁻¹"
+   },
+   "correct": "c",
+   "solution": "The resistance R of a wire is related to its resistivity ρ, length L, and cross-sectional area A by the formula: R = ρL/A. The conductivity σ is the reciprocal of the resistivity: σ = 1/ρ. ρ = RA/L. σ = L/(RA). Substitute the given values (L = 5 m, R = 10 Ω, A = 4.0 × 10⁻³ m²): σ = 5/(10 × 4.0 × 10⁻³) = 5/0.04 = 125. The conductivity of the wire is 125 Ω⁻¹m⁻¹ = 1.25 × 10² Ω⁻¹m⁻¹."
+  },
+  {
+   "id": "waec-phy-2025-050",
+   "number": 50,
+   "myschoolQ": 2367,
+   "stem": "Calculate the inductive reactance of the circuit shown above",
+   "options": {
+    "a": "50.0Ω",
+    "b": "0.50Ω",
+    "c": "5.00Ω",
+    "d": "0.05Ω"
+   },
+   "correct": "a",
+   "hasDiagram": true,
+   "diagramNote": "Diagram: same circuit figure as Q41 (0.25 H inductor, 50 V, 100/π Hz); downloaded and saved locally.",
+   "solution": "The circuit (same figure as Q41) has L = 0.25 H and f = 100/π Hz. XL = 2πfL = 2π x (100/π) x 0.25 = 50 Ω.",
+   "note": "FIXED 2026-12-10: marked answer corrected (d) 0.05 Ω -> (a) 50.0 Ω. The two sources disagreed (Examoga (d), Myschool (a)); the figure settles it — XL = 2πfL = 2π(100/π)(0.25) = 50 Ω. 0.05 Ω was the Q41 current value, not a reactance.",
+   "image": "/images/waec/physics/2025/waec-2025-phy-obj-50.png"
+  }
+ ],
+ "qualityFlags": {
+  "fixed": [
+   "waec-phy-2025-003",
+   "waec-phy-2025-025",
+   "waec-phy-2025-027",
+   "waec-phy-2025-035",
+   "waec-phy-2025-050"
+  ],
+  "flagged": [
+   "waec-phy-2025-035"
+  ],
+  "notes": [
+   "Q17: worked solution gives 1.404 cm3 but the marked option (b) 1.42 cm3 is the closest option and both sources agree — kept (b).",
+   "Q40: options A–D are the four phasor diagrams in the figure; diagram A verified correct for VC > VL."
+  ],
+  "recoveredFromMyschool": [
+   "waec-phy-2025-021",
+   "waec-phy-2025-022",
+   "waec-phy-2025-038",
+   "waec-phy-2025-040",
+   "waec-phy-2025-041",
+   "waec-phy-2025-044",
+   "waec-phy-2025-046",
+   "waec-phy-2025-047",
+   "waec-phy-2025-048",
+   "waec-phy-2025-050"
+  ],
+  "diagramsSaved": [
+   "/images/waec/physics/2025/waec-2025-phy-obj-21.png",
+   "/images/waec/physics/2025/waec-2025-phy-obj-22.png",
+   "/images/waec/physics/2025/waec-2025-phy-obj-38.png",
+   "/images/waec/physics/2025/waec-2025-phy-obj-40.png",
+   "/images/waec/physics/2025/waec-2025-phy-obj-41.png",
+   "/images/waec/physics/2025/waec-2025-phy-obj-44.png",
+   "/images/waec/physics/2025/waec-2025-phy-obj-46.png",
+   "/images/waec/physics/2025/waec-2025-phy-obj-47.png",
+   "/images/waec/physics/2025/waec-2025-phy-obj-48.png",
+   "/images/waec/physics/2025/waec-2025-phy-obj-50.png"
+  ],
+  "diagramsNotDownloaded": [],
+  "excludedNonObjective": [
+   "Myschool Q2368",
+   "Myschool Q2369",
+   "Myschool Q2370",
+   "Myschool Q2371",
+   "Myschool Q2372",
+   "Myschool Q2373",
+   "Myschool Q2374"
+  ],
+  "duplicates": []
+ }
+}

@@ -1,0 +1,656 @@
+{
+ "paper": "WAEC Chemistry 2025 Objective",
+ "subject": "Chemistry",
+ "subjectSlug": "chemistry",
+ "year": 2025,
+ "type": "objective",
+ "diet": "single-paper-per-year (one paper per year; May/June and GCE not split)",
+ "source": "examoga.com/waec/chemistry (2025 block, pages 1-5) — collected free with no account, verified and fixed 2026-12-10",
+ "collected": "2026-12-10",
+ "collectedBy": "examoga.com (no account, free)",
+ "totalQuestions": 47,
+ "collectedSoFar": 47,
+ "optionsObserved": 4,
+ "purpose": "bank",
+ "note": "SHORTFALL: this paper has only 47 questions — the real WAEC Chemistry objective paper has 50, but examoga.com lists only 47 for 2025; Q48-Q50 do not exist there and were NOT invented. Adopted into the WAEC bank 2026-12-10 after verification. Examoga shows FOUR options (A-D) while real WAEC papers have five; this paper is a 4-option version. Fixes: Q6 (kelvin 'k' -> 'K' in options), Q15 (garbled solution tidied), Q20 (solution rewritten, sloppy n = CV/1000 first line removed), Q40 (garbled stem reworded). Two questions remain flagged and are excluded from the served set: Q9 (Selenium marked as the metalloid although the site's own explanation admits it is strictly a nonmetal) and Q33 (iodine ATOM marked as the most powerful reducing agent — halogen atoms are oxidising agents; the reducing agent is the iodide ion). No diagram questions in this paper.",
+ "questions": [
+  {
+   "correct": "B",
+   "id": "waec-che-2025-001",
+   "number": 1,
+   "options": {
+    "A": "SO2 and NH3",
+    "B": "CO and N2",
+    "C": "Cl2 and N2",
+    "D": "SO2 and N2"
+   },
+   "solution": "Downward delivery (also known as upward displacement of air) is a method used to collect gases that are denser than air. Air has an average relative molecular mass of approximately 29. CO (Carbon Monoxide) has a molecular mass of 28, making it slightly lighter than air. N2 (Nitrogen) has a molecular mass of 28, making it slightly lighter than air. Because both gases in this pair are lighter than air, they will rise rather than settle at the bottom of a gas jar, meaning they cannot be collected by downward delivery.",
+   "stem": "Which of the following pairs of gases cannot be collected by downward delivery?"
+  },
+  {
+   "correct": "B",
+   "id": "waec-che-2025-002",
+   "number": 2,
+   "options": {
+    "A": "Increases the yield of the product",
+    "B": "lowers the activation energy of the reaction",
+    "C": "makes the reaction more exothermic",
+    "D": "prevents a reverse reaction from occuring"
+   },
+   "solution": "Nickel acts as a catalyst in the hydrogenation of alkenes. Catalysts function by providing an alternative reaction pathway with a lower activation energy. By lowering the energy barrier, a larger fraction of reactant molecules have sufficient energy to react at a given temperature, which significantly increases the reaction rate. In this specific reaction, nickel adsorbs hydrogen onto its surface, weakening the H-H bonds and facilitating their addition to the alkene.",
+   "stem": "Nickel is used in the hydrogenation of alkenes because it"
+  },
+  {
+   "correct": "A",
+   "id": "waec-che-2025-003",
+   "number": 3,
+   "options": {
+    "A": "electrolysis of the purified ore",
+    "B": "froth floatation of the smelted ore",
+    "C": "reduction of the ore with coke in a furnace",
+    "D": "roasting the ore in excess supply of air"
+   },
+   "solution": "Aluminum is a highly reactive metal, placing it high on the reactivity series. Because it forms very stable oxides, it cannot be extracted from its ore (bauxite) using standard chemical reducing agents like carbon or coke. Instead, the industrial extraction process is by electrolysis of the purified ore.",
+   "stem": "Aluminum is extracted by"
+  },
+  {
+   "correct": "A",
+   "id": "waec-che-2025-004",
+   "number": 4,
+   "options": {
+    "A": "Carbon(IV)oxide",
+    "B": "Nitrogen(IV)oxide",
+    "C": "Carbon(II)oxide",
+    "D": "Sulphur(IV)oxide"
+   },
+   "solution": "Carbon(IV)oxide, commonly known as carbon dioxide (CO2), is the primary gas used in fire extinguishers because it is non-combustible and denser than air. When released, it displaces the oxygen surrounding the fire, effectively \"suffocating\" the flames by removing one of the three essential components (fuel, heat, and oxygen) needed for combustion.",
+   "stem": "Which of the following gases is used in fire extinguishers?"
+  },
+  {
+   "correct": "C",
+   "id": "waec-che-2025-005",
+   "number": 5,
+   "options": {
+    "A": "tendency to give electrons",
+    "B": "positive reduction potential",
+    "C": "tendency to accept electrons",
+    "D": "negative oxidation potential"
+   },
+   "solution": "Sodium (Na+) and potassium (K+) are cations, meaning they have already lost an electron to achieve a stable noble gas configuration. Because they are positively charged, they have a tendency to accept electrons to return to their neutral elemental state (Na or K), a process called reduction. Conversely, option A, which is the tendency to give electrons describes the neutral atoms (Na and K) which are strong reducing agents that readily lose their single valence electron. Once they become Na+ and K+ ions, they have a stable octet and do not tend to lose further electrons. The correct answer is option C.",
+   "stem": "Both Na+ and K+ have"
+  },
+  {
+   "correct": "C",
+   "id": "waec-che-2025-006",
+   "number": 6,
+   "options": {
+    "A": "800 K and 1 atm",
+    "B": "800 K and 0.5 atm",
+    "C": "200 K and 1 atm",
+    "D": "200 K and 0.5 atm"
+   },
+   "solution": "To determine the correct conditions, we use the Combined Gas Law, which relates the pressure, volume, and temperature of a fixed amount of gas: P1V1/T1 = P2V2/T2. Given: V1 = 400 cm3, T1 = 400 K, P1 = 1 atm; V2 = 200 cm3, T2 = ?, P2 = ?. We need to find which pair of pressure and temperature satisfies the equality P1V1/T1 = P2V2/T2. First, calculate the initial constant: (1 atm . 400 cm3)/400 K = 1. Now, test Option C: P2 = 1 atm, V2 = 200 cm3, T2 = 200 K; (1 atm . 200 cm3)/200 K = 1. Options A, B and D will not give you 1.",
+   "stem": "If a gas occupies a volume of 400cm3 at a temperature of 400K and a pressure of 1 atm, at what temperature and pressure would its volume be 200cm3?",
+   "note": "FIXED 2026-12-10: lowercase 'k' for kelvin in options B, C and D corrected to 'K' (option A and the solution already use 'K'). Answer (C) verified by the combined gas law: (1 x 400)/400 = (1 x 200)/200 = 1."
+  },
+  {
+   "correct": "A",
+   "id": "waec-che-2025-007",
+   "number": 7,
+   "options": {
+    "A": "one proton only",
+    "B": "one proton and one neutron",
+    "C": "one neutron only",
+    "D": "one electron only"
+   },
+   "solution": "The nucleus of an ordinary hydrogen atom (specifically the most abundant isotope, protium) consists of a single proton. Atomic Number: Hydrogen has an atomic number of 1, meaning it contains exactly one proton.",
+   "stem": "The nucleus of a hydrogen atom consists of"
+  },
+  {
+   "correct": "C",
+   "id": "waec-che-2025-008",
+   "number": 8,
+   "options": {
+    "A": "orange to red",
+    "B": "yellow to green",
+    "C": "orange to green",
+    "D": "yellow to red"
+   },
+   "solution": "Acidified potassium dichromate (K2Cr2O7) is a strong oxidizing agent that undergoes a distinct colour change during redox reactions. In an acidic medium, the chromium is present in the dichromate ion (Cr2O7 2-), where it has an oxidation state of +6. This ion gives the solution its characteristic orange colour. When it acts as an oxidizing agent, it accepts electrons and is reduced to chromium(III) ions (Cr3+), where the oxidation state is +3. The formation of Cr3+ ions (often as chromium(III) sulfate in sulphuric acid solutions) turns the solution green.",
+   "stem": "If acidified K2Cr2O7 acts as an oxidizing agent, the colour changes from"
+  },
+  {
+   "correct": "B",
+   "flag": "MARKED ANSWER QUESTIONABLE — the site's own explanation admits standard definitions limit metalloids to Boron, Silicon, Germanium, Arsenic, Antimony and Tellurium and that Selenium is 'more strictly defined as a nonmetal'; Selenium is marked correct only as 'the only viable answer among the choices'. Needs a cross-check against another source before adoption.",
+   "id": "waec-che-2025-009",
+   "number": 9,
+   "options": {
+    "A": "Aluminium",
+    "B": "Selenium",
+    "C": "Phosphorus",
+    "D": "Sodium"
+   },
+   "solution": "While standard chemical definitions usually limit metalloids to a list of six elements (Boron, Silicon, Germanium, Arsenic, Antimony, and Tellurium), Selenium is frequently classified as a metalloid in various educational contexts and standardized tests because it exhibits intermediate properties between metals and nonmetals. Though more strictly defined as a nonmetal in some academic circles, it is the only viable answer among the choices provided that displays \"metalloid-like\" or semiconducting behavior.",
+   "stem": "Which of the following elements is a metalloid?"
+  },
+  {
+   "correct": "B",
+   "id": "waec-che-2025-010",
+   "number": 10,
+   "options": {
+    "A": "Evaporation",
+    "B": "Sublimation",
+    "C": "fractional distillation",
+    "D": "fractional crystallization"
+   },
+   "solution": "Iodine can be separated from calcium chloride using sublimation because of the distinct physical properties of the two substances: 1. Iodine is a sublimable solid, meaning it transitions directly from a solid state to a gaseous state upon heating without passing through a liquid phase. 2. Calcium chloride is a non-sublimable ionic salt with a very high melting point, so it remains in the solid state while the iodine vapourizes.",
+   "stem": "Iodine could be separated from the mixture of iodine and Calcium chloride by"
+  },
+  {
+   "correct": "A",
+   "id": "waec-che-2025-011",
+   "number": 11,
+   "options": {
+    "A": "treatment of water",
+    "B": "manufacturing of chloride",
+    "C": "preservation of food",
+    "D": "separation of soap glycerol"
+   },
+   "solution": "Sodium chloride (common salt) is a versatile chemical used in various industrial and domestic processes. While it has many applications, it is not typically used for the primary treatment of water (such as purification or filtration of polluted water).",
+   "stem": "Sodium chloride is used in the following processes except"
+  },
+  {
+   "correct": "D",
+   "id": "waec-che-2025-012",
+   "number": 12,
+   "options": {
+    "A": "Hydrogen bond",
+    "B": "Van der waal's",
+    "C": "dipole-dipole",
+    "D": "metallic bond"
+   },
+   "solution": "A metallic bond is an intramolecular (chemical) bond rather than an intermolecular force. It involves a lattice of metal cations surrounded by a \"sea\" of delocalized valence electrons. Because this bond exists within a substance to hold its atoms together rather than between discrete molecules, it does not qualify as an intermolecular force.",
+   "stem": "Which of the following bonds is not an intermolecular force?"
+  },
+  {
+   "correct": "C",
+   "id": "waec-che-2025-013",
+   "number": 13,
+   "options": {
+    "A": "AgCl",
+    "B": "KNO3",
+    "C": "NO2",
+    "D": "(NH4)2CO3"
+   },
+   "solution": "NO2 (nitrogen dioxide) is a covalent compound, not an ionic one. It is formed by the sharing of electrons between two non-metals: nitrogen and oxygen. Unlike ionic compounds, which typically involve the transfer of electrons from a metal to a non-metal, NO2 consists solely of non-metallic elements that form molecular bonds.",
+   "stem": "All the following compounds are ionic except"
+  },
+  {
+   "correct": "D",
+   "id": "waec-che-2025-014",
+   "number": 14,
+   "options": {
+    "A": "Al2CO3",
+    "B": "CaCO3",
+    "C": "MgCO3",
+    "D": "Na2CO3"
+   },
+   "solution": "Sodium carbonate (Na2CO3) is an alkali metal carbonate that is extremely stable and does not decompose when heated strongly, even at Bunsen burner temperatures. This stability is due to the large size and low charge density of the sodium cation (Na+), which has low polarizing power and cannot easily distort the carbonate ion (CO3 2-) to break its carbon-oxygen bonds. Most group 1 carbonates (except lithium carbonate) exhibit this high thermal stability.",
+   "stem": "The metal carbonate that would not decompose when heated strongly is"
+  },
+  {
+   "correct": "A",
+   "id": "waec-che-2025-015",
+   "number": 15,
+   "options": {
+    "A": "concentrated acid",
+    "B": "concentrated alkali",
+    "C": "dilute acid",
+    "D": "dilute base"
+   },
+   "solution": "A universal indicator changes colour to represent the pH of a substance. A red colour indicates a very low pH (typically 0 to 3), which corresponds to a strong or concentrated acid. The indicator colour moves from red (strong acid) through orange/yellow (weak/dilute acid) and green (neutral) to blue/purple (bases).",
+   "stem": "In the use of a universal indicator, red colour is an indication that the substance is a",
+   "note": "FIXED 2026-12-10: garbled solution text tidied (broken formatting and the stray 'for pH 0: Specifically produces...' fragment removed); meaning unchanged. Answer (A) verified: red on a universal indicator means a strong/concentrated acid."
+  },
+  {
+   "correct": "D",
+   "id": "waec-che-2025-016",
+   "number": 16,
+   "options": {
+    "A": "reduction of ethanoic acid",
+    "B": "oxidation of primary alkanol",
+    "C": "oxidation of alkenes",
+    "D": "hydration of ethene"
+   },
+   "solution": "Ethanol (C2H5OH) can be prepared in the laboratory by the hydration of ethene (C2H4). This process involves an acid-catalyzed addition reaction where water (in the form of steam) is added across the double bond of ethene in the presence of a concentrated acid catalyst, such as phosphoric(V) acid (H3PO4) or sulphuric acid (H2SO4).",
+   "stem": "Ethanol could be prepared in the laboratory by"
+  },
+  {
+   "correct": "A",
+   "id": "waec-che-2025-017",
+   "number": 17,
+   "options": {
+    "A": "contain delocalised electrons",
+    "B": "are found in the d-block",
+    "C": "have vibrating ions",
+    "D": "are all metals"
+   },
+   "solution": "Alkali metals (Group 1 elements) have a single valence electron in their outermost shell. In a metallic lattice, these valence electrons are weakly held by the nucleus and become delocalised, meaning they are free to move throughout the entire structure.",
+   "stem": "Alkali metals are good conductors of heat and electricity because they"
+  },
+  {
+   "correct": "A",
+   "id": "waec-che-2025-018",
+   "number": 18,
+   "options": {
+    "A": "ΔH(product) > ΔH(reactants)",
+    "B": "ΔH(product) < ΔH(reactants)",
+    "C": "ΔH(product) = ΔH(reactants)",
+    "D": "ΔH(product) = 0"
+   },
+   "solution": "In a chemical reaction, ΔH (change in enthalpy) is positive when the reaction is endothermic, meaning the system absorbs heat from its surroundings. i.e ΔH(product) must be greater than ΔH(reactant).",
+   "stem": "In a chemical reaction, ΔH is positive when"
+  },
+  {
+   "correct": "B",
+   "id": "waec-che-2025-019",
+   "number": 19,
+   "options": {
+    "A": "ethane",
+    "B": "butene",
+    "C": "ethanol",
+    "D": "benzene"
+   },
+   "solution": "Addition reactions typically occur in unsaturated hydrocarbons, which contain at least one double or triple bond between carbon atoms. As an alkene, butene contains a carbon-to-carbon double bond (C=C). This double bond can break (specifically the pi bond), allowing new atoms or groups of atoms to attach to the carbon atoms, resulting in a single saturated product. Common examples include hydrogenation (adding H2) and halogenation (adding Cl2 or Br2).",
+   "stem": "Which of the following compounds would readily undergo addition reaction?"
+  },
+  {
+   "correct": "C",
+   "id": "waec-che-2025-020",
+   "number": 20,
+   "options": {
+    "A": "2.01",
+    "B": "1.12",
+    "C": "0.02",
+    "D": "0.01"
+   },
+   "solution": "Given: Volume, V = 200 cm3; mass concentration, C = 5.6 g/dm3; molar mass of KOH, M = 56 g/mol. Convert the mass concentration to a molar concentration: molar concentration = mass concentration / molar mass = 5.6/56 = 0.1 mol/dm3. Number of moles, n = CV/1000 = (0.1 x 200)/1000 = 0.02 mol. The correct answer is option C.",
+   "stem": "The number of moles of KOH present in 200cm3 of 5.6 g dm-3 solution is [KOH = 56 g mol-1]",
+   "note": "FIXED 2026-12-10: solution rewritten — the original first wrote n = CV/1000 with C as a mass concentration (5.6 g/dm3), which is dimensionally inconsistent, then converted and reached the right answer. The rewritten working converts to molar concentration (0.1 mol/dm3) first. Answer (C) 0.02 mol verified."
+  },
+  {
+   "correct": "A",
+   "id": "waec-che-2025-021",
+   "number": 21,
+   "options": {
+    "A": "H2O",
+    "B": "BH3",
+    "C": "HCl",
+    "D": "H2S"
+   },
+   "solution": "Water is the only covalent hydride in the list that is a liquid at room temperature due to intermolecular hydrogen bonding. Oxygen is highly electronegative and small in size, allowing it to form strong hydrogen bonds between molecules. These forces are much stronger than the simple van der Waals or dipole-dipole interactions found in the other hydrides, resulting in a higher boiling point that keeps water in the liquid state at standard room conditions.",
+   "stem": "A covalent hydride which does not exist as a gas at room temperature is"
+  },
+  {
+   "correct": "A",
+   "id": "waec-che-2025-022",
+   "number": 22,
+   "options": {
+    "A": "Oxygen gas is given off",
+    "B": "hydrogen gas is given off",
+    "C": "chlorine gas is given off",
+    "D": "hydrogen chloride gas is given off"
+   },
+   "solution": "In the electrolysis of dilute hydrochloric acid (HCl), two anions are present at the anode: chloride ions (Cl-) and hydroxide ions (OH-) from water. According to the electrochemical series, hydroxide ions are more easily discharged than chloride ions when the solution is dilute. Therefore, the (OH-) ions undergo oxidation to produce oxygen gas (O2) and water.",
+   "stem": "In the electrolysis of dilute hydrochloric acid at the anode"
+  },
+  {
+   "correct": "A",
+   "id": "waec-che-2025-023",
+   "number": 23,
+   "options": {
+    "A": "F-, Na+, Mg2+, Al3+",
+    "B": "Na+, Mg2+, Al3+, F-",
+    "C": "Al3+, Na+, Mg2+, F-",
+    "D": "Al3+, Mg2+, Na+, F-"
+   },
+   "solution": "The ions F-, Na+, Mg2+, Al3+ are isoelectronic species, meaning they all have the same number of electrons (10 electrons). For isoelectronic ions, the ionic size is determined by the nuclear charge (number of protons). As the number of protons increases, the attraction between the nucleus and the electrons becomes stronger, pulling the electrons closer and decreasing the ionic radius. Order of Protons: F- = 9 protons (Lowest charge, Largest size); Na+ = 11 protons; Mg2+ = 12 protons; Al3+ = 13 protons (Highest charge, Smallest size). Therefore, the decreasing order of ionic size is F-, Na+, Mg2+, Al3+.",
+   "stem": "In which of the following arrangements are the ions arranged in decreasing order of ionic size?"
+  },
+  {
+   "correct": "A",
+   "id": "waec-che-2025-024",
+   "number": 24,
+   "options": {
+    "A": "adsorption",
+    "B": "absorption",
+    "C": "burning",
+    "D": "evaporation"
+   },
+   "solution": "The cigarette filter reduces nicotine levels through adsorption, a surface phenomenon where nicotine molecules (the solute) from the smoke (mobile phase) adhere to the surface of the filter material (stationary phase).",
+   "stem": "The filter in a cigarette reduces the amount of nicotine inhaled by"
+  },
+  {
+   "correct": "B",
+   "id": "waec-che-2025-025",
+   "number": 25,
+   "options": {
+    "A": "5.0 X 10-4 mol dm-3",
+    "B": "0.8 mol dm-3",
+    "C": "0.4 mol dm-3",
+    "D": "5.0 X 10-2 mol dm-3"
+   },
+   "solution": "Solubility in this context refers to the molar concentration of the saturated solution. Given: Volume of Solution = 25 cm3; Number of moles of solute, n = 0.02 mole; Solubility = ? Solubility = (n X 1000)/Volume of solvent = (0.02 X 1000)/25 = 0.8 mol dm-3.",
+   "stem": "If 25cm3 of a saturated solution contains 0.02 moles of the solute, determine the solubility of the solute."
+  },
+  {
+   "correct": "D",
+   "id": "waec-che-2025-026",
+   "number": 26,
+   "options": {
+    "A": "baking of bread",
+    "B": "production of wine",
+    "C": "production of antibiotics",
+    "D": "manufacturing of soap"
+   },
+   "solution": "Biotechnology is defined as the use of living organisms or their components to create products or services. Soap is traditionally made through a purely chemical process called saponification, which involves reacting fats or oils with a strong base (like sodium hydroxide). This process does not typically require the use of living cells or biological systems.",
+   "stem": "Biotechnology is applied in the following processes except"
+  },
+  {
+   "correct": "B",
+   "id": "waec-che-2025-027",
+   "number": 27,
+   "options": {
+    "A": "68.4%",
+    "B": "62.9%",
+    "C": "9.7%",
+    "D": "6.3%"
+   },
+   "solution": "Given: mass of water = 18; but there are 10 moles of H2O = 10 x 18 = 180; mass of Na2CO3.10H2O = 286. Percentage by mass of water = (mass of water / mass of Na2CO3.10H2O) x 100 = (180/286) X 100 = 62.9%.",
+   "stem": "The percentage by mass of water in Na2CO3.10H2O is [Na2CO3.10H2O = 286, H2O = 18]"
+  },
+  {
+   "correct": "B",
+   "id": "waec-che-2025-028",
+   "number": 28,
+   "options": {
+    "A": "Water and NaOH",
+    "B": "Conc. H2SO4 and heat",
+    "C": "NaOH and heat",
+    "D": "Water and aqueous HCl"
+   },
+   "solution": "The chemical reaction illustrated in the question above is an esterification reaction. Esterification reaction is the reaction between an alkanol (alcohol) and an alkanoic acid (carboxylic acid) in the presence of an acid catalyst forms an ester (alkanoate) and water. To produce alkanoates (esters) from alkanols and alkanoic acids, you need to perform esterification, which requires a concentrated acid catalyst (like H2SO4) and heat.",
+   "stem": "Which of the following conditions are necessary for the preparation of alkanoates from alkanols and alkanoic acids?"
+  },
+  {
+   "correct": "D",
+   "id": "waec-che-2025-029",
+   "number": 29,
+   "options": {
+    "A": "NO2",
+    "B": "SO3",
+    "C": "SO2",
+    "D": "KNO3"
+   },
+   "solution": "KNO3 (Potassium Nitrate) is primarily an ionic compound. It consists of a metal cation (K+) and a polyatomic non-metal anion (NO3-). While covalent bonds exist within the nitrate ion itself (NO3-), the overall structure is held together by ionic bonds.",
+   "stem": "All the following compounds are covalent except"
+  },
+  {
+   "correct": "D",
+   "id": "waec-che-2025-030",
+   "number": 30,
+   "options": {
+    "A": "sodium trioxocarbonate (IV)",
+    "B": "barium trioxonitrate (V)",
+    "C": "lead (II) trioxonitrate (V)",
+    "D": "silver chloride"
+   },
+   "solution": "Double decomposition (also known as a precipitation reaction) is the standard laboratory method for preparing insoluble salts. In this process, two soluble salts are mixed in aqueous solution; their ions exchange partners to form one soluble product and one insoluble solid (precipitate). Silver chloride (AgCl) is a highly insoluble salt. It is typically prepared by reacting two soluble solutions, such as silver nitrate (AgNO3) and sodium chloride (NaCl). AgNO3 + NaCl -> AgCl + NaNO3.",
+   "stem": "A salt that could be prepared by double decomposition is"
+  },
+  {
+   "correct": "D",
+   "id": "waec-che-2025-031",
+   "number": 31,
+   "options": {
+    "A": "chloropropanol",
+    "B": "1-chloropropan-1-ol",
+    "C": "2-chloropropan-3-ol",
+    "D": "2-chloropropan-1-ol"
+   },
+   "solution": "The longest carbon chain containing the principal functional group (the hydroxyl group, -OH) has three carbon atoms, giving the parent name propanol. The chain is numbered starting from the end closest to the principal functional group (-OH) to give it the lowest possible locant. Therefore, the carbon attached to the -OH group is C1. With the -OH group at position 1, the chlorine atom (-Cl) is attached to the second carbon atom (C2). Combining the substituent (2-chloro) with the parent chain (propan-1-ol) results in 2-chloropropan-1-ol.",
+   "stem": "The IUPAC name of the compound CH3CHClCH2OH is"
+  },
+  {
+   "correct": "B",
+   "id": "waec-che-2025-032",
+   "number": 32,
+   "options": {
+    "A": "K+",
+    "B": "Mg2+",
+    "C": "Ca2+",
+    "D": "Li+"
+   },
+   "solution": "The atomic number of Neon (Z) is 10. In a neutral atom, the number of electrons is equal to the atomic number. Therefore, Neon has 10 electrons. Isoelectronic species are atoms or ions that have the same number of electrons. To find the correct match, calculate the number of electrons for each given ion: K+ = A +1 charge means it has lost 1 electron. Electrons = 19 - 1 = 18 electrons; Mg2+ = A +2 charge means it has lost 2 electrons. Electrons = 12 - 2 = 10 electrons; Ca2+ = A +2 charge means it has lost 2 electrons. Electrons = 20 - 2 = 18 electrons; Li+ = A +1 charge means it has lost 1 electron. Electrons = 3 - 1 = 2 electrons. Neon has 10 electrons. Among the choices, only Mg2+ has 10 electrons. Hence, they are isoelectronic.",
+   "stem": "Neutral atom of Neon with atomic number 10 is isoelectronic with"
+  },
+  {
+   "correct": "D",
+   "flag": "MARKED ANSWER DISPUTED - halogen ATOMS are oxidising agents (they gain electrons); the reducing agent in the halogen series is the iodide ION (I-), not the iodine atom. The site's explanation argues from atomic size/electronegativity/ionisation energy that iodine most readily donates an electron, but the options name atoms, not ions. Needs a cross-check against another source before adoption.",
+   "id": "waec-che-2025-033",
+   "number": 33,
+   "options": {
+    "A": "Bromine atom",
+    "B": "Chlorine atom",
+    "C": "Fluoride atom",
+    "D": "Iodine atom"
+   },
+   "solution": "A reducing agent is a species that donates electrons to another substance and is itself oxidized in the process. The strength of a reducing agent among halogens is determined by how easily it loses an electron, which depends on its atomic size (as you move down Group VII (from fluorine to iodine), the atomic radius increases), electronegativity (Iodine has the lowest electronegativity among the common halogens (F, Cl, Br, I), meaning it has the weakest pull on its outer electrons) and ionization energy (because the outer electrons in iodine are furthest from the nucleus and more shielded, it has the lowest ionization energy in this group, making it the most willing to donate an electron).",
+   "stem": "Which of the following species is the most powerful reducing agent?"
+  },
+  {
+   "correct": "D",
+   "id": "waec-che-2025-034",
+   "number": 34,
+   "options": {
+    "A": "has mass number of 16",
+    "B": "has three unpaired electron",
+    "C": "belongs to period 4",
+    "D": "belongs to group VI"
+   },
+   "solution": "The atomic number (Z) is equal to the total number of electrons in a neutral atom. By summing the exponents in the electron configuration: 2+2+6+2+4 = 16. An atomic number of 16 identifies the element as Sulphur (S). Element Y belongs to group VI because it has six electrons in its outermost shell.",
+   "stem": "The electron configuration of element Y is 1S2 2S2 2P6 3S2 3P4. Y, therefore,"
+  },
+  {
+   "correct": "A",
+   "id": "waec-che-2025-035",
+   "number": 35,
+   "options": {
+    "A": "2-methylpentan-2-ol",
+    "B": "2-methylpentan-1-ol",
+    "C": "pentan-3-ol",
+    "D": "pentan-2-ol"
+   },
+   "solution": "A tertiary alcohol (or alkanol) is one in which the hydroxyl (-OH) group is attached to a carbon atom that is directly bonded to three other carbon atoms. In the case of 2-methylpentan-2-ol: The parent chain is pentane (5 carbons), the hydroxyl group is on carbon-2, a methyl branch is also on carbon-2. Consequently, the second carbon atom is bonded to: 1. Carbon-1 (from the main chain); 2. Carbon-3 (from the main chain); 3. The carbon of the methyl group. However, because this central carbon is bonded to three other carbons, it is a tertiary carbon, making the molecule a tertiary alcohol.",
+   "stem": "Which of the following alkanols is tertiary?"
+  },
+  {
+   "correct": "D",
+   "id": "waec-che-2025-036",
+   "number": 36,
+   "options": {
+    "A": "Silver",
+    "B": "Copper",
+    "C": "Helium",
+    "D": "Sodium"
+   },
+   "solution": "Sodium is a highly reactive metal positioned high in the reactivity series. Because it is more reactive than hydrogen, it cannot be obtained by the electrolysis of its aqueous solution (brine), as water would be reduced at the cathode instead. Commercially, sodium is produced through the Downs process, which involves the electrolysis of its fused (molten) salt, sodium chloride (NaCl).",
+   "stem": "Which of the following elements is commercially obtained by the electrolysis of its fused salt?"
+  },
+  {
+   "correct": "D",
+   "id": "waec-che-2025-037",
+   "number": 37,
+   "options": {
+    "A": "high density",
+    "B": "refractive density",
+    "C": "chemical inertness",
+    "D": "free electrons"
+   },
+   "solution": "The characteristic shine or lustre of a metal is primarily caused by the presence of free (delocalized) electrons on its surface. Light Interaction: When light strikes a metal, these mobile electrons absorb the light energy. Reflection: The electrons oscillate and immediately re-emit the energy as light, resulting in specular reflection that gives metals their shiny appearance. Visibility: Because metals are opaque, light cannot pass through them; it is instead reflected by this 'sea of electrons' back to our eyes.",
+   "stem": "The lustre of a metal is due to its"
+  },
+  {
+   "correct": "B",
+   "id": "waec-che-2025-038",
+   "number": 38,
+   "options": {
+    "A": "less than energy in for breaking bonds",
+    "B": "more than energy taken in for breaking bonds",
+    "C": "equal to the energy taken in for breaking bonds",
+    "D": "remains the same as the energy taken in"
+   },
+   "solution": "Breaking chemical bonds is an endothermic process because it requires energy to be absorbed from the surroundings to overcome the attractive forces between atoms. Bond Making (Energy Out): Forming new chemical bonds is an exothermic process because energy is released when atoms settle into a more stable, lower-energy state. Net Result: A reaction is classified as exothermic overall if the energy released during the formation of new bonds (products) is greater than the energy required to break the original bonds (reactants). This excess energy is released to the surroundings, typically as heat.",
+   "stem": "Exothermic reactions take place when energy given out in making bonds is"
+  },
+  {
+   "correct": "B",
+   "id": "waec-che-2025-039",
+   "number": 39,
+   "options": {
+    "A": "Calcium",
+    "B": "Silver",
+    "C": "Iron",
+    "D": "Zinc"
+   },
+   "solution": "Silver (Ag) is located below hydrogen in the reactivity series. For a metal to release hydrogen gas when reacted with a dilute acid like HCl, it must be more reactive than hydrogen to displace it from the acid. Because silver is less reactive, it cannot displace hydrogen ions (H+) to form hydrogen gas (H2), and thus no reaction occurs.",
+   "stem": "Which of the following metals would not release hydrogen when reacted with dilute HCl?"
+  },
+  {
+   "correct": "A",
+   "id": "waec-che-2025-040",
+   "number": 40,
+   "options": {
+    "A": "degenerate",
+    "B": "non-degenerate",
+    "C": "high level orbital",
+    "D": "low-level orbital"
+   },
+   "solution": "In gaseous ion (one not bonded to any ligands) or an isolated transition metal atom, all five d-orbitals (dxy, dyz, dxz, ...) possess the exact same energy level. In quantum chemistry, orbitals that share the same energy are formally defined as degenerate. This symmetry exists because there is no external electric or magnetic field (such as that from approaching ligands) to distinguish the orbitals' orientations relative to one another.",
+   "stem": "Five d-orbitals that have the same energy level in an isolated transition metal are described as",
+   "note": "FIXED 2026-12-10: garbled stem reworded ('...have the same energy level in an isolated transition metal are described as' -> '...that have the same energy level in an isolated transition metal are described as'); meaning unchanged. Answer (A) degenerate verified: orbitals sharing the same energy are degenerate."
+  },
+  {
+   "correct": "D",
+   "id": "waec-che-2025-041",
+   "number": 41,
+   "options": {
+    "A": "CaO",
+    "B": "MgO",
+    "C": "BaO",
+    "D": "BeO"
+   },
+   "solution": "Beryllium oxide (BeO) is an amphoteric oxide because it can react with both acids and bases.",
+   "stem": "Which of the following oxides is amphoteric?"
+  },
+  {
+   "correct": "A",
+   "id": "waec-che-2025-042",
+   "number": 42,
+   "options": {
+    "A": "charcoal",
+    "B": "graphite",
+    "C": "lampblack",
+    "D": "soot"
+   },
+   "solution": "Charcoal is an amorphous allotrope of carbon known for its highly porous structure. Specifically, animal charcoal (bone char) or activated carbon is used in the sugar industry to remove colored impurities from raw sugar syrup through a process called adsorption. These impurities are physically trapped on the large surface area of the charcoal particles, resulting in the clear solution needed to produce white refined sugar.",
+   "stem": "The allotrope of carbon used in the decolourization of sugar is"
+  },
+  {
+   "correct": "A",
+   "id": "waec-che-2025-043",
+   "number": 43,
+   "options": {
+    "A": "group number",
+    "B": "Shell number",
+    "C": "period number",
+    "D": "atomic mass"
+   },
+   "solution": "In the periodic table, the group number (the vertical column) indicates the number of valence electrons for main group elements (Groups 1, 2, and 13-18). For example: Elements in Group 1 have 1 valence electron, elements in Group 2 have 2 valence electrons etc.",
+   "stem": "In the periodic table, valence electrons are indicated by"
+  },
+  {
+   "correct": "A",
+   "id": "waec-che-2025-044",
+   "number": 44,
+   "options": {
+    "A": "protons and neutrons",
+    "B": "neutrons and electrons",
+    "C": "protons and electrons",
+    "D": "neutrons, protons and electrons"
+   },
+   "solution": "Nucleons are the subatomic particles that reside within the atomic nucleus. Specifically, they are: (i) Protons: Positively charged particles that determine the atomic number of an element. (ii) Neutrons: Electrically neutral particles that contribute to the mass and stability of the nucleus.",
+   "stem": "Nucleons are sub-atomic particles which consist of"
+  },
+  {
+   "correct": "B",
+   "id": "waec-che-2025-045",
+   "number": 45,
+   "options": {
+    "A": "Cu2+",
+    "B": "Fe2+",
+    "C": "Fe3+",
+    "D": "NH4+"
+   },
+   "solution": "The ion present in the solution is Iron(II) (Fe2+). When aqueous sodium hydroxide (NaOH) is added to a solution containing iron(II) ions, a dirty green precipitate of iron(II) hydroxide, (Fe(OH)2), forms. This precipitate is insoluble in excess sodium hydroxide.",
+   "stem": "A few drops of sodium hydroxide is added to an aqueous solution, a green precipitate is formed. The ion that may be present in the solution is"
+  },
+  {
+   "correct": "B",
+   "id": "waec-che-2025-046",
+   "number": 46,
+   "options": {
+    "A": "scope",
+    "B": "theory",
+    "C": "principle",
+    "D": "law"
+   },
+   "solution": "In the scientific method, a hypothesis is a tentative explanation or an educated guess that can be tested through experimentation. When a hypothesis is rigorously tested and supported by a significant amount of evidence within the limits of what is currently known, it is elevated to the status of a theory.",
+   "stem": "When a hypothesis is proven within the limit of available evidence, it becomes a"
+  },
+  {
+   "correct": "A",
+   "id": "waec-che-2025-047",
+   "number": 47,
+   "options": {
+    "A": "simplest formula of a compound",
+    "B": "molecular formula of a compound",
+    "C": "chemical formula of a compound",
+    "D": "structural formula of a compound"
+   },
+   "solution": "The empirical formula is defined as the chemical formula that represents the simplest whole-number ratio of the atoms of each element present in a compound. For this reason, it is also frequently referred to as the simplest formula.",
+   "stem": "Empirical formula is the"
+  }
+ ],
+ "qualityFlags": {
+  "fixed": [
+   "waec-che-2025-006",
+   "waec-che-2025-015",
+   "waec-che-2025-020",
+   "waec-che-2025-040"
+  ],
+  "flagged": [
+   "waec-che-2025-009",
+   "waec-che-2025-033"
+  ],
+  "notes": [],
+  "diagramsSaved": [],
+  "diagramsNotDownloaded": [],
+  "excludedNonObjective": "Theory questions not collected — objective paper only; no theory questions appeared in the fetched pages.",
+  "duplicates": [],
+  "solutionsRewritten": [
+   "waec-che-2025-015",
+   "waec-che-2025-020"
+  ]
+ }
+}

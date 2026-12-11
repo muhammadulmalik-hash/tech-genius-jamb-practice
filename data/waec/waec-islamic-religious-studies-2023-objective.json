@@ -1,0 +1,702 @@
+{
+ "collected": "2026-12-11",
+ "collectedBy": "9japastquestions.com (no account, free)",
+ "collectedSoFar": 50,
+ "diet": "single-paper-per-year (one paper per year; May/June and GCE not split)",
+ "note": "Adopted from the 9japastquestions.com WAEC IRS 2023 Objective paper (50 objective questions, 4 options each, with keys and explanations). Cross-checked question by question against qandahelp.com WAEC Islamic Studies 2023 (same 50 stems in the same order; its per-question pages show all 4 options and the key). No source conflict on the set itself: both sources carry the same 50 stems in the same order. Key fixes (2): Q26 D->C (Abū-Dāwūd), Q49 A->C (al-Jāmi') - each fix is proved by qandahelp's key plus subject knowledge; see per-question notes. Option repair: Q22 B ('Tayammum' -> 'Manzil', from qandahelp). Typo fixes: Q16 option B 'Ilazm' -> 'Ḥazm', Q32 stem 'as' -> 'was'. The 2025 flagged Q38 stem (first king of Mali to accept Islam) does not recur in this 2023 set - no Mali question appears. DanTops has no 2023 IRS page (its year listing runs 2015, 2016, 2018, 2021, 2022, 2024, 2025), so it could not corroborate. No diagram questions in this paper; no figures to download.",
+ "optionsObserved": 4,
+ "paper": "WAEC Islamic Religious Studies 2023 Objective",
+ "purpose": "bank",
+ "qualityFlags": {
+  "diagramsNotDownloaded": [],
+  "diagramsSaved": [],
+  "duplicates": [],
+  "excludedNonObjective": "9japastquestions lists a separate WAEC IRS 2023 Theory paper (8 questions); the theory section was not collected (objective paper only).",
+  "fixed": [
+   "waec-irs-2023-016",
+   "waec-irs-2023-022",
+   "waec-irs-2023-026",
+   "waec-irs-2023-032",
+   "waec-irs-2023-049"
+  ],
+  "flagged": [],
+  "notes": [
+   "No source conflict on the set: 9japastquestions and qandahelp carry the same 50 stems in the same order (unlike IRS 2025, where 9japastquestions carried a different, probably GCE, set).",
+   "qandahelp's listing page shows only 3 options per question; its per-question pages show all 4 options and the key. Keys were checked against qandahelp's per-question pages for Q9, Q14, Q22, Q26, Q34, Q37, Q44, Q45 and Q49; all agree except Q26 and Q49 (fixed). The remaining keys rest on 9japastquestions plus subject knowledge (Qur'an/Hadith references where the question turns on them).",
+   "Option sets follow 9japastquestions except Q22 B (Manzil, from qandahelp; 9japastquestions prints Tayammum, evidently a transcription slip from Q25, whose key is Tayammum).",
+   "Second-set trap, not merged: ExamPadi's '2023' samples carry different stems (its Q1 matches DanTops 2021 Q1, 'Iqra' warabbukal akam is followed by') and pastquestionpdf.com.ng carries yet another set; neither was merged. Sitting corroborated as May/June (school candidates): 9japastquestions' 2023 Theory page matches the official WAEC archive's 2023 Paper 2 (Q1 Suratul Ikhlas, Q2 five obligatory prayers, Q3 Abu Bakr's contributions, per waec2027.com).",
+   "Q37 stem's 'last 7 Ṭawāf' is as printed in both sources; the key (D, Ṭawaful-Wada') is corroborated by both sources and by the subject matter (the farewell Ṭawāf is the last one before leaving Makkah).",
+   "Q35 option D is printed 'Ali Abī Ṭālib' (missing 'b.') in 9japastquestions and left as printed; it is unambiguous.",
+   "Q6 option C is printed 'Naṣ' in both sources (evidently short for Naṣr) and left as printed.",
+   "Myschool holds no IRS 2023 cross-check copy (bulk index lists IRS for 2016, 2018, 2021, 2022, 2024, 2025 only); Skolra holds IRS 2016-2024 only and was not used for this year."
+  ],
+  "solutionsRewritten": [
+   "waec-irs-2023-026",
+   "waec-irs-2023-049"
+  ]
+ },
+ "questions": [
+  {
+   "correct": "B",
+   "id": "waec-irs-2023-001",
+   "number": 1,
+   "options": {
+    "A": "Ṭalāq",
+    "B": "'Iddah",
+    "C": "Ẓihār",
+    "D": "Faskh"
+   },
+   "solution": "The 'Iddah is the mandatory waiting period a divorced woman observes before remarrying.",
+   "stem": "The waiting period after divorce is"
+  },
+  {
+   "correct": "D",
+   "id": "waec-irs-2023-002",
+   "number": 2,
+   "options": {
+    "A": "power",
+    "B": "marriage",
+    "C": "wealth",
+    "D": "knowledge"
+   },
+   "solution": "The first revelation (Q96:1-5) begins with 'Iqra' (Read), emphasizing the importance of knowledge.",
+   "stem": "The first revelation to the Prophet highlights the significance of"
+  },
+  {
+   "correct": "B",
+   "id": "waec-irs-2023-003",
+   "number": 3,
+   "options": {
+    "A": "avoid vain talk",
+    "B": "do not get angry",
+    "C": "mind your own business",
+    "D": "do not be jealous"
+   },
+   "solution": "'La Taghdab' literally translates to 'do not become angry', the Prophet's repeated counsel.",
+   "stem": "La Taghdab in Hadith 16 means"
+  },
+  {
+   "correct": "A",
+   "id": "waec-irs-2023-004",
+   "number": 4,
+   "options": {
+    "A": "Aws and Khazraj",
+    "B": "Ansar and Muhajirūn",
+    "C": "Nadir and Qurayzah",
+    "D": "Ghattafān and Qaynuqah"
+   },
+   "solution": "The Aws and Khazraj were the two dominant Arab tribes of Yathrib (Madinah) who pledged allegiance to the Prophet at 'Aqabah.",
+   "stem": "The two tribes that met Muhammad (S.A.W) at the valley of 'Aqabah were"
+  },
+  {
+   "correct": "A",
+   "id": "waec-irs-2023-005",
+   "number": 5,
+   "options": {
+    "A": "observe Ẓuhr",
+    "B": "take a rest",
+    "C": "perform Sa'y",
+    "D": "sacrifice a ram"
+   },
+   "solution": "Reaching Mīnā before noon on the 8th allows pilgrims to observe the Ẓuhr prayer there, following the Prophet's practice.",
+   "stem": "On the 8th of Dhul-Ḥijjah, pilgrims are expected to reach Mīnā before noon in order to"
+  },
+  {
+   "correct": "A",
+   "id": "waec-irs-2023-006",
+   "number": 6,
+   "options": {
+    "A": "Ikhlāṣ",
+    "B": "Nās",
+    "C": "Naṣ",
+    "D": "Kāfirūn"
+   },
+   "solution": "Sūratul Ikhlāṣ ('Say He is Allah, the One') is the chapter that most directly declares the oneness (Tawḥīd) of Allah.",
+   "stem": "The unity of Allah is emphasized in Sūratul"
+  },
+  {
+   "correct": "D",
+   "id": "waec-irs-2023-007",
+   "number": 7,
+   "options": {
+    "A": "hand",
+    "B": "tongue",
+    "C": "admonition",
+    "D": "heart"
+   },
+   "solution": "The Hadith ranks changing evil with the heart as the weakest level of faith, below acting with the hand or speaking against it.",
+   "stem": "The weakest form of correcting evil according to Hadith 34 of an-Nawawī's collection is"
+  },
+  {
+   "correct": "C",
+   "id": "waec-irs-2023-008",
+   "number": 8,
+   "options": {
+    "A": "gambling",
+    "B": "alcoholism",
+    "C": "idol worshipping",
+    "D": "infanticide"
+   },
+   "solution": "Idol worship was the defining and most widespread practice of the pre-Islamic Jāhiliyyah period, with hundreds of idols in the Ka'bah.",
+   "stem": "The predominant bad practice during Jāhiliyyah is"
+  },
+  {
+   "correct": "A",
+   "id": "waec-irs-2023-009",
+   "number": 9,
+   "options": {
+    "A": "discard that Rak'ah",
+    "B": "observe Sujūd Qablī",
+    "C": "observe Sujūd Ba'di",
+    "D": "observe the two Sujūdus-Sahwī"
+   },
+   "solution": "Since Sūratul-Fātiḥah is obligatory in every Rak'ah, forgetting it invalidates that Rak'ah, which must be discarded/repeated.",
+   "stem": "A person who forgets to recite Sūratul-Fātiḥah in his prayer should"
+  },
+  {
+   "correct": "B",
+   "id": "waec-irs-2023-010",
+   "number": 10,
+   "options": {
+    "A": "200,000 traditions",
+    "B": "300,000 traditions",
+    "C": "400,000 traditions",
+    "D": "600,000 traditions"
+   },
+   "solution": "Imām Muslim is reported to have collected about 300,000 Hadith traditions from various narrators.",
+   "stem": "The total works compiled by Imām Muslim contained"
+  },
+  {
+   "correct": "A",
+   "id": "waec-irs-2023-011",
+   "number": 11,
+   "options": {
+    "A": "An-Nās",
+    "B": "A-Kāfirūn",
+    "C": "A-Qadr",
+    "D": "At-Tīn"
+   },
+   "solution": "The Mu'awwidhatayn ('the two chapters of refuge') are Sūratul Falaq (113) and Sūratun-Nās (114).",
+   "stem": "Which of the following suwar is among the Mu'awwidhatayn?"
+  },
+  {
+   "correct": "A",
+   "id": "waec-irs-2023-012",
+   "number": 12,
+   "options": {
+    "A": "beginning of the Muslim calendar which dates from that year",
+    "B": "conquering of all the enemies of Islam",
+    "C": "signing of the pledge at 'Aqabah",
+    "D": "sending of envoys to different groups around Madinah"
+   },
+   "solution": "The Hijrah marked a new dawn for Muslims, and the Islamic (Hijri) calendar dates its start from this migration year.",
+   "stem": "One of the significance of the Hijrah of 622 C.E. was the"
+  },
+  {
+   "correct": "D",
+   "id": "waec-irs-2023-013",
+   "number": 13,
+   "options": {
+    "A": "Fidyah",
+    "B": "Makruh",
+    "C": "Suhur",
+    "D": "Taṭawwu'"
+   },
+   "solution": "Taṭawwu' refers to voluntary, non-obligatory acts of worship such as optional fasting.",
+   "stem": "Voluntary fasting is also called"
+  },
+  {
+   "correct": "D",
+   "id": "waec-irs-2023-014",
+   "number": 14,
+   "options": {
+    "A": "Believers are advised to shun the doctrine of trinity",
+    "B": "The unity of Allah is well pronounced",
+    "C": "Idol worshippers were regarded as infidels",
+    "D": "There can be no compromise between Islam and Polytheism"
+   },
+   "solution": "Sūratul Kāfirūn teaches that Islam is a complete, distinct religion with no compromise between monotheism and polytheism (Q.109:6, 'To you your religion, and to me my religion').",
+   "stem": "Which of the following is a lesson of Sūratul Kāfirūn (Q.109)?"
+  },
+  {
+   "correct": "A",
+   "id": "waec-irs-2023-015",
+   "number": 15,
+   "options": {
+    "A": "41",
+    "B": "18",
+    "C": "16",
+    "D": "15"
+   },
+   "solution": "In Hadith 41 (an-Nawawī's collection), the Prophet said none truly believes until his desires are subservient to what he brought.",
+   "stem": "In which Hadith did the Prophet (S.A.W.) admonish a Muslim not to follow his personal desire?"
+  },
+  {
+   "correct": "C",
+   "id": "waec-irs-2023-016",
+   "note": "FIXED 2026-12-11: option B spelling corrected ('Ilazm' -> 'Ḥazm') per qandahelp.",
+   "number": 16,
+   "options": {
+    "A": "Mu'awiyyah b. Abū-Safyān",
+    "B": "Abū-Bakr b. Muḥammad b. Ḥazm",
+    "C": "'Umar b. 'Abdul-'Azīz",
+    "D": "Anās b. Mālik"
+   },
+   "solution": "'Umar b. 'Abdul-'Azīz, an Umayyad Caliph, was the first to formally order the systematic collection of Hadith.",
+   "stem": "The Umayyad Caliph who gave orders for the collection of Hadith was"
+  },
+  {
+   "correct": "C",
+   "id": "waec-irs-2023-017",
+   "number": 17,
+   "options": {
+    "A": "teaches mutual respect",
+    "B": "guarantees obedience to the Imām",
+    "C": "demonstrates the equality of men before Allah",
+    "D": "makes one responsible before Allah"
+   },
+   "solution": "Standing shoulder to shoulder in congregational prayer, regardless of social status, demonstrates the equality of all before Allah.",
+   "stem": "One of the special lessons of a congregational Ṣalāt is that it"
+  },
+  {
+   "correct": "C",
+   "id": "waec-irs-2023-018",
+   "number": 18,
+   "options": {
+    "A": "Khadījah",
+    "B": "Asma'",
+    "C": "'Āishah",
+    "D": "Ḥafṣah"
+   },
+   "solution": "'Āishah, a wife of the Prophet and renowned scholar, is referred to as 'Mother of the Faithful' (Umm al-Mu'minīn) in Hadith 5.",
+   "stem": "The mother of Faithful in Hadith 5 of an-Nawawī refers to"
+  },
+  {
+   "correct": "C",
+   "id": "waec-irs-2023-019",
+   "number": 19,
+   "options": {
+    "A": "has lengthy sentences",
+    "B": "contains criminal laws",
+    "C": "is in poetic form",
+    "D": "deals with historical events"
+   },
+   "solution": "Makkan Sūrahs are noted for their short, rhythmic, poetic style with straightforward messages.",
+   "stem": "One of the characteristics of a Makkan Sūrah is that it"
+  },
+  {
+   "correct": "C",
+   "id": "waec-irs-2023-020",
+   "number": 20,
+   "options": {
+    "A": "migration to Abyssinia",
+    "B": "opposition of the Muslims",
+    "C": "birth of the Prophet (S.A.W.)",
+    "D": "attack on the city of Ṭaif"
+   },
+   "solution": "The Prophet Muhammad was born in the Year of the Elephant (570/571 C.E.), named after Abraha's failed elephant-led attack on the Ka'bah that same year.",
+   "stem": "The 'Year of Elephant' is remembered in Islam for the"
+  },
+  {
+   "correct": "C",
+   "id": "waec-irs-2023-021",
+   "number": 21,
+   "options": {
+    "A": "a feast",
+    "B": "justice",
+    "C": "divorce",
+    "D": "bribery"
+   },
+   "solution": "Just as Mahr (dowry) is a component of marriage, Ila is a form of divorce (an irrevocable vow of abstention).",
+   "stem": "Mahr is to Marriage as Ila is to"
+  },
+  {
+   "correct": "C",
+   "id": "waec-irs-2023-022",
+   "note": "FIXED 2026-12-11: option B 'Tayammum' (9japastquestions) replaced with 'Manzil' per qandahelp; Tayammum is the key of Q25 and is evidently a transcription slip, while Manzil is a genuine Qur'an division. Key C (Ḥizb) is unaffected and is agreed by both sources.",
+   "number": 22,
+   "options": {
+    "A": "Juz'",
+    "B": "Manzil",
+    "C": "Ḥizb",
+    "D": "Nisf"
+   },
+   "solution": "The Qur'ān is divided into 30 Juz'; each Juz' is further divided into 2 Ḥizb, so 30 x 2 = 60 Ḥizb.",
+   "stem": "The Qur'ān is divided into sixty parts called"
+  },
+  {
+   "correct": "D",
+   "id": "waec-irs-2023-023",
+   "number": 23,
+   "options": {
+    "A": "Mīkā'īl",
+    "B": "Asrā'īl",
+    "C": "Isrāfīl",
+    "D": "Jibrīl"
+   },
+   "solution": "This verse of Sūratul-Qadr references the spirit (Rūḥ), understood as the Angel Jibrīl, who descends with revelation.",
+   "stem": "War-rūḥ fihā (Q.97:4) refers to Angel"
+  },
+  {
+   "correct": "B",
+   "id": "waec-irs-2023-024",
+   "number": 24,
+   "options": {
+    "A": "battle of Uhud",
+    "B": "revelation of the Qur'ān",
+    "C": "treaty of Hudaybiyyah",
+    "D": "end of revelation"
+   },
+   "solution": "Just as Cave Thawr is associated with the Hijrah, Cave Ḥira is where the revelation of the Qur'ān to the Prophet began.",
+   "stem": "Cave Thawr is to Hijrah as Cave Hira is to"
+  },
+  {
+   "correct": "B",
+   "id": "waec-irs-2023-025",
+   "number": 25,
+   "options": {
+    "A": "Ghusl",
+    "B": "Tayammum",
+    "C": "Istinja",
+    "D": "Ṭahārah"
+   },
+   "solution": "Tayammum (dry ablution with clean earth/sand) is the sand-based counterpart to Wuḍū (water ablution).",
+   "stem": "Water ablution is to Wuḍū as Sand ablution is to"
+  },
+  {
+   "correct": "C",
+   "id": "waec-irs-2023-026",
+   "note": "FIXED 2026-12-11: marked answer corrected D -> C (Abū-Dāwūd). 9japastquestions keys D (Ibn-Mājah) with a hedging explanation, but qandahelp keys C and explains the standard pairing (Ṣaḥīḥ Muslim -> Muslim, Sunan Abū-Dāwūd -> Abū-Dāwūd).",
+   "number": 26,
+   "options": {
+    "A": "At-Tirmidhī",
+    "B": "Abū-Ḥanīfah",
+    "C": "Abū-Dāwūd",
+    "D": "Ibn-Mājah"
+   },
+   "solution": "Ṣaḥīḥ Muslim is Imam Muslim's collection; in the same way Sunan Abū-Dāwūd is Abū-Dāwūd's collection, so 'Sunan' in this standard WAEC pairing points to Abū-Dāwūd. At-Tirmidhī and Ibn-Mājah also have collections, but the Sunan pairing is with Abū-Dāwūd.",
+   "stem": "Ṣaḥīḥ is to Muslim as Sunnan is to"
+  },
+  {
+   "correct": "A",
+   "id": "waec-irs-2023-027",
+   "number": 27,
+   "options": {
+    "A": "Ḥuffaz",
+    "B": "the Prophet (S.A.W.)",
+    "C": "Abū-Bakr aṣ-Ṣadiq",
+    "D": "'Umar b. al-Khaṭṭāb"
+   },
+   "solution": "The death of many Ḥuffaz (Qur'ān memorizers) in the Riddah wars prompted 'Umar to urge Abū Bakr to compile the Qur'ān.",
+   "stem": "Compilation of the Qur'ān was carried out due to the death of"
+  },
+  {
+   "correct": "B",
+   "id": "waec-irs-2023-028",
+   "number": 28,
+   "options": {
+    "A": "'Ali b. Abī Ṭalib",
+    "B": "'Uthmān b. Affān",
+    "C": "Abū-Bakr Aṣ-Ṣadiq",
+    "D": "'Umar b. al-Khaṭṭāb"
+   },
+   "solution": "'Uthmān b. Affān was called Dhu-Nūrayn ('possessor of two lights') for marrying two of the Prophet's daughters successively.",
+   "stem": "Who among the Khulafā 'ur-Rashidūn was given the title Dhu-Nūrayn?"
+  },
+  {
+   "correct": "B",
+   "id": "waec-irs-2023-029",
+   "number": 29,
+   "options": {
+    "A": "when there is a drought",
+    "B": "on a Muslim's corpse",
+    "C": "when there is an eclipse",
+    "D": "in the time of war"
+   },
+   "solution": "Ṣalātul-Janāzah is the funeral prayer performed over the corpse of a deceased Muslim before burial.",
+   "stem": "Ṣalātul-Janāzah is special prayer performed"
+  },
+  {
+   "correct": "D",
+   "id": "waec-irs-2023-030",
+   "number": 30,
+   "options": {
+    "A": "violates the text of another Hadith",
+    "B": "does not support the chain of an Hadith",
+    "C": "is not couched in a clear language",
+    "D": "contradicts a text of the Qur'ān"
+   },
+   "solution": "A Hadith's Matn (text) is rejected as invalid when it contradicts a clear text of the Qur'ān.",
+   "stem": "The Matn of a Hadith is invalidated if it"
+  },
+  {
+   "correct": "C",
+   "id": "waec-irs-2023-031",
+   "number": 31,
+   "options": {
+    "A": "'malikin-Nās'",
+    "B": "min shari waswasil khannās",
+    "C": "wa min sharri ghāsiqin idhā waqaba",
+    "D": "wa min sharri hāsidin idhā hasada"
+   },
+   "solution": "In Sūratul-Falaq, 'Min sharri mā khalaq' is followed by 'wa min sharri ghāsiqin idhā waqab' (from the evil of darkness when it settles).",
+   "stem": "'Min Sharri Mā Khalaqa' (Q.113) is followed by"
+  },
+  {
+   "correct": "D",
+   "id": "waec-irs-2023-032",
+   "note": "FIXED 2026-12-11: stem typo corrected ('died in the battle of Uhud as' -> 'was') per qandahelp, which prints 'was'.",
+   "number": 32,
+   "options": {
+    "A": "Abbās",
+    "B": "Abū-Sufyān",
+    "C": "Abū-Jahl",
+    "D": "Ḥamzah"
+   },
+   "solution": "Ḥamzah, the Prophet's uncle, was martyred at the Battle of Uhud, killed by a spear thrown by Waḥshī.",
+   "stem": "The Prophet's (S.A.W.) uncle who died in the battle of Uhud was"
+  },
+  {
+   "correct": "C",
+   "id": "waec-irs-2023-033",
+   "number": 33,
+   "options": {
+    "A": "the unity of Allah",
+    "B": "belief in the unseen",
+    "C": "equating partner with Allah",
+    "D": "the beautiful names of Allah"
+   },
+   "solution": "Shirk refers to associating or equating partners with Allah, regarded as the most heinous sin in Islam.",
+   "stem": "Shirk as an Islamic terminology means"
+  },
+  {
+   "correct": "A",
+   "id": "waec-irs-2023-034",
+   "number": 34,
+   "options": {
+    "A": "provides directions to Judgement",
+    "B": "is revealed from Allah",
+    "C": "reminds one of his duties to God",
+    "D": "is a cure for all ailments"
+   },
+   "solution": "Al-Ḥukm ('the judgement/ruling') refers to the Qur'ān's role in providing directions and guidance for judgement.",
+   "stem": "The Qur'ān is referred to as al-Ḥukm because it"
+  },
+  {
+   "correct": "D",
+   "id": "waec-irs-2023-035",
+   "number": 35,
+   "options": {
+    "A": "'Uthmān b. Affān",
+    "B": "'Umar b. al-khaṭṭāb",
+    "C": "Abū-Bakr b. Abī Quhhafah",
+    "D": "Ali Abī Ṭālib"
+   },
+   "solution": "The Battle of Siffin (657 C.E.) was fought between Caliph 'Ali b. Abī Ṭalib and Mu'āwiyah b. Abī Sufyān.",
+   "stem": "Battle of Siffin was fought during the reign of"
+  },
+  {
+   "correct": "A",
+   "id": "waec-irs-2023-036",
+   "number": 36,
+   "options": {
+    "A": "Isnād",
+    "B": "Mawdū'",
+    "C": "Sunan",
+    "D": "Musnad"
+   },
+   "solution": "The Isnād (chain of transmitters) is examined to test the authenticity/reliability of a Hadith.",
+   "stem": "Which of the following is a criterion for testing the authenticity of Hadith?"
+  },
+  {
+   "correct": "D",
+   "id": "waec-irs-2023-037",
+   "note": "Stem as printed in both sources ('The last 7 Ṭawāf ...'); the '7' is odd (a Ṭawāf itself has 7 circuits) but both sources agree on the wording, so it is kept as printed. Key D (Wada) is corroborated by both sources.",
+   "number": 37,
+   "options": {
+    "A": "Qudūm",
+    "B": "Ziyarah",
+    "C": "Umrah",
+    "D": "Wada"
+   },
+   "solution": "Ṭawaful-Wada' (the farewell Ṭawāf) is the last Ṭawāf performed by a pilgrim before leaving Makkah.",
+   "stem": "The last 7 Ṭawāf performed by a pilgrim at Makkah is Ṭawaful"
+  },
+  {
+   "correct": "B",
+   "id": "waec-irs-2023-038",
+   "number": 38,
+   "options": {
+    "A": "Ṣaḥīḥ and Matn",
+    "B": "Matn and Isnād",
+    "C": "Isnād and Ijma'",
+    "D": "Ṣaḥīḥ and Ijma'"
+   },
+   "solution": "A Hadith consists of two parts: the Matn (actual text) and the Isnād (chain of transmitters).",
+   "stem": "Which of the following are the two parts of Hadith?"
+  },
+  {
+   "correct": "B",
+   "id": "waec-irs-2023-039",
+   "number": 39,
+   "options": {
+    "A": "21",
+    "B": "19",
+    "C": "17",
+    "D": "15"
+   },
+   "solution": "Sūratul-'Alaq (chapter 96) contains 19 verses.",
+   "stem": "The number of verses contained in Sūratul-'Alaq is"
+  },
+  {
+   "correct": "D",
+   "id": "waec-irs-2023-040",
+   "number": 40,
+   "options": {
+    "A": "Fāṭimah",
+    "B": "'A'ishah",
+    "C": "Zaynab",
+    "D": "Khadījah"
+   },
+   "solution": "The Prophet first disclosed his experience in Cave Ḥira to his wife Khadījah, who comforted and supported him.",
+   "stem": "Prophet Muhammad (S.A.W.) first disclosed his Cave Hira experience to"
+  },
+  {
+   "correct": "B",
+   "id": "waec-irs-2023-041",
+   "number": 41,
+   "options": {
+    "A": "Mawḍū'",
+    "B": "Makruh",
+    "C": "Fard",
+    "D": "Halāl"
+   },
+   "solution": "Makruh refers to actions that are disapproved/disliked in Islam, though not strictly forbidden.",
+   "stem": "Disapproved actions in Islam are classified as"
+  },
+  {
+   "correct": "A",
+   "id": "waec-irs-2023-042",
+   "number": 42,
+   "options": {
+    "A": "17:23-24",
+    "B": "19:21-22",
+    "C": "21:19-20",
+    "D": "31:15-18"
+   },
+   "solution": "Q17:23-24 (Sūratul-Isrā') contains explicit instructions on kindness and good treatment of parents.",
+   "stem": "Goodness to parents is emphasized in the Qur'ān chapter"
+  },
+  {
+   "correct": "C",
+   "id": "waec-irs-2023-043",
+   "number": 43,
+   "options": {
+    "A": "be a keeper of one's brother",
+    "B": "ignore that about which one is in doubt",
+    "C": "follow up an evil deed with a good one",
+    "D": "make intentions before any work"
+   },
+   "solution": "Hadith 18 teaches believers to follow up a bad deed with a good deed, which will erase/wipe it out.",
+   "stem": "One of the lessons that can be inferred from Hadith 18 is to"
+  },
+  {
+   "correct": "D",
+   "id": "waec-irs-2023-044",
+   "number": 44,
+   "options": {
+    "A": "migration to Madinah",
+    "B": "visit to Ṭaif",
+    "C": "the death of Abū-Lahab",
+    "D": "migration to Abyssinia"
+   },
+   "solution": "Persecution in Makkah led the Prophet to instruct some early companions to migrate to Abyssinia for asylum.",
+   "stem": "One of the results of persecution of early Muslims in Makkah was the"
+  },
+  {
+   "correct": "D",
+   "id": "waec-irs-2023-045",
+   "number": 45,
+   "options": {
+    "A": "'Urf",
+    "B": "Istiḥsān",
+    "C": "Ijmā'",
+    "D": "Ijtihād"
+   },
+   "solution": "Ijtihād refers to the independent reasoning/opinion a qualified Islamic jurist uses to extract a ruling using his knowledge of Sharī'ah.",
+   "stem": "The opinion of an Islamic jurist is known as"
+  },
+  {
+   "correct": "D",
+   "id": "waec-irs-2023-046",
+   "number": 46,
+   "options": {
+    "A": "did not feed him well",
+    "B": "fail to give him moral and spiritual training",
+    "C": "are too harsh on him",
+    "D": "force him to equate partner with God"
+   },
+   "solution": "Q31:15 permits disobedience only when parents command associating partners with Allah (shirk), the gravest sin.",
+   "stem": "A Muslim can disobey his parents according to (Q.31:15) if they"
+  },
+  {
+   "correct": "A",
+   "id": "waec-irs-2023-047",
+   "number": 47,
+   "options": {
+    "A": "Bilāl",
+    "B": "Ammar",
+    "C": "Zubayr",
+    "D": "Abdullah"
+   },
+   "solution": "Bilāl (b. Rabāh), an African companion, was among the first and most severely persecuted early Muslims by the Quraysh.",
+   "stem": "The first African Muslim to suffer persecution of the Quraysh was"
+  },
+  {
+   "correct": "C",
+   "id": "waec-irs-2023-048",
+   "number": 48,
+   "options": {
+    "A": "father of the bride",
+    "B": "mother of the bride",
+    "C": "bride",
+    "D": "guardian"
+   },
+   "solution": "The Mahr (bridal gift) belongs exclusively to the bride herself in Islamic marriage.",
+   "stem": "The Mahr in Islamic marriage belongs to the"
+  },
+  {
+   "correct": "C",
+   "id": "waec-irs-2023-049",
+   "note": "FIXED 2026-12-11: marked answer corrected A -> C (al-Jāmi'). 9japastquestions keys A ('same type of Isnād'), but qandahelp keys C and explains both collections are referred to as al-Jāmi'; Ṣaḥīḥ al-Bukhārī's full title is al-Jāmi' al-Ṣaḥīḥ and at-Tirmidhī's is Jāmi' at-Tirmidhī.",
+   "number": 49,
+   "options": {
+    "A": "contained the same type of Isnād",
+    "B": "contained some Mawḍū'",
+    "C": "are referred to as al-Jāmi'",
+    "D": "have chapters on tasawwuf"
+   },
+   "solution": "Both Ṣaḥīḥ al-Bukhārī (al-Jāmi' al-Ṣaḥīḥ) and Jāmi' at-Tirmidhī are referred to as al-Jāmi', collections covering many areas of Islam. 'Same type of Isnād' is not a distinguishing similarity - every Hadith collection uses Isnād.",
+   "stem": "One of the similarities between the collection of Bukhārī and at-Tirmidhī is that both"
+  },
+  {
+   "correct": "B",
+   "id": "waec-irs-2023-050",
+   "number": 50,
+   "options": {
+    "A": "'Alaq",
+    "B": "Qadr",
+    "C": "Naṣr",
+    "D": "Falaq"
+   },
+   "solution": "This phrase ('Peace it is until the break of dawn') is the closing verse of Sūratul-Qadr (chapter 97).",
+   "stem": "Salamum hiya hattā matla'il fajr is in sūratul"
+  }
+ ],
+ "source": "9japastquestions.com/questions/waec/islamic-religious-studies-irs/2023-objective (objective Q1-Q50) - collected free with no account, verified and fixed 2026-12-11",
+ "subject": "Islamic Religious Studies",
+ "subjectSlug": "islamic-religious-studies",
+ "totalQuestions": 50,
+ "type": "objective",
+ "year": 2023
+}

@@ -73,4 +73,31 @@ describe("SiteHeader", () => {
     expect(container.querySelector('a[href="/mock"]')).not.toBeNull();
     expect(container.querySelector('a[href="/practice"]')).not.toBeNull();
   });
+
+  it("names the WAEC test in progress and hides every link", async () => {
+    await act(async () => {
+      setExamActive("waec");
+    });
+    await render();
+    expect(container.textContent).toContain("WAEC test in progress");
+    expect(container.textContent).not.toContain("Mock exam in progress");
+    expect(container.querySelector("a")).toBeNull();
+    expect(container.querySelector("nav")).toBeNull();
+  });
+
+  it("brings the header links back when the WAEC test ends", async () => {
+    await act(async () => {
+      setExamActive("waec");
+    });
+    await render();
+    expect(container.querySelector("a")).toBeNull();
+
+    await act(async () => {
+      setExamActive(null);
+    });
+    expect(container.querySelector('a[href="/"]')).not.toBeNull();
+    expect(container.querySelector('a[href="/mock"]')).not.toBeNull();
+    expect(container.querySelector('a[href="/practice"]')).not.toBeNull();
+    expect(container.textContent).not.toContain("WAEC test in progress");
+  });
 });

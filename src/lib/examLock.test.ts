@@ -16,6 +16,8 @@ describe("examLock", () => {
     expect(getExamKind()).toBe("practice");
     setExamActive("mock");
     expect(getExamKind()).toBe("mock");
+    setExamActive("waec");
+    expect(getExamKind()).toBe("waec");
   });
 
   it("clears with null", () => {
@@ -32,5 +34,14 @@ describe("examLock", () => {
     setExamActive(null);
     stop();
     expect(seen).toEqual(["practice", null]);
+  });
+
+  it("tells kind subscribers about a WAEC test", () => {
+    const seen: (string | null)[] = [];
+    const stop = subscribeExamKind((kind) => seen.push(kind));
+    setExamActive("waec");
+    setExamActive(null);
+    stop();
+    expect(seen).toEqual(["waec", null]);
   });
 });

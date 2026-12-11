@@ -10,6 +10,12 @@ import { EXAM_ACTIVE_ATTRIBUTE, setExamActive } from "@/lib/examLock";
 // React 19's act() needs this flag in a test environment.
 (globalThis as { IS_REACT_ACT_ENVIRONMENT?: boolean }).IS_REACT_ACT_ENVIRONMENT = true;
 
+// jsdom does not implement scrollIntoView; the room calls it when
+// jumping between questions.
+if (typeof Element !== "undefined" && !Element.prototype.scrollIntoView) {
+  Element.prototype.scrollIntoView = () => {};
+}
+
 const push = vi.fn();
 vi.mock("next/navigation", () => ({
   useRouter: () => ({ push }),

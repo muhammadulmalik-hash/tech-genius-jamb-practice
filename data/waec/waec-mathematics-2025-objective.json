@@ -1,0 +1,795 @@
+{
+ "paper": "WAEC Mathematics 2025 Objective",
+ "subject": "Mathematics",
+ "subjectSlug": "mathematics",
+ "year": 2025,
+ "type": "objective",
+ "diet": "single-paper-per-year (one paper per year; May/June and GCE not split)",
+ "source": "examoga.com/waec/mathematics (primary, with worked solutions) cross-checked against myschool.ng/classroom/mathematics?exam_type=waec (Myschool Q2313–Q2362, correct letters only)",
+ "collected": "2026-12-10",
+ "collectedBy": "examoga.com (no account, free) + Myschool cross-check (no account)",
+ "totalQuestions": 50,
+ "collectedSoFar": 50,
+ "optionsObserved": 4,
+ "purpose": "bank",
+ "note": "Primary source Examoga (50 objective Qs of the 62 listed for 2025 Mathematics; Q51–Q62 are theory, not collected). Cross-checked question by question against Myschool Q2313–Q2362: every correct VALUE agrees between the two sources (only formatting differs). Myschool shows FOUR options (A–D) while real WAEC papers have five; this paper is a 4-option version. All 12 diagram figures downloaded and read during verification (Q10 figure recovered from Myschool after the Examoga URL 404'd). Fixes: Q4 solution intermediate corrected (27/1000); Q16 solution factorisation step corrected; Q31 marked answer corrected A -> C (x + y = 0.11745… to 3 s.f. is 0.117, not 0.118 — both sources mark A, the rounding proves C); Q37 stem typo corrected ('BD||DC' -> 'AB||DC', per the figure). Q31 log values are in bar notation (characteristic -2): log₁₀x = 2̄.3675, log₁₀y = 2̄.9738; the sites' text drops the bar. No questions flagged; all 50 usable.",
+ "questions": [
+  {
+   "id": "waec-mat-2025-001",
+   "number": 1,
+   "stem": "Find (101₂)², expressing the answer in base 2.",
+   "options": {
+    "A": "11101",
+    "B": "10101",
+    "C": "10010",
+    "D": "11001"
+   },
+   "correct": "D",
+   "solution": "(101₂)² ⇒ 101₂ = 1×2² + 0×2¹ + 1×2⁰ = 1×4 + 0 + 1 = 5. (101₂)² = (5₁₀)² = 25. 25 in base 2 = 11001.",
+   "myschoolQ": 2313
+  },
+  {
+   "id": "waec-mat-2025-002",
+   "number": 2,
+   "stem": "If three children share ₦10.50 among themselves in the ratio 6:7:8, how much is the largest share?",
+   "options": {
+    "A": "₦3.50",
+    "B": "₦4.00",
+    "C": "₦4.50",
+    "D": "₦3.00"
+   },
+   "correct": "B",
+   "solution": "Total amount = ₦10.50; Ratio = 6:7:8; Total ratios = 6+7+8 = 21. Largest share = (8/21) × ₦10.50 = 8 × ₦0.50 = ₦4.00.",
+   "myschoolQ": 2314
+  },
+  {
+   "id": "waec-mat-2025-003",
+   "number": 3,
+   "stem": "Express 0.000834 in standard form.",
+   "options": {
+    "A": "8.34 x 10⁻⁴",
+    "B": "8.34 x 10⁻³",
+    "C": "8.34 x 10⁴",
+    "D": "8.34 x 10³"
+   },
+   "correct": "A",
+   "solution": "0.000834 = 8.34 x 10⁻⁴. Move the decimal point 4 places to your right.",
+   "myschoolQ": 2315
+  },
+  {
+   "id": "waec-mat-2025-004",
+   "number": 4,
+   "stem": "Simplify 0.027^(-1/3).",
+   "options": {
+    "A": "3/10",
+    "B": "3⅓",
+    "C": "1/3",
+    "D": "3"
+   },
+   "correct": "B",
+   "solution": "0.027^(-1/3) = (27/1000)^(-1/3) = (1000/27)^(1/3) = 10/3 = 3⅓.",
+   "myschoolQ": 2316,
+   "note": "FIXED 2026-12-10: solution intermediate corrected (0.027 = 27/1000, not 27/100); final answer 3⅓ unchanged."
+  },
+  {
+   "id": "waec-mat-2025-005",
+   "number": 5,
+   "stem": "Given that log₂a = log₈4, find a.",
+   "options": {
+    "A": "2^(1/2)",
+    "B": "2^(2/3)",
+    "C": "4^(2/3)",
+    "D": "4^(1/2)"
+   },
+   "correct": "B",
+   "solution": "log₂a = log₈4. Let log₈4 = y. Then 4 = 8^y. 2² = 2^(3y). 2 = 3y. y = 2/3. log₂a = log₈4 = 2/3. a = 2^(2/3). (Note: The logarithm was converted to index form.)",
+   "myschoolQ": 2317
+  },
+  {
+   "id": "waec-mat-2025-006",
+   "number": 6,
+   "stem": "By selling some crates of soft drinks for ₦600.00, a dealer makes a profit of 50%. How much did the dealer pay for the drinks?",
+   "options": {
+    "A": "₦400.00",
+    "B": "₦1200.00",
+    "C": "₦900.00",
+    "D": "₦450.00"
+   },
+   "correct": "A",
+   "solution": "Selling price = ₦600; Profit = 50%. Cost price = (600 × 100)/150 = ₦400.",
+   "myschoolQ": 2318
+  },
+  {
+   "id": "waec-mat-2025-007",
+   "number": 7,
+   "stem": "Find the nth term Uₙ of the A.P. 11, 4, -3, …",
+   "options": {
+    "A": "Uₙ = 19 - 7n",
+    "B": "Uₙ = 19 + 7n",
+    "C": "Uₙ = 18 - 7n",
+    "D": "Uₙ = 18 + 7n"
+   },
+   "correct": "C",
+   "solution": "Uₙ = a + (n-1)d; where a = 11; d = -7. Uₙ = 11 + (n-1)(-7) = 11 - 7n + 7 = 18 - 7n.",
+   "myschoolQ": 2319
+  },
+  {
+   "id": "waec-mat-2025-008",
+   "number": 8,
+   "stem": "If R = {2, 4, 6, 7} and S = {1, 2, 4, 8} then R ∪ S equals",
+   "options": {
+    "A": "{1, 2, 4, 6, 7, 8}",
+    "B": "{1, 2, 4, 7, 8}",
+    "C": "{1, 4, 7, 8}",
+    "D": "{2, 6, 7}"
+   },
+   "correct": "A",
+   "solution": "R = {2, 4, 6, 7}, S = {1, 2, 4, 8}. R ∪ S = elements in R and S together without repetition = {1, 2, 4, 6, 7, 8}.",
+   "myschoolQ": 2320
+  },
+  {
+   "id": "waec-mat-2025-009",
+   "number": 9,
+   "stem": "If 16/9, x, 1, y are in geometric progression (G.P.). Find the product of x and y.",
+   "options": {
+    "A": "16/9",
+    "B": "3/4",
+    "C": "1",
+    "D": "4/3"
+   },
+   "correct": "C",
+   "solution": "Using common ratios: x/(16/9) = 1/x, so x² = 16/9, x = 4/3. Common ratio = 3/4. y = ar³ = (16/9)(3/4)³ = (16/9)(27/64) = 3/4. Product of x and y = (4/3)(3/4) = 1.",
+   "myschoolQ": 2321
+  },
+  {
+   "id": "waec-mat-2025-010",
+   "number": 10,
+   "stem": "In the diagram above, the shaded portion is",
+   "options": {
+    "A": "(P ∪ Q)' ∩ R",
+    "B": "P' ∩ Q ∩ R",
+    "C": "P' ∩ R",
+    "D": "Q' ∩ R"
+   },
+   "correct": "C",
+   "solution": "Shaded is the portion that does not fall in the field of P ⇒ P'; it is the area in R. Area common to P' and R is denoted as P' ∩ R.",
+   "myschoolQ": 2322,
+   "image": "/images/waec/mathematics/2025/waec-2025-mat-obj-10.png",
+   "note": "Diagram verified 2026-12-10: shaded region is the part of R outside P (including R∩Q outside P) = P' ∩ R. Examoga figure URL returned 404; figure recovered from Myschool (myschool.ng/storage/classroom/52F38S6anB8RTavSMbI6X4HWTBpfIJusDATLA7LU.png)."
+  },
+  {
+   "id": "waec-mat-2025-011",
+   "number": 11,
+   "stem": "Find the values of x for which the expression is undefined: (6x - 1)/(x² + 4x - 5)",
+   "options": {
+    "A": "+5 or -1",
+    "B": "-5 or +1",
+    "C": "-5 or -1",
+    "D": "+4 or +1"
+   },
+   "correct": "B",
+   "solution": "A fraction is undefined when its denominator is zero. (6x-1)/(x²+4x-5) is undefined when x²+4x-5 = 0. x²+5x-x-5 = 0; x(x+5)-1(x+5) = 0; (x-1)(x+5) = 0; x = 1 or -5.",
+   "myschoolQ": 2323
+  },
+  {
+   "id": "waec-mat-2025-012",
+   "number": 12,
+   "stem": "Solve the inequality (1/3)(2x - 1) < 5",
+   "options": {
+    "A": "x < -5",
+    "B": "x < 8",
+    "C": "x < -6",
+    "D": "x < 7"
+   },
+   "correct": "B",
+   "solution": "(1/3)(2x-1) < 5. Multiply through by 3: 2x-1 < 15. 2x < 16. x < 16/2 = 8.",
+   "myschoolQ": 2324
+  },
+  {
+   "id": "waec-mat-2025-013",
+   "number": 13,
+   "stem": "What is the smaller value of x for which x² - 3x + 2 = 0 ?",
+   "options": {
+    "A": "4",
+    "B": "2",
+    "C": "3",
+    "D": "1"
+   },
+   "correct": "D",
+   "solution": "x²-3x+2 = 0. x²-2x-x+2 = 0. x(x-2)-1(x-2) = 0. (x-1)(x-2) = 0. Therefore x = 1 or 2. Hence x = 1 is the smallest value.",
+   "myschoolQ": 2325
+  },
+  {
+   "id": "waec-mat-2025-014",
+   "number": 14,
+   "stem": "Factorize the expression x(a - c) + y(c - a)",
+   "options": {
+    "A": "(a - c)(y - x)",
+    "B": "(a + c)(x + y)",
+    "C": "(a + c)(x - y)",
+    "D": "(a - c)(x - y)"
+   },
+   "correct": "D",
+   "solution": "x(a-c) + y(c-a) = -x(c-a) + y(c-a) = (y-x)(c-a) = -(a-c)(y-x) = (a-c)(x-y).",
+   "myschoolQ": 2326
+  },
+  {
+   "id": "waec-mat-2025-015",
+   "number": 15,
+   "stem": "If y ∝ 1/x² and x = 3, when y = 4, find y when x = 2",
+   "options": {
+    "A": "3",
+    "B": "9",
+    "C": "1",
+    "D": "18"
+   },
+   "correct": "B",
+   "solution": "y ∝ 1/x², so y = k/x². When x = 3, y = 4: 4 = k/9, so k = 36. When x = 2: y = 36/4 = 9.",
+   "myschoolQ": 2327
+  },
+  {
+   "id": "waec-mat-2025-016",
+   "number": 16,
+   "stem": "Solve the equation 3x² + 25x - 18 = 0",
+   "options": {
+    "A": "-3, 2",
+    "B": "-9, 2/3",
+    "C": "-2, 9",
+    "D": "-2, 3"
+   },
+   "correct": "B",
+   "solution": "3x²+25x-18 = 0; 3x²-2x+27x-18 = 0; x(3x-2) + 9(3x-2) = 0; (x+9)(3x-2) = 0. Either 3x-2 = 0 or x+9 = 0. 3x = 2 or x = -9. ∴ x = 2/3 or -9.",
+   "myschoolQ": 2328,
+   "note": "FIXED 2026-12-10: solution factorisation step corrected (x(3x-2) + 9(3x-2)); roots -9, 2/3 unchanged."
+  },
+  {
+   "id": "waec-mat-2025-017",
+   "number": 17,
+   "stem": "Solve the equation (x + 2)(x - 7) = 0",
+   "options": {
+    "A": "-1 or 8",
+    "B": "-4 or 5",
+    "C": "-3 or 6",
+    "D": "-2 or 7"
+   },
+   "correct": "D",
+   "solution": "(x+2)(x-7) = 0; either x+2 = 0 or x-7 = 0; x = -2 or 7.",
+   "myschoolQ": 2329
+  },
+  {
+   "id": "waec-mat-2025-018",
+   "number": 18,
+   "stem": "Solve the following simultaneous equations: x + y = 3/2, x - y = 5/2. And use your result to find the value of 2y + x.",
+   "options": {
+    "A": "-2",
+    "B": "1/2",
+    "C": "1",
+    "D": "-1"
+   },
+   "correct": "C",
+   "solution": "x+y = 3/2, x-y = 5/2. Multiply through by 2: 2x+2y = 3; 2x-2y = 5. Add: 4x = 8, x = 2. Put x = 2 into 2x-2y = 5: 4-2y = 5, -2y = 1, y = -1/2. 2y+x = 2×(-1/2)+2 = -1+2 = 1.",
+   "myschoolQ": 2330
+  },
+  {
+   "id": "waec-mat-2025-019",
+   "number": 19,
+   "stem": "Which of the following could be the inequality illustrated in the sketch graph above?",
+   "options": {
+    "A": "y ≤ -3x + 3",
+    "B": "y ≤ 3x + 2",
+    "C": "y ≥ -2x + 3",
+    "D": "y ≤ x + 3"
+   },
+   "correct": "A",
+   "topic": "Linear Inequalities",
+   "solution": "The gradient of the line passing through points (0,3) and (1,0): m = (0-3)/(1-0) = -3. Equation of this line: y = -3x+3; since the line is solid, the equation represented by the graph is y ≤ -3x+3.",
+   "myschoolQ": 2331,
+   "image": "/images/waec/mathematics/2025/waec-2025-mat-obj-19.jpg",
+   "note": "Diagram verified 2026-12-10: line through (0,3) and (1,0), gradient -3, solid line, shading below it, so y ≤ -3x + 3."
+  },
+  {
+   "id": "waec-mat-2025-020",
+   "number": 20,
+   "stem": "What is the minimum value of y?",
+   "options": {
+    "A": "-7",
+    "B": "-10",
+    "C": "-4",
+    "D": "-1"
+   },
+   "correct": "A",
+   "topic": "Quadratic Graphs",
+   "solution": "The minimum value of y is the y-coordinate of the lowest point (turning point) of the curve. From the graph, the lowest point is at y = -7. ∴ The minimum value of y is -7.",
+   "myschoolQ": 2332,
+   "image": "/images/waec/mathematics/2025/waec-2025-mat-obj-20.jpg",
+   "note": "Diagram verified 2026-12-10: graph of y = 3x² + x - 7; lowest point (vertex) at y ≈ -7 (exact vertex -85/12 ≈ -7.08, so -7 is the option). The same graph also confirms Q21 (roots ≈ 1.37 and -1.70)."
+  },
+  {
+   "id": "waec-mat-2025-021",
+   "number": 21,
+   "stem": "Find the roots of the equation y = 3x² + x - 7.",
+   "options": {
+    "A": "1.4 and -1.7",
+    "B": "2.0 and -1.9",
+    "C": "1.0 and -1.2",
+    "D": "1.1 and -1.3"
+   },
+   "correct": "A",
+   "solution": "The roots of the equation are the values of x at the point where the graph crosses the x-axis. And this can be read from the graph to be 1.4 and -1.7.",
+   "myschoolQ": 2333
+  },
+  {
+   "id": "waec-mat-2025-022",
+   "number": 22,
+   "stem": "The diagonals AC and BD of a rhombus ABCD are 16 cm and 12 cm long, respectively. Calculate the area of the rhombus.",
+   "options": {
+    "A": "96 cm²",
+    "B": "36 cm²",
+    "C": "48 cm²",
+    "D": "24 cm²"
+   },
+   "correct": "A",
+   "solution": "Given that AC = 16 cm and BD = 12 cm. If O is the center. The diagonals of a rhombus meet at 90º. AO = AC/2 = 8 cm; BO = BD/2 = 6 cm. AB² = AO² + OB² (pythagoras theorem) = 64 + 36 = 100; AB = 10 cm. Area of △ABO = (1/2) × 8 × 6 = 24 cm². Area of rhombus = 4 × area of △ABO = 4 × 24 = 96 cm².",
+   "myschoolQ": 2334
+  },
+  {
+   "id": "waec-mat-2025-023",
+   "number": 23,
+   "stem": "A cylindrical container, closed at both ends, has a radius of 7 cm and a height of 5 cm. Use this information to answer the questions below. Find the total surface area of the container.",
+   "options": {
+    "A": "35 cm²",
+    "B": "528 cm²",
+    "C": "154 cm²",
+    "D": "220 cm²"
+   },
+   "correct": "B",
+   "topic": "Mensuration",
+   "solution": "Total surface area of a closed cylinder: TSA = 2πr² + 2πrh. Given r = 7 cm, h = 5 cm and π = 22/7: TSA = 2 × (22/7) × 7² + 2 × (22/7) × 7 × 5 = 308 + 220 = 528 cm². ∴ The total surface area of the container is 528 cm².",
+   "myschoolQ": 2335
+  },
+  {
+   "id": "waec-mat-2025-024",
+   "number": 24,
+   "stem": "Find the total surface area of a solid circular cone with base radius 3 cm and slant height 4 cm. [Take π = 22/7]",
+   "options": {
+    "A": "66 cm²",
+    "B": "37 5/7 cm²",
+    "C": "75 3/7 cm²",
+    "D": "78 6/7 cm²"
+   },
+   "correct": "A",
+   "solution": "Total surface area of cone = πrl + πr² = πr(l + r); r = 3 and l = 4. Area = (22/7) × 3(4 + 3) = (22/7) × 3 × 7 = 66 cm².",
+   "myschoolQ": 2336
+  },
+  {
+   "id": "waec-mat-2025-025",
+   "number": 25,
+   "stem": "A water tank of height 1/2 m has a square base of side 1 1/2 m. If it is filled with water from a water tanker holding 1500 litres, how many litres of water are left in the water tanker? [1000 litres = 1 m³]",
+   "options": {
+    "A": "375 litres",
+    "B": "3750 litres",
+    "C": "37.5 litres",
+    "D": "37500 litres"
+   },
+   "correct": "A",
+   "solution": "Capacity of water tank = (1/2 × 3/2 × 3/2) m³ = 9/8 m³ = (9/8) × 1000 litres = 1125 litres. Water tanker capacity = 1500 litres. Amount of water remaining = (1500 - 1125) litres = 375 litres.",
+   "myschoolQ": 2337
+  },
+  {
+   "id": "waec-mat-2025-026",
+   "number": 26,
+   "stem": "A hollow sphere has a volume of k cm³ and a surface area of k cm². Calculate the diameter of the sphere.",
+   "options": {
+    "A": "3 cm",
+    "B": "9 cm",
+    "C": "More information needed.",
+    "D": "6 cm"
+   },
+   "correct": "D",
+   "solution": "Volume of sphere = (4/3)πr³. Surface area of sphere = 4πr². Since volume and area = k cm³ and k cm²: (4/3)πr³ = 4πr². (4/3)r³ = 4r². 4πr³ = 12πr². r³ - 3r² = 0. r²(r - 3) = 0 ⇒ r = 3 cm. d = 2 × 3 = 6 cm.",
+   "myschoolQ": 2338
+  },
+  {
+   "id": "waec-mat-2025-027",
+   "number": 27,
+   "stem": "The diagram above shows a cone with the dimensions of its frustum indicated. Calculate the height of the cone.",
+   "options": {
+    "A": "24 cm",
+    "B": "15 cm",
+    "C": "8 cm",
+    "D": "12 cm"
+   },
+   "correct": "A",
+   "topic": "Mensuration",
+   "solution": "Let the height of the small cone be h. Since the two cones are similar: 6/12 = h/(h+12). 1/2 = h/(h+12). 2h = h+12. h = 12 cm. Height of the whole cone: H = h+12 = 12+12 = 24 cm. ∴ The height of the cone is 24 cm.",
+   "myschoolQ": 2339,
+   "image": "/images/waec/mathematics/2025/waec-2025-mat-obj-27.jpg",
+   "note": "Diagram verified 2026-12-10: small-cone radius 6 cm, frustum height 12 cm, large-cone radius 12 cm; similar cones give h = 12 cm, whole-cone height 24 cm."
+  },
+  {
+   "id": "waec-mat-2025-028",
+   "number": 28,
+   "stem": "The positions of two countries, P and Q, are (15°N, 12°E) and (65°N, 12°E) respectively. What is the difference in latitude?",
+   "options": {
+    "A": "50°",
+    "B": "104°",
+    "C": "80°",
+    "D": "100°"
+   },
+   "correct": "A",
+   "solution": "Latitude of P = 15°N; Latitude of Q = 65°N. P and Q both lie in the northern hemisphere. Latitudinal difference = 65° - 15° = 50°.",
+   "myschoolQ": 2340
+  },
+  {
+   "id": "waec-mat-2025-029",
+   "number": 29,
+   "stem": "A 120° sector of a circle of radius 21 cm is bent to form a cone. What is the base radius of the cone?",
+   "options": {
+    "A": "3 1/2 cm",
+    "B": "10 1/2 cm",
+    "C": "14 cm",
+    "D": "7 cm"
+   },
+   "correct": "D",
+   "solution": "PQ = circumference of the base of the cone = 2πr. PQ = (120/360) × 2πr = (120/360) × 2 × (22/7) × 21 = 44 cm. ∴ 44 = 2πr; 44 = 2 × (22/7) × r; 44 = (44/7)r; r = 7 cm. OR r = Rθ/360 = (21 × 120)/360 = 7 cm.",
+   "myschoolQ": 2341
+  },
+  {
+   "id": "waec-mat-2025-030",
+   "number": 30,
+   "stem": "A cylindrical container, closed at both ends, has a radius of 7 cm and a height of 5 cm. Use this information to answer the questions below. What is the volume of the container?",
+   "options": {
+    "A": "770 cm³",
+    "B": "35 cm³",
+    "C": "220 cm³",
+    "D": "154 cm³"
+   },
+   "correct": "A",
+   "topic": "Mensuration",
+   "solution": "Volume of a cylinder: V = πr²h. Given r = 7 cm, h = 5 cm and π = 22/7: V = (22/7) × 7² × 5 = (22/7) × 49 × 5 = 770 cm³. ∴ The volume of the container is 770 cm³.",
+   "myschoolQ": 2342
+  },
+  {
+   "id": "waec-mat-2025-031",
+   "number": 31,
+   "stem": "If log₁₀x = 2.3675 and log₁₀y = 2.9738, what is the value of x + y, correct to three significant figures",
+   "options": {
+    "A": "0.118",
+    "B": "0.903",
+    "C": "0.117",
+    "D": "0.944"
+   },
+   "correct": "C",
+   "solution": "log₁₀x = 2.3675 ⇒ x = 10^(2.3675) ⇒ x ≈ 0.02331. log₁₀y = 2.9738 ⇒ y = 10^(2.9738) ⇒ y ≈ 0.09414. ∴ x + y = 0.02331 + 0.09414 = 0.11745 = 0.117 (3 s.f.).",
+   "note": "The log values are in bar notation (characteristic -2), i.e. log₁₀x = 2̄.3675 and log₁₀y = 2̄.9738; the site's text drops the bar. Read without the bar, log₁₀x = 2.3675 would give x ≈ 233, not 0.02331. FIXED 2026-12-10: marked answer corrected A -> C. x + y = 0.1174533..., which to three significant figures is 0.117 (4th significant figure is 4), not 0.118; the site's own working gives 0.11745 and both Examoga and Myschool mark A, but the rounding proves C.",
+   "myschoolQ": 2343
+  },
+  {
+   "id": "waec-mat-2025-032",
+   "number": 32,
+   "stem": "The angle of a sector of a circle is 108 °. If the radius of the circle is 3 1/2 cm, find the perimeter of the sector.",
+   "options": {
+    "A": "6 3/5 cm",
+    "B": "7 2/10 cm",
+    "C": "6 4/5 cm",
+    "D": "13 3/5 cm"
+   },
+   "correct": "D",
+   "solution": "Angle of sector = 108°; Radius of circle = 3 1/2 cm = 7/2 cm. Perimeter of sector = (108/360) × 2πr + 2r = (108/360) × 2 × (22/7) × (7/2) + 2(7/2) = 66/10 + 7 cm = 6 3/5 + 7 = 13 3/5 cm.",
+   "myschoolQ": 2344
+  },
+  {
+   "id": "waec-mat-2025-033",
+   "number": 33,
+   "stem": "In the diagram above, AO is perpendicular to OB. Find x.",
+   "options": {
+    "A": "15°",
+    "B": "22.5°",
+    "C": "7.5°",
+    "D": "30°"
+   },
+   "correct": "D",
+   "topic": "Geometry",
+   "solution": "Since AO is perpendicular to OB, the angle between them is 90°. Angles at a point add up to 360°: 4x + 3x + 2x + 90° = 360°. 9x = 270°. x = 270°/9 = 30°. ∴ x = 30°.",
+   "myschoolQ": 2345,
+   "image": "/images/waec/mathematics/2025/waec-2025-mat-obj-33.jpg",
+   "note": "Diagram verified 2026-12-10: angles 4x, 3x, 2x around the point with the right angle AO ⊥ OB; 4x+3x+2x+90 = 360, x = 30."
+  },
+  {
+   "id": "waec-mat-2025-034",
+   "number": 34,
+   "stem": "In the diagram above. O is the centre of the circle and |BD| = |DC|. If < DCB = 35º, find < BAO",
+   "options": {
+    "A": "25°",
+    "B": "30°",
+    "C": "20°",
+    "D": "35°"
+   },
+   "correct": "C",
+   "topic": "Geometry",
+   "solution": "Since BD = DC, triangle BDC is isosceles. ∠DBC = ∠DCB = 35°. ∠BDC = 180° - 35° - 35° = 110°. Since A, D, and C lie on a straight line: ∠BDA = 180° - 110° = 70°. Since AD is a diameter, ∠ABD = 90°. ∠BAO = 180° - 90° - 70° = 20°. ∴ ∠BAO = 20°.",
+   "myschoolQ": 2346,
+   "image": "/images/waec/mathematics/2025/waec-2025-mat-obj-34.jpg",
+   "note": "Diagram verified 2026-12-10: A, O, D, C collinear with AD a diameter; BD and DC carry equal tick marks (|BD| = |DC|); the 35° angle is ∠DCB. Solution steps confirmed."
+  },
+  {
+   "id": "waec-mat-2025-035",
+   "number": 35,
+   "stem": "Which of the following angles is an exterior angle of a regular polygon?",
+   "options": {
+    "A": "95°",
+    "B": "78°",
+    "C": "72°",
+    "D": "85°"
+   },
+   "correct": "C",
+   "solution": "360°/n must be a positive integer. 360°/72° = 5.",
+   "myschoolQ": 2347
+  },
+  {
+   "id": "waec-mat-2025-036",
+   "number": 36,
+   "stem": "The locus of a point which is equidistant from two given fixed points is the",
+   "options": {
+    "A": "Angle bisector of the straight lines joining them.",
+    "B": "Parallel line to the straight line joining them.",
+    "C": "Perpendicular to the straight line joining them.",
+    "D": "Perpendicular bisector of the straight line joining them."
+   },
+   "correct": "D",
+   "solution": "Locus theorem states that: The locus of a point that moves so that it is equidistant from two given fixed points is the perpendicular bisector of the straight line joining them.",
+   "myschoolQ": 2348
+  },
+  {
+   "id": "waec-mat-2025-037",
+   "number": 37,
+   "stem": "In the diagram, |AB| = 12cm, |AE| = 8cm, |DC| = 9cm and AB||DC. Find the length of EC.",
+   "options": {
+    "A": "6cm",
+    "B": "5cm",
+    "C": "8cm",
+    "D": "9cm"
+   },
+   "correct": "A",
+   "topic": "Geometry",
+   "solution": "Since AB ∥ DC, triangles AEB and CED are similar. AE/EC = AB/DC. 8/EC = 12/9. 12EC = 8 × 9. EC = 72/12 = 6 cm. ∴ EC = 6 cm.",
+   "note": "The stem as shown says 'BD||DC', which is a typo — the solution uses AB ∥ DC (triangles AEB and CED similar). Recorded as shown. FIXED 2026-12-10: stem typo corrected ('BD||DC' -> 'AB||DC'); the figure marks AB and DC parallel (arrow marks) and the solution uses AB ∥ DC for the similar triangles AEB and CED. 'BD||DC' is geometrically meaningless (BD and DC meet at D).",
+   "myschoolQ": 2349,
+   "image": "/images/waec/mathematics/2025/waec-2025-mat-obj-37.jpg"
+  },
+  {
+   "id": "waec-mat-2025-038",
+   "number": 38,
+   "stem": "In the diagram above, PQ is parallel to TU, < PQR = 50º, < QRS = 86º, and < STU = 64º. Calculate the value of x",
+   "options": {
+    "A": "100°",
+    "B": "108°",
+    "C": "120°",
+    "D": "136°"
+   },
+   "correct": "A",
+   "topic": "Geometry",
+   "solution": "Since PQ ∥ TU, the sum of the alternating turning angles is equal: (180° - 50°) + (180° - x) = (180° - 86°) + (180° - 64°). 130° + 180° - x = 94° + 116°. 310° - x = 210°. x = 100°. ∴ x = 100°.",
+   "myschoolQ": 2350,
+   "image": "/images/waec/mathematics/2025/waec-2025-mat-obj-38.jpg",
+   "note": "Diagram verified 2026-12-10: zigzag PQ→QR→RS→ST→TU with ∠PQR = 50°, ∠QRS = 86°, ∠STU = 64° and x = ∠RST; 50 + x = 86 + 64, x = 100."
+  },
+  {
+   "id": "waec-mat-2025-039",
+   "number": 39,
+   "stem": "In the diagram below, AB||DC, the bisectors of < BAC and < ACD meet at E. Find the value of < AEC",
+   "options": {
+    "A": "45°",
+    "B": "60°",
+    "C": "30°",
+    "D": "90°"
+   },
+   "correct": "D",
+   "topic": "Geometry",
+   "solution": "Since AB ∥ DC, ∠BAC + ∠ACD = 180°. Since AE and CE bisect the two angles: ∠EAC = (1/2)∠BAC; ∠ACE = (1/2)∠ACD. ∠EAC + ∠ACE = (1/2)(180°) = 90°. In triangle AEC: ∠AEC = 180° - 90° = 90°. ∴ ∠AEC = 90°.",
+   "myschoolQ": 2351,
+   "image": "/images/waec/mathematics/2025/waec-2025-mat-obj-39.jpg",
+   "note": "Diagram verified 2026-12-10: AB ∥ DC (double-arrow marks); AE and CE are the bisectors meeting at E; ∠AEC = 90° follows from the stem alone (co-interior angles sum to 180°)."
+  },
+  {
+   "id": "waec-mat-2025-040",
+   "number": 40,
+   "stem": "In the diagram above, AB||CD. What is the size of the angle marked x?",
+   "options": {
+    "A": "93°",
+    "B": "77°",
+    "C": "103°",
+    "D": "62°"
+   },
+   "correct": "A",
+   "topic": "Geometry",
+   "solution": "Since AB ∥ CD, the angle between CD and the horizontal line is also 52°. The diagonal makes an angle of 35° with the horizontal line. Therefore, x = 180° - (52° + 35°) = 180° - 87° = 93°. ∴ x = 93°.",
+   "myschoolQ": 2352,
+   "image": "/images/waec/mathematics/2025/waec-2025-mat-obj-40.jpg",
+   "note": "Diagram verified 2026-12-10: AB ∥ CD; the 52° angle where AB meets the horizontal line and the 35° angle of the diagonal with the horizontal are both shown; x = 180 - (52 + 35) = 93."
+  },
+  {
+   "id": "waec-mat-2025-041",
+   "number": 41,
+   "stem": "In the diagram above, the value of angles b + c is",
+   "options": {
+    "A": "a°",
+    "B": "90°",
+    "C": "180°",
+    "D": "d°"
+   },
+   "correct": "C",
+   "topic": "Geometry",
+   "solution": "Considering quadrilateral ABFC, the angles at A and F are supplementary: ∠A + ∠F = 180°. Since the sum of angles in a quadrilateral is 360°: a + b + c + (180° - a) = 360°. b + c = 180°. ∴ b + c = 180°.",
+   "myschoolQ": 2353,
+   "image": "/images/waec/mathematics/2025/waec-2025-mat-obj-41.jpg",
+   "note": "Diagram is schematic (not to scale: the drawn triangle is not equilateral despite the three equal a° marks). Marked answer 180° kept: it is the WAEC key answer, both sources agree, and it is the only option consistent with the standard quadrilateral solution (b + c = 180° when B and C are placed symmetrically on AD and AE, as drawn)."
+  },
+  {
+   "id": "waec-mat-2025-042",
+   "number": 42,
+   "stem": "In △ABC above, BC is produced to D, |AB| = |AC|, and ∠BAC = 50°. Find ∠ACD.",
+   "options": {
+    "A": "115°",
+    "B": "65°",
+    "C": "60°",
+    "D": "50°"
+   },
+   "correct": "A",
+   "topic": "Geometry",
+   "solution": "Since AB = AC, triangle ABC is isosceles. ∠ABC = ∠BCA. ∠BCA = (180° - 50°)/2 = 65°. Since BC is produced to D: ∠ACD = 180° - 65° = 115°. ∴ ∠ACD = 115°.",
+   "myschoolQ": 2354
+  },
+  {
+   "id": "waec-mat-2025-043",
+   "number": 43,
+   "stem": "In the diagram above, < PRQ = 90º, < QPR = 30º and |PQ| = 10 cm. Find y",
+   "options": {
+    "A": "6cm",
+    "B": "4cm",
+    "C": "5cm",
+    "D": "3cm"
+   },
+   "correct": "C",
+   "topic": "Trigonometry",
+   "solution": "Since PQ = 10 cm is the hypotenuse and y = RQ is opposite the 30° angle: sin 30° = y/10. 1/2 = y/10. y = 10 × 1/2 = 5 cm. ∴ y = 5 cm.",
+   "myschoolQ": 2355,
+   "image": "/images/waec/mathematics/2025/waec-2025-mat-obj-43.jpg",
+   "note": "Diagram verified 2026-12-10: right triangle with ∠PRQ = 90°, ∠QPR = 30°, hypotenuse |PQ| = 10 cm and y = |RQ| opposite the 30° angle; sin 30° = y/10, y = 5 cm."
+  },
+  {
+   "id": "waec-mat-2025-044",
+   "number": 44,
+   "stem": "What is the mode of the numbers 8, 10, 9, 9, 10, 8, 11, 8, 10, 9, 8, and 14?",
+   "options": {
+    "A": "8",
+    "B": "9",
+    "C": "10",
+    "D": "11"
+   },
+   "correct": "A",
+   "solution": "8 appears 4 times (highest frequency) → Mode = 8.",
+   "myschoolQ": 2356
+  },
+  {
+   "id": "waec-mat-2025-045",
+   "number": 45,
+   "stem": "The bearing of two points Q and R from a point P are 030º and 120º, respectively. If |PQ| = 12 m and |PR| = 5 m, find the distance QR.",
+   "options": {
+    "A": "11 m",
+    "B": "13 m",
+    "C": "9 m",
+    "D": "7 m"
+   },
+   "correct": "B",
+   "solution": "△PQR is right-angled at P. Using Pythagoras theorem: QR² = PQ² + PR² = 144 + 25 = 169. QR = √169 = 13 m.",
+   "myschoolQ": 2357
+  },
+  {
+   "id": "waec-mat-2025-046",
+   "number": 46,
+   "stem": "Without using tables, find the value of: (sin 20°)/(cos 70°) + (cos 25°)/(sin 65°)",
+   "options": {
+    "A": "2",
+    "B": "0",
+    "C": "1",
+    "D": "-1"
+   },
+   "correct": "A",
+   "solution": "Since sin x = cos (90 - x) [complementary angles]: sin 20 = cos 70; cos 25 = sin 65. (sin 20 / cos 70) + (cos 25 / sin 65) = (sin 20 / sin 20) + (cos 25 / cos 25) = 1 + 1 = 2.",
+   "myschoolQ": 2358
+  },
+  {
+   "id": "waec-mat-2025-047",
+   "number": 47,
+   "stem": "The mean of 20 observations in an experiment is 4. If the observed largest value is 23, find the mean of the remaining observations.",
+   "options": {
+    "A": "4",
+    "B": "2.60",
+    "C": "2.85",
+    "D": "3"
+   },
+   "correct": "D",
+   "solution": "Total sum = 20 × 4 = 80. Remaining sum = 80 – 23 = 57. Remaining observations = 19. Mean = 57/19 = 3.",
+   "myschoolQ": 2359
+  },
+  {
+   "id": "waec-mat-2025-048",
+   "number": 48,
+   "stem": "Two fair dice are tossed together once. Find the probability that the sum of the outcomes is at least 10.",
+   "options": {
+    "A": "1/6",
+    "B": "1/12",
+    "C": "1/4",
+    "D": "5/36"
+   },
+   "correct": "A",
+   "solution": "Sum ≥ 10 ⇒ 6 favourable outcomes out of 36. Pr(sum at least 10) = 6/36 = 1/6.",
+   "myschoolQ": 2360
+  },
+  {
+   "id": "waec-mat-2025-049",
+   "number": 49,
+   "stem": "Find the median of the following numbers: 2.64, 2.50, 2.72, 2.91, and 2.35",
+   "options": {
+    "A": "2.50",
+    "B": "2.64",
+    "C": "2.91",
+    "D": "2.72"
+   },
+   "correct": "B",
+   "solution": "Ordered: 2.35, 2.50, 2.64, 2.72, 2.91. Median = middle value = 2.64.",
+   "myschoolQ": 2361
+  },
+  {
+   "id": "waec-mat-2025-050",
+   "number": 50,
+   "stem": "From a box containing 2 red, 6 white, and 5 black balls, a ball is randomly selected. What is the probability that the selected ball is black?",
+   "options": {
+    "A": "5/13",
+    "B": "5/11",
+    "C": "2/13",
+    "D": "5/6"
+   },
+   "correct": "A",
+   "solution": "Total balls = 2 + 6 + 5 = 13. Pr(black) = 5/13.",
+   "myschoolQ": 2362
+  }
+ ],
+ "qualityFlags": {
+  "fixed": [
+   "waec-mat-2025-004",
+   "waec-mat-2025-016",
+   "waec-mat-2025-031",
+   "waec-mat-2025-037"
+  ],
+  "flagged": [],
+  "notes": [
+   "Q31: both sources mark A (0.118) but the rounding proves C (0.117); corrected with the working shown.",
+   "Q41: diagram is schematic (not to scale); marked answer 180° kept per the WAEC key, both sources, and the standard solution.",
+   "Q10: Examoga figure URL 404'd; figure recovered from Myschool.",
+   "Q21 roots (1.4, -1.7) confirmed analytically from y = 3x² + x - 7 (roots 1.370, -1.703) as well as from the Q20 graph.",
+   "Q23/Q30/Q42 also have figures on the source pages but their stems give all values needed; no image wired in."
+  ],
+  "diagramsSaved": [
+   "/images/waec/mathematics/2025/waec-2025-mat-obj-10.png",
+   "/images/waec/mathematics/2025/waec-2025-mat-obj-19.jpg",
+   "/images/waec/mathematics/2025/waec-2025-mat-obj-20.jpg",
+   "/images/waec/mathematics/2025/waec-2025-mat-obj-27.jpg",
+   "/images/waec/mathematics/2025/waec-2025-mat-obj-33.jpg",
+   "/images/waec/mathematics/2025/waec-2025-mat-obj-34.jpg",
+   "/images/waec/mathematics/2025/waec-2025-mat-obj-37.jpg",
+   "/images/waec/mathematics/2025/waec-2025-mat-obj-38.jpg",
+   "/images/waec/mathematics/2025/waec-2025-mat-obj-39.jpg",
+   "/images/waec/mathematics/2025/waec-2025-mat-obj-40.jpg",
+   "/images/waec/mathematics/2025/waec-2025-mat-obj-41.jpg",
+   "/images/waec/mathematics/2025/waec-2025-mat-obj-43.jpg"
+  ],
+  "diagramsNotDownloaded": [],
+  "excludedNonObjective": [
+   "Examoga Q51–Q62 (theory, not collected)",
+   "Myschool Q2363–Q2374 (theory/practical, excluded)"
+  ],
+  "duplicates": []
+ }
+}

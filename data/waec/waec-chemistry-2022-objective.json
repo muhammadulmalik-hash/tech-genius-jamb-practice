@@ -1,0 +1,739 @@
+{
+ "collected": "2026-12-10",
+ "collectedBy": "examoga.com (no account, free)",
+ "collectedSoFar": 50,
+ "diet": "single-paper-per-year (one paper per year; May/June and GCE not split)",
+ "note": "Adopted into the WAEC bank 2026-12-10 after verification. Examoga shows FOUR options (A–D) while real WAEC papers have five; this paper is a 4-option version. Examoga carries only 49 of the 50 objective questions (its 2022 Chemistry listing is 53 questions: 4 theory + 49 objective) — the missing question is the Boyle's law graph question, recovered from the Myschool cross-check copy (figure downloaded and read) and confirmed by qandahelp and 9japastquestions. ORDER CONFLICT, recorded never merged: Myschool lists the Boyle's law question as Q50 (Myschool Q1877); qandahelp and 9japastquestions both list it as Q41 — adopted at Q41 on the two-source order. Fixes: Q13 (stem re-rendered with subscripts from the unpunctuated 'CH3CHCH3CHCLCHCH3CH2CH3'), Q15 (cm3 → cm³), Q17 (option D 'CO3 2-- ions' → 'CO3 2- ions'), Q18 (option D 'ionization of product particles' restored from 9japastquestions — Myschool's duplicate-label copy dropped it and examoga's text fetch omitted it), Q21 (cm3 → cm³), Q32 ('0= 16.0' → 'O = 16.0'), Q38 (option B '1s²2s²2px¹2py¹' restored from 9japastquestions — Myschool's duplicate-label copy dropped it and examoga's text fetch omitted it), Q39 ('HCI' → 'HCl'), Q44 ('Meltig' → 'Melting'), Q47 ('0 = 16.0' → 'O = 16.0'); solutions rewritten for Q2, Q13, Q35, Q39. One question remains flagged and is excluded from the served set: Q17 (BaSO3 and BaCO3 are both white precipitates that dissolve in dilute HCl with rapid effervescence — examoga and Myschool mark B, 9japastquestions and qandahelp mark D, a 2–2 split with no way to settle it from the stem as worded). 9japastquestions dissents, overruled by three-source agreement and/or subject knowledge, recorded per question: Q9 (marks A, its own working gives MO3), Q14 (marks D, H2S — but H2S would also decolourise acidified KMnO4, so D cannot be the unique key), Q27 (marks C, I and IV — liquids are nearly incompressible so IV is false), Q34 (marks C, 3 — nitrogen's maximum is 4 via the coordinate bond in NH4+). Q35: Myschool marks both C and D correct; examoga, qandahelp and 9japastquestions mark C only and the structure is 3-methylbut-1-ene — Myschool's second marking is an error. Q41: Myschool marks C; 9japastquestions marks D, but its sketch descriptions do not match the printed figure — the figure was read directly (A = P vs V straight line, B = V vs T straight line, C = P vs 1/V straight line through the origin, D = horizontal line vs 1/T), so C is Boyle's law. No Chemistry 2024 Q1-style Myschool marking flip occurred: examoga and Myschool agree on all 49 questions they share.",
+ "optionsObserved": 4,
+ "paper": "WAEC Chemistry 2022 Objective",
+ "purpose": "bank",
+ "qualityFlags": {
+  "diagramsNotDownloaded": [],
+  "diagramsSaved": [
+   "/images/waec/chemistry/2022/waec-2022-che-obj-41.png"
+  ],
+  "duplicates": [],
+  "excludedNonObjective": "Examoga Q1–Q4 (theory) excluded; Myschool Q1823–Q1827 (theory/practical) excluded.",
+  "fixed": [
+   "waec-che-2022-013",
+   "waec-che-2022-015",
+   "waec-che-2022-017",
+   "waec-che-2022-018",
+   "waec-che-2022-021",
+   "waec-che-2022-032",
+   "waec-che-2022-038",
+   "waec-che-2022-039",
+   "waec-che-2022-044",
+   "waec-che-2022-047"
+  ],
+  "flagged": [
+   "waec-che-2022-017"
+  ],
+  "notes": [
+   "waec-che-2022-006",
+   "waec-che-2022-009",
+   "waec-che-2022-010",
+   "waec-che-2022-014",
+   "waec-che-2022-024",
+   "waec-che-2022-026",
+   "waec-che-2022-027",
+   "waec-che-2022-029",
+   "waec-che-2022-034",
+   "waec-che-2022-035",
+   "waec-che-2022-037",
+   "waec-che-2022-041",
+   "waec-che-2022-044",
+   "waec-che-2022-048"
+  ],
+  "solutionsRewritten": [
+   "waec-che-2022-002",
+   "waec-che-2022-013",
+   "waec-che-2022-035",
+   "waec-che-2022-039",
+   "waec-che-2022-041"
+  ]
+ },
+ "questions": [
+  {
+   "correct": "A",
+   "id": "waec-che-2022-001",
+   "number": 1,
+   "options": {
+    "A": "carbon(IV) oxide.",
+    "B": "ethanoic acid.",
+    "C": "propanol",
+    "D": "propan-1, 2, 3- triol."
+   },
+   "solution": "Ethanol fermentation converts sugars such as glucose into cellular energy, producing ethanol and carbon dioxide as by-products.",
+   "stem": "The by-product of fermentation of sugar is"
+  },
+  {
+   "correct": "B",
+   "id": "waec-che-2022-002",
+   "number": 2,
+   "options": {
+    "A": "galactose",
+    "B": "maltose",
+    "C": "glucose",
+    "D": "fructose"
+   },
+   "solution": "Maltose is a disaccharide formed by the condensation of two glucose monosaccharide units.",
+   "stem": "Which of the following sugars is a product of the condensation of monosaccharides?"
+  },
+  {
+   "correct": "A",
+   "id": "waec-che-2022-003",
+   "number": 3,
+   "options": {
+    "A": "the formation of unionized fatty acid.",
+    "B": "increase in the pH of the soap molecules.",
+    "C": "anti-biodegradable effect of hydrogen ions",
+    "D": "the hardness of the acidic water."
+   },
+   "solution": "Soaps cannot be used in acidic conditions because they lose their cleansing effect due to the formation of long chain fatty acids.",
+   "stem": "The cleansing effect of soap is low in acidic water because of"
+  },
+  {
+   "correct": "D",
+   "id": "waec-che-2022-004",
+   "number": 4,
+   "options": {
+    "A": "nylon",
+    "B": "protein",
+    "C": "starch",
+    "D": "polyethene"
+   },
+   "solution": "Condensation polymers are polymers whose formation involves a condensation reaction; polyethene is an addition polymer formed by the addition polymerisation of ethene.",
+   "stem": "The following compounds are condensation polymers except"
+  },
+  {
+   "correct": "C",
+   "id": "waec-che-2022-005",
+   "number": 5,
+   "options": {
+    "A": "One Faraday",
+    "B": "One ampere",
+    "C": "Three Faradays",
+    "D": "Three amperes"
+   },
+   "solution": "AlCl3 → Al3+ + 3Cl-. At the cathode: Al3+ + 3e- → Al. 3 moles of electrons correspond to 3 F, so the required charge is 3 F.",
+   "stem": "What amount of electricity is required to deposit one mole of aluminium from a solution of AlCl3?"
+  },
+  {
+   "correct": "C",
+   "id": "waec-che-2022-006",
+   "note": "9japastquestions prints option C as 'Cyclohexene'; examoga, Myschool and qandahelp print 'Hexene' — adopted 'Hexene'.",
+   "number": 6,
+   "options": {
+    "A": "Benzene",
+    "B": "Hexane",
+    "C": "Hexene",
+    "D": "Hexanol"
+   },
+   "solution": "The addition of bromine to most alkenes is so fast that the red bromine colour disappears almost immediately; this discharge of colour is a qualitative test for alkenes.",
+   "stem": "Which of the following compounds would react rapidly with bromine?"
+  },
+  {
+   "correct": "B",
+   "id": "waec-che-2022-007",
+   "number": 7,
+   "options": {
+    "A": "bromine in tetrachloromethane",
+    "B": "concentrated tetraoxosulphate(VI) acid",
+    "C": "aqueous potassium tetraoxomanganate(VII).",
+    "D": "sodium hydroxide solution."
+   },
+   "solution": "An alkene reacts with conc. H2SO4 to yield an alkyl hydrogen tetraoxosulphate(VI), which undergoes hydrolysis when boiled with water to yield an alcohol.",
+   "stem": "Alkanols can be manufactured from alkenes by the initial reaction of alkenes with"
+  },
+  {
+   "correct": "D",
+   "id": "waec-che-2022-008",
+   "number": 8,
+   "options": {
+    "A": "The hydrogen gas is at a pressure of 1 atmosphere",
+    "B": "A solution containing 1 mol dm-3 of H+ (aq) ions is used",
+    "C": "A platinum electrode is used",
+    "D": "The temperature is kept at 20 °C"
+   },
+   "solution": "The standard hydrogen electrode is defined at 25 °C (298 K), with hydrogen gas at 1 atm, a solution containing 1 mol dm-3 of H+ (aq) ions and a platinum electrode — not 20 °C.",
+   "stem": "Which of the following statements about the standard hydrogen electrode is not correct?"
+  },
+  {
+   "correct": "C",
+   "id": "waec-che-2022-009",
+   "note": "9japastquestions marks A (MO) although its own worked solution computes MO3; examoga, Myschool and qandahelp mark C.",
+   "number": 9,
+   "options": {
+    "A": "MO",
+    "B": "MO2",
+    "C": "MO3",
+    "D": "MO4"
+   },
+   "solution": "Moles of M = 60/120 = 0.5; moles of O = 24/16 = 1.5. Dividing by the smallest (0.5): M = 1, O = 3. The empirical formula is MO3.",
+   "stem": "If 60 g of M combines with 24 g of oxygen, what would the empirical formula of the oxide be? (molar mass of M = 120, O = 16)"
+  },
+  {
+   "correct": "B",
+   "id": "waec-che-2022-010",
+   "note": "Qandahelp labels this a diagram question, but the Anode/Cathode table is text, carried in full; no figure to download.",
+   "number": 10,
+   "options": {
+    "A": "chlorine and sodium.",
+    "B": "oxygen and hydrogen.",
+    "C": "chlorine and hydrogen.",
+    "D": "hydrogen and oxygen."
+   },
+   "solution": "Oxygen is produced at the anode and hydrogen is produced at the cathode in dilute NaCl.",
+   "stem": "The products of the electrolysis of dilute sodium chloride using carbon electrodes are Anode Cathode"
+  },
+  {
+   "correct": "D",
+   "id": "waec-che-2022-011",
+   "number": 11,
+   "options": {
+    "A": "12C",
+    "B": "120C",
+    "C": "360C",
+    "D": "720C"
+   },
+   "solution": "Q = It; t = 60 × 60 = 3600 s; Q = 0.20 × 3600 = 720 C.",
+   "stem": "Determine the quantity of electricity used when a current of 0.20 amperes is passed through an electrolytic cell for 60 minutes."
+  },
+  {
+   "correct": "C",
+   "id": "waec-che-2022-012",
+   "number": 12,
+   "options": {
+    "A": "a weak acid",
+    "B": "a reducing agent.",
+    "C": "an oxidizing agent",
+    "D": "a strong acid."
+   },
+   "solution": "HOCl is unstable and decomposes to release oxygen which oxidizes the dye to form a colourless compound.",
+   "stem": "Oxochlorate(I) acid is used as a bleaching agent because it is"
+  },
+  {
+   "correct": "D",
+   "id": "waec-che-2022-013",
+   "note": "FIXED 2026-12-10: stem re-rendered from the unpunctuated 'CH3CHCH3CHCLCHCH3CH2CH3' printed by examoga and Myschool; qandahelp confirms the bracketed structure. 9japastquestions prints option B as '3,5-dimethyl-3-chlorohexane' — adopted the examoga/Myschool/qandahelp text.",
+   "number": 13,
+   "options": {
+    "A": "2, 4 - dimethyl - 3 - chlorohexane",
+    "B": "3, 5 - dimethyl - 4 - chlorohexane",
+    "C": "4 - chloro - 3, 5 - dimethylhexane",
+    "D": "3 - chloro - 2, 4 - dimethylhexane"
+   },
+   "solution": "The longest chain has 6 carbons; numbering to give the lowest locants puts the chlorine at C3 and the methyl groups at C2 and C4, giving 3-chloro-2,4-dimethylhexane.",
+   "stem": "The IUPAC name for CH3CH(CH3)CHClCH(CH3)CH2CH3 is"
+  },
+  {
+   "correct": "B",
+   "id": "waec-che-2022-014",
+   "note": "9japastquestions marks D, arguing the gas is H2S; but H2S would also decolourise acidified KMnO4, so D cannot be the unique key. Examoga, Myschool and qandahelp mark B.",
+   "number": 14,
+   "options": {
+    "A": "acidified K2Cr2O7 solution colourless",
+    "B": "acidified KMnO4 solution colourless",
+    "C": "Fe(NO3)2 solution green",
+    "D": "Pb(NO3)2 paper black"
+   },
+   "solution": "The salt is Na2SO3: Na2SO3(s) + HCl(aq) → NaCl(aq) + H2O(l) + SO2(g). SO2 is colourless with a pungent smell and decolourises acidified purple KMnO4.",
+   "stem": "A colourless gas with a pungent smell is evolved when dilute hydrochloric acid is added to a sample of a salt. The gas evolved could turn"
+  },
+  {
+   "correct": "C",
+   "id": "waec-che-2022-015",
+   "note": "FIXED 2026-12-10: 'cm3' → 'cm³'. 9japastquestions' option B merges two options ('Marble chips and 2.5 mol dm-3 HCl(aq), powdered marble and 2.5 mol dm-3 HCl(aq)'); adopted the examoga/Myschool/qandahelp set.",
+   "number": 15,
+   "options": {
+    "A": "Marble chips and 2.0 mol dm-3 HCl(aq)",
+    "B": "Marble chips and 2.5 mol dm-3 HCl(aq)",
+    "C": "Powdered marble and 2.5 mol dm-3 HCl(aq)",
+    "D": "Powdered marble and 2.0 mol dm-3 HCl(aq)"
+   },
+   "solution": "Powdered marble reacts more rapidly with HCl than chips because its larger surface area gives more collisions between the molecules, and the higher acid concentration (2.5 mol dm-3) further increases the rate.",
+   "stem": "If 5.0 g of marble reacts with 25.0 cm³ hydrochloric acid, which of the following combinations has the fastest reaction rate?"
+  },
+  {
+   "correct": "B",
+   "id": "waec-che-2022-016",
+   "number": 16,
+   "options": {
+    "A": "decreases the solubility of a solid in a liquid but increases the solubility of a gas in a liquid.",
+    "B": "increases the solubility of a solid in a liquid but decreases the solubility of a gas in a liquid.",
+    "C": "increases the solubility of both a solid and a gas in a liquid",
+    "D": "decreases the solubility of both a solid and a gas in a liquid"
+   },
+   "solution": "The solubility of gases in liquids decreases with increasing temperature; the solubility of most solid solutes increases with increasing temperature.",
+   "stem": "Increasing the temperature generally"
+  },
+  {
+   "correct": "B",
+   "flag": "AMBIGUOUS — TWO OPTIONS CORRECT: BaSO3 and BaCO3 are both white precipitates that dissolve in dilute HCl with rapid effervescence (SO2 and CO2 respectively), so both B and D satisfy the stem as worded. Examoga and Myschool mark B (sulphite); 9japastquestions and qandahelp mark D (carbonate) — a 2–2 split with no way to settle it from the stem. Excluded from the served set.",
+   "id": "waec-che-2022-017",
+   "note": "FIXED 2026-12-10: option D 'CO3 2-- ions' → 'CO3 2- ions' (double minus in examoga).",
+   "number": 17,
+   "options": {
+    "A": "SO4 2- ions",
+    "B": "SO3 2- ions",
+    "C": "NO3- ions",
+    "D": "CO3 2- ions"
+   },
+   "solution": "A salt that forms a white precipitate with BaCl2 and dissolves in dilute HCl is a sulphite (SO3 2-) salt; a sulphate precipitate would be insoluble in HCl.",
+   "stem": "A white precipitate was formed when BaCl2(aq) was added to an aqueous solution of a salt X. The precipitate dissolved in dilute HCl with rapid effervescence. Salt X is likely to contain"
+  },
+  {
+   "correct": "C",
+   "id": "waec-che-2022-018",
+   "note": "FIXED 2026-12-10: option D 'ionization of product particles' restored from 9japastquestions — Myschool's copy carries duplicate option labels (a, b, c, c) and drops it, and examoga's text fetch omits it.",
+   "number": 18,
+   "options": {
+    "A": "ionization of reactant particles",
+    "B": "breakage of bonds of products",
+    "C": "breakage of bonds of reactants",
+    "D": "ionization of product particles"
+   },
+   "solution": "Activation energy must be achieved before a reaction begins, because in any chemical reaction chemical bonds in the reactants are broken and new bonds in the products are formed.",
+   "stem": "Before a reaction could take place, there should be"
+  },
+  {
+   "correct": "C",
+   "id": "waec-che-2022-019",
+   "number": 19,
+   "options": {
+    "A": "a basic oxide",
+    "B": "a reducing agent",
+    "C": "an acidic oxide",
+    "D": "an oxidizing agent"
+   },
+   "solution": "Silicon dioxide is an acidic oxide; it reacts with strong bases to form silicate salts, and oxides of non-metals are acidic in nature.",
+   "stem": "Consider the following reaction equation: CaO + SiO2 → CaSiO3 Silicon(IV) oxide is acting as"
+  },
+  {
+   "correct": "B",
+   "id": "waec-che-2022-020",
+   "number": 20,
+   "options": {
+    "A": "Tetraoxosulphate(VI) acid",
+    "B": "Trioxonitrate(V) acid",
+    "C": "Tetraoxophosphate(V) acid",
+    "D": "Trioxosulphate(IV) acid"
+   },
+   "solution": "Normal salts are formed when all the replaceable hydrogen ions in the acid have been completely replaced by metallic ions. Trioxonitrate(V) acid, HNO3, has only one replaceable hydrogen ion (monobasic), so it cannot form an acid salt.",
+   "stem": "Which of the following acids would form normal salt only?"
+  },
+  {
+   "correct": "B",
+   "id": "waec-che-2022-021",
+   "note": "FIXED 2026-12-10: 'cm3' → 'cm³' (twice).",
+   "number": 21,
+   "options": {
+    "A": "1.0 atm",
+    "B": "0.1 atm",
+    "C": "9.0 atm",
+    "D": "0.9 atm"
+   },
+   "solution": "Total volume = 100 + 900 = 1000 cm³; total pressure at s.t.p. = 1 atm. Partial pressure of oxygen = 1 atm × (100/1000) = 0.1 atm.",
+   "stem": "What is the partial pressure of oxygen at s.t.p. in a gaseous mixture containing 100 cm³ of oxygen and 900 cm³ of nitrogen gas?"
+  },
+  {
+   "correct": "D",
+   "id": "waec-che-2022-022",
+   "number": 22,
+   "options": {
+    "A": "mobile electrons",
+    "B": "free electrons",
+    "C": "octahedral structures",
+    "D": "layered structures"
+   },
+   "solution": "Graphite is an excellent dry lubricant because its layered structure allows one layer to slide over another easily.",
+   "stem": "Graphite is used as a dry lubricant due to the presence of"
+  },
+  {
+   "correct": "C",
+   "id": "waec-che-2022-023",
+   "number": 23,
+   "options": {
+    "A": "NO2",
+    "B": "CO2",
+    "C": "NH3",
+    "D": "N2O"
+   },
+   "solution": "Ammonia is the most common alkaline gas; it forms an alkaline solution when dissolved in water.",
+   "stem": "Which of the following gases is alkaline?"
+  },
+  {
+   "correct": "A",
+   "id": "waec-che-2022-024",
+   "note": "9japastquestions' option list for this question is scrambled (stem text merged into the options and the 'Correct' marker on the wrong line); adopted the examoga/Myschool/qandahelp set.",
+   "number": 24,
+   "options": {
+    "A": "Forward and backward reactions occur at the same rate",
+    "B": "The concentrations of reactants must equal that of the products",
+    "C": "The concentrations of reactants and products can be changed by adding a catalyst,",
+    "D": "The concentrations of reactants and products are not affected by a change in temperature"
+   },
+   "solution": "Equilibrium is a state of a system where there is no observable change in the properties of the system with respect to time.",
+   "stem": "Which of the following statements about an equilibrium system is correct?"
+  },
+  {
+   "correct": "D",
+   "id": "waec-che-2022-025",
+   "number": 25,
+   "options": {
+    "A": "shift the equilibrium to the right",
+    "B": "increase the yield of ammonia",
+    "C": "decrease the amount of hydrogen",
+    "D": "decrease the yield of ammonia"
+   },
+   "solution": "An increase in temperature shifts the equilibrium position to the left (the forward reaction is exothermic), thereby decreasing the yield of ammonia.",
+   "stem": "Consider the following reaction equation N2(g) + 3H2(g) ⇌ 2NH3(g) ∆H = -92kJ Increasing the temperature of the reaction would"
+  },
+  {
+   "correct": "B",
+   "id": "waec-che-2022-026",
+   "note": "9japastquestions' option B is leftover text from the previous question ('increase the yield of ammonia — n/a') and it marks C ('intermolecular space decreases'); in the examoga/Myschool/qandahelp set option C reads 'intermolecular space increases', which is false, so B is uniquely correct.",
+   "number": 26,
+   "options": {
+    "A": "air liquefies",
+    "B": "pressure increases",
+    "C": "intermolecular space increases",
+    "D": "density decreases"
+   },
+   "solution": "At constant temperature (an isothermal process), PV = K: as the volume decreases the pressure inside the syringe increases because the molecules hit the walls more frequently.",
+   "stem": "When air in a syringe is compressed such that there is no change in temperature, the"
+  },
+  {
+   "correct": "A",
+   "id": "waec-che-2022-027",
+   "note": "9japastquestions marks C (I and IV); examoga, Myschool and qandahelp mark A — liquids are nearly incompressible, so a change in pressure has negligible effect on their volume and IV is false.",
+   "number": 27,
+   "options": {
+    "A": "I only",
+    "B": "IV only",
+    "C": "I and IV only",
+    "D": "II and III only"
+   },
+   "solution": "A liquid is a nearly incompressible fluid that conforms to the shape of its container but retains a (nearly) constant volume independent of pressure.",
+   "stem": "Which of the following statements about liquids is/are true? I. Liquids maintain their volume at constant temperature. II. Liquids have fixed shape. III. Liquids do not diffuse. IV. Change in pressure affects volume of liquids."
+  },
+  {
+   "correct": "B",
+   "id": "waec-che-2022-028",
+   "number": 28,
+   "options": {
+    "A": "1:3",
+    "B": "2:1",
+    "C": "3:1",
+    "D": "4:1"
+   },
+   "solution": "4HCl + O2 → 2Cl2 + 2H2O; HCl : H2O = 4 : 2 = 2:1.",
+   "stem": "A hydrogen chloride gas reacted with oxygen gas to yield water and chlorine gas. The mole ratio of the hydrogen chloride gas to water is"
+  },
+  {
+   "correct": "C",
+   "id": "waec-che-2022-029",
+   "note": "9japastquestions' option labels are glitched in its rendering ('A. 0.32 B', 'B. 1.52 C') but the values agree with examoga/Myschool.",
+   "number": 29,
+   "options": {
+    "A": "0.32",
+    "B": "1.52",
+    "C": "3.13",
+    "D": "31.25"
+   },
+   "solution": "PV = nRT; n = PV/RT = (10 × 8.2)/(0.082 × 320) = 82/26.24 = 3.13 mol.",
+   "stem": "What number of moles of oxygen would exert a pressure of 10 atm at 320 K in an 8.2 dm³ cylinder? [R = 0.082 atm dm-3 mol-1 K-1]"
+  },
+  {
+   "correct": "A",
+   "id": "waec-che-2022-030",
+   "number": 30,
+   "options": {
+    "A": "1.0 mol dm-3",
+    "B": "1.5 mol dm-3",
+    "C": "2.0 mol dm-3",
+    "D": "5.0 mol dm-3"
+   },
+   "solution": "Moles = 5.05/101 = 0.05 mol; volume = 50 cm³ = 0.05 dm³; solubility = 0.05 mol / 0.05 dm³ = 1.0 mol dm-3.",
+   "stem": "If 50 cm³ of a saturated solution of KNO3 at 40 °C contained 5.05 g of the salt, its solubility at the same temperature would be [KNO3 = 101]"
+  },
+  {
+   "correct": "C",
+   "id": "waec-che-2022-031",
+   "number": 31,
+   "options": {
+    "A": "silver",
+    "B": "gold",
+    "C": "lead",
+    "D": "mercury"
+   },
+   "solution": "A more reactive metal displaces a less reactive metal from its compound; lead is more reactive than copper, so copper is displaced from its solution by lead.",
+   "stem": "Which of the following elements would displace copper from a solution of copper ions?"
+  },
+  {
+   "correct": "B",
+   "id": "waec-che-2022-032",
+   "note": "FIXED 2026-12-10: '0= 16.0' → 'O = 16.0'. 9japastquestions' option labels are glitched in its rendering but the values agree.",
+   "number": 32,
+   "options": {
+    "A": "22.2%",
+    "B": "14.8%",
+    "C": "7.4%",
+    "D": "3.7%"
+   },
+   "solution": "Molar mass of Ca(HCO3)2 = 40 + 2(1 + 12 + 48) = 162; % C = (2 × 12)/162 × 100 = 14.8%.",
+   "stem": "What is the percentage composition of carbon in Ca(HCO3)2? [Ca = 40.0, O = 16.0, C = 12.0, H = 1.0]"
+  },
+  {
+   "correct": "B",
+   "id": "waec-che-2022-033",
+   "number": 33,
+   "options": {
+    "A": "Covalent bond",
+    "B": "Hydrogen bond",
+    "C": "Ionic bond",
+    "D": "Metallic bond"
+   },
+   "solution": "Hydrogen bond is an intermolecular force which arises when hydrogen is covalently linked to elements like nitrogen, oxygen and fluorine.",
+   "stem": "Which of the following bond types is intermolecular?"
+  },
+  {
+   "correct": "D",
+   "id": "waec-che-2022-034",
+   "note": "9japastquestions marks C (3); examoga, Myschool and qandahelp mark D — nitrogen's maximum is 4 via the coordinate (dative) bond in NH4+.",
+   "number": 34,
+   "options": {
+    "A": "1",
+    "B": "2",
+    "C": "3",
+    "D": "4"
+   },
+   "solution": "Nitrogen has three unpaired electrons and one lone pair of electrons; therefore, it can form three covalent bonds and one coordinate bond, e.g. in the ammonium ion.",
+   "stem": "The maximum number of covalent bonds formed by nitrogen is"
+  },
+  {
+   "correct": "C",
+   "id": "waec-che-2022-035",
+   "note": "Myschool marks both C and D correct; examoga, qandahelp and 9japastquestions mark C only, and the structure is 3-methylbut-1-ene — Myschool's second marking is an error.",
+   "number": 35,
+   "options": {
+    "A": "2 - methyl but - 1 - ene",
+    "B": "2 - methyl but - 2 - ene",
+    "C": "3 - methyl but - 1 - ene",
+    "D": "3 - methyl but - 2 - ene"
+   },
+   "solution": "CH3CH(CH3)CH=CH2: the longest chain has 4 carbons, the double bond is at C1 and the methyl group is at C3, giving 3-methylbut-1-ene.",
+   "stem": "The IUPAC name of the compound CH3CH(CH3)CHCH2 is"
+  },
+  {
+   "correct": "B",
+   "id": "waec-che-2022-036",
+   "number": 36,
+   "options": {
+    "A": "atomic number increases",
+    "B": "effective nuclear charge increases",
+    "C": "mass number decreases",
+    "D": "screening effect decreases"
+   },
+   "solution": "As the nuclear charge increases, its attraction for the outermost electron increases and so more energy is required to remove the outermost electron.",
+   "stem": "Ionization energy increases across the period in the periodic table because"
+  },
+  {
+   "correct": "C",
+   "id": "waec-che-2022-037",
+   "note": "III (variable oxidation states) can also indicate a transition metal, but no option pairs II, III and IV together and D includes the false I, so C is the intended key — all four sources mark C.",
+   "number": 37,
+   "options": {
+    "A": "I and III only",
+    "B": "I and II only",
+    "C": "II and IV only",
+    "D": "I, II, III and IV"
+   },
+   "solution": "Metals typically form ionic chlorides (II) and can displace hydrogen from dilute HCl if reactive enough (IV); forming acidic oxides (I) is characteristic of non-metals, so II and IV only are the correct metal indicators.",
+   "stem": "Which of the following properties indicate that an element is a metal. It I. reacts with oxygen to form an acidic oxide. II. forms ionic chlorides. III. has variable oxidation states. IV. displaces hydrogen from dilute HCl."
+  },
+  {
+   "correct": "C",
+   "id": "waec-che-2022-038",
+   "note": "FIXED 2026-12-10: option B '1s²2s²2px¹2py¹' restored from 9japastquestions — Myschool's copy carries duplicate option labels (a, a, c, d) and drops it, and examoga's text fetch omits it.",
+   "number": 38,
+   "options": {
+    "A": "1s²2s²2px²2py⁰",
+    "B": "1s²2s²2px¹2py¹",
+    "C": "1s²2s¹2px¹2py¹2pz¹",
+    "D": "1s¹2s²2px¹2py¹2pz¹"
+   },
+   "solution": "When a carbon atom becomes excited by absorbing energy, one of its 2s electrons is promoted into the 2p sublevel.",
+   "stem": "The electron configuration of carbon atom in its excited state is"
+  },
+  {
+   "correct": "B",
+   "id": "waec-che-2022-039",
+   "note": "FIXED 2026-12-10: stem 'HCI' → 'HCl'.",
+   "number": 39,
+   "options": {
+    "A": "alkaline",
+    "B": "amphoteric",
+    "C": "acidic",
+    "D": "neutral"
+   },
+   "solution": "An amphoteric oxide is an oxide that can act as either an acid or base in a reaction to produce a salt and water.",
+   "stem": "An oxide has the following properties. It I. is a white powder. II. reacts with HCl. III. reacts with NaOH. IV. is insoluble in water. The oxide is"
+  },
+  {
+   "correct": "D",
+   "id": "waec-che-2022-040",
+   "number": 40,
+   "options": {
+    "A": "readily accept electrons",
+    "B": "are soft",
+    "C": "are held together by covalent bond",
+    "D": "are held together by a sea of electron cloud"
+   },
+   "solution": "Metals are effectively lots of positively charged ions with a cloud/sea of delocalised electrons. This means the electrons are free to move throughout the metal, which is also why metals conduct electricity.",
+   "stem": "Which of the following statements about atoms of a metal is correct? They"
+  },
+  {
+   "correct": "C",
+   "id": "waec-che-2022-041",
+   "image": "/images/waec/chemistry/2022/waec-2022-che-obj-41.png",
+   "note": "Examoga does not carry this question (its 2022 Chemistry paper has 49 objective questions). ORDER CONFLICT, recorded never merged: Myschool lists it as Q50 (Myschool Q1877, with the figure); qandahelp and 9japastquestions both list it as Q41 — adopted at Q41 on the two-source order. Myschool marks C; 9japastquestions marks D, but its sketch descriptions do not match the printed figure — the figure was read directly (A = P vs V straight line, B = V vs T straight line, C = P vs 1/V straight line through the origin, D = horizontal line vs 1/T), so C is Boyle's law.",
+   "number": 41,
+   "options": {
+    "A": "A",
+    "B": "B",
+    "C": "C",
+    "D": "D"
+   },
+   "solution": "Boyle's law is P ∝ 1/V at constant temperature, so P plotted against 1/V is a straight line through the origin. In the figure: A is P vs V (straight line), B is V vs T (Charles's law), C is P vs 1/V (straight line through the origin) — Boyle's law — and D is a horizontal line against 1/T.",
+   "stem": "Which of the following sketches is a graphical representation of Boyle's law?"
+  },
+  {
+   "correct": "A",
+   "id": "waec-che-2022-042",
+   "number": 42,
+   "options": {
+    "A": "period 4, p-block",
+    "B": "period 3, p-block",
+    "C": "period 4, d-block",
+    "D": "period 3, d-block"
+   },
+   "solution": "Selenium (atomic number 34) is a non-metal; the outermost orbital being filled is a p-orbital (4p⁴) and the highest principal quantum number is 4, so it is in period 4, p-block.",
+   "stem": "The atom with the electron configuration 1s²2s²2p⁶3s²3p⁶3d¹⁰4s²4p⁴ is in"
+  },
+  {
+   "correct": "C",
+   "id": "waec-che-2022-043",
+   "number": 43,
+   "options": {
+    "A": "remains constant down the group",
+    "B": "increases across the period",
+    "C": "decreases across the period",
+    "D": "decreases down the group"
+   },
+   "solution": "Electropositivity increases down groups and decreases across periods in the modern periodic table.",
+   "stem": "Electropositivity of elements across the periodic table normally"
+  },
+  {
+   "correct": "B",
+   "id": "waec-che-2022-044",
+   "note": "FIXED 2026-12-10: 'Meltig' → 'Melting'. Qandahelp labels this a diagram question, but the table is text, carried in full; no figure to download.",
+   "number": 44,
+   "options": {
+    "A": "P",
+    "B": "Q",
+    "C": "R",
+    "D": "S"
+   },
+   "solution": "Q has a slightly lower boiling point (40 °C) which, when exposed to air, may evaporate rapidly; it is a liquid at room temperature (melting point -8 °C).",
+   "stem": "Consider the following table Substitute Melting point / ºC Boiling point / ºC P -78 -25 Q -8 40 R -6 150 S 44 280 Which of the substances is a liquid at room temperature and rapidly evaporates on exposure to air?"
+  },
+  {
+   "correct": "C",
+   "id": "waec-che-2022-045",
+   "number": 45,
+   "options": {
+    "A": "Carbon(II) oxide",
+    "B": "Nitrogen(IV) oxide",
+    "C": "Lead(II) oxide",
+    "D": "Calcium oxide"
+   },
+   "solution": "Common amphoteric oxides include aluminium oxide, SnO, ZnO and PbO.",
+   "stem": "Which of the following oxides is amphoteric?"
+  },
+  {
+   "correct": "D",
+   "id": "waec-che-2022-046",
+   "number": 46,
+   "options": {
+    "A": "Condensation and diffusion",
+    "B": "Diffusion and evaporation",
+    "C": "Diffusion and sublimation",
+    "D": "Evaporation and condensation"
+   },
+   "solution": "Fractional distillation is a series of processes of evaporation and condensation at a number of points in a vertical column.",
+   "stem": "Which of the following processes occur during fractional distillation of petroleum?"
+  },
+  {
+   "correct": "A",
+   "id": "waec-che-2022-047",
+   "note": "FIXED 2026-12-10: '0 = 16.0' → 'O = 16.0'.",
+   "number": 47,
+   "options": {
+    "A": "40",
+    "B": "48",
+    "C": "61",
+    "D": "101"
+   },
+   "solution": "Molar mass of X(HCO3)2 = X + 2(1 + 12 + 48) = X + 122 = 162; X = 162 − 122 = 40.",
+   "stem": "If the molar mass of X(HCO3)2 is 162 g mol-1, determine the relative atomic mass of X. [H = 1.0, C = 12.0, O = 16.0]"
+  },
+  {
+   "correct": "D",
+   "id": "waec-che-2022-048",
+   "note": "9japastquestions prints both A and D as 'adsorption property' (a duplicate-meaning pair); adopted the examoga/Myschool/qandahelp set (A absorption, D adsorption).",
+   "number": 48,
+   "options": {
+    "A": "absorption property.",
+    "B": "amorphous property.",
+    "C": "oxidizing property.",
+    "D": "adsorption property."
+   },
+   "solution": "Wood charcoal is used to decolourise sugar because it has a highly porous structure, providing a large surface area for adsorption; it adsorbs coloured material from sugar.",
+   "stem": "Charcoal is used in the decolourization of sugar because of its"
+  },
+  {
+   "correct": "C",
+   "id": "waec-che-2022-049",
+   "number": 49,
+   "options": {
+    "A": "J. Dalton.",
+    "B": "A. Lavoisier.",
+    "C": "R. Boyle.",
+    "D": "J. J. Thompson."
+   },
+   "solution": "The word element was first defined by Robert Boyle — the simplest chemical substance that cannot be broken down during a chemical reaction.",
+   "stem": "The first definition of an element was made by"
+  },
+  {
+   "correct": "A",
+   "id": "waec-che-2022-050",
+   "number": 50,
+   "options": {
+    "A": "A. Lavoisier",
+    "B": "J. Dalton",
+    "C": "R. Boyle",
+    "D": "J. Proust"
+   },
+   "solution": "The law of conservation of mass was given by Antoine Lavoisier: matter can neither be created nor destroyed in a chemical reaction.",
+   "stem": "Which of the following scientists formulated the law of conservation of mass?"
+  }
+ ],
+ "source": "examoga.com/waec/chemistry?year=2022 (pages 1-6) — collected free with no account, verified and fixed 2026-12-10; cross-checked question by question against Myschool (myschool.ng/classroom/chemistry, Myschool Q1823–Q1877; cross-check copy papers/myschool-crosscheck/waec-che-2022-objective.json), qandahelp.com/waec-ssce-internal/chemistry/2022 and 9japastquestions.com/questions/waec/chemistry/2022-objective",
+ "subject": "Chemistry",
+ "subjectSlug": "chemistry",
+ "totalQuestions": 50,
+ "type": "objective",
+ "year": 2022
+}

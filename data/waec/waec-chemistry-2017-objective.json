@@ -1,0 +1,787 @@
+{
+ "collected": "2026-12-11",
+ "collectedBy": "examoga.com (no account, free)",
+ "collectedSoFar": 50,
+ "diet": "single-paper-per-year (one paper per year; May/June and GCE not split)",
+ "note": "Adopted into the WAEC bank 2026-12-11 after verification. Examoga shows FOUR options (A–D) while real WAEC papers have five; this paper is a 4-option version. Examoga carries the full 50 objective questions (Q1–Q50) plus 4 theory questions (Q51–Q54, excluded) — no objective question is missing. All sources agree on the set of 50 questions in the same order; there is no second-set/numbering conflict for 2017. Two answers were FIXED on the chemistry, each against the examoga/Myschool key: Q25 (a triatomic gas has 3 atoms per molecule, so 2.5 moles contain 3 × 1.5 × 10²⁴ = 4.5 × 10²⁴ atoms — option C fixed from '1.5 × 10²⁴', the molecule count; the key letter stays C; qandahelp page 45121 prints C as 4.5 × 10²⁴ with the correct working) and Q33 (a solubility curve is used to find the amount of crystals formed on cooling — key C → A; examoga/Myschool/DanTops mark C, but they share one lineage, and qandahelp page 45129 marks A with the textbook working). Other fixes: Q5 ('seperation' → 'separation'), Q27 (option C 'Co₂' → 'CO₂'), Q37 ('occurs' → 'occur'), Q39 (reaction arrow restored), Q40 ('formular' → 'formula'), Q46 ('dissacharide' → 'disaccharide'), Q49 (bracket mismatch fixed), Q7/Q22/Q34/Q41 (unit spacing). Dissents overruled and recorded per question: Q13 (qandahelp option order), Q21/Q23/Q36/Q43 (Skolra carries reworded/different option sets), Q27/Q44 (qandahelp option sets differ, keys agree), Q25 (DanTops copies the lineage key and counts molecules; DeeepSolve prints the same option set but marks D — its keys are never used). No question remains flagged: 50/50 usable. One diagram figure is saved: Q49 (the four alkanol structures; the figure proves B, propan-1-ol).",
+ "optionsObserved": 4,
+ "paper": "WAEC Chemistry 2017 Objective",
+ "purpose": "bank",
+ "qualityFlags": {
+  "diagramsNotDownloaded": [],
+  "diagramsSaved": [
+   "/images/waec/chemistry/2017/waec-2017-che-obj-49.png"
+  ],
+  "duplicates": [],
+  "excludedNonObjective": "Examoga Q51–Q54 (theory) excluded; Myschool Q1279–Q1283 (theory) and Q1678–Q1680 (practical) excluded. DanTops lists 58 questions for this paper (50 objective + 5 theory + 3 practical, matching Myschool's 58).",
+  "fixed": [
+   "waec-che-2017-005",
+   "waec-che-2017-007",
+   "waec-che-2017-022",
+   "waec-che-2017-025",
+   "waec-che-2017-027",
+   "waec-che-2017-033",
+   "waec-che-2017-034",
+   "waec-che-2017-037",
+   "waec-che-2017-039",
+   "waec-che-2017-040",
+   "waec-che-2017-041",
+   "waec-che-2017-046",
+   "waec-che-2017-049"
+  ],
+  "flagged": [],
+  "notes": [
+   "waec-che-2017-005",
+   "waec-che-2017-007",
+   "waec-che-2017-013",
+   "waec-che-2017-021",
+   "waec-che-2017-022",
+   "waec-che-2017-023",
+   "waec-che-2017-025",
+   "waec-che-2017-027",
+   "waec-che-2017-033",
+   "waec-che-2017-034",
+   "waec-che-2017-036",
+   "waec-che-2017-037",
+   "waec-che-2017-039",
+   "waec-che-2017-040",
+   "waec-che-2017-041",
+   "waec-che-2017-043",
+   "waec-che-2017-044",
+   "waec-che-2017-046",
+   "waec-che-2017-047",
+   "waec-che-2017-049"
+  ],
+  "solutionsRewritten": [
+   "waec-che-2017-001",
+   "waec-che-2017-002",
+   "waec-che-2017-003",
+   "waec-che-2017-004",
+   "waec-che-2017-005",
+   "waec-che-2017-006",
+   "waec-che-2017-007",
+   "waec-che-2017-008",
+   "waec-che-2017-009",
+   "waec-che-2017-010",
+   "waec-che-2017-011",
+   "waec-che-2017-012",
+   "waec-che-2017-013",
+   "waec-che-2017-014",
+   "waec-che-2017-015",
+   "waec-che-2017-016",
+   "waec-che-2017-017",
+   "waec-che-2017-018",
+   "waec-che-2017-019",
+   "waec-che-2017-020",
+   "waec-che-2017-021",
+   "waec-che-2017-022",
+   "waec-che-2017-023",
+   "waec-che-2017-024",
+   "waec-che-2017-025",
+   "waec-che-2017-026",
+   "waec-che-2017-027",
+   "waec-che-2017-028",
+   "waec-che-2017-029",
+   "waec-che-2017-030",
+   "waec-che-2017-031",
+   "waec-che-2017-032",
+   "waec-che-2017-033",
+   "waec-che-2017-034",
+   "waec-che-2017-035",
+   "waec-che-2017-036",
+   "waec-che-2017-037",
+   "waec-che-2017-038",
+   "waec-che-2017-039",
+   "waec-che-2017-040",
+   "waec-che-2017-041",
+   "waec-che-2017-042",
+   "waec-che-2017-043",
+   "waec-che-2017-044",
+   "waec-che-2017-045",
+   "waec-che-2017-046",
+   "waec-che-2017-047",
+   "waec-che-2017-048",
+   "waec-che-2017-049",
+   "waec-che-2017-050"
+  ]
+ },
+ "source": "examoga.com/waec/chemistry?year=2017 (2017 block, pages 1-6) — collected free with no account, verified and fixed 2026-12-11; cross-checked question by question against Myschool (myschool.ng/classroom/chemistry, Myschool Q1225–Q1283, Q1678–Q1680), qandahelp.com/waec-ssce-internal/chemistry/2017 (listing plus per-question pages 45121, 45123, 45129, 45132, 45143, 56058), DanTops Academy (dantopsacademy.com.ng/questions/waec/chemistry/2017/25, /33, /44) and sscequiz.com (WASSCE Chemistry May/June 2017). DeeepSolve consulted for stems/option sets only, never keys. 9japastquestions has no 2017 Chemistry paper (2017-objective URL returns 404; no result in search) and was not used.",
+ "subject": "Chemistry",
+ "subjectSlug": "chemistry",
+ "questions": [
+  {
+   "correct": "A",
+   "id": "waec-che-2017-001",
+   "number": 1,
+   "options": {
+    "A": "Electron",
+    "B": "Neutron",
+    "C": "Nucleus",
+    "D": "Proton"
+   },
+   "solution": "The chemical properties of an element are determined by its electrons, especially the valence electrons and their configuration.",
+   "stem": "Which of the following species determines the chemical properties of an atom?"
+  },
+  {
+   "correct": "C",
+   "id": "waec-che-2017-002",
+   "number": 2,
+   "options": {
+    "A": "graduated beaker",
+    "B": "pipette",
+    "C": "test tube",
+    "D": "burette"
+   },
+   "solution": "A graduated beaker, a pipette and a burette are all calibrated to measure volumes; a test tube is a container, not a measuring instrument.",
+   "stem": "The following glasswares are used to measure the volume of liquids EXCEPT"
+  },
+  {
+   "correct": "D",
+   "id": "waec-che-2017-003",
+   "number": 3,
+   "options": {
+    "A": "quantity of electrons in the valence shell",
+    "B": "filling the orbitals with lower energy first",
+    "C": "the filling of degenerated orbitals",
+    "D": "quantum numbers of electrons"
+   },
+   "solution": "The Pauli exclusion principle states that no two electrons in an atom can have the same set of four quantum numbers.",
+   "stem": "Pauli exclusion principle is related to"
+  },
+  {
+   "correct": "B",
+   "id": "waec-che-2017-004",
+   "number": 4,
+   "options": {
+    "A": "Zn²⁺",
+    "B": "Sc³⁺",
+    "C": "Cu",
+    "D": "Mn"
+   },
+   "solution": "Sc is [Ar] 3d¹ 4s², so Sc³⁺ is [Ar] with an empty 3d orbital. Zn²⁺ is 3d¹⁰, Cu is 3d¹⁰ 4s¹ and Mn is 3d⁵ 4s².",
+   "stem": "The species with no electron in the 3d-orbital is"
+  },
+  {
+   "correct": "C",
+   "id": "waec-che-2017-005",
+   "number": 5,
+   "options": {
+    "A": "nitrogen is less dense than oxygen",
+    "B": "oxygen is more reactive than nitrogen",
+    "C": "of the difference in their boiling points",
+    "D": "they belong to the same period"
+   },
+   "solution": "Fractional distillation separates the components of liquid air because nitrogen (b.p. -196 °C) and oxygen (b.p. -183 °C) boil at different temperatures.",
+   "stem": "The separation of Nitrogen from oxygen using fractional distillation of air is possible because",
+   "note": "Spelling fixed: 'seperation' (examoga/Myschool) -> 'separation' (qandahelp spells it so)."
+  },
+  {
+   "correct": "B",
+   "id": "waec-che-2017-006",
+   "number": 6,
+   "options": {
+    "A": "boiling point",
+    "B": "melting point",
+    "C": "conductivity",
+    "D": "solubility"
+   },
+   "solution": "A pure solid has a sharp melting point; impurities lower it and broaden the melting range. Boiling point is the purity test for liquids.",
+   "stem": "The purity of a solid sample can best be determined by its"
+  },
+  {
+   "correct": "D",
+   "id": "waec-che-2017-007",
+   "number": 7,
+   "options": {
+    "A": "66.0 g",
+    "B": "76.0 g",
+    "C": "80.0 g",
+    "D": "96.0 g"
+   },
+   "solution": "Molar mass = 2(14.0) + 8(1.0) + 12.0 + 3(16.0) = 28.0 + 8.0 + 12.0 + 48.0 = 96.0 g.",
+   "stem": "The mass of one mole of (NH₄)₂CO₃ is [O = 16.0, N = 14.0, C = 12.0, H = 1.0]",
+   "note": "Unit spacing normalised ('66.0g' -> '66.0 g', etc.)."
+  },
+  {
+   "correct": "B",
+   "id": "waec-che-2017-008",
+   "number": 8,
+   "options": {
+    "A": "the circular path through which electrons revolve round the nucleus",
+    "B": "a region around the nucleus where electrons are most likely to be found",
+    "C": "the path around the nucleus through which electrons move",
+    "D": "the path around the nucleus through which protons move"
+   },
+   "solution": "An orbital is a region around the nucleus where there is a high probability of finding an electron; electrons do not travel in fixed circular paths.",
+   "stem": "Atomic orbital is"
+  },
+  {
+   "correct": "C",
+   "id": "waec-che-2017-009",
+   "number": 9,
+   "options": {
+    "A": "electronegativity",
+    "B": "electron affinity",
+    "C": "ionic radius",
+    "D": "ionization energy"
+   },
+   "solution": "Down a group, extra electron shells are added, so atomic and ionic radii increase; electronegativity, electron affinity and ionization energy all decrease.",
+   "stem": "The property of elements which increases down a group of the periodic table is"
+  },
+  {
+   "correct": "A",
+   "id": "waec-che-2017-010",
+   "number": 10,
+   "options": {
+    "A": "nuclear charge increases while the outermost electrons are drawn closer to the nucleus",
+    "B": "nuclear charge decreases while the outermost electrons are drawn closer to the nucleus",
+    "C": "valence electrons increase across the period while the valence shell remains constant",
+    "D": "nuclear charge decreases while the distance of the valence shell from the nucleus is increasing"
+   },
+   "solution": "Across a period the nuclear charge increases while electrons fill the same shell, so the outer electrons are pulled closer to the nucleus.",
+   "stem": "The reason for the decrease in the atomic size of elements across a period is that"
+  },
+  {
+   "correct": "D",
+   "id": "waec-che-2017-011",
+   "number": 11,
+   "options": {
+    "A": "+2",
+    "B": "+3",
+    "C": "+4",
+    "D": "+5"
+   },
+   "solution": "Pb is +2 and each O is -2: +2 + 2N + 6(-2) = 0, so 2N = +10 and N = +5.",
+   "stem": "The oxidation number of nitrogen in Pb(NO₃)₂ is"
+  },
+  {
+   "correct": "B",
+   "id": "waec-che-2017-012",
+   "number": 12,
+   "options": {
+    "A": "Na, Al, P, Cl",
+    "B": "Cl, P, Al, Na",
+    "C": "Na, P, Cl, Al",
+    "D": "Al, Na, P, Cl"
+   },
+   "solution": "First ionization energy generally increases across a period: Cl (1251 kJ mol⁻¹) > P (1012) > Al (578) > Na (496).",
+   "stem": "Which of the following arrangements indicates the correct decreasing order of ionization energy of period 3 elements?"
+  },
+  {
+   "correct": "A",
+   "id": "waec-che-2017-013",
+   "number": 13,
+   "options": {
+    "A": "₁₃Al",
+    "B": "₁₉K",
+    "C": "₁₂Mg",
+    "D": "₁₁Na"
+   },
+   "solution": "Metallic bond strength increases with the charge on the cation: Al³⁺ gives a stronger bond than Mg²⁺, Na⁺ or K⁺.",
+   "stem": "Which of the following metals has the strongest metallic bond?",
+   "note": "qandahelp lists the same four metals in a different order (K first); the examoga/Myschool order is adopted."
+  },
+  {
+   "correct": "A",
+   "id": "waec-che-2017-014",
+   "number": 14,
+   "options": {
+    "A": "Copper",
+    "B": "Graphite",
+    "C": "Neon",
+    "D": "Iodine crystals"
+   },
+   "solution": "Copper is a metal held together by metallic bonding. Graphite has van der Waals forces between its layers, and neon atoms and iodine molecules are held by London (van der Waals) forces.",
+   "stem": "Which of the following substances does not have van der Waals' forces?"
+  },
+  {
+   "correct": "D",
+   "id": "waec-che-2017-015",
+   "number": 15,
+   "options": {
+    "A": "+1",
+    "B": "+3",
+    "C": "+4",
+    "D": "+5"
+   },
+   "solution": "X + 4(-2) = -3, so X = -3 + 8 = +5.",
+   "stem": "The oxidation number of X in XO₄³⁻ is"
+  },
+  {
+   "correct": "C",
+   "id": "waec-che-2017-016",
+   "number": 16,
+   "options": {
+    "A": "distance of the outermost electron(s) from the nucleus",
+    "B": "size of the positive nuclear charge",
+    "C": "ability to attract shared electron(s)",
+    "D": "screening effect of the inner electron(s)"
+   },
+   "solution": "Nuclear charge, distance of the outer electron and shielding all affect ionization energy; the ability to attract shared electrons is electronegativity, not an ionization-energy factor.",
+   "stem": "The ionization energy is affected by the following factors except"
+  },
+  {
+   "correct": "D",
+   "id": "waec-che-2017-017",
+   "number": 17,
+   "options": {
+    "A": "Covalent compounds would readily ionize in solution",
+    "B": "Covalent compounds consist of ions",
+    "C": "Hydrogen bond is formed between a metal and a non-metal",
+    "D": "Ionic compounds in solution would conduct electricity"
+   },
+   "solution": "Ionic compounds conduct when molten or in solution because their ions are free to move. Covalent compounds consist of molecules, not ions, and hydrogen bonds form between hydrogen and a highly electronegative non-metal.",
+   "stem": "Which of the following statements is correct?"
+  },
+  {
+   "correct": "B",
+   "id": "waec-che-2017-018",
+   "number": 18,
+   "options": {
+    "A": "180.0°",
+    "B": "109.5°",
+    "C": "105.5°",
+    "D": "90.0°"
+   },
+   "solution": "A tetrahedral molecule has bond angles of 109.5°.",
+   "stem": "The bond angle in tetrahedral molecules such as tetrachloromethane is"
+  },
+  {
+   "correct": "B",
+   "id": "waec-che-2017-019",
+   "number": 19,
+   "options": {
+    "A": "high molecular mass",
+    "B": "low molecular mass",
+    "C": "high degree of purity",
+    "D": "readily available"
+   },
+   "solution": "A good primary standard has a high (not low) molar mass, so that weighing errors are small, together with high purity and ready availability.",
+   "stem": "The properties of a good primary standard include the following except"
+  },
+  {
+   "correct": "B",
+   "id": "waec-che-2017-020",
+   "number": 20,
+   "options": {
+    "A": "high melting point",
+    "B": "hardness",
+    "C": "octahedral shape",
+    "D": "durability"
+   },
+   "solution": "Diamond is the hardest naturally occurring substance, so it can cut and grind other materials.",
+   "stem": "The use of diamond in abrasives is due to its"
+  },
+  {
+   "correct": "D",
+   "id": "waec-che-2017-021",
+   "number": 21,
+   "options": {
+    "A": "Activation energy is high",
+    "B": "A catalyst is required",
+    "C": "It occurs reversibly",
+    "D": "Heat energy is absorbed"
+   },
+   "solution": "An endothermic reaction absorbs heat energy from the surroundings, so its enthalpy change is positive.",
+   "stem": "Which of the following statements about endothermic reaction is correct?",
+   "note": "Skolra carries a different option set for this stem (its A is 'The enthalpy change is positive', key A); the printed-paper set above is from examoga/Myschool/qandahelp/DanTops."
+  },
+  {
+   "correct": "B",
+   "id": "waec-che-2017-022",
+   "number": 22,
+   "options": {
+    "A": "1000.00",
+    "B": "100.00",
+    "C": "10.00",
+    "D": "0.01"
+   },
+   "solution": "Dilution factor = initial concentration / final concentration = 0.1 / 0.001 = 100.",
+   "stem": "A 0.1 mol dm⁻³ solution of sodium hydroxide was diluted with distilled water to 0.001 mol dm⁻³. What is the dilution factor?",
+   "note": "Unit spacing normalised ('0.1moldm⁻³' -> '0.1 mol dm⁻³')."
+  },
+  {
+   "correct": "C",
+   "id": "waec-che-2017-023",
+   "number": 23,
+   "options": {
+    "A": "have octahedral shape",
+    "B": "have same density",
+    "C": "form carbon(IV) oxide on combustion",
+    "D": "conduct electricity"
+   },
+   "solution": "Both are pure carbon, so both burn in oxygen to give carbon(IV) oxide. Only graphite conducts electricity, and their densities differ.",
+   "stem": "Graphite and Diamond are similar in that they",
+   "note": "Skolra marks D on a different/reworded set; on the printed-paper set above, only C is true of both."
+  },
+  {
+   "correct": "B",
+   "id": "waec-che-2017-024",
+   "number": 24,
+   "options": {
+    "A": "the solvent",
+    "B": "dissolved solute particles",
+    "C": "the saturated solution",
+    "D": "insoluble solute particles"
+   },
+   "solution": "In a saturated solution the rate at which solid dissolves equals the rate at which dissolved solute crystallises out, so undissolved and dissolved solute are in dynamic equilibrium.",
+   "stem": "In a saturated solution at a given temperature, the undissolved solutes are in equilibrium with"
+  },
+  {
+   "correct": "C",
+   "id": "waec-che-2017-025",
+   "number": 25,
+   "options": {
+    "A": "2.5 × 10²³",
+    "B": "1.5 × 10²³",
+    "C": "4.5 × 10²⁴",
+    "D": "2.5 × 10²⁴"
+   },
+   "solution": "2.5 moles of molecules contain 2.5 × 6.02 × 10²³ = 1.5 × 10²⁴ molecules. A triatomic gas has 3 atoms per molecule, so the number of atoms is 3 × 1.5 × 10²⁴ = 4.5 × 10²⁴.",
+   "stem": "The number of atoms present in 2.5 moles of a triatomic gas is equivalent to [1 mole = 6.02 × 10²³]",
+   "note": "Option C FIXED from '1.5 × 10²⁴' to '4.5 × 10²⁴': examoga/Myschool/DanTops print 1.5 × 10²⁴ (the number of MOLECULES) and mark C, their working ignoring the factor of 3 for a triatomic gas. qandahelp page 45121 prints C as 4.5 × 10²⁴ with the correct working and marks C. The key letter is C either way; only the option value is corrected. DeeepSolve prints the same 1.5 × 10²⁴ set but marks D (wrong on its own set) — its keys are never used."
+  },
+  {
+   "correct": "C",
+   "id": "waec-che-2017-026",
+   "number": 26,
+   "options": {
+    "A": "absorbed and the reaction is endothermic",
+    "B": "evolved and the reaction is endothermic",
+    "C": "evolved and the reaction is exothermic",
+    "D": "absorbed and the reaction is exothermic"
+   },
+   "solution": "Magnesium burns in oxygen with a bright light and gives out heat, so the reaction is exothermic.",
+   "stem": "When Magnesium reacts with oxygen, heat is"
+  },
+  {
+   "correct": "D",
+   "id": "waec-che-2017-027",
+   "number": 27,
+   "options": {
+    "A": "SO₃",
+    "B": "NO₂",
+    "C": "CO₂",
+    "D": "CO"
+   },
+   "solution": "SO₃, NO₂ and CO₂ all dissolve in water to form acids; carbon(II) oxide is a neutral oxide and does not form an acid with water.",
+   "stem": "Which of the following gases is not acidic?",
+   "note": "Option C fixed from 'Co₂' (examoga/Myschool; Co is cobalt) to 'CO₂'. qandahelp carries a different option set (A NO₂, B SO₂, C CO₂, D CO, page 45123) and also marks D."
+  },
+  {
+   "correct": "B",
+   "id": "waec-che-2017-028",
+   "number": 28,
+   "options": {
+    "A": "CH",
+    "B": "CH₂",
+    "C": "CH₃",
+    "D": "CH₄"
+   },
+   "solution": "C = 100 - 14.3 = 85.7%; moles C = 85.7/12 = 7.14, moles H = 14.3/1 = 14.3; ratio C:H = 1:2, so the empirical formula is CH₂.",
+   "stem": "A hydrocarbon contained 14.3% hydrogen. The empirical formula for the hydrocarbon is [H = 1.0, C = 12.0]"
+  },
+  {
+   "correct": "A",
+   "id": "waec-che-2017-029",
+   "number": 29,
+   "options": {
+    "A": "Evolution of ammonia when heated with ammonium salts",
+    "B": "Evolution of carbon dioxide gas when added to a trioxocarbonate (IV) salt",
+    "C": "Formation of salt and water with alkalis",
+    "D": "Formation of salt and hydrogen gas with reactive metals"
+   },
+   "solution": "Ammonia is released when an ammonium salt is heated with an alkali, not with an acid. The other three are all characteristic reactions of acids.",
+   "stem": "Which of the following statements is NOT a chemical property of an acid?"
+  },
+  {
+   "correct": "D",
+   "id": "waec-che-2017-030",
+   "number": 30,
+   "options": {
+    "A": "alkalis",
+    "B": "acids",
+    "C": "bases",
+    "D": "salts"
+   },
+   "solution": "Halogens are salt-formers: they react with metals to give salts, e.g. 2Na + Cl₂ → 2NaCl.",
+   "stem": "Halogens generally react with metals to form"
+  },
+  {
+   "correct": "B",
+   "id": "waec-che-2017-031",
+   "number": 31,
+   "options": {
+    "A": "it is a covalent compound",
+    "B": "strong cohesive forces make its ions immobile",
+    "C": "strong cohesive force makes its molecule immobile",
+    "D": "each of potassium and chlorine structures contain noble gas structure"
+   },
+   "solution": "Solid KCl is ionic; its ions are held in fixed positions in the lattice by strong electrostatic forces and cannot move to carry charge.",
+   "stem": "Potassium Chloride solid does not conduct electricity because"
+  },
+  {
+   "correct": "A",
+   "id": "waec-che-2017-032",
+   "number": 32,
+   "options": {
+    "A": "CuSO₄",
+    "B": "FeSO₄",
+    "C": "Na₂SO₄",
+    "D": "PbSO₄"
+   },
+   "solution": "White anhydrous copper(II) tetraoxosulphate(VI) turns blue on hydration to CuSO₄·5H₂O; this is the standard test for water.",
+   "stem": "When water was added to a white anhydrous substance X, the colour changed to blue. X is"
+  },
+  {
+   "correct": "A",
+   "id": "waec-che-2017-033",
+   "number": 33,
+   "options": {
+    "A": "amount of crystals formed",
+    "B": "amount of solvent that can be recovered",
+    "C": "amount of solid drugs in a given solution",
+    "D": "temperature of the solution"
+   },
+   "solution": "A solubility curve gives the solubility at any temperature, so the mass of crystals formed when a hot saturated solution is cooled is (solubility at the higher temperature - solubility at the lower temperature). That is the standard textbook use of a solubility curve.",
+   "stem": "Solubility curve can be used in the determination of the",
+   "note": "Key FIXED C -> A. examoga, Myschool and DanTops mark C ('amount of solid drugs in a given solution'), but those three share one lineage and DanTops' own explanation concedes that crystallization yields are found from the curve. qandahelp page 45129 marks A with the textbook working above, and DeeepSolve's option set also carries A as its answer. 'Amount of solid drugs' is not a recognised use of a solubility curve in WAEC textbooks."
+  },
+  {
+   "correct": "B",
+   "id": "waec-che-2017-034",
+   "number": 34,
+   "options": {
+    "A": "0.2 g dm⁻³",
+    "B": "1.0 g dm⁻³",
+    "C": "2.0 g dm⁻³",
+    "D": "5.0 g dm⁻³"
+   },
+   "solution": "200 cm³ = 0.2 dm³; solubility = 0.2 g / 0.2 dm³ = 1.0 g dm⁻³.",
+   "stem": "If 0.2 g of a salt is required to saturate 200 cm³ of water at room temperature, what is the solubility of the salt?",
+   "note": "Unit spacing normalised ('0.2g' -> '0.2 g', '200cm³' -> '200 cm³', 'gdm⁻³' -> 'g dm⁻³')."
+  },
+  {
+   "correct": "A",
+   "id": "waec-che-2017-035",
+   "number": 35,
+   "options": {
+    "A": "activation energy",
+    "B": "free energy",
+    "C": "equilibrium position",
+    "D": "enthalpy change"
+   },
+   "solution": "A catalyst lowers the activation energy by providing an alternative reaction path; it does not change the enthalpy change, free energy change or equilibrium position.",
+   "stem": "The property of a chemical reaction that is affected by the presence of a catalyst is"
+  },
+  {
+   "correct": "C",
+   "id": "waec-che-2017-036",
+   "number": 36,
+   "options": {
+    "A": "neutralization",
+    "B": "reaction of an acid with trioxocarbonate(IV) salt",
+    "C": "double decomposition",
+    "D": "reaction of an acid with electropositive metals"
+   },
+   "solution": "Neutralization, acid + trioxocarbonate(IV) and acid + metal all give soluble salts. Double decomposition (precipitation) is the method for preparing insoluble salts.",
+   "stem": "Soluble salts can be prepared by the following methods except",
+   "note": "qandahelp page 45132 marks C with the same working. Skolra carries a different option set (neutralization / direct combination / displacement / precipitation, key D) — a reworded variant, not the printed paper."
+  },
+  {
+   "correct": "B",
+   "id": "waec-che-2017-037",
+   "number": 37,
+   "options": {
+    "A": "less than the activation energy",
+    "B": "greater than the activation energy",
+    "C": "greater than the energy of the product",
+    "D": "less than the energy of effective collision"
+   },
+   "solution": "For a collision to be effective, the colliding particles must have energy at least equal to the activation energy.",
+   "stem": "Chemical reactions occur when the colliding reactants have energy that is",
+   "note": "Grammar fixed: 'Chemical reactions occurs' (examoga/Myschool) -> 'Chemical reactions occur'."
+  },
+  {
+   "correct": "C",
+   "id": "waec-che-2017-038",
+   "number": 38,
+   "options": {
+    "A": "electrons are consumed",
+    "B": "ions are reduced",
+    "C": "oxidation is involved",
+    "D": "the electrode dissolves"
+   },
+   "solution": "Oxidation always takes place at the anode, in both electrolytic and electrochemical cells.",
+   "stem": "The common feature of reactions at the anode is that"
+  },
+  {
+   "correct": "C",
+   "id": "waec-che-2017-039",
+   "number": 39,
+   "options": {
+    "A": "+2 to 0",
+    "B": "+2 to -2",
+    "C": "+2 to +4",
+    "D": "+4 to +2"
+   },
+   "solution": "In NO, N is +2 (N - 2 = 0); in NO₂, N is +4 (N - 4 = 0). So the oxidation number changes from +2 to +4.",
+   "stem": "Consider the following reaction equation: 2NO(g) + O₂(g) → 2NO₂(g). What is the change in the oxidation number of nitrogen?",
+   "note": "Reaction arrow restored: examoga/Myschool print 'to' ('2NO(g) + O₂(g) to 2NO₂(g)'); adopted '→'."
+  },
+  {
+   "correct": "D",
+   "id": "waec-che-2017-040",
+   "number": 40,
+   "options": {
+    "A": "The chemical property change gradually throughout the series",
+    "B": "physical properties of members are similar",
+    "C": "They have the same molecular formula",
+    "D": "Successive members undergo changes in molecular formula by CH₂"
+   },
+   "solution": "Members of a homologous series have the same general formula and similar chemical properties, and successive members differ by a CH₂ group.",
+   "stem": "Which of the following factors characterize members of the same homologous series?",
+   "note": "Spelling fixed: 'molecular formular' (examoga/Myschool) -> 'molecular formula'."
+  },
+  {
+   "correct": "B",
+   "id": "waec-che-2017-041",
+   "number": 41,
+   "options": {
+    "A": "6.40 g",
+    "B": "0.67 g",
+    "C": "0.64 g",
+    "D": "0.45 g"
+   },
+   "solution": "Charge passed Q = It = 0.45 × (75 × 60) = 2025 C. Cu²⁺ + 2e⁻ → Cu, so 2 × 96500 C deposits 64 g; mass = 2025 × 64 / 193000 = 0.67 g.",
+   "stem": "Calculate the mass of copper deposited if a current of 0.45 A flows through CuSO₄ solution for 1 hour 15 mins. [Cu = 64.0, S = 32.0, O = 16.0, 1 F = 96500 C]",
+   "note": "Unit spacing normalised ('0.45A' -> '0.45 A', '1hour 15mins' -> '1 hour 15 mins', '96500C' -> '96500 C')."
+  },
+  {
+   "correct": "D",
+   "id": "waec-che-2017-042",
+   "number": 42,
+   "options": {
+    "A": "number of carbon atoms present in the compound",
+    "B": "molecular mass of the compound",
+    "C": "molecular formula of the compound",
+    "D": "number of alkyl groups bonded to the carbon having the hydroxyl group"
+   },
+   "solution": "Alkanols are classified as primary, secondary or tertiary according to the number of alkyl groups attached to the carbon bearing the -OH group.",
+   "stem": "Classification of alkanols is based on the"
+  },
+  {
+   "correct": "A",
+   "id": "waec-che-2017-043",
+   "number": 43,
+   "options": {
+    "A": "propyl pentanoate",
+    "B": "pentyl propanoate",
+    "C": "butyl propanoate",
+    "D": "propyl butanoate"
+   },
+   "solution": "The alkoxy part is C₃H₇- (propyl) and the acyl part C₄H₉CO- comes from pentanoic acid, so the ester is propyl pentanoate.",
+   "stem": "The name of the compound C₄H₉COOC₃H₇ is",
+   "note": "Skolra marks C on its (reworded) listing; on the printed-paper set above the name is propyl pentanoate (A) — the acyl chain has 5 carbons including the carbonyl carbon."
+  },
+  {
+   "correct": "C",
+   "id": "waec-che-2017-044",
+   "number": 44,
+   "options": {
+    "A": "Nitrogen(II) oxide and Carbon(IV) oxide",
+    "B": "Carbon(IV) oxide and Nitrogen",
+    "C": "Carbon(II) oxide and Sulphur(IV) oxide",
+    "D": "Carbon(II) oxide and oxygen"
+   },
+   "solution": "Incomplete combustion of petrol gives toxic carbon(II) oxide, and sulphur impurities in the fuel burn to sulphur(IV) oxide. Nitrogen and oxygen are normal components of air, not pollutants.",
+   "stem": "Which of the following pairs of gases are pollutants from car exhaust?",
+   "note": "qandahelp carries a different option A ('Nitrogen(II) oxide and Carbon(II) oxide') but also marks C. DanTops page /44 marks C with the same working."
+  },
+  {
+   "correct": "A",
+   "id": "waec-che-2017-045",
+   "number": 45,
+   "options": {
+    "A": "paraffin oil",
+    "B": "animals",
+    "C": "groundnuts",
+    "D": "palm kernel"
+   },
+   "solution": "Fats and oils come from animal and vegetable sources (animals, groundnuts, palm kernel); paraffin oil is a petroleum distillate, not a source of fats and oils.",
+   "stem": "Fats and oils can be obtained from any of the following sources except"
+  },
+  {
+   "correct": "B",
+   "id": "waec-che-2017-046",
+   "number": 46,
+   "options": {
+    "A": "sucrose",
+    "B": "maltose",
+    "C": "galactose",
+    "D": "mannose"
+   },
+   "solution": "Maltose is the disaccharide formed by the condensation of two glucose units (glucose + glucose - H₂O). Sucrose is glucose + fructose; galactose and mannose are monosaccharides.",
+   "stem": "The condensation of two units of glucose will produce a disaccharide with the formula C₁₂H₂₂O₁₁ which is",
+   "note": "Spelling fixed: 'dissacharide' (examoga/Myschool) -> 'disaccharide'."
+  },
+  {
+   "correct": "D",
+   "id": "waec-che-2017-047",
+   "number": 47,
+   "options": {
+    "A": "1- chloropropanol",
+    "B": "2-chloropropanol",
+    "C": "1-chloroethanol",
+    "D": "2-chloroethanol"
+   },
+   "solution": "The chain has 2 carbons, so it is an ethanol. The -OH group has priority, so its carbon is C-1 and chlorine is on C-2: 2-chloroethanol.",
+   "stem": "The IUPAC name for the compound ClCH₂CH₂OH is",
+   "note": "Key D confirmed by qandahelp page 45143 with the same working; the compound has 2 carbons, so 'propanol' options are impossible."
+  },
+  {
+   "correct": "A",
+   "id": "waec-che-2017-048",
+   "number": 48,
+   "options": {
+    "A": "excessive ultraviolet light from the sun to reach the earth surface",
+    "B": "excessive release of infrared light from the sun to the earth surface",
+    "C": "corrosive effect of the chemicals on humans and animals",
+    "D": "acidic effect of chemicals on humans"
+   },
+   "solution": "CFCs release chlorine radicals that destroy stratospheric ozone, so more harmful ultraviolet light reaches the earth's surface.",
+   "stem": "The real harmful effect of the release of chlorofluorocarbons into the atmosphere is that it eventually causes"
+  },
+  {
+   "correct": "B",
+   "id": "waec-che-2017-049",
+   "number": 49,
+   "options": {
+    "A": "A",
+    "B": "B",
+    "C": "C",
+    "D": "D"
+   },
+   "solution": "For an alkanol CₙH₂ₙ₊₂O: 12n + (2n + 2) + 16 = 60, so 14n = 42 and n = 3 (C₃H₈O). The figure shows: (A) butan-1-ol (4 carbons, mass 74); (B) propan-1-ol, HO-CH₂-CH₂-CH₃ (3 carbons, -OH on a carbon joined to one other carbon — primary); (C) ethanol (mass 46); (D) propan-2-ol (secondary). Only B is a primary alkanol of mass 60.",
+   "stem": "A primary alkanol has a molecular mass of 60. What is the structural formula of the compound? [C = 12.0, H = 1.0, O = 16.0]",
+   "image": "/images/waec/chemistry/2017/waec-2017-che-obj-49.png",
+   "note": "Figure read directly (qandahelp copy, 714×1079; Myschool's 400×44 strip shows the same four structures). Bracket mismatch fixed: '[C= 12.0, H= 1.0, O= 16.0)' -> '[C = 12.0, H = 1.0, O = 16.0]'. Options are the figure labels A–D, as printed."
+  },
+  {
+   "correct": "D",
+   "id": "waec-che-2017-050",
+   "number": 50,
+   "options": {
+    "A": "is formed naturally",
+    "B": "is cheap",
+    "C": "can be recycled after use",
+    "D": "cannot be regenerated once used up"
+   },
+   "solution": "Petroleum takes millions of years to form, so once used up it cannot be regenerated on a human timescale — it is non-renewable.",
+   "stem": "Petroleum is a non-renewable source of energy because it"
+  }
+ ],
+ "totalQuestions": 50,
+ "type": "objective",
+ "year": 2017
+}

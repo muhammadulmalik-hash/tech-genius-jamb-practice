@@ -1,0 +1,731 @@
+{
+ "paper": "WAEC Computer Studies 2023 Objective",
+ "subject": "Computer Studies",
+ "subjectSlug": "computer-studies",
+ "year": 2023,
+ "type": "objective",
+ "diet": "single-paper-per-year (one paper per year; May/June and GCE not split)",
+ "source": "poscholars.com/2023-wassce(waec)-pdf-past-questions-and-answers-for-computer-studies/ (questions 1-50) — collected free with no account, verified and fixed 2026-12-11",
+ "collected": "2026-12-11",
+ "collectedBy": "poscholars.com (no account, free)",
+ "totalQuestions": 50,
+ "collectedSoFar": 50,
+ "optionsObserved": 4,
+ "purpose": "bank",
+ "note": "Full 50/50 questions collected — no shortfall. Primary source poscholars.com (questions 1-50, free, no account), cross-checked stem-by-stem against a scan of the actual WASSCE (SC) 2023 Computer Studies 1 booklet (fliphtml5, stcharlesedu scan: Q1-Q26, including the cover, instructions and Paper 2) and against the Myschool cross-check copy (46 questions). SOURCE CONFLICT — READ FIRST: poscholars' 50 and the Myschool lineage (Myschool/ExamPadi/Ulearngo, one shared lineage, 46) agree on only 35 stems. The adopted paper is poscholars' 50 because its Q1-Q26 reproduce the real May/June booklet stem-for-stem AND option-order-for-option-order (Myschool's order is shuffled and it lacks two booklet questions, Q9 and Q24), and poscholars is the only complete ordered 50-question source for 2023 — qandahelp and 9japastquestions carry NO 2023 Computer Studies paper (verified 2026-12-11: qandahelp lists 2014-2021, 2024, 2025; 9japastquestions lists 2021, 2024, 2025). The 11 Myschool-only questions (bus topology advantage; broadcast transmission; 127.0.0.1; hexadecimal radix; BIOS configuration program; Master Boot Record; Ctrl + W; data-transfer speed factors; =today() - 1; relational database model; stored instructions consist of bits) were NOT merged: Myschool's year-label grouping cannot separate May/June from GCE, and Myschool is documented to mix sittings (its 2022 file is OVER 1 at 51), so those 11 are treated as the probable GCE set and are listed in the adoption report, not in this file. The 15 poscholars-only questions adopted are Q9 (1 kilobyte), Q24 (compiler interface, Figure 1), Q28 (email @), Q29 (newsgroup thread), Q30 (DNIC), Q31 (LAN), Q32 (modem), Q37 (spreadsheet Esc), Q38 (destructive software), Q39 (browser tabs — FLAGGED), Q40 (performance), Q41 (file backup operations), Q42 (classifying computers), Q43 (Ctrl + Z), Q45 (binary 28). All 50 questions have 4 options (A-D); the real 2023 booklet itself says 'Each question is followed by four options lettered A to D', so 4 options is the paper as printed, not a reduced version. Fixes: Q3 (options replaced from the booklet scan; poscholars' options are mangled and its key is wrong), Q4 (key A -> D, average score is the information), Q7 (key D -> C, Difference Engine), Q10 (key B -> A, optical character reader), Q15 (key C -> A, application software), Q16 (option D Ctrl + V -> Ctrl + F from the booklet), Q17 (options replaced from the booklet; poscholars' options are garbage), Q21 (option B typo 'onsistent' -> 'consistent'), Q24 (key A -> C, object code: the figure shows Y as the compiler's output; corroborated by Myschool 2022's same-stem question, key object code), Q25 (key B -> C, interpreter; stem 'other codes' -> 'object codes'; option B 'Complier' -> 'Compiler'), Q26 (stem 'flash drive' -> 'server', as in the booklet and Myschool), Q27 (key D -> C, protocol), Q28 (key B -> C, @), Q31 (stem opening restored from poscholars' '...'), Q32 (option C 'Modern' -> 'Modem'), Q33 (options A/B content from Myschool: 'macros' / 'mail merge'), Q44 (option C 'EDITOR' -> 'EBCDIC' from Myschool). Two questions remain flagged and are excluded from the served set: Q20 (both Float and Short are absent from QBASIC's type list, so two correct options; poscholars marks B, Myschool marks 'short'), Q39 (stem garbled and no option names a tab-duplicating feature; poscholars' key Refresh is not defensible). Usable: 50 collected; 2 flagged, so 48 served. Figures: 1 downloaded (Q24 compiler interface) and verified by viewing — the figure shows Source code -> Compiler -> Y, confirming answer C. The 2025 flagged stems (Q8 pointing devices; Q30 intranetworking vs internetworking) do NOT recur in 2023 — neither stem appears in either 2023 set (verified against the bank).",
+ "questions": [
+  {
+   "correct": "B",
+   "id": "waec-csc-2023-001",
+   "number": 1,
+   "options": {
+    "A": "568",
+    "B": "SS3",
+    "C": "10.00",
+    "D": "Twenty-five"
+   },
+   "solution": "SS3 mixes letters and a digit, so it is alphanumeric; 568 and 10.00 are purely numeric and 'Twenty-five' is purely alphabetic.",
+   "stem": "Which of the following data is alphanumeric?"
+  },
+  {
+   "correct": "C",
+   "id": "waec-csc-2023-002",
+   "number": 2,
+   "options": {
+    "A": "analysis",
+    "B": "collection",
+    "C": "Processing",
+    "D": "Collation"
+   },
+   "solution": "Converting raw data into meaningful information is data processing.",
+   "stem": "The process of converting data into information is known as data"
+  },
+  {
+   "correct": "D",
+   "id": "waec-csc-2023-003",
+   "number": 3,
+   "options": {
+    "A": "111101.",
+    "B": "001011101.",
+    "C": "100110101.",
+    "D": "000100110101."
+   },
+   "solution": "In BCD each decimal digit is a 4-bit group: 1 = 0001, 3 = 0011, 5 = 0101, giving 000100110101.",
+   "stem": "The BCD equivalent of 135 is",
+   "note": "FIXED 2026-12-11: options replaced from the booklet scan (fliphtml5). Poscholars' options are mangled (1111101 / 00101101 / 100100101 / 00010101) and its key (D, 00010101) is wrong — none of its options is the correct BCD value. Myschool Q9 agrees with the booklet options and key."
+  },
+  {
+   "correct": "D",
+   "id": "waec-csc-2023-004",
+   "number": 4,
+   "options": {
+    "A": "Student's score in a test",
+    "B": "Recorded observations",
+    "C": "List of items",
+    "D": "Average score of students in a test"
+   },
+   "solution": "An average score is data that has been processed into a meaningful result, i.e. information; a single score, a list or recorded observations are raw data.",
+   "stem": "Which of the following is an example of information?",
+   "note": "FIXED 2026-12-11: answer changed A -> D. Poscholars marks A ('Student's score in a test'), but a single score is raw data; the average score is the processed result, i.e. information. Myschool Q27 marks 'Average score of students in a test'."
+  },
+  {
+   "correct": "A",
+   "id": "waec-csc-2023-005",
+   "number": 5,
+   "options": {
+    "A": "vacuum tubes",
+    "B": "integrated circuit",
+    "C": "transistors",
+    "D": "microprocessors."
+   },
+   "solution": "First-generation computers used vacuum tubes.",
+   "stem": "The technology used for the first generation of computers was"
+  },
+  {
+   "correct": "B",
+   "id": "waec-csc-2023-006",
+   "number": 6,
+   "options": {
+    "A": "liberal use of microprocessors",
+    "B": "artificial intelligence",
+    "C": "extremely low cost",
+    "D": "versatility"
+   },
+   "solution": "Fifth-generation computers are distinguished by artificial intelligence.",
+   "stem": "The main distinguishing feature of fifth generation computers is"
+  },
+  {
+   "correct": "C",
+   "id": "waec-csc-2023-007",
+   "number": 7,
+   "options": {
+    "A": "Napier's bone",
+    "B": "Abacus",
+    "C": "Charles Babbage Difference Engine",
+    "D": "Charles Babbage Analytical Engine"
+   },
+   "solution": "The punch-card principle was first applied in Charles Babbage's Difference Engine.",
+   "stem": "The first attempt at using the Punch card principle to do mathematical calculations led to the invention of",
+   "note": "FIXED 2026-12-11: answer changed D -> C. Poscholars marks D (Analytical Engine), but the punch-card principle was first applied in the Difference Engine. Myschool Q14 marks C."
+  },
+  {
+   "correct": "D",
+   "id": "waec-csc-2023-008",
+   "number": 8,
+   "options": {
+    "A": "extension board",
+    "B": "extension box",
+    "C": "expansion port",
+    "D": "expansion slot"
+   },
+   "solution": "Expansion cards are inserted into expansion slots on the motherboard.",
+   "stem": "An opening on the motherboard of a system unit where expansion card can be inserted is known as"
+  },
+  {
+   "correct": "B",
+   "id": "waec-csc-2023-009",
+   "number": 9,
+   "options": {
+    "A": "1024 bits",
+    "B": "1024 bytes",
+    "C": "2^20 bits",
+    "D": "2^20 bytes"
+   },
+   "solution": "1 kilobyte = 1024 bytes; 2^20 bytes is 1 megabyte, not 1 kilobyte.",
+   "stem": "One kilobyte is equivalent to",
+   "note": "FIXED 2026-12-11: options C/D exponents are poscholars' reading (2^20); the booklet scan's superscripts are illegible ('2* bits / 2* bytes'). The key (B, 1024 bytes) is unaffected — 2^20 bytes is 1 MB, and D cannot be 2^10 bytes since that would duplicate B. Not in the Myschool copy; recovered from poscholars and the booklet scan."
+  },
+  {
+   "correct": "A",
+   "id": "waec-csc-2023-010",
+   "number": 10,
+   "options": {
+    "A": "optical character reader",
+    "B": "scanner",
+    "C": "optical mark reader",
+    "D": "barcode reader"
+   },
+   "solution": "An optical character reader converts printed text in an image into machine-readable text.",
+   "stem": "An input device that converts an image into a text is known as",
+   "note": "FIXED 2026-12-11: answer changed B -> A. Poscholars marks B (scanner), but a scanner only captures the image; the optical character reader does the image-to-text conversion. Myschool Q24 marks 'optical character reader'. Option C is 'optical mark reader' as in the booklet (poscholars reads 'optical marker reader')."
+  },
+  {
+   "correct": "C",
+   "id": "waec-csc-2023-011",
+   "number": 11,
+   "options": {
+    "A": "accumulator",
+    "B": "arithmetic logic unit",
+    "C": "control unit",
+    "D": "memory unit"
+   },
+   "solution": "The control unit directs and supervises the other units of the computer system.",
+   "stem": "The unit of the computer system that directs and supervises other units is called the"
+  },
+  {
+   "correct": "B",
+   "id": "waec-csc-2023-012",
+   "number": 12,
+   "options": {
+    "A": "be used to get data from the computer memory",
+    "B": "send data and instructions into the computer memory",
+    "C": "receive data and instructions from the computer memory",
+    "D": "send results to the memory of the computer"
+   },
+   "solution": "Input devices send data and instructions into the computer's memory.",
+   "stem": "Input devices are computer devices that can"
+  },
+  {
+   "correct": "C",
+   "id": "waec-csc-2023-013",
+   "number": 13,
+   "options": {
+    "A": "input, output and processing",
+    "B": "control unit, primary storage and secondary storage",
+    "C": "control unit, arithmetic logic unit and primary storage.",
+    "D": "control unit, processing and primary storage"
+   },
+   "solution": "The CPU consists of the control unit, the arithmetic logic unit and primary storage.",
+   "stem": "The central processing unit consists of"
+  },
+  {
+   "correct": "D",
+   "id": "waec-csc-2023-014",
+   "number": 14,
+   "options": {
+    "A": "processor speed is higher than that of the memory",
+    "B": "processor speed is slower than that of the memory",
+    "C": "memory is faster than the processor in terms of speed",
+    "D": "processor and the memory are equally matched in speed."
+   },
+   "solution": "A zero wait state means the processor and memory speeds are equally matched, so the processor never waits for memory.",
+   "stem": "A wait state of zero in hardware means the"
+  },
+  {
+   "correct": "A",
+   "id": "waec-csc-2023-015",
+   "number": 15,
+   "options": {
+    "A": "application software",
+    "B": "editor",
+    "C": "system software",
+    "D": "utility software."
+   },
+   "solution": "Programs written to solve specific user tasks are application software.",
+   "stem": "The set of instructions used to solve specific user tasks is called",
+   "note": "FIXED 2026-12-11: answer changed C -> A. Poscholars marks C (system software), but software for specific user tasks is application software. Myschool Q22 marks 'application software'."
+  },
+  {
+   "correct": "B",
+   "id": "waec-csc-2023-016",
+   "number": 16,
+   "options": {
+    "A": "Alt + F4",
+    "B": "Alt + Tab",
+    "C": "Ctrl + D",
+    "D": "Ctrl + F"
+   },
+   "solution": "Alt + Tab switches between open windows.",
+   "stem": "Which of the following commands can be used to switch between open windows?",
+   "note": "FIXED 2026-12-11: option D is Ctrl + F (booklet scan) where poscholars reads Ctrl + V. Key (B, Alt + Tab) unaffected; Myschool Q20 agrees."
+  },
+  {
+   "correct": "B",
+   "id": "waec-csc-2023-017",
+   "number": 17,
+   "options": {
+    "A": "Helper",
+    "B": "/?",
+    "C": "Attrib",
+    "D": "/S"
+   },
+   "solution": "In MS-DOS, /? displays help for a command.",
+   "stem": "The command used to seek for assistance in a Microsoft disk operating system is",
+   "note": "FIXED 2026-12-11: options replaced from the booklet scan (A Helper, B /?, C Attrib, D /S). Poscholars' options are garbage (Helper / AC / Alt / iS) with key (b) AC. Myschool Q26 marks '/?'."
+  },
+  {
+   "correct": "B",
+   "id": "waec-csc-2023-018",
+   "number": 18,
+   "options": {
+    "A": "Driver",
+    "B": "Operating system",
+    "C": "Translator",
+    "D": "Utility software"
+   },
+   "solution": "The operating system allocates and manages system resources.",
+   "stem": "The software responsible for allocating and managing system resources is called"
+  },
+  {
+   "correct": "A",
+   "id": "waec-csc-2023-019",
+   "number": 19,
+   "options": {
+    "A": "Allows users to assign a value to a variable",
+    "B": "checks the errors within the code",
+    "C": "allows the users to enter data into the computer from \"outside\" the program",
+    "D": "allows the users to enter data into the computer during program execution"
+   },
+   "solution": "The LET statement assigns a value to a variable in QBASIC.",
+   "stem": "The LET statement in QBASIC"
+  },
+  {
+   "correct": "B",
+   "id": "waec-csc-2023-020",
+   "number": 20,
+   "options": {
+    "A": "Double",
+    "B": "Float",
+    "C": "Long",
+    "D": "Short"
+   },
+   "solution": "QBASIC's data types are INTEGER, LONG, SINGLE, DOUBLE and STRING; neither FLOAT nor SHORT is a QBASIC type, so both B and D are correct as printed and the question cannot be served with a single key.",
+   "stem": "Datatypes in QBASIC programming language include the following except",
+   "flag": "TWO_CORRECT_OPTIONS: both B (Float) and D (Short) are absent from QBASIC's type list (INTEGER, LONG, SINGLE, DOUBLE, STRING), so the question has two correct options as printed. Poscholars marks B; Myschool Q43 marks 'short' (D in paper order). Excluded from the served set."
+  },
+  {
+   "correct": "A",
+   "id": "waec-csc-2023-021",
+   "number": 21,
+   "options": {
+    "A": "concise and finite",
+    "B": "consistent and continuous",
+    "C": "detailed and verbose",
+    "D": "sequential and lengthy."
+   },
+   "solution": "A good algorithm must be concise (precise) and finite (it must terminate).",
+   "stem": "A good algorithm must be",
+   "note": "FIXED 2026-12-11: option B typo 'onsistent' (poscholars) -> 'consistent' (booklet scan). Key (A) unaffected; Myschool Q10 agrees."
+  },
+  {
+   "correct": "C",
+   "id": "waec-csc-2023-022",
+   "number": 22,
+   "options": {
+    "A": "CLS",
+    "B": "INPUT",
+    "C": "REM",
+    "D": "PRINT"
+   },
+   "solution": "REM marks a comment (remark) in QBASIC.",
+   "stem": "The command used for adding comments in QBASIC programming is"
+  },
+  {
+   "correct": "D",
+   "id": "waec-csc-2023-023",
+   "number": 23,
+   "options": {
+    "A": "Addition",
+    "B": "Division",
+    "C": "Exponentiation",
+    "D": "Subtraction"
+   },
+   "solution": "QBASIC precedence runs parentheses, exponentiation, multiplication/division, then addition/subtraction — subtraction is executed last.",
+   "stem": "Which of the following QBASIC arithmetic operations is the last in order of precedence?"
+  },
+  {
+   "correct": "C",
+   "id": "waec-csc-2023-024",
+   "number": 24,
+   "options": {
+    "A": "intermediate code",
+    "B": "input code.",
+    "C": "object code",
+    "D": "stored code."
+   },
+   "solution": "The figure shows Source code -> Compiler -> Y, so Y is the compiler's output: object code.",
+   "stem": "The part labelled Y in the compiler interface in Figure 1 indicates",
+   "note": "FIXED 2026-12-11: answer changed A -> C. Poscholars marks A (intermediate code), but the downloaded figure shows Y as the box after 'Compiler', i.e. the compiler's output, which is object code; intermediate code is produced inside the compiler, not as its output. Corroborated by Myschool's 2022 rendering of the same compiler-interface question (same stem, key object code). Not in the Myschool 2023 copy; recovered from poscholars with its figure.",
+   "image": "/images/waec/computer-studies/2023/waec-2023-csc-obj-24.jpg"
+  },
+  {
+   "correct": "C",
+   "id": "waec-csc-2023-025",
+   "number": 25,
+   "options": {
+    "A": "Assembler",
+    "B": "Compiler",
+    "C": "Interpreter",
+    "D": "Editor"
+   },
+   "solution": "An interpreter converts high-level source code to object code line by line; a compiler converts the whole program at once.",
+   "stem": "A program that converts source code instructions in high-level programming language to object codes line by line is known as",
+   "note": "FIXED 2026-12-11: answer changed B -> C. Poscholars marks B ('Complier') — a compiler converts the whole program, not line by line; the line-by-line translator is the interpreter. Myschool Q44 marks 'interpreter'. Stem 'other codes' (poscholars) -> 'object codes' (booklet scan); option B spelling 'Complier' -> 'Compiler'."
+  },
+  {
+   "correct": "A",
+   "id": "waec-csc-2023-026",
+   "number": 26,
+   "options": {
+    "A": "Downloading",
+    "B": "Uploading",
+    "C": "Browsing",
+    "D": "Pinging"
+   },
+   "solution": "Transferring a file from a server to a computer is downloading.",
+   "stem": "The process of transferring a file from a server to a computer is called",
+   "note": "FIXED 2026-12-11: stem 'from a flash drive to a computer' (poscholars) -> 'from a server to a computer' (booklet scan; Myschool Q37 agrees). Key (A) unaffected."
+  },
+  {
+   "correct": "C",
+   "id": "waec-csc-2023-027",
+   "number": 27,
+   "options": {
+    "A": "file path",
+    "B": "host name",
+    "C": "protocol",
+    "D": "webpage"
+   },
+   "solution": "https is the protocol part of a web address (HyperText Transfer Protocol Secure).",
+   "stem": "The https in the web address, https://www.waec.org.ng is called a",
+   "note": "FIXED 2026-12-11: answer changed D -> C. Poscholars marks D (webpage), but https is a protocol. Myschool Q36 marks 'protocol'."
+  },
+  {
+   "correct": "C",
+   "id": "waec-csc-2023-028",
+   "number": 28,
+   "options": {
+    "A": "&",
+    "B": "#",
+    "C": "@",
+    "D": "%"
+   },
+   "solution": "An email address separates the username from the domain with the @ symbol.",
+   "stem": "E-mail addresses separate the username from the ISP using the ... symbol",
+   "note": "FIXED 2026-12-11: answer changed B -> C. Poscholars marks B (#), but the separator in an email address is @. Not in the Myschool copy; recovered from poscholars."
+  },
+  {
+   "correct": "B",
+   "id": "waec-csc-2023-029",
+   "number": 29,
+   "options": {
+    "A": "comment",
+    "B": "Thread",
+    "C": "List",
+    "D": "Post"
+   },
+   "solution": "A message together with its replies on a newsgroup is a thread.",
+   "stem": "A message with replies on a newsgroup is often called a ..."
+  },
+  {
+   "correct": "D",
+   "id": "waec-csc-2023-030",
+   "number": 30,
+   "options": {
+    "A": "First six",
+    "B": "First four",
+    "C": "First five",
+    "D": "First three"
+   },
+   "solution": "A DNIC has four digits; the first three form the Data Country Code identifying the country (ITU-T X.121).",
+   "stem": "How many digits of the Data Network Identification Code (DNIC) identify Nigeria?"
+  },
+  {
+   "correct": "A",
+   "id": "waec-csc-2023-031",
+   "number": 31,
+   "options": {
+    "A": "LAN",
+    "B": "NAN",
+    "C": "BAN",
+    "D": "WAN"
+   },
+   "solution": "A LAN connects computers within a very limited area, usually a single building.",
+   "stem": "Which of the following typically connects personal computers within a very limited geographical area, usually within a single building?",
+   "note": "FIXED 2026-12-11: stem opening restored — poscholars prints the stem starting with '... typically connects ...' and the 'Which of the following' opening is restored from the option format (four network types). Key (A, LAN) is unambiguous."
+  },
+  {
+   "correct": "C",
+   "id": "waec-csc-2023-032",
+   "number": 32,
+   "options": {
+    "A": "Protocol",
+    "B": "Multiplex",
+    "C": "Modem",
+    "D": "Gateway"
+   },
+   "solution": "A modem performs modulation (digital to analogue) and demodulation (analogue to digital).",
+   "stem": "Modulation and demodulation are made possible by ...",
+   "note": "FIXED 2026-12-11: option C 'Modern' (poscholars) -> 'Modem' — 'Modern' is not a device; modulation/demodulation is the modem's function. Key (C) unaffected."
+  },
+  {
+   "correct": "B",
+   "id": "waec-csc-2023-033",
+   "number": 33,
+   "options": {
+    "A": "macros",
+    "B": "mail merge",
+    "C": "query",
+    "D": "template"
+   },
+   "solution": "Mail merge produces personalised letters for many recipients from one template and a data source.",
+   "stem": "Personalised form of letters which can be sent to many people can be achieved through",
+   "note": "FIXED 2026-12-11: option A 'Machine' (poscholars) -> 'macros' (Myschool Q23) and option B 'Mail merger' -> 'mail merge' (Myschool). 'Machine' is not a coherent Word-feature distractor; Myschool's option content has matched the real paper everywhere checkable (Q1-Q26). Key (B) unaffected."
+  },
+  {
+   "correct": "B",
+   "id": "waec-csc-2023-034",
+   "number": 34,
+   "options": {
+    "A": "backups and replication",
+    "B": "format operation.",
+    "C": "rule enforcement",
+    "D": "security of data"
+   },
+   "solution": "Format operation is not a function of a database management system; backup/replication, rule enforcement and data security are.",
+   "stem": "The following are functions of database management system except"
+  },
+  {
+   "correct": "A",
+   "id": "waec-csc-2023-035",
+   "number": 35,
+   "options": {
+    "A": "Dancing",
+    "B": "Emphasis",
+    "C": "Entrance",
+    "D": "Motion path"
+   },
+   "solution": "Entrance, Emphasis and Motion Paths are PowerPoint animations; 'Dancing' is not.",
+   "stem": "Which of the following action is not an animation in Microsoft PowerPoint?"
+  },
+  {
+   "correct": "D",
+   "id": "waec-csc-2023-036",
+   "number": 36,
+   "options": {
+    "A": "make large documents more readable",
+    "B": "allow text to appear at the top of the first page",
+    "C": "enhance the overall appearance of the documents",
+    "D": "allow text to appear at the top and bottom of every page."
+   },
+   "solution": "Headers and footers repeat text at the top and bottom of every page.",
+   "stem": "Headers and Footers are used in Microsoft Word documents to"
+  },
+  {
+   "correct": "C",
+   "id": "waec-csc-2023-037",
+   "number": 37,
+   "options": {
+    "A": "Enter key",
+    "B": "Arrow key",
+    "C": "Esc key",
+    "D": "Tab key"
+   },
+   "solution": "Pressing Esc cancels the entry, so the data is not accepted into the cell; Enter, Tab and arrow keys commit it.",
+   "stem": "In spreadsheets, data would not be accepted into a cell by pressing the"
+  },
+  {
+   "correct": "A",
+   "id": "waec-csc-2023-038",
+   "number": 38,
+   "options": {
+    "A": "Drivers",
+    "B": "Worms",
+    "C": "Trojan horses",
+    "D": "Logic bomb"
+   },
+   "solution": "Worms, Trojan horses and logic bombs are destructive software; drivers are legitimate system software.",
+   "stem": "The following are destructive software except"
+  },
+  {
+   "correct": "A",
+   "id": "waec-csc-2023-039",
+   "number": 39,
+   "options": {
+    "A": "Refresh",
+    "B": "Forward",
+    "C": "Backward",
+    "D": "Redirect"
+   },
+   "solution": "No option names a tab-duplicating feature: Refresh only reloads the current page, Forward/Backward navigate history, and Redirect sends the browser to another address — so the question has no correct option as printed.",
+   "stem": "The feature in a browser which enables users to open two tabs to copy of a web page is",
+   "flag": "GARBLED_STEM_NO_CORRECT_OPTION: the stem ('open two tabs to copy of a web page') is garbled and no option names the browser feature for duplicating a tab ('Duplicate tab' is not listed). Poscholars marks A (Refresh), which only reloads the current page and cannot open a copy in a new tab. Excluded from the served set."
+  },
+  {
+   "correct": "D",
+   "id": "waec-csc-2023-040",
+   "number": 40,
+   "options": {
+    "A": "using a larger monitor",
+    "B": "using a faster printer",
+    "C": "Installing a scanner",
+    "D": "increasing the memory size."
+   },
+   "solution": "Increasing memory size (RAM) improves performance; a larger monitor, faster printer or scanner does not.",
+   "stem": "The performance of the computer can be enhanced by"
+  },
+  {
+   "correct": "A",
+   "id": "waec-csc-2023-041",
+   "number": 41,
+   "options": {
+    "A": "File backup",
+    "B": "File conversion",
+    "C": "File maintenance",
+    "D": "File sorting"
+   },
+   "solution": "File backup prevents file loss by keeping copies that can be restored.",
+   "stem": "Which of the following operations prevent file loss?"
+  },
+  {
+   "correct": "C",
+   "id": "waec-csc-2023-042",
+   "number": 42,
+   "options": {
+    "A": "Size",
+    "B": "Type",
+    "C": "Location",
+    "D": "Purpose"
+   },
+   "solution": "Computers are classified by size, type and purpose, not by location.",
+   "stem": "Which of the following is not considered when classifying computers?"
+  },
+  {
+   "correct": "A",
+   "id": "waec-csc-2023-043",
+   "number": 43,
+   "options": {
+    "A": "Ctrl + Z",
+    "B": "Ctrl + Y",
+    "C": "Ctrl + W",
+    "D": "Ctrl + U"
+   },
+   "solution": "Ctrl + Z undoes the last operation in MS Word (Ctrl + Y redoes it).",
+   "stem": "Which of the following commands would undo the last operation carried out in Microsoft Word?"
+  },
+  {
+   "correct": "B",
+   "id": "waec-csc-2023-044",
+   "number": 44,
+   "options": {
+    "A": "ASCII",
+    "B": "Binary",
+    "C": "EBCDIC",
+    "D": "hexadecimal"
+   },
+   "solution": "Machine language instructions are expressed in binary (0s and 1s).",
+   "stem": "Machine language instructions are expression of",
+   "note": "FIXED 2026-12-11: option C 'EDITOR' (poscholars) -> 'EBCDIC' (Myschool Q4) — EBCDIC is the coherent encoding distractor alongside ASCII and hexadecimal. Key (B, Binary) unaffected. Stem reads 'are expression of' as printed in both sources."
+  },
+  {
+   "correct": "D",
+   "id": "waec-csc-2023-045",
+   "number": 45,
+   "options": {
+    "A": "1001₂",
+    "B": "11001₂",
+    "C": "11101₂",
+    "D": "11100₂"
+   },
+   "solution": "28 = 16 + 8 + 4 = 11100 in binary.",
+   "stem": "In binary, the decimal number 28 is represented as"
+  },
+  {
+   "correct": "D",
+   "id": "waec-csc-2023-046",
+   "number": 46,
+   "options": {
+    "A": "index file",
+    "B": "random file",
+    "C": "serial file",
+    "D": "sequential file"
+   },
+   "solution": "In a sequential file, records are stored in the order in which they occur.",
+   "stem": "A file organisation in which the records are in the order in which they occur is called"
+  },
+  {
+   "correct": "C",
+   "id": "waec-csc-2023-047",
+   "number": 47,
+   "options": {
+    "A": "Data over-writing",
+    "B": "Data loss",
+    "C": "Data use",
+    "D": "File corruption"
+   },
+   "solution": "Data use is not an effect of file insecurity; file corruption, data loss and data overwriting are.",
+   "stem": "The following are effects of file insecurities except"
+  },
+  {
+   "correct": "A",
+   "id": "waec-csc-2023-048",
+   "number": 48,
+   "options": {
+    "A": "Back up",
+    "B": "Organization",
+    "C": "Restoration",
+    "D": "Retrieval"
+   },
+   "solution": "File backup is making copies of files to restore the originals after data loss.",
+   "stem": "The process of making copies of file in order to be used to restore the original copy of data lost is called file"
+  },
+  {
+   "correct": "C",
+   "id": "waec-csc-2023-049",
+   "number": 49,
+   "options": {
+    "A": "Authentication",
+    "B": "Authorisation",
+    "C": "Encryption",
+    "D": "Piracy"
+   },
+   "solution": "Translating data into a secret code is encryption.",
+   "stem": "The act of translating data into a secret code is known as"
+  },
+  {
+   "correct": "B",
+   "id": "waec-csc-2023-050",
+   "number": 50,
+   "options": {
+    "A": "Application software",
+    "B": "Malicious software",
+    "C": "Utility software",
+    "D": "System software"
+   },
+   "solution": "Viruses, worms and Trojan horses are malicious software (malware).",
+   "stem": "Viruses, worm and Trojan horses are regarded as"
+  }
+ ],
+ "qualityFlags": {
+  "fixed": [
+   "waec-csc-2023-003",
+   "waec-csc-2023-004",
+   "waec-csc-2023-007",
+   "waec-csc-2023-010",
+   "waec-csc-2023-015",
+   "waec-csc-2023-016",
+   "waec-csc-2023-017",
+   "waec-csc-2023-021",
+   "waec-csc-2023-024",
+   "waec-csc-2023-025",
+   "waec-csc-2023-026",
+   "waec-csc-2023-027",
+   "waec-csc-2023-028",
+   "waec-csc-2023-031",
+   "waec-csc-2023-032",
+   "waec-csc-2023-033",
+   "waec-csc-2023-044"
+  ],
+  "flagged": [
+   "waec-csc-2023-020",
+   "waec-csc-2023-039"
+  ],
+  "notes": [
+   "Q9 options C/D: poscholars reads the exponents as 2^20; the booklet scan's superscripts are illegible ('2* bits / 2* bytes'), so the exponent is poscholars' reading. The key (B, 1024 bytes) is unaffected: 2^20 bytes is 1 MB, and D cannot be 2^10 bytes since that would duplicate B.",
+   "Q16: option D is Ctrl + F (booklet) where poscholars reads Ctrl + V; key (B, Alt + Tab) unaffected.",
+   "Q33: option A 'Machine' (poscholars) vs 'macros' (Myschool) — 'macros' kept as the coherent Word-feature distractor; option B 'Mail merger' (poscholars) vs 'mail merge' (Myschool) — 'mail merge' kept.",
+   "Q44: option C 'EDITOR' (poscholars) vs 'EBCDIC' (Myschool) — 'EBCDIC' kept as the coherent encoding distractor; key (B, Binary) unaffected.",
+   "Q44 stem reads 'are expression of' as printed in both sources.",
+   "All solutions are original one-line justifications written from subject knowledge; poscholars carries no explanations.",
+   "Expo answer keys (nkedugists.com, waecupdates2024.blogspot.com) were consulted and rejected: they disagree with the booklet-verified keys on Q4, Q7, Q10, Q15, Q18, Q19, Q25, Q26 and on most of Q27-Q50, so neither was used as evidence for any adopted key.",
+   "Myschool's flagged question (BIOS configuration program, Myschool Q532) is one of the 11 unmerged Myschool-only questions; it is not in the adopted set.",
+   "The 2025 flagged stems (Q8 pointing devices; Q30 intranetworking vs internetworking) do NOT recur in 2023 — neither stem appears in either 2023 set (verified against the bank). The task brief's flagged-premise correction is confirmed for this paper."
+  ],
+  "diagramsSaved": [
+   "waec-2023-csc-obj-24.jpg"
+  ],
+  "diagramsNotDownloaded": [],
+  "excludedNonObjective": "Theory questions not collected — objective paper only. The separate 2023 Theory paper (Paper 2, essay: home network, laptop table, principal/secretary Word) exists on poscholars and in the booklet scan and was not collected. (Myschool's cross-check file separately excludes its Q561-Q563 as theory/practical.)",
+  "duplicates": []
+ }
+}

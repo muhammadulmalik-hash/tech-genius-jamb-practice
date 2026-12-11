@@ -1,0 +1,750 @@
+{
+ "collected": "2026-12-11",
+ "collectedBy": "Myschool cross-check copy (waec-civ-2024-objective.json), DanTops Academy, qandahelp.com, 9japastquestions.com and DeeepSolve \u2014 all free, no accounts",
+ "collectedSoFar": 50,
+ "diet": "single-paper-per-year (one paper per year; May/June and GCE not split)",
+ "note": "Full 50/50 objective questions adopted. PAPER IDENTITY: DanTops Academy's 2024 Civic Education set is the SAME paper as the Myschool cross-check set \u2014 stems, all four options and keys are identical across all 50 (DT-vs-MS diffs: 0) and Q1 ('Democratic societies are run and governed by') matches on every source. (Unlike 2025, where DanTops held a different paper.) 9japastquestions and qandahelp carry the same 50 questions with minor wording variants; qandahelp's listing shows options A-C only, its per-question FAQ pages carry the keys. DeeepSolve's option texts match the Myschool set exactly on all 50, but its keys differ on 6 questions (Q8, Q16, Q19, Q26, Q27, Q40) \u2014 including the plainly wrong Q40 key D (utility bills) \u2014 so its keys were treated as one dissenting vote, not as the paper text. 9japastquestions' GCE 2024 page carries the same stems but different keys on Q4, Q8, Q16, Q34 and Q41; its Q4 key A ('nationalization') cannot be right \u2014 registration, not nationalization, is a mode of acquiring citizenship \u2014 so the GCE page was not used as a key source and no GCE/May-June split was assumed. Three questions remain flagged and are excluded from the served set: Q16, Q19 and Q26 (sources split on the answer key \u2014 see each question's flag). Q40 and Q45 keep the Myschool/DanTops option sets (9japastquestions rotates the options and marks the same content \u2014 'taxes on goods', 'courage' \u2014 under a different letter). No diagram appears in any source for this paper (Myschool 0 diagrams, qandahelp listing 0 images, DanTops 0 images, 9japastquestions 0 images). All 50 questions have 4 options (A-D) as the sources show them; the real WAEC paper has 5 options, but no fifth option was invented.",
+ "optionsObserved": 4,
+ "paper": "WAEC Civic Education 2024 Objective",
+ "purpose": "bank",
+ "qualityFlags": {
+  "diagramsNotDownloaded": [],
+  "diagramsSaved": [],
+  "duplicates": [],
+  "excludedNonObjective": "Theory questions not collected \u2014 objective paper only. Myschool labels 10 further items 'waec 2024' (Q648-Q657) as theory/practical questions; excluded from this file.",
+  "fixed": [
+   "waec-civ-2024-002",
+   "waec-civ-2024-003",
+   "waec-civ-2024-005",
+   "waec-civ-2024-009",
+   "waec-civ-2024-012",
+   "waec-civ-2024-013",
+   "waec-civ-2024-014",
+   "waec-civ-2024-017",
+   "waec-civ-2024-018",
+   "waec-civ-2024-020",
+   "waec-civ-2024-021",
+   "waec-civ-2024-023",
+   "waec-civ-2024-025",
+   "waec-civ-2024-026",
+   "waec-civ-2024-028",
+   "waec-civ-2024-029",
+   "waec-civ-2024-031",
+   "waec-civ-2024-032",
+   "waec-civ-2024-034",
+   "waec-civ-2024-035",
+   "waec-civ-2024-036",
+   "waec-civ-2024-037",
+   "waec-civ-2024-038",
+   "waec-civ-2024-042",
+   "waec-civ-2024-043",
+   "waec-civ-2024-044",
+   "waec-civ-2024-048"
+  ],
+  "flagged": [
+   "waec-civ-2024-016",
+   "waec-civ-2024-019",
+   "waec-civ-2024-026"
+  ],
+  "notes": [
+   "DanTops Academy's 2024 set is the same paper as the Myschool cross-check set (identical stems/options/keys on all 50); the 2025 second-set trap does not apply to 2024.",
+   "Solutions come from 9japastquestions except Q17 and Q19, whose solutions come from DanTops (9japastquestions' Q17 solution argues for 'morals' and its Q19 solution argues for A, neither of which was adopted).",
+   "Q8 key kept as C (high level of nepotism) \u2014 DeeepSolve and 9japastquestions' GCE page mark B (overdependence on natural resources); Myschool, DanTops, 9japastquestions (WAEC page) and qandahelp's FAQ key all mark C.",
+   "Q27 key kept as A (wealth) \u2014 qandahelp's FAQ key and DeeepSolve mark C (age); Myschool, DanTops, 9japastquestions (both pages) and MA COACH mark A.",
+   "Q34 key kept as B (abandonment of many projects) and Q41 as D (understanding) \u2014 9japastquestions' GCE page alone marks C and B respectively; the GCE page's keys are unreliable (see note).",
+   "Q29 option D kept as 'International Labour Commission' (Myschool/DanTops/DeeepSolve); 9japastquestions alone has 'International Labour Organization'.",
+   "Q37 option D kept as 'should take a lesser dosage of drugs' (Myschool/DanTops/DeeepSolve); 9japastquestions alone has 'should double a dosage of drugs'.",
+   "Q46 option set kept as Myschool/DanTops/qandahelp (A civic socialism, C citizenship socialism); 9japastquestions swaps A and C and has 'Civic socialization' as C.",
+   "Q21 option C kept as 'makes children secretive and selfless' (Myschool/DanTops/9japastquestions); qandahelp alone has 'selfish'."
+  ],
+  "solutionsRewritten": []
+ },
+ "questions": [
+  {
+   "correct": "A",
+   "id": "waec-civ-2024-001",
+   "number": 1,
+   "options": {
+    "A": "Laws",
+    "B": "Monarchs",
+    "C": "Passions",
+    "D": "Charisma"
+   },
+   "solution": "Democratic societies are governed by laws rather than monarchs, passion or charisma. Laws provide a structured and formal system of rules that ensure fairness and order, essential for democratic governance.",
+   "stem": "Democratic societies are run and governed by"
+  },
+  {
+   "correct": "B",
+   "id": "waec-civ-2024-002",
+   "note": "FIXED 2026-12-11: Myschool/DanTops spell it 'Seperated'; 9japastquestions, qandahelp and DeeepSolve spell it 'separated'. FIXED 2026-12-11: Myschool/DanTops spell it 'Incoporated'; 9japastquestions spells it 'incorporated'.",
+   "number": 2,
+   "options": {
+    "A": "Rotated",
+    "B": "separated",
+    "C": "Fused",
+    "D": "incorporated"
+   },
+   "solution": "To guarantee the rights and freedoms of citizens, the powers of the organs of government must be separated. This principle, known as the separation of powers, prevents any single branch of government from becoming too powerful and protects individual freedoms.",
+   "stem": "To guarantee the rights and freedom of citizens. The powers of the organs of government must be."
+  },
+  {
+   "correct": "A",
+   "id": "waec-civ-2024-003",
+   "note": "FIXED 2026-12-11: stem singular 'right' as on 9japastquestions and qandahelp (Myschool/DanTops have plural 'rights'). FIXED 2026-12-11: Myschool/DanTops have the typo 'Right ton social security'; 9japastquestions and qandahelp have 'Right to social security'.",
+   "number": 3,
+   "options": {
+    "A": "Right to life",
+    "B": "Right to vote",
+    "C": "Right to social security",
+    "D": "Right to adequate wages"
+   },
+   "solution": "Inalienable rights are fundamental rights that cannot be taken away or surrendered. The right to life is considered an inalienable right because it is fundamental to the existence of individuals, unlike rights such as voting or social security, which can vary by country or circumstances.",
+   "stem": "Which of the following is an example of inalienable right?"
+  },
+  {
+   "correct": "B",
+   "id": "waec-civ-2024-004",
+   "number": 4,
+   "options": {
+    "A": "nationalization",
+    "B": "registration",
+    "C": "negotiation",
+    "D": "decree"
+   },
+   "solution": "Citizenship can be acquired through registration, a formal process of enrolling oneself as a citizen. Nationalization and decree are not commonly used methods for acquiring citizenship in a standard context.",
+   "stem": "Citizenship can be acquired through"
+  },
+  {
+   "correct": "D",
+   "id": "waec-civ-2024-005",
+   "note": "FIXED 2026-12-11: 'rights' (plural) as on 9japastquestions and qandahelp; Myschool/DanTops have singular 'right'.",
+   "number": 5,
+   "options": {
+    "A": "freedom of expression",
+    "B": "ownership of properties",
+    "C": "right to worship",
+    "D": "right to vote"
+   },
+   "solution": "An Italian citizen residing in a West African country would typically not have the right to vote in that country's elections, as voting rights are generally limited to the citizens of the country where the election takes place.",
+   "stem": "Which of the following rights cannot be enjoyed by an Italian citizen that is residing in a West African country?"
+  },
+  {
+   "correct": "B",
+   "id": "waec-civ-2024-006",
+   "number": 6,
+   "options": {
+    "A": "it can be withdrawn",
+    "B": "it can never be forfeited",
+    "C": "special requirements are attached",
+    "D": "it can be reverted to alien status"
+   },
+   "solution": "Citizenship by birth is generally considered to be permanent and cannot be forfeited. It is a fundamental aspect of an individual's identity and status in a country.",
+   "stem": "One of the outstanding features of citizenship by birth is that"
+  },
+  {
+   "correct": "A",
+   "id": "waec-civ-2024-007",
+   "number": 7,
+   "options": {
+    "A": "create revenue generation activities",
+    "B": "become more national in their spread and membership",
+    "C": "engage in more pragmatic methods like lobbying",
+    "D": "engage the state for funding."
+   },
+   "solution": "To reduce over-reliance on foreign grants, civil society organizations need to create revenue generation activities. This approach helps them become more self-sufficient and less dependent on external funding.",
+   "stem": "in order to reduce over-reliance on foreign grants, civil society organizations need to"
+  },
+  {
+   "correct": "C",
+   "id": "waec-civ-2024-008",
+   "number": 8,
+   "options": {
+    "A": "improper assessment of policies",
+    "B": "Overdependence on natural resources",
+    "C": "high level of nepotism",
+    "D": "civil society"
+   },
+   "solution": "A major constraint to national development is a high level of nepotism. Nepotism can lead to the appointment of unqualified individuals to positions of power, hindering effective governance and development.",
+   "stem": "The major constraint to national development"
+  },
+  {
+   "correct": "A",
+   "id": "waec-civ-2024-009",
+   "note": "FIXED 2026-12-11: plural 'stakeholders' as on 9japastquestions and qandahelp; Myschool/DanTops have singular 'stakeholder'.",
+   "number": 9,
+   "options": {
+    "A": "electoral commission",
+    "B": "security agencies",
+    "C": "election stakeholders",
+    "D": "civil society"
+   },
+   "solution": "The conduct of an election in a democracy is the responsibility of the electoral commission. This independent body is tasked with organizing and overseeing elections to ensure they are free and fair.",
+   "stem": "The conduct of an election in a democracy is the responsibility of."
+  },
+  {
+   "correct": "B",
+   "id": "waec-civ-2024-010",
+   "number": 10,
+   "options": {
+    "A": "honesty",
+    "B": "tolerance",
+    "C": "cooperation",
+    "D": "courage"
+   },
+   "solution": "Tolerance is the acceptance of others' opinions and preferences, even if they differ from one's own beliefs. It involves respecting diversity and coexisting peacefully with people who have different lifestyles or views.",
+   "stem": "Accepting other people's opinions and preferences, even when they live in a way one does not agree with defines"
+  },
+  {
+   "correct": "B",
+   "id": "waec-civ-2024-011",
+   "number": 11,
+   "options": {
+    "A": "checking the emergence of dictatorship.",
+    "B": "strengthening good governance",
+    "C": "providing arena for the expression of diverse interest",
+    "D": "Supporting the ruling political party"
+   },
+   "solution": "Civil society organizations fight poverty by strengthening good governance. Effective governance ensures that resources are used efficiently and that policies are implemented to benefit the wider community.",
+   "stem": "Civil society organizations fight poverty by"
+  },
+  {
+   "correct": "D",
+   "id": "waec-civ-2024-012",
+   "note": "FIXED 2026-12-11: 'regulates' (stem reads 'because it ...') as on 9japastquestions; Myschool/DanTops have 'regulate'.",
+   "number": 12,
+   "options": {
+    "A": "allows government institutions to act anyhow",
+    "B": "enables a particular ethnic group to control the government",
+    "C": "is applicable to the president only",
+    "D": "regulates all citizens"
+   },
+   "solution": "The constitution is important because it regulates all citizens. It establishes the fundamental laws and principles governing a country, ensuring that everyone is subject to the same legal standards.",
+   "stem": "The constitution is important because it"
+  },
+  {
+   "correct": "D",
+   "id": "waec-civ-2024-013",
+   "note": "FIXED 2026-12-11: plural 'demonstrations' as on 9japastquestions and qandahelp; Myschool/DanTops have singular 'demonstration'.",
+   "number": 13,
+   "options": {
+    "A": "subjective criticism of government policies and programmes",
+    "B": "emergence of dictatorship and political extremism.",
+    "C": "Violent demonstrations to express views or positions",
+    "D": "objectivity and respect for opposing views"
+   },
+   "solution": "A civil society advocates for objectivity and respect for opposing views. This approach promotes constructive dialogue and helps ensure that diverse perspectives are considered in policy-making.",
+   "stem": "Which of the following does a civil society advocate for"
+  },
+  {
+   "correct": "B",
+   "id": "waec-civ-2024-014",
+   "note": "FIXED 2026-12-11: 'reporting any act of sabotage' as on 9japastquestions and qandahelp; Myschool/DanTops add 'bad' ('any bad act of sabotage').",
+   "number": 14,
+   "options": {
+    "A": "Involving in jungle justice",
+    "B": "reporting any act of sabotage",
+    "C": "prosecuting criminals",
+    "D": "arresting criminals"
+   },
+   "solution": "A responsible citizen can show loyalty and devotion to their country by reporting any act of sabotage. Reporting such activities helps protect the country's integrity and security.",
+   "stem": "A responsible citizen can show loyalty and devotion to his country by"
+  },
+  {
+   "correct": "D",
+   "id": "waec-civ-2024-015",
+   "number": 15,
+   "options": {
+    "A": "loss of driving privileges",
+    "B": "criminal court",
+    "C": "payment of damages",
+    "D": "forfeiting a fine"
+   },
+   "solution": "Violations of traffic codes are often dealt with by forfeiting a fine. This financial penalty serves as a deterrent and encourages compliance with traffic regulations.",
+   "stem": "Violations of traffic codes are often dealt with by."
+  },
+  {
+   "correct": "B",
+   "flag": "SOURCES DISAGREE: Myschool cross-check, DanTops and 9japastquestions (WAEC page) mark B (takes a position on important policy questions); qandahelp's FAQ key, DeeepSolve, MA COACH and 9japastquestions' GCE page mark D (improves the generality of citizens' well-being). Myschool's own question page (myschool.ng/classroom/civic-education/72385) admits both B and D are reasonable and picks B. Excluded from the served set until the real paper settles it.",
+   "id": "waec-civ-2024-016",
+   "number": 16,
+   "options": {
+    "A": "involves the operation of the government",
+    "B": "takes a position on important policy questions.",
+    "C": "represents the interests of powerful groups",
+    "D": "improves the generality of citizens' well-being."
+   },
+   "solution": "Civil society is regarded as an important organ of society because it takes positions on important policy questions. It plays a crucial role in advocating for public interests and holding government accountable.",
+   "stem": "Civil society is regarded as an important organ of the society because it"
+  },
+  {
+   "correct": "C",
+   "id": "waec-civ-2024-017",
+   "note": "FIXED 2026-12-11: no 'the' before 'right people', as on 9japastquestions and qandahelp; Myschool/DanTops have 'Celebrating the right people ...'.",
+   "number": 17,
+   "options": {
+    "A": "celebrating right people by media or society",
+    "B": "punishing influential individuals for misdeeds.",
+    "C": "poor citizenship or followership",
+    "D": "strengthening societal worth or morals"
+   },
+   "solution": "Building national culture and ethical culture can be hindered by poor citizenship or followership when citizens do not actively engage in ethical behavior or contribute to society, it undermines the development of strong values",
+   "stem": "Building national values and ethical cultures can be hindered by."
+  },
+  {
+   "correct": "D",
+   "id": "waec-civ-2024-018",
+   "note": "FIXED 2026-12-11: dropped the trailing full stop after 'of' (qandahelp has no stop; 9japastquestions' trailing 'A.' is a rendering artefact).",
+   "number": 18,
+   "options": {
+    "A": "federal government",
+    "B": "state government",
+    "C": "regional government",
+    "D": "local government"
+   },
+   "solution": "The establishment, maintenance and regulation of slaughterhouses and slabs is the statutory role of local government. This responsibility falls under the local government's mandate to handle such services and facilities within their jurisdiction.",
+   "stem": "Establishment, maintenance and regulation of slaughterhouses and slabs is the statutory role of"
+  },
+  {
+   "correct": "C",
+   "flag": "SOURCES DISAGREE: Myschool cross-check and DanTops mark C (poor condition of service); 9japastquestions (WAEC page), qandahelp's FAQ key and DeeepSolve mark A (poor working mindsets). MA COACH marks C and 9japastquestions' GCE page also marks C. Both readings are defensible ('directly responsible' points at the servants' own mindsets; poor conditions directly degrade delivery). Excluded from the served set until the real paper settles it.",
+   "id": "waec-civ-2024-019",
+   "number": 19,
+   "options": {
+    "A": "poor working mindsets",
+    "B": "Misallocation of resources",
+    "C": "poor condition of service.",
+    "D": "overbearing external influence"
+   },
+   "solution": "Public servants are directly responsible for the poor quality of service delivery due to poor condition of service. Inadequate resources and poor working conditions can lead to substandard performance",
+   "stem": "Public servants are directly responsible for the poor quality of service delivery due to"
+  },
+  {
+   "correct": "C",
+   "id": "waec-civ-2024-020",
+   "note": "FIXED 2026-12-11: Myschool/DanTops spell it 'Alian'; 9japastquestions and qandahelp spell it 'Alien'.",
+   "number": 20,
+   "options": {
+    "A": "follower",
+    "B": "Alien",
+    "C": "citizen",
+    "D": "leader"
+   },
+   "solution": "A legal member of a state is defined as a citizen. Citizenship denotes a formal and legal status within a country, conferring rights and responsibilities.",
+   "stem": "Which of the following defines a legal member of a state"
+  },
+  {
+   "correct": "D",
+   "id": "waec-civ-2024-021",
+   "note": "FIXED 2026-12-11: 'builds' as on 9japastquestions and qandahelp; Myschool/DanTops have 'Build'.",
+   "number": 21,
+   "options": {
+    "A": "makes children to be arrogant",
+    "B": "promotes withdrawal syndrome in children",
+    "C": "makes children secretive and selfless",
+    "D": "builds strong and confident children"
+   },
+   "solution": "Constant appreciation of children by parents builds strong and confident children. Positive reinforcement helps children develop self-esteem and a sense of security.",
+   "stem": "Constant appreciation of children by parents"
+  },
+  {
+   "correct": "A",
+   "id": "waec-civ-2024-022",
+   "number": 22,
+   "options": {
+    "A": "healthy immune system",
+    "B": "withdrawal",
+    "C": "depression",
+    "D": "Traces of insanity"
+   },
+   "solution": "An individual who abuses drugs will not experience a healthy immune system. Drug abuse typically leads to negative health effects, including withdrawal, depression and potential traces of insanity.",
+   "stem": "An individual who abuses drugs will experience the following except"
+  },
+  {
+   "correct": "B",
+   "id": "waec-civ-2024-023",
+   "note": "FIXED 2026-12-11: 'The right ... based on the recognition of ...' as on qandahelp (Myschool/DanTops start 'A right ...'; 9japastquestions drops 'the recognition of').",
+   "number": 23,
+   "options": {
+    "A": "Traditional authority",
+    "B": "charismatic authority",
+    "C": "legal authority",
+    "D": "rational authority"
+   },
+   "solution": "The right to rule based on personal qualities is known as charismatic authority. This type of authority is based on the personal charm or appeal of a leader, rather than on legal or traditional grounds.",
+   "stem": "The right to rule based on the recognition of personal qualities is known as"
+  },
+  {
+   "correct": "B",
+   "id": "waec-civ-2024-024",
+   "number": 24,
+   "options": {
+    "A": "security council",
+    "B": "general assembly",
+    "C": "International Court of Justice",
+    "D": "economic and social court"
+   },
+   "solution": "The Universal Declaration of Human Rights (UDHR) was proclaimed by the United Nations General Assembly.",
+   "stem": "The Universal Declaration of Human Rights [UDHR] was proclaimed by the United Nations"
+  },
+  {
+   "correct": "B",
+   "id": "waec-civ-2024-025",
+   "note": "FIXED 2026-12-11: 'promotes' as on 9japastquestions and qandahelp; Myschool/DanTops have 'promote'. FIXED 2026-12-11: plural 'organizations' as on 9japastquestions and qandahelp; Myschool/DanTops have singular 'organization'.",
+   "number": 25,
+   "options": {
+    "A": "promotes a long term strategy of chasing funds",
+    "B": "distracts the organizations from their missions",
+    "C": "promotes sustainability",
+    "D": "Increase scope of activities"
+   },
+   "solution": "Dependency on foreign donors by civil society organizations primarily distracts the organizations from their missions. Over-reliance on external funds can shift focus away from core objectives.",
+   "stem": "Dependency on foreign donors by civil society organizations primarily"
+  },
+  {
+   "correct": "B",
+   "flag": "SOURCES DISAGREE: Myschool cross-check, DanTops and 9japastquestions (both WAEC and GCE pages) mark B (civic rights); qandahelp's FAQ key, DeeepSolve and MA COACH mark C (economic rights). The right to work is economic, but the 'in any part of the country' element is a civic freedom-of-movement right. Excluded from the served set until the real paper settles it.",
+   "id": "waec-civ-2024-026",
+   "note": "FIXED 2026-12-11: Myschool/DanTops duplicate the phrase ('in any part in any part of the country'); 9japastquestions, qandahelp and DeeepSolve have the single phrase.",
+   "number": 26,
+   "options": {
+    "A": "natural rights",
+    "B": "civic rights",
+    "C": "economic rights",
+    "D": "social rights"
+   },
+   "solution": "The right to work in any part of the country is regarded as a civic right. Civic rights pertain to the rights of citizens to participate fully in the social and economic life of their country.",
+   "stem": "The right to work in any part of the country can be regarded as"
+  },
+  {
+   "correct": "A",
+   "id": "waec-civ-2024-027",
+   "number": 27,
+   "options": {
+    "A": "wealth",
+    "B": "gender",
+    "C": "age",
+    "D": "religion"
+   },
+   "solution": "Political participation can be limited by wealth. Individuals with limited financial resources may find it challenging to engage fully in political activities due to barriers such as campaign costs.",
+   "stem": "Political participation can be limited by"
+  },
+  {
+   "correct": "B",
+   "id": "waec-civ-2024-028",
+   "note": "FIXED 2026-12-11: full option as on 9japastquestions and qandahelp; Myschool/DanTops truncate it to 'subjecting citizens to the wishes'.",
+   "number": 28,
+   "options": {
+    "A": "subjecting citizens to the wishes of leaders",
+    "B": "guarding and protecting sensitive election materials",
+    "C": "suppressing opposition to the government",
+    "D": "helping the incumbent government to continue in office"
+   },
+   "solution": "One of the roles of the police as an important pillar of democracy is to guard and protect sensitive election materials. This ensures the integrity and security of the electoral process.",
+   "stem": "One of the roles of the police as an important pillar of democracy is"
+  },
+  {
+   "correct": "C",
+   "id": "waec-civ-2024-029",
+   "note": "FIXED 2026-12-11: 'unfair treatments' as on 9japastquestions and qandahelp; Myschool/DanTops have 'unfair treatment'. FIXED 2026-12-11: 'Crimes' (the real body is the Economic and Financial Crimes Commission) as on 9japastquestions and qandahelp; Myschool/DanTops have 'Crime'.",
+   "number": 29,
+   "options": {
+    "A": "Independent Corrupt Practices Commission",
+    "B": "Economic and Financial Crimes Commission",
+    "C": "public complaint commission /ombudsman",
+    "D": "International Labour Commission"
+   },
+   "solution": "The Public Complaint Commission/Ombudsman was set up to address unfair treatments of citizens by public servants. This institution investigates complaints of citizens by public servants and ensures accountability.",
+   "stem": "Which of the following institutions was set up to address the unfair treatments of citizens by public servants?"
+  },
+  {
+   "correct": "B",
+   "id": "waec-civ-2024-030",
+   "number": 30,
+   "options": {
+    "A": "awareness of their activities",
+    "B": "confrontation in some sensitive issues",
+    "C": "overbearing external influence",
+    "D": "open nature of the organisation"
+   },
+   "solution": "Some Civil Society Organizations do not get the needed attention from the government because of confrontation in some sensitive issues. This can lead to strained relationships with government bodies.",
+   "stem": "Some civil society organizations do not get the needed attention from the government because of"
+  },
+  {
+   "correct": "A",
+   "id": "waec-civ-2024-031",
+   "note": "FIXED 2026-12-11: singular 'reason' and '(UDHR)' as on 9japastquestions and qandahelp; Myschool/DanTops have 'The reasons ... [UDHR] ... is because of'. FIXED 2026-12-11: 'human beings' as on 9japastquestions; Myschool/DanTops have 'human being' (qandahelp truncates the option). FIXED 2026-12-11: 'leads to violation of another right' as on 9japastquestions and qandahelp; Myschool/DanTops have 'leads to the violation of another right'. FIXED 2026-12-11: 'key values and rights of human beings' as on 9japastquestions and qandahelp; Myschool/DanTops have 'key values and the rights of human beings'.",
+   "number": 31,
+   "options": {
+    "A": "they concern individuals directly and influence their peaceful existence as human beings",
+    "B": "the violation of one right often leads to violation of another right",
+    "C": "they embody key values and rights of human beings",
+    "D": "They enable individuals to speak up and challenge poor treatment from a public authority"
+   },
+   "solution": "The seven core freedoms of the UDHR are important because they concern individuals directly and influence their peaceful existence as human beings. These freedoms are fundamental to ensuring human dignity and peace.",
+   "stem": "The reason the seven core freedoms of the Universal Declaration of Human Rights (UDHR) are so important is because"
+  },
+  {
+   "correct": "C",
+   "id": "waec-civ-2024-032",
+   "note": "FIXED 2026-12-11: singular 'role' and '(UDHR)' as on 9japastquestions and qandahelp; Myschool/DanTops have 'The roles ... [UDHR] include'.",
+   "number": 32,
+   "options": {
+    "A": "incorporation of UDHR into the national constitution",
+    "B": "Enacting laws that promote the objectives of UDHR",
+    "C": "tolerance of other people's views, opinions, beliefs, etc",
+    "D": "carrying out advocacy programs through the mass media"
+   },
+   "solution": "The role of individuals in the UDHR includes tolerance of other people's views, opinions, beliefs etc. This fosters a respectful and inclusive environment in society.",
+   "stem": "The role of individuals in the Universal Declaration of Human Rights (UDHR) includes"
+  },
+  {
+   "correct": "C",
+   "id": "waec-civ-2024-033",
+   "number": 33,
+   "options": {
+    "A": "favouritism",
+    "B": "nepotism",
+    "C": "red-tapism",
+    "D": "patriotism"
+   },
+   "solution": "Bureaucracy in public service often refers to red-tapism, which involves excessive adherence to rules and formalities, potentially causing delays and inefficiencies.",
+   "stem": "Bureaucracy in public service simply means"
+  },
+  {
+   "correct": "B",
+   "id": "waec-civ-2024-034",
+   "note": "FIXED 2026-12-11: 'overdependence on crude oil' as on 9japastquestions and qandahelp; Myschool/DanTops have 'over-dependency in crude oil'.",
+   "number": 34,
+   "options": {
+    "A": "overdependence on crude oil",
+    "B": "abandonment of many projects",
+    "C": "large-scale unemployment",
+    "D": "poor standard of living"
+   },
+   "solution": "Constant changes in public service can lead to the abandonment of many projects. Frequent shifts in policy or leadership may disrupt ongoing initiatives and lead to incomplete or neglected projects.",
+   "stem": "Constant changes in public service has led to"
+  },
+  {
+   "correct": "A",
+   "id": "waec-civ-2024-035",
+   "note": "FIXED 2026-12-11: no leading 'The' as on 9japastquestions and qandahelp; Myschool/DanTops have 'The government ...'. FIXED 2026-12-11: singular 'an individual' as on 9japastquestions and qandahelp; Myschool/DanTops have 'individuals'.",
+   "number": 35,
+   "options": {
+    "A": "government should be subject to the law",
+    "B": "the law should be subject to the government",
+    "C": "law should be made in respect of an individual",
+    "D": "the law should be subject to traditional rulers"
+   },
+   "solution": "The rule of law requires that government should be subject to the law. This principle ensures that everyone, including government officials, is accountable under the law.",
+   "stem": "The rule of law requires that"
+  },
+  {
+   "correct": "B",
+   "id": "waec-civ-2024-036",
+   "note": "FIXED 2026-12-11: 'programmes are aimed at' as on 9japastquestions and qandahelp; Myschool/DanTops have 'programs aimed at'. FIXED 2026-12-11: 'wants' as on 9japastquestions; Myschool/DanTops have 'want'.",
+   "number": 36,
+   "options": {
+    "A": "become exceedingly wealthy",
+    "B": "be self sufficient",
+    "C": "be physically strong",
+    "D": "have all their wants met"
+   },
+   "solution": "Youth empowerment programmes are aimed at giving the youth the opportunity to be self-sufficient. These programs focus on equipping young people with skills and resources to become independent and productive members of society.",
+   "stem": "Youth empowerment programmes are aimed at giving the youth the opportunity to"
+  },
+  {
+   "correct": "B",
+   "id": "waec-civ-2024-037",
+   "note": "FIXED 2026-12-11: 'behaviour' and plural 'addicts' as on qandahelp; Myschool/DanTops have 'behavior' and singular 'addict' (9japastquestions adds a dangling 'can').",
+   "number": 37,
+   "options": {
+    "A": "can quit by themselves",
+    "B": "need support and treatment",
+    "C": "can relocate to a new environment",
+    "D": "should take a lesser dosage of drugs"
+   },
+   "solution": "To end the compulsive behaviour of drug addiction, drug addicts need support and treatment. Professional help and support systems are crucial for recovery and overcoming addiction.",
+   "stem": "To end the compulsive behaviour of drug addiction, drug addicts"
+  },
+  {
+   "correct": "A",
+   "id": "waec-civ-2024-038",
+   "note": "FIXED 2026-12-11: 'through' as on 9japastquestions and qandahelp; Myschool/DanTops have 'by'. FIXED 2026-12-11: 'counselling' as on 9japastquestions and qandahelp; Myschool/DanTops have 'counseling'. FIXED 2026-12-11: 'the drug abusers' responsibilities' as on 9japastquestions and qandahelp; Myschool/DanTops have 'the drug user responsibilities'.",
+   "number": 38,
+   "options": {
+    "A": "counselling and rehabilitation",
+    "B": "Hiding or throwing out drugs",
+    "C": "taking over the drug abusers' responsibilities",
+    "D": "covering up or making excuses for the drug abuser"
+   },
+   "solution": "One can support a person with a substance abuse problem through counselling and rehabilitation. These methods provide the necessary support and treatment for recovery and overcoming addiction.",
+   "stem": "One can support a person with substance abuse problem through"
+  },
+  {
+   "correct": "C",
+   "id": "waec-civ-2024-039",
+   "number": 39,
+   "options": {
+    "A": "schooling",
+    "B": "love",
+    "C": "employment",
+    "D": "protection"
+   },
+   "solution": "Trafficked persons are mainly lured with a promise of employment. Traffickers exploit the promise of job opportunities to deceive and coerce individuals into trafficking situations.",
+   "stem": "Trafficked persons are mainly lured with a promise of"
+  },
+  {
+   "correct": "C",
+   "id": "waec-civ-2024-040",
+   "number": 40,
+   "options": {
+    "A": "donations",
+    "B": "import duties",
+    "C": "taxes on goods",
+    "D": "utility bills"
+   },
+   "solution": "A major source of funds to local government authorities is taxes on goods. These taxes provide revenue for local governments to fund public services and infrastructure.",
+   "stem": "A major source of funds to local government authorities is"
+  },
+  {
+   "correct": "D",
+   "id": "waec-civ-2024-041",
+   "number": 41,
+   "options": {
+    "A": "discipline",
+    "B": "empathy",
+    "C": "maturity",
+    "D": "understanding"
+   },
+   "solution": "Understanding is a key factor in fostering cooperation among members of society. Understanding others' perspectives and needs facilitates effective collaboration and mutual support.",
+   "stem": "Which of the following is the key factor in fostering cooperation among members of the society"
+  },
+  {
+   "correct": "B",
+   "id": "waec-civ-2024-042",
+   "note": "FIXED 2026-12-11: 'B-Cells' as on 9japastquestions and qandahelp; Myschool/DanTops have 'B-cell'. FIXED 2026-12-11: 'T-Cells' as on 9japastquestions and qandahelp; Myschool/DanTops have 'T-cell'. FIXED 2026-12-11: 'NK Cells' as on 9japastquestions and qandahelp; Myschool/DanTops have 'NK cell'. FIXED 2026-12-11: 'Red blood cells' as on 9japastquestions; Myschool/DanTops have 'Red blood'.",
+   "number": 42,
+   "options": {
+    "A": "B-Cells",
+    "B": "T-Cells",
+    "C": "NK Cells",
+    "D": "Red blood cells"
+   },
+   "solution": "HIV primarily targets and attacks T-Cells, which are a type of white blood cell crucial for the immune system. The destruction of these cells impairs the body's ability to fight infections.",
+   "stem": "Which of the immune system cells does HIV target or attack"
+  },
+  {
+   "correct": "B",
+   "id": "waec-civ-2024-043",
+   "note": "FIXED 2026-12-11: 'a plague' as on 9japastquestions and qandahelp; Myschool/DanTops have 'the plague'.",
+   "number": 43,
+   "options": {
+    "A": "can see, feel, and touch",
+    "B": "believe in and imbibe",
+    "C": "avoid like a plague",
+    "D": "known as an agent of civic education"
+   },
+   "solution": "Values are what we believe in and imbibe. They represent fundamental beliefs and principles that guide behavior and decision-making.",
+   "stem": "Values are what we?"
+  },
+  {
+   "correct": "C",
+   "id": "waec-civ-2024-044",
+   "note": "FIXED 2026-12-11: 'inculcated by parents' as on 9japastquestions and qandahelp; Myschool/DanTops have 'included by parent'.",
+   "number": 44,
+   "options": {
+    "A": "tax evasion",
+    "B": "arrest of criminals",
+    "C": "fairness to all",
+    "D": "mob action"
+   },
+   "solution": "One of the citizenship values inculcated by parents into their children is fairness to all. Teaching children to be fair and just is important for fostering good citizenship.",
+   "stem": "One of the citizenship values inculcated by parents into their children includes"
+  },
+  {
+   "correct": "D",
+   "id": "waec-civ-2024-045",
+   "number": 45,
+   "options": {
+    "A": "humility",
+    "B": "obedience",
+    "C": "strength",
+    "D": "courage"
+   },
+   "solution": "The boldness to be honest in persecution is a manifestation of courage. Courage involves standing up for one's beliefs and values, even in the face of adversity.",
+   "stem": "The boldness to be honest in persecution is a manifestation of?"
+  },
+  {
+   "correct": "B",
+   "id": "waec-civ-2024-046",
+   "number": 46,
+   "options": {
+    "A": "civic socialism",
+    "B": "citizenship education",
+    "C": "citizenship socialism",
+    "D": "cultural education"
+   },
+   "solution": "Civic education is also called Citizenship education. This term emphasizes the role of education in preparing individuals to participate effectively in their communities and democracies.",
+   "stem": "Civic education is also called"
+  },
+  {
+   "correct": "D",
+   "id": "waec-civ-2024-047",
+   "number": 47,
+   "options": {
+    "A": "family",
+    "B": "print and electronic media",
+    "C": "pressure group",
+    "D": "ministry of labour and productivity"
+   },
+   "solution": "The Ministry of Labour and Productivity is not typically considered an agent of Civic education. Agents of Civic education include family, media and pressure groups.",
+   "stem": "Which of the following is not an agent of civic education"
+  },
+  {
+   "correct": "B",
+   "id": "waec-civ-2024-048",
+   "note": "FIXED 2026-12-11: plural 'parents' as on 9japastquestions and qandahelp; Myschool/DanTops have singular 'parent'.",
+   "number": 48,
+   "options": {
+    "A": "peers",
+    "B": "parents",
+    "C": "society",
+    "D": "school"
+   },
+   "solution": "The fundamental agent in children's guidance, training and education is parents. Parents play a crucial role in shaping their children's guidance, training and behavior from an early age.",
+   "stem": "The fundamental agent in children's guidance, training, and education is?"
+  },
+  {
+   "correct": "B",
+   "id": "waec-civ-2024-049",
+   "number": 49,
+   "options": {
+    "A": "registration",
+    "B": "birth",
+    "C": "marriage",
+    "D": "naturalization"
+   },
+   "solution": "The most common method of acquiring the citizenship of a country is by birth. Citizenship by birth is a fundamental aspect of an individual's identity and status in a country.",
+   "stem": "The most common method of acquiring the citizenship of a country is by"
+  },
+  {
+   "correct": "C",
+   "id": "waec-civ-2024-050",
+   "number": 50,
+   "options": {
+    "A": "integrity",
+    "B": "love",
+    "C": "justice",
+    "D": "honesty"
+   },
+   "solution": "The qualities of being fair and reasonable in the way that people are treated is known as justice. Justice ensures that individuals are treated fairly and equitably, according to established laws and standards.",
+   "stem": "The qualities of being fair and reasonable in the way that people are treated is known as"
+  }
+ ],
+ "source": "myschool.ng/classroom/civic-education?exam_type=waec (Myschool Q598-Q657) + dantopsacademy.com.ng/questions/waec/civic-education/2024 + qandahelp.com/waec-ssce-internal/civic-education/2024 + 9japastquestions.com/questions/waec/civic-education/2024-objective \u2014 collected free with no account, verified and fixed 2026-12-11",
+ "subject": "Civic Education",
+ "subjectSlug": "civic-education",
+ "totalQuestions": 50,
+ "type": "objective",
+ "year": 2024
+}

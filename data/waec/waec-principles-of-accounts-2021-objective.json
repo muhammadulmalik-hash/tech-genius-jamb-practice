@@ -1,0 +1,707 @@
+{
+ "paper": "WAEC Principles of Accounts 2021 Objective",
+ "subject": "Principles of Accounts",
+ "subjectSlug": "principles-of-accounts",
+ "year": 2021,
+ "type": "objective",
+ "diet": "single-paper-per-year (one paper per year; May/June and GCE not split)",
+ "source": "9japastquestions.com/questions/waec/accounting/2021-objective (full 50-question paper) — collected free with no account, verified and fixed 2026-12-10; second source DanTops Academy worked solutions (Q1, Q6, Q9, Q11, Q13, Q14, Q23, Q24, Q29, Q30, Q32, Q36, Q38, Q41, Q46) + Myschool cross-check copy (Q1551–Q1600) + studilink.site full-paper text + patstune.org full 2021 key",
+ "collected": "2026-12-10",
+ "collectedBy": "9japastquestions.com (no account, free)",
+ "totalQuestions": 50,
+ "collectedSoFar": 50,
+ "optionsObserved": 4,
+ "purpose": "bank",
+ "note": "Full 50-question paper adopted 2026-12-10 from 9japastquestions.com (WAEC Accounting 2021 Objective, free, no account). Myschool shows FOUR options (A–D) while real WAEC papers have five; this paper is a 4-option version. Second-source check: DanTops Academy worked solutions, the Myschool cross-check copy (Q1551–Q1600), studilink.site's full-paper text and patstune.org's full 2021 key. Fixes: Q9 (key corrected D -> C: goods returned to a supplier are debited to the Supplier's Account and credited to Purchases Returns), Q30 (key corrected D -> B: subsidiary books record transactions of a similar nature), Q8 (option D wording 'of asset' -> 'on asset'). Q1 (source document) and Q23 (interpretation) are kept as keyed by 9JP/patstune against Myschool/DanTops recorded keys — see the question notes for the reasoning. No questions flagged; 50 usable.",
+ "questions": [
+  {
+   "id": "waec-acc-2021-001",
+   "number": 1,
+   "stem": "The original record containing the details of a transaction which serves as a basis for posting is a",
+   "options": {
+    "A": "general ledger",
+    "B": "source document",
+    "C": "subsidiary book",
+    "D": "trial balance"
+   },
+   "correct": "B",
+   "solution": "A source document (invoice, receipt, voucher) is the original record created when a transaction takes place; it contains the details of the transaction (date, amount, parties) and is the evidence from which entries are first recorded in the books of original entry and then posted to the ledger.",
+   "note": "FIXED 2026-12-10: option B case normalised 'Source document' -> 'source document'. Key B kept: Myschool and DanTops record C (subsidiary book), but the question's wording is the textbook definition of a source document ('original record containing the details of a transaction'), DanTops' own class notes call source documents 'the original records', and patstune and Skolra also key B (source document). Solution rewritten (9JP's explanation wrongly called source documents 'the books of original entry')."
+  },
+  {
+   "id": "waec-acc-2021-002",
+   "number": 2,
+   "stem": "In the preparation of financial statements, full disclosure of minor events are ignored in line with",
+   "options": {
+    "A": "accrual concept",
+    "B": "money measurement concept",
+    "C": "business entity concept",
+    "D": "materiality concept"
+   },
+   "correct": "D",
+   "solution": "The materiality concept states that only items of material value should be recorded; the amount considered material can vary from one organization to another."
+  },
+  {
+   "id": "waec-acc-2021-003",
+   "number": 3,
+   "stem": "A limitation of the money measurement concept is that",
+   "options": {
+    "A": "it results in inaccurate financial statements",
+    "B": "financial statement is not easily understood",
+    "C": "important non-monetary activities are not reported",
+    "D": "the reports are not comparable to that of other businesses"
+   },
+   "correct": "C",
+   "solution": "The money measurement concept states that only events with monetary value should be recorded; significant non-monetary events are ignored due to this limitation."
+  },
+  {
+   "id": "waec-acc-2021-004",
+   "number": 4,
+   "stem": "Where partners maintain a fluctuating capital account, partners' share of profit is credited to",
+   "options": {
+    "A": "capital account",
+    "B": "profit and loss appropriation account",
+    "C": "current account",
+    "D": "profit and loss account"
+   },
+   "correct": "A",
+   "solution": "A fluctuating capital account means partners do not keep a separate current account; all events relating partners to the business are recorded directly in the capital account.",
+   "note": "Key A kept. Patstune keys C (current account), which is wrong: under a fluctuating capital account there is no separate current account — every partner item, including the share of profit, is entered directly in the capital account. Myschool and 9JP key A; Skolra also keys A with the same reasoning."
+  },
+  {
+   "id": "waec-acc-2021-005",
+   "number": 5,
+   "stem": "The difference between the market value of goods produced and the cost of production is",
+   "options": {
+    "A": "net profit on goods sold",
+    "B": "gross profit on manufacturing",
+    "C": "closing stock of work-in-progress",
+    "D": "prime cost of manufacturing"
+   },
+   "correct": "B",
+   "solution": "When the market value of goods is valued above the cost of production, the difference is the gross profit on manufacturing."
+  },
+  {
+   "id": "waec-acc-2021-006",
+   "number": 6,
+   "stem": "Use the following information to answer questions 6 and 7. Attama and Wawa were in partnership sharing profits and losses in the ratio 4:3. Attama was entitled to a salary of D13,000 per annum. A net profit of D34,000 was made for the year. The residual profit of the business for the year is",
+   "options": {
+    "A": "D47,000",
+    "B": "D34,000",
+    "C": "D22,000",
+    "D": "D21,000"
+   },
+   "correct": "D",
+   "solution": "Residual profit is gotten after deducting partners' personal entitlement (salary): D34,000 - D13,000 = D21,000."
+  },
+  {
+   "id": "waec-acc-2021-007",
+   "number": 7,
+   "stem": "Use the following information to answer questions 6 and 7. Attama and Wawa were in partnership sharing profits and losses in the ratio 4:3. Attama was entitled to a salary of D13,000 per annum. A net profit of D34,000 was made for the year. Attama's share of profit is",
+   "options": {
+    "A": "D21,000",
+    "B": "D19,428",
+    "C": "D12,000",
+    "D": "D9,000"
+   },
+   "correct": "C",
+   "solution": "Attama's share of the residual profit = 4/7 x D21,000 = D12,000 (based on the 4:3 profit-sharing ratio)."
+  },
+  {
+   "id": "waec-acc-2021-008",
+   "number": 8,
+   "stem": "Reducing balance method charges depreciation as fixed percentage of the",
+   "options": {
+    "A": "net book value of asset",
+    "B": "cost of asset",
+    "C": "market value of asset",
+    "D": "accumulated depreciation on asset"
+   },
+   "correct": "A",
+   "solution": "Under the reducing balance method, depreciation is charged as a fixed percentage of the asset's net book value each year.",
+   "note": "FIXED 2026-12-10: option D wording 'accumulated depreciation of asset' -> 'accumulated depreciation on asset' (Myschool, studilink and patstune all print 'on asset'). Key A unchanged."
+  },
+  {
+   "id": "waec-acc-2021-009",
+   "number": 9,
+   "stem": "Goods returned to the supplier is recorded in the accounts as: debit",
+   "options": {
+    "A": "Sales Returns Account; credit Supplier's Account",
+    "B": "Purchases Returns Account; credit Supplier's Account",
+    "C": "Supplier's Account; credit Purchases Returns Account",
+    "D": "Supplier's Account; credit Purchases Account"
+   },
+   "correct": "C",
+   "solution": "Goods returned to a supplier are returns outwards: the amount owed to the supplier falls, so the Supplier's Account is debited, and the Purchases Returns Account is credited to record the returns.",
+   "note": "FIXED 2026-12-10: key corrected D -> C. The correct entry for goods returned to a supplier is debit Supplier's Account, credit Purchases Returns Account. Myschool keys C, DanTops records C and its worked explanation concludes C, and patstune keys C. 9JP's own explanation ('credit Purchases Returns Account/Purchases Account') is self-contradictory. Solution rewritten."
+  },
+  {
+   "id": "waec-acc-2021-010",
+   "number": 10,
+   "stem": "Net profit of a sole proprietor is transferred to the",
+   "options": {
+    "A": "profit and loss account",
+    "B": "profit and loss appropriation account",
+    "C": "capital account",
+    "D": "drawings account"
+   },
+   "correct": "C",
+   "solution": "Net profit of a sole proprietor is credited to the capital account, as net profit adds to capital."
+  },
+  {
+   "id": "waec-acc-2021-011",
+   "number": 11,
+   "stem": "Accounting evolved out of the need of businesses for",
+   "options": {
+    "A": "profit making",
+    "B": "record keeping",
+    "C": "increasing sales",
+    "D": "obtaining finance"
+   },
+   "correct": "B",
+   "solution": "In the early eighteenth century, as more people entrusted their wealth to others, the need for proper stewardship and record keeping led to the birth of accounting."
+  },
+  {
+   "id": "waec-acc-2021-012",
+   "number": 12,
+   "stem": "Sales account was undercast by GH¢1,000. When this is corrected, both the gross profit and the net profit would",
+   "options": {
+    "A": "increase by GH¢2,000",
+    "B": "increase by GH¢1,000",
+    "C": "decrease by GH¢1,000",
+    "D": "decrease by GH¢2,000"
+   },
+   "correct": "B",
+   "solution": "If sales is undercast, profit is undercast by the same amount; when discovered and corrected, both gross and net profit increase by the amount of the undercast (GH¢1,000)."
+  },
+  {
+   "id": "waec-acc-2021-013",
+   "number": 13,
+   "stem": "Use the following information to answer questions 13 and 14. Sales for the year Le450,000; Purchases for the year Le230,000; Opening stock Le60,000; Closing stock Le40,000. The stock turnover period for the year is",
+   "options": {
+    "A": "88 days",
+    "B": "73 days",
+    "C": "58 days",
+    "D": "41 days"
+   },
+   "correct": "B",
+   "solution": "Cost of goods sold = 60,000+230,000-40,000 = Le250,000. Average stock = (60,000+40,000)/2 = Le50,000. Stock turnover = 250,000/50,000 = 5 times. Stock turnover period = 365/5 = 73 days.",
+   "note": "Key B kept. DanTops claims A (88 days) but its stem omits the data table and it shows no working; with the paper's data, cost of goods sold = 60,000 + 230,000 - 40,000 = Le250,000, average stock = (60,000 + 40,000) / 2 = Le50,000, turnover = 5 times, period = 365 / 5 = 73 days. Patstune also keys B."
+  },
+  {
+   "id": "waec-acc-2021-014",
+   "number": 14,
+   "stem": "Use the following information to answer questions 13 and 14. Sales for the year Le450,000; Purchases for the year Le230,000; Opening stock Le60,000; Closing stock Le40,000. The mark-up is",
+   "options": {
+    "A": "88%",
+    "B": "80%",
+    "C": "44.44%",
+    "D": "26.67%"
+   },
+   "correct": "B",
+   "solution": "Profit = Sales - Cost of goods sold = Le450,000 - Le250,000 = Le200,000. Mark-up = profit/cost = 200,000/250,000 = 0.80 = 80%.",
+   "note": "Key B kept. DanTops claims C (44.44%) but 44.44% is profit/sales (200,000/450,000) — the margin, not the mark-up. Mark-up = profit/cost of goods sold = 200,000/250,000 = 80%. Patstune also keys B."
+  },
+  {
+   "id": "waec-acc-2021-015",
+   "number": 15,
+   "stem": "Company as a legal entity means that it",
+   "options": {
+    "A": "must always have a company lawyer",
+    "B": "can sue and be sued",
+    "C": "must settle disputes among shareholders in court",
+    "D": "should prepare accounts approved by a lawyer"
+   },
+   "correct": "B",
+   "solution": "As a legal entity, a company can sue and be sued in its own name."
+  },
+  {
+   "id": "waec-acc-2021-016",
+   "number": 16,
+   "stem": "The type of stock recorded in the trading account of a manufacturing business is",
+   "options": {
+    "A": "raw materials",
+    "B": "work-in-progress",
+    "C": "consumables",
+    "D": "finished goods"
+   },
+   "correct": "D",
+   "solution": "In the trading account, only finished stock/goods are carried in; raw materials and work-in-progress relate to the manufacturing account."
+  },
+  {
+   "id": "waec-acc-2021-017",
+   "number": 17,
+   "stem": "Accounts of fixed assets are kept in the",
+   "options": {
+    "A": "purchases ledger",
+    "B": "private ledger",
+    "C": "sales ledger",
+    "D": "general ledger"
+   },
+   "correct": "D",
+   "solution": "Fixed asset accounts are recorded in the general ledger."
+  },
+  {
+   "id": "waec-acc-2021-018",
+   "number": 18,
+   "stem": "Recurrent expenditure of a local government include",
+   "options": {
+    "A": "erection of market stalls",
+    "B": "repayment of loans",
+    "C": "purchase of office equipment",
+    "D": "purchase of office stationery"
+   },
+   "correct": "D",
+   "solution": "Recurrent expenditure is expenditure that re-occurs every year; an example is the purchase of stationery, unlike capital items such as market stalls or equipment."
+  },
+  {
+   "id": "waec-acc-2021-019",
+   "number": 19,
+   "stem": "The accounting principle of double entry states that",
+   "options": {
+    "A": "debit the giver and credit the receiver",
+    "B": "assets must be equal to capital plus liabilities",
+    "C": "every debit entry must have a corresponding credit entry",
+    "D": "debit entries increase liabilities while credit entries increase assets"
+   },
+   "correct": "C",
+   "solution": "According to Lucas Pacioli, the principle of double entry states that for every debit entry, there must be a corresponding credit entry."
+  },
+  {
+   "id": "waec-acc-2021-020",
+   "number": 20,
+   "stem": "Lima paid off a debt of D2,500 owed to Dongo by cash. The entries in Lima's books are",
+   "options": {
+    "A": "debit Cash D2,500; credit Dongo D2,500",
+    "B": "debit Dongo D2,500; credit Cash D2,500",
+    "C": "debit Bad Debt D2,500; credit Dongo D2,500",
+    "D": "debit Dongo D2,500; credit Bad Debt D2,500"
+   },
+   "correct": "B",
+   "solution": "Since Lima is a debtor to Dongo and is paying cash, cash goes out (credit) and the creditor (Dongo) balance reduces (debit): Dr Dongo (Creditor) Account, Cr Cash Account."
+  },
+  {
+   "id": "waec-acc-2021-021",
+   "number": 21,
+   "stem": "The petty cash account has an imprest of GH¢36,000 and a debit balance of GH¢10,000 at the end of the month. The reimbursement required would be",
+   "options": {
+    "A": "GH¢46,000",
+    "B": "GH¢36,000",
+    "C": "GH¢26,000",
+    "D": "GH¢10,000"
+   },
+   "correct": "C",
+   "solution": "GH¢10,000 is the remaining amount in the imprest; the petty cashier must be reimbursed with GH¢26,000 to restore the imprest to GH¢36,000."
+  },
+  {
+   "id": "waec-acc-2021-022",
+   "number": 22,
+   "stem": "Commercial activities undertaken by a social club to raise funds include",
+   "options": {
+    "A": "donation",
+    "B": "bar",
+    "C": "grant",
+    "D": "subscription"
+   },
+   "correct": "B",
+   "solution": "At times, social clubs operate a bar as a commercial activity to raise funds for the organization."
+  },
+  {
+   "id": "waec-acc-2021-023",
+   "number": 23,
+   "stem": "The final stage of accounting process is",
+   "options": {
+    "A": "interpretation",
+    "B": "recording",
+    "C": "reporting",
+    "D": "summarizing"
+   },
+   "correct": "A",
+   "solution": "The accounting process runs recording, classifying, summarising, analysing and interpreting; interpretation — explaining the meaning of the results from the accounting reports so users can make decisions — is the final stage.",
+   "note": "Key A kept. Myschool and DanTops record C (reporting), but patstune keys A and the standard textbook framing (AICPA definition: recording, classifying, summarising and 'interpreting the results thereof') makes interpretation the final stage of the accounting process."
+  },
+  {
+   "id": "waec-acc-2021-024",
+   "number": 24,
+   "stem": "The value of goods sent to a branch is debited to the",
+   "options": {
+    "A": "Goods Sent to Branch Account",
+    "B": "Branch Debtors Account",
+    "C": "Branch Adjustment Account",
+    "D": "Branch Stock Account"
+   },
+   "correct": "D",
+   "solution": "When goods are sent to a branch, the entry is debit Branch Stock Account, credit Branch Stock Adjustment Account (in the head office books)."
+  },
+  {
+   "id": "waec-acc-2021-025",
+   "number": 25,
+   "stem": "The major source of revenue for the central federal government is",
+   "options": {
+    "A": "tenement rate",
+    "B": "excise duty",
+    "C": "market toll",
+    "D": "parking toll"
+   },
+   "correct": "B",
+   "solution": "Excise duty is the major source of revenue to the central federal government, compared to tenement rate, market toll and parking toll which are local government revenue sources."
+  },
+  {
+   "id": "waec-acc-2021-026",
+   "number": 26,
+   "stem": "A business includes 50% mark-up on all its products. This would mean margin of",
+   "options": {
+    "A": "66⅔%",
+    "B": "66⅓%",
+    "C": "33⅔%",
+    "D": "33⅓%"
+   },
+   "correct": "D",
+   "solution": "If mark-up is 50% (½), margin = mark-up/(1+mark-up) = ½ ÷ 1½ = ⅓ = 33⅓%."
+  },
+  {
+   "id": "waec-acc-2021-027",
+   "number": 27,
+   "stem": "Use the following information to answer questions 27 and 28. Gross profit 50,400; Discounts received 3,300; Discounts allowed 2,500; Net profit 26,500; Cost of goods sold 184,000. Sales for the period is",
+   "options": {
+    "A": "GH¢234,400",
+    "B": "GH¢210,500",
+    "C": "GH¢133,600",
+    "D": "GH¢76,900"
+   },
+   "correct": "A",
+   "solution": "Sales = Cost of goods sold + Gross profit = 184,000 + 50,400 = GH¢234,400."
+  },
+  {
+   "id": "waec-acc-2021-028",
+   "number": 28,
+   "stem": "Use the following information to answer questions 27 and 28. Gross profit 50,400; Discounts received 3,300; Discounts allowed 2,500; Net profit 26,500; Cost of goods sold 184,000. Other operating expenses for the period is",
+   "options": {
+    "A": "GH¢27,300",
+    "B": "GH¢25,700",
+    "C": "GH¢24,700",
+    "D": "GH¢23,900"
+   },
+   "correct": "C",
+   "solution": "Net profit = Gross profit + Discount received - Operating expenses - Discount allowed. 26,500 = 50,400 + 3,300 - Operating expenses - 2,500, so Operating expenses = GH¢24,700."
+  },
+  {
+   "id": "waec-acc-2021-029",
+   "number": 29,
+   "stem": "All cash transactions of a not-for-profit making organization are recorded in a",
+   "options": {
+    "A": "three-column cash book",
+    "B": "income and expenditure account",
+    "C": "subscriptions account",
+    "D": "receipts and payments account"
+   },
+   "correct": "D",
+   "solution": "While profit-making organizations use a cash book to record cash transactions, not-for-profit organizations use a receipts and payments account."
+  },
+  {
+   "id": "waec-acc-2021-030",
+   "number": 30,
+   "stem": "Subsidiary books of account are used to record transactions",
+   "options": {
+    "A": "made in the same period",
+    "B": "of a similar nature",
+    "C": "involving minor amounts",
+    "D": "without source documents"
+   },
+   "correct": "B",
+   "solution": "Subsidiary books (books of original/prime entry) are specialised journals set up to collect transactions of a similar nature together — all credit sales in the sales day book, all credit purchases in the purchases day book, and so on — before totals are posted to the ledger. They are always prepared from source documents, never without them.",
+   "note": "FIXED 2026-12-10: key corrected D -> B. Subsidiary books group transactions of a similar nature; DanTops' own worked explanation states B is the true answer and D is wrong ('Subsidiary books are always prepared from source documents, never without them'), and patstune keys B. 9JP's explanation ('transactions that do not have a source document') is plainly wrong. Solution rewritten."
+  },
+  {
+   "id": "waec-acc-2021-031",
+   "number": 31,
+   "stem": "Members of a not-for-profit making organization",
+   "options": {
+    "A": "earn dividend on their contributions",
+    "B": "do not receive surplus at the end of the year",
+    "C": "are paid interest on their contributions",
+    "D": "share profits according to their contributions"
+   },
+   "correct": "B",
+   "solution": "Unlike profit-making organizations where profits are distributed to owners, in not-for-profit organizations the surpluses that stand as profit are not shared among members."
+  },
+  {
+   "id": "waec-acc-2021-032",
+   "number": 32,
+   "stem": "Accounting information that is useful for the intended purpose and would make a difference in decision making is",
+   "options": {
+    "A": "comparable",
+    "B": "consistent",
+    "C": "relevant",
+    "D": "reliable"
+   },
+   "correct": "C",
+   "solution": "When accounting information is useful for the purpose it is meant for and influences decision-making, such information is said to be relevant."
+  },
+  {
+   "id": "waec-acc-2021-033",
+   "number": 33,
+   "stem": "Manufacturing account is prepared to determine the",
+   "options": {
+    "A": "cost of goods sold",
+    "B": "cost of goods produced",
+    "C": "profit on goods produced",
+    "D": "value of work-in-progress"
+   },
+   "correct": "B",
+   "solution": "A manufacturing account is prepared to determine the cost of finished goods produced during a period."
+  },
+  {
+   "id": "waec-acc-2021-034",
+   "number": 34,
+   "stem": "The concept that enables a business to determine the actual profit or loss for a particular period is",
+   "options": {
+    "A": "accrual concept",
+    "B": "business entity concept",
+    "C": "consistency concept",
+    "D": "going concern concept"
+   },
+   "correct": "A",
+   "solution": "The accrual concept ensures that costs and revenue related to a particular accounting period are recorded and identified for that relevant year, enabling determination of actual profit or loss."
+  },
+  {
+   "id": "waec-acc-2021-035",
+   "number": 35,
+   "stem": "An amount set aside out of profit for a specific purpose is a",
+   "options": {
+    "A": "reserve",
+    "B": "liability",
+    "C": "provision",
+    "D": "discount"
+   },
+   "correct": "A",
+   "solution": "A reserve is part of profit that is not distributed; it is set aside for some specific purpose."
+  },
+  {
+   "id": "waec-acc-2021-036",
+   "number": 36,
+   "stem": "Use the following information to answer questions 36 and 37. Creditors (01/01/19) N223,000; Creditors (31/12/19) N316,000; Credit purchases N1,426,000; Discount received N64,000; Company's cheque dishonoured N90,000. Payment to creditors is",
+   "options": {
+    "A": "N1,423,000",
+    "B": "N1,359,000",
+    "C": "N1,333,000",
+    "D": "N1,295,000"
+   },
+   "correct": "B",
+   "solution": "Using the Total Creditors Account: Bal b/d 223,000 + Credit purchases 1,426,000 + Dishonoured cheque 90,000 = 1,739,000, less Discount received 64,000 and closing balance 316,000, leaves Payment (Bank) = N1,359,000.",
+   "note": "Key B kept. DanTops claims C (N1,333,000) but its stem omits the data and its formula leaves out the dishonoured cheque; the creditors control account gives 223,000 + 1,426,000 + 90,000 (dishonoured cheque reinstates the creditor) - 64,000 (discount received) - 316,000 (closing balance) = N1,359,000. Patstune also keys B."
+  },
+  {
+   "id": "waec-acc-2021-037",
+   "number": 37,
+   "stem": "Use the following information to answer questions 36 and 37. Creditors (01/01/19) N223,000; Creditors (31/12/19) N316,000; Credit purchases N1,426,000; Discount received N64,000; Company's cheque dishonoured N90,000. Amount owed to creditors on 31/12/19 is",
+   "options": {
+    "A": "N406,000",
+    "B": "N342,000",
+    "C": "N316,000",
+    "D": "N226,000"
+   },
+   "correct": "C",
+   "solution": "The closing creditors balance as at 31/12/19, as extracted directly from the given information, is N316,000."
+  },
+  {
+   "id": "waec-acc-2021-038",
+   "number": 38,
+   "stem": "The objective of preparing departmental accounts is to determine the",
+   "options": {
+    "A": "sales of each department",
+    "B": "total cost attributable to each department",
+    "C": "capital employed by each department",
+    "D": "profitability of each department"
+   },
+   "correct": "D",
+   "solution": "Departmental accounts are used to determine which section (department) of a business is profitable and which is not."
+  },
+  {
+   "id": "waec-acc-2021-039",
+   "number": 39,
+   "stem": "The partner who partakes in the management of the firm and assumes personal responsibility for the firm's debts is a",
+   "options": {
+    "A": "general partner",
+    "B": "sleeping partner",
+    "C": "quasi partner",
+    "D": "limited partner"
+   },
+   "correct": "A",
+   "solution": "A general partner is the main partner — the individual held personally responsible for all the activities and debts of the partnership business."
+  },
+  {
+   "id": "waec-acc-2021-040",
+   "number": 40,
+   "stem": "Acid test ratio of a firm measures the",
+   "options": {
+    "A": "profitability of a firm",
+    "B": "capital adequacy of a firm",
+    "C": "liquidity of a firm",
+    "D": "quality of debtors of a firm"
+   },
+   "correct": "C",
+   "solution": "The acid test (quick) ratio is used to determine the ability of a firm to meet its cash obligations as at when due, i.e. its liquidity."
+  },
+  {
+   "id": "waec-acc-2021-041",
+   "number": 41,
+   "stem": "Use the following information to answer questions 41 and 42. Cost of asset (01/01/18) N600,000. Annual depreciation charge is 15% on reducing balance basis. Depreciation for the year 2019 is",
+   "options": {
+    "A": "N180,000",
+    "B": "N166,500",
+    "C": "N90,000",
+    "D": "N76,500"
+   },
+   "correct": "D",
+   "solution": "Depreciation for 2018 = 15% x N600,000 = N90,000; NBV end of 2018 = N510,000. Depreciation for 2019 = 15% x N510,000 = N76,500."
+  },
+  {
+   "id": "waec-acc-2021-042",
+   "number": 42,
+   "stem": "Use the following information to answer questions 41 and 42. Cost of asset (01/01/18) N600,000. Annual depreciation charge is 15% on reducing balance basis. The net book value of the asset at 31/12/19 is",
+   "options": {
+    "A": "N523,500",
+    "B": "N510,000",
+    "C": "N433,500",
+    "D": "N420,000"
+   },
+   "correct": "C",
+   "solution": "NBV at end of 2019 = NBV at end of 2018 (N510,000) - Depreciation for 2019 (N76,500) = N433,500."
+  },
+  {
+   "id": "waec-acc-2021-043",
+   "number": 43,
+   "stem": "Wages accrued is shown in the balance sheet as",
+   "options": {
+    "A": "an asset",
+    "B": "an income",
+    "C": "an expense",
+    "D": "a liability"
+   },
+   "correct": "D",
+   "solution": "Wages accrued is shown in the balance sheet as a liability, since it represents an amount owed but not yet paid."
+  },
+  {
+   "id": "waec-acc-2021-044",
+   "number": 44,
+   "stem": "Provision is made in the accounts when the amount involved in the anticipated loss is",
+   "options": {
+    "A": "too much",
+    "B": "not significant",
+    "C": "not certain",
+    "D": "well known"
+   },
+   "correct": "C",
+   "solution": "Provision is made in accounting for unforeseen or uncertain anticipated losses."
+  },
+  {
+   "id": "waec-acc-2021-045",
+   "number": 45,
+   "stem": "Accounting concepts are rules of accounting which are to be",
+   "options": {
+    "A": "taught in all accounting classes",
+    "B": "implemented by all professional bodies",
+    "C": "followed in the preparation of financial statements",
+    "D": "applied in correction of business errors"
+   },
+   "correct": "C",
+   "solution": "Accounting concepts are rules used in preparing the financial statements of businesses."
+  },
+  {
+   "id": "waec-acc-2021-046",
+   "number": 46,
+   "stem": "Use the following information to answer questions 46 and 47. Monthly Rent payable GH¢3,000; Rent paid on 01/01/2018 GH¢48,000. Rent expense for 2018 was",
+   "options": {
+    "A": "GH¢84,000",
+    "B": "GH¢48,000",
+    "C": "GH¢36,000",
+    "D": "GH¢12,000"
+   },
+   "correct": "C",
+   "solution": "Since monthly rent is GH¢3,000, yearly rent expense = GH¢3,000 x 12 = GH¢36,000."
+  },
+  {
+   "id": "waec-acc-2021-047",
+   "number": 47,
+   "stem": "Use the following information to answer questions 46 and 47. Monthly Rent payable GH¢3,000; Rent paid on 01/01/2018 GH¢48,000. The balance of rent in the balance sheet would be",
+   "options": {
+    "A": "current asset of GH¢84,000",
+    "B": "current asset of GH¢12,000",
+    "C": "current liability of GH¢12,000",
+    "D": "current liability of GH¢48,000"
+   },
+   "correct": "B",
+   "solution": "Since GH¢48,000 was paid but only GH¢36,000 relates to the year's expense, there is a prepaid rent of GH¢12,000, shown as a current asset.",
+   "note": "Key B kept (answer text 'current asset of GH¢12,000' agreed by every source). Option A text varies by source — 9JP prints 'current asset of GH¢84,000', Myschool prints 'current asset of GH¢36,000' (and patstune's option order differs, placing the correct answer at A); the 9JP option set is kept as the primary source."
+  },
+  {
+   "id": "waec-acc-2021-048",
+   "number": 48,
+   "stem": "Suspense account is used in the correction of",
+   "options": {
+    "A": "all errors in the trial balance",
+    "B": "errors that affect the agreement of a trial balance",
+    "C": "errors that do not affect the agreement of a trial balance",
+    "D": "errors that affect the accuracy of the net profit"
+   },
+   "correct": "B",
+   "solution": "A suspense account is used to investigate and correct errors that affect the agreement (balancing) of the trial balance."
+  },
+  {
+   "id": "waec-acc-2021-049",
+   "number": 49,
+   "stem": "A transaction that would cause the cash book balance to be less than the bank statement balance is",
+   "options": {
+    "A": "direct debit",
+    "B": "standing order",
+    "C": "bank charges",
+    "D": "unpresented cheques"
+   },
+   "correct": "D",
+   "solution": "An unpresented cheque is one paid to a customer, deducted from the cash book, but not yet presented to the bank for payment, causing the cash book balance to be less than the bank statement balance."
+  },
+  {
+   "id": "waec-acc-2021-050",
+   "number": 50,
+   "stem": "The cost of goods sold for the year is Le200,000 and the mark-up is 30%. The sale for the year is",
+   "options": {
+    "A": "Le260,000",
+    "B": "Le200,000",
+    "C": "Le140,000",
+    "D": "Le60,000"
+   },
+   "correct": "A",
+   "solution": "Profit = 30% x Le200,000 = Le60,000. Selling price (Sales) = Le200,000 + Le60,000 = Le260,000."
+  }
+ ],
+ "qualityFlags": {
+  "fixed": [
+   "waec-acc-2021-008",
+   "waec-acc-2021-009",
+   "waec-acc-2021-030"
+  ],
+  "flagged": [],
+  "notes": [
+   "Q1: key B (source document) kept against Myschool/DanTops recorded C (subsidiary book); the question wording is the textbook definition of a source document and DanTops' own class notes call source documents 'the original records'; patstune and Skolra also key B. Solution rewritten; option B case normalised.",
+   "Q4: key A kept; patstune keys C (current account) — wrong under fluctuating capital, where there is no current account and the profit share is credited to the capital account. Myschool, 9JP and Skolra key A.",
+   "Q9: key corrected D -> C (see the fix note on the question); Myschool, DanTops (recorded + worked) and patstune all key C.",
+   "Q13: key B (73 days) kept; DanTops claims A (88 days) with the data omitted and no working — the paper's data gives 365/5 = 73 days. Patstune keys B.",
+   "Q14: key B (80%) kept; DanTops claims C (44.44%), which is profit/sales (margin), not mark-up (profit/cost = 200,000/250,000). Patstune keys B.",
+   "Q23: key A (interpretation) kept against Myschool/DanTops recorded C (reporting); patstune keys A and the standard framing makes interpretation the final stage.",
+   "Q30: key corrected D -> B (see the fix note on the question); DanTops' own worked explanation and patstune agree.",
+   "Q36: key B (N1,359,000) kept; DanTops claims C (N1,333,000) with the data omitted and its formula leaving out the dishonoured cheque. Patstune keys B.",
+   "Q47: key B kept; option A text varies by source (9JP 'current asset of GH¢84,000'; Myschool 'current asset of GH¢36,000'; patstune's option order differs) — the 9JP option set is kept as the primary source; the answer text is agreed by all sources.",
+   "DanTops' recorded key matches Myschool's key on every question checked (Q1, Q6, Q9, Q11, Q13, Q14, Q23, Q24, Q29, Q30, Q32, Q36, Q38, Q41, Q46) — the two are not independent votes; DanTops' worked explanations, however, correct its own recorded key on Q6, Q11, Q24, Q29, Q30, Q32 and Q38, agreeing with 9JP in each case.",
+   "No figures for this paper: the 9JP 2021 page HTML contains no question figures (only the site logo); neither the Myschool cross-check copy nor DanTops shows any diagram for this paper; the data tables for Q6–Q7, Q13–Q14, Q27–Q28, Q36–Q37, Q41–Q42 and Q46–Q47 are printed as text by 9JP/studilink/DanTops and are embedded verbatim in the stems, so no question is left dependent on a missing figure.",
+   "qandahelp has no Principles of Accounts / Financial Accounting 2021 paper (the slug waec-ssce-internal/principles-of-accounts/2021 returns 404; same as 2022–2025 — only Book Keeping); examoga has no 2021 Accounts paper indexed; Skolra carries this paper but its keys are untrustworthy (its Q9 explanation contradicts its own key) and was used only as a cross-check data point on Q1, Q4 and Q30; PrepPlug holds the paper behind a paywall (closed) and was not used; StudentFirst not used.",
+   "GCE 2021 is not a separate paper here: no source presented a competing Accounts 2021 objective set, so the single paper per year was adopted per the diet rule. (The martinslibrary GCE 2021/2022 expo is a different, older-style 5-option paper and was not merged.)"
+  ],
+  "diagramsSaved": [],
+  "diagramsNotDownloaded": [],
+  "excludedNonObjective": [
+   "4 theory/practical questions (Myschool Q1601–Q1604) — objective paper only; not collected."
+  ],
+  "duplicates": []
+ }
+}

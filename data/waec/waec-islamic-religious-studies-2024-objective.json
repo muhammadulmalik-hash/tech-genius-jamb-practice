@@ -1,0 +1,725 @@
+{
+ "collected": "2026-12-10",
+ "collectedBy": "dantopsacademy.com.ng (no account, free)",
+ "collectedSoFar": 50,
+ "diet": "single-paper-per-year (one paper per year; May/June and GCE not split)",
+ "note": "Adopted from the DanTops Academy 2024 Islamic Studies paper (50 objective questions; DanTops lists no theory pages for 2024). Cross-checked question by question against 9japastquestions.com WAEC IRS 2024 Objective (same 50-question set, same order) and qandahelp.com WAEC Islamic Studies 2024 (same set; its option sets match DanTops on most questions). No source conflict on the set itself: all three sources carry the same 50 stems in the same order, unlike IRS 2025 where 9japastquestions carried a different (probably GCE) set. Key fixes (9): Q4 A->D (Munqati'), Q7 C->D (Uthman 644-656 CE), Q8 A->B with option set repaired (Umar, not Mu'awiyah, at B), Q13 B->A (100 lashes, Q.24:2), Q15 A->B (615 CE), Q27 B->A (Khalid b. al-Walid), Q41 A->B (Qada), Q43 B->D ('Ali), Q47 A->D ('Umar b. 'Abd al-'Aziz) - each fix is proved by the sources' own explanations and/or an independent source; see per-question notes. Option restorations: Q23 D ('build mosques', from 9japastquestions) and Q44 D ('l-Fil', from qandahelp) - DanTops lists only three options for those two questions. Typo fixes: Q1 'reffered'/'serilization', Q6 'sani' -> \"sami'a\", Q11 'uthmanb', Q14 'of of', Q17 'insana', Q19 'because' added, Q20 'haij'/'Hasidin' -> 'Hasan', Q23 'khalil', Q27 'building army'/'yazd' -> 'Zayd', Q29 hyphen spacing, Q30 'butresses', Q32 'faihah' -> 'Fatihah', Q34 'Jgnazah' -> 'Janazah', Q35 'prohet'/'hiraj'/'(S.A,W)', Q38 'perfomed', Q39 'khandag' -> 'Khandaq', Q42 'Baytul-mul', Q43 'ah hadith' -> 'ahadith', Q44 'n-Nast' -> 'n-Nasr', Q45 \"childrens\", Q46 'bt'/'manar' -> 'Manat', Q47 'issue to orders', Q50 'its the name', plus solution typos (Q1/Q2/Q11/Q12/Q18/Q28/Q30/Q33/Q36/Q39/Q44/Q45/Q46/Q48/Q49). One question remains flagged and is excluded from the served set: Q34 (Witr vs Janazah - see flag). Skolra was consulted as cross-check only (its keys are untrustworthy and it rewrites options; it keys Q6 D and Q34 implicitly D, both discounted). No diagram questions in this paper; no figures to download.",
+ "optionsObserved": 4,
+ "paper": "WAEC Islamic Religious Studies 2024 Objective",
+ "purpose": "bank",
+ "qualityFlags": {
+  "diagramsNotDownloaded": [],
+  "diagramsSaved": [],
+  "duplicates": [],
+  "excludedNonObjective": "DanTops lists only the 50 objective questions for 2024 (no theory pages); the theory section was not collected (objective paper only).",
+  "fixed": [
+   "waec-irs-2024-004",
+   "waec-irs-2024-007",
+   "waec-irs-2024-008",
+   "waec-irs-2024-013",
+   "waec-irs-2024-015",
+   "waec-irs-2024-020",
+   "waec-irs-2024-023",
+   "waec-irs-2024-027",
+   "waec-irs-2024-041",
+   "waec-irs-2024-043",
+   "waec-irs-2024-044",
+   "waec-irs-2024-046",
+   "waec-irs-2024-047"
+  ],
+  "flagged": [
+   "waec-irs-2024-034"
+  ],
+  "notes": [
+   "No source conflict on the set: DanTops, 9japastquestions and qandahelp all carry the same 50 stems in the same order (unlike IRS 2025, where 9japastquestions carried a different, probably GCE, set).",
+   "DanTops lists only 3 options for Q23 and Q44; the 4th option was restored from 9japastquestions (Q23) and qandahelp (Q44). Option order follows DanTops elsewhere.",
+   "qandahelp's option sets differ from DanTops on Q8 (Umar at B vs Mu'awiyah at B), Q20 (Hasan at C vs Hasidin at C) and Q26 (intention at B vs washing of the face at B). Q8 and Q20 were adopted from qandahelp's version with reasons in the per-question notes; Q26 keeps DanTops' B (key A is unaffected either way).",
+   "Skolra (cross-check only) disagrees on Q6, keying D (Rabbana wa lakal hamd) instead of A (Sami'a Allahu liman hamidahu); discounted per the cross-check-only rule - DanTops, 9japastquestions and qandahelp all key A.",
+   "DanTops option order differs from 9japastquestions on some questions (e.g. Q11, Q15); letters here follow DanTops."
+  ],
+  "solutionsRewritten": [
+   "waec-irs-2024-004",
+   "waec-irs-2024-006",
+   "waec-irs-2024-007",
+   "waec-irs-2024-008",
+   "waec-irs-2024-013",
+   "waec-irs-2024-015",
+   "waec-irs-2024-027",
+   "waec-irs-2024-041",
+   "waec-irs-2024-043",
+   "waec-irs-2024-047"
+  ]
+ },
+ "questions": [
+  {
+   "correct": "C",
+   "id": "waec-irs-2024-001",
+   "number": 1,
+   "options": {
+    "A": "serialization",
+    "B": "documentation",
+    "C": "standardization",
+    "D": "compilation"
+   },
+   "solution": "Standardization of the Quran refers to the harmonisations of the various ways of reciting the Quran.",
+   "stem": "The process of harmonizing the different intonations in the recitation of the Qur'an is referred to as _____"
+  },
+  {
+   "correct": "D",
+   "id": "waec-irs-2024-002",
+   "number": 2,
+   "options": {
+    "A": "Ghusl",
+    "B": "wudi'",
+    "C": "istijmar",
+    "D": "istinja"
+   },
+   "solution": "D: Purification with water is ISTINJA while istijmar is purification with stone",
+   "stem": "Cleaning the private part with water is known as ___"
+  },
+  {
+   "correct": "A",
+   "id": "waec-irs-2024-003",
+   "number": 3,
+   "options": {
+    "A": "Muhammad al-Mami",
+    "B": "Abdullah b. Fudi",
+    "C": "Abdul-Kareem al-Maghili",
+    "D": "Ahmad Jalo"
+   },
+   "solution": "Muhammad al-Mami (Option A) is the scholar cited in West African Islamic historical questions in relation to Islamic learning in the Borno region.",
+   "stem": "Who among the following is associated with islam in Borno?"
+  },
+  {
+   "correct": "D",
+   "id": "waec-irs-2024-004",
+   "number": 4,
+   "options": {
+    "A": "Mursal",
+    "B": "Ahad",
+    "C": "Mutawatir",
+    "D": "Munqati'"
+   },
+   "solution": "A hadith whose chain of narrators (isnad) has a missing link is called al-Munqati' (disconnected). Mursal is the narrower case of a Tabi'i narrating directly from the Prophet, omitting the Companion.",
+   "stem": "A hadith with a broken link in its isnad is known as ___",
+   "note": "FIXED 2026-12-10: marked answer corrected A -> D (Munqati'). DanTops keyed A (Mursal) but its own solution names al-Munqati'; 9japastquestions and qandahelp both key D."
+  },
+  {
+   "correct": "B",
+   "id": "waec-irs-2024-005",
+   "number": 5,
+   "options": {
+    "A": "preach",
+    "B": "read",
+    "C": "Proclaim",
+    "D": "announce"
+   },
+   "solution": "B: the first verse revealed to the prophet (peace be upon him) said \"read\"",
+   "stem": "The revelation of the Quran started with the command to ___"
+  },
+  {
+   "correct": "A",
+   "id": "waec-irs-2024-006",
+   "number": 6,
+   "options": {
+    "A": "sami'a Allahu liman hamidahu",
+    "B": "subhana rabbiyal 'azm",
+    "C": "rabbana walakal hand",
+    "D": "subhana rabbiyal 'a'la"
+   },
+   "solution": "\"Sami'a Allahu liman hamidahu\" is said when a praying person is rising from ruku'.",
+   "stem": "After rising from the ruku, a worshipper utters ___"
+  },
+  {
+   "correct": "D",
+   "id": "waec-irs-2024-007",
+   "number": 7,
+   "options": {
+    "A": "630-632 CE",
+    "B": "632 - 634 CE",
+    "C": "634 - 644 CE",
+    "D": "644 - 656 CE"
+   },
+   "solution": "Uthman b. Affan, the third khalifah, ruled 644-656 CE (23-35 AH). 634-644 CE was the caliphate of Umar, the second khalifah.",
+   "stem": "the third khalifah in islam ruled between ____",
+   "note": "FIXED 2026-12-10: marked answer corrected C -> D (644-656 CE). Uthman, the third khalifah, ruled 644-656 CE; 634-644 CE was Umar's caliphate. DanTops and 9japastquestions keyed C, but both of their explanations state Uthman's rule as 644-656 CE; qandahelp keys D."
+  },
+  {
+   "correct": "B",
+   "id": "waec-irs-2024-008",
+   "number": 8,
+   "options": {
+    "A": "Abu-Bakr as-Siddiq",
+    "B": "Umar b. al-Khattab",
+    "C": "Uthman b. Affan",
+    "D": "Ali b. Abi-Talib"
+   },
+   "solution": "Umar b. al-Khattab appointed a six-member shura council to choose his successor after his death; the council chose Uthman. Abu-Bakr named Umar directly and appointed no shura council.",
+   "stem": "The caliph who appointed the shura council to produce a successor after his death was ___",
+   "note": "FIXED 2026-12-10: marked answer corrected A -> B and option set repaired: DanTops/9japastquestions list B as Mu'awiyah and key A (Abu-Bakr), but Umar - the caliph who appointed the six-member shura council - is not among their options, and DanTops' own solution says so. Options here follow qandahelp (A Abu-Bakr, B Umar, C Uthman, D Ali), keyed B; Skolra also keys Umar."
+  },
+  {
+   "correct": "C",
+   "id": "waec-irs-2024-009",
+   "number": 9,
+   "options": {
+    "A": "there is no God but him",
+    "B": "his throne overspreads the heaven and the earth",
+    "C": "neither slumber overtakes him nor sleep",
+    "D": "he knows all that lies open before men"
+   },
+   "solution": "C: \"La takhudhuhu sinatun wa la nawmui\" this translates to \"he neither slumber nor overtaken by sleep.",
+   "stem": "La takhudhuhu sinatun wa la nawmui (Q.2:255) means"
+  },
+  {
+   "correct": "C",
+   "id": "waec-irs-2024-010",
+   "number": 10,
+   "options": {
+    "A": "mother in law",
+    "B": "foster mother",
+    "C": "woman in iddah",
+    "D": "daughter in law"
+   },
+   "solution": "C: When a woman is counting her iddah it is haram to approach her for marriage.",
+   "stem": "In Islam, one of the temporary barriers to marriage is"
+  },
+  {
+   "correct": "A",
+   "id": "waec-irs-2024-011",
+   "number": 11,
+   "options": {
+    "A": "uthman b. 'affan",
+    "B": "ali b. AbT Talib",
+    "C": "abu-bakr b. abi quhaffah",
+    "D": "umar b. al khattab"
+   },
+   "solution": "A: uthman b. 'affan was the person the prophet sent to makkah to ensure his peaceful entrance to the holy land.",
+   "stem": "Who was the companion sent by the prophet (S.A.W.) from hudaybiyyah to assure the Quraysh of his peaceful mission to makkah?"
+  },
+  {
+   "correct": "C",
+   "id": "waec-irs-2024-012",
+   "number": 12,
+   "options": {
+    "A": "abu - bakr",
+    "B": "'ali",
+    "C": "zayd",
+    "D": "'uthman"
+   },
+   "solution": "during the journey of the prophet to Ta'if, Zaid accompanied him in his journey.",
+   "stem": "prophet Muhammad's (S.A.W.) companion to Ta'if was"
+  },
+  {
+   "correct": "A",
+   "id": "waec-irs-2024-013",
+   "number": 13,
+   "options": {
+    "A": "100",
+    "B": "80",
+    "C": "60",
+    "D": "40"
+   },
+   "solution": "Qur'an 24:2 prescribes 100 lashes for the fornicator (az-zani / az-zaniyah). 80 lashes (Q.24:4) is the penalty for qadhf, false accusation of adultery.",
+   "stem": "The number of lashes prescribed by 'Quran 24: 2 for a fornicator is ___",
+   "note": "FIXED 2026-12-10: marked answer corrected B -> A (100 lashes). Qur'an 24:2 prescribes 100 lashes for the fornicator; 80 lashes (Q.24:4) is the penalty for qadhf. DanTops and 9japastquestions keyed B, but DanTops' own solution states 100; qandahelp keys A."
+  },
+  {
+   "correct": "C",
+   "id": "waec-irs-2024-014",
+   "number": 14,
+   "options": {
+    "A": "Tarawih",
+    "B": "Tahiyyatu-masjid",
+    "C": "Jum'ah",
+    "D": "Shafi'val-witr"
+   },
+   "solution": "C: Jumma'ah is the only compulsory solah among the listed. the others are supererogatory solah.",
+   "stem": "Which of the following does not belong to the group?"
+  },
+  {
+   "correct": "B",
+   "id": "waec-irs-2024-015",
+   "number": 15,
+   "options": {
+    "A": "613 C.E",
+    "B": "615 C.E",
+    "C": "622 C.E",
+    "D": "632 C.E"
+   },
+   "solution": "The first migration to Abyssinia took place in 615 CE, in the fifth year of the Prophet's mission.",
+   "stem": "The first migration from makkah to Abyssinia took place in the year ___",
+   "note": "FIXED 2026-12-10: marked answer corrected A -> B (615 CE). The first migration to Abyssinia took place in 615 CE (fifth year of the mission). 9japastquestions and qandahelp key B; DanTops keyed A (613 CE)."
+  },
+  {
+   "correct": "D",
+   "id": "waec-irs-2024-016",
+   "number": 16,
+   "options": {
+    "A": "matn",
+    "B": "rawl",
+    "C": "Qiran",
+    "D": "kashf"
+   },
+   "solution": "Kashf (spiritual unveiling/disclosure of divine knowledge, Option D) is associated with revelation and spiritual illumination, whereas Matn and Rawi relate to Hadith science and Qiran is a form of Hajj.",
+   "stem": "The term associated with revelation is ___"
+  },
+  {
+   "correct": "C",
+   "id": "waec-irs-2024-017",
+   "number": 17,
+   "options": {
+    "A": "most generous",
+    "B": "creation",
+    "C": "clot of blood",
+    "D": "rebellious"
+   },
+   "solution": "C: Alaqin means clot of blood",
+   "stem": "\"Alaqin\" in Khalagal insana min 'alaqin (Q.96:2) means ___"
+  },
+  {
+   "correct": "C",
+   "id": "waec-irs-2024-018",
+   "number": 18,
+   "options": {
+    "A": "Said silently",
+    "B": "delayed",
+    "C": "omitted",
+    "D": "said loudly"
+   },
+   "solution": "C; A solah without the pronouncement of the takbiratul-ihram is an invalid solat.",
+   "stem": "Salat becomes faulty when takbiratul-ihram is ___"
+  },
+  {
+   "correct": "C",
+   "id": "waec-irs-2024-019",
+   "number": 19,
+   "options": {
+    "A": "death of the prophet (S.A.W)",
+    "B": "Defeat at uhud",
+    "C": "hijrah to yathrib",
+    "D": "conquest of makkah"
+   },
+   "solution": "C: The migration of the prophet occured in the year 622CE",
+   "stem": "The year 622 CE is significant in Islamic history because it is attributed to the ___"
+  },
+  {
+   "correct": "B",
+   "id": "waec-irs-2024-020",
+   "number": 20,
+   "options": {
+    "A": "asmaur-rijal",
+    "B": "wuquf bil arafah",
+    "C": "Hasan",
+    "D": "rawl"
+   },
+   "solution": "wuquf bil arafah means the standing on the mountain of arafah. this is only for a person perfoming hajj rites",
+   "stem": "which of the following is a Hajj term?",
+   "note": "FIXED 2026-12-10: option C 'Hasidin' corrected to 'Hasan' (a grade of hadith; 'Hasidin' is not a term in hadith science) per qandahelp, which lists Hasan among the hadith-science distractors."
+  },
+  {
+   "correct": "D",
+   "id": "waec-irs-2024-021",
+   "number": 21,
+   "options": {
+    "A": "wa min sharri ghasiqin idha waqaba",
+    "B": "wa min sharri husidin idha hadasa",
+    "C": "min sharril waswadil khannas",
+    "D": "min sharri ma khalaqa"
+   },
+   "solution": "\"Qul a udhu birabbil falaq\" is followed by \"min sharri ma khalaqa\".",
+   "stem": "Qul a udhu birabbil falaq (Q.113) is followed by ___"
+  },
+  {
+   "correct": "C",
+   "id": "waec-irs-2024-022",
+   "number": 22,
+   "options": {
+    "A": "touching the quran",
+    "B": "entering into a mosque",
+    "C": "performance of prayer",
+    "D": "hastening between safa and marwa"
+   },
+   "solution": "C: A prayer will not be accepted except with wuduhu",
+   "stem": "which of the following acts requires ablution?"
+  },
+  {
+   "correct": "C",
+   "id": "waec-irs-2024-023",
+   "number": 23,
+   "options": {
+    "A": "share war booties",
+    "B": "reconcile the aws and the khazraj",
+    "C": "control apostasy",
+    "D": "build mosques"
+   },
+   "solution": "C: the major problem Khalifah Abu-Bakr faced during his rulership is the problem of apostate after the death of the prophet. (peace be upon him)",
+   "stem": "the major problem faced by Khalifah Abu-Bakr was how to ___",
+   "note": "FIXED 2026-12-10: option D ('build mosques') restored from 9japastquestions; DanTops lists only three options for this question."
+  },
+  {
+   "correct": "B",
+   "id": "waec-irs-2024-024",
+   "number": 24,
+   "options": {
+    "A": "Qur'an",
+    "B": "Sunnah",
+    "C": "ta'wil",
+    "D": "diwan"
+   },
+   "solution": "B: the sunnah comprises the statements, actions and approval of the prophet.",
+   "stem": "the practices, customs, and traditions of prophet muhammad (S.A.W) is termed?"
+  },
+  {
+   "correct": "A",
+   "id": "waec-irs-2024-025",
+   "number": 25,
+   "options": {
+    "A": "hizb",
+    "B": "manzil",
+    "C": "ayat",
+    "D": "surah"
+   },
+   "solution": "A: 60 hizbs makes up a complete Quran",
+   "stem": "Qur'an is divided into 60 equal parts known as ___"
+  },
+  {
+   "correct": "A",
+   "id": "waec-irs-2024-026",
+   "number": 26,
+   "options": {
+    "A": "washing hands to the wrist",
+    "B": "intention",
+    "C": "wiping of the head",
+    "D": "washing of the legs to the ankles"
+   },
+   "solution": "A: washing hands to the wrist is sunnah.",
+   "stem": "The following are obligatory parts of al-wudu except ____"
+  },
+  {
+   "correct": "A",
+   "id": "waec-irs-2024-027",
+   "number": 27,
+   "options": {
+    "A": "khalid b. al-walid",
+    "B": "zayd b. harith",
+    "C": "amr b. al-As",
+    "D": "usamah b. zayd"
+   },
+   "solution": "Khalid b. al-Walid was the general commander of the Muslim army during Abu-Bakr's caliphate, leading the Ridda wars. Zayd b. Harithah died at Mu'tah in 629 CE, before Abu-Bakr's caliphate began.",
+   "stem": "The general commander of the Muslim army during the caliphate of abu-bakr was ___",
+   "note": "FIXED 2026-12-10: marked answer corrected B -> A (Khalid b. al-Walid). Zayd b. Harithah died at Mu'tah in 629 CE, before Abu-Bakr's caliphate began; Khalid commanded the Muslim army in the Ridda wars. DanTops and 9japastquestions keyed B; qandahelp keys A."
+  },
+  {
+   "correct": "D",
+   "id": "waec-irs-2024-028",
+   "number": 28,
+   "options": {
+    "A": "its wordings are too close to the texts of the quran",
+    "B": "it is not longer than the verse of the quran",
+    "C": "its narrator was not from makkah",
+    "D": "its contradicts qur'anic injunction"
+   },
+   "solution": "D: No hadeeth should contradict the quran lest it be faulted",
+   "stem": "the authenticity of hadith may be faulted if ___"
+  },
+  {
+   "correct": "A",
+   "id": "waec-irs-2024-029",
+   "number": 29,
+   "options": {
+    "A": "seek guidance from Allah",
+    "B": "worship allah alone",
+    "C": "sing the praises of allah",
+    "D": "acknowledge the mercy of allah"
+   },
+   "solution": "A: \"Ihdinas- siratalmustaqimin\" means guide us to the straight path.",
+   "stem": "Ihdinas-siratal mustaqimin (Q 1:6) implies that one should ___"
+  },
+  {
+   "correct": "C",
+   "id": "waec-irs-2024-030",
+   "number": 30,
+   "options": {
+    "A": "divinity",
+    "B": "lordship",
+    "C": "prophethood",
+    "D": "holiness"
+   },
+   "solution": "C: The Kalimatush-shahadah is 'ashadu an la illaha illa ilaha waashaduana muhammadu rosulilah'. The first part buttresses the oneness of Allah while the second part buttresses the prophethood of Muhammad.",
+   "stem": "the second part of Kalimatush-shahadah buttresses muhammad's (S.A.W)"
+  },
+  {
+   "correct": "D",
+   "id": "waec-irs-2024-031",
+   "number": 31,
+   "options": {
+    "A": "wrote it down",
+    "B": "taught khadijah",
+    "C": "slept over it",
+    "D": "memorized it"
+   },
+   "solution": "D: The prophet is always eager to memorize the quran whenever it is revealed to him.",
+   "stem": "which of the following was a step taken by the prophet (S.A.W) each time he received revelation from Allah?"
+  },
+  {
+   "correct": "C",
+   "id": "waec-irs-2024-032",
+   "number": 32,
+   "options": {
+    "A": "nasr",
+    "B": "alaq",
+    "C": "tin",
+    "D": "kafirun"
+   },
+   "solution": "C: Qur'an 95 is suratul-tin",
+   "stem": "Qur'an chapter 1 is to Fatihah as qur'an chapter 95 is to ___"
+  },
+  {
+   "correct": "D",
+   "id": "waec-irs-2024-033",
+   "number": 33,
+   "options": {
+    "A": "qudsi",
+    "B": "rawl",
+    "C": "rijal",
+    "D": "mutawatir"
+   },
+   "solution": "D: A hadith that is reported by many narrators is referred to as mutawatir.",
+   "stem": "the classification of hadith based on its narrators takes one of the following forms ___"
+  },
+  {
+   "correct": "A",
+   "id": "waec-irs-2024-034",
+   "number": 34,
+   "options": {
+    "A": "witr",
+    "B": "duha",
+    "C": "tahajud",
+    "D": "Janazah"
+   },
+   "solution": "A: Solatul-witr is considered compulsory",
+   "stem": "which of the following is a compulsory prayer?",
+   "flag": "ANSWER_DISPUTED: DanTops and 9japastquestions key A (Witr), but qandahelp keys D (Janazah) and argues Janazah is fard kifayah (communally obligatory) while Witr is compulsory only on the Hanafi wajib view (elsewhere sunnah mu'akkadah). Two options are defensibly correct depending on the fiqh framing; marked answer A kept as shown; do not serve until the official WAEC key is confirmed."
+  },
+  {
+   "correct": "D",
+   "id": "waec-irs-2024-035",
+   "number": 35,
+   "options": {
+    "A": "uthman b. affan",
+    "B": "ali b. abr talib",
+    "C": "umar b. al-khattab",
+    "D": "abu-bakr b. abi quhaffah"
+   },
+   "solution": "D: Abu-bakr was the companion of the prophet during the journey to yathrib.",
+   "stem": "Prophet Muhammad's (S.A.W.) companion during his Hijrah to yathrib was __"
+  },
+  {
+   "correct": "D",
+   "id": "waec-irs-2024-036",
+   "number": 36,
+   "options": {
+    "A": "which are not authentic",
+    "B": "transmitted by muhaddithun",
+    "C": "collected in the life time of the prophey (S.A.W)",
+    "D": "arranged according to subject matters"
+   },
+   "solution": "D: Masannaf are books of hadith that are arranged based on subject matters.",
+   "stem": "The masannaf are ahadith"
+  },
+  {
+   "correct": "C",
+   "id": "waec-irs-2024-037",
+   "number": 37,
+   "options": {
+    "A": "increase in the population of muslims",
+    "B": "the death of the prophet (S.A.W)",
+    "C": "Increase in the death of huffadh",
+    "D": "umar b. al-khattab ordered it"
+   },
+   "solution": "C: Increase in the death of huffadh necessitated compilation of the Quran",
+   "stem": "Which of the following necessitated the compilation of the Quran?"
+  },
+  {
+   "correct": "B",
+   "id": "waec-irs-2024-038",
+   "number": 38,
+   "options": {
+    "A": "shuk",
+    "B": "Sahw",
+    "C": "Tasrih",
+    "D": "Taqarrub"
+   },
+   "solution": "the sujud sahw is the sujud for mistakes committed in solah.",
+   "stem": "the term for the two prostrations performed to atone for mistakes in salat is"
+  },
+  {
+   "correct": "A",
+   "id": "waec-irs-2024-039",
+   "number": 39,
+   "options": {
+    "A": "Badr, Uhud and Khandaq",
+    "B": "Khandaq, Yamamah and Siffin",
+    "C": "siffin, tabuk and badr",
+    "D": "tabuk, badr and uhud"
+   },
+   "solution": "A: The first three battles fought before Hudaybiyyah were Badr, Uhud and Khandaq, in that order.",
+   "stem": "the first three battles fought before the treaty of al-hudaybyiyyah were"
+  },
+  {
+   "correct": "A",
+   "id": "waec-irs-2024-040",
+   "number": 40,
+   "options": {
+    "A": "ikhlas",
+    "B": "alaq",
+    "C": "kairun",
+    "D": "kawthar"
+   },
+   "solution": "A: suratul ikhlas says all about allah. this is why it is regarded as one third of the quran",
+   "stem": "the uniqueness of Allah is best described in suratul"
+  },
+  {
+   "correct": "B",
+   "id": "waec-irs-2024-041",
+   "number": 41,
+   "options": {
+    "A": "Qadar",
+    "B": "Qada",
+    "C": "kaffarah",
+    "D": "nadhr"
+   },
+   "solution": "Qada is making up a missed fast later (e.g. a Ramadan fast missed through sickness or travel). Qadar means divine decree; Kaffarah is expiation.",
+   "stem": "The term restitution of fasting is",
+   "note": "FIXED 2026-12-10: marked answer corrected A -> B (Qada). Restitution of a missed fast is Qada; Qadar is divine decree. DanTops keyed A but its own solution names B; 9japastquestions and qandahelp key B."
+  },
+  {
+   "correct": "B",
+   "id": "waec-irs-2024-042",
+   "number": 42,
+   "options": {
+    "A": "political system",
+    "B": "auditing system",
+    "C": "social system",
+    "D": "banking system"
+   },
+   "solution": "Caliph Umar ibn al-Khattab organized Baytul-Mal (the Public Treasury) with structured Diwans (public registers) to maintain an accountable auditing, revenue-collection, and stipend-disbursement system (Option B).",
+   "stem": "Baytul-mal was established by khalifah umar to bring about an organised ___"
+  },
+  {
+   "correct": "D",
+   "id": "waec-irs-2024-043",
+   "number": 43,
+   "options": {
+    "A": "Abubakr",
+    "B": "umar",
+    "C": "uthman",
+    "D": "'Ai"
+   },
+   "solution": "Large-scale forgery of hadith arose amid the political and sectarian turmoil of the civil strife (fitnah) after 'Uthman's death, in the caliphate of 'Ali, when rival groups fabricated reports to support their positions.",
+   "stem": "Large scale forgery of ahadith began in the caliphate of __",
+   "note": "FIXED 2026-12-10: marked answer corrected B -> D ('Ali). Large-scale hadith forgery arose in the civil strife after 'Uthman's death, in 'Ali's caliphate. DanTops and 9japastquestions keyed B (Umar), but DanTops' own solution names 'Ali's caliphate; qandahelp keys D."
+  },
+  {
+   "correct": "B",
+   "id": "waec-irs-2024-044",
+   "number": 44,
+   "options": {
+    "A": "l-Asr",
+    "B": "n-Nasr",
+    "C": "d-Duha",
+    "D": "l-Fil"
+   },
+   "solution": "B; This is the second verse of Suratun-Nasr (Q.110:2)",
+   "stem": "\"and you see people entering into the religion of allah in multitudes\" is a verse in suratu",
+   "note": "FIXED 2026-12-10: option D ('l-Fil') restored from qandahelp and option B spelling corrected ('n-Nast' -> 'n-Nasr'); DanTops lists only three options for this question. Option order follows DanTops (d-Duha at C)."
+  },
+  {
+   "correct": "C",
+   "id": "waec-irs-2024-045",
+   "number": 45,
+   "options": {
+    "A": "husbands sister",
+    "B": "wifes aunt",
+    "C": "children's",
+    "D": "husbands mother"
+   },
+   "solution": "C: the mother is advised to take custody of the children after divorce as long as she remains unmarried after the divorce",
+   "stem": "who is the most eligible for custody of children after a divorce?"
+  },
+  {
+   "correct": "C",
+   "id": "waec-irs-2024-046",
+   "number": 46,
+   "options": {
+    "A": "al-Waddin",
+    "B": "al-Uzza",
+    "C": "Manat",
+    "D": "al-hubal"
+   },
+   "solution": "C: the idol worshipped by aws and khazraj during the pre-Islamic era was manat",
+   "stem": "the pre-islamic arabia idol commonly worshipped by the tribes of aws and khazraj was",
+   "note": "FIXED 2026-12-10: option C 'manar' corrected to 'Manat' (the idol of Aws and Khazraj, with al-Lat and al-Uzza); 9japastquestions' own explanation and qandahelp both name Manat."
+  },
+  {
+   "correct": "D",
+   "id": "waec-irs-2024-047",
+   "number": 47,
+   "options": {
+    "A": "Umar b. al-khattab",
+    "B": "abu hurayrah",
+    "C": "uthman b. affan",
+    "D": "umar b. abdul 'aziz"
+   },
+   "solution": "'Umar b. 'Abd al-'Aziz was the first ruler to order the official collection of hadith, commissioning Ibn Shihab al-Zuhri to collect and write them down. 'Umar b. al-Khattab, by contrast, discouraged writing hadith down.",
+   "stem": "the first man to issue orders for the official collection of hadith was __",
+   "note": "FIXED 2026-12-10: marked answer corrected A -> D ('Umar b. 'Abd al-'Aziz). He was the first ruler to order the official collection of hadith, commissioning Ibn Shihab al-Zuhri; 'Umar b. al-Khattab discouraged writing hadith down. DanTops and 9japastquestions keyed A; qandahelp keys D."
+  },
+  {
+   "correct": "C",
+   "id": "waec-irs-2024-048",
+   "number": 48,
+   "options": {
+    "A": "eloquence",
+    "B": "intelligence",
+    "C": "prophethood",
+    "D": "leadership"
+   },
+   "solution": "C: Quran is one of the undoubted proof of the prophethood of mohammed. the book remains as it was revealed for 1440 years ago",
+   "stem": "the revelation of the quran is a proof of muhammad's"
+  },
+  {
+   "correct": "C",
+   "id": "waec-irs-2024-049",
+   "number": 49,
+   "options": {
+    "A": "janazah",
+    "B": "janabah",
+    "C": "haydah",
+    "D": "dukhul-islam"
+   },
+   "solution": "C: Ghusl Haydah is for women only after they finished their monthly cycle",
+   "stem": "the type of ritual bath performed by women alone is"
+  },
+  {
+   "correct": "B",
+   "id": "waec-irs-2024-050",
+   "number": 50,
+   "options": {
+    "A": "indicates its compiler",
+    "B": "is the name of its narrators",
+    "C": "is a form of its classification",
+    "D": "exposes weak traditions"
+   },
+   "solution": "B: the rawi are very important for authenticity of hadeeth. they are the narrators of hadeeth.",
+   "stem": "the rawi is important in hadith studies because it"
+  }
+ ],
+ "source": "dantopsacademy.com.ng/questions/waec/islamic-studies/2024 (objective Q1-Q50) - collected free with no account, verified and fixed 2026-12-10",
+ "subject": "Islamic Religious Studies",
+ "subjectSlug": "islamic-religious-studies",
+ "totalQuestions": 50,
+ "type": "objective",
+ "year": 2024
+}

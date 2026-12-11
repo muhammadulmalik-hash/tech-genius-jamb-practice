@@ -1,0 +1,799 @@
+{
+ "collected": "2026-12-11",
+ "collectedBy": "qandahelp.com (no account, free); cross-checked against DanTops Academy (no account, free), Myschool cross-check copy and 9japastquestions.com (no account, free)",
+ "collectedSoFar": 50,
+ "diet": "single-paper-per-year (one paper per year; May/June and GCE not split)",
+ "note": "Adopted into the WAEC bank 2026-12-11 after question-by-question verification against the downloaded figures (NONSO DISTRICT map, Figure 1 dot map) and Geography subject knowledge. qandahelp shows FOUR options (A-D) while real WAEC papers have five; this paper is a 4-option version. SET AGREEMENT: qandahelp (50 Qs), DanTops (50 objective + 14 theory) and Myschool (50 Qs) carry the same NONSO DISTRICT / dot-map paper stem-for-stem, except that Myschool/DanTops/9japastquestions write the map names as Bukola/Balu/River Juth while the map itself labels them Buxola/Badu/Buth River. FIXED: Q6 C->D (watershed on the ridge, not spurs); Q12 D->C (T 8 dots, U 5 dots, difference 60,000 t); Q13 ?->D (R 9 + T 8 = 17 dots = 340,000 t); Q15 C->B (7°N); Q16 D->B (Cs = Mediterranean); Q21 C->B (revolution); Q31 A->D (high relative humidity); Q41 A->B (mineral deposits least important); Q49 B->A (Western industrial zone of Nigeria). FLAGGED (excluded from the served set): none - every disputed item was resolved from the figures or subject knowledge. Both figures carry a faint qandahelp.com watermark (noted, still usable).",
+ "optionsObserved": 4,
+ "paper": "WAEC Geography 2022 Objective",
+ "purpose": "bank",
+ "qualityFlags": {
+  "diagramsNotDownloaded": [],
+  "diagramsSaved": [
+   "/images/waec/geography/2022/waec-2022-geo-obj-map.png",
+   "/images/waec/geography/2022/waec-2022-geo-obj-dotmap.png"
+  ],
+  "duplicates": [],
+  "excludedNonObjective": [
+   "Myschool Q1942",
+   "Myschool Q1943",
+   "Myschool Q1944",
+   "Myschool Q1945",
+   "Myschool Q1946",
+   "Myschool Q1947",
+   "Myschool Q1948",
+   "Myschool Q1949",
+   "Myschool Q1950",
+   "Myschool Q1951",
+   "Myschool Q1952",
+   "Myschool Q1953",
+   "Myschool Q1954",
+   "Myschool Q1955",
+   "DanTops Q51",
+   "DanTops Q52",
+   "DanTops Q53",
+   "DanTops Q54",
+   "DanTops Q55",
+   "DanTops Q56",
+   "DanTops Q57",
+   "DanTops Q58",
+   "DanTops Q59",
+   "DanTops Q60",
+   "DanTops Q61",
+   "DanTops Q62",
+   "DanTops Q63",
+   "DanTops Q64"
+  ],
+  "fixed": [
+   "waec-geo-2022-006",
+   "waec-geo-2022-012",
+   "waec-geo-2022-013",
+   "waec-geo-2022-015",
+   "waec-geo-2022-016",
+   "waec-geo-2022-021",
+   "waec-geo-2022-031",
+   "waec-geo-2022-041",
+   "waec-geo-2022-049"
+  ],
+  "flagged": [],
+  "notes": [
+   "Q4: measured about 9.6 cm on the printed map (qandahelp, DanTops) = 4.8 km at 1:50,000; own measurement on the downloaded PNG (415 px between settlement centres; PNG declares 96 dpi, about 11.0 cm) gives about 5.5 km, still closest to 4.8 km.",
+   "Q6: watershed disputed across sources - Myschool/DanTops mark C (spurs), 9japastquestions marks A (plain); adopted D (ridge) because the divide follows the crest of the elongated NE highland and a plain cannot be a divide.",
+   "Q10: 9japastquestions and poscholars carry a different Q10 stem ('Which of the following settlements is unrelated?', answer Bukola); the 'nucleated' stem is adopted from Myschool/qandahelp/DanTops.",
+   "Q11-Q13: dot counts read from the downloaded Figure 1 - R 9, S 5, T 8, U 5 dots (27 total), verified visually per region and by connected-component count; 9japastquestions counts R 10, S 4, T 7, U 3, which does not match its own photo of the printed page.",
+   "Q15, Q16, Q21, Q31, Q41, Q49: DanTops' recorded keys copy Myschool's lineage, but DanTops' own worked explanations state the qandahelp answer in each case; the explanation and subject knowledge governed.",
+   "Q25, Q43: 9japastquestions dissents (B saltation; D inadequate capital); Myschool/qandahelp/DanTops agree on A deflation and C political instability, and subject knowledge supports them (saltation is transportation, not erosion).",
+   "Map names as labelled on the NONSO DISTRICT map: Buxola, Badu, Buth River, NONSO, Datsu, Adaku.",
+   "Both figures carry a faint qandahelp.com watermark.",
+   "DanTops Q51-Q64 are theory/practical (same 14 items Myschool labels Q1942-Q1955)."
+  ]
+ },
+ "questions": [
+  {
+   "correct": "A",
+   "diagramNote": "NONSO DISTRICT topographic map (RF 1:50,000, contour interval 100 m); figure saved locally.",
+   "hasDiagram": true,
+   "id": "waec-geo-2022-001",
+   "image": "/images/waec/geography/2022/waec-2022-geo-obj-map.png",
+   "intro": "Study the map of NONSO DISTRICT and use it to answer questions 1 to 10.",
+   "note": "RF 1:50,000 read directly from the downloaded map: 1 cm = 50,000 cm = ½ km.",
+   "number": 1,
+   "options": {
+    "A": "One centimetre on the map represents ½ kilometre on the ground",
+    "B": "One centimetre on the map represents 1 kilometre on the ground",
+    "C": "One centimetre on the map represents 2 kilometres on the ground",
+    "D": "One centimetre on the map represents 5 kilometres on the ground"
+   },
+   "solution": "Option A: One centimetre on the map represents ½ kilometre on the ground Correct answer: A — One centimetre on the map represents ((1/2)) kilometre on the ground The map scale shown is: [ 1: 50,000 ] This means: [ 1 cm on the map = 50,000 cm on the ground ] Now convert (cm) to (km): [ 100,000 cm = 1 km ] So, [ 50,000 cm = (50,000/100,000) km ] [ = (1/2) km ] Therefore, [ 1 cm on the map represents (1/2) km on the ground ] So the correct option is A.",
+   "stem": "What is the scale of the map in statement form?"
+  },
+  {
+   "correct": "D",
+   "diagramNote": "NONSO DISTRICT topographic map (RF 1:50,000, contour interval 100 m); figure saved locally.",
+   "hasDiagram": true,
+   "id": "waec-geo-2022-002",
+   "image": "/images/waec/geography/2022/waec-2022-geo-obj-map.png",
+   "intro": "Study the map of NONSO DISTRICT and use it to answer questions 1 to 10.",
+   "number": 2,
+   "options": {
+    "A": "NONSO settlement has a court",
+    "B": "NONSO is situated at the foot of a ridge",
+    "C": "NONSO is a port town",
+    "D": "NONSO is a nodal town"
+   },
+   "solution": "Option D: NONSO is a nodal town Correct answer: D — NONSO is a nodal town NONSO settlement is shown around a place where major roads meet or cross. In Geography, a nodal town is a settlement that grows because it is located at an important transport junction. On the map, NONSO has important services such as: [ Court + Market + School ] These services usually develop where many people can easily reach the place. Since roads connect NONSO to places like Buxola, Datsu, Badu and Adaku, people from surrounding settlements can come there for trade, education and administration. Option A is not the best because having only a court may not explain the whole growth of the settlement. Option B is not the strongest reason shown on the map. Option C is wrong because NONSO is not shown beside the sea or a navigable river, so it is not a port town. So, the best answer is D.",
+   "stem": "The growth of NONSO settlement is probably because"
+  },
+  {
+   "correct": "B",
+   "diagramNote": "NONSO DISTRICT topographic map (RF 1:50,000, contour interval 100 m); figure saved locally.",
+   "hasDiagram": true,
+   "id": "waec-geo-2022-003",
+   "image": "/images/waec/geography/2022/waec-2022-geo-obj-map.png",
+   "intro": "Study the map of NONSO DISTRICT and use it to answer questions 1 to 10.",
+   "note": "Highest closed contour on the NE ridge is 1200 m (100 m interval); the peak lies above 1200 m and below 1300 m, i.e. approximately 1250 m. qandahelp and DanTops agree.",
+   "number": 3,
+   "options": {
+    "A": "1300 metres",
+    "B": "1250 metres",
+    "C": "1150 metres",
+    "D": "1050 metres"
+   },
+   "solution": "Option B: 1250 metres Correct answer: B — (1250) metres The highest part of the map is the large hill/ridge in the north-eastern part of the mapped area, near Datsu. The contour interval is: [ 100 metres ] Around that hill, the contours rise from about: [ 500 m, 600 m, 700 m, 800 m, 900 m, 1000 m, 1100 m, 1200 m ] The innermost closed contour is about: [ 1200 m ] Since there is no next contour of (1300 m), the highest point must be above (1200 m) but below (1300 m). So we estimate it halfway: [ (1200 + 1300/2) = 1250 m ] Therefore, the highest spot is approximately (1250) metres.",
+   "stem": "The highest spot on the mapped area is approximately"
+  },
+  {
+   "correct": "C",
+   "diagramNote": "NONSO DISTRICT topographic map (RF 1:50,000, contour interval 100 m); figure saved locally.",
+   "hasDiagram": true,
+   "id": "waec-geo-2022-004",
+   "image": "/images/waec/geography/2022/waec-2022-geo-obj-map.png",
+   "intro": "Study the map of NONSO DISTRICT and use it to answer questions 1 to 10.",
+   "note": "Measured about 9.6 cm on the printed map (qandahelp, DanTops) = 4.8 km at 1:50,000; my own measurement on the downloaded PNG (415 px between settlement centres; the PNG declares 96 dpi, i.e. about 11.0 cm) gives about 5.5 km, still closest to 4.8 km.",
+   "number": 4,
+   "options": {
+    "A": "2.8km",
+    "B": "3.8km",
+    "C": "4.8km",
+    "D": "7.8km"
+   },
+   "solution": "Option C: 4.8km Correct answer: C — (4.8 km) The scale of the map is: [ 1: 50,000 ] This means: [ 1 cm on the map = 50,000 cm on the ground ] But: [ 50,000 cm = 0.5 km ] So: [ 1 cm = 0.5 km ] The straight-line distance from Buxola to Badu on the map is about: [ 9.6 cm ] Now convert to real ground distance: [ 9.6 × 0.5 = 4.8 km ] So, the distance as the crow flies from Buxola to Badu is approximately: [ 4.8 km ] Therefore, the correct option is C.",
+   "stem": "The distance as the crow flies from Buxola to Badu is approximately"
+  },
+  {
+   "correct": "A",
+   "diagramNote": "NONSO DISTRICT topographic map (RF 1:50,000, contour interval 100 m); figure saved locally.",
+   "hasDiagram": true,
+   "id": "waec-geo-2022-005",
+   "image": "/images/waec/geography/2022/waec-2022-geo-obj-map.png",
+   "intro": "Study the map of NONSO DISTRICT and use it to answer questions 1 to 10.",
+   "note": "Settlement names Buxola/Badu as labelled on the map; Myschool, DanTops and 9japastquestions write Bukola/Balu.",
+   "number": 5,
+   "options": {
+    "A": "NONSO",
+    "B": "Adaku",
+    "C": "Buxola",
+    "D": "Badu"
+   },
+   "solution": "Option A: NONSO Correct answer: A — NONSO The commercial centre in the mapped area is NONSO because the map shows a market there. On the map, the symbol: [ bullet Mkt ] means Market. A market is a place where buying and selling take place, so it represents commercial activity. NONSO also has other important services like: [ Court and School ] This shows that NONSO is the main service centre in the area. Adaku, Buxola and Badu are shown mainly as smaller settlements, but they do not have a market symbol. Therefore, the commercial centre is NONSO.",
+   "stem": "The commercial centre in the mapped area is"
+  },
+  {
+   "correct": "D",
+   "diagramNote": "NONSO DISTRICT topographic map (RF 1:50,000, contour interval 100 m); figure saved locally.",
+   "hasDiagram": true,
+   "id": "waec-geo-2022-006",
+   "image": "/images/waec/geography/2022/waec-2022-geo-obj-map.png",
+   "intro": "Study the map of NONSO DISTRICT and use it to answer questions 1 to 10.",
+   "note": "FIXED vs Myschool/DanTops (C, spurs): a watershed is the drainage divide, which follows the crest of the elongated NE highland - a ridge (contours 500-1200 m). Spurs are projections off that ridge, not the divide itself. 9japastquestions marks A (plain), which cannot be a divide.",
+   "number": 6,
+   "options": {
+    "A": "on the plain",
+    "B": "along the pass",
+    "C": "on spurs",
+    "D": "on the ridge"
+   },
+   "solution": "Option D: on the ridge. A watershed (drainage divide) is the line of high ground separating river basins; on this map the divide follows the crest of the elongated NE highland (contours 500-1200 m), which is a ridge. Spurs are projections off that ridge, and the plain is low ground where water collects, not divides.",
+   "stem": "The watershed in the mapped area is situated"
+  },
+  {
+   "correct": "C",
+   "diagramNote": "NONSO DISTRICT topographic map (RF 1:50,000, contour interval 100 m); figure saved locally.",
+   "hasDiagram": true,
+   "id": "waec-geo-2022-007",
+   "image": "/images/waec/geography/2022/waec-2022-geo-obj-map.png",
+   "intro": "Study the map of NONSO DISTRICT and use it to answer questions 1 to 10.",
+   "number": 7,
+   "options": {
+    "A": "1:25,000",
+    "B": "1:50,000",
+    "C": "1:100,000",
+    "D": "1:150,000"
+   },
+   "solution": "Option C: 1:100,000 Correct answer: C — (1:100,000) The original scale of the map is: [ 1:50,000 ] This means: [ 1 cm on the map = 50,000 cm on the ground ] When a map is reduced by half, the map distance becomes smaller, but the real ground distance remains the same. So the scale denominator is multiplied by (2): [ 50,000 × 2 = 100,000 ] Therefore, the new scale becomes: [ 1:100,000 ] So the correct option is C.",
+   "stem": "If the map is reduced by half its original size, what would be the scale of the new map?"
+  },
+  {
+   "correct": "B",
+   "diagramNote": "NONSO DISTRICT topographic map (RF 1:50,000, contour interval 100 m); figure saved locally.",
+   "hasDiagram": true,
+   "id": "waec-geo-2022-008",
+   "image": "/images/waec/geography/2022/waec-2022-geo-obj-map.png",
+   "intro": "Study the map of NONSO DISTRICT and use it to answer questions 1 to 10.",
+   "note": "River name Buth as labelled on the map; Myschool, DanTops and 9japastquestions write Juth.",
+   "number": 8,
+   "options": {
+    "A": "Northeast",
+    "B": "Northwest",
+    "C": "Southeast",
+    "D": "Southwest"
+   },
+   "solution": "Option B: Northwest Correct answer: B — Northwest River Buth flows from the higher land towards the lower land. On the map, the southern and south-western parts near the hills have higher contours, for example: [ 800 m ] Towards the upper-left part of the map, the land is lower, around: [ 300 m ] Since rivers flow from highland to lowland, River Buth flows generally from the higher southern area towards the lower north-western area. So, the direction of flow of River Buth is Northwest.",
+   "stem": "What is the direction of flow of River Buth?"
+  },
+  {
+   "correct": "B",
+   "diagramNote": "NONSO DISTRICT topographic map (RF 1:50,000, contour interval 100 m); figure saved locally.",
+   "hasDiagram": true,
+   "id": "waec-geo-2022-009",
+   "image": "/images/waec/geography/2022/waec-2022-geo-obj-map.png",
+   "intro": "Study the map of NONSO DISTRICT and use it to answer questions 1 to 10.",
+   "number": 9,
+   "options": {
+    "A": "50 metres",
+    "B": "100 metres",
+    "C": "200 metres",
+    "D": "300 metres"
+   },
+   "solution": "Option B: 100 metres Correct answer: B — (100) metres The contour interval is the vertical difference in height between two neighbouring contour lines. On the map, the contour lines are labelled in steps such as: [ 300 m, 400 m, 500 m, 600 m, 700 m ] The difference between two successive contour values is: [ 400 - 300 = 100 m ] Also, [ 500 - 400 = 100 m ] So, the contour interval on the mapped area is: [ 100 metres ] Therefore, the correct option is B.",
+   "stem": "What is the contour interval on the mapped area?"
+  },
+  {
+   "correct": "D",
+   "diagramNote": "NONSO DISTRICT topographic map (RF 1:50,000, contour interval 100 m); figure saved locally.",
+   "hasDiagram": true,
+   "id": "waec-geo-2022-010",
+   "image": "/images/waec/geography/2022/waec-2022-geo-obj-map.png",
+   "intro": "Study the map of NONSO DISTRICT and use it to answer questions 1 to 10.",
+   "note": "Stem 'nucleated' as in Myschool, qandahelp and DanTops; 9japastquestions and poscholars carry a different Q10 stem ('Which of the following settlements is unrelated?', answer Bukola) - recorded as an unresolved variant.",
+   "number": 10,
+   "options": {
+    "A": "Buxola",
+    "B": "Datsu",
+    "C": "Adaku",
+    "D": "NONSO"
+   },
+   "solution": "Option D: NONSO Correct answer: D — NONSO A nucleated settlement is a settlement where buildings are closely grouped together in one compact area. On the map, NONSO is shown as a built-up settlement with many features concentrated in one place, such as: [ Court + Market + School ] This shows that the settlement is compact and centralized. Buxola, Datsu and Adaku are shown with separate small square symbols, meaning their houses are more spread out than NONSO. So, the nucleated settlement is NONSO.",
+   "stem": "Which of the following settlements is nucleated?"
+  },
+  {
+   "correct": "A",
+   "diagramNote": "Figure 1 dot map: export of rice by four regions in Country XX, 2009; one dot = 20,000 tonnes; figure saved locally.",
+   "hasDiagram": true,
+   "id": "waec-geo-2022-011",
+   "image": "/images/waec/geography/2022/waec-2022-geo-obj-dotmap.png",
+   "intro": "Figure 1 represents the export of rice by four regions in Country XX in the year 2009. One dot represents 20,000 tonnes of exported rice and was used as the scale of the dot map. Study and use the dot map to answer questions 11 to 13.",
+   "note": "Dot counts read from the downloaded figure: R 9, S 5, T 8, U 5 dots (verified visually per region and by connected-component count, 27 dots in total).",
+   "number": 11,
+   "options": {
+    "A": "R",
+    "B": "U",
+    "C": "S",
+    "D": "T"
+   },
+   "solution": "Option A: R Region R exported the highest tonnes of rice. Looking at the dot map, we compare the number of dots in each region because: [ 1 dot = 20,000 tonnes ] Region R has the greatest number of dots, about: [ 9 dots ] So its rice export is: [ 9 × 20,000 = 180,000 tonnes ] Since Region R has more dots than S, U, and T, it exported the highest tonnes of rice.",
+   "stem": "Which region exported the highest tonnes of rice?"
+  },
+  {
+   "correct": "C",
+   "diagramNote": "Figure 1 dot map: export of rice by four regions in Country XX, 2009; one dot = 20,000 tonnes; figure saved locally.",
+   "hasDiagram": true,
+   "id": "waec-geo-2022-012",
+   "image": "/images/waec/geography/2022/waec-2022-geo-obj-dotmap.png",
+   "intro": "Figure 1 represents the export of rice by four regions in Country XX in the year 2009. One dot represents 20,000 tonnes of exported rice and was used as the scale of the dot map. Study and use the dot map to answer questions 11 to 13.",
+   "note": "FIXED vs Myschool/DanTops/9japastquestions (D, 80,000): T = 8 dots = 160,000 tonnes, U = 5 dots = 100,000 tonnes, difference 60,000 tonnes. DanTops' own explanation miscounts U as 4 dots; 9japastquestions counts T 7, U 3 on its own lower-resolution photo of the printed page.",
+   "number": 12,
+   "options": {
+    "A": "20,000",
+    "B": "40,000",
+    "C": "60,000",
+    "D": "80,000"
+   },
+   "solution": "Option C: 60,000 To find the difference, count the dots in regions T and U. From the dot map: Region T has about: [ 8 dots ] Region U has about: [ 5 dots ] So the difference is: [ 8 - 5 = 3 dots ] Since: [ 1 dot = 20,000 tonnes ] Then: [ 3 × 20,000 = 60,000 tonnes ] So, region T exported (60,000) tonnes more rice than region U.",
+   "stem": "By how much tonnes was the export of rice from region T higher than that from region U?"
+  },
+  {
+   "correct": "D",
+   "diagramNote": "Figure 1 dot map: export of rice by four regions in Country XX, 2009; one dot = 20,000 tonnes; figure saved locally.",
+   "hasDiagram": true,
+   "id": "waec-geo-2022-013",
+   "image": "/images/waec/geography/2022/waec-2022-geo-obj-dotmap.png",
+   "intro": "Figure 1 represents the export of rice by four regions in Country XX in the year 2009. One dot represents 20,000 tonnes of exported rice and was used as the scale of the dot map. Study and use the dot map to answer questions 11 to 13.",
+   "note": "FIXED vs Myschool (no answer marked): R 9 + T 8 = 17 dots x 20,000 = 340,000 tonnes. DanTops marks A (180,000, R alone).",
+   "number": 13,
+   "options": {
+    "A": "180,000 tonnes",
+    "B": "210,000 tonnes",
+    "C": "260,000 tonnes",
+    "D": "340,000 tonnes"
+   },
+   "solution": "Option D: 340,000 tonnes For a dot map, we count the dots in the required regions. From the map: Region R has: [ 9 dots ] Region T has: [ 8 dots ] Total dots for R and T: [ 9 + 8 = 17 dots ] Since: [ 1 dot = 20,000 tonnes ] Then: [ 17 × 20,000 = 340,000 tonnes ] So, the total export of rice for regions R and T is (340,000) tonnes.",
+   "stem": "The total export of rice for regions R and T is"
+  },
+  {
+   "correct": "D",
+   "id": "waec-geo-2022-014",
+   "number": 14,
+   "options": {
+    "A": "dolines",
+    "B": "stalagmites",
+    "C": "uvalas",
+    "D": "stalactites"
+   },
+   "solution": "Option D: stalactites Stalactites are the sharp limestone pillars that hang from the roof of a cavern. A simple way to remember it is: Stalactites hang tight to the ceiling. Stalagmites grow up from the ground. So, the correct answer is stalactites.",
+   "stem": "The sharp pillars hanging from the roof of a cavern in limestone regions are called"
+  },
+  {
+   "correct": "B",
+   "id": "waec-geo-2022-015",
+   "note": "FIXED vs Myschool/DanTops (C, 4°N): 444/111 = 4 deg; P at 3°N, Q in the same (Northern) hemisphere, so 3 + 4 = 7°N. DanTops' own explanation computes 7°N while its recorded key marks C.",
+   "number": 15,
+   "options": {
+    "A": "10°N",
+    "B": "7°N",
+    "C": "4°N",
+    "D": "1°N"
+   },
+   "solution": "Option B: 7°N The distance between two latitudes is calculated using: [ 1^circ = 111 km ] Given distance: [ 444 km ] So the difference in latitude is: [ (444/111) = 4^circ ] Town (P) is located at: [ 3^circ N ] Since the towns are in the same hemisphere, town (Q) must also be in the Northern Hemisphere. Therefore: [ 3^circ N + 4^circ = 7^circ N ] So, town (Q) is located at: 7^circ N",
+   "stem": "Two towns, P and Q, are on the International Date Line and in the same hemisphere. If the distance between the two towns is 444km and town P is located on latitude 3°N, on what latitude is town Q located?"
+  },
+  {
+   "correct": "B",
+   "id": "waec-geo-2022-016",
+   "note": "FIXED vs Myschool/DanTops (D, Tropical Continental): Koppen Cs = Mediterranean (C warm temperate, s dry summer). DanTops' own explanation says Mediterranean while its recorded key marks D.",
+   "number": 16,
+   "options": {
+    "A": "Steppe",
+    "B": "Mediterranean",
+    "C": "Tropical Monsoon",
+    "D": "Tropical Continental"
+   },
+   "solution": "Option B: Mediterranean In Köppen’s classification of climate, the symbol Cs refers to the Mediterranean climate. The letter C means a warm temperate climate, while s means dry summer. Mediterranean climate is known for: * hot, dry summers * mild, wet winters So, Cs = Mediterranean climate.",
+   "stem": "In Koppen's classification of climates, Cs refers to"
+  },
+  {
+   "correct": "C",
+   "id": "waec-geo-2022-017",
+   "number": 17,
+   "options": {
+    "A": "isohyets",
+    "B": "isobars",
+    "C": "isonephs",
+    "D": "contours"
+   },
+   "solution": "Option C: isonephs Lines joining places with equal amount of cloud cover are called isonephs. Other map lines include: Isohyets = equal rainfall Isobars = equal atmospheric pressure Contours = equal height above sea level So the correct answer is isonephs.",
+   "stem": "Lines drawn on maps joining places with equal amount of cloud cover are called"
+  },
+  {
+   "correct": "A",
+   "id": "waec-geo-2022-018",
+   "number": 18,
+   "options": {
+    "A": "There is a distance of 111 km for every 1° of latitudinal difference",
+    "B": "A time difference of 4 minutes exists for every 15° of longitude",
+    "C": "Any two opposite lines of latitudes make a Great Circle",
+    "D": "The sun is overhead at noon at Tropic of Cancer on December 22"
+   },
+   "solution": "Option A: There is a distance of 111 km for every 1° of latitudinal difference The accurate statement is: [ 1^circ of latitude = 111 km approximately ] This is a standard Geography fact used in WAEC calculations. Option B is wrong because the time difference is: [ 1^circ = 4 minutes ] and [ 15^circ = 1 hour ] Option C is wrong because opposite longitudes, not latitudes, form a Great Circle. Option D is wrong because on December 22, the sun is overhead at the Tropic of Capricorn, not the Tropic of Cancer.",
+   "stem": "Which of the following statements is accurate?"
+  },
+  {
+   "correct": "C",
+   "id": "waec-geo-2022-019",
+   "number": 19,
+   "options": {
+    "A": "Bay",
+    "B": "Cliff",
+    "C": "Beach",
+    "D": "Arch"
+   },
+   "solution": "Option C: Beach A beach is formed mainly by deposition, not erosion. Waves carry and deposit materials such as sand, pebbles and shells along the coast to form beaches. But features like: Cliffs, arches, and many bays are commonly associated with coastal erosion. So the feature not due to erosion is beach.",
+   "stem": "Which of the following coastal features is not due to erosion?"
+  },
+  {
+   "correct": "A",
+   "id": "waec-geo-2022-020",
+   "number": 20,
+   "options": {
+    "A": "II and IV only",
+    "B": "II and III only",
+    "C": "I and II only",
+    "D": "III and IV only"
+   },
+   "solution": "Option A: II and IV only In the old stage of a river, the river has very little energy for downward erosion. So it usually: II. flows sluggishly and develops pronounced meanders and IV. develops levees and has a flood plain Waterfalls, rapids and truncated spurs are features of the youthful stage, when the river flows faster and erodes more strongly. Therefore, the correct combination is: II and IV only",
+   "stem": "In its old stage, a river would I. be interrupted by waterfalls and rapids II. flow sluggishly and develop pronounced meanders III. flow fast and have"
+  },
+  {
+   "correct": "B",
+   "id": "waec-geo-2022-021",
+   "note": "FIXED vs Myschool/DanTops/9japastquestions (C, rotation): rotation causes day and night; the variation in their lengths through the year is caused by revolution (with axial tilt). DanTops' own explanation says revolution while its recorded key marks C; 9japastquestions' explanation also invokes the tilt while marking C.",
+   "number": 21,
+   "options": {
+    "A": "traction",
+    "B": "revolution",
+    "C": "rotation",
+    "D": "coriolis"
+   },
+   "solution": "Option B: revolution The movement of the Earth that causes variation in the lengths of day and night is revolution. The Earth’s rotation causes day and night. But the Earth’s revolution around the sun, together with the tilt of the Earth’s axis, causes different places to receive different lengths of daylight during the year. That is why some months have longer days and shorter nights, while others have shorter days and longer nights.",
+   "stem": "The movement of the earth that causes variation in the lengths of the day and night is"
+  },
+  {
+   "correct": "B",
+   "id": "waec-geo-2022-022",
+   "number": 22,
+   "options": {
+    "A": "loess",
+    "B": "barchan dune",
+    "C": "alluvial soil",
+    "D": "silty soil"
+   },
+   "solution": "Option B: barchan dune A barchan dune is a crescent-shaped sand dune formed by wind deposition in arid or desert regions. It usually forms where: * wind blows mainly from one direction * sand supply is limited * the land surface is fairly hard So the crescentic wind-deposited feature is barchan dune.",
+   "stem": "It is crescentic in shape and it is formed from wind deposition in arid region. The statement above describes"
+  },
+  {
+   "correct": "D",
+   "id": "waec-geo-2022-023",
+   "number": 23,
+   "options": {
+    "A": "altostratus",
+    "B": "cirrus",
+    "C": "cumulus",
+    "D": "cumulo-nimbus"
+   },
+   "solution": "Option D: cumulo-nimbus The cloud that produces thunderstorms and heavy rainfall in the Tropics is cumulonimbus cloud. Cumulonimbus clouds are very tall and dark clouds. They rise high into the atmosphere and are associated with: heavy rain, thunder, lightning, and sometimes strong winds. So the correct answer is cumulo-nimbus.",
+   "stem": "The type of cloud from which thunder storms and heavy rain are experienced in the Tropics is"
+  },
+  {
+   "correct": "C",
+   "id": "waec-geo-2022-024",
+   "number": 24,
+   "options": {
+    "A": "Block mountain",
+    "B": "Volcanic mountain",
+    "C": "Residual mountain",
+    "D": "Fold mountain"
+   },
+   "solution": "Option C: Residual mountain A residual mountain is also called a mountain of denudation. This is because it is formed when surrounding softer rocks are gradually worn away by agents of denudation such as weathering, erosion and mass wasting, leaving behind the harder, more resistant rocks standing as mountains. So, the correct answer is Residual mountain.",
+   "stem": "Which type of mountain is also called the mountain of denudation?"
+  },
+  {
+   "correct": "A",
+   "id": "waec-geo-2022-025",
+   "note": "9japastquestions marks B (saltation), but saltation is a wind-transportation process, not erosion; deflation is the erosion process.",
+   "number": 25,
+   "options": {
+    "A": "Deflation",
+    "B": "Saltation",
+    "C": "Solution",
+    "D": "Traction"
+   },
+   "solution": "Option A: Deflation Deflation is a process of wind erosion. It means the lifting and removal of loose, dry particles such as sand and dust by wind. Saltation and traction are mainly processes of wind transportation, while solution is more common in chemical weathering and river action. So, the correct answer is Deflation.",
+   "stem": "Which of the following is a process of wind erosion?"
+  },
+  {
+   "correct": "D",
+   "id": "waec-geo-2022-026",
+   "number": 26,
+   "options": {
+    "A": "hydrolysis",
+    "B": "exfoliation",
+    "C": "oxidation",
+    "D": "solution"
+   },
+   "solution": "Option D: solution The common weathering process in limestone regions is solution. Limestone is easily dissolved by weak carbonic acid formed when rainwater mixes with carbon dioxide. This is why limestone regions often develop features such as caves, sinkholes, stalactites and stalagmites. So, the correct answer is Solution.",
+   "stem": "The weathering process which is commonly found in limestone regions is"
+  },
+  {
+   "correct": "C",
+   "id": "waec-geo-2022-027",
+   "number": 27,
+   "options": {
+    "A": "Air blows from the sea to the land during the day",
+    "B": "Air blows from the land to the sea during the night",
+    "C": "Land warms up more slowly than the sea during the day",
+    "D": "Sea warms up more slowly than the land during the day"
+   },
+   "solution": "Option C: Land warms up more slowly than the sea during the day The statement that is not accurate is: Land warms up more slowly than the sea during the day. Actually, land heats up faster than the sea during the day. That is why air over the land rises, and cooler air blows from the sea to the land, forming sea breeze. At night, land cools faster than the sea, so air blows from land to sea, forming land breeze. So, option C is the inaccurate statement.",
+   "stem": "Which of the following statements is not accurate about sea and land breeze?"
+  },
+  {
+   "correct": "D",
+   "id": "waec-geo-2022-028",
+   "number": 28,
+   "options": {
+    "A": "sediments accumulated in deep sea",
+    "B": "a wind-blown sand from desert regions",
+    "C": "eroded materials deposited at the mouth of a river",
+    "D": "fragmented materials ejected by volcanoes"
+   },
+   "solution": "Option D: fragmented materials ejected by volcanoes The term pyroclastic refers to fragmented materials ejected by volcanoes. These materials may include ash, cinders, volcanic bombs and rock fragments thrown out during volcanic eruptions. The word is linked with volcanic activity, not river, wind or deep-sea deposition. So, the correct answer is fragmented materials ejected by volcanoes.",
+   "stem": "The term pyroclastic best describes"
+  },
+  {
+   "correct": "D",
+   "id": "waec-geo-2022-029",
+   "number": 29,
+   "options": {
+    "A": "batholith",
+    "B": "laccolith",
+    "C": "shield volcano",
+    "D": "composite cone"
+   },
+   "solution": "Option D: composite cone A volcano made up of layers of ash and cinders alternating with lava is called a composite cone. It is also known as a stratovolcano because it is built in layers. Composite cones usually have a broad base and steep convex slopes. So, the correct answer is Composite cone.",
+   "stem": "It is composed of layers of ash and cinders alternating with lava. It has a broad base and steep convex slopes. The above features are associated with"
+  },
+  {
+   "correct": "D",
+   "id": "waec-geo-2022-030",
+   "number": 30,
+   "options": {
+    "A": "I and II only",
+    "B": "II and III only",
+    "C": "II and IV only",
+    "D": "III and IV only"
+   },
+   "solution": "Option D: III and IV only Igneous rocks are formed from molten magma or lava. They are usually crystalline because the molten material cools and solidifies into crystals. They are not usually stratified like sedimentary rocks, and they are not metamorphosed rocks. Therefore, the correct characteristics are: III. They are crystalline IV. They originate from molten magma So, the correct answer is III and IV only.",
+   "stem": "Which of the following pairs are characteristics of igneous rocks? They I. are stratified II. are metamorphosed rocks III. are crystalline IV. origina"
+  },
+  {
+   "correct": "D",
+   "id": "waec-geo-2022-031",
+   "note": "FIXED vs Myschool/DanTops (A, low relative humidity): a small wet-bulb depression means the air is near saturation, i.e. high relative humidity. DanTops' own explanation says high relative humidity while its recorded key marks A.",
+   "number": 31,
+   "options": {
+    "A": "low relative humidity",
+    "B": "condensed air",
+    "C": "saturated air",
+    "D": "high relative humidity"
+   },
+   "solution": "Option D: high relative humidity A small difference between the readings of the wet and dry bulb thermometers shows high relative humidity. When the air contains a lot of water vapour, evaporation from the wet bulb is slow. Because evaporation is slow, the wet bulb does not cool much, so its reading stays close to the dry bulb reading. So, a small difference means the air is moist, and relative humidity is high.",
+   "stem": "A small difference between the readings of the wet and dry bulb thermometers is an indication of"
+  },
+  {
+   "correct": "A",
+   "id": "waec-geo-2022-032",
+   "number": 32,
+   "options": {
+    "A": "Double maxima rainfall regime",
+    "B": "Winter rain, summer drought",
+    "C": "Hot and dry throughout the year",
+    "D": "Single maximum rainfall regime"
+   },
+   "solution": "Option A: Double maxima rainfall regime The Equatorial climate is known for heavy rainfall throughout the year, often with two rainfall peaks. This is called a double maxima rainfall regime. It happens because the sun is overhead around the equator twice in a year, causing strong heating, rising air and frequent convectional rainfall. So, the correct answer is Double maxima rainfall regime.",
+   "stem": "Which of the following climatic features describes the Equatorial climate?"
+  },
+  {
+   "correct": "C",
+   "id": "waec-geo-2022-033",
+   "number": 33,
+   "options": {
+    "A": "accumulation of materials ejected from within the earth's crust",
+    "B": "solidification of magma within the earth's crust",
+    "C": "uplifting of crustal block within two parallel faults",
+    "D": "vertical movement of sediments into geosynclines"
+   },
+   "solution": "Option C: uplifting of crustal block within two parallel faults Block mountains are formed by faulting. When the earth’s crust cracks along two nearly parallel faults, the block between them may be uplifted to form a block mountain or horst. So, block mountains are best associated with the uplifting of a crustal block within two parallel faults.",
+   "stem": "The formation of block mountains are best associated with"
+  },
+  {
+   "correct": "B",
+   "id": "waec-geo-2022-034",
+   "number": 34,
+   "options": {
+    "A": "Spit",
+    "B": "Stack",
+    "C": "Beach",
+    "D": "Tombolo"
+   },
+   "solution": "Option B: Stack A stack is not associated with an advancing shoreline. An advancing shoreline is usually linked with deposition, where materials are added to the coast. Examples include spits, beaches, and tombolos. But a stack is formed mainly by erosion. Waves attack a headland, forming caves, arches, and finally an isolated pillar of rock called a stack. So the correct answer is B: Stack.",
+   "stem": "Which of the following landforms is not associated with an advancing shoreline?"
+  },
+  {
+   "correct": "D",
+   "id": "waec-geo-2022-035",
+   "number": 35,
+   "options": {
+    "A": "imaginary point of the settlement",
+    "B": "the nature of the buildings within the settlement",
+    "C": "the position of buildings in relation to other buildings",
+    "D": "the position of settlements in relation to others"
+   },
+   "solution": "Option D: the position of settlements in relation to others Relative location means describing where a place is in relation to another place. So, the relative location of a settlement tells us the position of one settlement compared with others. For example, saying “Town A is north of Town B” is a relative location. Therefore, the correct answer is D: the position of settlements in relation to others.",
+   "stem": "The term relative location of settlement refers to"
+  },
+  {
+   "correct": "D",
+   "id": "waec-geo-2022-036",
+   "number": 36,
+   "options": {
+    "A": "improved transport facilities",
+    "B": "much pressure on land",
+    "C": "malnutrition and diseases",
+    "D": "lack of family planning"
+   },
+   "solution": "Option D: lack of family planning A major cause of rapid population growth in Tropical Africa is lack of family planning. When family planning is not widely practised, birth rates remain high. If many children are born and death rates gradually reduce, the population grows quickly. Options like malnutrition and diseases would rather reduce population growth, not increase it. So the correct answer is D: lack of family planning.",
+   "stem": "A major cause of rapid population growth rate in Tropical Africa is"
+  },
+  {
+   "correct": "D",
+   "id": "waec-geo-2022-037",
+   "number": 37,
+   "options": {
+    "A": "presence of huge copper mines",
+    "B": "existence of vast oil and gas fields",
+    "C": "military strength of the countries that aided them",
+    "D": "inputs of committed and skillful industrial workforce"
+   },
+   "solution": "Option D: inputs of committed and skillful industrial workforce Japan’s industrial success was mainly due to its committed, disciplined, and skillful workforce. Japan does not have very large oil, gas, or mineral resources compared with many industrial countries. Yet it became highly industrialized because of hard work, technical skill, good organization, and efficient use of technology. So the most significant factor is human skill and commitment. Therefore, the correct answer is D: inputs of committed and skillful industrial workforce.",
+   "stem": "The most significant factor that led to the revolution in the Japanese industrial sector is the"
+  },
+  {
+   "correct": "A",
+   "id": "waec-geo-2022-038",
+   "number": 38,
+   "options": {
+    "A": "Presence of rapids and waterfalls",
+    "B": "Only used for fishing",
+    "C": "Wide valleys",
+    "D": "Change of colour during rainy seasons"
+   },
+   "solution": "Option A: Presence of rapids and waterfalls Many African rivers have rapids and waterfalls, which make navigation difficult. Rapids and waterfalls interrupt the smooth flow of rivers, making it hard for boats and ships to move freely for long distances. This is why river transport is generally less developed in many parts of Africa. So the correct answer is A: Presence of rapids and waterfalls.",
+   "stem": "Which of the following reasons accounts for the low traffic on rivers in Africa?"
+  },
+  {
+   "correct": "C",
+   "id": "waec-geo-2022-039",
+   "number": 39,
+   "options": {
+    "A": "fostering unity and peace among member states",
+    "B": "taking a common stand on the world issues",
+    "C": "promoting economic integration",
+    "D": "ensuring cultural cooperation"
+   },
+   "solution": "Option C: promoting economic integration The trade liberalization policy of ECOWAS is aimed at promoting economic integration. This means member countries try to reduce barriers to trade, such as tariffs and restrictions, so goods can move more freely among West African countries. The main idea is to encourage trade and strengthen the regional economy. So the correct answer is C: promoting economic integration.",
+   "stem": "The trade liberalization policy of ECOWAS is aimed at"
+  },
+  {
+   "correct": "C",
+   "id": "waec-geo-2022-040",
+   "number": 40,
+   "options": {
+    "A": "Climate",
+    "B": "Relief",
+    "C": "Birth rate",
+    "D": "Soil fertility"
+   },
+   "solution": "Option C: Birth rate A direct factor of population growth is the birth rate. Population grows when the number of births is high, especially when deaths are fewer than births. Climate, relief, and soil fertility can affect where people live, but they are not direct factors of population growth like birth rate. So the correct answer is C: Birth rate.",
+   "stem": "Which of the following is a factor of population growth?"
+  },
+  {
+   "correct": "B",
+   "id": "waec-geo-2022-041",
+   "note": "FIXED vs Myschool/DanTops (A, surface water): surface water is among the most important settlement factors; mineral deposits matter only for mining towns, so they are the least important general factor. DanTops' own explanation says mineral deposits while its recorded key marks A.",
+   "number": 41,
+   "options": {
+    "A": "surface water",
+    "B": "mineral deposits",
+    "C": "land for building",
+    "D": "fertile soil"
+   },
+   "solution": "Option B: mineral deposits The least important general factor in the location of settlements is the availability of mineral deposits. Most settlements need surface water, land for building, and often fertile soil, especially in rural areas. Mineral deposits may attract people to mining towns, but they are not necessary for most settlements. So the correct answer is B: mineral deposits.",
+   "stem": "The least important factor in the location of settlements is the availability of"
+  },
+  {
+   "correct": "B",
+   "id": "waec-geo-2022-042",
+   "number": 42,
+   "options": {
+    "A": "30 persons per km²",
+    "B": "300 persons per km²",
+    "C": "350 persons per km²",
+    "D": "500 persons per km²"
+   },
+   "solution": "Option B: 300 persons per km² Population density means the number of people living in one unit area. Formula: [ Population density = (Total population/Total land area) ] Substitute the values: [ Population density = (75,000,000/250,000) ] Cancel the zeros carefully: [ (75,000,000/250,000) = 300 ] So, the population density is: [ 300 persons per km^2 ] Therefore, the correct answer is B: 300 persons per (km^2).",
+   "stem": "If the total population of a country is 75,000,000 and its total land area is 250,000km², what is its population density?"
+  },
+  {
+   "correct": "C",
+   "id": "waec-geo-2022-043",
+   "note": "9japastquestions marks D (inadequate capital); Myschool, qandahelp and DanTops agree on C (political instability).",
+   "number": 43,
+   "options": {
+    "A": "low demand for manufactured goods",
+    "B": "inadequate raw materials for industries",
+    "C": "political instability in the countries",
+    "D": "inadequate capital for investment"
+   },
+   "solution": "Option C: political instability in the countries A major hindrance means a major obstacle or problem. Foreign investors usually want countries where their money and businesses will be safe. In many Tropical African countries, political instability such as coups, civil unrest, sudden changes in government policies, and insecurity can discourage investors. So, in WAEC Geography, political instability is a major factor that scares foreign investors away. Therefore, the correct answer is C: political instability in the countries.",
+   "stem": "A major hindrance to foreign investment in Tropical African countries is"
+  },
+  {
+   "correct": "C",
+   "id": "waec-geo-2022-044",
+   "number": 44,
+   "options": {
+    "A": "High quality of the industrial labour",
+    "B": "high cost of labour",
+    "C": "inadequate raw materials",
+    "D": "overproduction of manufactured goods"
+   },
+   "solution": "Option C: inadequate raw materials Manufacturing industries need raw materials to produce finished goods. For example, a textile industry needs cotton, a food-processing industry needs farm produce, and a cement industry needs limestone. In Tropical Africa, one major problem of manufacturing industries is that raw materials may be inadequate, irregular in supply, or poorly processed. Option A is wrong because high quality of industrial labour is an advantage, not a problem. Therefore, the correct answer is C: inadequate raw materials.",
+   "stem": "One of the major problems of manufacturing industries in Tropical Africa is"
+  },
+  {
+   "correct": "D",
+   "id": "waec-geo-2022-045",
+   "number": 45,
+   "options": {
+    "A": "water transport",
+    "B": "rail transport",
+    "C": "road transport",
+    "D": "air transport"
+   },
+   "solution": "Option D: air transport The transport system most affected by climatic factors is air transport. This is because aeroplanes are strongly affected by weather conditions such as: * fog * heavy rainfall * thunderstorms * strong winds * poor visibility When the weather is bad, flights may be delayed, diverted, or cancelled. So, air transport depends heavily on good weather conditions. Therefore, the correct answer is D: air transport.",
+   "stem": "The transport system which is most affected by climatic factors is"
+  },
+  {
+   "correct": "C",
+   "id": "waec-geo-2022-046",
+   "number": 46,
+   "options": {
+    "A": "there is high population density",
+    "B": "birth rate is equal to death rate",
+    "C": "the population exceeds the available resources",
+    "D": "there is an increasing birth rate and a decreasing infant mortality rate"
+   },
+   "solution": "Option C: the population exceeds the available resources Overpopulation does not just mean that many people live in a place. A place is overpopulated when the number of people is greater than the available resources. Resources include food, land, jobs, housing, water, schools, hospitals, and other basic needs. So, even if a country has many people, it is only overpopulated when the resources cannot support the people properly. Therefore, the correct answer is C: the population exceeds the available resources.",
+   "stem": "The term overpopulation could best be described as a situation where"
+  },
+  {
+   "correct": "D",
+   "id": "waec-geo-2022-047",
+   "number": 47,
+   "options": {
+    "A": "use of air transport system",
+    "B": "construction of feeder roads",
+    "C": "purchase of many speed boats and ships",
+    "D": "integrated transport system involving all modes"
+   },
+   "solution": "Option D: integrated transport system involving all modes A cosmopolitan city is a large city with many people from different places, often with heavy traffic and many transport needs. The best way to solve transport problems in such a city is to use an integrated transport system. This means combining different modes of transport, such as: * roads * railways * water transport * air transport where necessary This helps people and goods move more easily and reduces pressure on only one transport system. Therefore, the correct answer is D: integrated transport system involving all modes.",
+   "stem": "The best way of solving transportation problems in a cosmopolitan city is"
+  },
+  {
+   "correct": "D",
+   "id": "waec-geo-2022-048",
+   "number": 48,
+   "options": {
+    "A": "diffusion of ideas and technology",
+    "B": "promotion of national and international trade",
+    "C": "movement of people and commodities",
+    "D": "distribution of population"
+   },
+   "solution": "Option D: distribution of population Transportation helps economic development mainly by making movement easier. It helps through: * movement of people and commodities * promotion of trade * diffusion of ideas and technology However, distribution of population is not a direct way transportation promotes economic development. It refers more to how people are spread over an area. So, the option that does not directly show how transportation helps economic development is distribution of population. Therefore, the correct answer is D: distribution of population.",
+   "stem": "Transportation helps economic development through all the following except the"
+  },
+  {
+   "correct": "A",
+   "id": "waec-geo-2022-049",
+   "note": "FIXED vs Myschool/DanTops (B, Accra-Tema): the Western industrial zone of Nigeria (Lagos-Ikeja-Apapa belt) is the leading zone in the sub-region; Accra-Tema leads Ghana only. DanTops' own explanation says Western Nigeria while its recorded key marks B.",
+   "number": 49,
+   "options": {
+    "A": "Western industrial zone of Nigeria",
+    "B": "Accra-Tema industrial zone of Ghana",
+    "C": "Freetown industrial zone of Sierra Leone",
+    "D": "Banjul industrial zone of The Gambia"
+   },
+   "solution": "Option A: Western industrial zone of Nigeria In WAEC Geography, the Western industrial zone of Nigeria is regarded as the leading industrial zone in West Africa. This zone includes important industrial areas such as Lagos, Ibadan, Ikeja, Apapa, and other surrounding centres. It is important because it has: * a large market * good transport links * seaports * banks and financial institutions * skilled and semi-skilled labour * many manufacturing industries Historically, the Lagos-Ibadan industrial axis has been one of the strongest industrial belts in West Africa. Therefore, the correct answer is A: Western industrial zone of Nigeria.",
+   "stem": "Which of the following is the leading industrial zone in the West African sub-region?"
+  },
+  {
+   "correct": "C",
+   "id": "waec-geo-2022-050",
+   "number": 50,
+   "options": {
+    "A": "Petroleum industry",
+    "B": "Metallurgical industry",
+    "C": "Textile industry",
+    "D": "Shipbuilding industry"
+   },
+   "solution": "Option C: Textile industry A light industry is an industry that produces relatively small consumer goods and does not usually require very heavy machines or huge raw materials. The textile industry is a good example because it produces cloth, garments, fabrics, and related materials. The other options are heavy industries: * petroleum industry * metallurgical industry * shipbuilding industry These require heavy machinery, large capital, and bulky raw materials. Therefore, the correct answer is C: Textile industry.",
+   "stem": "Which of the following is a light industry?"
+  }
+ ],
+ "source": "https://www.qandahelp.com/waec-ssce-internal/geography/2022 — verified and adopted 2026-12-11",
+ "subject": "Geography",
+ "subjectSlug": "geography",
+ "totalQuestions": 50,
+ "type": "objective",
+ "year": 2022
+}

@@ -1,0 +1,751 @@
+{
+ "paper": "WAEC Principles of Accounts 2020 Objective",
+ "subject": "Principles of Accounts",
+ "subjectSlug": "principles-of-accounts",
+ "year": 2020,
+ "type": "objective",
+ "diet": "single-paper-per-year (one paper per year; May/June and GCE not split)",
+ "source": "9japastquestions.com/questions/waec/accounting/2020-objective (full 50-question paper) — collected free with no account, verified and fixed 2026-12-10; second source DanTops Academy worked solutions (DanTops Q1–Q40 = 9JP Q1–Q20 and Q24–Q43) + Myschool cross-check copy (Q1441–Q1480, 40 questions) + stcharlesedu/AnyFlip copy of the real paper (questions 1–31 text, no key) + Skolra (cross-check only)",
+ "collected": "2026-12-10",
+ "collectedBy": "9japastquestions.com (no account, free)",
+ "totalQuestions": 50,
+ "collectedSoFar": 50,
+ "optionsObserved": 4,
+ "purpose": "bank",
+ "note": "Full 50-question paper adopted 2026-12-10 from 9japastquestions.com (WAEC Accounting 2020 Objective, free, no account). Second-source check: DanTops Academy worked solutions, the Myschool cross-check copy (Q1441–Q1480), the stcharlesedu/AnyFlip copy of the real paper (questions 1–31 text, no key) and Skolra (cross-check only, keys untrustworthy). Fixes: Q10 option wording, Q11 key D->C, Q12–Q14 stems (three partners Ata/Bubu/Chikum), Q15/Q18/Q39 stem cleanups, Q16 option C typo, Q17 key C->B, Q23 key A->B, Q27 key C->D, Q28 option set + key A->B, Q41 stem + key D->A, Q43 key A->D, Q47 option C N25,000->N25,500 + key A->C. No questions flagged; 50 usable.",
+ "questions": [
+  {
+   "id": "waec-acc-2020-001",
+   "number": 1,
+   "stem": "A debit entry in a fixed asset account represents",
+   "options": {
+    "A": "an increase in the fixed asset account.",
+    "B": "a decrease in the fixed asset account",
+    "C": "a profit on disposal of the fixed asset",
+    "D": "a loss on disposal of the fixed asset"
+   },
+   "correct": "A",
+   "solution": "Fixed asset accounts always have a debit balance. A debit to such an account therefore increases its balance."
+  },
+  {
+   "id": "waec-acc-2020-002",
+   "number": 2,
+   "stem": "When bank charges are discovered in a bank statement, the adjustment is effected in the",
+   "options": {
+    "A": "bank reconciliation statement",
+    "B": "cash book",
+    "C": "suspense account",
+    "D": "bank loan account"
+   },
+   "correct": "B",
+   "solution": "An item discovered in the bank statement that has not yet been recorded in the cash book is first entered in the cash book; the bank reconciliation statement only reconciles the two balances."
+  },
+  {
+   "id": "waec-acc-2020-003",
+   "number": 3,
+   "stem": "The double entry for interest on drawings by a partner is: debit",
+   "options": {
+    "A": "debit Partner's Current Account; credit Appropriation Account",
+    "B": "debit Profit and Loss Account; credit Interest Account",
+    "C": "debit Appropriation Account, credit Partner's Current Account",
+    "D": "debit Interest Account; credit Profit and Loss Account"
+   },
+   "correct": "A",
+   "solution": "Interest on drawings is a charge against the partner: debit the Partner's Current Account and credit the Appropriation Account."
+  },
+  {
+   "id": "waec-acc-2020-004",
+   "number": 4,
+   "stem": "A credit purchase of GH¢200 from Osae was posted to the account of Osei. This is an error of",
+   "options": {
+    "A": "principle",
+    "B": "commission",
+    "C": "omission",
+    "D": "original entry"
+   },
+   "correct": "B",
+   "solution": "Posting to the wrong person's account (Osei instead of Osae) is an error of commission.",
+   "note": "Currency variant: 9JP prints GH¢200; DanTops and Myschool print N200. 9JP kept (the real paper prints 'GHe 200')."
+  },
+  {
+   "id": "waec-acc-2020-005",
+   "number": 5,
+   "stem": "Use the following information to answer questions 5 and 6: Provision for doubtful debts 1,000Cr; Bad debts 500Dr; Debtors 50,000Dr; Additional bad debts to be written off 500; New provision for doubtful debts to stand at 5% of debtors. The net figure for debtors in the balance sheet is",
+   "options": {
+    "A": "Le 47,025",
+    "B": "Le 46,550",
+    "C": "Le 45,600",
+    "D": "Le 45,500"
+   },
+   "correct": "A",
+   "solution": "Debtors per trial balance Le 50,000 less additional bad debts Le 500 = Le 49,500. New provision = 5% × 49,500 = Le 2,475. Net debtors in the balance sheet = 49,500 − 2,475 = Le 47,025. (The Le 500 bad debts already in the trial balance and the old provision of Le 1,000 are not deducted again from debtors.)",
+   "note": "Key A kept: DanTops' worked solution computes Le 47,025 (option A) although its recorded key marks D (Le 45,500); Myschool also records D. Solution rewritten — 9JP's explanation arithmetic was wrong (50,000+1,000−500−500−2,475 = 47,525, not 47,025). The real paper (stcharlesedu/AnyFlip copy) prints the same option set."
+  },
+  {
+   "id": "waec-acc-2020-006",
+   "number": 6,
+   "stem": "Use the following information to answer questions 5 and 6: Provision for doubtful debts 1,000Cr; Bad debts 500Dr; Debtors 50,000Dr; Additional bad debts to be written off 500; New provision for doubtful debts to stand at 5% of debtors. The provision for doubtful debts to be charged to Profit and Loss Account is",
+   "options": {
+    "A": "Le 2,500",
+    "B": "Le 2,475",
+    "C": "Le 2,450",
+    "D": "Le 1,000"
+   },
+   "correct": "B",
+   "solution": "Bad debts written off = Le 500 (trial balance) + Le 500 (additional) = Le 1,000. Increase in provision = new provision Le 2,475 − old provision Le 1,000 = Le 1,475. Total charged to Profit and Loss Account = 1,000 + 1,475 = Le 2,475.",
+   "note": "Key B kept: DanTops' worked solution gives the closing provision as Le 2,475 (option B) although its recorded key marks A (Le 2,500, which is 5% of gross debtors Le 50,000 before deducting the additional bad debts); Myschool also records A. Solution rewritten — 9JP's explanation ('the new provision will be the amount charged') omits the bad debts written off and the old provision."
+  },
+  {
+   "id": "waec-acc-2020-007",
+   "number": 7,
+   "stem": "An office equipment bought for use was found to be defective and returned to the supplier. The subsidiary book to record this transaction is",
+   "options": {
+    "A": "returns outwards journal",
+    "B": "returns inwards journal",
+    "C": "purchases journal",
+    "D": "general journal"
+   },
+   "correct": "D",
+   "solution": "Office equipment bought for use is a fixed asset, not goods for resale. The returns outwards journal is only for goods returned to suppliers; transactions involving fixed assets are recorded in the general journal (journal proper), debiting the supplier and crediting the Office Equipment Account.",
+   "note": "Key D kept: DanTops' worked solution concludes D (general journal) although its recorded key marks A (returns outwards journal); Myschool also records A. Skolra also keys returns outwards — wrong for a fixed asset. Solution rewritten."
+  },
+  {
+   "id": "waec-acc-2020-008",
+   "number": 8,
+   "stem": "In a situation of incomplete records, profit is determined as",
+   "options": {
+    "A": "closing capital + drawings + opening capital",
+    "B": "closing capital - drawings - opening capital",
+    "C": "drawings - closing capital - opening capital",
+    "D": "closing capital + drawings - opening capital"
+   },
+   "correct": "D",
+   "solution": "Profit = Closing capital + Drawings − Opening capital.",
+   "note": "Key D kept; the real paper (stcharlesedu/AnyFlip copy) prints the same four formulas in a different order (the correct formula at C there). Myschool keys C on its own ordering — the same answer text."
+  },
+  {
+   "id": "waec-acc-2020-009",
+   "number": 9,
+   "stem": "The document which serves as the authority to incur expenditure in the public sector is",
+   "options": {
+    "A": "warrant",
+    "B": "vote",
+    "C": "budget",
+    "D": "voucher"
+   },
+   "correct": "A",
+   "solution": "A warrant, in government accounting, is the document that authorises the incurring of expenditure."
+  },
+  {
+   "id": "waec-acc-2020-010",
+   "number": 10,
+   "stem": "A debit balance of GH¢420 on the purchases ledger control account means that the",
+   "options": {
+    "A": "trade creditors were overpaid by GH¢420",
+    "B": "trade creditors are owed GH¢420",
+    "C": "goods returned to trade creditors amounted to GH¢420",
+    "D": "total supplies from trade creditors amounted to GH¢420"
+   },
+   "correct": "A",
+   "solution": "A purchases ledger control account (total creditors account) normally has a credit balance. A debit balance means the creditors have been overpaid.",
+   "note": "FIXED 2026-12-10: option A completed with 'by GH¢420' and option D wording corrected 'total sales from trade creditors' -> 'total supplies from trade creditors', per the real paper (stcharlesedu/AnyFlip copy) and Myschool, which both print 'supplies'. Key A unchanged. (9JP prints 'GHe 420' in the stem — the cedi symbol GH¢ is used, as in the 2021 file; the real paper prints 'GHe'.)"
+  },
+  {
+   "id": "waec-acc-2020-011",
+   "number": 11,
+   "stem": "A total of D9,160 was entered in the sales account as D9,610. To correct this error, debit",
+   "options": {
+    "A": "Sales Account D450; credit Sales Day Book D450",
+    "B": "Sales Day Book D450; credit Sales Account D450",
+    "C": "Sales Account D450; credit Suspense Account D450",
+    "D": "Suspense Account D450; credit Sales Account D450"
+   },
+   "correct": "C",
+   "solution": "The sales account was over-credited by D450 (9,610 − 9,160), so the trial balance credits exceeded debits by D450 and a D450 debit balance stood in the Suspense Account. To correct: debit Sales Account D450 (to reduce the overstated sales) and credit Suspense Account D450 (to clear the suspense balance).",
+   "note": "FIXED 2026-12-10: key corrected D -> C and option A wording corrected to the real paper's text. 9JP keys D (debit Suspense, credit Sales), which would increase sales further; DanTops' worked solution concludes C (debit Sales, credit Suspense) and Myschool also keys C. The real paper (stcharlesedu/AnyFlip copy) prints option A as 'Sales Account D450; credit Sales Day Book D450' (9JP's rendering lost the 'Sales Account D450; credit' leg)."
+  },
+  {
+   "id": "waec-acc-2020-012",
+   "number": 12,
+   "stem": "Use the following information to answer questions 12 to 14: Ata, Bubu and Chikum were in partnership sharing profits and losses in proportion to their capital contributions. Capital: Ata N40,000, Bubu N30,000, Chikum N20,000. Drawings: Ata N8,000, Bubu N5,000, Chikum nil. Net profit for the year was N40,500 and the interest on capital was 5% per annum. The profit available for sharing by the partners is",
+   "options": {
+    "A": "N90,000",
+    "B": "N40,500",
+    "C": "N36,000",
+    "D": "N27,500"
+   },
+   "correct": "C",
+   "solution": "Interest on capital at 5%: Ata 5% × 40,000 = N2,000; Bubu 5% × 30,000 = N1,500; Chikum 5% × 20,000 = N1,000; total N4,500. Profit available for sharing = 40,500 − 4,500 = N36,000.",
+   "note": "FIXED 2026-12-10: stem corrected — 9JP printed a two-partner version ('Bubu and Chikum', capital Bubu N40,000, Chikum N20,000, drawings Bubu N8,000, Chikum N5,000) under which no option works (interest would be N3,000, leaving N37,500). The real paper (stcharlesedu/AnyFlip copy) and DanTops give three partners: Ata N40,000/8,000, Bubu N30,000/5,000, Chikum N20,000/nil. Key C unchanged."
+  },
+  {
+   "id": "waec-acc-2020-013",
+   "number": 13,
+   "stem": "Use the following information to answer questions 12 to 14: Ata, Bubu and Chikum were in partnership sharing profits and losses in proportion to their capital contributions. Capital: Ata N40,000, Bubu N30,000, Chikum N20,000. Drawings: Ata N8,000, Bubu N5,000, Chikum nil. Net profit for the year was N40,500 and the interest on capital was 5% per annum. The balance in Chikum's Current Account is",
+   "options": {
+    "A": "N14,000",
+    "B": "N9,000",
+    "C": "N8,000",
+    "D": "N4,000"
+   },
+   "correct": "B",
+   "solution": "Profit is shared in the capital ratio 40,000:30,000:20,000 = 4:3:2. Chikum's share = 2/9 × 36,000 = N8,000. Chikum's current account: interest on capital N1,000 + share of profit N8,000 − drawings nil = N9,000.",
+   "note": "FIXED 2026-12-10: stem corrected as Q12 (Chikum's drawings are nil, not N5,000 as 9JP printed). Key B unchanged."
+  },
+  {
+   "id": "waec-acc-2020-014",
+   "number": 14,
+   "stem": "Use the following information to answer questions 12 to 14: Ata, Bubu and Chikum were in partnership sharing profits and losses in proportion to their capital contributions. Capital: Ata N40,000, Bubu N30,000, Chikum N20,000. Drawings: Ata N8,000, Bubu N5,000, Chikum nil. Net profit for the year was N40,500 and the interest on capital was 5% per annum. Bubu's share of profit is",
+   "options": {
+    "A": "N16,000",
+    "B": "N12,000",
+    "C": "N8,000",
+    "D": "N4,000"
+   },
+   "correct": "B",
+   "solution": "Capital ratio 4:3:2 (total 9 parts). Bubu's share = 3/9 × 36,000 = N12,000.",
+   "note": "FIXED 2026-12-10: stem corrected as Q12 (Bubu's capital is N30,000, not N40,000 as 9JP printed). Key B unchanged."
+  },
+  {
+   "id": "waec-acc-2020-015",
+   "number": 15,
+   "stem": "Recognition of profit when goods are sold and the buyer takes ownership of them is in line with",
+   "options": {
+    "A": "realization concept",
+    "B": "matching concept",
+    "C": "business entity concept",
+    "D": "going concern concept"
+   },
+   "correct": "A",
+   "solution": "The realization concept states that revenue (and profit) is recognised when goods are sold and ownership passes to the buyer, not necessarily when cash is received.",
+   "note": "Stem cleaned — 9JP's stem embedded the option texts inline. Key A unchanged."
+  },
+  {
+   "id": "waec-acc-2020-016",
+   "number": 16,
+   "stem": "The purpose of preparing a trading account is to ascertain",
+   "options": {
+    "A": "average stock",
+    "B": "gross profit",
+    "C": "cost of goods sold",
+    "D": "cost of goods available for sale"
+   },
+   "correct": "B",
+   "solution": "The main aim of preparing the trading account is to ascertain the gross profit made on goods, before other expenses are deducted.",
+   "note": "FIXED 2026-12-10: stem cleaned (9JP's stem embedded the option texts) and option C typo corrected 'cost or good sold' -> 'cost of goods sold', per the real paper (stcharlesedu/AnyFlip copy) and Myschool. Key B unchanged."
+  },
+  {
+   "id": "waec-acc-2020-017",
+   "number": 17,
+   "stem": "A trader adds 25% on cost as profit. The profit on sales of $300,000 would be",
+   "options": {
+    "A": "$75,000",
+    "B": "$60,000",
+    "C": "$50,000",
+    "D": "$25,000"
+   },
+   "correct": "B",
+   "solution": "A 25% mark-up on cost is a 1/5 (20%) margin on sales: cost = $300,000 ÷ 1.25 = $240,000, so profit = $300,000 − $240,000 = $60,000.",
+   "note": "FIXED 2026-12-10: key corrected C -> B. 9JP keys C ($50,000) while its own explanation computes $60,000; DanTops' worked solution also computes $60,000 (option B) although its recorded key marks A ($75,000, i.e. 25% of sales); Myschool also records A. The real paper's option set (stcharlesedu/AnyFlip copy) matches 9JP's."
+  },
+  {
+   "id": "waec-acc-2020-018",
+   "number": 18,
+   "stem": "The accounting concept which distinguishes an enterprise from its owners is",
+   "options": {
+    "A": "money measurement concept",
+    "B": "dual aspect concept",
+    "C": "going concern concept",
+    "D": "business entity concept"
+   },
+   "correct": "D",
+   "solution": "The business entity concept states that a business concern is a distinct entity, separate from its owner(s).",
+   "note": "Stem cleaned — 9JP's stem embedded the option texts inline. Key D unchanged."
+  },
+  {
+   "id": "waec-acc-2020-019",
+   "number": 19,
+   "stem": "Eze introduces his private car into his business. The aspect of accounting equation of the business that would be affected are",
+   "options": {
+    "A": "Assets and Capital",
+    "B": "Capital and Profit",
+    "C": "Liabilities and Assets",
+    "D": "Capital and Liabilities"
+   },
+   "correct": "A",
+   "solution": "The car is an asset introduced by the owner, so it is treated as capital: debit Asset account, credit Capital account — Assets and Capital are affected."
+  },
+  {
+   "id": "waec-acc-2020-020",
+   "number": 20,
+   "stem": "Debtors and credit sales for a period are D120,000 and D600,000 respectively. The debtor's payment period would be",
+   "options": {
+    "A": "1825 days",
+    "B": "365 days",
+    "C": "73 days",
+    "D": "5 days"
+   },
+   "correct": "C",
+   "solution": "Debtor's payment period = (debtors ÷ credit sales) × 365 days = (120,000 ÷ 600,000) × 365 = 73 days.",
+   "note": "Myschool prints the figures as 'D 120,00 and D 600,00' (missing zeros); the 9JP figures are used."
+  },
+  {
+   "id": "waec-acc-2020-021",
+   "number": 21,
+   "stem": "Use the following information to answer questions 21 to 23: Receipts and Payments Account of Abaluare Youth Club: Balance b/f N650,000; Subscriptions N9,660,000; Annual dance tickets N1,500,000; Donations N800,000; Wages and salaries N2,400,000; Rent and rates N600,000; Anniversary dance expenses N955,000; Travelling expenses N140,000; Kitchen equipment N4,000,000; Balance c/d N4,515,000. Subscriptions for 2017 and 2019 received during the year were N180,000 and N150,000 respectively. Subscriptions credited to Income and Expenditure Account for 2018 was",
+   "options": {
+    "A": "N9,990,000",
+    "B": "N9,690,000",
+    "C": "N9,630,000",
+    "D": "N9,330,000"
+   },
+   "correct": "D",
+   "solution": "Subscriptions for 2018 = received N9,660,000 − 2017 subscriptions received in arrears N180,000 − 2019 subscriptions received in advance N150,000 = N9,330,000."
+  },
+  {
+   "id": "waec-acc-2020-022",
+   "number": 22,
+   "stem": "Use the following information to answer questions 21 to 23: Receipts and Payments Account of Abaluare Youth Club: Balance b/f N650,000; Subscriptions N9,660,000; Annual dance tickets N1,500,000; Donations N800,000; Wages and salaries N2,400,000; Rent and rates N600,000; Anniversary dance expenses N955,000; Travelling expenses N140,000; Kitchen equipment N4,000,000; Balance c/d N4,515,000. Subscriptions for 2017 and 2019 received during the year were N180,000 and N150,000 respectively. Total expenses debited to Income and Expenditure Account for 2018 was",
+   "options": {
+    "A": "N12,610,000",
+    "B": "N8,095,000",
+    "C": "N4,515,000",
+    "D": "N4,095,000"
+   },
+   "correct": "D",
+   "solution": "Revenue expenses only: wages and salaries N2,400,000 + rent and rates N600,000 + anniversary dance expenses N955,000 + travelling expenses N140,000 = N4,095,000. Kitchen equipment (N4,000,000) is capital expenditure and is excluded."
+  },
+  {
+   "id": "waec-acc-2020-023",
+   "number": 23,
+   "stem": "Use the following information to answer questions 21 to 23: Receipts and Payments Account of Abaluare Youth Club: Balance b/f N650,000; Subscriptions N9,660,000; Annual dance tickets N1,500,000; Donations N800,000; Wages and salaries N2,400,000; Rent and rates N600,000; Anniversary dance expenses N955,000; Travelling expenses N140,000; Kitchen equipment N4,000,000; Balance c/d N4,515,000. Subscriptions for 2017 and 2019 received during the year were N180,000 and N150,000 respectively. The surplus for the year 2018 was",
+   "options": {
+    "A": "N7,865,000",
+    "B": "N7,535,000",
+    "C": "N5,845,000",
+    "D": "N5,235,000"
+   },
+   "correct": "B",
+   "solution": "Total income = subscriptions for 2018 N9,330,000 (Q21) + annual dance tickets N1,500,000 + donations N800,000 = N11,630,000. Less total expenses N4,095,000 (Q22) = surplus N7,535,000.",
+   "note": "FIXED 2026-12-10: key corrected A -> B. 9JP keys A (N7,865,000), but its own explanation computes income from the adjusted subscriptions (N9,330,000) and expenses of N4,095,000, which give 11,630,000 − 4,095,000 = N7,535,000. N7,865,000 is what the unadjusted subscriptions received (N9,660,000) would give, contradicting Q21. No second source covers Q21–Q23 (not in DanTops or Myschool); the fix rests on the arithmetic and on internal consistency with Q21 and Q22."
+  },
+  {
+   "id": "waec-acc-2020-024",
+   "number": 24,
+   "stem": "A non-cash expense chargeable against profit and loss account is",
+   "options": {
+    "A": "insurance payable",
+    "B": "debenture interest",
+    "C": "provision for doubtful debts",
+    "D": "rent and rates"
+   },
+   "correct": "C",
+   "solution": "A provision is an accounting estimate, not a cash payment: provision for doubtful debts is charged against profit without any cash changing hands.",
+   "note": "Key C kept; DanTops' worked solution confirms C."
+  },
+  {
+   "id": "waec-acc-2020-025",
+   "number": 25,
+   "stem": "The cost incurred on goods purchased for production which can be traced to a particular unit is classified as",
+   "options": {
+    "A": "direct labour",
+    "B": "direct expenses",
+    "C": "direct materials",
+    "D": "factory overhead"
+   },
+   "correct": "C",
+   "solution": "Costs of goods purchased for production that can be traced directly to a particular unit of output are direct materials, part of prime cost. Direct expenses are non-material, non-labour costs directly attributable to a job (e.g. royalties per unit), not goods purchased.",
+   "note": "Key C kept: DanTops' worked solution concludes C although its recorded key marks B; Myschool also records B."
+  },
+  {
+   "id": "waec-acc-2020-026",
+   "number": 26,
+   "stem": "Use the following information to answer questions 26 and 27: A manufacturing company's cost of production was D200,000. The finished goods were transferred to the warehouse at D220,000. At the end of the year, 9% of these goods were still in stock. The value of closing stock of finished goods in the trading account is",
+   "options": {
+    "A": "D37,800",
+    "B": "D20,000",
+    "C": "D19,800",
+    "D": "D18,000"
+   },
+   "correct": "C",
+   "solution": "Closing stock in the trading account is valued at the transfer price: 9% × D220,000 = D19,800.",
+   "note": "Key C kept; DanTops' worked solution confirms C."
+  },
+  {
+   "id": "waec-acc-2020-027",
+   "number": 27,
+   "stem": "Use the following information to answer questions 26 and 27: A manufacturing company's cost of production was D200,000. The finished goods were transferred to the warehouse at D220,000. At the end of the year, 9% of these goods were still in stock. The value of closing stock of finished goods that would be shown in the balance sheet is",
+   "options": {
+    "A": "D37,800",
+    "B": "D20,000",
+    "C": "D19,800",
+    "D": "D18,000"
+   },
+   "correct": "D",
+   "solution": "The D20,000 mark-up (220,000 − 200,000) on goods transferred includes unrealised profit. Unrealised profit in closing stock = 9% × D20,000 = D1,800, which must be provided for, so the balance sheet shows stock at cost: 9% × D200,000 = D18,000 (equivalently D19,800 − D1,800).",
+   "note": "FIXED 2026-12-10: key corrected C -> D. 9JP keys C (the trading-account value), but DanTops' worked solution shows the balance sheet must carry stock at cost after deducting the provision for unrealised profit (D19,800 − D1,800 = D18,000). The two questions are a deliberate pair testing transfer price (Q26) against cost (Q27). Myschool does not cover Q26–Q27."
+  },
+  {
+   "id": "waec-acc-2020-028",
+   "number": 28,
+   "stem": "Items shown in the manufacturing account include: I. Purchases of raw materials; II. Purchases of finished goods; III. Carriage inwards; IV. Carriage outwards.",
+   "options": {
+    "A": "I and II only",
+    "B": "I and III only",
+    "C": "I, II and III only",
+    "D": "I, III and IV only"
+   },
+   "correct": "B",
+   "solution": "The manufacturing account includes only costs of production: purchases of raw materials (I) and carriage inwards on raw materials (III). Purchases of finished goods (II) belong in the trading account and carriage outwards (IV) is a selling expense in the profit and loss account.",
+   "note": "FIXED 2026-12-10: option set and key corrected (9JP key A, 'Purchases of raw materials I and Carriage inwards IV only'). The real paper (stcharlesedu/AnyFlip copy) lists the items I raw materials, II finished goods, III carriage inwards, IV carriage outwards, with options A 'I and II only', B 'I and III only', C 'I, II and III only', D 'I, III and IV only' — so the correct answer is B. DanTops' worked solution and Skolra also key B ('I and III only')."
+  },
+  {
+   "id": "waec-acc-2020-029",
+   "number": 29,
+   "stem": "Use the following information to answer questions 29 to 31: Kwamenah bought goods worth Le 50,000 from Doe and Sons Limited on the following terms: 3% trade discount, 10% cash discount. Kwamenah returned defective goods worth Le 8,000 the next day and made payment for the remaining goods on the due date. The cash paid by Kwamenah was",
+   "options": {
+    "A": "Le 43,650",
+    "B": "Le 43,500",
+    "C": "Le 37,800",
+    "D": "Le 36,660"
+   },
+   "correct": "D",
+   "solution": "Goods kept = 50,000 − 8,000 = Le 42,000. Less 3% trade discount (3% × 42,000 = Le 1,260) = Le 40,740. Less 10% cash discount (10% × 40,740 = Le 4,074) = Le 36,666, printed as Le 36,660 in option D.",
+   "note": "Key D kept: DanTops' worked solution computes Le 36,666 and notes it is printed as Le 36,660 in option D; Myschool also keys D. Skolra keys a different figure (Le 36,450) by taking the trade discount on the full Le 50,000 before deducting the returns — not adopted, since the discount is charged on the goods kept."
+  },
+  {
+   "id": "waec-acc-2020-030",
+   "number": 30,
+   "stem": "Use the following information to answer questions 29 to 31: Kwamenah bought goods worth Le 50,000 from Doe and Sons Limited on the following terms: 3% trade discount, 10% cash discount. Kwamenah returned defective goods worth Le 8,000 the next day and made payment for the remaining goods on the due date. Kwamenah would record the 10% discount in the",
+   "options": {
+    "A": "sales journal",
+    "B": "cash book",
+    "C": "purchases journal",
+    "D": "journal proper"
+   },
+   "correct": "B",
+   "solution": "The 10% is a cash discount received for prompt payment; cash discounts are recorded in the discount columns of the cash book and posted in total to the Discount Received Account. The purchases journal records only the credit purchase net of trade discount.",
+   "note": "Key B kept: DanTops' worked solution concludes B (cash book) although its recorded key marks C; Myschool also records C. Skolra also keys the cash book."
+  },
+  {
+   "id": "waec-acc-2020-031",
+   "number": 31,
+   "stem": "Use the following information to answer questions 29 to 31: Kwamenah bought goods worth Le 50,000 from Doe and Sons Limited on the following terms: 3% trade discount, 10% cash discount. Kwamenah returned defective goods worth Le 8,000 the next day and made payment for the remaining goods on the due date. Doe and Sons Limited would enter the 3% discount in the",
+   "options": {
+    "A": "sales journal",
+    "B": "cash book",
+    "C": "purchases journal",
+    "D": "journal proper"
+   },
+   "correct": "A",
+   "solution": "Doe and Sons Limited is the seller. The 3% is a trade discount deducted on the sales invoice; the net credit sale is entered in the sales journal. Trade discounts are not recorded in a separate discount account or in the cash book.",
+   "note": "Key A kept: DanTops' worked solution concludes A (sales journal) although its recorded key marks C; Myschool also records C."
+  },
+  {
+   "id": "waec-acc-2020-032",
+   "number": 32,
+   "stem": "A partner who contributes capital but does not participate in the day-to-day running of the business is",
+   "options": {
+    "A": "an active partner",
+    "B": "a limited partner",
+    "C": "a nominal partner",
+    "D": "a sleeping partner"
+   },
+   "correct": "D",
+   "solution": "A sleeping (dormant) partner contributes capital but takes no part in running the business."
+  },
+  {
+   "id": "waec-acc-2020-033",
+   "number": 33,
+   "stem": "An example of a real account is",
+   "options": {
+    "A": "Computer Repairs Account",
+    "B": "Computer Insurance Account",
+    "C": "Office Computer Account",
+    "D": "Depreciation of Computer Account"
+   },
+   "correct": "C",
+   "solution": "A real account records assets and tangible resources. The Office Computer Account records the physical asset; repairs, insurance and depreciation accounts are nominal accounts."
+  },
+  {
+   "id": "waec-acc-2020-034",
+   "number": 34,
+   "stem": "The concept that guides a firm to adopt a regular method of recording transactions in its books over a period is",
+   "options": {
+    "A": "periodicity concept",
+    "B": "consistency concept",
+    "C": "going concern concept",
+    "D": "historical cost concept"
+   },
+   "correct": "B",
+   "solution": "The consistency concept requires a firm to use the same accounting methods from period to period."
+  },
+  {
+   "id": "waec-acc-2020-035",
+   "number": 35,
+   "stem": "A business extracted its trial balance and discovered that the total of the credit side exceeded the total of the debit side. Pending further investigation, the difference would be",
+   "options": {
+    "A": "credited to Suspense Account",
+    "B": "debited to Suspense Account",
+    "C": "credited to Profit and Loss Account",
+    "D": "debited to Profit and Loss Account"
+   },
+   "correct": "B",
+   "solution": "The suspense account holds the trial balance difference pending investigation. Since the credit side is higher, the debit side is balanced with the difference, i.e. the suspense account is debited."
+  },
+  {
+   "id": "waec-acc-2020-036",
+   "number": 36,
+   "stem": "Use the following information to answer questions 36 to 38: Cash Book of Ogidigbi Enterprises: Balance b/f GH¢127,000; Amount received from debtors GH¢409,000; Salaries GH¢142,000; Electricity GH¢238,000; Stationery GH¢126,000; Balance c/d GH¢30,000. Salaries owing at 01/01/2017: GH¢40,000, at 31/12/2017: GH¢55,000. Electricity prepaid at 01/01/2017: GH¢58,000, at 31/12/2017: GH¢60,000. Stationery outstanding at 01/01/2017: GH¢49,000, at 31/12/2017: GH¢36,000. The Salaries that would be charged to Profit and Loss Account for the year 2017 is",
+   "options": {
+    "A": "GH¢197,000",
+    "B": "GH¢157,000",
+    "C": "GH¢142,000",
+    "D": "GH¢127,000"
+   },
+   "correct": "B",
+   "solution": "Salaries for the year = cash paid GH¢142,000 − owing at 01/01/2017 GH¢40,000 + owing at 31/12/2017 GH¢55,000 = GH¢157,000."
+  },
+  {
+   "id": "waec-acc-2020-037",
+   "number": 37,
+   "stem": "Use the following information to answer questions 36 to 38: Cash Book of Ogidigbi Enterprises: Balance b/f GH¢127,000; Amount received from debtors GH¢409,000; Salaries GH¢142,000; Electricity GH¢238,000; Stationery GH¢126,000; Balance c/d GH¢30,000. Salaries owing at 01/01/2017: GH¢40,000, at 31/12/2017: GH¢55,000. Electricity prepaid at 01/01/2017: GH¢58,000, at 31/12/2017: GH¢60,000. Stationery outstanding at 01/01/2017: GH¢49,000, at 31/12/2017: GH¢36,000. The Electricity that would be charged to Profit and Loss Account for the year 2017 is",
+   "options": {
+    "A": "GH¢296,000",
+    "B": "GH¢240,000",
+    "C": "GH¢238,000",
+    "D": "GH¢236,000"
+   },
+   "correct": "D",
+   "solution": "Electricity for the year = cash paid GH¢238,000 + prepaid at 01/01/2017 GH¢58,000 − prepaid at 31/12/2017 GH¢60,000 = GH¢236,000.",
+   "note": "Solution rewritten — 9JP's explanation garbled the figures ('238,000+49,000...'); the correct adjustment is the prepayment one above. Key D unchanged."
+  },
+  {
+   "id": "waec-acc-2020-038",
+   "number": 38,
+   "stem": "Use the following information to answer questions 36 to 38: Cash Book of Ogidigbi Enterprises: Balance b/f GH¢127,000; Amount received from debtors GH¢409,000; Salaries GH¢142,000; Electricity GH¢238,000; Stationery GH¢126,000; Balance c/d GH¢30,000. Salaries owing at 01/01/2017: GH¢40,000, at 31/12/2017: GH¢55,000. Electricity prepaid at 01/01/2017: GH¢58,000, at 31/12/2017: GH¢60,000. Stationery outstanding at 01/01/2017: GH¢49,000, at 31/12/2017: GH¢36,000. The Stationery that would be shown in the Balance Sheet as at 31st December 2017 is",
+   "options": {
+    "A": "GH¢139,000",
+    "B": "GH¢113,000",
+    "C": "GH¢36,000",
+    "D": "GH¢13,000"
+   },
+   "correct": "C",
+   "solution": "Stationery outstanding (accrued) at 31/12/2017 is GH¢36,000, shown in the balance sheet as a current liability. (GH¢113,000 = 126,000 − 49,000 + 36,000 is the stationery consumed and charged to Profit and Loss Account, not the balance sheet figure.)",
+   "note": "Solution rewritten — 9JP's explanation quoted the GH¢113,000 consumption figure while keying C. Key C unchanged."
+  },
+  {
+   "id": "waec-acc-2020-039",
+   "number": 39,
+   "stem": "Accounting equation of a business shows the",
+   "options": {
+    "A": "current assets and current liabilities only",
+    "B": "difference between current assets and liabilities",
+    "C": "assets and the sources of financing them",
+    "D": "owner's interest in the business only"
+   },
+   "correct": "C",
+   "solution": "The accounting equation is Assets = Capital + Liabilities. It shows the assets of a business and the sources (capital and liabilities) financing them.",
+   "note": "Stem cleaned — 9JP's stem embedded two option texts inline. Key C unchanged."
+  },
+  {
+   "id": "waec-acc-2020-040",
+   "number": 40,
+   "stem": "The internal users of accounting information are the",
+   "options": {
+    "A": "creditors",
+    "B": "employees",
+    "C": "investors",
+    "D": "customers"
+   },
+   "correct": "B",
+   "solution": "Employees are part of the organisation and are internal users of accounting information, along with management. Creditors, investors and customers are external users."
+  },
+  {
+   "id": "waec-acc-2020-041",
+   "number": 41,
+   "stem": "A computer set bought for N150,000 was disposed of for N45,000 after some years of use. The profit on disposal was N7,500. Accumulated depreciation at the time of disposal was",
+   "options": {
+    "A": "N112,500",
+    "B": "N105,000",
+    "C": "N97,500",
+    "D": "N37,500"
+   },
+   "correct": "A",
+   "solution": "Net book value at disposal = proceeds − profit on disposal = N45,000 − N7,500 = N37,500. Accumulated depreciation = cost − net book value = N150,000 − N37,500 = N112,500. Check in the disposal account: Dr Disposal N150,000 (cost); Cr Disposal N112,500 (accumulated depreciation) and N45,000 (cash); the balancing N7,500 is the profit on disposal.",
+   "note": "FIXED 2026-12-10: stem and key corrected (9JP key D, N37,500). 9JP's stem moved the N7,500 onto accumulated depreciation ('Accumulated depreciation at the time of disposal was N7,500. The profit on disposal was'), under which no option is the profit (proceeds N45,000 − net book value N142,500 = a loss of N97,500). DanTops' stem gives the profit on disposal as N7,500 and asks for accumulated depreciation, and its worked solution gives N112,500 (option A); Myschool also keys A (N112,500)."
+  },
+  {
+   "id": "waec-acc-2020-042",
+   "number": 42,
+   "stem": "Accumulated fund of a club is equivalent to its",
+   "options": {
+    "A": "net worth",
+    "B": "gross worth",
+    "C": "total assets",
+    "D": "total liabilities"
+   },
+   "correct": "A",
+   "solution": "Accumulated fund = total assets − total liabilities, i.e. the net worth of the club (the equivalent of capital in a sole proprietorship)."
+  },
+  {
+   "id": "waec-acc-2020-043",
+   "number": 43,
+   "stem": "Use the following information to answer questions 43 to 45: Stock 01/01/2018: Sportswear GH¢11,400, Cosmetics GH¢28,500. Purchases: Sportswear GH¢80,000, Cosmetics GH¢120,000. Sales: Sportswear GH¢150,000, Cosmetics GH¢250,000. Wages paid: Sportswear GH¢7,600, Cosmetics GH¢6,500. Stock 31/12/2018: Sportswear GH¢15,200, Cosmetics GH¢27,600. The cost of sales for Sportswear Department was",
+   "options": {
+    "A": "GH¢127,400",
+    "B": "GH¢120,900",
+    "C": "GH¢83,800",
+    "D": "GH¢76,200"
+   },
+   "correct": "D",
+   "solution": "Cost of sales = opening stock + purchases − closing stock = GH¢11,400 + GH¢80,000 − GH¢15,200 = GH¢76,200. (Wages are not part of cost of sales here — see Q45.)",
+   "note": "FIXED 2026-12-10: key corrected A -> D. GH¢127,400 is the Cosmetics cost of sales (GH¢120,900) plus Cosmetics wages (GH¢6,500) — a mis-key. The Sportswear cost of sales is GH¢76,200, which Q45's keyed gross profit (GH¢73,800 = 150,000 − 76,200) confirms. No second source covers Q43–Q45 (not in DanTops or Myschool); the fix rests on the arithmetic and on internal consistency with Q44 and Q45."
+  },
+  {
+   "id": "waec-acc-2020-044",
+   "number": 44,
+   "stem": "Use the following information to answer questions 43 to 45: Stock 01/01/2018: Sportswear GH¢11,400, Cosmetics GH¢28,500. Purchases: Sportswear GH¢80,000, Cosmetics GH¢120,000. Sales: Sportswear GH¢150,000, Cosmetics GH¢250,000. Wages paid: Sportswear GH¢7,600, Cosmetics GH¢6,500. Stock 31/12/2018: Sportswear GH¢15,200, Cosmetics GH¢27,600. The cost of sales for Cosmetics Department was",
+   "options": {
+    "A": "GH¢127,400",
+    "B": "GH¢120,900",
+    "C": "GH¢83,800",
+    "D": "GH¢76,200"
+   },
+   "correct": "B",
+   "solution": "Cost of sales = opening stock + purchases − closing stock = GH¢28,500 + GH¢120,000 − GH¢27,600 = GH¢120,900."
+  },
+  {
+   "id": "waec-acc-2020-045",
+   "number": 45,
+   "stem": "Use the following information to answer questions 43 to 45: Stock 01/01/2018: Sportswear GH¢11,400, Cosmetics GH¢28,500. Purchases: Sportswear GH¢80,000, Cosmetics GH¢120,000. Sales: Sportswear GH¢150,000, Cosmetics GH¢250,000. Wages paid: Sportswear GH¢7,600, Cosmetics GH¢6,500. Stock 31/12/2018: Sportswear GH¢15,200, Cosmetics GH¢27,600. The gross profit for Sportswear Department was",
+   "options": {
+    "A": "GH¢76,200",
+    "B": "GH¢73,800",
+    "C": "GH¢66,200",
+    "D": "GH¢58,600"
+   },
+   "correct": "B",
+   "solution": "Gross profit = sales − cost of sales = GH¢150,000 − GH¢76,200 (Q43) = GH¢73,800.",
+   "note": "Key B kept; 9JP's explanation is consistent here (150,000 − 76,200 = 73,800), which is the internal-consistency evidence for the Q43 fix."
+  },
+  {
+   "id": "waec-acc-2020-046",
+   "number": 46,
+   "stem": "Income received in advance is treated in the balance sheet as a",
+   "options": {
+    "A": "current liability",
+    "B": "current asset",
+    "C": "long-term liability",
+    "D": "fixed asset"
+   },
+   "correct": "A",
+   "solution": "Income received in advance is owed to the payer until the service is rendered, so it is a current liability.",
+   "note": "Key A kept; Skolra keys the same answer text (current liability) on its own ordering."
+  },
+  {
+   "id": "waec-acc-2020-047",
+   "number": 47,
+   "stem": "Discount allowed N2,000; Bad debts N1,000; Cheque received from customers N24,000; Returns inwards N500; Sales ledger balance at the beginning N2,000. The amount of sales is",
+   "options": {
+    "A": "N29,500",
+    "B": "N26,000",
+    "C": "N25,500",
+    "D": "N24,000"
+   },
+   "correct": "C",
+   "solution": "In the sales ledger control account: credit sales = cheque received N24,000 + discount allowed N2,000 + bad debts N1,000 + returns inwards N500 − opening sales ledger balance N2,000 = N25,500 (no closing balance is given, so it is taken as nil).",
+   "note": "FIXED 2026-12-10: option C corrected 'N25,000' -> 'N25,500' and key corrected A -> C. DanTops' worked solution computes N25,500 (option C) although its recorded key marks B (N26,000); Myschool's option set prints C as N25,500. 9JP keys A (N29,500), which adds the opening balance instead of subtracting it in the control account."
+  },
+  {
+   "id": "waec-acc-2020-048",
+   "number": 48,
+   "stem": "The document which contains the internal regulations of a limited liability company is the",
+   "options": {
+    "A": "Certificate of Incorporation",
+    "B": "Prospectus",
+    "C": "Article of Association",
+    "D": "Memorandum of Association"
+   },
+   "correct": "C",
+   "solution": "The Articles of Association govern the internal affairs of the company; the Memorandum of Association governs its dealings with outsiders."
+  },
+  {
+   "id": "waec-acc-2020-049",
+   "number": 49,
+   "stem": "The excess of net assets acquired over purchase consideration is",
+   "options": {
+    "A": "capital reserve",
+    "B": "goodwill",
+    "C": "purchase price",
+    "D": "discount"
+   },
+   "correct": "A",
+   "solution": "Where the net assets acquired exceed the purchase consideration, the excess is a capital reserve (a discount on acquisition). Where consideration exceeds net assets, the excess is goodwill."
+  },
+  {
+   "id": "waec-acc-2020-050",
+   "number": 50,
+   "stem": "A method of charging depreciation at a fixed percentage of the net book value is",
+   "options": {
+    "A": "straight line method",
+    "B": "reducing balance method",
+    "C": "sum of the years' digits method",
+    "D": "revaluation method"
+   },
+   "correct": "B",
+   "solution": "The reducing balance (diminishing balance) method charges a fixed percentage of the net book value each period; the straight line method charges a fixed amount based on cost."
+  }
+ ],
+ "qualityFlags": {
+  "fixed": [
+   "waec-acc-2020-010",
+   "waec-acc-2020-011",
+   "waec-acc-2020-012",
+   "waec-acc-2020-013",
+   "waec-acc-2020-014",
+   "waec-acc-2020-015",
+   "waec-acc-2020-016",
+   "waec-acc-2020-017",
+   "waec-acc-2020-018",
+   "waec-acc-2020-023",
+   "waec-acc-2020-027",
+   "waec-acc-2020-028",
+   "waec-acc-2020-039",
+   "waec-acc-2020-041",
+   "waec-acc-2020-043",
+   "waec-acc-2020-047"
+  ],
+  "flagged": [],
+  "notes": [
+   "Q5: key A (Le 47,025) kept; DanTops' worked solution computes 47,025 although its recorded key marks D, and Myschool also records D. 9JP's explanation arithmetic was wrong; solution rewritten.",
+   "Q6: key B (Le 2,475) kept; DanTops' worked solution gives the closing provision as 2,475 although its recorded key marks A (Le 2,500); Myschool also records A. Solution rewritten (charge = bad debts 1,000 + provision increase 1,475).",
+   "Q7: key D (general journal) kept; DanTops' worked solution concludes D although its recorded key marks A; Myschool also records A. Solution rewritten.",
+   "Q10: option A completed with 'by GH¢420' and option D 'total sales' -> 'total supplies', per the real paper and Myschool. Key A unchanged.",
+   "Q11: key corrected D -> C (see the fix note on the question); DanTops' worked solution and Myschool key C; 9JP keys D. Option A wording corrected to the real paper's text.",
+   "Q12–Q14: stems corrected to the three-partner data (Ata 40,000/8,000; Bubu 30,000/5,000; Chikum 20,000/nil) per the real paper and DanTops; 9JP's two-partner version makes no option work. Keys C, B, B unchanged.",
+   "Q17: key corrected C -> B (see the fix note on the question); DanTops' worked solution and the arithmetic give $60,000; 9JP keys C, DanTops/Myschool record A.",
+   "Q23: key corrected A -> B (see the fix note on the question); 9JP's own explanation arithmetic gives 7,535,000 and contradicts its key; no second source covers Q21–Q23.",
+   "Q25: key C (direct materials) kept; DanTops' worked solution concludes C although its recorded key marks B; Myschool also records B.",
+   "Q27: key corrected C -> D (see the fix note on the question); DanTops' worked solution gives D18,000 (balance sheet at cost, unrealised profit provided for); 9JP keys C.",
+   "Q28: option set and key corrected A -> B (see the fix note on the question); the real paper, DanTops' worked solution and Skolra all give 'I and III only'.",
+   "Q29: key D kept; DanTops' worked solution computes Le 36,666, printed as Le 36,660 in option D. Skolra's Le 36,450 (trade discount on the full Le 50,000 before returns) was not adopted.",
+   "Q30: key B (cash book) kept; DanTops' worked solution concludes B although its recorded key marks C; Myschool also records C. Skolra also keys the cash book.",
+   "Q31: key A (sales journal) kept; DanTops' worked solution concludes A although its recorded key marks C; Myschool also records C.",
+   "Q37/Q38: solutions rewritten (9JP's explanations garbled the figures); keys D and C unchanged.",
+   "Q41: stem and key corrected D -> A (see the fix note on the question); DanTops' stem and worked solution and Myschool's key give accumulated depreciation N112,500.",
+   "Q43: key corrected A -> D (see the fix note on the question); GH¢127,400 is the Cosmetics cost plus Cosmetics wages — a mis-key. No second source covers Q43–Q45.",
+   "Q47: option C corrected N25,000 -> N25,500 and key corrected A -> C (see the fix note on the question); DanTops' worked solution computes N25,500 and Myschool's option set prints C as N25,500.",
+   "DanTops' recorded key matches Myschool's key on every question checked — the two are not independent votes; DanTops' worked explanations, however, correct its own recorded key on Q5, Q6, Q7, Q11, Q17, Q22, Q25, Q27, Q30, Q31 and Q37, agreeing with 9JP (as fixed) in each case.",
+   "No figures for this paper: the 9JP 2020 page contains no question figures (only the site logo); neither the Myschool cross-check copy, DanTops nor the stcharlesedu/AnyFlip copy shows any diagram for this paper; the data tables for Q5–Q6, Q12–Q14, Q21–Q23, Q26–Q27, Q29–Q31, Q36–Q38 and Q43–Q45 are printed as text and are embedded verbatim in the stems, so no question is left dependent on a missing figure.",
+   "qandahelp has no Principles of Accounts / Financial Accounting 2020 paper (no result in search; same as 2021–2025, where it carries only Book Keeping); examoga has no 2020 Accounts paper indexed (no result in search; consistent with 2024/2025, where its year filter returned 0 questions); Skolra carries this paper (41 questions, 10 shown) but its keys are untrustworthy (its Q7 explanation contradicts textbook treatment for a fixed-asset return, and its Q29 figure uses a different discount order) and was used only as a cross-check data point; StudentFirst not used.",
+   "No GCE/May-June split issue found: no source presented a competing Accounts 2020 objective set — 9JP, DanTops and the stcharlesedu/AnyFlip copy all carry the same 50-question set (DanTops holds only 40 of the objective questions plus 8 theory questions), so the single paper per year was adopted per the diet rule. The waeconline.org.ng 'WASSCE (PC 2ND), 2020' pages are the private-candidates theory paper, not a second objective set."
+  ],
+  "diagramsSaved": [],
+  "diagramsNotDownloaded": [],
+  "excludedNonObjective": [
+   "8 theory questions (DanTops Q41–Q48: bookkeeping vs accounting; not-for-profit organisation; fixed capital account; public sector accounting; Odis Enterprises; Omiye Social Club; Abobakau Local Government; Yallawa Stores Ltd) — objective paper only; not collected. 9JP also carries a separate 2020 Theory paper (9 questions)."
+  ],
+  "duplicates": []
+ }
+}

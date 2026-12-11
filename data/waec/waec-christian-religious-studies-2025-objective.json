@@ -1,0 +1,697 @@
+{
+ "collected": "2026-12-10",
+ "collectedBy": "9japastquestions.com (no account, free)",
+ "collectedSoFar": 50,
+ "diet": "single-paper-per-year (one paper per year; May/June and GCE not split)",
+ "note": "Adopted from the 9japastquestions.com 2025 Objective set (50 questions; the source lists 51 because its Q51 is an exact duplicate of Q50 and was excluded). SOURCE CONFLICT (unresolved): other free sources show DIFFERENT 2025 CRS papers - DanTops Academy's 2025 CRK paper (theory Q51-59: Moses/Zipporah, Tyre diplomacy, Judah after Josiah to deportation, Samaritans rebuilding the temple, Ananias and Sapphira, Peter on elders and youths) shares only the Tyre theme with this set's theory paper, and its 'most repeated' list claims some 20 questions appeared in WAEC CRK 2025 that do not appear here; patstune.org's 2025 CRS quiz and ExamPadi's 8 sample 2025 questions likewise match neither this set nor DanTops. The three sets are probably different 2025 sittings (May/June vs GCE series) or differently-labelled papers; they were NOT merged. examoga.com's CRS page 404s (slug christian-religious-knowledge-crk) and qandahelp.com has no CRS 2025 page (404), so the 9JP/qandahelp agreement check could not be run. Fixes: Q22 (Jezebel's letters ordered false witness and stoning, 1 Kings 21:8-14 - source marked A, corrected to C), Q23 (the speaker was the king of Israel, 2 Kings 5:7 - source marked A, corrected to C), Q36 (those who forgive obtain pardon, Matthew 6:14 - source marked C, corrected to B). Three questions remain flagged and are excluded from the served set: Q1 (option D illegible in source; marked C contradicts Genesis 1:6-8), Q2 (marked B vs D, Genesis 2:17), Q39 (stem wording unclear, answer unsupported). No diagram questions in this paper; CRS objective has no figures.",
+ "optionsObserved": 4,
+ "paper": "WAEC Christian Religious Studies 2025 Objective",
+ "purpose": "bank",
+ "qualityFlags": {
+  "diagramsNotDownloaded": [],
+  "diagramsSaved": [],
+  "duplicates": [
+   "Source lists 51 questions; Q51 is an exact duplicate of Q50 (same stem, options and answer) and was excluded."
+  ],
+  "excludedNonObjective": "9japastquestions theory page (9 theory questions, 17 sub-parts) not collected - objective paper only.",
+  "fixed": [
+   "waec-crs-2025-022",
+   "waec-crs-2025-023",
+   "waec-crs-2025-036"
+  ],
+  "flagged": [
+   "waec-crs-2025-001",
+   "waec-crs-2025-002",
+   "waec-crs-2025-039"
+  ],
+  "notes": [
+   "SOURCE CONFLICT unresolved: DanTops Academy, patstune.org and ExamPadi each show a different 2025 CRS objective set; this file is the 9japastquestions set only, no merging. See note."
+  ],
+  "solutionsRewritten": [
+   "waec-crs-2025-022",
+   "waec-crs-2025-023",
+   "waec-crs-2025-036"
+  ]
+ },
+ "questions": [
+  {
+   "correct": "C",
+   "flag": "ANSWER_DISPUTED + OPTION_ILLEGIBLE: option D is illegible in the source ('option text not legible in source'); the marked answer C (regulate the body temperature) contradicts Genesis 1:6-8 and the source's own explanation - the firmament was made to separate the waters above from the waters below, which is almost certainly the illegible option D. Marked answer C kept as shown; do not serve until the real option D and the official key are confirmed.",
+   "id": "waec-crs-2025-001",
+   "number": 1,
+   "options": {
+    "A": "act as a source of light",
+    "B": "check soil erosion",
+    "C": "regulate the body temperature",
+    "D": "(option text not legible in source)"
+   },
+   "solution": "The Bible does not state this directly, but the firmament was created to separate the waters, dividing the atmospheric waters from the Earth's waters (Genesis 1:6-8).",
+   "stem": "For which of the following reasons was the firmament created by God?"
+  },
+  {
+   "correct": "B",
+   "flag": "ANSWER_AMBIGUOUS: marked answer B (exposure to evil) vs D (physical death, Genesis 2:17 - 'in the day that you eat of it you shall die'). The reason stated for the prohibition in Genesis 2:17 is death; which the marking scheme expects cannot be settled from the sources consulted. Marked answer B kept as shown.",
+   "id": "waec-crs-2025-002",
+   "number": 2,
+   "options": {
+    "A": "to avoid expulsion from Eden",
+    "B": "exposure to evil",
+    "C": "living forever",
+    "D": "physical death"
+   },
+   "solution": "God forbade man from eating the fruit to prevent disobedience and its consequence of exposure to evil (Genesis 2:16-17).",
+   "stem": "Why was man forbidden from eating the fruit of the tree of the knowledge of good and evil?"
+  },
+  {
+   "correct": "B",
+   "id": "waec-crs-2025-003",
+   "number": 3,
+   "options": {
+    "A": "vegetation",
+    "B": "man",
+    "C": "animal",
+    "D": "heavenly bodies"
+   },
+   "solution": "Man was created to subdue the earth and multiply, highlighting humanity's role in stewarding creation (Genesis 1:28).",
+   "stem": "Which of the following creatures was blessed by God to multiply on the earth and subdue it?"
+  },
+  {
+   "correct": "D",
+   "id": "waec-crs-2025-004",
+   "number": 4,
+   "options": {
+    "A": "elevation of the butler",
+    "B": "nation-wide prayer",
+    "C": "recruitment of labour",
+    "D": "storage of food"
+   },
+   "solution": "After interpreting Pharaoh's dream, Joseph advised storing food for the coming famine (Genesis 41:34-36, 47-49).",
+   "stem": "Which of these activities was the outcome of the interpretation of Pharaoh's dreams?"
+  },
+  {
+   "correct": "C",
+   "id": "waec-crs-2025-005",
+   "number": 5,
+   "options": {
+    "A": "hardworking",
+    "B": "righteous",
+    "C": "visionary",
+    "D": "affable"
+   },
+   "solution": "Joseph's interpretation of Pharaoh's dream showcases his wisdom and vision, revealing his understanding of the dream's meaning and its implications for Egypt's future (Genesis 41:25-32).",
+   "stem": "Joseph's interpretation and subsequent advice to Pharaoh on his dreams showed that Joseph was"
+  },
+  {
+   "correct": "C",
+   "id": "waec-crs-2025-006",
+   "number": 6,
+   "options": {
+    "A": "unforgiving",
+    "B": "upright",
+    "C": "strongly attached to his root",
+    "D": "an obedient servant of God"
+   },
+   "solution": "Moses killed the Egyptian because he was defending a Hebrew slave, showing his sense of justice and loyalty to his people (Exodus 2:11-12).",
+   "stem": "Moses' killing of the Egyptian demonstrates that he was"
+  },
+  {
+   "correct": "C",
+   "id": "waec-crs-2025-007",
+   "number": 7,
+   "options": {
+    "A": "the Nephilims",
+    "B": "all the spies",
+    "C": "majority of the spies",
+    "D": "minority of the spies"
+   },
+   "solution": "The feedback the spies gave was largely negative, expressing fear and doubt despite God's promise (Numbers 13:25-33).",
+   "stem": "We are not able to go up against the people for they are stronger than we. This expression represented the opinion of"
+  },
+  {
+   "correct": "C",
+   "id": "waec-crs-2025-008",
+   "number": 8,
+   "options": {
+    "A": "appointment of Eleazar",
+    "B": "appointment of Aaron as Moses' spokesman",
+    "C": "appointment of Joshua to succeed Moses",
+    "D": "election of Eleazar to succeed Aaron"
+   },
+   "solution": "God instructs Moses to commission Joshua, highlighting the transfer of leadership (Numbers 27:20).",
+   "stem": "You shall invest him with some of your authority that all the congregation of the people of Israel may obey. This instruction was given in connection with the"
+  },
+  {
+   "correct": "D",
+   "id": "waec-crs-2025-009",
+   "number": 9,
+   "options": {
+    "A": "follow Moses' footsteps",
+    "B": "humble himself before the people",
+    "C": "pray all the time",
+    "D": "meditate upon the book of the law"
+   },
+   "solution": "God instructed Joshua to meditate on the book of the law day and night, ensuring his success in leading Israel (Joshua 1:8).",
+   "stem": "What did God tell Joshua to do to be successful?"
+  },
+  {
+   "correct": "B",
+   "id": "waec-crs-2025-010",
+   "number": 10,
+   "options": {
+    "A": "humility and tolerance",
+    "B": "courage and leadership",
+    "C": "obedience and purity",
+    "D": "sympathy and love"
+   },
+   "solution": "Deborah demonstrated courage and leadership as a judge and leader of Israel (Judges 4-5).",
+   "stem": "If you will go with me, I will go... By accepting this call, Deborah demonstrated"
+  },
+  {
+   "correct": "B",
+   "id": "waec-crs-2025-011",
+   "number": 11,
+   "options": {
+    "A": "for the Canaanites to know that God loves them",
+    "B": "God expects obedience and faithfulness from His followers",
+    "C": "God has the right to punish using Canaan",
+    "D": "the Canaanites were stronger than the Israelites"
+   },
+   "solution": "God allowed the Canaanites to harass Israel because He expects obedience and faithfulness from His followers (Judges 4:1-3).",
+   "stem": "What was the reason for which God allowed the Canaanites to harass Israel for twenty years?"
+  },
+  {
+   "correct": "D",
+   "id": "waec-crs-2025-012",
+   "number": 12,
+   "options": {
+    "A": "they derived pleasure from their evil deeds",
+    "B": "they benefited from the offerings",
+    "C": "their father's views were outmoded",
+    "D": "it was the will of the Lord to slay them"
+   },
+   "solution": "The refusal was because it was the will of the Lord to slay them (1 Samuel 2:25).",
+   "stem": "What was the reason behind the refusal of Eli's sons to heed their father's warning to cease their evil deeds?"
+  },
+  {
+   "correct": "B",
+   "id": "waec-crs-2025-013",
+   "number": 13,
+   "options": {
+    "A": "old age of Eli and the conduct of his sons",
+    "B": "age of Samuel and the conduct of his sons",
+    "C": "failure of both Samuel and Eli to correct their sons",
+    "D": "need to fight nations who had kings and won battles"
+   },
+   "solution": "Samuel was very old and his two sons did not follow his good example, prompting Israel's request for a king (1 Samuel 8:5).",
+   "stem": "The underlying reasons for Israel's request for a king were the"
+  },
+  {
+   "correct": "D",
+   "id": "waec-crs-2025-014",
+   "number": 14,
+   "options": {
+    "A": "Ammonites",
+    "B": "Amalekites",
+    "C": "Egyptians",
+    "D": "Philistines"
+   },
+   "solution": "The uncircumcised in this quote referred to the Philistines (1 Samuel 31:4).",
+   "stem": "Draw your sword and thrust me through with it, lest these \"uncircumcised\" come and thrust me through. The uncircumcised referred to the"
+  },
+  {
+   "correct": "D",
+   "id": "waec-crs-2025-015",
+   "number": 15,
+   "options": {
+    "A": "they were tired due to the hard day's work",
+    "B": "they wanted David to kill Saul",
+    "C": "they were afraid of their enemies",
+    "D": "they were put to sleep by the will of the Lord"
+   },
+   "solution": "They were found asleep because they were put to sleep by the will of God (1 Samuel 26:12).",
+   "stem": "What was the reason Saul and his men were found fast asleep when David and Abishai entered the camp?"
+  },
+  {
+   "correct": "D",
+   "id": "waec-crs-2025-016",
+   "number": 16,
+   "options": {
+    "A": "David might go mad",
+    "B": "David might kill them",
+    "C": "David might punish them",
+    "D": "David might harm himself"
+   },
+   "solution": "The servants feared telling David because of his intense grief and fasting; they were afraid he might harm himself (2 Samuel 12:15-23).",
+   "stem": "Why did the servants fear to tell David that his child with Bathsheba was dead?"
+  },
+  {
+   "correct": "C",
+   "id": "waec-crs-2025-017",
+   "number": 17,
+   "options": {
+    "A": "engaging the Israelites in battle",
+    "B": "making Jeroboam take charge of labour",
+    "C": "marrying many foreign wives",
+    "D": "using foreign labour for building projects"
+   },
+   "solution": "King Solomon loved many foreign women, which led him astray and caused God to be angry with him (1 Kings 11:6).",
+   "stem": "Which of the following decisions did Solomon take contrary to the will of God?"
+  },
+  {
+   "correct": "A",
+   "id": "waec-crs-2025-018",
+   "number": 18,
+   "options": {
+    "A": "Jeroboam, son of Nebat, led a delegation to Rehoboam",
+    "B": "Rehoboam went to Gibeon to be installed king",
+    "C": "Saul was killed by the Philistines at Gibeon",
+    "D": "the Northern tribes broke away from Israel"
+   },
+   "solution": "The statement was made when Jeroboam, son of Nebat, led a delegation to Rehoboam.",
+   "stem": "Your father made your yoke heavy; now therefore lighten the hard service of your father. This statement was made when"
+  },
+  {
+   "correct": "D",
+   "id": "waec-crs-2025-019",
+   "number": 19,
+   "options": {
+    "A": "offer him burnt offering",
+    "B": "pray daily",
+    "C": "sacrifice to him",
+    "D": "walk in His ways"
+   },
+   "solution": "After Solomon's dream at Gibeon, God instructed him to walk in His ways and keep His statutes and commandments (1 Kings 3:14, 9:4).",
+   "stem": "What was the condition the Lord set for Solomon to have his days lengthened after the dream at Gibeon?"
+  },
+  {
+   "correct": "C",
+   "id": "waec-crs-2025-020",
+   "number": 20,
+   "options": {
+    "A": "Ashtoreth",
+    "B": "Asherah",
+    "C": "Baal",
+    "D": "Molech"
+   },
+   "solution": "Elijah's sarcastic remarks were directed to the prophets of Baal, suggesting their god might be busy or asleep (1 Kings 18:27).",
+   "stem": "Cry aloud, for he is musing, or he has gone aside... this deity being referred to was"
+  },
+  {
+   "correct": "C",
+   "id": "waec-crs-2025-021",
+   "number": 21,
+   "options": {
+    "A": "earthquake",
+    "B": "disease",
+    "C": "drought",
+    "D": "pestilence"
+   },
+   "solution": "The drought in Israel resulted from the people's idolatry and Ahab's sin, particularly his marriage to Jezebel and promotion of Baal worship (1 Kings 17:1).",
+   "stem": "The punishment meted out to the people of Israel as a result of Ahab's sin was"
+  },
+  {
+   "correct": "C",
+   "id": "waec-crs-2025-022",
+   "number": 22,
+   "options": {
+    "A": "have Naboth arrested and imprisoned",
+    "B": "find justification for taking his vineyard",
+    "C": "organize young men to stone him to death",
+    "D": "have Naboth kidnapped and taken away"
+   },
+   "solution": "Jezebel's letters instructed the elders to proclaim a fast, seat Naboth in a prominent place, and seat two base fellows to bear false witness that he had cursed God and the king, so that he would be taken out and stoned to death (1 Kings 21:8-14). Taking the vineyard was her motive, but the letters themselves ordered the false accusation and the stoning.",
+   "stem": "What did Jezebel aim to achieve by writing letters to the elders of Jezreel regarding Naboth?"
+  },
+  {
+   "correct": "C",
+   "id": "waec-crs-2025-023",
+   "number": 23,
+   "options": {
+    "A": "Elisha",
+    "B": "Elijah",
+    "C": "King of Israel",
+    "D": "King of Syria"
+   },
+   "solution": "The words are those of the king of Israel (Jehoram) on receiving the letter from the king of Syria asking him to heal Naaman of leprosy (2 Kings 5:7); Elisha only heard of it afterwards.",
+   "stem": "Am I God, to kill and to make alive, that the man sends words to me to cure a man of his leprosy? Who made this statement?"
+  },
+  {
+   "correct": "C",
+   "id": "waec-crs-2025-024",
+   "number": 24,
+   "options": {
+    "A": "he sent for inquiry",
+    "B": "he burnt all the idols",
+    "C": "he rent his clothes",
+    "D": "he deposed the idolatrous priest"
+   },
+   "solution": "Josiah reacted to hearing the book of the law by rending his clothes in distress and humility (2 Kings 22:11, 19).",
+   "stem": "What was King Josiah's first reaction after hearing the content of the book of the law?"
+  },
+  {
+   "correct": "C",
+   "id": "waec-crs-2025-025",
+   "number": 25,
+   "options": {
+    "A": "given long life",
+    "B": "made victorious in battles",
+    "C": "not made to witness Israel's punishment",
+    "D": "made king of Judah for life"
+   },
+   "solution": "God's response to Josiah's humility promised him a peaceful reign and that he would not witness Judah's punishment (2 Kings 22:19-20, 23:25).",
+   "stem": "How was King Josiah rewarded for his reaction to the content of the book of the law?"
+  },
+  {
+   "correct": "D",
+   "id": "waec-crs-2025-026",
+   "number": 26,
+   "options": {
+    "A": "challenge",
+    "B": "threat",
+    "C": "surprise",
+    "D": "reproach"
+   },
+   "solution": "Nehemiah saw the broken walls and burned gates as a disgrace (reproach) upon God's people (Nehemiah 1:3-4).",
+   "stem": "The ruins of the walls of Jerusalem after it was destroyed by the Babylonians was seen by Nehemiah as a"
+  },
+  {
+   "correct": "C",
+   "id": "waec-crs-2025-027",
+   "number": 27,
+   "options": {
+    "A": "all the men of valour",
+    "B": "the King's family",
+    "C": "the poorest of the land",
+    "D": "the old men and women"
+   },
+   "solution": "When the Babylonians conquered Judah, they left the poorest people behind to work the land (2 Kings 25:12; Jeremiah 39:10).",
+   "stem": "Which of the following groups of people were not taken into exile in Babylon?"
+  },
+  {
+   "correct": "D",
+   "id": "waec-crs-2025-028",
+   "number": 28,
+   "options": {
+    "A": "he invited them for discussion",
+    "B": "he ordered that they be cast into a fiery furnace",
+    "C": "he ordered their immediate death",
+    "D": "he was furious and sent for them"
+   },
+   "solution": "Nebuchadnezzar became enraged and commanded that Shadrach, Meshach and Abednego be brought before him (Daniel 3:13).",
+   "stem": "What was Nebuchadnezzar's immediate reaction when the three young men did not bow to his statue?"
+  },
+  {
+   "correct": "B",
+   "id": "waec-crs-2025-029",
+   "number": 29,
+   "options": {
+    "A": "Jeroboam",
+    "B": "Amaziah",
+    "C": "Rehoboam",
+    "D": "Solomon"
+   },
+   "solution": "Amaziah, priest of Bethel, opposed Amos' message and told him to leave and prophesy elsewhere (Amos 7:12-13).",
+   "stem": "Who among the following persons commanded Amos not to prophesy at Bethel because it was the King's sanctuary?"
+  },
+  {
+   "correct": "D",
+   "id": "waec-crs-2025-030",
+   "number": 30,
+   "options": {
+    "A": "the Israelites would become fishermen in foreign lands",
+    "B": "the Israelites would scatter abroad like sheep without a shepherd",
+    "C": "there would be a chariot to convey them to Babylon",
+    "D": "Israel would be taken into exile and made slaves"
+   },
+   "solution": "This prophecy by Amos foretold the coming Assyrian exile of Israel; the imagery of hooks symbolizes humiliation and slavery (Amos 4:2).",
+   "stem": "The days are coming upon you, when they shall take you away with hooks, even the last of you with fish hooks. This statement implies that"
+  },
+  {
+   "correct": "C",
+   "id": "waec-crs-2025-031",
+   "number": 31,
+   "options": {
+    "A": "arrogance",
+    "B": "fear",
+    "C": "humility",
+    "D": "wisdom"
+   },
+   "solution": "Though sinless, Jesus submitted to John's baptism to fulfil all righteousness, identifying with sinners (Matthew 3:13-15).",
+   "stem": "What does Jesus' initial request for baptism signify according to the book of Matthew?"
+  },
+  {
+   "correct": "C",
+   "id": "waec-crs-2025-032",
+   "number": 32,
+   "options": {
+    "A": "bow down and worship Satan",
+    "B": "solicit support of angels",
+    "C": "throw himself down",
+    "D": "turn stone to bread"
+   },
+   "solution": "Satan challenged Jesus to throw himself down from the pinnacle of the temple, tempting Him to a reckless display of power (Matthew 4:5-6).",
+   "stem": "In the temptation narrative, what did Jesus' adversary challenge him to do at the pinnacle of the temple?"
+  },
+  {
+   "correct": "B",
+   "id": "waec-crs-2025-033",
+   "number": 33,
+   "options": {
+    "A": "authority",
+    "B": "divinity",
+    "C": "humanity",
+    "D": "kingship"
+   },
+   "solution": "After the miraculous catch of fish, Peter was overwhelmed by his own unworthiness before Jesus' holiness, an event showing the divinity of Christ (Luke 5:8).",
+   "stem": "Peter said to Jesus, depart from me for I am a sinful man, O Lord. This is a recognition of Jesus'"
+  },
+  {
+   "correct": "B",
+   "id": "waec-crs-2025-034",
+   "number": 34,
+   "options": {
+    "A": "education and entrepreneurship",
+    "B": "determination and self-denial",
+    "C": "faith and spiritual maturity",
+    "D": "humility and respect"
+   },
+   "solution": "Jesus taught that true discipleship requires self-denial, complete commitment, and willingness to suffer (Luke 9:23).",
+   "stem": "What key lessons can be learned from the demands of effective discipleship?"
+  },
+  {
+   "correct": "B",
+   "id": "waec-crs-2025-035",
+   "number": 35,
+   "options": {
+    "A": "did not appreciate his master's kindness",
+    "B": "unfairly treated his fellow servant",
+    "C": "owed his lord a huge sum",
+    "D": "rebelled against his master"
+   },
+   "solution": "The servant who was forgiven a huge debt refused to forgive a small debt owed to him, so he was handed over to be punished (Matthew 18:32-34).",
+   "stem": "On which of the following grounds was the unmerciful servant jailed? He"
+  },
+  {
+   "correct": "B",
+   "id": "waec-crs-2025-036",
+   "number": 36,
+   "options": {
+    "A": "be called sons of God",
+    "B": "obtain pardon",
+    "C": "receive the salvation of God",
+    "D": "see God"
+   },
+   "solution": "Jesus taught that if you forgive men their trespasses, your heavenly Father also will forgive you (Matthew 6:14); the merciful obtain mercy (Matthew 5:7). Those who forgive obtain pardon.",
+   "stem": "According to the teachings of Jesus on forgiveness, what would happen to those who forgive the debts of others? They shall"
+  },
+  {
+   "correct": "C",
+   "id": "waec-crs-2025-037",
+   "number": 37,
+   "options": {
+    "A": "heal the sick",
+    "B": "win souls for the kingdom",
+    "C": "be vigilant",
+    "D": "declare his wondrous deeds"
+   },
+   "solution": "Jesus urged His disciples to stay awake and pray so as not to fall into temptation (Matthew 26:41).",
+   "stem": "What charge did Jesus give to his disciples in the garden of Gethsemane?"
+  },
+  {
+   "correct": "C",
+   "id": "waec-crs-2025-038",
+   "number": 38,
+   "options": {
+    "A": "if Jesus committed blasphemy",
+    "B": "if he said he would destroy the temple",
+    "C": "if he was the Christ",
+    "D": "if he instigated people against paying tax"
+   },
+   "solution": "Caiaphas directly asked Jesus if He claimed to be the Messiah, the Son of God (Matthew 26:63).",
+   "stem": "During the Jewish trial of Jesus, what did Caiaphas seek to know about him?"
+  },
+  {
+   "correct": "B",
+   "flag": "STEM_UNCLEAR + ANSWER_UNSUPPORTED: 'Cleopas' rebuke' is an odd description of Luke 24:18 (Cleopas expresses surprise that a visitor to Jerusalem does not know what happened there); the source explanation does not establish why B (the word of God must be fulfilled) follows from it. Marked answer B kept as shown.",
+   "id": "waec-crs-2025-039",
+   "number": 39,
+   "options": {
+    "A": "the love of God is paramount",
+    "B": "the word of God must be fulfilled",
+    "C": "political apathy is unpatriotic",
+    "D": "Christians should spread the gospel"
+   },
+   "solution": "Cleopas' words show a limited understanding of Jesus' mission; it had been prophesied that Jesus would suffer and then be raised from the dead (Luke 24:18-21).",
+   "stem": "What reference can be drawn from Cleopas' rebuke of Jesus on their way to Emmaus?"
+  },
+  {
+   "correct": "B",
+   "id": "waec-crs-2025-040",
+   "number": 40,
+   "options": {
+    "A": "the earth shook",
+    "B": "the temple curtain was torn",
+    "C": "tombs were opened",
+    "D": "rocks split"
+   },
+   "solution": "The moment Jesus died, the curtain of the temple was torn in two, symbolizing access to God now available through Christ (Matthew 27:51).",
+   "stem": "According to Matthew, which of the following took place first, immediately after Jesus died?"
+  },
+  {
+   "correct": "B",
+   "id": "waec-crs-2025-041",
+   "number": 41,
+   "options": {
+    "A": "Barnabas confirmed that Saul was converted",
+    "B": "Ananias immediately fell down and died",
+    "C": "the apostle began to pray",
+    "D": "Sapphira was buried by some young men"
+   },
+   "solution": "When Peter confronted Ananias about lying to the Holy Spirit, he fell down dead immediately (Acts 5:5).",
+   "stem": "How is it that you have contrived this deed in your heart? You have not lied to men but to God. What happened immediately after this statement was made?"
+  },
+  {
+   "correct": "C",
+   "id": "waec-crs-2025-042",
+   "number": 42,
+   "options": {
+    "A": "the Hebrews were very poor",
+    "B": "most of the disciples were poor",
+    "C": "the Hellenist widows were neglected",
+    "D": "the disciples were increasing in number"
+   },
+   "solution": "The early church faced complaints that the Hellenist widows were being neglected in the daily distribution of food, leading to the appointment of seven deacons (Acts 6:2-4).",
+   "stem": "The reason for the appointment of the seven deacons was due to the fact that"
+  },
+  {
+   "correct": "C",
+   "id": "waec-crs-2025-043",
+   "number": 43,
+   "options": {
+    "A": "not fellowship with sinners",
+    "B": "keep to their tradition",
+    "C": "treat all men equally",
+    "D": "live uprightly among gentiles"
+   },
+   "solution": "Peter explained that the Holy Spirit came upon the Gentiles just as upon the Jews, implying Christians should treat all people equally (Acts 11:17).",
+   "stem": "Why did you go to uncircumcised men and eat with them...? Peter's response to this query implies that Christians should"
+  },
+  {
+   "correct": "A",
+   "id": "waec-crs-2025-044",
+   "number": 44,
+   "options": {
+    "A": "the apostles were afraid",
+    "B": "the birth of the church",
+    "C": "Jesus was accepted as the Messiah",
+    "D": "the beginning of evangelism"
+   },
+   "solution": "On the day of Pentecost the Holy Spirit came powerfully and the apostles boldly proclaimed God's mighty works; fear was not the outcome (Acts 2:4).",
+   "stem": "Which of the following is not related to the outcome of the coming of the Holy Spirit on the day of Pentecost?"
+  },
+  {
+   "correct": "B",
+   "id": "waec-crs-2025-045",
+   "number": 45,
+   "options": {
+    "A": "to cast out demons in the name of Jesus",
+    "B": "to show him how much he must suffer for Jesus",
+    "C": "to encourage those who call on the name of Jesus",
+    "D": "to lead the fight against the spread of Judaism"
+   },
+   "solution": "Besides the propagation of the Christian faith, Saul was converted to be shown how much he must suffer for Jesus (Acts 9:16).",
+   "stem": "Besides the propagation of the Christian faith, why was Saul also converted?"
+  },
+  {
+   "correct": "D",
+   "id": "waec-crs-2025-046",
+   "number": 46,
+   "options": {
+    "A": "pray for those in authority",
+    "B": "do good to those who hate them",
+    "C": "refrain from sinful acts",
+    "D": "be each other's keeper"
+   },
+   "solution": "James calls loving one's neighbour as oneself the royal law, teaching Christians to fulfil it by loving others without partiality (James 2:8).",
+   "stem": "James urges Christians to be impartial and fulfil the royal law. By fulfilling the royal law, Christians are to"
+  },
+  {
+   "correct": "D",
+   "id": "waec-crs-2025-047",
+   "number": 47,
+   "options": {
+    "A": "fast daily",
+    "B": "go to church",
+    "C": "read the Bible",
+    "D": "pray themselves"
+   },
+   "solution": "James says that those who suffer should pray themselves, while the sick should call the elders for prayer and anointing (James 5:13).",
+   "stem": "James admonished that the sick should be interceded for by the elders of the church, but for those who are suffering, they should"
+  },
+  {
+   "correct": "A",
+   "id": "waec-crs-2025-048",
+   "number": 48,
+   "options": {
+    "A": "will have salvation",
+    "B": "will be loved by the Lord",
+    "C": "the Lord will deliver them",
+    "D": "the Lord will provide for them"
+   },
+   "solution": "Peter exhorts believers to long for pure spiritual milk so that by it they may grow up to salvation (1 Peter 2:2).",
+   "stem": "What, according to Peter, is the reason Christians should behave like newborn babies craving for spiritual milk? So that they"
+  },
+  {
+   "correct": "B",
+   "id": "waec-crs-2025-049",
+   "number": 49,
+   "options": {
+    "A": "wait for their turn",
+    "B": "submit to the elders",
+    "C": "mount pressure on the erring elders",
+    "D": "surrender to the will of God"
+   },
+   "solution": "Peter instructs younger Christians to be subject to the elders and to clothe themselves with humility toward one another (1 Peter 5:5).",
+   "stem": "While Christian elders are admonished to tend the flock of God willingly and eagerly, the youth are enjoined to"
+  },
+  {
+   "correct": "C",
+   "id": "waec-crs-2025-050",
+   "number": 50,
+   "options": {
+    "A": "Jesus also endured suffering",
+    "B": "the devil could lure them from their faith",
+    "C": "the world is full of suffering",
+    "D": "it is temporal and leads to eternal glory"
+   },
+   "solution": "Christians should endure suffering knowing that brothers and sisters throughout the world undergo the same kinds of suffering, and that God will ultimately restore them (1 Peter 5:9).",
+   "stem": "Peter urged all Christians to endure suffering in faith, conscious of the fact that"
+  }
+ ],
+ "source": "9japastquestions.com/questions/waec/christian-religious-studies-crs/2025-objective - collected free with no account, verified and fixed 2026-12-10",
+ "subject": "Christian Religious Studies",
+ "subjectSlug": "christian-religious-studies",
+ "totalQuestions": 50,
+ "type": "objective",
+ "year": 2025
+}
