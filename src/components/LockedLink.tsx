@@ -30,7 +30,16 @@ export default function LockedLink({
   // it in step afterwards.
   const [locked, setLocked] = useState(() => isExamActive());
 
-  useEffect(() => subscribeExamActive(setLocked), []);
+  useEffect(() => {
+    // Sync with the flag as it stands now, then subscribe: on a
+    // fresh page load (or a refresh that restores a test) the exam
+    // room sits earlier in the layout than the footer, so its
+    // effect sets the flag before this one subscribes — without
+    // this re-read the change event is missed and the links stay
+    // visible for the whole test.
+    setLocked(isExamActive());
+    return subscribeExamActive(setLocked);
+  }, []);
 
   if (locked) {
     return null;

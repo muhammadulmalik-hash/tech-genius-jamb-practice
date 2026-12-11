@@ -1,6 +1,6 @@
 // @vitest-environment jsdom
 import { afterEach, beforeEach, describe, expect, it } from "vitest";
-import { act } from "react";
+import { act, useEffect } from "react";
 import { createRoot, type Root } from "react-dom/client";
 import FooterNav from "./FooterNav";
 import { setExamActive } from "@/lib/examLock";
@@ -49,6 +49,30 @@ describe("FooterNav", () => {
     expect(container.querySelector("nav")).toBeNull();
     expect(container.querySelector("a")).toBeNull();
     expect(container.textContent).toBe("");
+  });
+
+  it("hides on a fresh page load when the exam room mounts first", async () => {
+    // Layout order on a direct load / refresh restore: the exam
+    // room (in <main>) mounts before the footer, so its effect
+    // sets the flag before FooterNav subscribes. The footer must
+    // still hide — this is the WAEC footer-links bug.
+    function Room() {
+      useEffect(() => {
+        setExamActive("waec");
+        return () => setExamActive(null);
+      }, []);
+      return <div>room</div>;
+    }
+    await act(async () => {
+      root.render(
+        <>
+          <Room />
+          <FooterNav />
+        </>,
+      );
+    });
+    expect(container.querySelector('a[href="/mock"]')).toBeNull();
+    expect(container.querySelector("nav")).toBeNull();
   });
 
   it("brings the links back when the test ends", async () => {

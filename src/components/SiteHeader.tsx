@@ -25,8 +25,19 @@ export default function SiteHeader({ signedIn }: { signedIn: boolean }) {
   const [locked, setLocked] = useState(() => isExamActive());
   const [kind, setKind] = useState<ExamKind | null>(() => getExamKind());
 
-  useEffect(() => subscribeExamActive(setLocked), []);
-  useEffect(() => subscribeExamKind(setKind), []);
+  useEffect(() => {
+    // Sync with the flag as it stands now, then subscribe, so a
+    // flag set by an earlier-mounted exam room on a fresh page
+    // load is never missed (see FooterNav).
+    setLocked(isExamActive());
+    setKind(getExamKind());
+    const offActive = subscribeExamActive(setLocked);
+    const offKind = subscribeExamKind(setKind);
+    return () => {
+      offActive();
+      offKind();
+    };
+  }, []);
 
   const brand = (
     <>
