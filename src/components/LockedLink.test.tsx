@@ -45,18 +45,16 @@ describe("LockedLink", () => {
     expect(link?.textContent).toBe("Take a mock exam");
   });
 
-  it("renders plain text, not a link, while an exam is on", async () => {
+  it("renders nothing, not even plain text, while an exam is on", async () => {
     await act(async () => {
       setExamActive("mock");
     });
     await render();
     expect(container.querySelector("a")).toBeNull();
-    const span = container.querySelector('span[aria-disabled="true"]');
-    expect(span).not.toBeNull();
-    expect(span?.textContent).toBe("Take a mock exam");
+    expect(container.textContent).toBe("");
   });
 
-  it("locks and unlocks as the exam starts and ends", async () => {
+  it("hides and brings back the link as the exam starts and ends", async () => {
     await render();
     expect(container.querySelector("a")).not.toBeNull();
 
@@ -64,7 +62,7 @@ describe("LockedLink", () => {
       setExamActive("mock");
     });
     expect(container.querySelector("a")).toBeNull();
-    expect(container.querySelector('span[aria-disabled="true"]')).not.toBeNull();
+    expect(container.textContent).toBe("");
 
     await act(async () => {
       setExamActive(null);

@@ -33,25 +33,43 @@ describe("SiteHeader", () => {
     });
   }
 
-  it("names the practice in progress, not a mock", async () => {
+  it("names the practice in progress, not a mock, and hides every link", async () => {
     await act(async () => {
       setExamActive("practice");
     });
     await render();
     expect(container.textContent).toContain("Practice in progress");
     expect(container.textContent).not.toContain("Mock exam in progress");
+    expect(container.querySelector("a")).toBeNull();
+    expect(container.querySelector("nav")).toBeNull();
   });
 
-  it("names the mock in progress", async () => {
+  it("names the mock in progress and hides every link", async () => {
     await act(async () => {
       setExamActive("mock");
     });
     await render();
     expect(container.textContent).toContain("Mock exam in progress");
+    expect(container.querySelector("a")).toBeNull();
+    expect(container.querySelector("nav")).toBeNull();
   });
 
   it("shows the normal links when no test is on", async () => {
     await render();
+    expect(container.querySelector('a[href="/mock"]')).not.toBeNull();
+    expect(container.querySelector('a[href="/practice"]')).not.toBeNull();
+  });
+
+  it("brings the links back when the test ends", async () => {
+    await act(async () => {
+      setExamActive("mock");
+    });
+    await render();
+    expect(container.querySelector("a")).toBeNull();
+
+    await act(async () => {
+      setExamActive(null);
+    });
     expect(container.querySelector('a[href="/mock"]')).not.toBeNull();
     expect(container.querySelector('a[href="/practice"]')).not.toBeNull();
   });
