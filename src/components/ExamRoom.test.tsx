@@ -45,12 +45,61 @@ function makeShell(): ExamShell {
   };
 }
 
+/** A longer physics section, so run boundaries fall inside it. */
+function makeLongShell(count: number): { shell: ExamShell; questions: ClientQuestion[] } {
+  const questions: ClientQuestion[] = Array.from({ length: count }, (_, i) => ({
+    id: `phy-${i + 1}`,
+    topic: "Topic",
+    question: `Physics question ${i + 1} — phy-${i + 1}?`,
+    options: [
+      `phy-${i + 1} option A`,
+      `phy-${i + 1} option B`,
+      `phy-${i + 1} option C`,
+      `phy-${i + 1} option D`,
+    ] as [string, string, string, string],
+    subject: "physics" as const,
+  }));
+  const ids = questions.map((q) => q.id);
+  return {
+    shell: {
+      mode: "practice",
+      title: "Physics Practice",
+      durationMin: null,
+      sections: [{ subject: "physics", questionIds: ids }],
+      questionIds: ids,
+    },
+    questions,
+  };
+}
+
+/** One stem fetch the room made: a run of indices, or the single view-recording fetch. */
+type StemFetchCall =
+  | { kind: "run"; indices: number[] }
+  | { kind: "single"; index: number };
+
+/** The endpoint's run response: a stem per allowed index, a refused entry per withheld one. */
+function runResponse(
+  questions: ClientQuestion[],
+  indices: number[],
+  refused: Set<number> = new Set(),
+): Response {
+  return {
+    ok: true,
+    json: async () => ({
+      questions: indices.map((index) =>
+        refused.has(index)
+          ? { index, refused: true }
+          : { index, question: questions[index] },
+      ),
+    }),
+  } as Response;
+}
+
 describe("ExamRoom question delivery", () => {
   let container: HTMLDivElement;
   let root: Root;
   let fetchMock: ReturnType<typeof vi.fn>;
-  let fetchedIndexes: number[];
-  let fetchedCalls: { index: number; prefetch: boolean }[];
+  let fetchedCalls: StemFetchCall[];
 
   beforeEach(() => {
     container = document.createElement("div");
@@ -59,14 +108,17 @@ describe("ExamRoom question delivery", () => {
     sessionStorage.clear();
     setExamActive(null);
     push.mockClear();
-    fetchedIndexes = [];
     fetchedCalls = [];
     fetchMock = vi.fn(async (url: string) => {
       const u = new URL(url, "http://localhost");
+      const run = u.searchParams.get("indices");
+      if (run !== null) {
+        const indices = run.split(",").map(Number);
+        fetchedCalls.push({ kind: "run", indices });
+        return runResponse(QUESTIONS, indices);
+      }
       const index = Number(u.searchParams.get("index"));
-      const prefetch = u.searchParams.get("prefetch") === "1";
-      fetchedIndexes.push(index);
-      fetchedCalls.push({ index, prefetch });
+      fetchedCalls.push({ kind: "single", index });
       return {
         ok: true,
         json: async () => ({ question: QUESTIONS[index] }),
@@ -84,7 +136,10 @@ describe("ExamRoom question delivery", () => {
     vi.unstubAllGlobals();
   });
 
-  async function renderRoom(shell: ExamShell = makeShell()) {
+  async function renderRoom(
+    shell: ExamShell = makeShell(),
+    subscribed = true,
+  ) {
     await act(async () => {
       root.render(
         <ExamRoom
@@ -92,7 +147,7 @@ describe("ExamRoom question delivery", () => {
           shuffle={false}
           autoSubmitOnLeave={false}
           persist
-          subscribed
+          subscribed={subscribed}
           sessionKey="practice:physics:count=3:timed=0:shuffle=0:batch=1"
           priceNgn={3000}
         />,
@@ -108,6 +163,15 @@ describe("ExamRoom question delivery", () => {
     return found as HTMLButtonElement;
   }
 
+  /** The numbered navigator button for one question (1-based, inside its subject). */
+  function navButton(displayNumber: number): HTMLButtonElement {
+    const found = container.querySelector(
+      `button[aria-label^="Go to question ${displayNumber}"]`,
+    );
+    if (!found) throw new Error(`No navigator button for question ${displayNumber}`);
+    return found as HTMLButtonElement;
+  }
+
   async function click(element: HTMLElement) {
     await act(async () => {
       element.click();
@@ -118,15 +182,17 @@ describe("ExamRoom question delivery", () => {
 
   /** Replace the fetch mock, keeping the call recording above. */
   function mockQuestionFetch(
-    respond: (index: number, prefetch: boolean) => Response | Promise<Response>,
+    respond: (call: StemFetchCall) => Response | Promise<Response>,
   ) {
     fetchMock.mockImplementation(async (url: string) => {
       const u = new URL(url, "http://localhost");
-      const index = Number(u.searchParams.get("index"));
-      const prefetch = u.searchParams.get("prefetch") === "1";
-      fetchedIndexes.push(index);
-      fetchedCalls.push({ index, prefetch });
-      return respond(index, prefetch);
+      const run = u.searchParams.get("indices");
+      const call: StemFetchCall =
+        run !== null
+          ? { kind: "run", indices: run.split(",").map(Number) }
+          : { kind: "single", index: Number(u.searchParams.get("index")) };
+      fetchedCalls.push(call);
+      return respond(call);
     });
   }
 
@@ -137,9 +203,16 @@ describe("ExamRoom question delivery", () => {
     } as Response;
   }
 
-  /** Display (view-recording) fetches made for one question. */
-  function displayFetches(index: number): number {
-    return fetchedCalls.filter((c) => c.index === index && !c.prefetch).length;
+  /** Run fetches made, as their index lists. */
+  function runFetches(): number[][] {
+    return fetchedCalls
+      .filter((c): c is Extract<StemFetchCall, { kind: "run" }> => c.kind === "run")
+      .map((c) => c.indices);
+  }
+
+  /** View-recording (single) fetches made for one question. */
+  function recordingFetches(index: number): number {
+    return fetchedCalls.filter((c) => c.kind === "single" && c.index === index).length;
   }
 
   it("loads with no stems: nothing is fetched until the student starts", async () => {
@@ -152,79 +225,173 @@ describe("ExamRoom question delivery", () => {
     }
   });
 
-  it("fetches the question on screen and prefetches the next — and no other", async () => {
+  it("fetches a run of questions at once — navigating inside it fetches no stems", async () => {
     await renderRoom();
     await click(buttonWith("Start practice"));
-    // Starting fetches the first question the student sees, and
-    // prefetches the next one in the background — no other stem
-    // has been fetched, and the prefetched stem is not shown.
+    // Starting fetches one run — this section is shorter than
+    // a run, so the run is the whole section — and then the
+    // view-recording fetch for the question on screen. No
+    // other stem fetch is made, and only the first question
+    // is shown.
+    expect(runFetches()).toEqual([[0, 1, 2]]);
+    expect(recordingFetches(0)).toBe(1);
     expect(fetchMock).toHaveBeenCalledTimes(2);
-    const firstIndex = fetchedIndexes[0];
-    expect(fetchedCalls[0]).toEqual({ index: firstIndex, prefetch: false });
-    const prefetchedIndex = fetchedIndexes[1];
-    expect(fetchedCalls[1]).toEqual({ index: prefetchedIndex, prefetch: true });
-    expect(prefetchedIndex).not.toBe(firstIndex);
-    expect(container.textContent).toContain(QUESTIONS[firstIndex].question);
-    for (let i = 0; i < QUESTIONS.length; i += 1) {
-      if (i !== firstIndex) expect(container.textContent).not.toContain(QUESTIONS[i].question);
-    }
-    // Moving on shows the prefetched stem at once, records its
-    // view in the background, and prefetches the question after
-    // it — two more fetches, and no loading card in between.
-    await click(buttonWith("Next"));
-    expect(container.textContent).toContain(QUESTIONS[prefetchedIndex].question);
-    expect(fetchMock).toHaveBeenCalledTimes(4);
-    expect(fetchedCalls[2]).toEqual({ index: prefetchedIndex, prefetch: false });
-    expect(fetchedCalls[3]).toEqual({ index: 2, prefetch: true });
-    // Going back does not refetch: the stem is kept for the attempt.
-    await click(buttonWith("Previous"));
-    expect(fetchMock).toHaveBeenCalledTimes(4);
-    expect(container.textContent).toContain(QUESTIONS[firstIndex].question);
-  });
-
-  it("a failed prefetch is silent — the next question still loads on display", async () => {
-    // The prefetch fails (the network dropped while reading),
-    // but the display fetch works: no error is shown for the
-    // prefetch, and moving on fetches the question normally.
-    fetchMock.mockImplementation(async (url: string) => {
-      const u = new URL(url, "http://localhost");
-      const index = Number(u.searchParams.get("index"));
-      const prefetch = u.searchParams.get("prefetch") === "1";
-      fetchedIndexes.push(index);
-      fetchedCalls.push({ index, prefetch });
-      if (prefetch) throw new Error("Network dropped");
-      return {
-        ok: true,
-        json: async () => ({ question: QUESTIONS[index] }),
-      } as Response;
-    });
-    await renderRoom();
-    await click(buttonWith("Start practice"));
-    // The display fetch landed; the failed prefetch showed nothing.
     expect(container.textContent).toContain(QUESTIONS[0].question);
-    expect(container.textContent).not.toContain("Could not load this question");
-    expect(fetchMock).toHaveBeenCalledTimes(2);
-    // Moving on fetches the question normally — the failed
-    // prefetch cost nothing.
+    expect(container.textContent).not.toContain(QUESTIONS[1].question);
+    expect(container.textContent).not.toContain(QUESTIONS[2].question);
+    // Moving on shows the cached stem at once — no loading
+    // card, no run fetch — and records its view in the
+    // background.
     await click(buttonWith("Next"));
     expect(container.textContent).toContain(QUESTIONS[1].question);
-    expect(container.textContent).not.toContain("Could not load this question");
-    expect(fetchedCalls).toContainEqual({ index: 1, prefetch: false });
+    expect(runFetches()).toEqual([[0, 1, 2]]);
+    expect(recordingFetches(1)).toBe(1);
+    // Going back does not refetch either: the stem is kept
+    // for the attempt, and its view is already recorded.
+    await click(buttonWith("Previous"));
+    expect(fetchMock).toHaveBeenCalledTimes(3);
+    expect(container.textContent).toContain(QUESTIONS[0].question);
   });
 
-  it("retries a failed display fetch automatically — no error card, view recorded once", async () => {
-    // The first display fetch drops (a slow connection), the
+  it("fetches the next run in the background before the boundary", async () => {
+    const { shell, questions } = makeLongShell(25);
+    mockQuestionFetch((call) =>
+      call.kind === "run"
+        ? runResponse(questions, call.indices)
+        : {
+            ok: true,
+            json: async () => ({ question: questions[call.index] }),
+          } as Response,
+    );
+    await renderRoom(shell);
+    await click(buttonWith("Start practice"));
+    // One run of 10 up front; the rest of the section is not
+    // fetched yet.
+    expect(runFetches()).toEqual([[0, 1, 2, 3, 4, 5, 6, 7, 8, 9]]);
+    // Walk to question 6: four cached questions ahead is
+    // below the trigger, so the next run is fetched in the
+    // background while the student reads — before the
+    // boundary at question 11 is reached.
+    for (let i = 0; i < 5; i += 1) await click(buttonWith("Next"));
+    expect(container.textContent).toContain("Question 6 of 25");
+    expect(runFetches()).toEqual([
+      [0, 1, 2, 3, 4, 5, 6, 7, 8, 9],
+      [10, 11, 12, 13, 14, 15, 16, 17, 18, 19],
+    ]);
+    // Crossing the boundary is instant: question 11 comes
+    // from the cache, with only its view-recording fetch.
+    for (let i = 0; i < 5; i += 1) await click(buttonWith("Next"));
+    expect(container.textContent).toContain("Question 11 of 25");
+    expect(container.textContent).toContain(questions[10].question);
+    expect(runFetches()).toHaveLength(2);
+    expect(recordingFetches(10)).toBe(1);
+  });
+
+  it("a run never crosses into the next subject section", async () => {
+    // Two sections: the run from the first covers only its
+    // own questions, and no background fetch reaches into the
+    // locked subject while the first is open.
+    const english: ClientQuestion[] = [1, 2, 3].map((n) => ({
+      id: `eng-${n}`,
+      topic: "Topic",
+      question: `English question ${n} — eng-${n}?`,
+      options: [`eng-${n} A`, `eng-${n} B`, `eng-${n} C`, `eng-${n} D`] as [
+        string,
+        string,
+        string,
+        string,
+      ],
+      subject: "english" as const,
+    }));
+    const all = [...english, ...QUESTIONS];
+    const shell: ExamShell = {
+      mode: "mock",
+      title: "JAMB Mock Exam",
+      durationMin: 120,
+      sections: [
+        { subject: "english", questionIds: english.map((q) => q.id) },
+        { subject: "physics", questionIds: QUESTIONS.map((q) => q.id) },
+      ],
+      questionIds: all.map((q) => q.id),
+    };
+    mockQuestionFetch((call) =>
+      call.kind === "run"
+        ? runResponse(all, call.indices)
+        : ({
+            ok: true,
+            json: async () => ({ question: all[call.index] }),
+          } as Response),
+    );
+    await renderRoom(shell);
+    await click(buttonWith("Start mock exam"));
+    expect(runFetches()).toEqual([[0, 1, 2]]);
+    // Walk to the end of English: still no fetch for physics.
+    await click(buttonWith("Next"));
+    await click(buttonWith("Next"));
+    expect(container.textContent).toContain(english[2].question);
+    expect(runFetches()).toEqual([[0, 1, 2]]);
+    for (const indices of runFetches()) {
+      expect(Math.max(...indices)).toBeLessThan(3);
+    }
+  });
+
+  it("a failed background run is silent — the boundary still loads on display", async () => {
+    // The background run fetch drops (the network went while
+    // reading) and its automatic retries drop too: no error
+    // is shown, and crossing the boundary fetches the run on
+    // display, exactly as if no background fetch had run.
+    vi.useFakeTimers();
+    try {
+      const { shell, questions } = makeLongShell(25);
+      let backgroundFailing = true;
+      mockQuestionFetch((call) => {
+        if (call.kind === "run" && call.indices[0] === 10 && backgroundFailing) {
+          throw new TypeError("Failed to fetch");
+        }
+        return call.kind === "run"
+          ? runResponse(questions, call.indices)
+          : ({
+              ok: true,
+              json: async () => ({ question: questions[call.index] }),
+            } as Response);
+      });
+      await renderRoom(shell);
+      await click(buttonWith("Start practice"));
+      // Walk to question 6: the background run for questions
+      // 11–20 starts — and keeps failing, silently.
+      for (let i = 0; i < 5; i += 1) await click(buttonWith("Next"));
+      expect(container.textContent).toContain("Question 6 of 25");
+      expect(container.textContent).not.toContain("Could not load this question");
+      await act(async () => {
+        await vi.advanceTimersByTimeAsync(10000);
+      });
+      expect(container.textContent).not.toContain("Could not load this question");
+      // The connection is back by the boundary: question 11
+      // loads on display, with no error card.
+      backgroundFailing = false;
+      for (let i = 0; i < 5; i += 1) await click(buttonWith("Next"));
+      expect(container.textContent).toContain("Question 11 of 25");
+      expect(container.textContent).toContain(questions[10].question);
+      expect(container.textContent).not.toContain("Could not load this question");
+    } finally {
+      vi.useRealTimers();
+    }
+  });
+
+  it("retries a failed run fetch automatically — no error card, view recorded once", async () => {
+    // The first run fetch drops (a slow connection), the
     // automatic retry lands: the student sees the loading card
     // and then the question, never the error card.
     vi.useFakeTimers();
     try {
       let attempts = 0;
-      mockQuestionFetch((index, prefetch) => {
-        if (index === 0 && !prefetch) {
+      mockQuestionFetch((call) => {
+        if (call.kind === "run") {
           attempts += 1;
           if (attempts === 1) throw new TypeError("Failed to fetch");
+          return runResponse(QUESTIONS, call.indices);
         }
-        return okQuestion(index);
+        return okQuestion(call.index);
       });
       await renderRoom();
       await click(buttonWith("Start practice"));
@@ -237,24 +404,25 @@ describe("ExamRoom question delivery", () => {
       expect(attempts).toBe(2);
       expect(container.textContent).toContain(QUESTIONS[0].question);
       expect(container.textContent).not.toContain("Could not load this question");
-      // The view was recorded by the successful attempt, once:
-      // leaving and coming back does not fetch the question again.
+      // The view was recorded once, when the question opened:
+      // leaving and coming back fetches nothing for it again.
+      expect(recordingFetches(0)).toBe(1);
       await click(buttonWith("Next"));
       await click(buttonWith("Previous"));
       expect(attempts).toBe(2);
-      expect(displayFetches(0)).toBe(2);
+      expect(recordingFetches(0)).toBe(1);
       expect(container.textContent).toContain(QUESTIONS[0].question);
     } finally {
       vi.useRealTimers();
     }
   });
 
-  it("retries a 5xx display fetch automatically", async () => {
+  it("retries a 5xx run fetch automatically", async () => {
     vi.useFakeTimers();
     try {
       let attempts = 0;
-      mockQuestionFetch((index, prefetch) => {
-        if (index === 0 && !prefetch) {
+      mockQuestionFetch((call) => {
+        if (call.kind === "run") {
           attempts += 1;
           if (attempts === 1) {
             return {
@@ -263,8 +431,9 @@ describe("ExamRoom question delivery", () => {
               json: async () => ({}),
             } as Response;
           }
+          return runResponse(QUESTIONS, call.indices);
         }
-        return okQuestion(index);
+        return okQuestion(call.index);
       });
       await renderRoom();
       await click(buttonWith("Start practice"));
@@ -288,12 +457,13 @@ describe("ExamRoom question delivery", () => {
     try {
       let failing = true;
       let attempts = 0;
-      mockQuestionFetch((index, prefetch) => {
-        if (index === 0 && !prefetch) {
+      mockQuestionFetch((call) => {
+        if (call.kind === "run") {
           attempts += 1;
           if (failing) throw new TypeError("Failed to fetch");
+          return runResponse(QUESTIONS, call.indices);
         }
-        return okQuestion(index);
+        return okQuestion(call.index);
       });
       await renderRoom();
       await click(buttonWith("Start practice"));
@@ -326,22 +496,17 @@ describe("ExamRoom question delivery", () => {
     }
   });
 
-  it("never retries a 402 — the subscribe prompt shows at once", async () => {
+  it("never retries a budget refusal — the subscribe prompt shows at once", async () => {
+    // The run comes back with every stem withheld (the free
+    // view budget is spent): the subscribe prompt shows
+    // straight away, and no retry is made behind it.
     vi.useFakeTimers();
     try {
-      mockQuestionFetch((index, prefetch) => {
-        if (index === 0 && !prefetch) {
-          return {
-            ok: false,
-            status: 402,
-            json: async () => ({
-              error: "You have viewed your 10 free questions for this test.",
-              needsSubscription: true,
-              freeViewLimit: 10,
-            }),
-          } as Response;
+      mockQuestionFetch((call) => {
+        if (call.kind === "run") {
+          return runResponse(QUESTIONS, call.indices, new Set(call.indices));
         }
-        return okQuestion(index);
+        return okQuestion(call.index);
       });
       await renderRoom();
       await click(buttonWith("Start practice"));
@@ -349,11 +514,12 @@ describe("ExamRoom question delivery", () => {
         "You have viewed your 10 free questions",
       );
       expect(container.textContent).not.toContain("Could not load this question");
+      expect(container.textContent).not.toContain(QUESTIONS[0].question);
       await act(async () => {
         await vi.advanceTimersByTimeAsync(10000);
       });
-      // No retry was made for the refused question.
-      expect(displayFetches(0)).toBe(1);
+      // No retry was made for the refused run.
+      expect(runFetches()).toHaveLength(1);
     } finally {
       vi.useRealTimers();
     }
@@ -362,15 +528,15 @@ describe("ExamRoom question delivery", () => {
   it("never retries another 4xx refusal", async () => {
     vi.useFakeTimers();
     try {
-      mockQuestionFetch((index, prefetch) => {
-        if (index === 0 && !prefetch) {
+      mockQuestionFetch((call) => {
+        if (call.kind === "run") {
           return {
             ok: false,
             status: 404,
             json: async () => ({}),
           } as Response;
         }
-        return okQuestion(index);
+        return okQuestion(call.index);
       });
       await renderRoom();
       await click(buttonWith("Start practice"));
@@ -380,7 +546,7 @@ describe("ExamRoom question delivery", () => {
       await act(async () => {
         await vi.advanceTimersByTimeAsync(10000);
       });
-      expect(displayFetches(0)).toBe(1);
+      expect(runFetches()).toHaveLength(1);
     } finally {
       vi.useRealTimers();
     }
@@ -390,19 +556,19 @@ describe("ExamRoom question delivery", () => {
     vi.useFakeTimers();
     try {
       let attempts = 0;
-      mockQuestionFetch((index, prefetch) => {
-        if (index === 0 && !prefetch) {
+      mockQuestionFetch((call) => {
+        if (call.kind === "run") {
           attempts += 1;
           throw new TypeError("Failed to fetch");
         }
-        return okQuestion(index);
+        return okQuestion(call.index);
       });
       await renderRoom();
       await click(buttonWith("Start practice"));
       expect(attempts).toBe(1);
       // The first attempt failed and a retry is waiting out
       // its delay. Leaving the room (unmounting it) abandons
-      // that retry: no further fetch is made for the question.
+      // that retry: no further fetch is made for the run.
       await act(async () => {
         root.unmount();
       });
@@ -410,7 +576,7 @@ describe("ExamRoom question delivery", () => {
         await vi.advanceTimersByTimeAsync(10000);
       });
       expect(attempts).toBe(1);
-      expect(displayFetches(0)).toBe(1);
+      expect(runFetches()).toHaveLength(1);
     } finally {
       vi.useRealTimers();
     }
@@ -419,14 +585,13 @@ describe("ExamRoom question delivery", () => {
   it("answers the fetched question and records it", async () => {
     await renderRoom();
     await click(buttonWith("Start practice"));
-    const firstIndex = fetchedIndexes[0];
     const radio = container.querySelector('input[type="radio"]') as HTMLInputElement;
     await click(radio);
     expect(radio.checked).toBe(true);
     // The answer is recorded against the fetched question: the
     // navigator shows 1 of 3 answered.
     expect(container.textContent).toContain("1 of 3 answered");
-    expect(QUESTIONS[firstIndex].question).toBeTruthy();
+    expect(container.textContent).toContain(QUESTIONS[0].question);
   });
 
   it("resumes a shell save by refetching the stems — the save holds no stems", async () => {
@@ -449,12 +614,12 @@ describe("ExamRoom question delivery", () => {
     // Resumed straight into the test, at the saved position —
     // display position 1 shows assembled index order[1] = 0.
     expect(container.textContent).not.toContain("Start practice");
-    // The resumed question is fetched, and the next one is
-    // prefetched — two calls, the second a prefetch.
+    // The run from the resumed position is fetched — display
+    // positions 1 and 2, assembled indices order[1] and
+    // order[2] — and the resumed question's view is recorded.
+    expect(runFetches()).toEqual([[0, 1]]);
+    expect(recordingFetches(0)).toBe(1);
     expect(fetchMock).toHaveBeenCalledTimes(2);
-    expect(fetchedIndexes[0]).toBe(0);
-    expect(fetchedCalls[0]).toEqual({ index: 0, prefetch: false });
-    expect(fetchedCalls[1]).toEqual({ index: 1, prefetch: true });
     expect(container.textContent).toContain(QUESTIONS[0].question);
     expect(container.textContent).toContain("Question 2 of 3");
   });
@@ -487,12 +652,110 @@ describe("ExamRoom question delivery", () => {
     expect(fetchMock).not.toHaveBeenCalled();
     expect(container.textContent).toContain(QUESTIONS[0].question);
   });
+
+  /**
+   * The endpoint's view budget, simulated: a run is
+   * check-only and withholds stems past the remaining budget
+   * in request order; the single fetch records the view, or
+   * refuses an 11th distinct question with a 402.
+   */
+  function mockBudgetServer(questions: ClientQuestion[]) {
+    const recordedViews = new Set<number>();
+    const refused402 = {
+      ok: false,
+      status: 402,
+      json: async () => ({ needsSubscription: true, freeViewLimit: 10 }),
+    } as Response;
+    mockQuestionFetch((call) => {
+      if (call.kind === "run") {
+        const refused = new Set<number>();
+        let newIncluded = 0;
+        for (const index of call.indices) {
+          if (recordedViews.has(index)) continue;
+          if (recordedViews.size + newIncluded < 10) {
+            newIncluded += 1;
+            continue;
+          }
+          refused.add(index);
+        }
+        return runResponse(questions, call.indices, refused);
+      }
+      if (!recordedViews.has(call.index) && recordedViews.size >= 10) {
+        return refused402;
+      }
+      recordedViews.add(call.index);
+      return {
+        ok: true,
+        json: async () => ({ question: questions[call.index] }),
+      } as Response;
+    });
+    return recordedViews;
+  }
+
+  it("a free user's run withholds stems past the budget — opening one meets the paywall, no fetch", async () => {
+    const { shell, questions } = makeLongShell(25);
+    mockBudgetServer(questions);
+    await renderRoom(shell, false);
+    await click(buttonWith("Start practice"));
+    // The first run is the whole free allowance: questions
+    // 1–10. Walking to question 6 triggers the background
+    // run for 11–20, but the budget left covers only the
+    // first few of those — the tail is withheld.
+    expect(runFetches()).toEqual([[0, 1, 2, 3, 4, 5, 6, 7, 8, 9]]);
+    for (let i = 0; i < 5; i += 1) await click(buttonWith("Next"));
+    expect(runFetches()).toHaveLength(2);
+    expect(runFetches()[1]).toEqual([10, 11, 12, 13, 14, 15, 16, 17, 18, 19]);
+    // Question 20's stem was withheld: opening it shows the
+    // subscribe prompt at once, with no fetch made for it and
+    // its stem nowhere on the page.
+    const callsBefore = fetchMock.mock.calls.length;
+    await click(navButton(20));
+    expect(container.textContent).toContain("You have viewed your 10 free questions");
+    expect(container.textContent).not.toContain(questions[19].question);
+    expect(container.textContent).not.toContain("Could not load this question");
+    expect(fetchMock.mock.calls.length).toBe(callsBefore);
+    expect(recordingFetches(19)).toBe(0);
+  });
+
+  it("cached-but-undisplayed stems never count as views — the 11th opened question meets the paywall", async () => {
+    const { shell, questions } = makeLongShell(25);
+    const recordedViews = mockBudgetServer(questions);
+    await renderRoom(shell, false);
+    await click(buttonWith("Start practice"));
+    // Open questions 1–10 one by one. Runs have cached stems
+    // past question 10 by now, but none of them counts as a
+    // view until opened.
+    for (let i = 0; i < 9; i += 1) await click(buttonWith("Next"));
+    expect(container.textContent).toContain("Question 10 of 25");
+    expect(recordedViews.size).toBe(10);
+    expect(recordedViews.has(10)).toBe(false);
+    expect(recordingFetches(10)).toBe(0);
+    // Each opened question's view was recorded exactly once.
+    for (let index = 0; index < 10; index += 1) {
+      expect(recordingFetches(index)).toBe(1);
+    }
+    // The 11th distinct question: its stem is in the cache,
+    // but the budget is spent — the subscribe prompt shows
+    // instead of the stem, exactly as before runs existed.
+    await click(buttonWith("Next"));
+    expect(container.textContent).toContain("You have viewed your 10 free questions");
+    expect(container.textContent).not.toContain(questions[10].question);
+    expect(container.textContent).not.toContain("Could not load this question");
+    expect(recordingFetches(10)).toBe(1);
+    expect(recordedViews.size).toBe(10);
+  });
 });
 
 describe("ExamRoom leave auto-submit", () => {
   let container: HTMLDivElement;
   let root: Root;
   let fetchMock: ReturnType<typeof vi.fn>;
+  // The server's view budget, simulated: a run is check-only
+  // and withholds stems past the remaining budget in request
+  // order; the single fetch records the view, or refuses an
+  // 11th distinct question with a 402 — exactly like the
+  // endpoint.
+  let recordedViews: Set<number>;
 
   // Twelve physics questions, so the subscribe prompt (10 free
   // answers) can be reached in a test.
@@ -530,9 +793,33 @@ describe("ExamRoom leave auto-submit", () => {
     sessionStorage.clear();
     setExamActive(null);
     push.mockClear();
+    recordedViews = new Set();
     fetchMock = vi.fn(async (url: string) => {
       const u = new URL(url, "http://localhost");
+      const run = u.searchParams.get("indices");
+      if (run !== null) {
+        const indices = run.split(",").map(Number);
+        const refused = new Set<number>();
+        let newIncluded = 0;
+        for (const index of indices) {
+          if (recordedViews.has(index)) continue;
+          if (recordedViews.size + newIncluded < 10) {
+            newIncluded += 1;
+            continue;
+          }
+          refused.add(index);
+        }
+        return runResponse(LEAVE_QUESTIONS, indices, refused);
+      }
       const index = Number(u.searchParams.get("index"));
+      if (!recordedViews.has(index) && recordedViews.size >= 10) {
+        return {
+          ok: false,
+          status: 402,
+          json: async () => ({ needsSubscription: true, freeViewLimit: 10 }),
+        } as Response;
+      }
+      recordedViews.add(index);
       return {
         ok: true,
         json: async () => ({ question: LEAVE_QUESTIONS[index] }),
@@ -645,75 +932,39 @@ describe("ExamRoom leave auto-submit", () => {
   });
 
   it("an 11th question shows the subscribe prompt, not a load error", async () => {
-    // The server refuses the 11th distinct question with a 402
-    // — for the prefetch and for the display fetch alike.
-    fetchMock.mockImplementation(async (url: string) => {
-      const u = new URL(url, "http://localhost");
-      const index = Number(u.searchParams.get("index"));
-      if (index === 10) {
-        return {
-          ok: false,
-          status: 402,
-          json: async () => ({
-            error: "You have viewed your 10 free questions for this test.",
-            needsSubscription: true,
-            freeViewLimit: 10,
-          }),
-        } as Response;
-      }
-      return {
-        ok: true,
-        json: async () => ({ question: LEAVE_QUESTIONS[index] }),
-      } as Response;
-    });
     await renderLeaveRoom();
     await click(buttonWith("Start practice"));
-    // Open the first 10 questions, one by one: each display
-    // fetch is a view, and each next question is prefetched —
-    // the prefetch for the 11th is refused silently.
+    // Open the first 10 questions, one by one: the first run
+    // carries them, each opening records its view, and the
+    // background run for the questions after them is checked
+    // against the budget without recording anything.
     for (let i = 0; i < 10; i += 1) {
       await click(buttonWith("Next"));
     }
     // The 11th question is behind the subscription: the
-    // subscribe prompt, not a load error.
+    // subscribe prompt, not a load error, and its stem —
+    // fetched in a run while budget remained — never shows.
     expect(container.textContent).toContain("You have viewed your 10 free questions");
     expect(container.textContent).not.toContain("Could not load this question");
+    expect(container.textContent).not.toContain(LEAVE_QUESTIONS[10].question);
+    expect(recordedViews.size).toBe(10);
   });
 
-  it("a prefetched stem never shows once the view budget is spent", async () => {
-    // The server's budget, simulated: display fetches record a
-    // view, prefetches only check — exactly like the endpoint.
-    const recordedViews = new Set<number>();
-    const refused = {
-      ok: false,
-      status: 402,
-      json: async () => ({ needsSubscription: true, freeViewLimit: 10 }),
-    } as Response;
-    fetchMock.mockImplementation(async (url: string) => {
-      const u = new URL(url, "http://localhost");
-      const index = Number(u.searchParams.get("index"));
-      const prefetch = u.searchParams.get("prefetch") === "1";
-      if (!recordedViews.has(index) && recordedViews.size >= 10) return refused;
-      if (!prefetch) recordedViews.add(index);
-      return {
-        ok: true,
-        json: async () => ({ question: LEAVE_QUESTIONS[index] }),
-      } as Response;
-    });
+  it("a run-fetched stem never shows once the view budget is spent", async () => {
     await renderLeaveRoom();
     await click(buttonWith("Start practice"));
-    // Question 1 is on screen and question 2 is prefetched.
-    // Spend the budget on other questions — jumping straight to
-    // each one, never opening question 2 — until 10 distinct
-    // questions are viewed.
+    // Question 1 is on screen; the first run has cached
+    // questions 1–10. Spend the budget on other questions —
+    // jumping straight to each one, never opening question 2
+    // — until 10 distinct questions are viewed.
     for (const n of [3, 4, 5, 6, 7, 8, 9, 10, 11]) {
       await click(navButton(n));
     }
     expect(recordedViews.size).toBe(10);
     expect(recordedViews.has(1)).toBe(false);
-    // Now open question 2: its stem arrived by prefetch, but
-    // the budget is spent — the subscribe prompt must show
-    // instead of the prefetched stem.
+    // Now open question 2: its stem arrived in the first run,
+    // but the budget is spent — the subscribe prompt must show
+    // instead of the fetched stem.
     await click(navButton(2));
     expect(container.textContent).toContain("You have viewed your 10 free questions");
     expect(container.textContent).not.toContain(LEAVE_QUESTIONS[1].question);
@@ -816,10 +1067,14 @@ describe("ExamRoom refresh resume", () => {
           }),
         } as Response;
       }
-      const index = Number(u.searchParams.get("index"));
       const questions = u.searchParams.get("sessionKey")?.startsWith("mock:")
         ? MOCK_QUESTIONS
         : QUESTIONS;
+      const run = u.searchParams.get("indices");
+      if (run !== null) {
+        return runResponse(questions, run.split(",").map(Number));
+      }
+      const index = Number(u.searchParams.get("index"));
       return {
         ok: true,
         json: async () => ({ question: questions[index] }),

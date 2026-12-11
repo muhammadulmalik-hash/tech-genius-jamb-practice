@@ -104,22 +104,17 @@ type Stage = "ready" | "taking" | "paywall";
  * Fetch one question's stem from the pinned exam — the same
  * client-safe payload the display fetch has always used: stem,
  * options and image, never the answer or the explanation.
- *
- * `prefetch` asks the endpoint not to record the view (see
- * prefetch=1 on GET /api/exam-questions): a prefetched stem is
- * held until the student opens it, and the view is recorded by
- * the display fetch then. Returns null when the free view
- * budget refuses the question (402 with needsSubscription) —
- * the caller shows the subscribe prompt instead of a load
- * error, for a display fetch, and ignores it for a prefetch
- * (the display fetch refuses again when the student gets
- * there). `signal` lets a stale prefetch be aborted when the
- * student moves on before it lands.
+ * This is the view-recording fetch: opening a question whose
+ * stem arrived by run fetch (below) fires this in the
+ * background to record the view. Returns null when the free
+ * view budget refuses the question (402 with
+ * needsSubscription) — the caller shows the subscribe prompt
+ * instead of a load error.
  */
 /**
  * A question fetch the server answered with an error status.
- * The status is carried on the error so the display fetch can
- * tell a refusal (a 4xx — never worth retrying) from a server
+ * The status is carried on the error so the retry can tell a
+ * refusal (a 4xx — never worth retrying) from a server
  * failure (a 5xx — worth another try on a slow connection).
  */
 class QuestionFetchError extends Error {
@@ -135,13 +130,11 @@ class QuestionFetchError extends Error {
 async function fetchQuestionStem(
   sessionKey: string,
   index: number,
-  prefetch: boolean,
-  signal?: AbortSignal,
 ): Promise<ClientQuestion | null> {
   const url =
     `/api/exam-questions?sessionKey=${encodeURIComponent(sessionKey)}` +
-    `&index=${index}${prefetch ? "&prefetch=1" : ""}`;
-  const res = await fetch(url, signal ? { signal } : undefined);
+    `&index=${index}`;
+  const res = await fetch(url);
   if (res.status === 402) {
     const data = (await res.json().catch(() => ({}))) as {
       needsSubscription?: unknown;
@@ -158,48 +151,159 @@ async function fetchQuestionStem(
 }
 
 /**
- * How long the display fetch waits before each automatic
- * retry: three retries after the first attempt, a second,
- * then two, then four apart. On a very slow connection a
- * single dropped request used to land the student on the
- * "Could not load this question" card at once; riding out a
- * few seconds of bad network first covers most of those,
- * and the card — with its manual retry — is still there
- * when every attempt has failed.
+ * How many stems one run fetch asks for. A run covers the
+ * question being opened and the next ones in its subject
+ * section, so moving through them never waits on the network:
+ * a 180-question mock is about 18 run fetches instead of 180
+ * single ones, and a flaky connection only has to work at the
+ * run boundaries. Ten matches the free view budget, so a free
+ * user's first run is their whole free allowance in one
+ * request — and the server withholds anything past the
+ * budget, so a run never carries an 11th stem.
+ */
+const QUESTION_RUN_SIZE = 10;
+
+/**
+ * How few cached questions ahead of the student triggers the
+ * background fetch of the next run: once fewer than this many
+ * consecutive questions ahead are already on the phone, the
+ * next run is fetched while the student reads, so crossing
+ * the run boundary is instant too. Half a run gives the fetch
+ * several questions of reading time to land on a slow
+ * connection, and the gap between trigger and boundary is
+ * what stops the background fetch firing again on every step.
+ */
+const QUESTION_RUN_AHEAD_MIN = 5;
+
+/** A run of stems fetched in one request: the stems the budget allowed, by assembled index, and the indices it refused. */
+interface QuestionRun {
+  stems: Map<number, ClientQuestion>;
+  refused: Set<number>;
+}
+
+/**
+ * Fetch a run of stems in one request — the question being
+ * opened and the next ones in its section (see
+ * QUESTION_RUN_SIZE), so moving through the run never waits
+ * on the network. A run fetch records NO views, exactly like
+ * the prefetch it generalises: the budget counts questions
+ * actually opened, so the server only checks which of the
+ * run's stems the student may be sent, in request order, and
+ * withholds the rest as refused entries with no stem at all.
+ * Each stem's view is recorded by the display fetch when the
+ * student opens that question. `signal` lets a stale
+ * background run be aborted when the student moves past it.
+ *
+ * Every requested index must be answered for — a stem or a
+ * refusal — or the response is treated as broken: the room
+ * must never have to guess whether a missing stem was
+ * withheld by the budget or lost on the wire.
+ */
+async function fetchQuestionRun(
+  sessionKey: string,
+  indices: number[],
+  signal?: AbortSignal,
+): Promise<QuestionRun> {
+  const url =
+    `/api/exam-questions?sessionKey=${encodeURIComponent(sessionKey)}` +
+    `&indices=${indices.join(",")}`;
+  const res = await fetch(url, signal ? { signal } : undefined);
+  if (!res.ok) throw new QuestionFetchError(res.status);
+  const data = (await res.json()) as {
+    questions?: { index?: unknown; question?: ClientQuestion; refused?: unknown }[];
+  };
+  if (!Array.isArray(data.questions)) throw new Error("Bad question run");
+  const stems = new Map<number, ClientQuestion>();
+  const refused = new Set<number>();
+  for (const entry of data.questions) {
+    if (!entry || typeof entry.index !== "number") {
+      throw new Error("Bad question run");
+    }
+    if (entry.refused === true) {
+      refused.add(entry.index);
+    } else if (entry.question && typeof entry.question === "object") {
+      stems.set(entry.index, entry.question);
+    } else {
+      throw new Error("Bad question run");
+    }
+  }
+  for (const index of indices) {
+    if (!stems.has(index) && !refused.has(index)) {
+      throw new Error("Bad question run");
+    }
+  }
+  return { stems, refused };
+}
+
+/**
+ * The assembled indices of one run: the display positions
+ * from `fromPosition` up to a run's length, never past the
+ * section's end — runs stay inside the subject section, like
+ * the prefetch before them — mapped through the display
+ * order, leaving out stems already on the phone and indices
+ * the budget already refused. Request order is display
+ * order, so the question being opened claims the remaining
+ * budget first.
+ */
+function runIndicesFrom(
+  order: number[],
+  fromPosition: number,
+  sectionEnd: number,
+  loaded: Map<number, ClientQuestion>,
+  refused: Set<number>,
+): number[] {
+  const indices: number[] = [];
+  const end = Math.min(fromPosition + QUESTION_RUN_SIZE, sectionEnd);
+  for (let pos = fromPosition; pos < end; pos += 1) {
+    const index = order[pos];
+    if (index === undefined || loaded.has(index) || refused.has(index)) continue;
+    indices.push(index);
+  }
+  return indices;
+}
+
+/**
+ * How long a stem fetch waits before each automatic retry:
+ * three retries after the first attempt, a second, then two,
+ * then four apart. On a very slow connection a single
+ * dropped request used to land the student on the "Could not
+ * load this question" card at once; riding out a few seconds
+ * of bad network first covers most of those, and the card —
+ * with its manual retry — is still there when every attempt
+ * has failed.
  */
 const QUESTION_FETCH_RETRY_DELAYS_MS = [1000, 2000, 4000];
 
 /**
- * Fetch a question for display, retrying transient failures
- * automatically. Only the display fetch retries: a prefetch
- * stays silent on failure, and the background view-recording
- * fetch for a prefetched stem keeps its re-record-on-return
- * behaviour.
+ * Fetch stems, retrying transient failures automatically.
+ * Every stem fetch retries this way — the run fetch that
+ * opens a question and the background run fetch alike — so a
+ * slow connection is ridden out before any error card shows.
+ * The background view-recording fetch for a stem already on
+ * screen is the one exception: it keeps its
+ * re-record-on-return behaviour.
  *
- * A 402 is never retried — fetchQuestionStem returns null for
- * it (the view budget is spent), and null is returned to the
- * caller at once so the subscribe prompt shows immediately.
- * Any other 4xx is a refusal, not a connection problem, and
- * is not retried either. Network failures, 5xx responses and
- * unreadable payloads are retried after the delays above.
+ * A refusal is never retried: any 4xx — the 402 view budget
+ * above all — is the server saying no, not a connection
+ * problem, and the subscribe prompt (or the error card) shows
+ * at once. Network failures, 5xx responses and unreadable
+ * payloads are retried after the delays above.
  *
- * `isCancelled` is the display effect's own flag: once the
- * student has moved to another question, no further attempt
- * is made for this one — a retry already waiting out its
- * delay is abandoned when the delay ends, and the caller
- * ignores the failure it then sees, exactly as it ignores a
- * stale fetch today. A successful attempt returns the stem
- * and the caller records the view once, as before: retries
- * change nothing about the view accounting.
+ * `isCancelled` is the caller's own flag: once the student
+ * has moved on, no further attempt is made — a retry already
+ * waiting out its delay is abandoned when the delay ends, and
+ * the caller ignores the failure it then sees. Retries change
+ * nothing about the view accounting: a run records no views
+ * however many attempts it took, and a view is still recorded
+ * exactly once, when the question is opened.
  */
-async function fetchQuestionStemForDisplay(
-  sessionKey: string,
-  index: number,
+async function withQuestionFetchRetry<T>(
+  attemptFetch: () => Promise<T>,
   isCancelled: () => boolean,
-): Promise<ClientQuestion | null> {
+): Promise<T> {
   for (let attempt = 0; ; attempt += 1) {
     try {
-      return await fetchQuestionStem(sessionKey, index, false);
+      return await attemptFetch();
     } catch (error) {
       const delay = QUESTION_FETCH_RETRY_DELAYS_MS[attempt];
       const refusal =
@@ -280,20 +384,25 @@ function isReload(): boolean {
  * - The exam the room works with is the exam SHELL: the mode,
  *   title, timing, and — per subject — the question ids, in exam
  *   order (see src/lib/examDelivery). No stems reach the browser
- *   at page load: each stem is fetched one at a time from
- *   GET /api/exam-questions, by its index into the pinned exam
- *   on the server, only when the student opens that question.
- *   The browser holds the stems the student has actually opened
- *   — never the whole mock or the whole practice subject at
- *   once. While the student reads one question, the next
- *   question's stem is prefetched in the background (see the
- *   prefetch effect below), so moving on never waits on the
- *   network — one question only, and a prefetched stem never
- *   counts as a view: the view is recorded by the display fetch
- *   when the student opens it. Nothing in this room ever reads
- *   a correct answer — there is none to read: the stems arrive
- *   without answers (see toClientExam), and the score is
- *   computed server-side.
+ *   at page load: stems are fetched from
+ *   GET /api/exam-questions, by their indices into the pinned
+ *   exam on the server, in RUNS — the question being opened and
+ *   the next ones in its subject section in a single request
+ *   (see QUESTION_RUN_SIZE) — and kept, so moving through a run
+ *   never waits on the network. Before the student reaches the
+ *   end of the cached run, the next run is fetched in the
+ *   background (see the background fetch effect below), and
+ *   every stem fetch retries a dropped request automatically
+ *   before any error card shows: on a slow connection the test
+ *   depends on the network only at run boundaries, and even
+ *   there it rides out a few seconds of bad network first. A
+ *   run records no views — the view is recorded by the display
+ *   fetch when the student opens a question — and the server
+ *   withholds any stem past the free view budget, so a run
+ *   never carries an 11th stem to a free user. Nothing in this
+ *   room ever reads a correct answer — there is none to read:
+ *   the stems arrive without answers (see toClientExam), and
+ *   the score is computed server-side.
  * - A saved session from before this delivery change still
  *   holds the full client-safe exam, and still resumes exactly
  *   as before — its questions are already in the save, so no
@@ -391,11 +500,13 @@ export default function ExamRoom({
     ? restoredExam.questions.map((q) => q.id)
     : shell.questionIds;
   const examSubjects = sectionDefs.map((s) => s.subject);
-  // The stems fetched so far, by assembled question index: only
-  // the questions the student has actually opened. A question
-  // is fetched once and kept for the rest of the attempt, so
-  // going back to it never refetches — but nothing the student
-  // has not opened is ever in here.
+  // The stems fetched so far, by assembled question index: the
+  // runs the student has entered — the questions opened and
+  // the next ones in each run. A stem is fetched once and kept
+  // for the rest of the attempt, so going back to it never
+  // refetches — but a run never reaches past its subject
+  // section or past the free view budget, so the whole mock
+  // or the whole practice subject is never in here at once.
   const [loaded, setLoaded] = useState<Map<number, ClientQuestion>>(new Map());
   // The fetch for the question on screen failed (the test is
   // gone from the server, or the network dropped). The student
@@ -413,22 +524,57 @@ export default function ExamRoom({
   // for the same question.
   const [fetchAttempt, setFetchAttempt] = useState(0);
   // Which assembled indices the server has recorded a view
-  // for. A stem fetched by the display fetch counts at once; a
-  // stem that arrived by prefetch counts only once the
-  // recording fetch for it has landed. A ref, not state: it
-  // never changes what renders, only which fetches the effects
+  // for. A stem counts only once the recording fetch for it
+  // has landed: a run fetch records no views, so every stem
+  // it brings is unrecorded until the student opens it and
+  // the recording fetch lands. A ref, not state: it never
+  // changes what renders, only which fetches the effects
   // fire — and it is the client side of the view budget (see
-  // the display fetch below and prefetch=1 on the endpoint).
+  // the display fetch below and indices=... on the endpoint).
   const recordedRef = useRef<Set<number>>(new Set());
   // Recording fetches in flight, by assembled index, so the
   // display fetch never fires two of them for one question:
   // the effect re-runs whenever `loaded` changes, and a
   // recording already running must not be started again.
   const recordingRef = useRef<Set<number>>(new Set());
-  // The one prefetch in flight, if any — its index and its
-  // abort controller, so a prefetch for a question that is no
-  // longer next is stopped instead of landing late.
-  const prefetchRef = useRef<{ index: number; controller: AbortController } | null>(null);
+  // Assembled indices the server withheld from a run because
+  // the free view budget is spent. The budget only shrinks
+  // within a visit — paying reloads the page — so a refused
+  // index stays refused: it is never asked for again, and
+  // opening it shows the subscribe prompt with no fetch at
+  // all. A ref, not state: it only steers which fetches the
+  // effects fire.
+  const refusedRef = useRef<Set<number>>(new Set());
+  // The one background run fetch in flight, if any — the
+  // display position its run starts at and its abort
+  // controller, so a run the student has moved past is
+  // stopped instead of landing late on a slow connection.
+  const backgroundRunRef = useRef<{
+    fromPosition: number;
+    controller: AbortController;
+  } | null>(null);
+  // Land a fetched run: its stems join the cache (a stem
+  // already there is kept — the same question, fetched once)
+  // and its refused indices are remembered, so they are never
+  // asked for again. Merging is always safe, even when the
+  // student has already moved on: the stems were paid for in
+  // bandwidth, and displaying any of them still goes through
+  // the view recording and the paywall render gate.
+  const mergeRun = useCallback((run: QuestionRun) => {
+    for (const index of run.refused) refusedRef.current.add(index);
+    if (run.stems.size === 0) return;
+    setLoaded((prev) => {
+      let changed = false;
+      const next = new Map(prev);
+      for (const [index, question] of run.stems) {
+        if (!next.has(index)) {
+          next.set(index, question);
+          changed = true;
+        }
+      }
+      return changed ? next : prev;
+    });
+  }, []);
   // False until the first client-side check for a saved session has
   // run — the room shows a loading note until then, so a resumed
   // test never flashes the wrong ready screen first.
@@ -1084,30 +1230,29 @@ export default function ExamRoom({
   const currentSubject = currentQuestion
     ? practiceSubjectBySlug(currentQuestion.subject)
     : practiceSubjectBySlug(currentSection.subject);
-  // Fetch the stem of the question on screen, one at a time,
-  // from the pinned exam on the server. On a legacy resume the
-  // questions are already in the restored exam and nothing is
-  // fetched. A failed fetch leaves the answers alone — the
-  // display fetch retries transient failures automatically
-  // before the retry card below shows, and moving to another
-  // question fetches that one instead. A 402 with
-  // needsSubscription is NOT a failure: the free view budget is
-  // spent, so the room shows the subscribe prompt for this
-  // question instead of a load error — the question is not
-  // broken, it is behind the subscription.
+  // Fetch the stems around the question on screen, a run at a
+  // time, from the pinned exam on the server. On a legacy
+  // resume the questions are already in the restored exam and
+  // nothing is fetched. A failed fetch leaves the answers
+  // alone — the run fetch retries transient failures
+  // automatically before the retry card below shows, and
+  // moving to another question fetches that run instead. A
+  // question the free view budget refuses is NOT a failure:
+  // the room shows the subscribe prompt for that question
+  // instead of a load error — the question is not broken, it
+  // is behind the subscription.
   //
-  // A stem that arrived by prefetch is already on screen, so
+  // A stem that arrived by run fetch is already on screen, so
   // the student sees it at once — but its view has not been
-  // recorded yet (a prefetch never counts as a view). Opening
-  // it fires the same fetch again, in the background, to
-  // record the view: the stem stays on screen whatever that
-  // fetch does, and a failed recording is retried when the
-  // student comes back to the question. If the recording is
-  // refused with a 402 — the budget was spent on other
-  // questions after the prefetch landed — the subscribe prompt
-  // shows instead of the prefetched stem (see the render
-  // below): a free user never sees an 11th stem.
-  /* eslint-disable react-hooks/set-state-in-effect -- fetch result lands in state, see above */
+  // recorded yet (a run never counts as a view). Opening it
+  // fires the single-stem fetch in the background to record
+  // the view: the stem stays on screen whatever that fetch
+  // does, and a failed recording is retried when the student
+  // comes back to the question. If the recording is refused
+  // with a 402 — the budget was spent on other questions
+  // after the run landed — the subscribe prompt shows instead
+  // of the fetched stem (see the render below): a free user
+  // never sees an 11th stem.
   useEffect(() => {
     if (restoredExam) return;
     if (stage !== "taking" || activeSection === null || !order) return;
@@ -1117,12 +1262,12 @@ export default function ExamRoom({
     if (loaded.has(index) && recordedRef.current.has(index)) return;
     let cancelled = false;
     if (loaded.has(index)) {
-      // Prefetched stem on screen: show it at once and record
+      // Run-fetched stem on screen: show it at once and record
       // the view in the background.
       if (recordingRef.current.has(index)) return;
       recordingRef.current.add(index);
       setLoadError(null);
-      fetchQuestionStem(sessionKey, index, false)
+      fetchQuestionStem(sessionKey, index)
         .then((question) => {
           recordingRef.current.delete(index);
           if (cancelled) return;
@@ -1139,35 +1284,54 @@ export default function ExamRoom({
         })
         .catch(() => {
           recordingRef.current.delete(index);
-          // Silent: the prefetched stem is on screen, and the
-          // recording is retried when the student comes back
-          // to this question.
+          // Silent: the stem is on screen, and the recording
+          // is retried when the student comes back to this
+          // question.
         });
       return () => {
         cancelled = true;
       };
     }
-    // Not loaded: fetch it for display — the question appears
-    // only when its stem arrives. A transient failure (a
-    // dropped request on a slow connection, a 5xx) is retried
-    // automatically a few times while the loading card stays
-    // up; only when every attempt has failed does the retry
-    // card show. A 402 is never retried: the subscribe prompt
-    // shows at once, as before.
+    // The budget already refused this question in an earlier
+    // run: the subscribe prompt, with no fetch at all.
+    if (refusedRef.current.has(index)) {
+      setViewPaywalledFor(index);
+      return;
+    }
+    // Not loaded: fetch the run starting here — this question
+    // and the next ones in its section, in one request — so
+    // moving through the run never waits on the network. A
+    // transient failure (a dropped request on a slow
+    // connection, a 5xx) is retried automatically a few times
+    // while the loading card stays up; only when every attempt
+    // has failed does the retry card show. A refusal is never
+    // retried: if the run withholds this question, the
+    // subscribe prompt shows at once. The run's stems are
+    // merged even if the student has moved on by the time it
+    // lands — they were paid for in bandwidth, and the next
+    // run boundary is that much further away.
     setLoadError(null);
-    fetchQuestionStemForDisplay(sessionKey, index, () => cancelled)
-      .then((question) => {
+    // The question on screen comes first: a background run
+    // still in flight gives the connection up to this fetch.
+    if (backgroundRunRef.current) {
+      backgroundRunRef.current.controller.abort();
+      backgroundRunRef.current = null;
+    }
+    const indices = runIndicesFrom(
+      order,
+      current,
+      currentSection.start + currentSection.length,
+      loaded,
+      refusedRef.current,
+    );
+    withQuestionFetchRetry(
+      () => fetchQuestionRun(sessionKey, indices),
+      () => cancelled,
+    )
+      .then((run) => {
+        mergeRun(run);
         if (cancelled) return;
-        if (question === null) {
-          setViewPaywalledFor(index);
-          return;
-        }
-        recordedRef.current.add(index);
-        setLoaded((prev) => {
-          const next = new Map(prev);
-          next.set(index, question);
-          return next;
-        });
+        if (run.refused.has(index)) setViewPaywalledFor(index);
       })
       .catch(() => {
         if (!cancelled) {
@@ -1177,53 +1341,89 @@ export default function ExamRoom({
     return () => {
       cancelled = true;
     };
-  }, [stage, activeSection, current, order, restoredExam, loaded, sessionKey, fetchAttempt]);
-  /* eslint-enable react-hooks/set-state-in-effect */
-  // Prefetch the next question's stem while the student reads
-  // this one, so moving on never waits on the network. One
-  // question only — the next in this section, never past its
-  // end (Previous/Next and the navigator all stay inside the
-  // section) — and never a question already opened: a stem
-  // already in `loaded` is shown from there. The prefetch never
-  // records a view and never shows an error: a failed prefetch
-  // just means the next question is fetched when the student
-  // gets to it, exactly as before, and a 402 means the display
-  // fetch will show the subscribe prompt then. A prefetch for a
-  // question that is no longer next is aborted, so a slow
-  // connection is never spent on a stem the student moved past.
+  }, [stage, activeSection, current, order, restoredExam, loaded, sessionKey, fetchAttempt, currentSection.start, currentSection.length, mergeRun]);
+  // Fetch the next run in the background before the student
+  // reaches the end of the cached one, so crossing the run
+  // boundary never waits on the network either. The fetch
+  // starts once fewer than QUESTION_RUN_AHEAD_MIN consecutive
+  // questions ahead are already on the phone, and covers the
+  // next run from the first gap — inside this section, never
+  // past its end (Previous/Next and the navigator all stay
+  // inside the section). Like every run fetch it records no
+  // views and retries a dropped request automatically, and
+  // it never shows an error: a background run that still
+  // fails just means the display fetch at the boundary does
+  // the work, with the retry card behind it. A run the
+  // student has moved past — jumped away from, or into
+  // another subject — is aborted, so a slow connection is
+  // never spent on stems no longer ahead. And once the
+  // budget has refused the questions ahead, there is nothing
+  // more to fetch for them: the subscribe prompt is what
+  // waits there, not a stem.
   useEffect(() => {
     if (restoredExam) return;
     if (stage !== "taking" || activeSection === null || !order) return;
     if (!currentQuestion) return;
-    const nextIndex = order[current + 1];
-    // The target changed: stop a prefetch for a question that
-    // is no longer next.
-    if (prefetchRef.current && prefetchRef.current.index !== nextIndex) {
-      prefetchRef.current.controller.abort();
-      prefetchRef.current = null;
+    if (viewPaywalledFor === displayIndex) return;
+    const sectionEnd = currentSection.start + currentSection.length;
+    // How far the cache reaches ahead without a gap, and
+    // where the first gap is.
+    let ahead = 0;
+    let firstGap = -1;
+    for (let pos = current + 1; pos < sectionEnd; pos += 1) {
+      const idx = order[pos];
+      if (idx !== undefined && loaded.has(idx)) {
+        ahead += 1;
+        continue;
+      }
+      firstGap = pos;
+      break;
     }
-    if (withinSection >= currentSection.length - 1) return;
-    if (nextIndex === undefined || loaded.has(nextIndex)) return;
-    // Already prefetching this exact question: leave it alone.
-    if (prefetchRef.current?.index === nextIndex) return;
+    const inFlight = backgroundRunRef.current;
+    // The target moved: stop a background run that no longer
+    // overlaps the questions ahead of the student.
+    if (
+      inFlight &&
+      (inFlight.fromPosition <= current || inFlight.fromPosition >= sectionEnd)
+    ) {
+      inFlight.controller.abort();
+      backgroundRunRef.current = null;
+    }
+    if (firstGap === -1) return;
+    if (ahead >= QUESTION_RUN_AHEAD_MIN) return;
+    const gapIndex = order[firstGap];
+    if (gapIndex === undefined || refusedRef.current.has(gapIndex)) return;
+    // One background run at a time: the one in flight is
+    // already fetching the questions ahead.
+    if (backgroundRunRef.current) return;
+    const indices = runIndicesFrom(
+      order,
+      firstGap,
+      sectionEnd,
+      loaded,
+      refusedRef.current,
+    );
+    if (indices.length === 0) return;
     const controller = new AbortController();
-    prefetchRef.current = { index: nextIndex, controller };
-    fetchQuestionStem(sessionKey, nextIndex, true, controller.signal)
-      .then((question) => {
-        if (prefetchRef.current?.index === nextIndex) prefetchRef.current = null;
-        if (question === null) return;
-        setLoaded((prev) => {
-          if (prev.has(nextIndex)) return prev;
-          const next = new Map(prev);
-          next.set(nextIndex, question);
-          return next;
-        });
+    backgroundRunRef.current = { fromPosition: firstGap, controller };
+    withQuestionFetchRetry(
+      () => fetchQuestionRun(sessionKey, indices, controller.signal),
+      () => controller.signal.aborted,
+    )
+      .then((run) => {
+        if (backgroundRunRef.current?.controller === controller) {
+          backgroundRunRef.current = null;
+        }
+        mergeRun(run);
       })
       .catch(() => {
-        if (prefetchRef.current?.index === nextIndex) prefetchRef.current = null;
-        // Silent: the next question is fetched on display.
+        if (backgroundRunRef.current?.controller === controller) {
+          backgroundRunRef.current = null;
+        }
+        // Silent: the display fetch at the boundary retries
+        // with the error card behind it.
       });
-  }, [stage, activeSection, current, order, restoredExam, currentQuestion, loaded, sessionKey, withinSection, currentSection.length]);
+  }, [stage, activeSection, current, order, restoredExam, currentQuestion, loaded, sessionKey, currentSection.start, currentSection.length, viewPaywalledFor, displayIndex, mergeRun]);
   // Where the student comes back to after paying: this exact test,
   // with its subjects, shuffle and timing in the address. The saved
   // session in sessionStorage is what restores the same questions
@@ -1451,8 +1651,8 @@ export default function ExamRoom({
             </div>
           ) : // A question behind the view budget shows the
             // subscribe prompt even when its stem arrived by
-            // prefetch: the prompt is what a free user must see
-            // for an 11th question, never the prefetched stem.
+            // run fetch: the prompt is what a free user must see
+            // for an 11th question, never the fetched stem.
             currentQuestion && viewPaywalledFor !== displayIndex ? (
             <div className="mt-4 flex flex-col gap-4 lg:flex-row lg:items-start">
             <aside
