@@ -21,6 +21,11 @@ vi.mock("next/navigation", () => ({
   useRouter: () => ({ push }),
 }));
 
+const captureMessage = vi.fn();
+vi.mock("@sentry/nextjs", () => ({
+  captureMessage: (...args: unknown[]) => captureMessage(...args),
+}));
+
 /** Three physics questions, client-safe, as the fetch endpoint serves them. */
 const QUESTIONS: ClientQuestion[] = ["phy-1", "phy-2", "phy-3"].map((id, i) => ({
   id,
@@ -108,6 +113,7 @@ describe("ExamRoom question delivery", () => {
     sessionStorage.clear();
     setExamActive(null);
     push.mockClear();
+    captureMessage.mockClear();
     fetchedCalls = [];
     fetchMock = vi.fn(async (url: string) => {
       const u = new URL(url, "http://localhost");
@@ -620,7 +626,16 @@ describe("ExamRoom question delivery", () => {
     }
   });
 
-  it("never retries another 4xx refusal", async () => {
+  it("reloads once on a 404 instead of showing the error card", async () => {
+    // A 404 means the pin the room holds is not one the
+    // server can serve (expired, stale, or pre-deployment):
+    // one guarded reload re-pins on page load and refresh
+    // resumes the sitting. No retry, no error card.
+    const reload = vi.fn();
+    Object.defineProperty(window, "location", {
+      value: { ...window.location, reload },
+      configurable: true,
+    });
     vi.useFakeTimers();
     try {
       mockQuestionFetch((call) => {
@@ -635,9 +650,49 @@ describe("ExamRoom question delivery", () => {
       });
       await renderRoom();
       await click(buttonWith("Start practice"));
-      // A refusal is not a connection problem: the error card
-      // shows straight away, with no automatic retry behind it.
+      expect(reload).toHaveBeenCalledTimes(1);
+      expect(container.textContent).not.toContain("Could not load this question");
+      await act(async () => {
+        await vi.advanceTimersByTimeAsync(10000);
+      });
+      expect(runFetches()).toHaveLength(1);
+      expect(reload).toHaveBeenCalledTimes(1);
+    } finally {
+      vi.useRealTimers();
+    }
+  });
+
+  it("shows the error card and reports the status when a 404 repeats after the reload", async () => {
+    const reload = vi.fn();
+    Object.defineProperty(window, "location", {
+      value: { ...window.location, reload },
+      configurable: true,
+    });
+    // The guarded reload already happened for this test.
+    sessionStorage.setItem(
+      "tg-question-404-reload:practice:physics:count=3:timed=0:shuffle=0:batch=1",
+      "1",
+    );
+    vi.useFakeTimers();
+    try {
+      mockQuestionFetch((call) => {
+        if (call.kind === "run") {
+          return {
+            ok: false,
+            status: 404,
+            json: async () => ({}),
+          } as Response;
+        }
+        return okQuestion(call.index);
+      });
+      await renderRoom();
+      await click(buttonWith("Start practice"));
+      // No second reload — the card shows, and Sentry gets
+      // the status so the failure is diagnosable.
+      expect(reload).not.toHaveBeenCalled();
       expect(container.textContent).toContain("Could not load this question");
+      expect(captureMessage).toHaveBeenCalledTimes(1);
+      expect(captureMessage.mock.calls[0][1].extra.status).toBe(404);
       await act(async () => {
         await vi.advanceTimersByTimeAsync(10000);
       });

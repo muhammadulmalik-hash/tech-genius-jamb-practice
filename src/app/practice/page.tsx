@@ -166,7 +166,14 @@ export default async function PracticePage({
   // the session runs (see GET /api/exam-questions). The answer
   // key never leaves the server, exactly as before.
   const shell = pinToShell(
-    await getOrCreateExamPin(userId, sessionKey, exam, batch, undefined, subscribed),
+    await getOrCreateExamPin(userId, sessionKey, exam, batch, undefined, subscribed, {
+      // The current bank ids, so a stored pin pointing at
+      // questions the bank no longer holds is replaced instead
+      // of 404ing every stem fetch (see getOrCreateExamPin).
+      validQuestionIds: {
+        [subject.slug as SubjectSlug]: new Set(bank.map((q) => q.id)),
+      },
+    }),
   );
 
   return (

@@ -423,6 +423,7 @@ function reportReplacedPin(
   sessionKey: string,
   row: { expiresAt: unknown },
   now: Date,
+  staleQuestionIds = 0,
 ): void {
   Sentry.captureMessage(
     "ExamSession pin row was expired or invalid and has been replaced",
@@ -432,9 +433,34 @@ function reportReplacedPin(
         sessionKey,
         expired:
           row.expiresAt instanceof Date && row.expiresAt.getTime() <= now.getTime(),
+        staleQuestionIds,
       },
     },
   );
+}
+
+/**
+ * The pinned ids that no longer exist in the current bank, by
+ * subject. A pin can be perfectly well-formed and unexpired
+ * yet point at questions the bank no longer holds — the bank
+ * was rebuilt or corrected after the pin was written — and
+ * every stem fetch for such a pin 404s at the found-check,
+ * instantly, for that account and test only. Pure: the caller
+ * passes the current bank ids per subject (the banks it
+ * already loaded to assemble the exam).
+ */
+export function pinStaleQuestionIds(
+  pin: ExamPin,
+  validQuestionIds: Partial<Record<SubjectSlug, ReadonlySet<string>>>,
+): string[] {
+  const stale: string[] = [];
+  for (const section of pin.sections) {
+    const valid = validQuestionIds[section.subject];
+    for (const id of section.questionIds) {
+      if (!valid || !valid.has(id)) stale.push(id);
+    }
+  }
+  return stale;
 }
 
 /**
@@ -449,7 +475,8 @@ function reportReplacedPin(
  * key rejects the second write, and the stored pin is read
  * back instead) — never two different exams for one test. A
  * stored row that has expired or no longer holds a usable
- * shell is REPLACED in place (and reported to Sentry): it
+ * shell — or one whose ids no longer exist in the current
+ * bank — is REPLACED in place (and reported to Sentry): it
  * still holds the unique key, so a fresh pin cannot be
  * created beside it, and an unstored pin would serve a shell
  * whose every stem fetch 404s.
@@ -468,6 +495,9 @@ export async function getOrCreateExamPin(
   batch: number,
   now = new Date(),
   subscribed = false,
+  options: {
+    validQuestionIds?: Partial<Record<SubjectSlug, ReadonlySet<string>>>;
+  } = {},
 ): Promise<ExamPin> {
   const pin = pinFromExam(userId, sessionKey, exam, batch, now);
   if (!prisma) return pin;
@@ -495,8 +525,11 @@ export async function getOrCreateExamPin(
   // the endpoint reads, and the account heals itself on this
   // visit. The viewed indices reset with the pin — it is a new
   // test, so the view budget starts again.
-  const replaceRow = async (row: { expiresAt: unknown }): Promise<ExamPin> => {
-    reportReplacedPin(sessionKey, row, now);
+  const replaceRow = async (
+    row: { expiresAt: unknown },
+    staleQuestionIds = 0,
+  ): Promise<ExamPin> => {
+    reportReplacedPin(sessionKey, row, now, staleQuestionIds);
     const updated = await withDbRetry(() =>
       db.examSession.update({
         where: { userId_sessionKey: { userId, sessionKey } },
@@ -505,11 +538,31 @@ export async function getOrCreateExamPin(
     );
     return pinFromRow(updated, now) ?? pin;
   };
+  // A stored pin is only reused when every id it holds still
+  // exists in the current bank (when the caller passes the
+  // bank ids): a well-formed, unexpired pin pointing at
+  // questions the bank no longer holds 404s every stem fetch,
+  // so it is replaced exactly like an expired or invalid row.
+  const reusablePin = (row: { expiresAt: unknown }): ExamPin | null => {
+    const existing = pinFromRow(row as Parameters<typeof pinFromRow>[0], now);
+    if (!existing) return null;
+    if (!options.validQuestionIds) return existing;
+    return pinStaleQuestionIds(existing, options.validQuestionIds).length === 0
+      ? existing
+      : null;
+  };
+  const staleCount = (row: { expiresAt: unknown }): number => {
+    if (!options.validQuestionIds) return 0;
+    const existing = pinFromRow(row as Parameters<typeof pinFromRow>[0], now);
+    return existing
+      ? pinStaleQuestionIds(existing, options.validQuestionIds).length
+      : 0;
+  };
   const row = await readExamSessionRow(userId, sessionKey);
   if (row) {
-    const existing = pinFromRow(row, now);
+    const existing = reusablePin(row);
     if (existing) return existing;
-    return replaceRow(row);
+    return replaceRow(row, staleCount(row));
   }
   try {
     await db.examSession.create({ data });
@@ -522,8 +575,8 @@ export async function getOrCreateExamPin(
     if ((err as { code?: string })?.code === "P2002") {
       const raced = await readExamSessionRow(userId, sessionKey);
       if (!raced) return pin;
-      const existing = pinFromRow(raced, now);
-      return existing ?? replaceRow(raced);
+      const existing = reusablePin(raced);
+      return existing ?? replaceRow(raced, staleCount(raced));
     }
     throw err;
   }
