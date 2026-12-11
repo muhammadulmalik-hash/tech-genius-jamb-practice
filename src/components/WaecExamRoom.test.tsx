@@ -142,7 +142,7 @@ describe("WaecExamRoom — delivery", () => {
     expect(questionFetches()[0]).not.toContain("prefetch=1");
   });
 
-  it("prefetches the next question without recording a view, and the display fetch reuses it", async () => {
+  it("prefetches the next question without recording a view, and opening it records the view", async () => {
     const el = renderRoom();
     await flush();
     // On load: a display fetch for question 1 and a prefetch
@@ -155,10 +155,17 @@ describe("WaecExamRoom — delivery", () => {
     await flush();
     expect(el.textContent).toContain("Question 2 of 3");
     expect(el.textContent).toContain("WAEC question 2?");
-    // Question 2 was shown from the prefetch: no display fetch
-    // for index 1 ever happened — only the prefetch.
+    // Question 2's stem was already on screen from the
+    // prefetch, but opening it still makes a display fetch for
+    // index 1: that fetch is what records the view on the
+    // server. Without it the budget would never advance past
+    // the first question and the 11th-question paywall would
+    // never fire.
     const displayFetches = questionFetches().filter((u) => !u.includes("prefetch=1"));
-    expect(displayFetches).toEqual([expect.stringContaining("index=0")]);
+    expect(displayFetches).toEqual([
+      expect.stringContaining("index=0"),
+      expect.stringContaining("index=1"),
+    ]);
   });
 
   it("selects an answer and moves to the next question", async () => {
@@ -244,6 +251,130 @@ describe("WaecExamRoom — delivery", () => {
     });
     await flush();
     expect(el.textContent).toContain("Question 10 of 12");
+  });
+
+  it("records a view on every question opened in sequence, and the 11th distinct question shows the subscribe prompt", async () => {
+    // A server-shaped mock: a display fetch records the view
+    // and refuses the 11th distinct question with a 402; a
+    // prefetch never records anything. The prefetch here always
+    // serves the stem — the worst case, a prefetch that landed
+    // before the 10th view was recorded — so the room must
+    // still refuse the 11th question on its display fetch and
+    // drop the cached stem instead of showing it.
+    const viewed = new Set<number>();
+    fetchMock.mockImplementation(async (url: string) => {
+      const parsed = new URL(url, "http://localhost");
+      const index = Number(parsed.searchParams.get("index"));
+      if (parsed.searchParams.get("prefetch") === "1") {
+        return {
+          ok: true,
+          status: 200,
+          json: async () => ({ question: makeQuestions(12)[index] }),
+        };
+      }
+      if (!viewed.has(index) && viewed.size >= 10) {
+        return {
+          ok: false,
+          status: 402,
+          json: async () => ({
+            error: "You have viewed your 10 free questions for this test.",
+            needsSubscription: true,
+            freeViewLimit: 10,
+          }),
+        };
+      }
+      viewed.add(index);
+      return {
+        ok: true,
+        status: 200,
+        json: async () => ({ question: makeQuestions(12)[index] }),
+      };
+    });
+    const el = renderRoom({ questionIds: makeQuestions(12).map((q) => q.id) });
+    await flush();
+    expect(el.textContent).toContain("Question 1 of 12");
+    // Walk question by question to the 11th, as a student does.
+    for (let n = 2; n <= 11; n++) {
+      act(() => {
+        buttonByText("Next →").click();
+      });
+      await flush();
+    }
+    // The 11th question is behind the paywall, even though its
+    // stem was prefetched while on question 10: the display
+    // fetch refused it and the cached stem was dropped.
+    expect(el.textContent).toContain("You have viewed your 10 free questions");
+    expect(el.textContent).toContain("Subscribe for full usage");
+    expect(el.textContent).not.toContain("WAEC question 11?");
+    // Every question opened made a display fetch — the view was
+    // recorded for each of the first 10, and the 11th was
+    // refused on its display fetch.
+    const displayFetches = questionFetches().filter((u) => !u.includes("prefetch=1"));
+    for (let i = 0; i <= 10; i++) {
+      expect(displayFetches.some((u) => u.includes(`index=${i}`))).toBe(true);
+    }
+    expect(viewed.size).toBe(10);
+  });
+
+  it("re-opens a question already viewed after the budget is spent, and the paywall does not follow it", async () => {
+    const viewed = new Set<number>();
+    fetchMock.mockImplementation(async (url: string) => {
+      const parsed = new URL(url, "http://localhost");
+      const index = Number(parsed.searchParams.get("index"));
+      if (parsed.searchParams.get("prefetch") === "1") {
+        return {
+          ok: true,
+          status: 200,
+          json: async () => ({ question: makeQuestions(12)[index] }),
+        };
+      }
+      if (!viewed.has(index) && viewed.size >= 10) {
+        return {
+          ok: false,
+          status: 402,
+          json: async () => ({
+            error: "You have viewed your 10 free questions for this test.",
+            needsSubscription: true,
+            freeViewLimit: 10,
+          }),
+        };
+      }
+      viewed.add(index);
+      return {
+        ok: true,
+        status: 200,
+        json: async () => ({ question: makeQuestions(12)[index] }),
+      };
+    });
+    const el = renderRoom({ questionIds: makeQuestions(12).map((q) => q.id) });
+    await flush();
+    for (let n = 2; n <= 11; n++) {
+      act(() => {
+        buttonByText("Next →").click();
+      });
+      await flush();
+    }
+    expect(el.textContent).toContain("You have viewed your 10 free questions");
+    // Going back to a question already opened loads it as normal.
+    act(() => {
+      buttonByText("Go back to your questions").click();
+    });
+    await flush();
+    expect(el.textContent).toContain("Question 10 of 12");
+    expect(el.textContent).toContain("WAEC question 10?");
+    expect(el.textContent).not.toContain("You have viewed your 10 free questions");
+    // Jumping further back to the first question works too: it
+    // was already viewed, so opening it again costs nothing
+    // and never shows the paywall.
+    act(() => {
+      el.querySelector('button[aria-label="Question 1"]')!.dispatchEvent(
+        new MouseEvent("click", { bubbles: true }),
+      );
+    });
+    await flush();
+    expect(el.textContent).toContain("Question 1 of 12");
+    expect(el.textContent).toContain("WAEC question 1?");
+    expect(el.textContent).not.toContain("You have viewed your 10 free questions");
   });
 });
 

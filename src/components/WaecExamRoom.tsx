@@ -153,6 +153,21 @@ export default function WaecExamRoom({
   // to a question already opened loads it as normal, so the
   // number stays tied to the refused question, not to the room.
   const [viewPaywalledFor, setViewPaywalledFor] = useState<number | null>(null);
+  // Indices whose view the server has already recorded for this
+  // test — a display fetch records the view, so an index lands
+  // here only once its display fetch has served its stem. The
+  // display fetch below fires for a question even when its stem
+  // is already on screen from the prefetch: the prefetch never
+  // records a view, so without this the room would show every
+  // later question from the prefetched cache and never record a
+  // view past the first one — the 11th-question paywall would
+  // never fire (see the recording branch below). Same pattern
+  // as the JAMB room's recordedRef (PR #62).
+  const recordedRef = useRef<Set<number>>(new Set());
+  // Indices with a view-recording fetch in flight right now, so
+  // the display effect never fires two recordings for one
+  // question at once.
+  const recordingRef = useRef<Set<number>>(new Set());
   // Bumped by the retry button so the fetch effect runs again
   // for the same question.
   const [fetchAttempt, setFetchAttempt] = useState(0);
@@ -180,19 +195,90 @@ export default function WaecExamRoom({
   // budget is spent for this question — show the subscribe
   // prompt instead of a load error. Any other failure can be
   // retried; nothing else about the attempt is lost.
+  //
+  // A stem that arrived by prefetch is already on screen, so
+  // the student sees it at once — but its view has not been
+  // recorded yet (a prefetch never counts as a view). Opening
+  // it fires the same fetch again, in the background, to
+  // record the view: the stem stays on screen whatever that
+  // fetch does, and a failed recording is retried when the
+  // student comes back to the question. If the recording is
+  // refused with a 402 — the budget was spent on other
+  // questions after the prefetch landed — the cached stem is
+  // dropped and the subscribe prompt shows instead of it: a
+  // free user never sees an 11th stem. Without this branch the
+  // room showed every question after the first from the
+  // prefetched cache and the view budget never advanced, so
+  // the paywall never fired.
   useEffect(() => {
     if (stage !== "answering") return;
-    if (loaded.has(current)) return;
     if (viewPaywalledFor === current) return;
+    // Already on screen with its view recorded: nothing to fetch.
+    if (loaded.has(current) && recordedRef.current.has(current)) return;
     let cancelled = false;
+    if (loaded.has(current)) {
+      // Prefetched stem on screen: show it at once and record
+      // the view in the background.
+      if (recordingRef.current.has(current)) return;
+      recordingRef.current.add(current);
+      setLoadError(null);
+      fetchQuestionStem(sessionKey, current, false)
+        .then((q) => {
+          recordingRef.current.delete(current);
+          if (q === null) {
+            // 402: the budget verdict must not be lost even if
+            // a prefetch landed while this fetch was in flight
+            // — its setLoaded runs this effect's cleanup, which
+            // would otherwise discard the refusal and leave the
+            // prefetched stem on screen. The paywall is tied to
+            // the question's index, not to the question on
+            // screen right now, so setting it here is safe even
+            // when the student has already moved on.
+            setLoaded((prev) => {
+              if (!prev.has(current)) return prev;
+              const next = new Map(prev);
+              next.delete(current);
+              return next;
+            });
+            setViewPaywalledFor(current);
+            return;
+          }
+          if (cancelled) return;
+          recordedRef.current.add(current);
+          setLoaded((prev) => {
+            if (prev.has(current)) return prev;
+            const next = new Map(prev);
+            next.set(current, q);
+            return next;
+          });
+        })
+        .catch(() => {
+          recordingRef.current.delete(current);
+          // Silent: the prefetched stem is on screen, and the
+          // recording is retried when the student comes back
+          // to this question.
+        });
+      return () => {
+        cancelled = true;
+      };
+    }
+    // Not loaded: fetch it as before — the question appears
+    // only when its stem arrives, and a failure shows the retry
+    // card.
     setLoadError(null);
     fetchQuestionStem(sessionKey, current, false)
       .then((q) => {
-        if (cancelled) return;
         if (q === null) {
+          // 402: the budget verdict must not be lost even if a
+          // prefetch landed while this fetch was in flight (see
+          // the recording branch above) — the paywall is tied
+          // to the question's index, so setting it here is safe
+          // even when the student has already moved on.
           setViewPaywalledFor(current);
           return;
         }
+        if (cancelled) return;
+        recordedRef.current.add(current);
         setLoaded((prev) => {
           if (prev.has(current)) return prev;
           const next = new Map(prev);
