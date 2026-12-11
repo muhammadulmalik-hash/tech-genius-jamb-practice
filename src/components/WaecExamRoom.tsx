@@ -946,7 +946,7 @@ export default function WaecExamRoom({
           {result.review.map((item) => (
             <div key={item.id} className="card">
               <p className="text-sm font-bold text-tg-blue-deep">
-                Question {item.number}
+                Question {item.displayNumber} · Paper question {item.number}
                 {item.topic ? ` · ${item.topic}` : ""}
               </p>
               <p className="mt-2 text-sm leading-relaxed">{item.stem}</p>
@@ -968,7 +968,7 @@ export default function WaecExamRoom({
                     >
                       <span className="font-bold">{option.letter}.</span> {option.text}
                       {isCorrect ? " — Correct answer" : ""}
-                      {isChosen && !isCorrect ? " — Your answer" : ""}
+                      {isChosen ? " — Your answer" : ""}
                     </li>
                   );
                 })}

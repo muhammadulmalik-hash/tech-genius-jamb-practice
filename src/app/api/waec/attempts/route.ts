@@ -12,7 +12,7 @@ import {
   waecScoringUserKey,
 } from "@/lib/rateLimit";
 import { loadWaecPaper, scoreWaecPaper, type WaecSubmittedAnswer } from "@/lib/waec";
-import { WAEC_FREE_VIEW_LIMIT, getWaecSession, waecSessionKey } from "@/lib/waecSession";
+import { WAEC_FREE_VIEW_LIMIT, closeWaecSession, getWaecSession, waecSessionKey } from "@/lib/waecSession";
 
 /**
  * Score a finished WAEC paper and return the result with the
@@ -130,8 +130,12 @@ export async function POST(request: Request) {
   // never break it and a tampered client cannot choose which
   // 10 get scored. A subscriber is scored on the whole paper.
   const subscribed = await hasActiveSubscription(user.id);
+  // Always score in pinned (shuffled) order — the order the
+  // student actually saw — so the review lines up question by
+  // question with how they answered. A subscriber is scored on
+  // the whole pinned test; a non-subscriber only its first 10.
   const questionIds = subscribed
-    ? undefined
+    ? pin.questionIds
     : pin.questionIds.slice(0, WAEC_FREE_VIEW_LIMIT);
   let scored: ReturnType<typeof scoreWaecPaper>;
   try {
@@ -141,6 +145,16 @@ export async function POST(request: Request) {
       { error: err instanceof Error ? err.message : "Invalid attempt." },
       { status: 400 },
     );
+  }
+  // Submission closes the session: reopening this paper must
+  // start a fresh attempt (Timed/Untimed choice, new shuffle),
+  // never resume the submitted one. A close failure must not
+  // lose the result the student just earned, so it is
+  // best-effort here — the pin still expires on its own.
+  try {
+    await closeWaecSession(user.id, pin.sessionKey);
+  } catch {
+    // Result still returned below.
   }
   return NextResponse.json({
     ok: true,

@@ -443,6 +443,34 @@ describe("scoreWaecPaper", () => {
     );
   });
 
+  it("review follows the shuffled pinned order, showing exactly the pick and the true correct option", async () => {
+    const loaded = (await loadWaecPaper("mathematics", 2024)) as WaecPaper;
+    // A shuffled attempt order, as pinned for one student.
+    const pinned = [...loaded.questions].reverse();
+    const answers = pinned.map((q, i) => ({
+      id: q.id,
+      // Answer the first shown question wrongly on purpose,
+      // the rest correctly — by id, as the room submits.
+      chosen: i === 0 ? (q.correct === "A" ? "B" : "A") : q.correct,
+    }));
+    const scored = scoreWaecPaper(loaded, answers, {
+      questionIds: pinned.map((q) => q.id),
+    });
+    expect(scored.correct).toBe(pinned.length - 1);
+    scored.review.forEach((item, i) => {
+      const q = pinned[i];
+      expect(item.id).toBe(q.id);
+      expect(item.displayNumber).toBe(i + 1);
+      expect(item.number).toBe(q.number);
+      expect(item.chosen).toBe(answers[i].chosen);
+      expect(item.correct).toBe(q.correct);
+      // The option text beside each letter is the paper's own.
+      for (const option of item.options) {
+        expect(option.text).toBe(q.options[option.letter]);
+      }
+    });
+  });
+
   it("scores the adopted Physics paper: 49 usable, review shows answers without solutions", async () => {
     const loaded = (await loadWaecPaper("physics", 2024)) as WaecPaper;
     const allCorrect = loaded.questions.map((q) => ({ id: q.id, chosen: q.correct }));

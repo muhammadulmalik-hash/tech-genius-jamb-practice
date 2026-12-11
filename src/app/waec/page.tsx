@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import Link from "next/link";
+import WaecPicker from "@/components/WaecPicker";
 import { requireUser } from "@/lib/gating";
 import { listWaecPapers } from "@/lib/waec";
 
@@ -75,7 +75,7 @@ export default async function WaecPage() {
         <h1 className="page-title">WAEC / GCE past questions</h1>
       </div>
       <p className="mt-4 max-w-2xl text-sm leading-relaxed text-slate-600">
-        Pick a subject and a year, then take that paper as a practice test — with answers and
+        Pick a subject, then a year, then Timed or Untimed — then take that paper as a practice test — with answers and
         worked solutions when you submit.
       </p>
       {papers.length === 0 ? (
@@ -83,28 +83,15 @@ export default async function WaecPage() {
           No WAEC papers are available yet. New papers appear here as they are added.
         </p>
       ) : (
-        <div className="mt-6 grid gap-3 sm:grid-cols-2">
-          {[...bySubject.entries()]
-            .sort(
-              ([slugA, a], [slugB, b]) =>
-                subjectRank(slugA) - subjectRank(slugB) || a.name.localeCompare(b.name),
-            )
-            .map(([slug, entry]) => (
-            <div key={slug} className="card">
-              <p className="font-bold text-tg-blue-deep">{entry.name}</p>
-              <div className="mt-3 flex flex-wrap gap-2">
-                {entry.papers.map((paper) => (
-                  <Link
-                    key={paper.year}
-                    href={`/waec/${slug}/${paper.year}`}
-                    className="btn btn-primary btn-sm"
-                  >
-                    {paper.year} · {paper.totalQuestions} questions
-                  </Link>
-                ))}
-              </div>
-            </div>
-          ))}
+        <div className="mt-6">
+          <WaecPicker
+            subjects={[...bySubject.entries()]
+              .sort(
+                ([slugA, a], [slugB, b]) =>
+                  subjectRank(slugA) - subjectRank(slugB) || a.name.localeCompare(b.name),
+              )
+              .map(([slug, entry]) => ({ slug, name: entry.name, papers: entry.papers }))}
+          />
         </div>
       )}
     </div>

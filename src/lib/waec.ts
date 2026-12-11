@@ -456,6 +456,9 @@ export interface WaecSubmittedAnswer {
  * — no score or review ever leaks beyond the free 10. */
 export interface WaecReviewItem {
   id: string;
+  /** Position in the order the student saw (1-based). */
+  displayNumber: number;
+  /** The question's number in the original paper. */
   number: number;
   topic?: string;
   stem: string;
@@ -527,11 +530,12 @@ export function scoreWaecPaper(
         })
       : paper.questions;
   let correct = 0;
-  const review: WaecReviewItem[] = scoredQuestions.map((q) => {
+  const review: WaecReviewItem[] = scoredQuestions.map((q, index) => {
     const chosen = chosenById.get(q.id) ?? null;
     if (chosen !== null && chosen === q.correct) correct += 1;
     return {
       id: q.id,
+      displayNumber: index + 1,
       number: q.number,
       ...(q.topic ? { topic: q.topic } : {}),
       stem: q.stem,
