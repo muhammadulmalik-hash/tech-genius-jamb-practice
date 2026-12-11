@@ -116,6 +116,32 @@ describe("ExamRoom question delivery", () => {
     await act(async () => {});
   }
 
+  /** Replace the fetch mock, keeping the call recording above. */
+  function mockQuestionFetch(
+    respond: (index: number, prefetch: boolean) => Response | Promise<Response>,
+  ) {
+    fetchMock.mockImplementation(async (url: string) => {
+      const u = new URL(url, "http://localhost");
+      const index = Number(u.searchParams.get("index"));
+      const prefetch = u.searchParams.get("prefetch") === "1";
+      fetchedIndexes.push(index);
+      fetchedCalls.push({ index, prefetch });
+      return respond(index, prefetch);
+    });
+  }
+
+  function okQuestion(index: number): Response {
+    return {
+      ok: true,
+      json: async () => ({ question: QUESTIONS[index] }),
+    } as Response;
+  }
+
+  /** Display (view-recording) fetches made for one question. */
+  function displayFetches(index: number): number {
+    return fetchedCalls.filter((c) => c.index === index && !c.prefetch).length;
+  }
+
   it("loads with no stems: nothing is fetched until the student starts", async () => {
     await renderRoom();
     expect(container.textContent).toContain("Physics Practice");
@@ -184,6 +210,210 @@ describe("ExamRoom question delivery", () => {
     expect(container.textContent).toContain(QUESTIONS[1].question);
     expect(container.textContent).not.toContain("Could not load this question");
     expect(fetchedCalls).toContainEqual({ index: 1, prefetch: false });
+  });
+
+  it("retries a failed display fetch automatically — no error card, view recorded once", async () => {
+    // The first display fetch drops (a slow connection), the
+    // automatic retry lands: the student sees the loading card
+    // and then the question, never the error card.
+    vi.useFakeTimers();
+    try {
+      let attempts = 0;
+      mockQuestionFetch((index, prefetch) => {
+        if (index === 0 && !prefetch) {
+          attempts += 1;
+          if (attempts === 1) throw new TypeError("Failed to fetch");
+        }
+        return okQuestion(index);
+      });
+      await renderRoom();
+      await click(buttonWith("Start practice"));
+      expect(attempts).toBe(1);
+      expect(container.textContent).toContain("Loading question");
+      expect(container.textContent).not.toContain("Could not load this question");
+      await act(async () => {
+        await vi.advanceTimersByTimeAsync(1000);
+      });
+      expect(attempts).toBe(2);
+      expect(container.textContent).toContain(QUESTIONS[0].question);
+      expect(container.textContent).not.toContain("Could not load this question");
+      // The view was recorded by the successful attempt, once:
+      // leaving and coming back does not fetch the question again.
+      await click(buttonWith("Next"));
+      await click(buttonWith("Previous"));
+      expect(attempts).toBe(2);
+      expect(displayFetches(0)).toBe(2);
+      expect(container.textContent).toContain(QUESTIONS[0].question);
+    } finally {
+      vi.useRealTimers();
+    }
+  });
+
+  it("retries a 5xx display fetch automatically", async () => {
+    vi.useFakeTimers();
+    try {
+      let attempts = 0;
+      mockQuestionFetch((index, prefetch) => {
+        if (index === 0 && !prefetch) {
+          attempts += 1;
+          if (attempts === 1) {
+            return {
+              ok: false,
+              status: 503,
+              json: async () => ({}),
+            } as Response;
+          }
+        }
+        return okQuestion(index);
+      });
+      await renderRoom();
+      await click(buttonWith("Start practice"));
+      expect(container.textContent).not.toContain("Could not load this question");
+      await act(async () => {
+        await vi.advanceTimersByTimeAsync(1000);
+      });
+      expect(attempts).toBe(2);
+      expect(container.textContent).toContain(QUESTIONS[0].question);
+    } finally {
+      vi.useRealTimers();
+    }
+  });
+
+  it("shows the error card only after every automatic attempt has failed", async () => {
+    // The connection stays down through the first attempt and
+    // all three automatic retries (1s, 2s, 4s apart): only
+    // then does the error card show, and its manual retry
+    // still works once the connection is back.
+    vi.useFakeTimers();
+    try {
+      let failing = true;
+      let attempts = 0;
+      mockQuestionFetch((index, prefetch) => {
+        if (index === 0 && !prefetch) {
+          attempts += 1;
+          if (failing) throw new TypeError("Failed to fetch");
+        }
+        return okQuestion(index);
+      });
+      await renderRoom();
+      await click(buttonWith("Start practice"));
+      expect(attempts).toBe(1);
+      expect(container.textContent).toContain("Loading question");
+      await act(async () => {
+        await vi.advanceTimersByTimeAsync(1000);
+      });
+      expect(attempts).toBe(2);
+      expect(container.textContent).not.toContain("Could not load this question");
+      await act(async () => {
+        await vi.advanceTimersByTimeAsync(2000);
+      });
+      expect(attempts).toBe(3);
+      expect(container.textContent).not.toContain("Could not load this question");
+      await act(async () => {
+        await vi.advanceTimersByTimeAsync(4000);
+      });
+      expect(attempts).toBe(4);
+      expect(container.textContent).toContain("Could not load this question");
+      // The manual retry runs the fetch again — and succeeds
+      // now that the connection is back.
+      failing = false;
+      await click(buttonWith("Try loading the question again"));
+      expect(attempts).toBe(5);
+      expect(container.textContent).toContain(QUESTIONS[0].question);
+      expect(container.textContent).not.toContain("Could not load this question");
+    } finally {
+      vi.useRealTimers();
+    }
+  });
+
+  it("never retries a 402 — the subscribe prompt shows at once", async () => {
+    vi.useFakeTimers();
+    try {
+      mockQuestionFetch((index, prefetch) => {
+        if (index === 0 && !prefetch) {
+          return {
+            ok: false,
+            status: 402,
+            json: async () => ({
+              error: "You have viewed your 10 free questions for this test.",
+              needsSubscription: true,
+              freeViewLimit: 10,
+            }),
+          } as Response;
+        }
+        return okQuestion(index);
+      });
+      await renderRoom();
+      await click(buttonWith("Start practice"));
+      expect(container.textContent).toContain(
+        "You have viewed your 10 free questions",
+      );
+      expect(container.textContent).not.toContain("Could not load this question");
+      await act(async () => {
+        await vi.advanceTimersByTimeAsync(10000);
+      });
+      // No retry was made for the refused question.
+      expect(displayFetches(0)).toBe(1);
+    } finally {
+      vi.useRealTimers();
+    }
+  });
+
+  it("never retries another 4xx refusal", async () => {
+    vi.useFakeTimers();
+    try {
+      mockQuestionFetch((index, prefetch) => {
+        if (index === 0 && !prefetch) {
+          return {
+            ok: false,
+            status: 404,
+            json: async () => ({}),
+          } as Response;
+        }
+        return okQuestion(index);
+      });
+      await renderRoom();
+      await click(buttonWith("Start practice"));
+      // A refusal is not a connection problem: the error card
+      // shows straight away, with no automatic retry behind it.
+      expect(container.textContent).toContain("Could not load this question");
+      await act(async () => {
+        await vi.advanceTimersByTimeAsync(10000);
+      });
+      expect(displayFetches(0)).toBe(1);
+    } finally {
+      vi.useRealTimers();
+    }
+  });
+
+  it("leaving the room cancels a pending retry", async () => {
+    vi.useFakeTimers();
+    try {
+      let attempts = 0;
+      mockQuestionFetch((index, prefetch) => {
+        if (index === 0 && !prefetch) {
+          attempts += 1;
+          throw new TypeError("Failed to fetch");
+        }
+        return okQuestion(index);
+      });
+      await renderRoom();
+      await click(buttonWith("Start practice"));
+      expect(attempts).toBe(1);
+      // The first attempt failed and a retry is waiting out
+      // its delay. Leaving the room (unmounting it) abandons
+      // that retry: no further fetch is made for the question.
+      await act(async () => {
+        root.unmount();
+      });
+      await act(async () => {
+        await vi.advanceTimersByTimeAsync(10000);
+      });
+      expect(attempts).toBe(1);
+      expect(displayFetches(0)).toBe(1);
+    } finally {
+      vi.useRealTimers();
+    }
   });
 
   it("answers the fetched question and records it", async () => {

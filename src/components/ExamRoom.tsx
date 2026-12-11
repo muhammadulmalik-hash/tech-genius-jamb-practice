@@ -116,6 +116,22 @@ type Stage = "ready" | "taking" | "paywall";
  * there). `signal` lets a stale prefetch be aborted when the
  * student moves on before it lands.
  */
+/**
+ * A question fetch the server answered with an error status.
+ * The status is carried on the error so the display fetch can
+ * tell a refusal (a 4xx — never worth retrying) from a server
+ * failure (a 5xx — worth another try on a slow connection).
+ */
+class QuestionFetchError extends Error {
+  readonly status: number;
+
+  constructor(status: number) {
+    super(`Question ${status}`);
+    this.name = "QuestionFetchError";
+    this.status = status;
+  }
+}
+
 async function fetchQuestionStem(
   sessionKey: string,
   index: number,
@@ -131,9 +147,9 @@ async function fetchQuestionStem(
       needsSubscription?: unknown;
     };
     if (data.needsSubscription === true) return null;
-    throw new Error(`Question ${res.status}`);
+    throw new QuestionFetchError(res.status);
   }
-  if (!res.ok) throw new Error(`Question ${res.status}`);
+  if (!res.ok) throw new QuestionFetchError(res.status);
   const data = (await res.json()) as { question?: ClientQuestion };
   if (!data.question || typeof data.question !== "object") {
     throw new Error("Bad question");
@@ -1018,7 +1034,8 @@ export default function ExamRoom({
   // from the pinned exam on the server. On a legacy resume the
   // questions are already in the restored exam and nothing is
   // fetched. A failed fetch leaves the answers alone — the
-  // student retries from the card below, and moving to another
+  // display fetch retries transient failures automatically
+  // before the retry card below shows, and moving to another
   // question fetches that one instead. A 402 with
   // needsSubscription is NOT a failure: the free view budget is
   // spent, so the room shows the subscribe prompt for this
@@ -1076,11 +1093,15 @@ export default function ExamRoom({
         cancelled = true;
       };
     }
-    // Not loaded: fetch it as before — the question appears
-    // only when its stem arrives, and a failure shows the retry
-    // card.
+    // Not loaded: fetch it for display — the question appears
+    // only when its stem arrives. A transient failure (a
+    // dropped request on a slow connection, a 5xx) is retried
+    // automatically a few times while the loading card stays
+    // up; only when every attempt has failed does the retry
+    // card show. A 402 is never retried: the subscribe prompt
+    // shows at once, as before.
     setLoadError(null);
-    fetchQuestionStem(sessionKey, index, false)
+    fetchQuestionStemForDisplay(sessionKey, index, () => cancelled)
       .then((question) => {
         if (cancelled) return;
         if (question === null) {
