@@ -17,7 +17,9 @@ const disabledClass = "rounded-full px-3.5 py-2 text-sm font-semibold text-slate
  * page links become plain text, and a note naming the test in
  * progress is shown instead. The student cannot open another page
  * mid-test. As soon as the test ends, the flag clears and the links
- * come back.
+ * come back. While a WAEC test is on, the links go further than
+ * numb: they are not rendered at all — only the "WAEC test in
+ * progress" note is shown — until the student submits.
  */
 export default function SiteHeader({ signedIn }: { signedIn: boolean }) {
   // Read the flag on first render, so the header starts locked when
@@ -68,17 +70,26 @@ export default function SiteHeader({ signedIn }: { signedIn: boolean }) {
         )}
         <nav className="flex flex-wrap items-center gap-1 text-sm font-medium" aria-label="Site navigation">
           {locked ? (
-            <>
-              <span className={disabledClass} aria-disabled="true">
-                Mock exam
-              </span>
-              <span className={disabledClass} aria-disabled="true">
-                Practise by subject
-              </span>
+            kind === "waec" ? (
+              // A WAEC test: the links are gone, not rendered at
+              // all — only the note naming the test in progress.
+              // Nothing here can be tapped away from the test.
               <span className="rounded-full bg-amber-50 px-3.5 py-2 text-xs font-bold text-amber-900 ring-1 ring-amber-200">
-                {kind === "practice" ? "Practice in progress" : "Mock exam in progress"}
+                WAEC test in progress
               </span>
-            </>
+            ) : (
+              <>
+                <span className={disabledClass} aria-disabled="true">
+                  Mock exam
+                </span>
+                <span className={disabledClass} aria-disabled="true">
+                  Practise by subject
+                </span>
+                <span className="rounded-full bg-amber-50 px-3.5 py-2 text-xs font-bold text-amber-900 ring-1 ring-amber-200">
+                  {kind === "practice" ? "Practice in progress" : "Mock exam in progress"}
+                </span>
+              </>
+            )
           ) : (
             <>
               <Link href="/mock" className={linkClass}>

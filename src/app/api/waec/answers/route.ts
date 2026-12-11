@@ -18,13 +18,18 @@ import {
 
 /**
  * Save the student's picked answers so far in a WAEC test, so a
- * page refresh resumes the picks instead of starting empty.
+ * page refresh resumes the picks — and the question they were
+ * on — instead of starting over.
  *
  * POST /api/waec/answers
- * Body: { sessionKey, answers: [{ id, chosen }] } — the FULL
- * list in pinned order, chosen null when unanswered, exactly
- * as the room sends it. A partial list is refused: storing one
- * would silently drop the answers it does not carry.
+ * Body: { sessionKey, answers: [{ id, chosen }], current? } —
+ * the FULL answers list in pinned order, chosen null when
+ * unanswered, exactly as the room sends it, plus the display
+ * index the student was on. A partial list is refused:
+ * storing one would silently drop the answers it does not
+ * carry. `current` is optional and defaults to 0; when given
+ * it must be an integer inside the paper, or the save is
+ * refused — a stale or out-of-range position never lands.
  *
  * The pin must exist — there is no way to save answers for a
  * test that was never started. Every id must be one of the
@@ -41,8 +46,12 @@ import {
  * through GET /api/waec/questions — restoring answers cannot
  * show a stem by itself, and the scoring route still caps
  * non-subscribers at the first 10 and ignores answers beyond
- * it. Subscribers and non-subscribers alike get persistence:
- * it is about the student's own answers, not the paywall.
+ * it. A restored position on a paywalled question shows the
+ * subscribe prompt there, exactly as if the student had
+ * navigated to it — the room still fetches that stem through
+ * the view budget. Subscribers and non-subscribers alike get
+ * persistence: it is about the student's own answers, not the
+ * paywall.
  *
  * Saving is rate-limited on WAEC-only keys — 600 an hour per
  * account, 1200 per address — so a WAEC save never eats a
@@ -62,11 +71,14 @@ export async function POST(request: Request) {
   const data = body as {
     sessionKey?: unknown;
     answers?: unknown;
+    current?: unknown;
   };
   if (
     typeof data.sessionKey !== "string" ||
     !data.sessionKey.trim() ||
     !Array.isArray(data.answers) ||
+    (data.current !== undefined &&
+      (typeof data.current !== "number" || !Number.isInteger(data.current))) ||
     data.answers.some(
       (a) =>
         !a ||
@@ -82,6 +94,13 @@ export async function POST(request: Request) {
   const pin = await getWaecSession(user.id, data.sessionKey);
   if (!pin) {
     return NextResponse.json({ error: "That WAEC paper is not available." }, { status: 404 });
+  }
+  // The position the student was on — 0 when the room did not
+  // send one. It must sit inside this paper: a stale or
+  // out-of-range position never lands.
+  const current = data.current === undefined ? 0 : (data.current as number);
+  if (current < 0 || current >= pin.questionIds.length) {
+    return NextResponse.json({ error: "Invalid answers." }, { status: 400 });
   }
   // The full list, in pinned order, exactly once each: a
   // partial list would silently drop the answers it does not
@@ -127,7 +146,7 @@ export async function POST(request: Request) {
   }
   await recordHit(userKey, WAEC_ANSWERS_USER_RULE);
   await recordHit(ipKey, WAEC_ANSWERS_IP_RULE);
-  const saved = await saveWaecAnswers(user.id, data.sessionKey, answers);
+  const saved = await saveWaecAnswers(user.id, data.sessionKey, answers, current);
   if (!saved) {
     return NextResponse.json({ error: "That WAEC paper is not available." }, { status: 404 });
   }

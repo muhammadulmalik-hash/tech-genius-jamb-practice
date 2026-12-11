@@ -3,6 +3,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { act } from "react";
 import { createRoot, type Root } from "react-dom/client";
 import WaecExamRoom from "./WaecExamRoom";
+import { getExamKind, setExamActive } from "@/lib/examLock";
 import type { WaecClientQuestion, WaecReviewItem } from "@/lib/waec";
 
 // React 19's act() needs this flag in a test environment.
@@ -54,6 +55,7 @@ type RoomProps = {
   deadlineMs?: number | null;
   durationMin?: number;
   initialAnswers?: (string | null)[];
+  initialCurrent?: number;
 };
 
 function renderRoom(props: RoomProps = {}) {
@@ -72,6 +74,7 @@ function renderRoom(props: RoomProps = {}) {
         deadlineMs={props.deadlineMs ?? null}
         durationMin={props.durationMin ?? 33}
         initialAnswers={props.initialAnswers}
+        initialCurrent={props.initialCurrent}
       />,
     );
   });
@@ -94,7 +97,7 @@ function questionFetches() {
 }
 
 /** The answer-save requests, with their parsed bodies. */
-function answerSaves(): { url: string; body: { sessionKey: string; answers: { id: string; chosen: string | null }[] }; keepalive?: boolean }[] {
+function answerSaves(): { url: string; body: { sessionKey: string; answers: { id: string; chosen: string | null }[]; current: number }; keepalive?: boolean }[] {
   return fetchMock.mock.calls
     .filter((call) => String(call[0]).includes("/api/waec/answers"))
     .map((call) => ({
@@ -143,6 +146,9 @@ afterEach(() => {
     container.remove();
     container = null;
   }
+  // The room clears the exam flag on unmount; belt and braces
+  // so one test's flag can never leak into the next.
+  setExamActive(null);
   vi.unstubAllGlobals();
   vi.useRealTimers();
 });
@@ -752,6 +758,7 @@ describe("WaecExamRoom — answer persistence", () => {
         { id: QUESTIONS[1].id, chosen: null },
         { id: QUESTIONS[2].id, chosen: null },
       ],
+      current: 0,
     });
   });
 
@@ -777,6 +784,76 @@ describe("WaecExamRoom — answer persistence", () => {
     expect(
       (buttonByText("Q1 option B") as HTMLButtonElement).getAttribute("aria-pressed"),
     ).toBe("true");
+  });
+
+  it("restores the current question on reload, not question 1", async () => {
+    vi.useFakeTimers();
+    const el = renderRoom();
+    await flush();
+    act(() => {
+      buttonByText("Next →").click();
+    });
+    await flush();
+    expect(el.textContent).toContain("Question 2 of 3");
+    // Moving saves the position with the picks.
+    await act(async () => {
+      vi.advanceTimersByTime(500);
+    });
+    await flush();
+    const saves = answerSaves();
+    expect(saves).toHaveLength(1);
+    expect(saves[0].body.current).toBe(1);
+    // The refresh: the page reloads, the test page reads the
+    // stored position back, and the room mounts on it.
+    const stored = saves[0].body;
+    unmountRoom();
+    const reloaded = renderRoom({
+      initialAnswers: stored.answers.map((a) => a.chosen),
+      initialCurrent: stored.current,
+    });
+    await flush();
+    expect(reloaded.textContent).toContain("Question 2 of 3");
+    expect(reloaded.textContent).not.toContain("Question 1 of 3");
+  });
+
+  it("a restored position on a paywalled question shows the prompt, not the stem", async () => {
+    fetchMock.mockImplementation(async (url: string) => {
+      const parsed = new URL(url, "http://localhost");
+      const index = Number(parsed.searchParams.get("index"));
+      if (index >= 10) {
+        return {
+          ok: false,
+          status: 402,
+          json: async () => ({
+            error: "You have viewed your 10 free questions for this test.",
+            needsSubscription: true,
+            freeViewLimit: 10,
+          }),
+        };
+      }
+      return {
+        ok: true,
+        status: 200,
+        json: async () => ({ question: makeQuestions(12)[index] }),
+      };
+    });
+    // The student was on question 11 when the page went away:
+    // resuming lands there, and the paywall greets them
+    // exactly as if they had navigated to it.
+    const el = renderRoom({
+      questionIds: makeQuestions(12).map((q) => q.id),
+      initialCurrent: 10,
+    });
+    await flush();
+    expect(el.textContent).toContain("You have viewed your 10 free questions");
+    expect(el.textContent).toContain("Subscribe for full usage");
+    expect(el.textContent).not.toContain("WAEC question 11?");
+    // Going back still works from the restored paywall.
+    act(() => {
+      buttonByText("Go back to your questions").click();
+    });
+    await flush();
+    expect(el.textContent).toContain("Question 10 of 12");
   });
 
   it("saves on pagehide with a keepalive request", async () => {
@@ -823,5 +900,152 @@ describe("WaecExamRoom — answer persistence", () => {
     });
     await flush();
     expect(el.textContent).toContain("Question 2 of 3");
+  });
+});
+
+describe("WaecExamRoom — site navigation lock", () => {
+  it("marks the test as in progress while answering", async () => {
+    const el = renderRoom();
+    await flush();
+    expect(el.textContent).toContain("Question 1 of 3");
+    expect(document.documentElement.getAttribute("data-exam-active")).toBe("waec");
+    expect(getExamKind()).toBe("waec");
+  });
+
+  it("clears the flag when the test is submitted and the result shows", async () => {
+    const review: WaecReviewItem[] = QUESTIONS.map((q, i) => ({
+      id: q.id,
+      number: q.number,
+      topic: q.topic,
+      stem: q.stem,
+      options: q.options,
+      chosen: i === 0 ? "B" : null,
+      correct: "B",
+      solution: "",
+    }));
+    fetchMock.mockImplementation(async (url: string) => {
+      if (String(url).includes("/api/waec/attempts")) {
+        return {
+          ok: true,
+          status: 200,
+          json: async () => ({
+            ok: true,
+            result: { correct: 1, total: 3, percent: 33 },
+            review,
+          }),
+        };
+      }
+      const parsed = new URL(String(url), "http://localhost");
+      const index = Number(parsed.searchParams.get("index"));
+      return { ok: true, status: 200, json: async () => ({ question: QUESTIONS[index] }) };
+    });
+    const el = renderRoom();
+    await flush();
+    expect(document.documentElement.getAttribute("data-exam-active")).toBe("waec");
+    act(() => {
+      buttonByText("Q1 option B").click();
+    });
+    // The submit asks twice: one tap arms it, the next submits.
+    act(() => {
+      buttonByText("Submit test").click();
+    });
+    await act(async () => {
+      buttonByText("Tap again to submit").click();
+    });
+    expect(el.textContent).toContain("1 out of 3 correct (33%)");
+    // The test is over: the top and bottom links come back.
+    expect(document.documentElement.getAttribute("data-exam-active")).toBeNull();
+    expect(getExamKind()).toBeNull();
+  });
+
+  it("clears the flag when a timed test runs out with nothing answered", async () => {
+    vi.useFakeTimers();
+    const deadlineMs = Date.now() + 2000;
+    const el = renderRoom({ timed: true, deadlineMs, durationMin: 33 });
+    await flush();
+    expect(document.documentElement.getAttribute("data-exam-active")).toBe("waec");
+    await act(async () => {
+      vi.advanceTimersByTime(3000);
+    });
+    await flush();
+    expect(el.textContent).toContain("Time is up");
+    expect(document.documentElement.getAttribute("data-exam-active")).toBeNull();
+  });
+
+  it("clears the flag when the room unmounts", async () => {
+    renderRoom();
+    await flush();
+    expect(document.documentElement.getAttribute("data-exam-active")).toBe("waec");
+    unmountRoom();
+    expect(document.documentElement.getAttribute("data-exam-active")).toBeNull();
+  });
+
+  it("keeps the flag at the paywall, and the subscribe link still works", async () => {
+    fetchMock.mockImplementation(async (url: string) => {
+      const parsed = new URL(url, "http://localhost");
+      const index = Number(parsed.searchParams.get("index"));
+      if (index >= 10) {
+        return {
+          ok: false,
+          status: 402,
+          json: async () => ({
+            error: "You have viewed your 10 free questions for this test.",
+            needsSubscription: true,
+            freeViewLimit: 10,
+          }),
+        };
+      }
+      return {
+        ok: true,
+        status: 200,
+        json: async () => ({ question: makeQuestions(12)[index] }),
+      };
+    });
+    const el = renderRoom({ questionIds: makeQuestions(12).map((q) => q.id) });
+    await flush();
+    act(() => {
+      el.querySelector('button[aria-label="Question 11"]')!.dispatchEvent(
+        new MouseEvent("click", { bubbles: true }),
+      );
+    });
+    await flush();
+    expect(el.textContent).toContain("You have viewed your 10 free questions");
+    // The test is still on, so the top and bottom links stay
+    // gone — but the subscribe prompt inside the room is the
+    // way out, and it is still there.
+    expect(document.documentElement.getAttribute("data-exam-active")).toBe("waec");
+    expect(el.querySelector('a[href*="/subscribe"]')).not.toBeNull();
+  });
+
+  it("sets the flag again when a failed submit returns the student to answering", async () => {
+    fetchMock.mockImplementation(async (url: string) => {
+      if (String(url).includes("/api/waec/attempts")) {
+        return {
+          ok: false,
+          status: 500,
+          json: async () => ({ ok: false, error: "Marking failed." }),
+        };
+      }
+      const parsed = new URL(String(url), "http://localhost");
+      const index = Number(parsed.searchParams.get("index"));
+      return { ok: true, status: 200, json: async () => ({ question: QUESTIONS[index] }) };
+    });
+    const el = renderRoom();
+    await flush();
+    expect(document.documentElement.getAttribute("data-exam-active")).toBe("waec");
+    act(() => {
+      buttonByText("Q1 option B").click();
+    });
+    act(() => {
+      buttonByText("Submit test").click();
+    });
+    await act(async () => {
+      buttonByText("Tap again to submit").click();
+    });
+    // Marking failed, so the student is back answering — and
+    // the links stay gone until a submit goes through.
+    expect(el.textContent).toContain("Marking failed.");
+    expect(el.textContent).toContain("Question 1 of 3");
+    expect(document.documentElement.getAttribute("data-exam-active")).toBe("waec");
   });
 });

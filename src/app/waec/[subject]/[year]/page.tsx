@@ -10,7 +10,7 @@ import { loadWaecPaper } from "@/lib/waec";
 import {
   getOrCreateWaecSession,
   getWaecSession,
-  getWaecStoredAnswers,
+  getWaecStoredState,
   shuffleWaecQuestionIds,
   waecFreeTestLimitReached,
   waecSessionKey,
@@ -60,14 +60,17 @@ export const metadata: Metadata = {
  *    receives a question beyond the free 10. The correct
  *    letters and the solutions never reach the room: scoring
  *    happens server-side after submit.
- * 5. The student's picked answers so far are stored on the pin
- *    (see `answers` on WaecSession, saved by the room through
- *    POST /api/waec/answers) and passed back as the room's
- *    starting answers: a refresh resumes the picks instead of
- *    starting empty, while the pinned order, mode and deadline
- *    stay fixed. Restoring answers never shows a stem — stems
- *    still come only from GET /api/waec/questions, under the
- *    view budget.
+ * 5. The student's picked answers so far — and the question
+ *    they were on — are stored on the pin (see `answers` on
+ *    WaecSession, saved by the room through POST
+ *    /api/waec/answers) and passed back as the room's starting
+ *    answers and starting question: a refresh resumes the picks
+ *    and the position instead of starting over, while the
+ *    pinned order, mode and deadline stay fixed. Restoring
+ *    answers never shows a stem — stems still come only from
+ *    GET /api/waec/questions, under the view budget — and a
+ *    restored position on a paywalled question shows the
+ *    subscribe prompt there.
  */
 export default async function WaecTestPage({
   params,
@@ -158,6 +161,7 @@ export default async function WaecTestPage({
       undefined,
       subscribed,
     );
+    const stored = await getWaecStoredState(user.id, pin.sessionKey, pin.questionIds);
     return (
       <div>
         <div className="page-heading-panel">
@@ -173,12 +177,18 @@ export default async function WaecTestPage({
             timed={pin.timed}
             deadlineMs={pin.deadline ? pin.deadline.getTime() : null}
             durationMin={pin.durationMin}
-            initialAnswers={await getWaecStoredAnswers(user.id, pin.sessionKey, pin.questionIds)}
+            initialAnswers={stored.answers}
+            initialCurrent={stored.current}
           />
         </div>
       </div>
     );
   }
+  const stored = await getWaecStoredState(
+    user.id,
+    existingPin.sessionKey,
+    existingPin.questionIds,
+  );
   return (
     <div>
       <div className="page-heading-panel">
@@ -194,9 +204,8 @@ export default async function WaecTestPage({
           timed={existingPin.timed}
           deadlineMs={existingPin.deadline ? existingPin.deadline.getTime() : null}
           durationMin={existingPin.durationMin}
-          initialAnswers={
-            await getWaecStoredAnswers(user.id, existingPin.sessionKey, existingPin.questionIds)
-          }
+          initialAnswers={stored.answers}
+          initialCurrent={stored.current}
         />
       </div>
     </div>

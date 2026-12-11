@@ -142,27 +142,36 @@ export function addWaecViewedIndex(viewed: number[], index: number): number[] {
 
 /**
  * The student's picked answers so far, read back from the
- * stored [{id, chosen}] list into the pinned order. Pure — no
- * database. The stored list is never trusted blindly: an entry
- * with an unknown id, a duplicate id, or a chosen value that is
- * neither null nor a string reads back as unanswered, and a
- * stored value that is not a list at all — including the
- * pre-migration case, where the column does not exist yet —
- * reads back as no answers at all. A stored answer for a
- * question the student has not opened yet just sits in the
- * returned array until that question is legitimately opened:
- * restoring answers can never render a stem by itself — stems
- * still come only from GET /api/waec/questions, under the view
- * budget.
+ * stored value into the pinned order. Pure — no database. The
+ * stored value is either the plain [{id, chosen}] list the
+ * first persistence build wrote, or the { answers, current }
+ * object the position build writes — both read the same way,
+ * so rows written before the position build still restore
+ * their answers. The stored list is never trusted blindly: an
+ * entry with an unknown id, a duplicate id, or a chosen value
+ * that is neither null nor a string reads back as unanswered,
+ * and a stored value that is neither a list nor an object
+ * carrying a list — including the pre-migration case, where
+ * the column does not exist yet — reads back as no answers at
+ * all. A stored answer for a question the student has not
+ * opened yet just sits in the returned array until that
+ * question is legitimately opened: restoring answers can
+ * never render a stem by itself — stems still come only from
+ * GET /api/waec/questions, under the view budget.
  */
 export function parseWaecStoredAnswers(
   value: unknown,
   questionIds: string[],
 ): (string | null)[] {
   const answers: (string | null)[] = questionIds.map(() => null);
-  if (!Array.isArray(value)) return answers;
+  const list = Array.isArray(value)
+    ? value
+    : value && typeof value === "object"
+      ? (value as { answers?: unknown }).answers
+      : undefined;
+  if (!Array.isArray(list)) return answers;
   const byId = new Map<string, string | null>();
-  for (const entry of value) {
+  for (const entry of list) {
     if (!entry || typeof entry !== "object") continue;
     const { id, chosen } = entry as { id?: unknown; chosen?: unknown };
     if (typeof id !== "string" || !id) continue;
@@ -174,6 +183,51 @@ export function parseWaecStoredAnswers(
     if (byId.has(id)) answers[i] = byId.get(id) ?? null;
   });
   return answers;
+}
+
+/** The student's saved test state: their picks so far, and
+ * the display index they were on when the state was saved. */
+export interface WaecStoredState {
+  /** The picked answers so far, in pinned order. */
+  answers: (string | null)[];
+  /** The display index the student was on — 0 when unknown,
+   * missing, or outside the paper. */
+  current: number;
+}
+
+/**
+ * The student's saved test state, read back from the stored
+ * value. Pure — no database. The answers come from
+ * parseWaecStoredAnswers, so a plain list and the
+ * { answers, current } object both read; the position comes
+ * from the object's `current` only when it is an integer
+ * inside this paper — anything else (a plain list, a missing
+ * or out-of-range position, a stale position from a paper
+ * that has since shrunk) reads back as 0, the first question.
+ */
+export function parseWaecStoredState(
+  value: unknown,
+  questionIds: string[],
+): WaecStoredState {
+  const answers = parseWaecStoredAnswers(value, questionIds);
+  let current = 0;
+  if (value && typeof value === "object" && !Array.isArray(value)) {
+    // The position is trusted only with a readable answers
+    // list: a corrupt stored value reads back as a fresh test,
+    // position included, never half-restored.
+    const list = (value as { answers?: unknown }).answers;
+    const raw = (value as { current?: unknown }).current;
+    if (
+      Array.isArray(list) &&
+      typeof raw === "number" &&
+      Number.isInteger(raw) &&
+      raw >= 0 &&
+      raw < questionIds.length
+    ) {
+      current = raw;
+    }
+  }
+  return { answers, current };
 }
 
 /**
@@ -188,7 +242,23 @@ export async function getWaecStoredAnswers(
   sessionKey: string,
   questionIds: string[],
 ): Promise<(string | null)[]> {
-  const none = questionIds.map(() => null);
+  return (await getWaecStoredState(userId, sessionKey, questionIds)).answers;
+}
+
+/**
+ * The student's saved test state for this test — their picks
+ * so far and the question they were on — or an empty state
+ * when there is no pin, nothing stored yet, or the row was
+ * pinned before the answers column existed. Without a
+ * database there is nowhere to read from, so the answer is
+ * always the empty state.
+ */
+export async function getWaecStoredState(
+  userId: string,
+  sessionKey: string,
+  questionIds: string[],
+): Promise<WaecStoredState> {
+  const none: WaecStoredState = { answers: questionIds.map(() => null), current: 0 };
   if (!prisma) return none;
   const db = prisma;
   const row = await withDbRetry(() =>
@@ -198,30 +268,36 @@ export async function getWaecStoredAnswers(
     }),
   );
   if (!row) return none;
-  return parseWaecStoredAnswers(row.answers, questionIds);
+  return parseWaecStoredState(row.answers, questionIds);
 }
 
 /**
  * Store the student's picked answers so far for this test —
  * the full [{id, chosen}] list in pinned order, as the room
- * sends it. The caller has already validated every id against
- * the pin and every letter against the paper; this only writes.
- * Returns false when there is no pin for this test — the row
- * vanished between the read and the write. The write is
- * idempotent: storing the same list twice writes the same
- * value, so a retried save is harmless.
+ * sends it — together with the display index they were on.
+ * The caller has already validated every id against the pin,
+ * every letter against the paper, and the position against
+ * the paper's length; this only writes. The stored value is
+ * the { answers, current } object, in the same `answers`
+ * column — no new column, no new migration. Returns false
+ * when there is no pin for this test — the row vanished
+ * between the read and the write. The write is idempotent:
+ * storing the same state twice writes the same value, so a
+ * retried save is harmless.
  */
 export async function saveWaecAnswers(
   userId: string,
   sessionKey: string,
   answers: WaecSubmittedAnswer[],
+  current = 0,
 ): Promise<boolean> {
   if (!prisma) return false;
   const db = prisma;
+  const position = Number.isInteger(current) && current >= 0 ? current : 0;
   const updated = await withDbRetry(() =>
     db.waecSession.updateMany({
       where: { userId, sessionKey },
-      data: { answers: answers as unknown as Prisma.InputJsonValue },
+      data: { answers: { answers, current: position } as unknown as Prisma.InputJsonValue },
     }),
   );
   return updated.count > 0;

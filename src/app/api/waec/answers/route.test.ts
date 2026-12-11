@@ -76,7 +76,7 @@ function postRequest(body: unknown): Request {
 }
 
 describe("POST /api/waec/answers", () => {
-  it("saves the full answers list and returns ok", async () => {
+  it("saves the full answers list and returns ok, at position 0 when no position is sent", async () => {
     const answers = fullAnswers(["B", null, "A"]);
     const res = await POST(postRequest({ sessionKey: "waec:mathematics:2024", answers }));
     expect(res.status).toBe(200);
@@ -85,7 +85,36 @@ describe("POST /api/waec/answers", () => {
       "user-1",
       "waec:mathematics:2024",
       answers,
+      0,
     );
+  });
+
+  it("saves the current position with the answers", async () => {
+    const answers = fullAnswers(["B", null, "A"]);
+    const res = await POST(
+      postRequest({ sessionKey: "waec:mathematics:2024", answers, current: 2 }),
+    );
+    expect(res.status).toBe(200);
+    expect(await res.json()).toEqual({ ok: true });
+    expect(mocks.saveWaecAnswers).toHaveBeenCalledWith(
+      "user-1",
+      "waec:mathematics:2024",
+      answers,
+      2,
+    );
+  });
+
+  it("refuses an out-of-range or non-integer position", async () => {
+    const answers = fullAnswers([]);
+    // Mathematics 2024 has mathsIds.length questions: the last
+    // valid position is one less than that.
+    for (const current of [mathsIds.length, -1, 1.5, "2"]) {
+      const res = await POST(
+        postRequest({ sessionKey: "waec:mathematics:2024", answers, current }),
+      );
+      expect(res.status).toBe(400);
+    }
+    expect(mocks.saveWaecAnswers).not.toHaveBeenCalled();
   });
 
   it("refuses a signed-out request", async () => {

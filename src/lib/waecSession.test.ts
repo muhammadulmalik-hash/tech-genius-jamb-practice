@@ -10,7 +10,9 @@ import {
   getWaecPinnedQuestion,
   getWaecSession,
   getWaecStoredAnswers,
+  getWaecStoredState,
   parseWaecStoredAnswers,
+  parseWaecStoredState,
   parseWaecViewedIndices,
   recordWaecQuestionView,
   saveWaecAnswers,
@@ -415,6 +417,59 @@ describe("stored WAEC answers (persistence)", () => {
     expect(parseWaecStoredAnswers("not-a-list", ids)).toEqual([null, null, null]);
   });
 
+  it("reads the { answers, current } object the same way, and a plain list as position 0", () => {
+    const stored = {
+      answers: [
+        { id: "waec-mat-2024-002", chosen: "B" },
+        { id: "waec-mat-2024-001", chosen: null },
+        { id: "waec-mat-2024-003", chosen: "A" },
+      ],
+      current: 2,
+    };
+    expect(parseWaecStoredAnswers(stored, ids)).toEqual([null, "B", "A"]);
+    expect(parseWaecStoredState(stored, ids)).toEqual({ answers: [null, "B", "A"], current: 2 });
+    // The plain list the first persistence build wrote still
+    // reads, with position 0.
+    expect(
+      parseWaecStoredState(
+        [
+          { id: "waec-mat-2024-002", chosen: "B" },
+          { id: "waec-mat-2024-001", chosen: null },
+          { id: "waec-mat-2024-003", chosen: "A" },
+        ],
+        ids,
+      ),
+    ).toEqual({ answers: [null, "B", "A"], current: 0 });
+  });
+
+  it("reads a missing, non-integer or out-of-range position as 0", () => {
+    const answers = [{ id: "waec-mat-2024-001", chosen: "B" }];
+    expect(parseWaecStoredState({ answers }, ids)).toEqual({
+      answers: ["B", null, null],
+      current: 0,
+    });
+    expect(parseWaecStoredState({ answers, current: 3 }, ids)).toEqual({
+      answers: ["B", null, null],
+      current: 0,
+    });
+    expect(parseWaecStoredState({ answers, current: -1 }, ids)).toEqual({
+      answers: ["B", null, null],
+      current: 0,
+    });
+    expect(parseWaecStoredState({ answers, current: 1.5 }, ids)).toEqual({
+      answers: ["B", null, null],
+      current: 0,
+    });
+    expect(parseWaecStoredState({ answers, current: "1" }, ids)).toEqual({
+      answers: ["B", null, null],
+      current: 0,
+    });
+    expect(parseWaecStoredState({ answers: "not-a-list", current: 1 }, ids)).toEqual({
+      answers: [null, null, null],
+      current: 0,
+    });
+  });
+
   it("reads the stored answers for a test, or all unanswered when there is no pin", async () => {
     mocks.findUnique.mockResolvedValue({
       answers: [
@@ -442,7 +497,37 @@ describe("stored WAEC answers (persistence)", () => {
     ]);
   });
 
-  it("stores the full answers list, and reports false when the pin is gone", async () => {
+  it("reads the stored position with the answers, or 0 for a plain list", async () => {
+    mocks.findUnique.mockResolvedValue({
+      answers: {
+        answers: [
+          { id: "waec-mat-2024-003", chosen: "D" },
+          { id: "waec-mat-2024-001", chosen: "A" },
+        ],
+        current: 2,
+      },
+    });
+    expect(await getWaecStoredState("user-1", "waec:mathematics:2024", ids)).toEqual({
+      answers: ["A", null, "D"],
+      current: 2,
+    });
+    // A row written before the position build holds a plain
+    // list: the answers still read, at position 0.
+    mocks.findUnique.mockResolvedValue({
+      answers: [{ id: "waec-mat-2024-001", chosen: "A" }],
+    });
+    expect(await getWaecStoredState("user-1", "waec:mathematics:2024", ids)).toEqual({
+      answers: ["A", null, null],
+      current: 0,
+    });
+    mocks.findUnique.mockResolvedValue(null);
+    expect(await getWaecStoredState("user-1", "waec:mathematics:2024", ids)).toEqual({
+      answers: [null, null, null],
+      current: 0,
+    });
+  });
+
+  it("stores the full answers list with the position, and reports false when the pin is gone", async () => {
     const answers = [
       { id: "waec-mat-2024-001", chosen: "A" },
       { id: "waec-mat-2024-002", chosen: null },
@@ -453,7 +538,16 @@ describe("stored WAEC answers (persistence)", () => {
     expect(mocks.updateMany).toHaveBeenCalledWith(
       expect.objectContaining({
         where: { userId: "user-1", sessionKey: "waec:mathematics:2024" },
-        data: { answers },
+        data: { answers: { answers, current: 0 } },
+      }),
+    );
+    expect(
+      await saveWaecAnswers("user-1", "waec:mathematics:2024", answers, 2),
+    ).toBe(true);
+    expect(mocks.updateMany).toHaveBeenCalledWith(
+      expect.objectContaining({
+        where: { userId: "user-1", sessionKey: "waec:mathematics:2024" },
+        data: { answers: { answers, current: 2 } },
       }),
     );
     mocks.updateMany.mockResolvedValue({ count: 0 });

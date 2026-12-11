@@ -1,9 +1,10 @@
 /**
  * Exam-active signal: while a student is taking a test, the test page
  * marks the document with a `data-exam-active` attribute holding which
- * kind of test it is ("mock" or "practice"), and the site header
- * watches it and locks its navigation (see SiteHeader). The flag is
- * cleared as soon as the test ends — submitted, timed out, or
+ * kind of test it is ("mock", "practice" or "waec"), and the site
+ * header watches it and locks its navigation (see SiteHeader) — and
+ * the footer navigation watches it too (see SiteFooterNav). The flag
+ * is cleared as soon as the test ends — submitted, timed out, or
  * auto-submitted — or when the test page unmounts, so navigation
  * always comes back. Safe to import on the server: every function
  * no-ops when there is no document.
@@ -16,7 +17,7 @@ export const EXAM_ACTIVE_ATTRIBUTE = "data-exam-active";
 export const EXAM_ACTIVE_EVENT = "exam-active-change";
 
 /** The kind of test in progress. */
-export type ExamKind = "mock" | "practice";
+export type ExamKind = "mock" | "practice" | "waec";
 
 export function isExamActive(): boolean {
   if (typeof document === "undefined") return false;
@@ -27,7 +28,7 @@ export function isExamActive(): boolean {
 export function getExamKind(): ExamKind | null {
   if (typeof document === "undefined") return null;
   const value = document.documentElement.getAttribute(EXAM_ACTIVE_ATTRIBUTE);
-  return value === "mock" || value === "practice" ? value : null;
+  return value === "mock" || value === "practice" || value === "waec" ? value : null;
 }
 
 /** Mark a test of `kind` as in progress, or clear the flag with null. */
@@ -63,7 +64,7 @@ export function subscribeExamKind(listener: (kind: ExamKind | null) => void): ()
   if (typeof window === "undefined") return () => {};
   const handler = (event: Event) => {
     const detail = (event as CustomEvent<{ kind?: unknown }>).detail;
-    if (detail?.kind === "mock" || detail?.kind === "practice" || detail?.kind === null) {
+    if (detail?.kind === "mock" || detail?.kind === "practice" || detail?.kind === "waec" || detail?.kind === null) {
       listener(detail.kind);
     }
   };

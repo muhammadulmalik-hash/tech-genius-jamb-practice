@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import QuestionImage from "./QuestionImage";
 import { createSubmitOnce, formatDuration } from "@/lib/jamb";
+import { setExamActive } from "@/lib/examLock";
 import type { WaecClientQuestion, WaecReviewItem } from "@/lib/waec";
 
 /**
@@ -50,9 +51,10 @@ import type { WaecClientQuestion, WaecReviewItem } from "@/lib/waec";
  * submitted and never shown a review — the submit button says
  * so, and a timed test that runs out with nothing answered
  * shows the time-up panel instead of a result. The student's
- * own picks ARE saved as they answer (see saveAnswersRequest
- * below): the score and review still live in this run only, so
- * the student's JAMB history is never mixed with WAEC results.
+ * own picks ARE saved as they answer, together with the
+ * question they are on (see saveAnswersRequest below): the
+ * score and review still live in this run only, so the
+ * student's JAMB history is never mixed with WAEC results.
  * There is no price or subscription mention in the room —
  * except the subscribe prompts, which have to say where to
  * subscribe.
@@ -109,17 +111,20 @@ const WAEC_ANSWERS_SAVE_DEBOUNCE_MS = 500;
 /**
  * Save the student's picked answers so far to the pin — the
  * full [{id, chosen}] list in pinned order, exactly as the
- * submit sends it. Saving is best-effort and never blocks
- * answering or navigation: a failed save is silent and retried
- * on the next pick, on pagehide, or at submit (and the submit
- * itself carries the answers). It records nothing about views
- * and serves no stem — restoring answers can never show a
+ * submit sends it — together with the display index they are
+ * on, so a refresh resumes the position as well as the picks.
+ * Saving is best-effort and never blocks answering or
+ * navigation: a failed save is silent and retried on the next
+ * pick, on pagehide, or at submit (and the submit itself
+ * carries the answers). It records nothing about views and
+ * serves no stem — restoring answers can never show a
  * question the student has not opened.
  */
 async function saveAnswersRequest(
   sessionKey: string,
   questionIds: string[],
   snapshot: (string | null)[],
+  current: number,
   signal?: AbortSignal,
   keepalive = false,
 ): Promise<void> {
@@ -130,6 +135,7 @@ async function saveAnswersRequest(
       body: JSON.stringify({
         sessionKey,
         answers: questionIds.map((id, i) => ({ id, chosen: snapshot[i] })),
+        current,
       }),
       ...(signal ? { signal } : {}),
       ...(keepalive ? { keepalive: true } : {}),
@@ -150,6 +156,7 @@ export default function WaecExamRoom({
   deadlineMs,
   durationMin,
   initialAnswers,
+  initialCurrent,
 }: {
   title: string;
   subject: string;
@@ -171,9 +178,29 @@ export default function WaecExamRoom({
    * carries on where the student left off instead of starting
    * empty. Omitted (or the wrong length) means all unanswered. */
   initialAnswers?: (string | null)[];
+  /** The display index the student was on when the test was
+   * last saved, restored from the pin when the test resumes —
+   * a refresh returns to the question they left, not to
+   * question 1. Omitted (or outside the paper) means 0. A
+   * restored position on a paywalled question shows the
+   * subscribe prompt there, exactly as if the student had
+   * navigated to it. */
+  initialCurrent?: number;
 }) {
   const total = questionIds.length;
-  const [current, setCurrent] = useState(0);
+  // The question the student was on — restored from the pin
+  // when the test resumes. currentRef mirrors it for the
+  // saves, which fire from timeouts and pagehide and so cannot
+  // read the render's value: every navigation updates both.
+  const restoredCurrent =
+    typeof initialCurrent === "number" &&
+    Number.isInteger(initialCurrent) &&
+    initialCurrent >= 0 &&
+    initialCurrent < total
+      ? initialCurrent
+      : 0;
+  const [current, setCurrent] = useState(restoredCurrent);
+  const currentRef = useRef<number>(restoredCurrent);
   // The student's picks so far — restored from the pin when
   // the test resumes, all unanswered otherwise. answersRef
   // always holds the latest picks for the save and the submit,
@@ -198,7 +225,13 @@ export default function WaecExamRoom({
       saveControllerRef.current?.abort();
       const controller = new AbortController();
       saveControllerRef.current = controller;
-      void saveAnswersRequest(sessionKey, questionIds, answersRef.current, controller.signal);
+      void saveAnswersRequest(
+        sessionKey,
+        questionIds,
+        answersRef.current,
+        currentRef.current,
+        controller.signal,
+      );
     }, WAEC_ANSWERS_SAVE_DEBOUNCE_MS);
   }
 
@@ -212,7 +245,14 @@ export default function WaecExamRoom({
         saveTimeoutRef.current = null;
       }
       saveControllerRef.current?.abort();
-      void saveAnswersRequest(sessionKey, questionIds, answersRef.current, undefined, true);
+      void saveAnswersRequest(
+        sessionKey,
+        questionIds,
+        answersRef.current,
+        currentRef.current,
+        undefined,
+        true,
+      );
     };
     window.addEventListener("pagehide", onPageHide);
     return () => {
@@ -223,6 +263,7 @@ export default function WaecExamRoom({
       }
     };
   }, [sessionKey, questionIds]);
+
   // The stems fetched so far, by display index — the display
   // fetch fills the one on screen, the prefetch fills the next.
   const [loaded, setLoaded] = useState<Map<number, WaecClientQuestion>>(new Map());
@@ -277,6 +318,26 @@ export default function WaecExamRoom({
   // not even when the student taps Submit in the same instant
   // the timer runs out.
   const submitterRef = useRef(createSubmitOnce());
+
+  // While the test is on, the top and bottom links are gone —
+  // not rendered at all — until the student submits. The room
+  // marks the document with the exam-active flag (see examLock),
+  // and the site header and footer navigation watch it: the
+  // header shows only a "WAEC test in progress" note and the
+  // footer navigation renders nothing. The flag clears when the
+  // test ends — the result screen or the time-up screen — or
+  // when this room unmounts, so navigation always comes back;
+  // a failed submit returns the room to answering, which sets
+  // the flag again. The paywall is still inside the answering
+  // stage, so the links stay gone there too: the subscribe
+  // prompt inside this room is the way out, and it never
+  // submits. Only this room sets the "waec" flag, so no other
+  // page — the /waec picker, the JAMB rooms, anything else —
+  // is affected.
+  useEffect(() => {
+    setExamActive(stage === "answering" || stage === "submitting" ? "waec" : null);
+    return () => setExamActive(null);
+  }, [stage]);
 
   const answeredCount = answers.filter((a) => a !== null).length;
   const question = loaded.get(current);
@@ -445,7 +506,7 @@ export default function WaecExamRoom({
     // Best-effort save of the picks before marking — not
     // awaited: the submit itself carries the answers, and a
     // failed save must never block the result.
-    void saveAnswersRequest(sessionKey, questionIds, answersRef.current);
+    void saveAnswersRequest(sessionKey, questionIds, answersRef.current, currentRef.current);
     try {
       const res = await fetch("/api/waec/attempts", {
         method: "POST",
@@ -523,7 +584,13 @@ export default function WaecExamRoom({
 
   function goTo(index: number) {
     setConfirmSubmit(false);
-    setCurrent(Math.max(0, Math.min(total - 1, index)));
+    const next = Math.max(0, Math.min(total - 1, index));
+    currentRef.current = next;
+    setCurrent(next);
+    // Moving counts as progress too: the position is saved
+    // with the picks, so a refresh returns to this question
+    // even when nothing was answered on it.
+    scheduleSave();
   }
 
   if (stage === "timeUp") {
