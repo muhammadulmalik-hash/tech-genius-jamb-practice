@@ -265,26 +265,28 @@ describe("ExamRoom question delivery", () => {
     );
     await renderRoom(shell);
     await click(buttonWith("Start practice"));
-    // One run of 10 up front; the rest of the section is not
-    // fetched yet.
-    expect(runFetches()).toEqual([[0, 1, 2, 3, 4, 5, 6, 7, 8, 9]]);
-    // Walk to question 6: four cached questions ahead is
+    // One run of 5 up front; the rest of the section is not
+    // fetched yet. (Five, not ten: a ten-stem Use of English
+    // run is a much bigger payload than a practice run, and
+    // it failed outright on slow connections.)
+    expect(runFetches()).toEqual([[0, 1, 2, 3, 4]]);
+    // Walk to question 3: two cached questions ahead is
     // below the trigger, so the next run is fetched in the
     // background while the student reads — before the
-    // boundary at question 11 is reached.
-    for (let i = 0; i < 5; i += 1) await click(buttonWith("Next"));
-    expect(container.textContent).toContain("Question 6 of 25");
+    // boundary at question 6 is reached.
+    for (let i = 0; i < 2; i += 1) await click(buttonWith("Next"));
+    expect(container.textContent).toContain("Question 3 of 25");
     expect(runFetches()).toEqual([
-      [0, 1, 2, 3, 4, 5, 6, 7, 8, 9],
-      [10, 11, 12, 13, 14, 15, 16, 17, 18, 19],
+      [0, 1, 2, 3, 4],
+      [5, 6, 7, 8, 9],
     ]);
-    // Crossing the boundary is instant: question 11 comes
+    // Crossing the boundary is instant: question 6 comes
     // from the cache, with only its view-recording fetch.
-    for (let i = 0; i < 5; i += 1) await click(buttonWith("Next"));
-    expect(container.textContent).toContain("Question 11 of 25");
-    expect(container.textContent).toContain(questions[10].question);
+    for (let i = 0; i < 3; i += 1) await click(buttonWith("Next"));
+    expect(container.textContent).toContain("Question 6 of 25");
+    expect(container.textContent).toContain(questions[5].question);
     expect(runFetches()).toHaveLength(2);
-    expect(recordingFetches(10)).toBe(1);
+    expect(recordingFetches(5)).toBe(1);
   });
 
   it("a run never crosses into the next subject section", async () => {
@@ -345,7 +347,7 @@ describe("ExamRoom question delivery", () => {
       const { shell, questions } = makeLongShell(25);
       let backgroundFailing = true;
       mockQuestionFetch((call) => {
-        if (call.kind === "run" && call.indices[0] === 10 && backgroundFailing) {
+        if (call.kind === "run" && call.indices[0] === 5 && backgroundFailing) {
           throw new TypeError("Failed to fetch");
         }
         return call.kind === "run"
@@ -357,21 +359,21 @@ describe("ExamRoom question delivery", () => {
       });
       await renderRoom(shell);
       await click(buttonWith("Start practice"));
-      // Walk to question 6: the background run for questions
-      // 11–20 starts — and keeps failing, silently.
-      for (let i = 0; i < 5; i += 1) await click(buttonWith("Next"));
-      expect(container.textContent).toContain("Question 6 of 25");
+      // Walk to question 3: the background run for questions
+      // 6–10 starts — and keeps failing, silently.
+      for (let i = 0; i < 2; i += 1) await click(buttonWith("Next"));
+      expect(container.textContent).toContain("Question 3 of 25");
       expect(container.textContent).not.toContain("Could not load this question");
       await act(async () => {
         await vi.advanceTimersByTimeAsync(10000);
       });
       expect(container.textContent).not.toContain("Could not load this question");
-      // The connection is back by the boundary: question 11
+      // The connection is back by the boundary: question 6
       // loads on display, with no error card.
       backgroundFailing = false;
-      for (let i = 0; i < 5; i += 1) await click(buttonWith("Next"));
-      expect(container.textContent).toContain("Question 11 of 25");
-      expect(container.textContent).toContain(questions[10].question);
+      for (let i = 0; i < 3; i += 1) await click(buttonWith("Next"));
+      expect(container.textContent).toContain("Question 6 of 25");
+      expect(container.textContent).toContain(questions[5].question);
       expect(container.textContent).not.toContain("Could not load this question");
     } finally {
       vi.useRealTimers();
@@ -463,6 +465,9 @@ describe("ExamRoom question delivery", () => {
           if (failing) throw new TypeError("Failed to fetch");
           return runResponse(QUESTIONS, call.indices);
         }
+        // The single-question fallback fails too: the
+        // connection is simply down.
+        if (failing) throw new TypeError("Failed to fetch");
         return okQuestion(call.index);
       });
       await renderRoom();
@@ -482,13 +487,103 @@ describe("ExamRoom question delivery", () => {
       await act(async () => {
         await vi.advanceTimersByTimeAsync(4000);
       });
+      // The run's four attempts are done; the room now falls
+      // back to fetching just this question, with its own
+      // automatic retries — still no error card.
       expect(attempts).toBe(4);
+      expect(container.textContent).not.toContain("Could not load this question");
+      await act(async () => {
+        await vi.advanceTimersByTimeAsync(7000);
+      });
       expect(container.textContent).toContain("Could not load this question");
       // The manual retry runs the fetch again — and succeeds
       // now that the connection is back.
       failing = false;
       await click(buttonWith("Try loading the question again"));
       expect(attempts).toBe(5);
+      expect(container.textContent).toContain(QUESTIONS[0].question);
+      expect(container.textContent).not.toContain("Could not load this question");
+    } finally {
+      vi.useRealTimers();
+    }
+  });
+
+  it("falls back to fetching just this question when the run keeps failing", async () => {
+    // The run — the biggest payload the room asks for —
+    // fails outright through every automatic retry, as a
+    // ten-stem Use of English run did on a near-dead
+    // connection while Practice loaded fine. Before any
+    // error card, the room fetches just this question: one
+    // stem succeeds where the run could not, its view is
+    // recorded by that fetch exactly once, and the student
+    // never sees the error card.
+    vi.useFakeTimers();
+    try {
+      let runAttempts = 0;
+      mockQuestionFetch((call) => {
+        if (call.kind === "run") {
+          runAttempts += 1;
+          throw new TypeError("Failed to fetch");
+        }
+        return okQuestion(call.index);
+      });
+      await renderRoom();
+      await click(buttonWith("Start practice"));
+      await act(async () => {
+        await vi.advanceTimersByTimeAsync(7000);
+      });
+      // Four display-run attempts, then the fallback stem
+      // lands and the rest of the run is chased in the
+      // background (the fifth run attempt).
+      expect(runAttempts).toBe(5);
+      expect(container.textContent).toContain(QUESTIONS[0].question);
+      expect(container.textContent).not.toContain("Could not load this question");
+      expect(recordingFetches(0)).toBe(1);
+    } finally {
+      vi.useRealTimers();
+    }
+  });
+
+  it("abandons a hung run fetch and retries instead of loading forever", async () => {
+    // A request that hangs on a near-dead connection never
+    // fails on its own, so without a cap the automatic retry
+    // would never fire. The first attempt hangs until the
+    // room abandons it; the retry lands and the question
+    // shows.
+    vi.useFakeTimers();
+    try {
+      let runAttempts = 0;
+      fetchMock.mockImplementation(async (url: string, init?: RequestInit) => {
+        const u = new URL(url, "http://localhost");
+        const run = u.searchParams.get("indices");
+        if (run !== null) {
+          const indices = run.split(",").map(Number);
+          fetchedCalls.push({ kind: "run", indices });
+          runAttempts += 1;
+          if (runAttempts === 1) {
+            // Hang until the room's timeout aborts the attempt.
+            await new Promise((_, reject) => {
+              init?.signal?.addEventListener("abort", () =>
+                reject(new DOMException("Aborted", "AbortError")),
+              );
+            });
+          }
+          return runResponse(QUESTIONS, indices);
+        }
+        const index = Number(u.searchParams.get("index"));
+        fetchedCalls.push({ kind: "single", index });
+        return okQuestion(index);
+      });
+      await renderRoom();
+      await click(buttonWith("Start practice"));
+      expect(runAttempts).toBe(1);
+      expect(container.textContent).toContain("Loading question");
+      // The cap abandons the hung attempt; the retry (1s
+      // later) lands.
+      await act(async () => {
+        await vi.advanceTimersByTimeAsync(13000);
+      });
+      expect(runAttempts).toBe(2);
       expect(container.textContent).toContain(QUESTIONS[0].question);
       expect(container.textContent).not.toContain("Could not load this question");
     } finally {
@@ -697,24 +792,24 @@ describe("ExamRoom question delivery", () => {
     mockBudgetServer(questions);
     await renderRoom(shell, false);
     await click(buttonWith("Start practice"));
-    // The first run is the whole free allowance: questions
-    // 1–10. Walking to question 6 triggers the background
-    // run for 11–20, but the budget left covers only the
-    // first few of those — the tail is withheld.
-    expect(runFetches()).toEqual([[0, 1, 2, 3, 4, 5, 6, 7, 8, 9]]);
-    for (let i = 0; i < 5; i += 1) await click(buttonWith("Next"));
-    expect(runFetches()).toHaveLength(2);
-    expect(runFetches()[1]).toEqual([10, 11, 12, 13, 14, 15, 16, 17, 18, 19]);
-    // Question 20's stem was withheld: opening it shows the
+    // Runs of five: questions 1–5, then 6–10 in the
+    // background. Walking to question 8 triggers the run for
+    // 11–15, but the budget left covers only the first few
+    // of those — the tail is withheld.
+    expect(runFetches()).toEqual([[0, 1, 2, 3, 4]]);
+    for (let i = 0; i < 7; i += 1) await click(buttonWith("Next"));
+    expect(container.textContent).toContain("Question 8 of 25");
+    expect(runFetches()[runFetches().length - 1]).toEqual([10, 11, 12, 13, 14]);
+    // Question 13's stem was withheld: opening it shows the
     // subscribe prompt at once, with no fetch made for it and
     // its stem nowhere on the page.
     const callsBefore = fetchMock.mock.calls.length;
-    await click(navButton(20));
+    await click(navButton(13));
     expect(container.textContent).toContain("You have viewed your 10 free questions");
-    expect(container.textContent).not.toContain(questions[19].question);
+    expect(container.textContent).not.toContain(questions[12].question);
     expect(container.textContent).not.toContain("Could not load this question");
     expect(fetchMock.mock.calls.length).toBe(callsBefore);
-    expect(recordingFetches(19)).toBe(0);
+    expect(recordingFetches(12)).toBe(0);
   });
 
   it("cached-but-undisplayed stems never count as views — the 11th opened question meets the paywall", async () => {
@@ -1277,6 +1372,21 @@ describe("ExamRoom refresh resume", () => {
     // result is written by the leave submit itself.
     expect(savedSession(MOCK_KEY)).not.toBeNull();
     expect(sessionStorage.getItem("tg-jamb-result")).toBeNull();
+    // Minimising only hid the page — it never unmounted, and
+    // the navigation asked for while hidden may have been
+    // dropped. Coming back to this same page must NOT
+    // continue the test: the room shows the submitted state,
+    // no question and no answer controls, and asks for the
+    // results again on return.
+    expect(container.textContent).toContain("Your mock exam has been submitted");
+    expect(container.textContent).not.toContain(MOCK_QUESTIONS[0].question);
+    expect(container.querySelector('input[type="radio"]')).toBeNull();
+    push.mockClear();
+    await act(async () => {
+      document.dispatchEvent(new Event("visibilitychange"));
+    });
+    expect(push).toHaveBeenCalledWith("/results");
+    expect(container.textContent).toContain("Your mock exam has been submitted");
 
     // Coming back to the test in the same tab (the back button
     // from the results) is a fresh visit, not a refresh: the

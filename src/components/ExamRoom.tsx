@@ -130,11 +130,12 @@ class QuestionFetchError extends Error {
 async function fetchQuestionStem(
   sessionKey: string,
   index: number,
+  signal?: AbortSignal,
 ): Promise<ClientQuestion | null> {
   const url =
     `/api/exam-questions?sessionKey=${encodeURIComponent(sessionKey)}` +
     `&index=${index}`;
-  const res = await fetch(url);
+  const res = await fetch(url, signal ? { signal } : undefined);
   if (res.status === 402) {
     const data = (await res.json().catch(() => ({}))) as {
       needsSubscription?: unknown;
@@ -154,14 +155,21 @@ async function fetchQuestionStem(
  * How many stems one run fetch asks for. A run covers the
  * question being opened and the next ones in its subject
  * section, so moving through them never waits on the network:
- * a 180-question mock is about 18 run fetches instead of 180
+ * a 180-question mock is about 36 run fetches instead of 180
  * single ones, and a flaky connection only has to work at the
- * run boundaries. Ten matches the free view budget, so a free
- * user's first run is their whole free allowance in one
- * request — and the server withholds anything past the
- * budget, so a run never carries an 11th stem.
+ * run boundaries. Five, not ten: the mock always starts with
+ * Use of English, whose stems (comprehension, summary and
+ * cloze passages) average well over twice the size of a
+ * typical practice subject's, so a ten-stem English run is a
+ * much bigger payload than the practice runs that load fine
+ * on the same slow connection — and it was that payload
+ * failing outright, through every retry, that left students
+ * on the error card. Five English stems are about the size
+ * of ten practice stems. The server still withholds anything
+ * past the free view budget, so a run never carries an 11th
+ * stem to a free user.
  */
-const QUESTION_RUN_SIZE = 10;
+const QUESTION_RUN_SIZE = 5;
 
 /**
  * How few cached questions ahead of the student triggers the
@@ -172,8 +180,10 @@ const QUESTION_RUN_SIZE = 10;
  * several questions of reading time to land on a slow
  * connection, and the gap between trigger and boundary is
  * what stops the background fetch firing again on every step.
+ * Three of a five-stem run: the background fetch starts with
+ * two questions of reading time still in hand.
  */
-const QUESTION_RUN_AHEAD_MIN = 5;
+const QUESTION_RUN_AHEAD_MIN = 3;
 
 /** A run of stems fetched in one request: the stems the budget allowed, by assembled index, and the indices it refused. */
 interface QuestionRun {
@@ -275,6 +285,17 @@ function runIndicesFrom(
 const QUESTION_FETCH_RETRY_DELAYS_MS = [1000, 2000, 4000];
 
 /**
+ * How long one stem-fetch attempt may run before it is
+ * abandoned and retried. Without a cap, a request that hangs
+ * on a near-dead connection never fails, so the automatic
+ * retry never fires and the student sits on "Loading
+ * question…" indefinitely. Twelve seconds is generous for a
+ * five-stem run even at a few KB/s, and short enough that a
+ * hung attempt is retried while the student still waits.
+ */
+const QUESTION_FETCH_TIMEOUT_MS = 12000;
+
+/**
  * Fetch stems, retrying transient failures automatically.
  * Every stem fetch retries this way — the run fetch that
  * opens a question and the background run fetch alike — so a
@@ -298,12 +319,24 @@ const QUESTION_FETCH_RETRY_DELAYS_MS = [1000, 2000, 4000];
  * exactly once, when the question is opened.
  */
 async function withQuestionFetchRetry<T>(
-  attemptFetch: () => Promise<T>,
+  attemptFetch: (signal: AbortSignal) => Promise<T>,
   isCancelled: () => boolean,
+  externalSignal?: AbortSignal,
 ): Promise<T> {
   for (let attempt = 0; ; attempt += 1) {
+    // One controller per attempt: the timeout abandons a hung
+    // attempt so the retry can fire, and the caller's own
+    // abort (a background run the student moved past) abandons
+    // it at once. A timeout abort is a transient failure and
+    // is retried; the caller's abort is cancellation, which
+    // isCancelled reports and the retry loop honours below.
+    const controller = new AbortController();
+    const onExternalAbort = () => controller.abort();
+    if (externalSignal?.aborted) controller.abort();
+    else externalSignal?.addEventListener("abort", onExternalAbort);
+    const timer = setTimeout(() => controller.abort(), QUESTION_FETCH_TIMEOUT_MS);
     try {
-      return await attemptFetch();
+      return await attemptFetch(controller.signal);
     } catch (error) {
       const delay = QUESTION_FETCH_RETRY_DELAYS_MS[attempt];
       const refusal =
@@ -311,6 +344,9 @@ async function withQuestionFetchRetry<T>(
       if (delay === undefined || refusal || isCancelled()) throw error;
       await new Promise((resolve) => setTimeout(resolve, delay));
       if (isCancelled()) throw error;
+    } finally {
+      clearTimeout(timer);
+      externalSignal?.removeEventListener("abort", onExternalAbort);
     }
   }
 }
@@ -537,6 +573,24 @@ export default function ExamRoom({
   // the effect re-runs whenever `loaded` changes, and a
   // recording already running must not be started again.
   const recordingRef = useRef<Set<number>>(new Set());
+  // The abort controller of each recording fetch in flight.
+  // A recording fetch is background work for a stem already on
+  // screen; when the student moves to a question whose stem
+  // is not loaded yet, that question comes first and the
+  // recordings give the connection up (see the display fetch)
+  // — an aborted recording is simply retried when the student
+  // comes back to that question, exactly like a failed one.
+  const recordingControllersRef = useRef<Map<number, AbortController>>(new Map());
+  // The display run fetch in flight, by assembled index and
+  // manual-retry count. The display effect re-runs whenever
+  // the stem cache changes (a background run or a recording
+  // landing), and without this it would start a second,
+  // duplicate run fetch for the same question while the first
+  // is still running — two large payloads competing for the
+  // same thin connection, each retrying. One fetch per
+  // question per attempt is enough: its stems merge into the
+  // cache whenever they land.
+  const displayFetchRef = useRef<{ index: number; attempt: number } | null>(null);
   // Assembled indices the server withheld from a run because
   // the free view budget is spent. The budget only shrinks
   // within a visit — paying reloads the page — so a refused
@@ -618,6 +672,21 @@ export default function ExamRoom({
   // Mirrors the paywall stage for the leave handlers, which run
   // outside React state: leaving to pay must NOT auto-submit.
   const paywallRef = useRef(false);
+  // True once the leave auto-submit has fired in THIS page.
+  // Minimising or switching away hides the page without
+  // unmounting it, and the navigation to /results the leave
+  // submit asks for may never happen while the page is hidden
+  // — so without this lock the student comes back to the same
+  // mounted room, still in the taking stage, and simply
+  // continues a test that was already submitted. Once set,
+  // the room renders the submitted state instead of the test
+  // and nothing in it can be answered, saved or fetched; on
+  // return to the page the navigation to /results is asked
+  // for again. A refresh is a new page with this unset, so
+  // the refresh-resume path is untouched. Practice never sets
+  // it: practice is never auto-submitted on leave.
+  const [leaveSubmitted, setLeaveSubmitted] = useState(false);
+  const leaveSubmittedRef = useRef(false);
 
   useEffect(() => {
     answersRef.current = answers;
@@ -774,7 +843,7 @@ export default function ExamRoom({
   // cleared the save, and a write here would bring the finished
   // session back to life on the next visit.
   useEffect(() => {
-    if (submittedRef.current) return;
+    if (submittedRef.current || leaveSubmittedRef.current) return;
     if (!booted || (stage !== "taking" && stage !== "paywall") || !order) return;
     // A legacy resume saves the restored exam back, exactly as
     // before; a new session saves only the shell — the stems are
@@ -803,10 +872,12 @@ export default function ExamRoom({
   // "Practice in progress").
   useEffect(() => {
     setExamActive(
-      stage === "taking" || stage === "paywall" ? (examMetaRef.current?.mode ?? null) : null,
+      !leaveSubmitted && (stage === "taking" || stage === "paywall")
+        ? (examMetaRef.current?.mode ?? null)
+        : null,
     );
     return () => setExamActive(null);
-  }, [stage]);
+  }, [stage, leaveSubmitted]);
 
   const finish = useCallback(
     async (finalAnswers: (number | null)[], wasAuto: boolean) => {
@@ -957,6 +1028,13 @@ export default function ExamRoom({
       return;
     const examNow = examMetaRef.current;
     if (!examNow || !leaveSubmitterRef.current.tryClaim()) return;
+    // Lock this page's room at once: the sitting is submitted
+    // from here on, whatever the navigation below does. If
+    // the page was only hidden (minimised, app switched) it
+    // stays mounted, and the student must come back to the
+    // submitted state — never to a test they can continue.
+    leaveSubmittedRef.current = true;
+    setLeaveSubmitted(true);
     const finalAnswers = answersRef.current;
     const submission: ScoreSubmission = {
       mode: examNow.mode,
@@ -1041,6 +1119,30 @@ export default function ExamRoom({
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [stage, autoSubmitOnLeave]);
 
+  // Coming back to a page whose sitting was leave-submitted:
+  // ask for the results again. The first navigation (asked
+  // for while the page was hidden) may have been dropped, and
+  // a page restored from the back/forward cache never
+  // remounts, so neither the mount-time marker check nor the
+  // first push can be relied on. The submitted-state render
+  // below is the backstop if this navigation also fails: the
+  // test itself is never shown again in this page.
+  useEffect(() => {
+    if (!leaveSubmitted) return;
+    const onVisible = () => {
+      if (document.visibilityState === "visible") router.push("/results");
+    };
+    const onPageShow = (event: PageTransitionEvent) => {
+      if (event.persisted) router.push("/results");
+    };
+    document.addEventListener("visibilitychange", onVisible);
+    window.addEventListener("pageshow", onPageShow);
+    return () => {
+      document.removeEventListener("visibilitychange", onVisible);
+      window.removeEventListener("pageshow", onPageShow);
+    };
+  }, [leaveSubmitted, router]);
+
   function startSession() {
     // eslint-disable-next-line react-hooks/purity -- starting the test is a user gesture, not a render: the start time is read once, when the student taps Start, and the timer is a fixed deadline from it.
     startedAtRef.current = Date.now();
@@ -1071,6 +1173,7 @@ export default function ExamRoom({
   // The progress save above runs on the new answers, so nothing is
   // lost when they leave to pay.
   function chooseAnswer(optionIndex: number) {
+    if (leaveSubmittedRef.current) return;
     const next = answers.map((a, i) => (i === displayIndex ? optionIndex : a));
     setAnswers(next);
     // Answering disarms a half-tapped submit, so a stray tap from
@@ -1092,6 +1195,7 @@ export default function ExamRoom({
   // so on a wide screen — where the question is already visible —
   // nothing moves.
   function goToQuestion(displayPosition: number) {
+    if (leaveSubmittedRef.current) return;
     setCurrent(displayPosition);
     questionRef.current?.scrollIntoView({ behavior: "smooth", block: "nearest" });
   }
@@ -1102,7 +1206,7 @@ export default function ExamRoom({
   // the paywall (they cannot answer meanwhile); on return, the
   // remaining time is what is left of the original 2 hours.
   useEffect(() => {
-    if (stage !== "taking" || examDurationMin === null) return;
+    if (stage !== "taking" || examDurationMin === null || leaveSubmitted) return;
     const endsAt = startedAtRef.current + examDurationMin * 60 * 1000;
     const tick = () => {
       const left = Math.max(0, Math.ceil((endsAt - Date.now()) / 1000));
@@ -1113,7 +1217,7 @@ export default function ExamRoom({
     const timer = setInterval(tick, 1000);
     return () => clearInterval(timer);
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [stage, examDurationMin]);
+  }, [stage, examDurationMin, leaveSubmitted]);
 
   const answeredCount = answers.filter((a) => a !== null).length;
   // The original question shown at the current display position.
@@ -1161,6 +1265,7 @@ export default function ExamRoom({
   // are answered). The other subjects stay locked until this one is
   // submitted.
   function startSection(sectionIndex: number) {
+    if (leaveSubmittedRef.current) return;
     const range = sectionRanges[sectionIndex];
     if (!range || !order) return;
     setActiveSection(sectionIndex);
@@ -1189,6 +1294,7 @@ export default function ExamRoom({
   // straight away; with more than one, the student picks the next
   // subject to start.
   function submitSection() {
+    if (leaveSubmittedRef.current) return;
     if (activeSection === null || !order) return;
     const finished = [...finishedSections, activeSection];
     setFinishedSections(finished);
@@ -1254,7 +1360,7 @@ export default function ExamRoom({
   // of the fetched stem (see the render below): a free user
   // never sees an 11th stem.
   useEffect(() => {
-    if (restoredExam) return;
+    if (restoredExam || leaveSubmitted) return;
     if (stage !== "taking" || activeSection === null || !order) return;
     const index = order[current];
     if (index === undefined) return;
@@ -1266,9 +1372,17 @@ export default function ExamRoom({
       // the view in the background.
       if (recordingRef.current.has(index)) return;
       recordingRef.current.add(index);
+      const controller = new AbortController();
+      recordingControllersRef.current.set(index, controller);
+      // A recording that hangs must not block re-recording
+      // forever: abandon it after the same cap as every other
+      // stem fetch, and the next visit to the question retries.
+      const timer = setTimeout(() => controller.abort(), QUESTION_FETCH_TIMEOUT_MS);
       setLoadError(null);
-      fetchQuestionStem(sessionKey, index)
+      fetchQuestionStem(sessionKey, index, controller.signal)
         .then((question) => {
+          clearTimeout(timer);
+          recordingControllersRef.current.delete(index);
           recordingRef.current.delete(index);
           if (cancelled) return;
           if (question === null) {
@@ -1283,6 +1397,8 @@ export default function ExamRoom({
           });
         })
         .catch(() => {
+          clearTimeout(timer);
+          recordingControllersRef.current.delete(index);
           recordingRef.current.delete(index);
           // Silent: the stem is on screen, and the recording
           // is retried when the student comes back to this
@@ -1310,12 +1426,30 @@ export default function ExamRoom({
     // merged even if the student has moved on by the time it
     // lands — they were paid for in bandwidth, and the next
     // run boundary is that much further away.
+    // One display fetch per question per attempt: this effect
+    // re-runs whenever the cache changes, and a duplicate run
+    // fetch would compete with the first for the same thin
+    // connection. The fetch already running merges its stems
+    // when they land, whoever is on screen by then.
+    if (
+      displayFetchRef.current?.index === index &&
+      displayFetchRef.current?.attempt === fetchAttempt
+    ) {
+      return;
+    }
+    displayFetchRef.current = { index, attempt: fetchAttempt };
     setLoadError(null);
     // The question on screen comes first: a background run
-    // still in flight gives the connection up to this fetch.
+    // still in flight gives the connection up to this fetch,
+    // and so do view-recording fetches for stems already on
+    // screen — an aborted recording is retried on return to
+    // that question, exactly like a failed one.
     if (backgroundRunRef.current) {
       backgroundRunRef.current.controller.abort();
       backgroundRunRef.current = null;
+    }
+    for (const controller of recordingControllersRef.current.values()) {
+      controller.abort();
     }
     const indices = runIndicesFrom(
       order,
@@ -1325,7 +1459,7 @@ export default function ExamRoom({
       refusedRef.current,
     );
     withQuestionFetchRetry(
-      () => fetchQuestionRun(sessionKey, indices),
+      (signal) => fetchQuestionRun(sessionKey, indices, signal),
       () => cancelled,
     )
       .then((run) => {
@@ -1333,15 +1467,62 @@ export default function ExamRoom({
         if (cancelled) return;
         if (run.refused.has(index)) setViewPaywalledFor(index);
       })
-      .catch(() => {
-        if (!cancelled) {
-          setLoadError("Could not load this question. Check your connection and try again.");
+      .catch(async (error: unknown) => {
+        // A refusal (any 4xx) is the server saying no — the
+        // single fetch would be refused too, so the error
+        // card shows at once, exactly as before. But a run
+        // that failed on the connection, through every retry,
+        // is not proof this question cannot load: a run is
+        // the biggest payload the room asks for (Use of
+        // English stems especially), and on a near-dead
+        // connection it can fail outright where one stem
+        // succeeds — the same reason Practice, with its
+        // smaller stems, loaded fine while the Mock did not.
+        // So before any error card, fall back to fetching
+        // just this question, with the same automatic retry.
+        // The single fetch records the view itself, so a
+        // landed fallback is recorded exactly once; a 402
+        // from it is the paywall, never an error card. The
+        // rest of the run is fetched in the background once
+        // this stem is on screen.
+        const refusal =
+          error instanceof QuestionFetchError && error.status < 500;
+        if (refusal || cancelled) {
+          if (!cancelled) {
+            setLoadError("Could not load this question. Check your connection and try again.");
+          }
+          return;
+        }
+        try {
+          const question = await withQuestionFetchRetry(
+            (signal) => fetchQuestionStem(sessionKey, index, signal),
+            () => cancelled,
+          );
+          if (question === null) {
+            refusedRef.current.add(index);
+            if (!cancelled) setViewPaywalledFor(index);
+            return;
+          }
+          recordedRef.current.add(index);
+          mergeRun({ stems: new Map([[index, question]]), refused: new Set() });
+        } catch {
+          if (!cancelled) {
+            setLoadError("Could not load this question. Check your connection and try again.");
+          }
+        }
+      })
+      .finally(() => {
+        if (
+          displayFetchRef.current?.index === index &&
+          displayFetchRef.current?.attempt === fetchAttempt
+        ) {
+          displayFetchRef.current = null;
         }
       });
     return () => {
       cancelled = true;
     };
-  }, [stage, activeSection, current, order, restoredExam, loaded, sessionKey, fetchAttempt, currentSection.start, currentSection.length, mergeRun]);
+  }, [stage, activeSection, current, order, restoredExam, loaded, sessionKey, fetchAttempt, currentSection.start, currentSection.length, mergeRun, leaveSubmitted]);
   // Fetch the next run in the background before the student
   // reaches the end of the cached one, so crossing the run
   // boundary never waits on the network either. The fetch
@@ -1361,9 +1542,14 @@ export default function ExamRoom({
   // more to fetch for them: the subscribe prompt is what
   // waits there, not a stem.
   useEffect(() => {
-    if (restoredExam) return;
+    if (restoredExam || leaveSubmitted) return;
     if (stage !== "taking" || activeSection === null || !order) return;
     if (!currentQuestion) return;
+    // The view recording for the question on screen comes
+    // first: a background run starting alongside it would
+    // split the same thin connection. The recording landing
+    // re-renders the room, and this effect runs again then.
+    if (recordingRef.current.size > 0) return;
     if (viewPaywalledFor === displayIndex) return;
     const sectionEnd = currentSection.start + currentSection.length;
     // How far the cache reaches ahead without a gap, and
@@ -1407,8 +1593,9 @@ export default function ExamRoom({
     const controller = new AbortController();
     backgroundRunRef.current = { fromPosition: firstGap, controller };
     withQuestionFetchRetry(
-      () => fetchQuestionRun(sessionKey, indices, controller.signal),
+      (signal) => fetchQuestionRun(sessionKey, indices, signal),
       () => controller.signal.aborted,
+      controller.signal,
     )
       .then((run) => {
         if (backgroundRunRef.current?.controller === controller) {
@@ -1423,7 +1610,7 @@ export default function ExamRoom({
         // Silent: the display fetch at the boundary retries
         // with the error card behind it.
       });
-  }, [stage, activeSection, current, order, restoredExam, currentQuestion, loaded, sessionKey, currentSection.start, currentSection.length, viewPaywalledFor, displayIndex, mergeRun]);
+  }, [stage, activeSection, current, order, restoredExam, currentQuestion, loaded, sessionKey, currentSection.start, currentSection.length, viewPaywalledFor, displayIndex, mergeRun, leaveSubmitted]);
   // Where the student comes back to after paying: this exact test,
   // with its subjects, shuffle and timing in the address. The saved
   // session in sessionStorage is what restores the same questions
@@ -1442,6 +1629,35 @@ export default function ExamRoom({
         </div>
         <div className="card mt-6">
           <p className="text-sm text-slate-600">Loading your test…</p>
+        </div>
+      </div>
+    );
+  }
+
+  // The leave auto-submit fired in this page (the student
+  // minimised, switched away or left): the sitting is
+  // submitted and this room never shows the test again, even
+  // if the navigation to the results was dropped while the
+  // page was hidden. Coming back lands here — or, once the
+  // return navigation above lands, on the results.
+  if (leaveSubmitted) {
+    return (
+      <div>
+        <LabBackground />
+        <div className="page-heading-panel">
+          <h1 className="page-title">{examTitle}</h1>
+        </div>
+        <div className="card mt-6">
+          <h2 className="text-lg font-extrabold tracking-tight text-tg-blue-deep">
+            Your mock exam has been submitted.
+          </h2>
+          <p className="mt-2 text-sm leading-relaxed text-slate-600">
+            You left the page while writing, so the mock was submitted automatically with the
+            answers you had given. This sitting cannot be continued.
+          </p>
+          <Link href="/results" className="btn btn-primary mt-4">
+            See your result
+          </Link>
         </div>
       </div>
     );
