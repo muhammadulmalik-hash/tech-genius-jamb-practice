@@ -1,0 +1,713 @@
+{
+ "collected": "2026-12-11",
+ "collectedBy": "year correction 2026-12-11: relabelled from bank file formerly labelled 2025 (adopted 2026-12-10 from DanTops composite page); genuine 2022 per adoption-reports/islamic-religious-studies-2022.md deep-search evidence",
+ "collectedSoFar": 50,
+ "diet": "single-paper-per-year (one paper per year; May/June and GCE not split)",
+ "note": "YEAR CORRECTION 2026-12-11: this 50-question objective set is the genuine May/June 2022 paper, not 2025. It was adopted 2026-12-10 as '2025' from DanTops' composite 2025 page (genuine 2025 theory bolted onto the 2022 objective set). Evidence (adoption-reports/islamic-religious-studies-2022.md, deep-search section): the stcharlesedu scanned booklet carrying this objective set plus the 2022 theory section dates to ~April 2023, two years before the 2025 sitting; StudentFirst, qandahelp and 9japastquestions all label this set 2022 and label the distinct set (Q1 'A lesson learnt from Quran chapter 109 is') 2025; May 2025 expo theory and a photographed printed WAEC 2025 Q1-Q5 match the distinct set. Question stems/options/keys/solutions are unchanged from the former 2025 file except ids (waec-irs-2025-* -> waec-irs-2022-*); earlier fixes stand: Q4 distractor 'as-sanat' corrected to 'as-Samad' per the scanned paper, Q9 typo 'Mkkah' -> 'Makkah', Q14 marked answer corrected to C 'Provision of shelter' (Q.65:6; 9JP 2022 keys shelter), Q48 stem typo 'Thre' -> 'The', Q26 solution rewritten (key B, 15 obligatory rak'ahs on Friday). One question flagged and excluded from the served set: Q38 (first king of Mali to accept Islam - DanTops keys Mansa Musa; Ibn Khaldun/WASSCE textbook name Barmandana; 9JP 2022 keys Barmandana). Recorded unresolved key disputes on this paper (not changed): Q9 an-Nasa'i (bank keys Khurasan; 9JP 2022 keys Makkah), Q23 Juz' subdivision (bank keys Manzil; 9JP 2022 keys Hizb). No diagram questions in this paper; no figures to download. The genuine 2025 paper is the distinct set now in waec-islamic-religious-studies-2025-objective.json.",
+ "optionsObserved": 4,
+ "paper": "WAEC Islamic Religious Studies 2022 Objective",
+ "purpose": "bank",
+ "qualityFlags": {
+  "diagramsNotDownloaded": [],
+  "diagramsSaved": [],
+  "duplicates": [],
+  "excludedNonObjective": "2022 theory section excluded (objective paper only), per DanTops 2022 / stcharlesedu booklet / StudentFirst 2022 theory preview: Q51 Hadith 1 (intentions); Q52 biography of Umar b. Khattab; Q53 write and translate Suratul-Falaq; Q54 teachings on Qadar; Q55 complete and translate Hadith 5 of an-Nawawi; Q56 how Salatus-Subh is performed. (The former file listed the 2025 theory here - that was the DanTops composite error.)",
+  "fixed": [
+   "waec-irs-2022-004",
+   "waec-irs-2022-009",
+   "waec-irs-2022-014",
+   "waec-irs-2022-048"
+  ],
+  "flagged": [
+   "waec-irs-2022-038"
+  ],
+  "notes": [
+   "YEAR CORRECTION 2026-12-11: relabelled 2025 -> 2022; see note and adoption-reports/islamic-religious-studies-2022.md. Slice/live copies are parent-owned and need the same swap before the next push.",
+   "Mechanical cleanup applied to solutions at original adoption: removed 'rn' line-break artefacts and fixed 'Zayn ibn Harithah' -> 'Zayd ibn Harithah' (Q8), 'Suratu ad-Dua' -> 'Suratu ad-Duha' (Q11), a garbled parenthetical (Q28), 'knowlege' -> 'knowledge' (Q32), and a truncated ending (Q47).",
+   "DanTops reorders options relative to the scanned paper; option letters here follow DanTops (9JP/qandahelp 2022 carry the same stems in the same order).",
+   "Unresolved key disputes recorded, not changed: Q9 (Khurasan vs 9JP Makkah), Q23 (Manzil vs 9JP Hizb), Q38 flagged (Mansa Musa vs Barmandana)."
+  ],
+  "solutionsRewritten": [
+   "waec-irs-2022-004",
+   "waec-irs-2022-008",
+   "waec-irs-2022-009",
+   "waec-irs-2022-010",
+   "waec-irs-2022-011",
+   "waec-irs-2022-014",
+   "waec-irs-2022-018",
+   "waec-irs-2022-021",
+   "waec-irs-2022-026",
+   "waec-irs-2022-028",
+   "waec-irs-2022-029",
+   "waec-irs-2022-032",
+   "waec-irs-2022-034",
+   "waec-irs-2022-035",
+   "waec-irs-2022-037",
+   "waec-irs-2022-039",
+   "waec-irs-2022-041",
+   "waec-irs-2022-043",
+   "waec-irs-2022-045",
+   "waec-irs-2022-047",
+   "waec-irs-2022-048"
+  ]
+ },
+ "questions": [
+  {
+   "correct": "B",
+   "id": "waec-irs-2022-001",
+   "number": 1,
+   "options": {
+    "A": "intention",
+    "B": "innovation",
+    "C": "faith",
+    "D": "worship"
+   },
+   "solution": "Hadith 5 of an-Nawawi (narrated by A'ishah) centres on prohibiting religious innovation (Bid'ah, Option B): 'Whoever introduces into this affair of ours something that does not belong to it shall have it rejected.'",
+   "stem": "The major teaching of Hadith 5 of an-Nawawi centres on"
+  },
+  {
+   "correct": "A",
+   "id": "waec-irs-2022-002",
+   "number": 2,
+   "options": {
+    "A": "Ihram",
+    "B": "Talbiyyah",
+    "C": "Tawaf",
+    "D": "Sa'y"
+   },
+   "solution": "The first rite of Hajj is entering ihram - a pilgrim's sacred state - when crossing the outer boundaries of Mecca called Miqat.",
+   "stem": "The state into which the pilgrim enters before the time of Hajj is"
+  },
+  {
+   "correct": "A",
+   "id": "waec-irs-2022-003",
+   "number": 3,
+   "options": {
+    "A": "Islam has a bright future",
+    "B": "man must strive to succeed in life",
+    "C": "after difficulty comes ease",
+    "D": "death is inevitable"
+   },
+   "solution": "Suratun-Nasr (Q.110), revealed regarding the peaceful Conquest of Makkah and tribes embracing Islam in multitudes, teaches that Allah grants decisive triumph and a bright future to Islam (Option A).",
+   "stem": "The major teaching in Surah an-Nasr(Q. 110) is that"
+  },
+  {
+   "correct": "A",
+   "id": "waec-irs-2022-004",
+   "number": 4,
+   "options": {
+    "A": "as-Samad",
+    "B": "al-Lat",
+    "C": "al-Manat",
+    "D": "al-Uzzah"
+   },
+   "solution": "The three principal idols/goddesses mentioned in the Qur'an (Q.53:19–20) as worshipped by pre-Islamic Arabs are al-Lat, al-Uzza, and al-Manat; as-Samad (one of the names of Allah) was not one of them (Option A).",
+   "stem": "The goddess of Jahiliyyah Arabs exclude"
+  },
+  {
+   "correct": "D",
+   "id": "waec-irs-2022-005",
+   "number": 5,
+   "options": {
+    "A": "foster sister",
+    "B": "late father-wife",
+    "C": "foster mother",
+    "D": "late wife's sister"
+   },
+   "solution": "A Muslim is only permitted to marry his late wife's sister.",
+   "stem": "A muslim is only permitted to marry his"
+  },
+  {
+   "correct": "A",
+   "id": "waec-irs-2022-006",
+   "number": 6,
+   "options": {
+    "A": "Hasan",
+    "B": "Qudsi",
+    "C": "Da'if",
+    "D": "Muttasil"
+   },
+   "solution": "In the science of Hadith, the next Sahih on authenticity is Hasan. Note that there are three primary ways to determine the authenticity(sihha) of a hadith: by attempting to determine whether there are \"other identical reports from other transmitters\", determining the reliability of the transmitters of the report; and the continuity of the chain of transmission of the hadith.",
+   "stem": "In the science of Hadith, the next Sahih on authenticity is"
+  },
+  {
+   "correct": "A",
+   "id": "waec-irs-2022-007",
+   "number": 7,
+   "options": {
+    "A": "183",
+    "B": "285",
+    "C": "286",
+    "D": "193"
+   },
+   "solution": "(2:183) Believers! Fasting is enjoined upon you, as it was enjoined upon those before you, that you become God-fearing.",
+   "stem": "Attainment of Allah's consciousness through fasting is mentioned in Qur'an 2 verse"
+  },
+  {
+   "correct": "A",
+   "id": "waec-irs-2022-008",
+   "number": 8,
+   "options": {
+    "A": "stoned by the people of Ta'if",
+    "B": "received joyously by the people",
+    "C": "allowed to stay for few days",
+    "D": "granted a conditional permit"
+   },
+   "solution": "By rejecting Muhammad's religion, the people of Ta'if ordered their children to throw rocks and stones at Muhammad and Zayd ibn Harithah to make them leave the city and never come back.",
+   "stem": "When Muhammad(S.A.W.) sought for protection in Ta'if in 620 C.E. he was"
+  },
+  {
+   "correct": "C",
+   "id": "waec-irs-2022-009",
+   "number": 9,
+   "options": {
+    "A": "Sijistan",
+    "B": "Makkah",
+    "C": "Khurasan",
+    "D": "Bukhara"
+   },
+   "solution": "Imam an-Nasa'i, a noted collector of hadith (sayings and actions of Prophet Muhammad), spent most of his life in Khurasan. He was born in Nasa, a city in Khurasan, and travelled extensively through the Islamic world to collect hadith. He eventually settled in Khurasan, where he spent his remaining days.",
+   "stem": "Imam an-Nasa'l spent his days in"
+  },
+  {
+   "correct": "C",
+   "id": "waec-irs-2022-010",
+   "number": 10,
+   "options": {
+    "A": "breastfeeding",
+    "B": "pregnancy",
+    "C": "old age",
+    "D": "menstruation"
+   },
+   "solution": "Even though fasting in Ramadan is mandatory upon every functional and able Muslim, Allah Almighty has pardoned and excused certain people from the act of fasting if they are unable to fast due to certain legitimate reasons. Individuals facing senility and old age are essentially exempt from fasting. With old age comes weakness, terminal illnesses, loss of mental faculties and extreme fragility, hence, it is believed that people in their old age are not required to fast at the cost of their health.",
+   "stem": "Permanent exemption from Ramadan fast may be occasioned by"
+  },
+  {
+   "correct": "C",
+   "id": "waec-irs-2022-011",
+   "number": 11,
+   "options": {
+    "A": "al-Kafirun",
+    "B": "an-Nas",
+    "C": "ad-Duha",
+    "D": "al-Falaq"
+   },
+   "solution": "Suratu ad-Duha did not begin with divine commandment to the Prophet. Surah Ad-Duha was revealed to the Prophet(S.A.W.)to relieve him of these negative feelings and to give him hope, positivity and the assurance that Allah is with him no matter what.",
+   "stem": "The following Suwar begin with divine command to the Prophet except Surah"
+  },
+  {
+   "correct": "B",
+   "id": "waec-irs-2022-012",
+   "number": 12,
+   "options": {
+    "A": "Trinity",
+    "B": "Monotheism",
+    "C": "Atheism",
+    "D": "Polytheism"
+   },
+   "solution": "Shirk in Islam refers to the sin of practicing idolatry or polytheism, i.e., the deification or worship of anyone or anything other than the singular God, Allah. Therefore, Trinity and Polytheism are forms of shirk. Atheism, although not a form of shirk, is also not in line with Islamic teachings. However, Monotheism, which is the belief in one God, is the fundamental belief in Islam and is not a form of shirk.",
+   "stem": "Which of the following is not a form of shirk according to the Qur'an?"
+  },
+  {
+   "correct": "D",
+   "id": "waec-irs-2022-013",
+   "number": 13,
+   "options": {
+    "A": "having good intentions",
+    "B": "sincerity in faith",
+    "C": "unnecessary questioning",
+    "D": "ability to control anger"
+   },
+   "solution": "Hadith 16 of an-Nawawi (narrated by Abu Hurayrah) teaches the importance of controlling anger (Option D), where the Prophet repeatedly counselled a questioner: 'Do not become angry.'",
+   "stem": "A major lesson contained in Hadith 16 of an-Nawawi is"
+  },
+  {
+   "correct": "C",
+   "id": "waec-irs-2022-014",
+   "number": 14,
+   "options": {
+    "A": "Domestic support",
+    "B": "Counselling",
+    "C": "Provision of shelter",
+    "D": "Provision of job"
+   },
+   "solution": "Provision of shelter is the husband's exclusive obligation: the Qur'an commands 'Lodge them [wives] where you dwell, according to your means' (Q.65:6), and shelter, food and clothing (nafaqah) are the husband's sole responsibility. Counselling is shared and domestic support is the wife's sphere; providing a job is not a marital obligation. (DanTops marks 'Provision of job'; the same question in the WAEC IRS 2022 paper is keyed 'Provision of shelter'.)",
+   "stem": "Which of this is an exclusive obligation of the husband?"
+  },
+  {
+   "correct": "D",
+   "id": "waec-irs-2022-015",
+   "number": 15,
+   "options": {
+    "A": "commands Muslims to marry more than one wife",
+    "B": "allows Muslims to divorce only when necessary",
+    "C": "discourages a Muslim from polygamy",
+    "D": "enjoins Muslims to marry righteous partners"
+   },
+   "solution": "Qur'an 24:32 is an injunction which enjoins Muslims to marry righteous partners (24:32) Marry those of you that are single, (whether men or women), and those of your male and female slaves that are righteous. If they are poor, Allah will enrich them out of His Bounty. Allah is Immensely Resourceful, All-Knowing.",
+   "stem": "Qur'an 24:32 is an injunction which"
+  },
+  {
+   "correct": "A",
+   "id": "waec-irs-2022-016",
+   "number": 16,
+   "options": {
+    "A": "Allah's Samad",
+    "B": "Wa lam yakunl-Lahu kufuwan ahad",
+    "C": "Qul Huwal-Lahu Ahad",
+    "D": "Lakum dinukum waliyadi"
+   },
+   "solution": "In Suratul-Ikhlas (Q.112), verse 2 is 'Allahus-Samad' (Option A), which immediately precedes verse 3 ('Lam yalid wa lam yulad').",
+   "stem": "\"Lam Yalid wa lam yulad\" (Q112:3) is preceded by"
+  },
+  {
+   "correct": "D",
+   "id": "waec-irs-2022-017",
+   "number": 17,
+   "options": {
+    "A": "Waging war in the course of Allah",
+    "B": "Writing religious books",
+    "C": "Performance of Hajj",
+    "D": "Suppressing one's selfish desires"
+   },
+   "solution": "According to the Prophet, the greatest Jihad is to battle your own soul to fight the evil within yourself.",
+   "stem": "Which of the following is the greatest form of Jihad according to the Prophet(S.A.W.)?"
+  },
+  {
+   "correct": "D",
+   "id": "waec-irs-2022-018",
+   "number": 18,
+   "options": {
+    "A": "do not be jealous",
+    "B": "mind your own business",
+    "C": "avoid vain talk",
+    "D": "do not get angry"
+   },
+   "solution": "The Prophet, peace be upon him, was once asked by a man to give him advice. The Prophet told him, \"La taghdab!\" Which means, \"Don't be angry!\" But the man didn't listen, and kept on repeating his request. The Prophet, peace be upon him, just kept on telling him the same answer, \"Don't be angry!",
+   "stem": "\"La taghdab\" in Hadith 16 means"
+  },
+  {
+   "correct": "D",
+   "id": "waec-irs-2022-019",
+   "number": 19,
+   "options": {
+    "A": "Alaq",
+    "B": "ad-Duha",
+    "C": "al-Kaafirun",
+    "D": "at-Tin"
+   },
+   "solution": "Suratut-Tin (Q.95, Option D) opens with four solemn oaths: by the fig, by the olive, by Mount Sinai, and by the secure city of Makkah.",
+   "stem": "The Surah which begins with four oaths is"
+  },
+  {
+   "correct": "A",
+   "id": "waec-irs-2022-020",
+   "number": 20,
+   "options": {
+    "A": "619 C.E.",
+    "B": "610 C.E.",
+    "C": "617 C.E.",
+    "D": "616 C.E."
+   },
+   "solution": "Khadija died in 'Ramadan of the year 10 after the Prophethood', i.e., in November 619 CE. Muhammad later called this tenth year the 'Year of Sorrow', as his uncle and protector Abu Talib also died at this time. Khadija is said to have been about 65 years old at the time of her death.",
+   "stem": "The Prophet lost his wife Khadija in the year"
+  },
+  {
+   "correct": "A",
+   "id": "waec-irs-2022-021",
+   "number": 21,
+   "options": {
+    "A": "A'ishah",
+    "B": "Hafsah",
+    "C": "Khadijah",
+    "D": "Fatimah"
+   },
+   "solution": "After the death of Muhammad, Aisha is regarded as the most reliable source in the teaching of the Hadith. Aisha's authentication of Muhammad's ways of prayer and his recitation of the Qur'an allowed for the development of knowledge of his sunnah of praying and reading verses of the Quran.",
+   "stem": "Who among the following played a major role in the transmission of Hadiths?"
+  },
+  {
+   "correct": "C",
+   "id": "waec-irs-2022-022",
+   "number": 22,
+   "options": {
+    "A": "Safar",
+    "B": "Kusuf",
+    "C": "Witr",
+    "D": "Jama'ah"
+   },
+   "solution": "Salatul-Witr (literally 'odd number', Option C) is the supererogatory night prayer performed after Isha before Fajr that concludes with at least a single odd rak'ah.",
+   "stem": "The supererogatory prayer with a single rak'ah is Salatul"
+  },
+  {
+   "correct": "A",
+   "id": "waec-irs-2022-023",
+   "number": 23,
+   "options": {
+    "A": "Manzil",
+    "B": "Rub",
+    "C": "Nisf",
+    "D": "Hizb"
+   },
+   "solution": "A Juz' of the Qur'an is not sub-divided into Manzil. A Juz' is one of the thirty parts of the Qur'an, each part is further divided into two 'Hizb' making it a total of 60 Hizb. Each Hizb is then further divided into four quarters, making a total of 240 quarters in the entire Qur'an. On the other hand, Manzil is a different system of dividing the Qur'an based on the places where the Prophet would stop and take a rest during his recitation of the Qur'an.",
+   "stem": "A Juz' of the Qur'an is sub-divided into the following except"
+  },
+  {
+   "correct": "D",
+   "id": "waec-irs-2022-024",
+   "number": 24,
+   "options": {
+    "A": "Hadith collection",
+    "B": "justice and administrative fairness",
+    "C": "tax collection",
+    "D": "Standardization of the Qur'an"
+   },
+   "solution": "He centralized the administration of the Caliphate and established an official standard version of the Qur'an.",
+   "stem": "The reign of Caliph Uthman b. Affan is known for"
+  },
+  {
+   "correct": "A",
+   "id": "waec-irs-2022-025",
+   "number": 25,
+   "options": {
+    "A": "875 C.E.",
+    "B": "892 C.E.",
+    "C": "888 C.E.",
+    "D": "886 C.E."
+   },
+   "solution": "Imam Bukhari died in 870 C.E. while Imam Muslim died in 875 C.E.",
+   "stem": "Imam Bukhari is to 870 C.E. as Imam Muslim is to"
+  },
+  {
+   "correct": "B",
+   "id": "waec-irs-2022-026",
+   "number": 26,
+   "options": {
+    "A": "2",
+    "B": "15",
+    "C": "18",
+    "D": "17"
+   },
+   "solution": "On Friday the Dhuhr prayer (4 rak'ahs) is replaced by Salatul-Jumu'ah (2 rak'ahs), so the day's obligatory total is Fajr 2 + Jumu'ah 2 + 'Asr 4 + Maghrib 3 + 'Isha' 4 = 15 rak'ahs (Option B).",
+   "stem": "The number of rak'ah in the obligatory prayers of Friday is"
+  },
+  {
+   "correct": "B",
+   "id": "waec-irs-2022-027",
+   "number": 27,
+   "options": {
+    "A": "2",
+    "B": "3",
+    "C": "5",
+    "D": "4"
+   },
+   "solution": "The word al-Qadr occurs three times in Qur'an chapter 97.",
+   "stem": "How many times does the word al-Qadr occur in Qur'an chapter 97?"
+  },
+  {
+   "correct": "D",
+   "id": "waec-irs-2022-028",
+   "number": 28,
+   "options": {
+    "A": "Quraysh",
+    "B": "Mustaliq",
+    "C": "Khuza'ah",
+    "D": "Sa'ad"
+   },
+   "solution": "Halimah al-Sa'diyah, was the foster-mother of the Islamic prophet Muhammad. Halimah and her husband were from the tribe of Sa'd b. Bakr, a subdivision of Hawazin (a large North Arabian tribe or group of tribes).",
+   "stem": "Halimah, the wet nurse of Muhammad (S.A.W.) hailed from the Banu"
+  },
+  {
+   "correct": "C",
+   "id": "waec-irs-2022-029",
+   "number": 29,
+   "options": {
+    "A": "Shaf' and Witr",
+    "B": "Zuhr and 'Asr",
+    "C": "Isha' and Fajr",
+    "D": "Maghrib and Isha'i"
+   },
+   "solution": "The Tahajjud is a special night prayer which is recommended(but not compulsory) for all muslims. Known as the best among the voluntary prayers, the Tahajjud is prayed after Isha (the obligatory nightly prayer) and before Fajr(the obligatory morning prayer).",
+   "stem": "The Tahajjud is observed between"
+  },
+  {
+   "correct": "B",
+   "id": "waec-irs-2022-030",
+   "number": 30,
+   "options": {
+    "A": "9",
+    "B": "10",
+    "C": "8",
+    "D": "11"
+   },
+   "solution": "Suratud-Duha(Q.93) has 11 verses in total. If the last verse is removed, the remaining verses are 10.",
+   "stem": "Without the last verse of Suratud-Duha(Q.93), the remaining verse are"
+  },
+  {
+   "correct": "D",
+   "id": "waec-irs-2022-031",
+   "number": 31,
+   "options": {
+    "A": "appreciate the mercy and grace of Allah",
+    "B": "give thanks and praises to Allah",
+    "C": "remember the day of Judgement",
+    "D": "worship none except Almighty Allah"
+   },
+   "solution": "Suratul-Fatihah(Q.1:5) translates to 'You alone we worship, and You alone we ask for help', which is an admonishment to Muslims to worship none except Almighty Allah.",
+   "stem": "Suratul-Fatihah(Q.1:5) admonishes muslims to"
+  },
+  {
+   "correct": "D",
+   "id": "waec-irs-2022-032",
+   "number": 32,
+   "options": {
+    "A": "arab and non-arab",
+    "B": "old and young",
+    "C": "muslim and non-muslim",
+    "D": "male and female"
+   },
+   "solution": "The Prophet Muhammad(S.A.W.) commanded knowledge upon all muslims(male and female), and urged them to seek knowledge as far as they could reach, and also to seek knowledge at all times.",
+   "stem": "According to the Hadith of the Prophet(S.A.W.), learning is obligatory for both the"
+  },
+  {
+   "correct": "C",
+   "id": "waec-irs-2022-033",
+   "number": 33,
+   "options": {
+    "A": "Tahajjud",
+    "B": "Tarawih",
+    "C": "Istikhara",
+    "D": "Istisqa"
+   },
+   "solution": "Salatul-Istikharah (Option C) is a two-rak'ah voluntary prayer followed by a prescribed supplication through which a Muslim seeks Allah's guidance when making an important decision.",
+   "stem": "To seek divine guidance, muslims are encouraged to perform Salat"
+  },
+  {
+   "correct": "B",
+   "id": "waec-irs-2022-034",
+   "number": 34,
+   "options": {
+    "A": "prayer",
+    "B": "security",
+    "C": "Allah",
+    "D": "Islam"
+   },
+   "solution": "Makkah is referred to in Qur'an chapter 95 verse 3 as the city of security. The verse says 'And [by] this secure city [Makkah],' which implies that Makkah is a city of security.",
+   "stem": "Makkah is referred to in Qur'an chapter 95 verse 3 as the city of"
+  },
+  {
+   "correct": "C",
+   "id": "waec-irs-2022-035",
+   "number": 35,
+   "options": {
+    "A": "Sijilmasa",
+    "B": "Jenne",
+    "C": "Awkar",
+    "D": "Awdaghast"
+   },
+   "solution": "The capital of the ancient Ghana empire was Awkar. The Ghana Empire was located in what is now southeastern Mauritania, western Mali, and eastern Senegal. Its capital city was Awkar.",
+   "stem": "The capital of the ancient Ghana empire was"
+  },
+  {
+   "correct": "D",
+   "id": "waec-irs-2022-036",
+   "number": 36,
+   "options": {
+    "A": "Fridays",
+    "B": "a day before Ramadan",
+    "C": "'Id days",
+    "D": "Mondays"
+   },
+   "solution": "Voluntary fasting (Sawm at-Tatawwu') is encouraged on Mondays and Thursdays (Option D) because, as the Prophet stated, human deeds are presented to Allah on those days (fasting is forbidden on 'Id days and singled-out Fridays).",
+   "stem": "Voluntary fasting is encouraged on"
+  },
+  {
+   "correct": "D",
+   "id": "waec-irs-2022-037",
+   "number": 37,
+   "options": {
+    "A": "Lord",
+    "B": "King",
+    "C": "Creator",
+    "D": "Judge"
+   },
+   "solution": "The last verse of Suratut-Tin (The Fig) in the Quran describes Allah as the 'Judge'. The verse is 'Is not Allah the most just of judges?' (95:8). Therefore, the correct answer is 'Judge'.",
+   "stem": "The last verse of Suratut-Tin describes Allah as the"
+  },
+  {
+   "correct": "C",
+   "flag": "ANSWER_DISPUTED: DanTops keys C (Mansa Musa) here and for the same question in its WAEC IRS 2022 paper, and africaexams agrees, but the historical record says otherwise: Ibn Khaldun names Barmandana as the first Muslim king of Mali, and the WASSCE history textbook states 'The first King of Mali to become a Muslim was Barmandana, who was reigning by the middle of the eleventh century' - about 250 years before Mansa Musa (r. 1312-1337). Marked answer C kept as shown; do not serve until the official WAEC key is confirmed.",
+   "id": "waec-irs-2022-038",
+   "number": 38,
+   "options": {
+    "A": "Sundiata",
+    "B": "Barmandana",
+    "C": "Mansa Musa",
+    "D": "Mansa Sulayman"
+   },
+   "solution": "Mansa Musa was the first king of the Mali empire to accept Islam.",
+   "stem": "The first king of the Mali empire to accept Islam was"
+  },
+  {
+   "correct": "D",
+   "id": "waec-irs-2022-039",
+   "number": 39,
+   "options": {
+    "A": "Tasu'a",
+    "B": "Ashura",
+    "C": "Sittah Shawwal",
+    "D": "Qada'"
+   },
+   "solution": "Qada is not a voluntary but obligatory fast. It is a fast that is observed as a make up fast after Ramadan to compensate for any missed fast or any shortcoming during Ramadan fast.",
+   "stem": "The following are voluntary fasting except"
+  },
+  {
+   "correct": "D",
+   "id": "waec-irs-2022-040",
+   "number": 40,
+   "options": {
+    "A": "frowns upon excessive questioning",
+    "B": "warns against backbiting",
+    "C": "encourages sincerity in all matters",
+    "D": "discourages innovations in religion"
+   },
+   "solution": "Hadith 5 of an-Nawawi warns Muslims to reject religious innovations (Bid'ah, Option D) not sanctioned by the Qur'an and Sunnah.",
+   "stem": "Muslims should pay attention to Hadith 5 of an-Nawawi because it"
+  },
+  {
+   "correct": "A",
+   "id": "waec-irs-2022-041",
+   "number": 41,
+   "options": {
+    "A": "an orphan",
+    "B": "a Prophet",
+    "C": "a hero",
+    "D": "a leader"
+   },
+   "solution": "'Alam yajidka yatiman fa'awa(Q.93:6) is a verse from the Quran which translates to 'Did He not find you an orphan and give [you] refuge?' This verse refers to Prophet Muhammad (S.A.W.) as an orphan, which is the correct answer.",
+   "stem": "'Alam yajidka yatiman fa'awa(Q.93:6) refers to Muhammad (S.A.W.) as"
+  },
+  {
+   "correct": "B",
+   "id": "waec-irs-2022-042",
+   "number": 42,
+   "options": {
+    "A": "was divided into three physical zones.",
+    "B": "had no inspired Prophet and revelation",
+    "C": "had desert border lines",
+    "D": "was surrounded by water in the West and South"
+   },
+   "solution": "Jāhiliyyah, in Islam, the period preceding the revelation of the Qur'an to the Prophet Muhammad. In Arabic the word means \"ignorance,\" or \"barbarism,\" and indicates a negative Muslim evaluation of pre-Islamic life and culture in Arabia as compared to the teachings and practices of Islam.",
+   "stem": "The period between the advent of Islam in Arabia is referred to as Jahiliyyah because Arabia"
+  },
+  {
+   "correct": "D",
+   "id": "waec-irs-2022-043",
+   "number": 43,
+   "options": {
+    "A": "protection",
+    "B": "success",
+    "C": "healing",
+    "D": "Guidance"
+   },
+   "solution": "The sixth verse of al-Fatiha is 'Guide us on the Straight Path'. This verse is a prayer for guidance, asking Allah to guide us on the right path, the path of those who have received His grace. Therefore, the correct answer is 'Guidance'.",
+   "stem": "The SIXTH verse of al-Fatiha is a prayer for"
+  },
+  {
+   "correct": "A",
+   "id": "waec-irs-2022-044",
+   "number": 44,
+   "options": {
+    "A": "Ad-Duha",
+    "B": "At-Tin",
+    "C": "Al-'Alaq",
+    "D": "Al-Qadr"
+   },
+   "solution": "Suratud-Duha (Q.93, Option A) is a Makkan Surah consisting of 11 verses revealed to console Prophet Muhammad and reassure him of Allah's continuous care.",
+   "stem": "Which of the following Suwar contains ELEVEN verses?"
+  },
+  {
+   "correct": "C",
+   "id": "waec-irs-2022-045",
+   "number": 45,
+   "options": {
+    "A": "almost abandoned his desire to spread Islam",
+    "B": "fainted and asked Allah's guidance and protection",
+    "C": "directed Khadija to cover him with a cloak",
+    "D": "sent Khadija to inform Waraqah b. Nawfal of the experience"
+   },
+   "solution": "After the Prophet's first revelation, he went to Khadija bint Khuwaylid and said, \"Cover me! Cover me!\" She covered him till his fear was over and after that he told her everything that had happened.",
+   "stem": "After the first encounter of Muhammad(S.A.W.) with Jibril(A.S.), he"
+  },
+  {
+   "correct": "A",
+   "id": "waec-irs-2022-046",
+   "number": 46,
+   "options": {
+    "A": "Hafiz",
+    "B": "Qari",
+    "C": "Qadi",
+    "D": "Katib"
+   },
+   "solution": "A Muslim who commits the entire Glorious Qur'an to memory is titled a Hafiz (Option A), whereas a Qari specializes in recitation rules and a Katib is a scribe.",
+   "stem": "A memorizer of the Qur'an is known as"
+  },
+  {
+   "correct": "B",
+   "id": "waec-irs-2022-047",
+   "number": 47,
+   "options": {
+    "A": "Sa'd",
+    "B": "Hashim",
+    "C": "Umayyad",
+    "D": "Qurayzah"
+   },
+   "solution": "Muhammad (S.A.W.) was born in or around the year 570 CE to the Banu Hashim clan of the Quraysh tribe.",
+   "stem": "The Prophet(S.A.W.) grew up among the Banu"
+  },
+  {
+   "correct": "B",
+   "id": "waec-irs-2022-048",
+   "number": 48,
+   "options": {
+    "A": "al-Qabli",
+    "B": "at-Tilawah",
+    "C": "al-Ba'di",
+    "D": "Sahw"
+   },
+   "solution": "The prostration of recitation(sujud tilawa) is a prostration(sujud) which occurs during the ritual Tilawa of Quran in Salah or outside it.",
+   "stem": "The prostration performed while reading the Qur'an is Sujud"
+  },
+  {
+   "correct": "B",
+   "id": "waec-irs-2022-049",
+   "number": 49,
+   "options": {
+    "A": "Qadr",
+    "B": "'Alaq",
+    "C": "Ikhlas",
+    "D": "Falaq"
+   },
+   "solution": "The very first revelation (verses 1–5 of the Qur'an revealed in Cave Hira via Angel Jibril: 'Iqra bismi Rabbikalladhi khalaq...') forms the opening of Suratul-'Alaq (Q.96, Option B).",
+   "stem": "The first revelation is contained in Suratul"
+  },
+  {
+   "correct": "D",
+   "id": "waec-irs-2022-050",
+   "number": 50,
+   "options": {
+    "A": "622 C.E.",
+    "B": "612 C.E.",
+    "C": "620 C.E.",
+    "D": "614 C.E."
+   },
+   "solution": "A'ishah bint Abi Bakr (R.A.), Mother of the Believers and distinguished Hadith narrator, was born in Makkah around 614 CE (Option D).",
+   "stem": "A'ishah the daughter of Abu-Bakr was born in the year"
+  }
+ ],
+ "source": "9japastquestions.com/questions/waec/islamic-religious-studies-irs/2022-objective + qandahelp 2022 (admin.qandahelp.com/waec-ssce-internal/islamic-studies/2022) + StudentFirst 2022 preview + stcharlesedu scanned booklet (~Apr 2023, objective Q1-Q25 + 2022 theory) + DanTops 2022; question content carried over unchanged from the file formerly labelled 2025 (DanTops composite: 2022 objective + 2025 theory)",
+ "subject": "Islamic Religious Studies",
+ "subjectSlug": "islamic-religious-studies",
+ "totalQuestions": 50,
+ "type": "objective",
+ "year": 2022
+}

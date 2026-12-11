@@ -1,0 +1,614 @@
+{
+ "collected": "2026-12-11",
+ "collectedBy": "myschoolbrod.com.ng free PDF (official WASSCE SC 2024 booklet scan) + expo key cross-check (no account, free)",
+ "collectedSoFar": 40,
+ "diet": "single-paper-per-year (one paper per year; May/June and GCE not split)",
+ "note": "Adopted into the WAEC bank 2026-12-11 from the free myschoolbrod.com.ng PDF of the official booklet (SC 5181, WASSCE (SC) 2024, Animal Husbandry 1, Objective Test, 40 minutes, 40 marks, paper code 518113): all 40 questions transcribed from the scan, four options A-D each, five diagrams cropped and saved. The PDF carries no answer key, so every key was vetted by subject knowledge against the expo key (fastanswer/examgreat: CCBCDBACCC AACCDACCAA ABBBAACCBA BCCCDABBAB). The expo key is demonstrably wrong on 7 questions - Q8 (hover, not incubator), Q11 (TT x tt = 100% Tt), Q18 (grower mash at 12 weeks), Q21 (proventriculus, not crop), Q23 (0.8x6x4 = 19.20), Q30 (legumes do not increase atmospheric nitrogen), Q38 (weeding difficulty is the disadvantage) - and the adopted keys differ there. Q24 is FLAGGED: horn thermoregulation makes I,II,III defensible while expo gives I,III and the booklet candidate ticked II,III, so no intended key is settleable; it is excluded from the served set (39 usable). Q6/Q19/Q21 keep the WAEC textbook combination with the ambiguity recorded in their notes. OPTION COUNT 4 matches the booklet instruction 'Each question is followed by four options lettered A to D'; no fifth option invented.",
+ "optionsObserved": 4,
+ "paper": "WAEC Animal Husbandry 2024 Objective",
+ "purpose": "bank",
+ "qualityFlags": {
+  "diagramsNotDownloaded": [],
+  "diagramsSaved": [
+   "/images/waec/animal-husbandry/2024/waec-2024-anh-obj-08.jpeg",
+   "/images/waec/animal-husbandry/2024/waec-2024-anh-obj-09.jpeg",
+   "/images/waec/animal-husbandry/2024/waec-2024-anh-obj-15.jpeg",
+   "/images/waec/animal-husbandry/2024/waec-2024-anh-obj-24.jpeg",
+   "/images/waec/animal-husbandry/2024/waec-2024-anh-obj-25.jpeg",
+   "/images/waec/animal-husbandry/2024/waec-2024-anh-obj-31.jpeg",
+   "/images/waec/animal-husbandry/2024/waec-2024-anh-obj-32.jpeg",
+   "/images/waec/animal-husbandry/2024/waec-2024-anh-obj-33.jpeg",
+   "/images/waec/animal-husbandry/2024/waec-2024-anh-obj-35.jpeg",
+   "/images/waec/animal-husbandry/2024/waec-2024-anh-obj-36.jpeg"
+  ],
+  "duplicates": [],
+  "excludedNonObjective": [],
+  "fixed": [
+   "waec-anh-2024-008",
+   "waec-anh-2024-011",
+   "waec-anh-2024-018",
+   "waec-anh-2024-021",
+   "waec-anh-2024-023",
+   "waec-anh-2024-030",
+   "waec-anh-2024-038"
+  ],
+  "flagged": [
+   "waec-anh-2024-024"
+  ],
+  "notes": [
+   "Complete paper: official booklet SC 5181 WASSCE (SC) 2024 Animal Husbandry 1, 40 questions/40 marks/40 minutes.",
+   "Expo key wrong on Q8, Q11, Q18, Q21, Q23, Q30, Q38 (see note); adopted keys vetted by subject knowledge.",
+   "Q24 flagged unsettleable (horn thermoregulation/defence/protection - three defensible combinations); 39 usable.",
+   "Diagrams cropped from the watermarked scan: Q8-9 brooder, Q15 egg-production chart, Q24-25 bull head, Q31-33 fowl pox, Q35-36 ear tag."
+  ]
+ },
+ "questions": [
+  {
+   "correct": "C",
+   "id": "waec-anh-2024-001",
+   "number": 1,
+   "options": {
+    "A": "seminal vesicles",
+    "B": "testis",
+    "C": "epididymis",
+    "D": "vas deferens"
+   },
+   "solution": "Spermatozoa mature and are stored in the epididymis.",
+   "stem": "In a bull, spermatozoa is stored in the"
+  },
+  {
+   "correct": "C",
+   "id": "waec-anh-2024-002",
+   "number": 2,
+   "options": {
+    "A": "enzyme production",
+    "B": "feed storage",
+    "C": "feed grinding",
+    "D": "hormone production"
+   },
+   "solution": "The muscular gizzard grinds feed, often with grit.",
+   "stem": "The main function of the gizzard is"
+  },
+  {
+   "correct": "B",
+   "id": "waec-anh-2024-003",
+   "number": 3,
+   "options": {
+    "A": "tuberculosis",
+    "B": "anthrax",
+    "C": "foot and mouth disease",
+    "D": "swine fever"
+   },
+   "solution": "Anthrax causes sudden death with dark blood oozing from natural openings.",
+   "stem": "A livestock disease in which blood oozes out of natural openings is"
+  },
+  {
+   "correct": "C",
+   "id": "waec-anh-2024-004",
+   "note": "Source excerpt misread 'ewe' as 'swello'; booklet scan reads 'in ewe to'.",
+   "number": 4,
+   "options": {
+    "A": "fatten for market",
+    "B": "increase milk yield",
+    "C": "stimulate multiple birth",
+    "D": "boost their immunity"
+   },
+   "solution": "Flushing (extra feed before mating) raises ovulation rate and multiple births.",
+   "stem": "Flushing is carried out in ewe to"
+  },
+  {
+   "correct": "D",
+   "id": "waec-anh-2024-005",
+   "number": 5,
+   "options": {
+    "A": "temperature",
+    "B": "ventilation",
+    "C": "humidity",
+    "D": "sunlight"
+   },
+   "solution": "Incubation needs controlled temperature, ventilation and humidity, not sunlight.",
+   "stem": "The factor which does not affect the incubation of egg is"
+  },
+  {
+   "correct": "B",
+   "id": "waec-anh-2024-006",
+   "note": "Soil type can matter for foundations/drainage in practice; B is the WAEC textbook combination and matches the expo key.",
+   "number": 6,
+   "options": {
+    "A": "I and II only",
+    "B": "I and III only",
+    "C": "II and III only",
+    "D": "I, II and III"
+   },
+   "solution": "Poultry-house siting turns on topography (drainage) and accessibility; soil type is the crop-farming factor in the WAEC list.",
+   "stem": "Which of the following factors affect the location of a poultry house? I. Topography II. Soil type III. Accessibility"
+  },
+  {
+   "correct": "A",
+   "id": "waec-anh-2024-007",
+   "number": 7,
+   "options": {
+    "A": "dipping",
+    "B": "docking",
+    "C": "dubbing",
+    "D": "desnooding"
+   },
+   "solution": "Dipping in acaricide controls ticks.",
+   "stem": "Ticks could be controlled by"
+  },
+  {
+   "correct": "A",
+   "diagramNote": "Diagram: brooder hover (I) and bulb (II) over chicks; questions 8 and 9. Figure cropped from the booklet scan and saved locally.",
+   "hasDiagram": true,
+   "id": "waec-anh-2024-008",
+   "image": "/images/waec/animal-husbandry/2024/waec-2024-anh-obj-08.jpeg",
+   "note": "Expo key marks C (incubator) - wrong: the diagram shows chicks under a hover, not eggs in an incubator.",
+   "number": 8,
+   "options": {
+    "A": "hoover",
+    "B": "brooder",
+    "C": "incubator",
+    "D": "hatcher"
+   },
+   "solution": "Part I is the hover (printed 'hoover'), the canopy over the heat source in a brooder; part II is the bulb.",
+   "stem": "The diagram below illustrates a management practice in poultry production. Study it and answer questions 8 and 9. The part labelled I is the"
+  },
+  {
+   "correct": "C",
+   "diagramNote": "Diagram: brooder hover (I) and bulb (II) over chicks; questions 8 and 9. Figure cropped from the booklet scan and saved locally.",
+   "hasDiagram": true,
+   "id": "waec-anh-2024-009",
+   "image": "/images/waec/animal-husbandry/2024/waec-2024-anh-obj-09.jpeg",
+   "number": 9,
+   "options": {
+    "A": "Lantern",
+    "B": "Stove",
+    "C": "Thermometer",
+    "D": "Heater"
+   },
+   "solution": "Part II is the heating bulb; a thermometer only measures temperature, it does not supply heat.",
+   "stem": "The diagram below illustrates a management practice in poultry production. Study it and answer questions 8 and 9. Which of the following equipment cannot perform similar function as the part labelled II?"
+  },
+  {
+   "correct": "C",
+   "id": "waec-anh-2024-010",
+   "number": 10,
+   "options": {
+    "A": "cold water",
+    "B": "glycerol",
+    "C": "liquid nitrogen",
+    "D": "ethanol"
+   },
+   "solution": "Semen straws are stored frozen in liquid nitrogen.",
+   "stem": "Semen for artificial insemination could be stored in"
+  },
+  {
+   "correct": "D",
+   "id": "waec-anh-2024-011",
+   "note": "Expo key marks A (50% TT) - genetically impossible from TT x tt.",
+   "number": 11,
+   "options": {
+    "A": "50% TT",
+    "B": "50% tt",
+    "C": "75% Tt",
+    "D": "100% Tt"
+   },
+   "solution": "TT x tt gives all Tt offspring (100%).",
+   "stem": "If a tall breed of sheep with genotype TT is crossed with a short breed with genotype tt, the genotype of the offspring will be"
+  },
+  {
+   "correct": "A",
+   "id": "waec-anh-2024-012",
+   "number": 12,
+   "options": {
+    "A": "cross breeding",
+    "B": "line breeding",
+    "C": "selection",
+    "D": "introduction"
+   },
+   "solution": "Mating two different breeds is cross breeding.",
+   "stem": "If a farmer mated two breeds of cattle for a livestock improvement program, the farmer is said to practice"
+  },
+  {
+   "correct": "C",
+   "id": "waec-anh-2024-013",
+   "number": 13,
+   "options": {
+    "A": "concentrate",
+    "B": "additives",
+    "C": "roughages",
+    "D": "supplement"
+   },
+   "solution": "Fibre-rich roughages keep the rabbit gut moving and prevent constipation.",
+   "stem": "To reduce constipation in a rabbit, it should be fed a diet which is rich in"
+  },
+  {
+   "correct": "C",
+   "id": "waec-anh-2024-014",
+   "number": 14,
+   "options": {
+    "A": "increase in feed consumption",
+    "B": "production of shell-less eggs",
+    "C": "decrease in egg production",
+    "D": "production of lean meat"
+   },
+   "solution": "Layers short of water cut feed intake and egg production falls.",
+   "stem": "Water deficiency in layers could lead to"
+  },
+  {
+   "correct": "D",
+   "diagramNote": "Diagram: bar chart, trays of eggs against months of lay 1-8; peak at month 6, falling at 7 and 8. Figure cropped from the booklet scan and saved locally.",
+   "hasDiagram": true,
+   "id": "waec-anh-2024-015",
+   "image": "/images/waec/animal-husbandry/2024/waec-2024-anh-obj-15.jpeg",
+   "number": 15,
+   "options": {
+    "A": "4 months",
+    "B": "5 months",
+    "C": "6 months",
+    "D": "7 months"
+   },
+   "solution": "Production peaks at month 6 (about 104 trays) and falls sharply by month 7, so the flock is terminated then.",
+   "stem": "The diagram below illustrates the egg production pattern of layers. Study it and answer question 15. In what month is it advisable for the farmer to terminate production?"
+  },
+  {
+   "correct": "A",
+   "id": "waec-anh-2024-016",
+   "number": 16,
+   "options": {
+    "A": "free",
+    "B": "tolerant",
+    "C": "resistant",
+    "D": "prone"
+   },
+   "solution": "Quarantine holds new animals apart until they are shown to be disease-free.",
+   "stem": "Farm animals are quarantined to ensure that they are disease"
+  },
+  {
+   "correct": "C",
+   "id": "waec-anh-2024-017",
+   "number": 17,
+   "options": {
+    "A": "controls the spread of diseases",
+    "B": "breaks the life cycle of parasites",
+    "C": "facilitates the breeding of animals",
+    "D": "enhances soil fertility"
+   },
+   "solution": "Pasture rotation controls disease and parasites and rests the soil; it does not facilitate breeding.",
+   "stem": "Which of the following statements is not an advantage of pasture rotation? It"
+  },
+  {
+   "correct": "D",
+   "id": "waec-anh-2024-018",
+   "note": "Expo key marks C (starter mash) - wrong for 12-week pullets.",
+   "number": 18,
+   "options": {
+    "A": "finisher mash",
+    "B": "chick mash",
+    "C": "starter mash",
+    "D": "grower mash"
+   },
+   "solution": "Pullets move from chick/starter mash to grower mash at about 8 weeks, so at 12 weeks they are on grower mash.",
+   "stem": "At 12 weeks, birds raised for egg production are fed with"
+  },
+  {
+   "correct": "A",
+   "id": "waec-anh-2024-019",
+   "note": "Stiff joints is the phosphorus-deficiency sign and delayed clotting is vitamin K in the WAEC lists; A is the intended calcium sign and matches the expo key.",
+   "number": 19,
+   "options": {
+    "A": "reduced milk yield",
+    "B": "stiff joints and muscular weakness",
+    "C": "delayed blood clotting",
+    "D": "loss of appetite"
+   },
+   "solution": "Calcium deficiency in lactating animals reduces milk yield (and causes milk fever/thin shells).",
+   "stem": "Deficiency of calcium in the diets of farm animals results in"
+  },
+  {
+   "correct": "A",
+   "id": "waec-anh-2024-020",
+   "number": 20,
+   "options": {
+    "A": "I and II only",
+    "B": "I and III only",
+    "C": "II and III only",
+    "D": "I, II and III"
+   },
+   "solution": "A special (fattening) diet and restricted movement put on weight early; vaccination protects health but does not itself add weight.",
+   "stem": "Which of the following activities would help to achieve early market weight of a calf? I. Placing it on a special diet II. Restricting its movement III. Regular vaccination"
+  },
+  {
+   "correct": "C",
+   "id": "waec-anh-2024-021",
+   "note": "Expo key marks A (crop) - the crop only stores/softens feed. Enzymes also act in the duodenum, but proventriculus is the WAEC poultry-digestion answer.",
+   "number": 21,
+   "options": {
+    "A": "crop",
+    "B": "gizzard",
+    "C": "proventriculus",
+    "D": "duodenum"
+   },
+   "solution": "The proventriculus is the glandular stomach where digestive enzymes act on feed in poultry.",
+   "stem": "Enzymatic digestion of feed in turkey takes place in the"
+  },
+  {
+   "correct": "B",
+   "id": "waec-anh-2024-022",
+   "number": 22,
+   "options": {
+    "A": "vitamin A",
+    "B": "vitamin C",
+    "C": "vitamin D",
+    "D": "vitamin E"
+   },
+   "solution": "Vitamin C (and the B group) are water-soluble; A, D and E are fat-soluble.",
+   "stem": "An example of a water soluble vitamin is"
+  },
+  {
+   "correct": "D",
+   "id": "waec-anh-2024-023",
+   "note": "Expo key marks B (₦4.80) - that is the kilograms, not the cost.",
+   "number": 23,
+   "options": {
+    "A": "₦1.20",
+    "B": "₦4.80",
+    "C": "₦10.80",
+    "D": "₦19.20"
+   },
+   "solution": "Feed used = 0.8 x 6 = 4.8 kg; cost = 4.8 x ₦4.00 = ₦19.20.",
+   "stem": "A group of poultry is fed 0.8 kg of feed per week. Determine the cost of feeding the birds for the next 6 weeks if 1 kg feed costs ₦4.00."
+  },
+  {
+   "correct": "C",
+   "diagramNote": "Diagram: head of a bull with horn labelled W; questions 24 and 25. Figure cropped from the booklet scan and saved locally.",
+   "flag": "Unsettleable as printed: horns also aid thermoregulation (vascular core, heat loss in tropical breeds), so I, II and III (D) is scientifically defensible, while the expo key gives I and III only (B) and the booklet candidate ticked II and III only (C). No single intended key can be established; excluded from the served set.",
+   "hasDiagram": true,
+   "id": "waec-anh-2024-024",
+   "image": "/images/waec/animal-husbandry/2024/waec-2024-anh-obj-24.jpeg",
+   "number": 24,
+   "options": {
+    "A": "I and II only",
+    "B": "I and III only",
+    "C": "II and III only",
+    "D": "I, II and III"
+   },
+   "solution": "The horn (W) is used for defence and protection.",
+   "stem": "The diagram below illustrates the head of a bull. Use it to answer questions 24 and 25. The part labelled W is used for I. thermoregulation II. defense III. protection"
+  },
+  {
+   "correct": "A",
+   "diagramNote": "Diagram: head of a bull with horn labelled W; questions 24 and 25. Figure cropped from the booklet scan and saved locally.",
+   "hasDiagram": true,
+   "id": "waec-anh-2024-025",
+   "image": "/images/waec/animal-husbandry/2024/waec-2024-anh-obj-25.jpeg",
+   "number": 25,
+   "options": {
+    "A": "Shoe",
+    "B": "Fertilizer",
+    "C": "Glue",
+    "D": "Comb"
+   },
+   "solution": "Horn makes combs, hoof-and-horn fertilizer and glue; shoes are made from hide/leather, not horn.",
+   "stem": "The diagram below illustrates the head of a bull. Use it to answer questions 24 and 25. Which of the following products may not be manufactured from the part labelled W?"
+  },
+  {
+   "correct": "A",
+   "id": "waec-anh-2024-026",
+   "number": 26,
+   "options": {
+    "A": "trachea",
+    "B": "diaphragm",
+    "C": "larynx",
+    "D": "bronchus"
+   },
+   "solution": "Air passes from the nostrils through the trachea (windpipe) to the lungs.",
+   "stem": "The organ which carries air from the nostrils to the lungs of farm animals is"
+  },
+  {
+   "correct": "C",
+   "id": "waec-anh-2024-027",
+   "number": 27,
+   "options": {
+    "A": "I and II only",
+    "B": "I and III only",
+    "C": "II and III only",
+    "D": "I, II and III"
+   },
+   "solution": "Ectoparasite pests transmit disease and irritate the animal; they do not consume its feed.",
+   "stem": "Pests of farm animals should be controlled because they I. consume feed II. transmit disease III. cause irritation"
+  },
+  {
+   "correct": "D",
+   "id": "waec-anh-2024-028",
+   "number": 28,
+   "options": {
+    "A": "servicing",
+    "B": "kidding",
+    "C": "breeding",
+    "D": "treading"
+   },
+   "solution": "Mating in poultry is called treading.",
+   "stem": "The act of mating in poultry is termed"
+  },
+  {
+   "correct": "B",
+   "id": "waec-anh-2024-029",
+   "number": 29,
+   "options": {
+    "A": "cover crops",
+    "B": "forage crops",
+    "C": "grain crops",
+    "D": "leguminous crops"
+   },
+   "solution": "Forage crops are grown for their vegetative parts as livestock feed.",
+   "stem": "Plants cultivated for their vegetative parts which are used in feeding livestock are called"
+  },
+  {
+   "correct": "D",
+   "id": "waec-anh-2024-030",
+   "note": "Expo key marks A (soil nitrogen) - that IS an advantage, so it cannot answer a 'does not include' stem.",
+   "number": 30,
+   "options": {
+    "A": "soil nitrogen",
+    "B": "forage production",
+    "C": "soil carbon capture",
+    "D": "atmospheric nitrogen"
+   },
+   "solution": "Legumes fix atmospheric nitrogen into the soil; they do not increase nitrogen in the atmosphere.",
+   "stem": "An advantage of incorporating legumes into rangelands does not include increase in"
+  },
+  {
+   "correct": "B",
+   "diagramNote": "Diagram: hen's head with spotted comb and wattle; questions 31 to 33. Figure cropped from the booklet scan and saved locally.",
+   "hasDiagram": true,
+   "id": "waec-anh-2024-031",
+   "image": "/images/waec/animal-husbandry/2024/waec-2024-anh-obj-31.jpeg",
+   "number": 31,
+   "options": {
+    "A": "Avian influenza",
+    "B": "Fowl pox",
+    "C": "Newcastle disease",
+    "D": "Fowl cholera"
+   },
+   "solution": "The wart-like spots on comb and wattle are the classic sign of fowl pox.",
+   "stem": "The diagram below illustrates a disease symptom in poultry. Use it to answer questions 31 to 33. The disease illustrated is"
+  },
+  {
+   "correct": "C",
+   "diagramNote": "Diagram: hen's head with spotted comb and wattle; questions 31 to 33. Figure cropped from the booklet scan and saved locally.",
+   "hasDiagram": true,
+   "id": "waec-anh-2024-032",
+   "image": "/images/waec/animal-husbandry/2024/waec-2024-anh-obj-32.jpeg",
+   "number": 32,
+   "options": {
+    "A": "bacterium",
+    "B": "fungus",
+    "C": "virus",
+    "D": "protozoon"
+   },
+   "solution": "Fowl pox is caused by a virus.",
+   "stem": "The diagram below illustrates a disease symptom in poultry. Use it to answer questions 31 to 33. The disease illustrated is caused by a"
+  },
+  {
+   "correct": "C",
+   "diagramNote": "Diagram: hen's head with spotted comb and wattle; questions 31 to 33. Figure cropped from the booklet scan and saved locally.",
+   "hasDiagram": true,
+   "id": "waec-anh-2024-033",
+   "image": "/images/waec/animal-husbandry/2024/waec-2024-anh-obj-33.jpeg",
+   "number": 33,
+   "options": {
+    "A": "quarantine",
+    "B": "isolation",
+    "C": "vaccination",
+    "D": "slaughtering"
+   },
+   "solution": "Fowl pox is best prevented by vaccination.",
+   "stem": "The diagram below illustrates a disease symptom in poultry. Use it to answer questions 31 to 33. The disease illustrated is best prevented by"
+  },
+  {
+   "correct": "C",
+   "id": "waec-anh-2024-034",
+   "number": 34,
+   "options": {
+    "A": "4 weeks",
+    "B": "5 weeks",
+    "C": "6 weeks",
+    "D": "7 weeks"
+   },
+   "solution": "120 / 20 = 6 weeks.",
+   "stem": "If an animal is to be given 20 ml of a drug per week, how many weeks will it take the animal to complete a 120 ml of the drug?"
+  },
+  {
+   "correct": "D",
+   "diagramNote": "Diagram: cow's head with numbered ear tag 777; questions 35 and 36. Figure cropped from the booklet scan and saved locally.",
+   "hasDiagram": true,
+   "id": "waec-anh-2024-035",
+   "image": "/images/waec/animal-husbandry/2024/waec-2024-anh-obj-35.jpeg",
+   "number": 35,
+   "options": {
+    "A": "notching",
+    "B": "branding",
+    "C": "tattooing",
+    "D": "tagging"
+   },
+   "solution": "The numbered tag (777) in the ear is ear tagging.",
+   "stem": "The diagram below illustrates a method of identification on a cow. Use it to answer questions 35 and 36. The diagram illustrates ear"
+  },
+  {
+   "correct": "A",
+   "diagramNote": "Diagram: cow's head with numbered ear tag 777; questions 35 and 36. Figure cropped from the booklet scan and saved locally.",
+   "hasDiagram": true,
+   "id": "waec-anh-2024-036",
+   "image": "/images/waec/animal-husbandry/2024/waec-2024-anh-obj-36.jpeg",
+   "number": 36,
+   "options": {
+    "A": "the tags may be lost",
+    "B": "it is not visible over long distance",
+    "C": "it is not durable",
+    "D": "it may cause irritation to the animal"
+   },
+   "solution": "Ear tags can be torn out and lost.",
+   "stem": "The diagram below illustrates a method of identification on a cow. Use it to answer questions 35 and 36. A disadvantage of applying the method illustrated is that"
+  },
+  {
+   "correct": "B",
+   "id": "waec-anh-2024-037",
+   "number": 37,
+   "options": {
+    "A": "I and II only",
+    "B": "I and III only",
+    "C": "II and III only",
+    "D": "I, II and III"
+   },
+   "solution": "Semen is collected with a dummy and an artificial vagina; an elastrator is for castration.",
+   "stem": "Methods of semen collection in farm animals involve the use of I. dummy II. elastrator III. artificial vagina"
+  },
+  {
+   "correct": "C",
+   "id": "waec-anh-2024-038",
+   "note": "Expo key marks B - wrong: legumes are precisely the crude-protein source in the mixture.",
+   "number": 38,
+   "options": {
+    "A": "the legumes add nitrogen to the soil",
+    "B": "the animals may not have access to crude protein",
+    "C": "weeding of pasture might be difficult",
+    "D": "it provides variety of forage to animals"
+   },
+   "solution": "In a grass-legume mixture, selective weeding is difficult; the other options are advantages.",
+   "stem": "A disadvantage of a mixture of grass and legumes on a pasture is that"
+  },
+  {
+   "correct": "A",
+   "id": "waec-anh-2024-039",
+   "number": 39,
+   "options": {
+    "A": "Irrigation",
+    "B": "Burning",
+    "C": "Fertilizer application",
+    "D": "Weed control"
+   },
+   "solution": "Irrigation keeps pasture growing through the dry season, ensuring fresh grass all year.",
+   "stem": "Which of the following practices will mostly ensure the availability of fresh grasses all-year-round on a pasture?"
+  },
+  {
+   "correct": "B",
+   "id": "waec-anh-2024-040",
+   "number": 40,
+   "options": {
+    "A": "abomasum",
+    "B": "omasum",
+    "C": "rumen",
+    "D": "reticulum"
+   },
+   "solution": "The omasum has many leaf-like folds (the 'manyplies').",
+   "stem": "The chamber of a ruminant stomach with multiple folding appearance is called"
+  }
+ ],
+ "source": "myschoolbrod.com.ng/2025/04/waec-animal-husbandry-objective-2024.html (free Google Drive PDF, 2.84 MiB, official booklet scan) - verified and adopted 2026-12-11 against fastanswer.com.ng/examgreat.com 2024 expo key",
+ "subject": "Animal Husbandry",
+ "subjectSlug": "animal-husbandry",
+ "totalQuestions": 40,
+ "type": "objective",
+ "year": 2024
+}
