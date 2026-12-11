@@ -50,6 +50,16 @@ import type { WaecClientQuestion, WaecReviewItem } from "@/lib/waec";
  * time remains, and a timed test that runs out while the student
  * is at the paywall submits the answers they have.
  *
+ * At the top of the room sits the jump-to-question
+ * navigator, as in Practice by Subject: every question in
+ * the paper as a numbered button, with a Hide/Show toggle,
+ * the current question marked, answered questions shaded,
+ * and a legend. Tapping a number jumps to that question —
+ * through the same display fetch as Previous/Next, so the
+ * view budget and the question-11 paywall apply exactly as
+ * they do to any other navigation: the navigator shows
+ * numbers only, never a stem.
+ *
  * The correct answers and worked solutions never reach this
  * component: they come back from POST /api/waec/attempts only
  * after the student submits. A 0-answer test is never
@@ -448,6 +458,16 @@ export default function WaecExamRoom({
   const [loaded, setLoaded] = useState<Map<number, WaecClientQuestion>>(new Map());
   const [stage, setStage] = useState<Stage>("answering");
   const [confirmSubmit, setConfirmSubmit] = useState(false);
+  // The numbered navigator at the top of the room, as in
+  // Practice by Subject — open by default; the student can
+  // hide it to get it out of the way, and show it again with
+  // the same toggle. That toggle is the only thing that ever
+  // hides the numbers: the links-gone rule for the site
+  // header and footer never touches them.
+  const [navOpen, setNavOpen] = useState(true);
+  // The question card, so jumping from the navigator at the
+  // top of the room brings the question into view.
+  const questionRef = useRef<HTMLDivElement | null>(null);
   const [result, setResult] = useState<{
     correct: number;
     total: number;
@@ -858,7 +878,7 @@ export default function WaecExamRoom({
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [timed, deadlineMs, stage]);
 
-  function goTo(index: number) {
+  function goTo(index: number, fromNavigator = false) {
     setConfirmSubmit(false);
     const next = Math.max(0, Math.min(total - 1, index));
     currentRef.current = next;
@@ -867,6 +887,14 @@ export default function WaecExamRoom({
     // with the picks, so a refresh returns to this question
     // even when nothing was answered on it.
     scheduleSave();
+    // Jump to a numbered question from the navigator at the
+    // top of the room: bring the question into view, as
+    // Practice by Subject does. "nearest" scrolls only as far
+    // as needed, so on a wide screen — where the question is
+    // already visible — nothing moves.
+    if (fromNavigator) {
+      questionRef.current?.scrollIntoView({ behavior: "smooth", block: "nearest" });
+    }
   }
 
   if (stage === "timeUp") {
@@ -990,8 +1018,73 @@ export default function WaecExamRoom({
         <p className="alert alert-warn mt-4">{submitError}</p>
       )}
 
+      {/* The jump-to-question navigator at the top of the
+          room, as in Practice by Subject: numbered buttons
+          for the whole paper, a Hide/Show toggle, the
+          answered count and the legend. It stays up through
+          loading and the paywall, so the student can always
+          jump back to a question they have opened; jumping
+          to one past the view budget shows the subscribe
+          prompt below, with no stem, exactly as navigating
+          there with Next does. */}
+      <aside aria-label="Question navigator" className="card mt-4 p-4 sm:p-4">
+        <div className="flex items-center justify-between gap-2">
+          <h2 className="text-sm font-bold text-tg-blue-deep">Jump to a question</h2>
+          <button
+            type="button"
+            onClick={() => setNavOpen((o) => !o)}
+            aria-expanded={navOpen}
+            className="text-xs font-bold text-tg-blue underline"
+          >
+            {navOpen ? "Hide" : "Show"}
+          </button>
+        </div>
+        <p className="mt-1 text-xs text-slate-500">
+          {answeredCount} of {total} answered
+        </p>
+        {navOpen && (
+          <>
+            <div className="mt-3 grid max-h-80 grid-cols-8 gap-1.5 overflow-y-auto pr-1 sm:grid-cols-10">
+              {questionIds.map((id, i) => (
+                <button
+                  key={id}
+                  type="button"
+                  onClick={() => goTo(i, true)}
+                  aria-label={`Question ${i + 1}`}
+                  aria-current={i === current ? "true" : undefined}
+                  title={`Question ${i + 1}`}
+                  className={`flex h-10 items-center justify-center rounded-lg border text-sm font-bold transition-colors ${
+                    i === current
+                      ? "border-tg-blue bg-tg-blue text-white"
+                      : answers[i] !== null
+                        ? "border-tg-blue bg-tg-mist text-tg-blue-deep"
+                        : "border-slate-300 bg-white text-slate-700 hover:border-tg-blue"
+                  }`}
+                >
+                  {i + 1}
+                </button>
+              ))}
+            </div>
+            <div className="mt-3 flex flex-wrap gap-x-3 gap-y-1 text-xs text-slate-500">
+              <span className="flex items-center gap-1">
+                <span className="inline-block h-3 w-3 rounded-sm border border-tg-blue bg-tg-blue" />
+                You are here
+              </span>
+              <span className="flex items-center gap-1">
+                <span className="inline-block h-3 w-3 rounded-sm border border-tg-blue bg-tg-mist" />
+                Answered
+              </span>
+              <span className="flex items-center gap-1">
+                <span className="inline-block h-3 w-3 rounded-sm border border-slate-300 bg-white" />
+                Not answered
+              </span>
+            </div>
+          </>
+        )}
+      </aside>
+
       {viewPaywalledFor === current ? (
-        <div className="card mt-4">
+        <div ref={questionRef} className="card mt-4">
           <p className="eyebrow">Full usage</p>
           <h2 className="section-title mt-1">You have viewed your 10 free questions</h2>
           <p className="mt-3 text-sm leading-relaxed text-slate-600">
@@ -1032,7 +1125,7 @@ export default function WaecExamRoom({
           </p>
         </div>
       ) : loadError ? (
-        <div className="card mt-4">
+        <div ref={questionRef} className="card mt-4">
           <p className="text-sm text-slate-600">{loadError}</p>
           <button
             type="button"
@@ -1046,11 +1139,11 @@ export default function WaecExamRoom({
           </button>
         </div>
       ) : !question ? (
-        <div className="card mt-4">
+        <div ref={questionRef} className="card mt-4">
           <p className="text-sm text-slate-600">Loading question…</p>
         </div>
       ) : (
-        <div className="card mt-4">
+        <div ref={questionRef} className="card mt-4">
           <div className="flex flex-wrap items-baseline justify-between gap-2">
             <p className="font-bold text-tg-blue-deep">
               Question {current + 1} of {total}
@@ -1107,28 +1200,7 @@ export default function WaecExamRoom({
       )}
 
       <div className="card mt-4">
-        <p className="text-sm font-bold text-tg-blue-deep">Jump to a question</p>
-        <div className="mt-3 flex flex-wrap gap-2">
-          {questionIds.map((id, i) => (
-            <button
-              key={id}
-              type="button"
-              onClick={() => goTo(i)}
-              aria-label={`Question ${i + 1}`}
-              aria-current={i === current}
-              className={`h-9 w-9 rounded-lg border text-sm font-bold ${
-                i === current
-                  ? "border-tg-blue bg-tg-blue text-white"
-                  : answers[i] !== null
-                    ? "border-tg-blue bg-sky-50 text-tg-blue-deep"
-                    : "border-slate-300 bg-white text-slate-700 hover:border-tg-blue"
-              }`}
-            >
-              {i + 1}
-            </button>
-          ))}
-        </div>
-        <div className="mt-5">
+        <div>
           <button
             type="button"
             className="btn btn-primary"

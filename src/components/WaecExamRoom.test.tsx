@@ -9,6 +9,12 @@ import type { WaecClientQuestion, WaecReviewItem } from "@/lib/waec";
 // React 19's act() needs this flag in a test environment.
 (globalThis as { IS_REACT_ACT_ENVIRONMENT?: boolean }).IS_REACT_ACT_ENVIRONMENT = true;
 
+// jsdom does not implement scrollIntoView; the room calls it when
+// jumping from the navigator.
+if (typeof Element !== "undefined" && !Element.prototype.scrollIntoView) {
+  Element.prototype.scrollIntoView = () => {};
+}
+
 function makeQuestions(count: number): WaecClientQuestion[] {
   return Array.from({ length: count }, (_, i) => {
     const n = i + 1;
@@ -738,6 +744,139 @@ describe("WaecExamRoom — delivery", () => {
     expect(el.textContent).not.toContain("You have viewed your 10 free questions");
     expect(runFetches().some((u) => u.includes("indices=10,11,12,13,14,15,16,17,18,19"))).toBe(true);
     expect(runFetches().some((u) => u.includes("indices=20,21,22,23,24"))).toBe(true);
+  });
+});
+
+describe("WaecExamRoom — jump-to-question navigator", () => {
+  it("renders at the top of the room with every question number, as in Practice by Subject", async () => {
+    fetchMock.mockImplementation(async (url: string) =>
+      serveQuestions(String(url), makeQuestions(80)),
+    );
+    const el = renderRoom({ questionIds: makeQuestions(80).map((q) => q.id) });
+    await flush();
+    const nav = el.querySelector('[aria-label="Question navigator"]');
+    expect(nav).not.toBeNull();
+    // At the top: the navigator comes before the question card.
+    const questionHeading = [...el.querySelectorAll("p")].find((p) =>
+      p.textContent?.includes("Question 1 of 80"),
+    );
+    expect(questionHeading).toBeDefined();
+    expect(
+      nav!.compareDocumentPosition(questionHeading!) &
+        Node.DOCUMENT_POSITION_FOLLOWING,
+    ).toBeTruthy();
+    // The whole paper is numbered — an 80-question English
+    // paper included — with the toggle, count and legend.
+    expect(nav!.querySelectorAll('button[aria-label^="Question"]').length).toBe(80);
+    expect(nav!.querySelector('button[aria-label="Question 80"]')).not.toBeNull();
+    expect(nav!.textContent).toContain("Jump to a question");
+    expect(nav!.textContent).toContain("0 of 80 answered");
+    expect(nav!.textContent).toContain("You are here");
+    expect(nav!.textContent).toContain("Answered");
+    expect(nav!.textContent).toContain("Not answered");
+    const toggle = [...nav!.querySelectorAll("button")].find(
+      (b) => b.textContent === "Hide",
+    );
+    expect(toggle).toBeDefined();
+    expect(toggle!.getAttribute("aria-expanded")).toBe("true");
+    // The current question is marked.
+    expect(
+      nav!.querySelector('button[aria-label="Question 1"]')!.getAttribute("aria-current"),
+    ).toBe("true");
+  });
+
+  it("the Hide/Show toggle collapses and expands the numbers", async () => {
+    const el = renderRoom();
+    await flush();
+    const nav = () => el.querySelector('[aria-label="Question navigator"]')!;
+    expect(nav().querySelectorAll('button[aria-label^="Question"]').length).toBe(3);
+    act(() => {
+      buttonByText("Hide").click();
+    });
+    expect(nav().querySelectorAll('button[aria-label^="Question"]').length).toBe(0);
+    expect(buttonByText("Show").getAttribute("aria-expanded")).toBe("false");
+    // The question itself is untouched by hiding the numbers.
+    expect(el.textContent).toContain("WAEC question 1?");
+    act(() => {
+      buttonByText("Show").click();
+    });
+    expect(nav().querySelectorAll('button[aria-label^="Question"]').length).toBe(3);
+    expect(buttonByText("Hide").getAttribute("aria-expanded")).toBe("true");
+  });
+
+  it("tapping a number jumps there; answered/current states show and picks persist", async () => {
+    vi.useFakeTimers();
+    const el = renderRoom();
+    await flush();
+    act(() => {
+      buttonByText("Q1 option B").click();
+    });
+    act(() => {
+      el.querySelector('button[aria-label="Question 3"]')!.dispatchEvent(
+        new MouseEvent("click", { bubbles: true }),
+      );
+    });
+    await flush();
+    expect(el.textContent).toContain("Question 3 of 3");
+    expect(el.textContent).toContain("WAEC question 3?");
+    const nav = el.querySelector('[aria-label="Question navigator"]')!;
+    expect(nav.textContent).toContain("1 of 3 answered");
+    expect(
+      nav.querySelector('button[aria-label="Question 3"]')!.getAttribute("aria-current"),
+    ).toBe("true");
+    // Question 1 is shaded answered; question 2 is not.
+    expect(nav.querySelector('button[aria-label="Question 1"]')!.className).toContain(
+      "bg-tg-mist",
+    );
+    expect(nav.querySelector('button[aria-label="Question 2"]')!.className).not.toContain(
+      "bg-tg-mist",
+    );
+    // The jump saved the position with the pick, so a refresh
+    // resumes on question 3 with the answer kept.
+    await act(async () => {
+      vi.advanceTimersByTime(500);
+    });
+    await flush();
+    const saves = answerSaves();
+    expect(saves.length).toBeGreaterThan(0);
+    expect(saves[saves.length - 1].body.current).toBe(2);
+    expect(saves[saves.length - 1].body.answers[0].chosen).toBe("B");
+    // Jumping back, the pick is still selected.
+    act(() => {
+      el.querySelector('button[aria-label="Question 1"]')!.dispatchEvent(
+        new MouseEvent("click", { bubbles: true }),
+      );
+    });
+    await flush();
+    expect(el.textContent).toContain("Question 1 of 3");
+    expect(buttonByText("Q1 option B").getAttribute("aria-pressed")).toBe("true");
+  });
+
+  it("jumping beyond the view budget shows the paywall with no stem, and jumping back works", async () => {
+    fetchMock.mockImplementation(async (url: string) => serveCappedAt10(String(url)));
+    const el = renderRoom({ questionIds: makeQuestions(12).map((q) => q.id) });
+    await flush();
+    expect(el.textContent).toContain("Question 1 of 12");
+    act(() => {
+      el.querySelector('button[aria-label="Question 11"]')!.dispatchEvent(
+        new MouseEvent("click", { bubbles: true }),
+      );
+    });
+    await flush();
+    expect(el.textContent).toContain("You have viewed your 10 free questions");
+    expect(el.textContent).not.toContain("WAEC question 11?");
+    // The navigator stays up at the paywall, numbers only.
+    const nav = el.querySelector('[aria-label="Question navigator"]');
+    expect(nav).not.toBeNull();
+    expect(nav!.textContent).not.toContain("WAEC question");
+    act(() => {
+      el.querySelector('button[aria-label="Question 1"]')!.dispatchEvent(
+        new MouseEvent("click", { bubbles: true }),
+      );
+    });
+    await flush();
+    expect(el.textContent).toContain("Question 1 of 12");
+    expect(el.textContent).toContain("WAEC question 1?");
   });
 });
 
