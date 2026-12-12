@@ -12,12 +12,11 @@ export default function LevelCheckCard({ signedIn }: { signedIn: boolean }) {
     <section className="card mt-8">
       <p className="eyebrow">Check your JAMB level</p>
       <h2 className="section-title mt-1">
-        10 questions. Your projected score. Your weakest topic.
+        Your projected score. Your weakest topic.
       </h2>
       <p className="mt-2 max-w-2xl text-sm leading-relaxed text-slate-600">
-        Answer the designed first 10 questions of a full mock — Use of English
-        plus your 3 subjects — and see the score you are heading for and the
-        topic costing you the most marks.
+        See the score you are heading for and the topic costing you the most
+        marks.
       </p>
       <Link
         href={
