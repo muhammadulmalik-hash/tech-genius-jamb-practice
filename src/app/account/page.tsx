@@ -17,6 +17,7 @@ import { prisma } from "@/lib/prisma";
 import { getLatestSubscription } from "@/lib/subscription";
 import { formatNaira, getMonthlyPriceNgn } from "@/lib/pricing";
 import { practiceSubjectBySlug, subjectBySlug } from "@/lib/jamb";
+import styles from "./page.module.css";
 
 export const metadata: Metadata = {
   title: "My Account | Tech Genius JAMB Practice",
@@ -68,206 +69,100 @@ export default async function AccountPage() {
     }
   }
 
+  const initials = user.name.split(/\s+/).filter(Boolean).slice(0,2).map((part)=>part[0]?.toUpperCase()).join("") || "TG";
   return (
-    <div>
-      <div className="page-heading-panel">
-        <h1 className="page-title">My account</h1>
-      </div>
-
-      <UtmeCountdown nowIso={new Date().toISOString()} />
-
-      <StreakCard streak={streak} />
-
-      <div className="card mt-6">
-        <p className="text-lg font-extrabold text-tg-blue-deep">{user.name}</p>
-        <p className="text-sm text-slate-600">{user.email}</p>
-        <dl className="mt-4 grid gap-3 text-sm sm:grid-cols-2">
+    <div className={styles.account}>
+      <section className={styles.hero}>
+        <p className={styles.eyebrow}>My account · Student dashboard</p>
+        <div className={styles.profile}>
+          <div className={styles.avatar} aria-hidden="true">{initials}</div>
           <div>
-            <dt className="text-xs font-semibold uppercase tracking-wide text-slate-500">
-              Aspiring course
-            </dt>
-            <dd className="font-bold">{user.course ?? "Not set yet"}</dd>
+            <h1 className={styles.name}>{user.name}</h1>
+            <p className={styles.email}>{user.email}</p>
+            <span className={styles.status}>{active ? "Subscription active" : "Free account"}</span>
           </div>
-          <div>
-            <dt className="text-xs font-semibold uppercase tracking-wide text-slate-500">
-              JAMB subjects
-            </dt>
-            <dd className="font-bold">
-              {user.jambSubjects.length > 0
-                ? user.jambSubjects.map((s) => subjectBySlug(s)?.name ?? s).join(" · ")
-                : "Not set yet"}
-            </dd>
-          </div>
+        </div>
+        <dl className={styles.meta}>
+          <div className={styles.metaCard}><dt>Aspiring course</dt><dd>{user.course ?? "Not set yet"}</dd></div>
+          <div className={styles.metaCard}><dt>JAMB subjects</dt><dd>{user.jambSubjects.length > 0 ? user.jambSubjects.map((s) => subjectBySlug(s)?.name ?? s).join(" · ") : "Not set yet"}</dd></div>
         </dl>
-        <div className="mt-4 flex flex-wrap gap-3">
-          <Link href="/onboarding" className="btn btn-secondary">
-            {user.course && user.jambSubjects.length > 0
-              ? "Change course & subjects"
-              : "Select course & subjects"}
-          </Link>
-          <Link href="/syllabus" className="btn btn-secondary">
-            Syllabus mastery map
-          </Link>
-          <Link href="/forecast" className="btn btn-secondary">
-            Score forecaster
-          </Link>
-          <Link href="/cards" className="btn btn-secondary">
-            Mistake cards
-          </Link>
-          <Link href="/flashcards" className="btn btn-secondary">
-            Flashcards
-          </Link>
+        <div className={styles.heroActions}>
+          <Link href="/onboarding" className="btn btn-secondary">{user.course && user.jambSubjects.length > 0 ? "Change course & subjects" : "Select course & subjects"}</Link>
           <SignOutButton />
         </div>
+      </section>
+
+      <nav className={styles.quick} aria-label="Study tools">
+        <Link href="/syllabus" className={styles.tile}><i className={styles.tileMark}>◎</i><strong>Syllabus</strong><span>Mastery map and coverage</span></Link>
+        <Link href="/forecast" className={styles.tile}><i className={styles.tileMark}>↗</i><strong>Score forecaster</strong><span>Your projected score range</span></Link>
+        <Link href="/cards" className={styles.tile}><i className={styles.tileMark}>▦</i><strong>Mistake cards</strong><span>Review questions you missed</span></Link>
+        <Link href="/flashcards" className={styles.tile}><i className={styles.tileMark}>◇</i><strong>Flashcards</strong><span>Revise by subject and topic</span></Link>
+      </nav>
+
+      <div className={styles.sectionHead}><div><p>Your momentum</p><h2>Countdown &amp; consistency</h2></div></div>
+      <div className={`${styles.grid} ${styles.gridTwo}`}>
+        <UtmeCountdown nowIso={new Date().toISOString()} />
+        <StreakCard streak={streak} />
       </div>
 
-      <TodayCard user={user} />
+      <div className={styles.sectionHead}><div><p>Today’s focus</p><h2>What to fix next</h2></div></div>
+      <div className={`${styles.grid} ${styles.gridEqual}`}>
+        <TodayCard user={user} />
+        {!active && <LevelCheckCard signedIn />}
+      </div>
 
-      {/* The level-check hook is for non-subscribers only. */}
-      {!active && <LevelCheckCard signedIn />}
-
-      <div className="card mt-6">
+      <div className={styles.sectionHead}><div><p>Access &amp; progress</p><h2>Subscription and subjects</h2></div></div>
+      <div className={`${styles.grid} ${styles.gridEqual}`}>
+      <div className={`card ${styles.subscription}`}>
         <h2 className="section-title">Subscription</h2>
-        {active ? (
-          <>
-            <p className="alert alert-ok mt-3">
-              Active until{" "}
-              {active.endsAt.toLocaleDateString("en-GB", {
-                day: "numeric",
-                month: "long",
-                year: "numeric",
-              })}
-              .
-            </p>
-            <p className="mt-3 text-sm text-slate-600">
-              Full usage is on — answer every question in every mock exam and practice session.
-            </p>
-            <div className="mt-4 flex flex-wrap gap-3">
-              <Link href="/mock" className="btn btn-primary">
-                Take a mock exam
-              </Link>
-              <Link href="/subscribe" className="btn btn-secondary">
-                Extend subscription
-              </Link>
-            </div>
-          </>
-        ) : latest ? (
-          <>
-            <p className="alert alert-warn mt-3">
-              Your subscription ended on{" "}
-              {latest.endsAt.toLocaleDateString("en-GB", {
-                day: "numeric",
-                month: "long",
-                year: "numeric",
-              })}
-              .
-            </p>
-            <p className="mt-3 text-sm leading-relaxed text-slate-600">
-              You still get 10 free answers on each new test. Renew for full usage — unlimited
-              questions on every mock exam and practice session — for{" "}
-              {formatNaira(getMonthlyPriceNgn())} per month.
-            </p>
-            <Link href="/subscribe" className="btn btn-primary mt-4">
-              Renew subscription — {formatNaira(getMonthlyPriceNgn())} per month
-            </Link>
-          </>
-        ) : (
-          <>
-            <p className="mt-3 text-sm leading-relaxed text-slate-600">
-              Every test starts with 10 free answers. Subscribe for full usage — unlimited
-              questions on every mock exam and practice session — for{" "}
-              {formatNaira(getMonthlyPriceNgn())} per month.
-            </p>
-            <Link href="/subscribe" className="btn btn-primary mt-4">
-              Subscribe for full usage — {formatNaira(getMonthlyPriceNgn())} per month
-            </Link>
-          </>
-        )}
+        {active ? (<>
+            <p className="alert alert-ok mt-3">Active until {active.endsAt.toLocaleDateString("en-GB",{day:"numeric",month:"long",year:"numeric"})}.</p>
+            <p className="mt-3 text-sm text-slate-600">Full usage is on — answer every question in every mock exam and practice session.</p>
+            <div className="mt-4 flex flex-wrap gap-3"><Link href="/mock" className="btn btn-primary">Take a mock exam</Link><Link href="/subscribe" className="btn btn-secondary">Extend subscription</Link></div>
+          </>) : latest ? (<>
+            <p className="alert alert-warn mt-3">Your subscription ended on {latest.endsAt.toLocaleDateString("en-GB",{day:"numeric",month:"long",year:"numeric"})}.</p>
+            <p className="mt-3 text-sm leading-relaxed text-slate-600">You still get 10 free answers on each new test. Renew for full usage — unlimited questions on every mock exam and practice session — for {formatNaira(getMonthlyPriceNgn())} per month.</p>
+            <Link href="/subscribe" className="btn btn-primary mt-4">Renew subscription — {formatNaira(getMonthlyPriceNgn())} per month</Link>
+          </>) : (<>
+            <p className="mt-3 text-sm leading-relaxed text-slate-600">Every test starts with 10 free answers. Subscribe for full usage — unlimited questions on every mock exam and practice session — for {formatNaira(getMonthlyPriceNgn())} per month.</p>
+            <Link href="/subscribe" className="btn btn-primary mt-4">Subscribe for full usage — {formatNaira(getMonthlyPriceNgn())} per month</Link>
+          </>)}
       </div>
 
       {perSubject.size > 0 && (
-        <div className="card mt-6">
+        <div className="card">
           <h2 className="section-title">Your subjects, so far</h2>
           <div className="mt-4 space-y-3">
             {[...perSubject.entries()].map(([slug, stats]) => {
               const pct = stats.total > 0 ? Math.round((stats.correct / stats.total) * 100) : 0;
-              return (
-                <div key={slug}>
-                  <div className="flex flex-wrap items-baseline justify-between gap-2 text-sm">
-                    <span className="font-bold text-tg-blue-deep">
-                      {practiceSubjectBySlug(slug)?.name ?? slug}
-                    </span>
-                    <span className="font-semibold text-slate-600">
-                      {stats.correct}/{stats.total} correct ({pct}%) · {stats.sessions} session
-                      {stats.sessions === 1 ? "" : "s"}
-                    </span>
-                  </div>
-                  <div className="mt-1 h-2.5 overflow-hidden rounded-full bg-slate-100">
-                    <div className="h-full rounded-full bg-tg-blue" style={{ width: `${pct}%` }} />
-                  </div>
-                </div>
-              );
+              return (<div key={slug} className={styles.subjectRow}>
+                  <div className="flex flex-wrap items-baseline justify-between gap-2 text-sm"><span className="font-bold text-tg-blue-deep">{practiceSubjectBySlug(slug)?.name ?? slug}</span><span className="font-semibold text-slate-600">{stats.correct}/{stats.total} correct ({pct}%) · {stats.sessions} session{stats.sessions === 1 ? "" : "s"}</span></div>
+                  <div className={`mt-2 overflow-hidden rounded-full ${styles.bar}`}><div className="h-full rounded-full" style={{ width: `${pct}%` }} /></div>
+                </div>);
             })}
           </div>
-        </div>
-      )}
-
-      <div className="card mt-6">
-        <div className="flex flex-wrap items-baseline justify-between gap-2">
-          <h2 className="section-title">Recent sessions</h2>
-          {attempts.length > 0 && <ClearSessionsButton />}
-        </div>
-        {attempts.length === 0 ? (
-          <p className="mt-3 text-sm text-slate-600">
-            No sessions yet. Take a mock exam or practise a subject and your scores will show up
-            here.
-          </p>
-        ) : (
-          <ul className="mt-3 space-y-2">
-            {attempts.map((a) => (
-              <li
-                key={a.id}
-                className="flex flex-wrap items-baseline justify-between gap-2 rounded-xl border border-slate-200 px-4 py-3 text-sm"
-              >
-                <span>
-                  <strong className="text-tg-blue-deep">{a.title}</strong>{" "}
-                  <span className="text-slate-500">
-                    · {a.mode === "mock" ? "Mock exam" : "Practice"} ·{" "}
-                    {a.createdAt.toLocaleDateString("en-GB", {
-                      day: "numeric",
-                      month: "short",
-                      year: "numeric",
-                    })}
-                  </span>
-                </span>
-                <span className="flex flex-wrap items-center gap-3">
-                  <span className="font-bold">
-                    {a.totalScore}/{a.totalPossible} ({a.correct}/{a.total} correct)
-                  </span>
-                  {a.correct < a.total && <RetryMistakesButton attemptId={a.id} />}
-                </span>
-              </li>
-            ))}
-          </ul>
-        )}
+        </div>)}
       </div>
 
-      <ParentLinkManager initialLinks={parentLinks} />
+      <div className={styles.sectionHead}><div><p>History</p><h2>Recent sessions</h2></div></div>
+      <div className="card">
+        <div className="flex flex-wrap items-baseline justify-between gap-2"><h2 className="section-title">Recent sessions</h2>{attempts.length > 0 && <ClearSessionsButton />}</div>
+        {attempts.length === 0 ? <p className="mt-3 text-sm text-slate-600">No sessions yet. Take a mock exam or practise a subject and your scores will show up here.</p> : (
+          <ul className="mt-4 space-y-3">{attempts.map((a) => (
+              <li key={a.id} className={`flex flex-wrap items-baseline justify-between gap-2 border text-sm ${styles.session}`}>
+                <span><strong className="text-tg-blue-deep">{a.title}</strong>{" "}<span className="text-slate-500">· {a.mode === "mock" ? "Mock exam" : "Practice"} · {a.createdAt.toLocaleDateString("en-GB",{day:"numeric",month:"short",year:"numeric"})}</span></span>
+                <span className="flex flex-wrap items-center gap-3"><span className="font-bold">{a.totalScore}/{a.totalPossible} ({a.correct}/{a.total} correct)</span>{a.correct < a.total && <RetryMistakesButton attemptId={a.id} />}</span>
+              </li>))}</ul>)}
+      </div>
 
-      <div className="card mt-6">
+      <div className={styles.sectionHead}><div><p>Support circle</p><h2>Parent &amp; centre</h2></div></div>
+      <div className={`${styles.grid} ${styles.gridEqual}`}>
+      <ParentLinkManager initialLinks={parentLinks} />
+      <div className="card">
         <h2 className="section-title">Tutorial centre</h2>
-        <p className="mt-3 text-sm leading-relaxed text-slate-600">
-          Students: join your centre&rsquo;s cohort with its join code. Centres: follow your
-          students&rsquo; practice summaries from the centre dashboard.
-        </p>
-        <div className="mt-4 flex flex-wrap gap-3">
-          <Link href="/centre/join" className="btn btn-secondary">
-            Join my centre
-          </Link>
-          <Link href="/centre" className="btn btn-secondary">
-            Centre dashboard
-          </Link>
-        </div>
+        <p className="mt-3 text-sm leading-relaxed text-slate-600">Students: join your centre&rsquo;s cohort with its join code. Centres: follow your students&rsquo; practice summaries from the centre dashboard.</p>
+        <div className="mt-4 flex flex-wrap gap-3"><Link href="/centre/join" className="btn btn-secondary">Join my centre</Link><Link href="/centre" className="btn btn-secondary">Centre dashboard</Link></div>
+      </div>
       </div>
     </div>
   );
