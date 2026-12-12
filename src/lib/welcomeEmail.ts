@@ -35,6 +35,7 @@
 
 import { type Transporter } from "nodemailer";
 import { createMailTransport } from "./mailTransport";
+import { emailFeatureRow, escapeEmailHtml, renderBrandedEmail } from "./emailTemplate";
 
 /** The sender the student sees on the Gmail fallback. */
 export const WELCOME_EMAIL_FROM = "Tech Genius JAMB Practice <techgenius872@gmail.com>";
@@ -106,21 +107,12 @@ If you ever need help, write to us at techgenius872@gmail.com.
 — Tech Genius JAMB Practice
 techgenius872@gmail.com`;
 
-  const html = `<p>${escapeHtml(greeting)}</p>
-<p>Welcome to Tech Genius JAMB Practice — your email is confirmed and your account is ready.</p>
-<p>What you can do now:</p>
-<ul>
-<li>Take full mock exams in the real JAMB format — 180 questions, 2 hours, scored out of 400.</li>
-<li>Practise by subject across 26 subjects, including Use of English, Mathematics, Physics, Chemistry and Biology.</li>
-<li>See your results instantly after every mock exam and practice set.</li>
-</ul>
-<p>How to start:</p>
-<ol>
-<li>Go to <a href="${SITE_URL}">${SITE_URL}</a></li>
-<li>Sign in and pick your course, then start a mock exam or practise a subject.</li>
-</ol>
-<p>If you ever need help, write to us at <a href="mailto:techgenius872@gmail.com">techgenius872@gmail.com</a>.</p>
-<p>— Tech Genius JAMB Practice<br><a href="mailto:techgenius872@gmail.com">techgenius872@gmail.com</a></p>`;
+  const html = renderBrandedEmail({
+    preheader: "Your account is ready — full mocks, 26 subjects and instant results.",
+    heading: "Welcome aboard 🎉",
+    bodyHtml: `<p style="margin:0;">${escapeHtml(greeting)}</p><p style="margin:12px 0 18px 0;">Welcome to <strong>Tech Genius JAMB Practice</strong> — your email is confirmed and your account is ready.</p>${emailFeatureRow("⏱️", "Full mock exams", "The real JAMB format — 180 questions, 2 hours, scored out of 400.")}${emailFeatureRow("📚", "Practise by subject", "26 subjects, including Use of English, Mathematics, Physics, Chemistry and Biology.")}${emailFeatureRow("⚡", "Instant results", "See your results instantly after every mock exam and practice set.")}<p style="margin:18px 0 0 0;"><strong>How to start:</strong> sign in, pick your course, then start a mock exam or practise a subject.</p><p style="margin:16px 0 0 0;color:#5b7a90;">If you ever need help, write to us at <a href="mailto:techgenius872@gmail.com" style="color:#0284c7;">techgenius872@gmail.com</a>.</p>`,
+    cta: { label: "Start practising →", url: SITE_URL },
+  });
 
   return { subject, text, html };
 }

@@ -87,7 +87,7 @@ describe("buildSubscriptionReceipt", () => {
       expect(body).toContain("2 January 2027");
       expect(body).toContain("₦3,000");
       expect(body).toContain("TGJAMB-testref-1");
-      expect(body).toContain("https://tech-genius-jamb-practice.vercel.app");
+      expect(body).toContain("https://techgeniusjambpractice.com");
     }
   });
 

@@ -35,13 +35,14 @@
 import { type Transporter } from "nodemailer";
 import { createMailTransport } from "./mailTransport";
 import { formatNaira, getMonthlyPriceNgn, SUBSCRIPTION_DAYS } from "./pricing";
+import { renderBrandedEmail } from "./emailTemplate";
 
 /** The sender the student sees on the Gmail fallback. */
 export const SUBSCRIPTION_RECEIPT_FROM =
   "Tech Genius JAMB Practice <techgenius872@gmail.com>";
 
 /** Where the student signs in to practise. */
-export const SITE_URL = "https://tech-genius-jamb-practice.vercel.app";
+export const SITE_URL = "https://techgeniusjambpractice.com";
 
 /** What a receipt carries. `amountKobo` is in kobo (₦1 = 100). */
 export type SubscriptionReceiptInput = {
@@ -143,22 +144,12 @@ Your subscription runs until ${formatReceiptDate(input.endsAt)}. You can extend 
 — Tech Genius JAMB Practice
 techgenius872@gmail.com`;
 
-  const html = `<p>${escapeHtml(greeting)}</p>
-<p>Thank you for your payment. Your Tech Genius JAMB Practice subscription is confirmed.</p>
-<table>
-<tr><td>Plan:</td><td><strong>${escapeHtml(plan)}</strong></td></tr>
-<tr><td>Subscription period:</td><td><strong>${escapeHtml(period)}</strong></td></tr>
-<tr><td>Amount paid:</td><td><strong>${escapeHtml(amount)}</strong></td></tr>
-<tr><td>Payment reference:</td><td>${escapeHtml(input.reference)}</td></tr>
-<tr><td>Date:</td><td>${escapeHtml(date)}</td></tr>
-</table>
-<p>How to use it:</p>
-<ol>
-<li>Go to <a href="${SITE_URL}">${SITE_URL}</a></li>
-<li>Sign in to your account and practise.</li>
-</ol>
-<p>Your subscription runs until ${escapeHtml(formatReceiptDate(input.endsAt))}. You can extend it from your account page before it runs out.</p>
-<p>— Tech Genius JAMB Practice<br><a href="mailto:techgenius872@gmail.com">techgenius872@gmail.com</a></p>`;
+  const html = renderBrandedEmail({
+    preheader: `Subscription confirmed until ${formatReceiptDate(input.endsAt)}.`,
+    heading: "Subscription confirmed ✅",
+    bodyHtml: `<p style="margin:0;">${escapeHtml(greeting)}</p><p style="margin:12px 0 18px 0;">Thank you for your payment. Your <strong>Tech Genius JAMB Practice</strong> subscription is confirmed.</p><table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#f4faff;border:1px solid #d7e9f7;border-radius:14px;font-size:15px;"><tr><td style="padding:12px 16px;border-bottom:1px solid #e0eef9;color:#5b7a90;">Plan</td><td style="padding:12px 16px;border-bottom:1px solid #e0eef9;text-align:right;"><strong>${escapeHtml(plan)}</strong></td></tr><tr><td style="padding:12px 16px;border-bottom:1px solid #e0eef9;color:#5b7a90;">Subscription period</td><td style="padding:12px 16px;border-bottom:1px solid #e0eef9;text-align:right;"><strong>${escapeHtml(period)}</strong></td></tr><tr><td style="padding:12px 16px;border-bottom:1px solid #e0eef9;color:#5b7a90;">Amount paid</td><td style="padding:12px 16px;border-bottom:1px solid #e0eef9;text-align:right;"><strong>${escapeHtml(amount)}</strong></td></tr><tr><td style="padding:12px 16px;border-bottom:1px solid #e0eef9;color:#5b7a90;">Payment reference</td><td style="padding:12px 16px;border-bottom:1px solid #e0eef9;text-align:right;">${escapeHtml(input.reference)}</td></tr><tr><td style="padding:12px 16px;border-bottom:1px solid #e0eef9;color:#5b7a90;">Date</td><td style="padding:12px 16px;border-bottom:1px solid #e0eef9;text-align:right;">${escapeHtml(date)}</td></tr></table><p style="margin:18px 0 0 0;"><strong>How to use it:</strong> Sign in to your account and practise — access is account-based, no code needed.</p><p style="margin:12px 0 0 0;">Your subscription runs until <strong>${escapeHtml(formatReceiptDate(input.endsAt))}</strong>. You can extend it from your account page before it runs out.</p>`,
+    cta: { label: "Start practising →", url: SITE_URL },
+  });
 
   return { subject, text, html };
 }
