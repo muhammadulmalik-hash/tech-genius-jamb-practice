@@ -41,6 +41,12 @@ model User {
   profilePicture Bytes?
   profilePictureType String?
   profilePictureUpdatedAt DateTime?
+  /// Full-mock offline packs ever downloaded. Each download
+  /// advances the shared mock-group rotation (see getMockGroup),
+  /// so the next download — or online mock — is the next group.
+  /// Kept on the user because download rows are deleted when a
+  /// pack expires or is removed from the device.
+  offlineMockDownloadCount Int @default(0)
   /// JAMB subject slugs to practise, e.g. ["english","biology",
   /// "chemistry","physics"]. Auto-selected from the course's JAMB
   /// combination, or picked manually.

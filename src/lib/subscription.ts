@@ -120,13 +120,60 @@ export async function getCompletedMockCount(userId: string): Promise<number> {
 /**
  * Which group of the current set the student's next mock draws
  * from — 1st mock group 1, 2nd group 2, … 7th group 7, 8th group
- * 1 again (see groupForMockIndex in ./jamb). The set rotation by
+ * 1 again (see groupForMockIndex in ./jamb). Online and offline
+ * share one rotation: finishing an online mock AND downloading
+ * an offline full mock each advance it by one group. The set rotation by
  * subscription month (getQuestionBatch) is untouched: groups apply
  * WITHIN the current set, so a student in Set 2 cycles through
  * Set 2's groups.
  */
 export async function getMockGroup(userId: string): Promise<number> {
-  return groupForMockIndex(await getCompletedMockCount(userId));
+  const [completed, downloads] = await Promise.all([
+    getCompletedMockCount(userId),
+    getOfflineMockDownloadCount(userId),
+  ]);
+  return groupForMockIndex(completed + downloads);
+}
+
+/** Full-mock offline packs this student has ever downloaded. */
+export async function getOfflineMockDownloadCount(userId: string): Promise<number> {
+  if (!prisma) return 0;
+  const user = await prisma.user.findUnique({
+    where: { id: userId },
+    select: { offlineMockDownloadCount: true },
+  });
+  return user?.offlineMockDownloadCount ?? 0;
+}
+
+/**
+ * Claim the next offline full-mock group: atomically counts this
+ * download, so the NEXT download (or online mock) moves to the
+ * next group — exactly as finishing an online mock advances it.
+ * Returns the group for THIS download. If issuing the pack then
+ * fails, call releaseOfflineMockDownload to hand the group back.
+ */
+export async function claimOfflineMockGroup(userId: string): Promise<number> {
+  if (!prisma) return groupForMockIndex(0);
+  const [completed, user] = await Promise.all([
+    getCompletedMockCount(userId),
+    prisma.user.update({
+      where: { id: userId },
+      data: { offlineMockDownloadCount: { increment: 1 } },
+      select: { offlineMockDownloadCount: true },
+    }),
+  ]);
+  // The increment already counted this download; its group is
+  // the one before the counter moved on.
+  return groupForMockIndex(completed + user.offlineMockDownloadCount - 1);
+}
+
+/** Undo a claim when the pack could not be issued after all. */
+export async function releaseOfflineMockDownload(userId: string): Promise<void> {
+  if (!prisma) return;
+  await prisma.user.updateMany({
+    where: { id: userId, offlineMockDownloadCount: { gt: 0 } },
+    data: { offlineMockDownloadCount: { decrement: 1 } },
+  }).catch(() => {});
 }
 
 /** The student's most recent subscription, active or expired, for display. */
