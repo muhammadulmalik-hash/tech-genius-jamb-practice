@@ -55,15 +55,26 @@ export default async function PracticePage({
           Pick a subject, choose how many questions to attempt, then practise timed or untimed —
           with answers and explanations. Nothing is saved anywhere.
         </p>
-        <div className="card mt-6">
-          <p className="text-base font-black tracking-tight text-tg-ink">Flashcards</p>
-          <p className="mt-1 text-sm text-slate-600">
-            Quick revision by topic — pick a subject, pick a topic, flip through its
-            cards.
-          </p>
-          <Link href="/flashcards" className="btn btn-primary btn-sm mt-3">
-            Open flashcards
-          </Link>
+        <div className="mt-6 grid gap-3 sm:grid-cols-2 sm:gap-4">
+          <div className="card">
+            <p className="text-base font-black tracking-tight text-tg-ink">Flashcards</p>
+            <p className="mt-1 text-sm leading-relaxed text-slate-600">
+              Quick revision by topic — pick a subject, pick a topic, flip through its
+              cards.
+            </p>
+            <Link href="/flashcards" className="btn btn-primary btn-sm mt-4 w-full sm:w-auto">
+              Open flashcards
+            </Link>
+          </div>
+          <div className="card border-orange-100 bg-gradient-to-br from-orange-50 via-white to-sky-50">
+            <p className="text-base font-black tracking-tight text-tg-ink">Offline packs</p>
+            <p className="mt-1 text-sm leading-relaxed text-slate-600">
+              Download a pack while you have data, then keep practising when data runs out.
+            </p>
+            <Link href="/offline-packs" className="btn btn-primary btn-sm mt-4 w-full sm:w-auto">
+              Open offline packs
+            </Link>
+          </div>
         </div>
         <div className="card mt-6">
           <p className="text-base font-black tracking-tight text-tg-ink">Fix my weak topics</p>

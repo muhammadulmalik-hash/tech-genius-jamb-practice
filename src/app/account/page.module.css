@@ -21,6 +21,8 @@
 .tile:hover{transform:translateY(-3px);border-color:#9fd2f7;box-shadow:0 20px 42px rgb(11 94 168/.13)}
 .tileMark{display:grid;place-items:center;width:2.35rem;height:2.35rem;border-radius:.8rem;background:var(--mist);color:var(--deep);font-weight:950}
 .tile:nth-child(2) .tileMark{background:var(--cream);color:var(--orange)}
+.tile:nth-child(5){grid-column:1/-1;min-height:5.8rem;background:linear-gradient(135deg,#fff7ed,#fff 55%,#e8f3fd)}
+.tile:nth-child(5) .tileMark{background:var(--orange);color:#fff}
 .tile strong{display:block;margin-top:.8rem;font-size:1rem;letter-spacing:-.02em;color:var(--ink)}
 .tile span{display:block;margin-top:.25rem;font-size:.82rem;line-height:1.45;color:#64748b}
 .tile:after{content:"→";position:absolute;right:1rem;top:1rem;color:var(--blue);font-weight:900}
@@ -42,6 +44,6 @@
 .session{border-color:#dbeafe!important;border-radius:1.15rem!important;padding:1rem!important;background:#fbfdff;transition:transform .16s ease,box-shadow .16s ease}
 .session:hover{transform:translateY(-2px);box-shadow:0 14px 30px rgb(15 35 64/.08)}
 .account input{border-radius:.9rem!important;min-height:3rem}
-@media(min-width:640px){.hero{padding:2.6rem}.meta{grid-template-columns:1fr 1.4fr}.quick{grid-template-columns:repeat(4,1fr)}.account :global(.card){padding:1.75rem}}
+@media(min-width:640px){.hero{padding:2.6rem}.meta{grid-template-columns:1fr 1.4fr}.quick{grid-template-columns:repeat(5,minmax(0,1fr))}.tile:nth-child(5){grid-column:auto;min-height:7.2rem}.account :global(.card){padding:1.75rem}}
 @media(min-width:1024px){.gridTwo{grid-template-columns:1.25fr .75fr}.gridEqual{grid-template-columns:1fr 1fr}.hero{padding:3rem}}
 @media(prefers-reduced-motion:reduce){.tile,.session{transition:none}}
