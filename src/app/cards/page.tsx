@@ -54,13 +54,6 @@ export default async function CardsPage() {
       <div className="page-heading-panel">
         <h1 className="page-title">Mistake cards</h1>
       </div>
-      <p className="mt-4 max-w-2xl text-sm leading-relaxed text-slate-600">
-        Flashcards made from your own wrong answers — the exact questions that
-        already cost you marks. A short session each day: cards you know return
-        after longer and longer gaps, cards you don&apos;t know come back tomorrow.
-        Answer a question correctly in a test and its card retires by itself.
-      </p>
-
       <div className="mt-6">
         {daily.totalCards === 0 ? (
           <section className="card">
