@@ -6,6 +6,7 @@ const mocks = vi.hoisted(() => ({
   getCurrentUser: vi.fn(),
   getWaecSession: vi.fn(),
   saveWaecAnswers: vi.fn(),
+  hasActiveSubscription: vi.fn(),
 }));
 
 const rateLimitMocks = vi.hoisted(() => ({
@@ -21,6 +22,11 @@ vi.mock("@/lib/auth", () => ({
 vi.mock("@/lib/waecSession", () => ({
   getWaecSession: mocks.getWaecSession,
   saveWaecAnswers: mocks.saveWaecAnswers,
+  WAEC_FREE_VIEW_LIMIT: 10,
+}));
+
+vi.mock("@/lib/subscription", () => ({
+  hasActiveSubscription: mocks.hasActiveSubscription,
 }));
 
 /** The limiter itself is tested in rateLimit.test.ts; here it is
@@ -54,6 +60,8 @@ beforeEach(async () => {
   rateLimitMocks.recordHit.mockResolvedValue({ blocked: false, retryAfterSeconds: 0 });
   rateLimitMocks.clientIp.mockReturnValue("1.2.3.4");
   mocks.saveWaecAnswers.mockResolvedValue(true);
+  mocks.hasActiveSubscription.mockReset();
+  mocks.hasActiveSubscription.mockResolvedValue(false);
   const maths = (await loadWaecPaper("mathematics", 2024))!;
   mathsIds = maths.questions.map((q) => q.id);
   mathsPin = { questionIds: mathsIds, subjectSlug: "mathematics", year: 2024 };
@@ -213,5 +221,22 @@ describe("POST /api/waec/answers", () => {
     );
     expect(blocked.status).toBe(429);
     expect(mocks.saveWaecAnswers).toHaveBeenCalledTimes(1);
+  });
+});
+
+describe("POST /api/waec/answers — free answer cap", () => {
+  it("refuses an 11th answered question for a non-subscriber, storing nothing", async () => {
+    const answers = fullAnswers(Array(11).fill("A"));
+    const res = await POST(postRequest({ sessionKey: "waec:mathematics:2024", answers, current: 10 }));
+    expect(res.status).toBe(402);
+    expect((await res.json()).needsSubscription).toBe(true);
+    expect(mocks.saveWaecAnswers).not.toHaveBeenCalled();
+  });
+  it("allows 10 answered for a non-subscriber and 11+ for a subscriber", async () => {
+    let res = await POST(postRequest({ sessionKey: "waec:mathematics:2024", answers: fullAnswers(Array(10).fill("A")) }));
+    expect(res.status).toBe(200);
+    mocks.hasActiveSubscription.mockResolvedValue(true);
+    res = await POST(postRequest({ sessionKey: "waec:mathematics:2024", answers: fullAnswers(Array(15).fill("A")) }));
+    expect(res.status).toBe(200);
   });
 });

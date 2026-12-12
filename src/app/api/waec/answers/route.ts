@@ -10,8 +10,10 @@ import {
   waecAnswersIpKey,
   waecAnswersUserKey,
 } from "@/lib/rateLimit";
+import { hasActiveSubscription } from "@/lib/subscription";
 import { loadWaecPaper, type WaecSubmittedAnswer } from "@/lib/waec";
 import {
+  WAEC_FREE_VIEW_LIMIT,
   getWaecSession,
   saveWaecAnswers,
 } from "@/lib/waecSession";
@@ -133,6 +135,25 @@ export async function POST(request: Request) {
     } else if (!/^[A-E]$/.test(answer.chosen)) {
       return NextResponse.json({ error: "Invalid answers." }, { status: 400 });
     }
+  }
+  // Paywall, enforced on save (2026-12-12 leak: an unpaid
+  // student saved 15 answers and submitted): a student without
+  // an active subscription may hold at most WAEC_FREE_VIEW_LIMIT
+  // answered questions in one test. An 11th answer is refused
+  // whole — nothing is stored — with the subscribe prompt the
+  // room already understands. Subscribers are uncapped.
+  if (
+    answers.filter((a) => a.chosen !== null).length > WAEC_FREE_VIEW_LIMIT &&
+    !(await hasActiveSubscription(user.id))
+  ) {
+    return NextResponse.json(
+      {
+        error: `You have answered your ${WAEC_FREE_VIEW_LIMIT} free questions for this test. Subscribe for full usage to answer more.`,
+        needsSubscription: true,
+        freeViewLimit: WAEC_FREE_VIEW_LIMIT,
+      },
+      { status: 402 },
+    );
   }
   const userKey = waecAnswersUserKey(user.id);
   const ipKey = waecAnswersIpKey(clientIp(request));

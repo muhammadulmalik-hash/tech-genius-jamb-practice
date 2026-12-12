@@ -31,6 +31,7 @@ import type { Prisma } from "@prisma/client";
 import * as Sentry from "@sentry/nextjs";
 import { prisma } from "./prisma";
 import { withDbRetry } from "./dbRetry";
+import { FREE_TEST_LIMIT } from "./freeTestLimit";
 import type { AssembledExam, SubjectSlug } from "./jamb";
 import {
   shellFromAssembledExam,
@@ -498,7 +499,7 @@ export async function getOrCreateExamPin(
   options: {
     validQuestionIds?: Partial<Record<SubjectSlug, ReadonlySet<string>>>;
   } = {},
-): Promise<ExamPin> {
+): Promise<ExamPin | null> {
   const pin = pinFromExam(userId, sessionKey, exam, batch, now);
   if (!prisma) return pin;
   const db = prisma;
@@ -558,6 +559,53 @@ export async function getOrCreateExamPin(
       ? pinStaleQuestionIds(existing, options.validQuestionIds).length
       : 0;
   };
+  // Free-start race fix (2026-12-12: one unpaid user got 7
+  // starts): for a non-subscriber the count check and the row
+  // write happen in ONE transaction under a per-user advisory
+  // lock, so parallel starts serialize and the 6th is refused
+  // (null — the page shows the subscribe prompt). Resuming a
+  // reusable pin never counts; replacing a row already flagged
+  // freeStart does not increase the count.
+  if (!subscribed) {
+    try {
+      return await withDbRetry(() =>
+        db.$transaction(async (tx) => {
+        await tx.$executeRaw`SELECT pg_advisory_xact_lock(hashtext(${`free-start:exam:${userId}`}))`;
+        const row = await tx.examSession.findUnique({
+          where: { userId_sessionKey: { userId, sessionKey } },
+        });
+        if (row) {
+          const existing = reusablePin(row);
+          if (existing) return existing;
+          if ((row as { freeStart?: unknown }).freeStart !== true) {
+            const count = await tx.examSession.count({
+              where: { userId, freeStart: true },
+            });
+            if (count >= FREE_TEST_LIMIT) return null;
+          }
+          reportReplacedPin(sessionKey, row, now, staleCount(row));
+          const updated = await tx.examSession.update({
+            where: { userId_sessionKey: { userId, sessionKey } },
+            data,
+          });
+          return pinFromRow(updated, now) ?? pin;
+        }
+        const count = await tx.examSession.count({
+          where: { userId, freeStart: true },
+        });
+        if (count >= FREE_TEST_LIMIT) return null;
+          await tx.examSession.create({ data });
+          return pin;
+        }),
+      );
+    } catch (err) {
+      if ((err as { code?: string })?.code !== "P2002") throw err;
+      const raced = await readExamSessionRow(userId, sessionKey);
+      if (!raced) return pin;
+      const existing = reusablePin(raced);
+      return existing ?? replaceRow(raced, staleCount(raced));
+    }
+  }
   const row = await readExamSessionRow(userId, sessionKey);
   if (row) {
     const existing = reusablePin(row);

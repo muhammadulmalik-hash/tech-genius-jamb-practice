@@ -31,6 +31,7 @@ const mocks = vi.hoisted(() => ({
   findUnique: vi.fn(),
   create: vi.fn(),
   update: vi.fn(),
+  count: vi.fn(),
   captureMessage: vi.fn(),
 }));
 
@@ -44,7 +45,18 @@ vi.mock("@/lib/prisma", () => ({
       findUnique: mocks.findUnique,
       create: mocks.create,
       update: mocks.update,
+      count: mocks.count,
     },
+    $transaction: async (fn: (tx: unknown) => unknown) =>
+      fn({
+        $executeRaw: async () => 1,
+        examSession: {
+          findUnique: mocks.findUnique,
+          create: mocks.create,
+          update: mocks.update,
+          count: mocks.count,
+        },
+      }),
   },
 }));
 
@@ -96,6 +108,8 @@ beforeEach(() => {
   mocks.create.mockClear();
   mocks.update.mockClear();
   mocks.captureMessage.mockClear();
+  mocks.count.mockClear();
+  mocks.count.mockResolvedValue(0);
   mocks.findUnique.mockResolvedValue(null);
   mocks.create.mockResolvedValue({ id: "pin-1" });
   mocks.update.mockResolvedValue({ id: "pin-1" });
@@ -105,7 +119,7 @@ describe("pinFromExam", () => {
   it("records the batch and the exact ordered ids — nothing else", () => {
     const exam = makeExam();
     const pin = pinFromExam("user-1", "mock:english,physics:shuffle=1:batch=2:group=3", exam, 2, NOW);
-    expect(pin.batch).toBe(2);
+    expect(pin!.batch).toBe(2);
     expect(pin.mode).toBe("mock");
     expect(pin.subjects).toEqual(["english", "physics"]);
     expect(pin.sections).toEqual([
@@ -120,7 +134,7 @@ describe("pinFromExam", () => {
 
   it("turns into a shell with the same ids in the same order", () => {
     const pin = pinFromExam("user-1", "k", makeExam(), 1, NOW);
-    expect(pinToShell(pin).questionIds).toEqual(["eng-1", "eng-2", "phy-1"]);
+    expect(pinToShell(pin!).questionIds).toEqual(["eng-1", "eng-2", "phy-1"]);
   });
 });
 
@@ -169,8 +183,8 @@ describe("getOrCreateExamPin — the pin, not a re-assembly", () => {
       { subject: "english", questionIds: ["eng-1", "eng-2"] },
       { subject: "physics", questionIds: ["phy-1"] },
     ]);
-    expect(pin.batch).toBe(2);
-    expect(pinToShell(pin).questionIds).toEqual(["eng-1", "eng-2", "phy-1"]);
+    expect(pin!.batch).toBe(2);
+    expect(pinToShell(pin!).questionIds).toEqual(["eng-1", "eng-2", "phy-1"]);
   });
 
   it("records whether the start was free", async () => {
@@ -198,8 +212,8 @@ describe("getOrCreateExamPin — the pin, not a re-assembly", () => {
     second.questions = [second.questions[1], second.questions[0], second.questions[2]];
     const pin = await getOrCreateExamPin("user-1", "k", second, 2, NOW);
     expect(mocks.create).not.toHaveBeenCalled();
-    expect(pinToShell(pin).questionIds).toEqual(["eng-1", "eng-2", "phy-1"]);
-    expect(pin.batch).toBe(2);
+    expect(pinToShell(pin!).questionIds).toEqual(["eng-1", "eng-2", "phy-1"]);
+    expect(pin!.batch).toBe(2);
   });
 
   it("replaces an expired pin row in place — the shell served is the pin the endpoint reads", async () => {
@@ -303,7 +317,7 @@ describe("getOrCreateExamPin — the pin, not a re-assembly", () => {
       .mockResolvedValueOnce(null)
       .mockResolvedValueOnce(rowFromPin(stored));
     const pin = await getOrCreateExamPin("user-1", "k", makeExam(), 1, NOW);
-    expect(pinToShell(pin).questionIds).toEqual(["eng-1", "eng-2", "phy-1"]);
+    expect(pinToShell(pin!).questionIds).toEqual(["eng-1", "eng-2", "phy-1"]);
   });
 });
 
@@ -381,11 +395,11 @@ describe("pinning a real mock and a real practice session", () => {  it("a mock 
     for (const slug of ["english", "mathematics", "physics", "chemistry"] as const) {
       for (const q of banks[slug]) byId.set(q.id, q);
     }
-    for (const id of pinToShell(pin).questionIds) {
+    for (const id of pinToShell(pin!).questionIds) {
       expect(byId.get(id)?.group).toBe(5);
     }
-    expect(pinToShell(pin).questionIds).toEqual(exam.questions.map((q) => q.id));
-    expect(pinToShell(pin).questionIds).toHaveLength(180);
+    expect(pinToShell(pin!).questionIds).toEqual(exam.questions.map((q) => q.id));
+    expect(pinToShell(pin!).questionIds).toHaveLength(180);
   });
 
   it("a practice session keeps the same batch and shuffled order across fetches", async () => {
@@ -393,9 +407,9 @@ describe("pinning a real mock and a real practice session", () => {  it("a mock 
     const exam = assemblePractice("chemistry", bank, { count: 40, shuffle: true }, fixedRandom());
     const pin = pinFromExam("user-1", "practice:chemistry:count=40:timed=0:shuffle=1:batch=2", exam, 2, NOW);
     const ids = new Set(bank.map((q) => q.id));
-    expect(pinToShell(pin).questionIds).toHaveLength(40);
-    expect(pinToShell(pin).questionIds.every((id) => ids.has(id))).toBe(true);
-    expect(pinToShell(pin).questionIds).toEqual(exam.questions.map((q) => q.id));
+    expect(pinToShell(pin!).questionIds).toHaveLength(40);
+    expect(pinToShell(pin!).questionIds.every((id) => ids.has(id))).toBe(true);
+    expect(pinToShell(pin!).questionIds).toEqual(exam.questions.map((q) => q.id));
   });
 });
 
@@ -666,5 +680,20 @@ describe("getPinnedQuestions — a run resolved against the pin", () => {
   it("returns null when there is no pin at all", async () => {
     mocks.findUnique.mockResolvedValue(null);
     expect(await getPinnedQuestions("user-1", "k", [0, 1], NOW)).toBeNull();
+  });
+});
+
+describe("free-start guard", () => {
+  it("refuses a new free start at the limit, creating nothing", async () => {
+    mocks.count.mockResolvedValue(5);
+    const pin = await getOrCreateExamPin("user-1", "new-key", makeExam(), 1, NOW);
+    expect(pin).toBeNull();
+    expect(mocks.create).not.toHaveBeenCalled();
+  });
+  it("subscriber is never refused by the guard", async () => {
+    mocks.count.mockResolvedValue(99);
+    const pin = await getOrCreateExamPin("user-1", "new-key", makeExam(), 1, NOW, true);
+    expect(pin).not.toBeNull();
+    expect(mocks.create).toHaveBeenCalled();
   });
 });

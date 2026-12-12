@@ -165,16 +165,26 @@ export default async function PracticePage({
   // stem is fetched one at a time from the pinned exam while
   // the session runs (see GET /api/exam-questions). The answer
   // key never leaves the server, exactly as before.
-  const shell = pinToShell(
-    await getOrCreateExamPin(userId, sessionKey, exam, batch, undefined, subscribed, {
+  const pin = await getOrCreateExamPin(userId, sessionKey, exam, batch, undefined, subscribed, {
       // The current bank ids, so a stored pin pointing at
       // questions the bank no longer holds is replaced instead
       // of 404ing every stem fetch (see getOrCreateExamPin).
       validQuestionIds: {
         [subject.slug as SubjectSlug]: new Set(bank.map((q) => q.id)),
       },
-    }),
-  );
+    });
+  if (!pin) {
+    const returnUrl = `/practice?subject=${subject.slug}&count=${chosenCount}${timed ? "&timed=1" : ""}`;
+    return (
+      <div>
+        <div className="page-heading-panel">
+          <h1 className="page-title">{subject.name} practice</h1>
+        </div>
+        <FreeTestLimitPrompt returnUrl={returnUrl} priceNgn={getMonthlyPriceNgn()} />
+      </div>
+    );
+  }
+  const shell = pinToShell(pin);
 
   return (
     <div>
