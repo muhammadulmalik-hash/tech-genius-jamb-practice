@@ -5,7 +5,7 @@ import { hasActiveSubscription } from "@/lib/subscription";
 import { loadWaecPaper, toWaecClientQuestions } from "@/lib/waec";
 import {
   WAEC_FREE_VIEW_LIMIT,
-  checkWaecQuestionRun,
+  recordWaecQuestionRun,
   checkWaecQuestionView,
   getWaecPinnedQuestion,
   getWaecPinnedQuestions,
@@ -186,7 +186,7 @@ async function serveRun(userId: string, sessionKey: string, rawIndices: string) 
   // are refused entries. A subscriber is never checked.
   let allowed: Set<number> | null = null;
   if (!(await hasActiveSubscription(userId))) {
-    const decisions = await checkWaecQuestionRun(userId, sessionKey, indices);
+    const decisions = await recordWaecQuestionRun(userId, sessionKey, indices);
     if (decisions === null) {
       // The pin was there a moment ago and its row is gone now.
       return notPartOfThisTest();

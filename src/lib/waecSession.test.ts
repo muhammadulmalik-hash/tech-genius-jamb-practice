@@ -19,6 +19,7 @@ import {
   parseWaecStoredAnswers,
   parseWaecStoredState,
   parseWaecViewedIndices,
+  recordWaecQuestionRun,
   recordWaecQuestionView,
   saveWaecAnswers,
   shuffleWaecQuestionIds,
@@ -52,6 +53,17 @@ vi.mock("@/lib/prisma", () => ({
       updateMany: mocks.updateMany,
       count: mocks.count,
     },
+    $transaction: async (fn: (tx: unknown) => unknown) =>
+      fn({
+        $executeRaw: async () => 1,
+        waecSession: {
+          findUnique: mocks.findUnique,
+          create: mocks.create,
+          update: mocks.update,
+          updateMany: mocks.updateMany,
+          count: mocks.count,
+        },
+      }),
   },
 }));
 
@@ -275,7 +287,7 @@ describe("getOrCreateWaecSession", () => {
       NOW,
       false,
     );
-    expect(free.questionIds).toEqual(["a", "b"]);
+    expect(free!.questionIds).toEqual(["a", "b"]);
     expect(mocks.create).toHaveBeenCalledWith(
       expect.objectContaining({ data: expect.objectContaining({ freeStart: true }) }),
     );
@@ -726,8 +738,28 @@ describe("closeWaecSession — submission ends the attempt", () => {
       NOW,
       true,
     );
-    expect(fresh.questionIds).toEqual(pin.questionIds);
+    expect(fresh!.questionIds).toEqual(pin.questionIds);
     expect(mocks.update).toHaveBeenCalled();
     expect(mocks.captureMessage).not.toHaveBeenCalled();
+  });
+});
+
+describe("free-start guard + run recording", () => {
+  it("refuses a new WAEC free start at the limit", async () => {
+    mocks.findUnique.mockResolvedValue(null);
+    mocks.count.mockResolvedValue(5);
+    const pin = await getOrCreateWaecSession("user-1", "waec:physics:2024", "physics", 2024, ["a","b"], false, 33, NOW, false);
+    expect(pin).toBeNull();
+    expect(mocks.create).not.toHaveBeenCalled();
+  });
+  it("records served run stems as viewed so the next run cannot pass again", async () => {
+    mocks.findUnique.mockResolvedValue({ viewedIndices: [] });
+    mocks.update.mockResolvedValue({});
+    const decisions = await recordWaecQuestionRun("user-1", "k", [0,1,2,3,4,5,6,7,8,9,10]);
+    expect(decisions!.filter((d) => d.allowed)).toHaveLength(10);
+    expect(decisions![10].allowed).toBe(false);
+    expect(mocks.update).toHaveBeenCalledWith(expect.objectContaining({
+      data: { viewedIndices: [0,1,2,3,4,5,6,7,8,9] },
+    }));
   });
 });

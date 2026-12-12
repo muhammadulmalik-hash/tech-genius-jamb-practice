@@ -391,6 +391,51 @@ export async function checkWaecQuestionView(
  * the stems past the budget are withheld from the response,
  * so a free user can never see an 11th stem by way of a run.
  */
+/**
+ * Record a RUN fetch's served stems as viewed, and return the
+ * budget decisions. A run sends real stems to the browser, so
+ * check-only accounting leaked (2026-12-12: viewedIndices stayed
+ * 0 while a free student answered 15 — each new run checked
+ * against an empty viewed list and passed). Served = viewed:
+ * the allowed new indices are written to the row under an
+ * advisory lock, so two racing runs cannot both spend the same
+ * budget. Refused indices are never recorded. Returns null
+ * when there is no pin.
+ */
+export async function recordWaecQuestionRun(
+  userId: string,
+  sessionKey: string,
+  indices: number[],
+): Promise<{ index: number; allowed: boolean; alreadyViewed: boolean }[] | null> {
+  if (!prisma) return null;
+  if (indices.some((index) => !Number.isInteger(index) || index < 0)) return null;
+  const db = prisma;
+  return withDbRetry(() =>
+    db.$transaction(async (tx) => {
+      await tx.$executeRaw`SELECT pg_advisory_xact_lock(hashtext(${`waec-view:${userId}:${sessionKey}`}))`;
+      const row = await tx.waecSession.findUnique({
+        where: { userId_sessionKey: { userId, sessionKey } },
+        select: { viewedIndices: true },
+      });
+      if (!row) return null;
+      const viewed = parseWaecViewedIndices(row.viewedIndices);
+      const decisions = checkWaecRunBudget(viewed, indices);
+      const next = [...viewed];
+      for (const d of decisions) {
+        if (d.allowed && !next.includes(d.index)) next.push(d.index);
+      }
+      next.sort((a, b) => a - b);
+      if (next.length !== viewed.length) {
+        await tx.waecSession.update({
+          where: { userId_sessionKey: { userId, sessionKey } },
+          data: { viewedIndices: next },
+        });
+      }
+      return decisions;
+    }),
+  );
+}
+
 export async function checkWaecQuestionRun(
   userId: string,
   sessionKey: string,
@@ -673,7 +718,7 @@ export async function getOrCreateWaecSession(
   durationMin: number,
   now = new Date(),
   subscribed = false,
-): Promise<WaecPin> {
+): Promise<WaecPin | null> {
   const pin = waecPinFromTest(
     userId,
     sessionKey,
@@ -750,6 +795,50 @@ export async function getOrCreateWaecSession(
       ? waecPinStaleQuestionIds(existing, questionIds).length
       : 0;
   };
+  // Free-start race fix: same serialized count+write as the
+  // JAMB pin (see getOrCreateExamPin), on the WAEC counter.
+  if (!subscribed) {
+    try {
+      return await withDbRetry(() =>
+        db.$transaction(async (tx) => {
+        await tx.$executeRaw`SELECT pg_advisory_xact_lock(hashtext(${`free-start:waec:${userId}`}))`;
+        const row = await tx.waecSession.findUnique({
+          where: { userId_sessionKey: { userId, sessionKey } },
+        });
+        if (row) {
+          const existing = reusablePin(row);
+          if (existing) return existing;
+          if ((row as { freeStart?: unknown }).freeStart !== true) {
+            const count = await tx.waecSession.count({
+              where: { userId, freeStart: true },
+            });
+            if (count >= WAEC_FREE_TEST_LIMIT) return null;
+          }
+          if (!isWaecSessionClosed(row.answers)) {
+            reportReplacedWaecPin(sessionKey, row, now, staleCount(row));
+          }
+          const updated = await tx.waecSession.update({
+            where: { userId_sessionKey: { userId, sessionKey } },
+            data,
+          });
+          return waecPinFromRow(updated, now) ?? pin;
+        }
+        const count = await tx.waecSession.count({
+          where: { userId, freeStart: true },
+        });
+        if (count >= WAEC_FREE_TEST_LIMIT) return null;
+          await tx.waecSession.create({ data });
+          return pin;
+        }),
+      );
+    } catch (err) {
+      if ((err as { code?: string })?.code !== "P2002") throw err;
+      const raced = await readWaecSessionRow(userId, sessionKey);
+      if (!raced) return pin;
+      const existing = reusablePin(raced);
+      return existing ?? replaceRow(raced, staleCount(raced));
+    }
+  }
   const row = await readWaecSessionRow(userId, sessionKey);
   if (row) {
     const existing = reusablePin(row);

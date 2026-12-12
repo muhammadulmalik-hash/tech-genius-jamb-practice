@@ -154,8 +154,7 @@ export default async function MockPage({
   // fetched one at a time from the pinned exam while the test
   // runs (see GET /api/exam-questions). The answer key never
   // leaves the server, exactly as before.
-  const shell = pinToShell(
-    await getOrCreateExamPin(user.id, sessionKey, exam, batch, undefined, subscribed, {
+  const pin = await getOrCreateExamPin(user.id, sessionKey, exam, batch, undefined, subscribed, {
       // The current bank ids, so a stored pin pointing at
       // questions the bank no longer holds is replaced instead
       // of 404ing every stem fetch (see getOrCreateExamPin).
@@ -165,8 +164,22 @@ export default async function MockPage({
           new Set(questions.map((q) => q.id)),
         ]),
       ),
-    }),
-  );
+    });
+  if (!pin) {
+    // The atomic free-start guard refused this start (parallel
+    // starts raced past the page check above).
+    const returnUrl =
+      chosen.length === 3 ? `/mock?subjects=${chosen.join(",")}` : "/mock";
+    return (
+      <div>
+        <div className="page-heading-panel">
+          <h1 className="page-title">JAMB mock exam</h1>
+        </div>
+        <FreeTestLimitPrompt returnUrl={returnUrl} priceNgn={getMonthlyPriceNgn()} />
+      </div>
+    );
+  }
+  const shell = pinToShell(pin);
 
   return (
     <div>

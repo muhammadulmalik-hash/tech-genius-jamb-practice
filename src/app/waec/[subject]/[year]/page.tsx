@@ -161,6 +161,16 @@ export default async function WaecTestPage({
       undefined,
       subscribed,
     );
+    if (!pin) {
+      return (
+        <div>
+          <div className="page-heading-panel">
+            <h1 className="page-title">{paper.paper}</h1>
+          </div>
+          <FreeTestLimitPrompt returnUrl={next} priceNgn={getMonthlyPriceNgn()} />
+        </div>
+      );
+    }
     const stored = await getWaecStoredState(user.id, pin.sessionKey, pin.questionIds);
     return (
       <div>

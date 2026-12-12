@@ -8,7 +8,7 @@ const mocks = vi.hoisted(() => ({
   getWaecPinnedQuestions: vi.fn(),
   recordWaecQuestionView: vi.fn(),
   checkWaecQuestionView: vi.fn(),
-  checkWaecQuestionRun: vi.fn(),
+  recordWaecQuestionRun: vi.fn(),
   hasActiveSubscription: vi.fn(),
 }));
 
@@ -25,7 +25,7 @@ vi.mock("@/lib/waecSession", () => ({
   getWaecPinnedQuestions: mocks.getWaecPinnedQuestions,
   recordWaecQuestionView: mocks.recordWaecQuestionView,
   checkWaecQuestionView: mocks.checkWaecQuestionView,
-  checkWaecQuestionRun: mocks.checkWaecQuestionRun,
+  recordWaecQuestionRun: mocks.recordWaecQuestionRun,
   WAEC_FREE_VIEW_LIMIT: 10,
 }));
 
@@ -53,7 +53,7 @@ beforeEach(() => {
   mocks.getWaecPinnedQuestions.mockClear();
   mocks.recordWaecQuestionView.mockClear();
   mocks.checkWaecQuestionView.mockClear();
-  mocks.checkWaecQuestionRun.mockClear();
+  mocks.recordWaecQuestionRun.mockClear();
   mocks.hasActiveSubscription.mockClear();
   mocks.getCurrentUser.mockResolvedValue({ id: "user-1" });
   mocks.getWaecPinnedQuestion.mockResolvedValue(null);
@@ -63,7 +63,7 @@ beforeEach(() => {
   mocks.hasActiveSubscription.mockResolvedValue(true);
   mocks.recordWaecQuestionView.mockResolvedValue({ allowed: true, alreadyViewed: false });
   mocks.checkWaecQuestionView.mockResolvedValue({ allowed: true, alreadyViewed: false });
-  mocks.checkWaecQuestionRun.mockResolvedValue([]);
+  mocks.recordWaecQuestionRun.mockResolvedValue([]);
 });
 
 describe("GET /api/waec/questions", () => {
@@ -288,7 +288,7 @@ describe("GET /api/waec/questions", () => {
       "waec:mathematics:2024",
       [0, 1, 2],
     );
-    expect(mocks.checkWaecQuestionRun).not.toHaveBeenCalled();
+    expect(mocks.recordWaecQuestionRun).not.toHaveBeenCalled();
     expect(mocks.recordWaecQuestionView).not.toHaveBeenCalled();
     expect(mocks.checkWaecQuestionView).not.toHaveBeenCalled();
   });
@@ -303,7 +303,7 @@ describe("GET /api/waec/questions", () => {
     });
     // Two views remain: indices 8 and 9 may be sent, 10 and 11
     // are past the budget and must carry no stem at all.
-    mocks.checkWaecQuestionRun.mockResolvedValue([
+    mocks.recordWaecQuestionRun.mockResolvedValue([
       { index: 8, allowed: true, alreadyViewed: false },
       { index: 9, allowed: true, alreadyViewed: false },
       { index: 10, allowed: false, alreadyViewed: false },
@@ -321,7 +321,7 @@ describe("GET /api/waec/questions", () => {
     const json = JSON.stringify(data);
     expect(json).not.toContain(paper.questions[10].stem);
     expect(json).not.toContain(paper.questions[11].stem);
-    expect(mocks.checkWaecQuestionRun).toHaveBeenCalledWith("user-1", "k", [8, 9, 10, 11]);
+    expect(mocks.recordWaecQuestionRun).toHaveBeenCalledWith("user-1", "k", [8, 9, 10, 11]);
     // A run records no views: the display fetch records each
     // stem's view when the student opens it.
     expect(mocks.recordWaecQuestionView).not.toHaveBeenCalled();
@@ -339,7 +339,7 @@ describe("GET /api/waec/questions", () => {
         { index: 0, id: paper.questions[0].id },
       ],
     });
-    mocks.checkWaecQuestionRun.mockResolvedValue([
+    mocks.recordWaecQuestionRun.mockResolvedValue([
       { index: 0, allowed: true, alreadyViewed: false },
       { index: 0, allowed: true, alreadyViewed: false },
     ]);
@@ -357,7 +357,7 @@ describe("GET /api/waec/questions", () => {
 
   it("returns 404 for a run with no pin or an index outside it, and when the pin vanishes mid-check", async () => {
     expect((await GET(getRunRequest("k", "0,1,2"))).status).toBe(404);
-    expect(mocks.checkWaecQuestionRun).not.toHaveBeenCalled();
+    expect(mocks.recordWaecQuestionRun).not.toHaveBeenCalled();
 
     const paper = (await loadWaecPaper("mathematics", 2024))!;
     mocks.hasActiveSubscription.mockResolvedValue(false);
@@ -366,7 +366,7 @@ describe("GET /api/waec/questions", () => {
       year: 2024,
       questions: [{ index: 0, id: paper.questions[0].id }],
     });
-    mocks.checkWaecQuestionRun.mockResolvedValue(null);
+    mocks.recordWaecQuestionRun.mockResolvedValue(null);
     expect((await GET(getRunRequest("k", "0"))).status).toBe(404);
     expect(mocks.recordWaecQuestionView).not.toHaveBeenCalled();
   });
