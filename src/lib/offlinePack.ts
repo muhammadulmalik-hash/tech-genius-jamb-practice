@@ -41,7 +41,8 @@ export const PACK_GRACE_DAYS = 7;
 /** Hard byte ceiling whatever the questions: packs stay light. */
 export const PACK_MAX_BYTES = 512 * 1024;
 
-export type PackKind = "topic" | "mock-section" | "free-rotating";
+export type PackKind = "topic" | "mock-section" | "free-rotating" | "full-mock";
+export const FULL_MOCK_QUESTION_CAP = 180;
 
 export interface PackManifest {
   v: 1;
@@ -49,6 +50,7 @@ export interface PackManifest {
   userId: string;
   kind: PackKind;
   subject: SubjectSlug;
+  subjects?: SubjectSlug[];
   batch: number;
   topic: string | null;
   group: number | null;
@@ -59,6 +61,9 @@ export interface PackManifest {
 
 export interface PackQuestion {
   id: string;
+  subject?: SubjectSlug;
+  subjectName?: string;
+  image?: string;
   topic: string;
   question: string;
   options: [string, string, string, string];
@@ -77,6 +82,7 @@ export interface OfflinePack {
 export function packQuestionCap(kind: PackKind): number {
   if (kind === "free-rotating") return FREE_PACK_QUESTION_CAP;
   if (kind === "topic") return TOPIC_PACK_QUESTION_CAP;
+  if (kind === "full-mock") return FULL_MOCK_QUESTION_CAP;
   return MOCK_SECTION_PACK_QUESTION_CAP;
 }
 
@@ -217,6 +223,12 @@ export function parsePackRequest(body: unknown, validSubjects: Set<string>): Pac
     // free user cannot name their own scope.
     return { ok: true, kind, subject: null, topic: null, group: null };
   }
+  if (kind === "full-mock") {
+    if (!Number.isInteger(b.group) || (b.group as number) < 1 || (b.group as number) > 7) {
+      return { ok: false, error: "Choose a mock group from 1 to 7." };
+    }
+    return { ok: true, kind, subject: "english", topic: null, group: b.group as number };
+  }
   if (kind !== "topic" && kind !== "mock-section") {
     return { ok: false, error: "Choose a topic pack or a mock-section pack." };
   }
@@ -280,4 +292,25 @@ export function parsePackSync(body: unknown, manifest: PackManifest, now = new D
     answers.push({ questionId: a.questionId, chosen: a.chosen as number | null });
   }
   return { ok: true, clientAttemptId: b.clientAttemptId, answeredAt, answers };
+}
+
+/** Full mock session: English 60 + the student's 3 subjects x40 = 180, one group, shuffled within subject. */
+export function selectFullMockQuestions(
+  banks: { subject: SubjectSlug; subjectName: string; bank: PracticeQuestion[] }[],
+  group: number,
+  userId: string,
+): PackQuestion[] {
+  const out: PackQuestion[] = [];
+  for (const { subject, subjectName, bank } of banks) {
+    const cap = subject === "english" ? 60 : 40;
+    const scoped = bank.filter((q) => q.group === group);
+    const picked = seededShuffle(scoped, `${userId}:full-mock:${subject}:${group}`).slice(0, cap);
+    for (const q of picked) out.push({
+      id: q.id, subject, subjectName, topic: q.topic, question: q.question,
+      options: q.options, answer: q.answer,
+      ...(q.explanation ? { explanation: q.explanation } : {}),
+      ...(q.image ? { image: q.image } : {}),
+    });
+  }
+  return out;
 }

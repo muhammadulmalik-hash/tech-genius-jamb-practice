@@ -102,7 +102,13 @@ function showPack(pack){
  var prog=el("div","progress"),fill=document.createElement("i");prog.appendChild(fill);bar.appendChild(prog);
  var toggleRow=el("div","row"),toggle=el("button","ghost","Hide questions");
  toggleRow.appendChild(toggle);bar.appendChild(toggleRow);
- var nav=el("div","nav");bar.appendChild(nav);app.appendChild(bar);
+ var nav=el("div","nav");bar.appendChild(nav);
+ var sections=[];pack.questions.forEach(function(q,i){if(q.subjectName&&!sections.some(function(x){return x.name===q.subjectName;}))sections.push({name:q.subjectName,at:i});});
+ if(sections.length>1){var srow=el("div","row");
+  sections.forEach(function(sec){var b=el("button","ghost",sec.name);
+   b.onclick=function(){current=sec.at;persist();render();};srow.appendChild(b);});
+  bar.appendChild(srow);}
+ app.appendChild(bar);
  var qcard=el("div","card");app.appendChild(qcard);
  var foot=el("div","footbar"),fin=el("div","footin");
  var prev=el("button","ghost","← Previous"),next=el("button","primary","Next →"),submit=el("button","danger","Submit");
@@ -121,7 +127,7 @@ function showPack(pack){
   var q=pack.questions[current];
   count.textContent="Question "+(current+1)+" of "+total+" · "+answeredCount()+" answered";
   fill.style.width=(answeredCount()/total*100)+"%";
-  qcard.innerHTML="";qcard.appendChild(el("div","qmeta","Question "+(current+1)));
+  qcard.innerHTML="";qcard.appendChild(el("div","qmeta",(q.subjectName?q.subjectName+" · ":"")+"Question "+(current+1)));
   var stem=el("p","q",q.question);qcard.appendChild(stem);
   if(q.image){var img=document.createElement("img");img.src=q.image;img.alt="Question diagram";stem.appendChild(img);}
   q.options.forEach(function(option,oi){
@@ -155,7 +161,12 @@ function showPack(pack){
   queue.push(attempt);writeJson(QUEUE_KEY,queue);
   app.innerHTML="";subtitle.textContent="Offline test submitted — review your answers below.";
   var result=el("div","card");
-  result.appendChild(el("div","score","You scored "+correct+"/"+total));
+  var isMock=pack.manifest.kind==="full-mock";
+  result.appendChild(el("div","score",isMock?"You scored "+Math.round(correct/total*400)+"/400":"You scored "+correct+"/"+total));
+  if(isMock){var bySub={};pack.questions.forEach(function(q){var k=q.subjectName||"Subject";
+    bySub[k]=bySub[k]||{c:0,t:0};bySub[k].t++;if(answers[q.id]===q.answer)bySub[k].c++;});
+   Object.keys(bySub).forEach(function(k){result.appendChild(el("div","muted",
+     k+": "+Math.round(bySub[k].c/bySub[k].t*100)+"/100 ("+bySub[k].c+"/"+bySub[k].t+")"));});}
   result.appendChild(el("p","muted",(auto?"Time up — submitted automatically. ":"")+
    "Your answers are saved on this device and will sync when you have data."));
   var row=el("div","row"),again=el("button","primary","Retake pack"),back=el("button","ghost","Back to packs");

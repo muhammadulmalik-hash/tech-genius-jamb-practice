@@ -25,6 +25,7 @@ interface Catalogue {
   livePacks: number;
   livePackCap: number;
   subjects: { slug: string; name: string }[];
+  mySubjects?: { slug: string; name: string }[];
   topics: string[] | null;
   freePack: { subjectName: string; topic: string | null; questionCap: number; expiresAt: string };
 }
@@ -76,6 +77,13 @@ export default function OfflinePacks({ userId }: { userId: string }) {
         return;
       }
       const pack = data.pack as OfflinePack;
+      try {
+        const images = [...new Set(pack.questions.map((q) => q.image).filter(Boolean))] as string[];
+        if (images.length && "caches" in window) {
+          const cache = await caches.open("tg-jamb-shell-v3");
+          await Promise.allSettled(images.map((src) => cache.add(src)));
+        }
+      } catch { /* diagrams retry online; questions still saved */ }
       if (!savePack(pack)) {
         setMessage("Your phone storage is full — delete an old pack and try again.");
         return;
@@ -187,7 +195,8 @@ export default function OfflinePacks({ userId }: { userId: string }) {
         <div className="card">
           <h2 className="font-bold">Subscriber packs</h2>
           <p className="mt-1 text-sm text-slate-600">
-            Small packs only — a topic (up to 20 questions) or one mock section (up to 40).
+            A topic pack (up to 20 questions), one mock section (up to 40), or a full mock
+            session — Use of English plus your 3 selected subjects, 180 questions, 2 hours.
             You have {catalogue.livePacks}/{catalogue.livePackCap} live packs. Packs expire with
             your subscription plus 7 days&apos; grace, then delete themselves.
           </p>
@@ -229,6 +238,19 @@ export default function OfflinePacks({ userId }: { userId: string }) {
               onClick={() => void download({ kind: "mock-section", subject, group })}
             >
               Download mock-section pack
+            </button>
+          </div>
+          <div className="mt-4 rounded-xl bg-slate-50 p-3">
+            <p className="text-sm font-bold">Full mock session (180 questions · 2 hours)</p>
+            <p className="mt-1 text-sm text-slate-600">
+              {(catalogue.mySubjects ?? []).map((x) => x.name).join(" · ") || "Use of English + your 3 selected subjects"}
+            </p>
+            <button
+              className="btn btn-primary mt-2"
+              disabled={busy}
+              onClick={() => void download({ kind: "full-mock", group })}
+            >
+              Download full mock
             </button>
           </div>
         </div>
