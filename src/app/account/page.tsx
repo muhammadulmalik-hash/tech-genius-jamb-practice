@@ -37,6 +37,54 @@ export default async function AccountPage() {
       })
     : [];
 
+  // Synced offline-pack attempts belong in Recent sessions too.
+  const offlineAttempts = prisma
+    ? await prisma.offlinePackAttempt.findMany({
+        where: { userId: user.id },
+        orderBy: { createdAt: "desc" },
+        take: 20,
+      })
+    : [];
+  const offlineDownloads = prisma && offlineAttempts.length > 0
+    ? await prisma.offlinePackDownload.findMany({
+        where: { id: { in: [...new Set(offlineAttempts.map((a) => a.packDownloadId))] } },
+        select: { id: true, kind: true, subject: true, topic: true },
+      })
+    : [];
+  const downloadById = new Map(offlineDownloads.map((d) => [d.id, d]));
+  const recentSessions = [
+    ...attempts.map((a) => ({
+      id: a.id,
+      title: a.title,
+      kindLabel: a.mode === "mock" ? "Mock exam" : "Practice",
+      createdAt: a.createdAt,
+      scoreLabel: `${a.totalScore}/${a.totalPossible} (${a.correct}/${a.total} correct)`,
+      retryAttemptId: a.correct < a.total ? a.id : null,
+    })),
+    ...offlineAttempts.map((a) => {
+      const d = downloadById.get(a.packDownloadId);
+      const subjectName = d ? (practiceSubjectBySlug(d.subject)?.name ?? d.subject) : null;
+      const title =
+        d?.kind === "full-mock"
+          ? "Full mock session"
+          : d?.topic
+            ? `${subjectName} — ${d.topic}`
+            : subjectName
+              ? `${subjectName} pack`
+              : "Offline pack";
+      return {
+        id: `offline-${a.id}`,
+        title,
+        kindLabel: "Offline pack",
+        createdAt: a.createdAt,
+        scoreLabel: `${a.correct}/${a.total} correct`,
+        retryAttemptId: null as string | null,
+      };
+    }),
+  ]
+    .sort((x, y) => y.createdAt.getTime() - x.createdAt.getTime())
+    .slice(0, 20);
+
   // Streak (Phase 2, §2.7): every attempt plus drill/card/WAEC
   // activity — the recent-20 list above is not the whole history,
   // so the streak loads its own inputs.
@@ -150,11 +198,11 @@ export default async function AccountPage() {
       <div className={styles.sectionHead}><div><p>History</p><h2>Recent sessions</h2></div></div>
       <div className="card">
         <div className="flex flex-wrap items-baseline justify-between gap-2"><h2 className="section-title">Recent sessions</h2>{attempts.length > 0 && <ClearSessionsButton />}</div>
-        {attempts.length === 0 ? <p className="mt-3 text-sm text-slate-600">No sessions yet. Take a mock exam or practise a subject and your scores will show up here.</p> : (
-          <ul className="mt-4 space-y-3">{attempts.map((a) => (
+        {recentSessions.length === 0 ? <p className="mt-3 text-sm text-slate-600">No sessions yet. Take a mock exam or practise a subject and your scores will show up here.</p> : (
+          <ul className="mt-4 space-y-3">{recentSessions.map((a) => (
               <li key={a.id} className={`flex flex-wrap items-baseline justify-between gap-2 border text-sm ${styles.session}`}>
-                <span><strong className="text-tg-blue-deep">{a.title}</strong>{" "}<span className="text-slate-500">· {a.mode === "mock" ? "Mock exam" : "Practice"} · {a.createdAt.toLocaleDateString("en-GB",{day:"numeric",month:"short",year:"numeric"})}</span></span>
-                <span className="flex flex-wrap items-center gap-3"><span className="font-bold">{a.totalScore}/{a.totalPossible} ({a.correct}/{a.total} correct)</span>{a.correct < a.total && <RetryMistakesButton attemptId={a.id} />}</span>
+                <span><strong className="text-tg-blue-deep">{a.title}</strong>{" "}<span className="text-slate-500">· {a.kindLabel} · {a.createdAt.toLocaleDateString("en-GB",{day:"numeric",month:"short",year:"numeric"})}</span></span>
+                <span className="flex flex-wrap items-center gap-3"><span className="font-bold">{a.scoreLabel}</span>{a.retryAttemptId && <RetryMistakesButton attemptId={a.retryAttemptId} />}</span>
               </li>))}</ul>)}
       </div>
 

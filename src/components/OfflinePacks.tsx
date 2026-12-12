@@ -10,14 +10,8 @@
 
 import { useCallback, useEffect, useState } from "react";
 import { formatPackSize, type OfflinePack } from "@/lib/offlinePack";
-import {
-  deletePack,
-  listPacks,
-  listQueuedAttempts,
-  queueAttempt,
-  removeQueuedAttempt,
-  savePack,
-} from "@/lib/offlinePackStore";
+import { deletePack, listPacks, queueAttempt, savePack } from "@/lib/offlinePackStore";
+import { syncQueuedAttempts } from "@/lib/offlineAutoSync";
 
 interface Catalogue {
   configured: boolean;
@@ -33,7 +27,6 @@ interface Catalogue {
 export default function OfflinePacks({ userId }: { userId: string }) {
   const [catalogue, setCatalogue] = useState<Catalogue | null>(null);
   const [packs, setPacks] = useState<OfflinePack[]>([]);
-  const [queued, setQueued] = useState(0);
   const [subject, setSubject] = useState("biology");
   const [topic, setTopic] = useState("");
   const [message, setMessage] = useState<string | null>(null);
@@ -44,7 +37,6 @@ export default function OfflinePacks({ userId }: { userId: string }) {
 
   const refreshLocal = useCallback(() => {
     setPacks(listPacks(userId));
-    setQueued(listQueuedAttempts().length);
   }, [userId]);
 
   const loadCatalogue = useCallback(async (forSubject?: string) => {
@@ -56,6 +48,7 @@ export default function OfflinePacks({ userId }: { userId: string }) {
   /* eslint-disable react-hooks/set-state-in-effect -- local packs live in localStorage, client-only */
   useEffect(() => {
     refreshLocal();
+    void syncQueuedAttempts(); // automatic — no sync button, no waiting count
     void loadCatalogue(subject);
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
@@ -79,7 +72,7 @@ export default function OfflinePacks({ userId }: { userId: string }) {
       try {
         const images = [...new Set(pack.questions.map((q) => q.image).filter(Boolean))] as string[];
         if (images.length && "caches" in window) {
-          const cache = await caches.open("tg-jamb-shell-v3");
+          const cache = await caches.open("tg-jamb-shell-v4");
           await Promise.allSettled(images.map((src) => cache.add(src)));
         }
       } catch { /* diagrams retry online; questions still saved */ }
@@ -111,26 +104,8 @@ export default function OfflinePacks({ userId }: { userId: string }) {
   }
 
   async function syncQueue() {
-    setBusy(true);
-    let synced = 0;
-    for (const attempt of listQueuedAttempts()) {
-      try {
-        const res = await fetch("/api/offline-packs/sync", {
-          method: "POST",
-          headers: { "content-type": "application/json" },
-          body: JSON.stringify(attempt),
-        });
-        if (res.ok) {
-          removeQueuedAttempt(attempt.clientAttemptId);
-          synced++;
-        }
-      } catch {
-        break; // still offline — keep the queue
-      }
-    }
-    setMessage(synced > 0 ? `Synced ${synced} offline attempt${synced === 1 ? "" : "s"}.` : "Nothing synced yet — try when you have data.");
+    await syncQueuedAttempts();
     refreshLocal();
-    setBusy(false);
   }
 
   function finishPack() {
@@ -145,7 +120,7 @@ export default function OfflinePacks({ userId }: { userId: string }) {
       answers: active.questions.map((q) => ({ questionId: q.id, chosen: answers[q.id] ?? null })),
     };
     queueAttempt(attempt);
-    setResult(`You scored ${correct}/${active.questions.length}. Answers are queued and will sync when you have data.`);
+    setResult(`You scored ${correct}/${active.questions.length}. Answers are saved and will sync automatically when you have data.`);
     refreshLocal();
     void syncQueue();
   }
@@ -178,7 +153,7 @@ export default function OfflinePacks({ userId }: { userId: string }) {
           </div>
         ))}
         {result ? <p className="card text-sm font-bold">{result}</p> : (
-          <button className="btn btn-primary" onClick={finishPack}>Finish and queue for sync</button>
+          <button className="btn btn-primary" onClick={finishPack}>Finish</button>
         )}
       </div>
     );
@@ -267,11 +242,9 @@ export default function OfflinePacks({ userId }: { userId: string }) {
           </ul>
         )}
         <p className="mt-3 text-sm text-slate-600">
-          {queued} attempt{queued === 1 ? "" : "s"} waiting to sync.
+          Finished packs sync automatically when you have data, and appear in My Account
+          under Recent sessions.
         </p>
-        <button className="btn mt-2" disabled={busy || queued === 0} onClick={() => void syncQueue()}>
-          Sync now
-        </button>
       </div>
     </div>
   );

@@ -57,7 +57,6 @@ function stopTimer(){if(timerId){clearInterval(timerId);timerId=null;}}
 function livePacks(){var now=Date.now(),all=readJson(PACKS_KEY,[]);if(!Array.isArray(all))return[];
  var live=all.filter(function(p){return p&&p.manifest&&new Date(p.manifest.expiresAt).getTime()>now;});
  if(live.length!==all.length)writeJson(PACKS_KEY,live);return live;}
-function queuedCount(){var q=readJson(QUEUE_KEY,[]);return Array.isArray(q)?q.length:0;}
 function durationSec(pack){return Math.max(60,Math.ceil(pack.questions.length*2/3)*60);}
 function fmt(sec){sec=Math.max(0,sec);var m=Math.floor(sec/60),s=sec%60;
  return (m<10?"0":"")+m+":"+(s<10?"0":"")+s;}
@@ -76,15 +75,11 @@ function showPacks(){
   var saved=readJson(STATE_KEY,null),row=el("div","row"),start=el("button","primary",
     saved&&saved.packId===pack.manifest.packId?"Resume exam":"Start exam");
   start.onclick=function(){showPack(pack);};row.appendChild(start);card.appendChild(row);app.appendChild(card);});
- var q=queuedCount();
- if(q>0){var note=el("div","card");note.appendChild(el("div","muted",
-  q+" offline attempt"+(q===1?"":"s")+" waiting to sync. They will sync when you open Offline Packs with data on."));
-  app.appendChild(note);}
  window.scrollTo(0,0);
 }
 
 function showPack(pack){
- stopTimer();subtitle.textContent="Offline exam room — answers save on this device and sync when data returns.";
+ stopTimer();subtitle.textContent="Offline exam room — answers save on this device and sync automatically when data returns.";
  var total=pack.questions.length,answers={},current=0,finished=false,showNav=true;
  var saved=readJson(STATE_KEY,null),deadline;
  if(saved&&saved.packId===pack.manifest.packId&&saved.answers){
@@ -168,7 +163,7 @@ function showPack(pack){
    Object.keys(bySub).forEach(function(k){result.appendChild(el("div","muted",
      k+": "+Math.round(bySub[k].c/bySub[k].t*100)+"/100 ("+bySub[k].c+"/"+bySub[k].t+")"));});}
   result.appendChild(el("p","muted",(auto?"Time up — submitted automatically. ":"")+
-   "Your answers are saved on this device and will sync when you have data."));
+   "Your answers are saved on this device and will sync automatically when you have data."));
   var row=el("div","row"),again=el("button","primary","Retake pack"),back=el("button","ghost","Back to packs");
   again.onclick=function(){showPack(pack);};back.onclick=showPacks;
   row.appendChild(again);row.appendChild(back);result.appendChild(row);app.appendChild(result);
