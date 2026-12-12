@@ -88,6 +88,7 @@ model User {
   offlinePackAttempts  OfflinePackAttempt[]
   leagueEntries        LeagueEntry[]
   explanationUsages    ExplanationUsage[]
+  pushSubscriptions    PushSubscription[]
   flashcardFlips       FlashcardFlip[]
 }
 
@@ -738,4 +739,28 @@ model FlashcardFlip {
 
   @@unique([userId, subject, batch, questionId])
   @@index([userId, subject, batch])
+}
+
+/// One opted-in device for push study reminders (every 2 hours,
+/// 7am-9pm WAT). Deleted when the student turns reminders off or
+/// the push service reports the subscription gone (404/410).
+model PushSubscription {
+  id         String    @id @default(cuid())
+  userId     String
+  user       User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  endpoint   String    @unique
+  p256dh     String
+  auth       String
+  lastSentAt DateTime?
+  createdAt  DateTime  @default(now())
+
+  @@index([userId])
+}
+
+/// Singleton VAPID keypair for Web Push, generated once by the
+/// server so no VAPID env vars are needed. Never expose privateJwk.
+model PushConfig {
+  id         Int    @id
+  publicKey  String
+  privateJwk String
 }
