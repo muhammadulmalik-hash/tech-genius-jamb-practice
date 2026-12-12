@@ -48,7 +48,7 @@
 <script>
 (function(){
 "use strict";
-var PACKS_KEY="tg-offline-packs-v1",QUEUE_KEY="tg-offline-pack-queue-v1",STATE_KEY="tg-offline-exam-state-v1";
+var PACKS_KEY="tg-offline-packs-v1",QUEUE_KEY="tg-offline-pack-queue-v1",STATE_KEY="tg-offline-exam-state-v1",REVIEW_KEY="tg-offline-pack-review-v1";
 var app=document.getElementById("app"),subtitle=document.getElementById("subtitle"),timerId=null;
 function readJson(k,f){try{var r=localStorage.getItem(k);return r?JSON.parse(r):f;}catch(e){return f;}}
 function writeJson(k,v){try{localStorage.setItem(k,JSON.stringify(v));return true;}catch(e){return false;}}
@@ -60,6 +60,52 @@ function livePacks(){var now=Date.now(),all=readJson(PACKS_KEY,[]);if(!Array.isA
 function durationSec(pack){return Math.max(60,Math.ceil(pack.questions.length*2/3)*60);}
 function fmt(sec){sec=Math.max(0,sec);var m=Math.floor(sec/60),s=sec%60;
  return (m<10?"0":"")+m+":"+(s<10?"0":"")+s;}
+
+function savedReview(pack){
+ var all=readJson(REVIEW_KEY,{}),rec=all&&all[pack.manifest.packId];
+ if(rec&&rec.answers)return rec;
+ // Attempts finished before reviews were kept: the queued
+ // (not yet synced) attempt still holds the answers.
+ var queue=readJson(QUEUE_KEY,[]);
+ if(Array.isArray(queue))for(var i=queue.length-1;i>=0;i--){
+  var a=queue[i];
+  if(a&&a.packId===pack.manifest.packId&&Array.isArray(a.answers)){
+   var answers={};a.answers.forEach(function(x){answers[x.questionId]=x.chosen;});
+   return{answers:answers,answeredAt:a.answeredAt};}
+ }
+ return null;
+}
+function showReview(pack,answers,note){
+ stopTimer();var total=pack.questions.length,correct=0;
+ pack.questions.forEach(function(q){if(answers[q.id]===q.answer)correct++;});
+ app.innerHTML="";subtitle.textContent="Review your answers — "+(pack.title||"Offline pack")+".";
+ var result=el("div","card"),isMock=pack.manifest.kind==="full-mock";
+ result.appendChild(el("div","score",isMock?"You scored "+Math.round(correct/total*400)+"/400":"You scored "+correct+"/"+total));
+ if(isMock){var bySub={};pack.questions.forEach(function(q){var k=q.subjectName||"Subject";
+   bySub[k]=bySub[k]||{c:0,t:0};bySub[k].t++;if(answers[q.id]===q.answer)bySub[k].c++;});
+  Object.keys(bySub).forEach(function(k){result.appendChild(el("div","muted",
+    k+": "+Math.round(bySub[k].c/bySub[k].t*100)+"/100 ("+bySub[k].c+"/"+bySub[k].t+")"));});}
+ if(note)result.appendChild(el("p","muted",note));
+ var row=el("div","row"),again=el("button","primary","Retake pack"),back=el("button","ghost","Back to packs");
+ again.onclick=function(){showPack(pack);};back.onclick=showPacks;
+ row.appendChild(again);row.appendChild(back);result.appendChild(row);app.appendChild(result);
+ pack.questions.forEach(function(q,i){
+  var card=el("div","card");card.appendChild(el("div","qmeta",(q.subjectName?q.subjectName+" · ":"")+"Question "+(i+1)));
+  var stem=el("p","q",q.question);card.appendChild(stem);
+  if(q.image){var img=document.createElement("img");img.src=q.image;img.alt="Question diagram";stem.appendChild(img);}
+  q.options.forEach(function(option,oi){
+   var cls="opt";if(oi===q.answer)cls+=" correct";
+   else if(answers[q.id]===oi)cls+=" wrong";
+   var label=el("label",cls);label.appendChild(el("span","letter","ABCD"[oi]+"."));
+   label.appendChild(el("span",null,option));card.appendChild(label);});
+  var ok=answers[q.id]===q.answer;
+  card.appendChild(el("div","verdict "+(ok?"ok":"bad"),
+    answers[q.id]==null?"Not answered — correct answer: "+"ABCD"[q.answer]
+    :ok?"Correct":"Wrong — correct answer: "+"ABCD"[q.answer]));
+  if(q.explanation)card.appendChild(el("p","expl",q.explanation));
+  app.appendChild(card);});
+ window.scrollTo(0,0);
+}
 
 function showPacks(){
  stopTimer();subtitle.textContent="You are offline — your downloaded packs are ready below.";app.innerHTML="";
@@ -74,7 +120,13 @@ function showPacks(){
   card.appendChild(el("div","muted",pack.questions.length+" questions · "+Math.ceil(durationSec(pack)/60)+" minutes · expires "+new Date(pack.manifest.expiresAt).toLocaleDateString()));
   var saved=readJson(STATE_KEY,null),row=el("div","row"),start=el("button","primary",
     saved&&saved.packId===pack.manifest.packId?"Resume exam":"Start exam");
-  start.onclick=function(){showPack(pack);};row.appendChild(start);card.appendChild(row);app.appendChild(card);});
+  start.onclick=function(){showPack(pack);};row.appendChild(start);
+  var review=savedReview(pack);
+  if(review){var reviewBtn=el("button","ghost","Review answers");
+   reviewBtn.onclick=function(){showReview(pack,review.answers,
+     review.answeredAt?"Finished "+new Date(review.answeredAt).toLocaleString()+". Your answers sync automatically when you have data.":null);};
+   row.appendChild(reviewBtn);}
+  card.appendChild(row);app.appendChild(card);});
  window.scrollTo(0,0);
 }
 
@@ -146,42 +198,21 @@ function showPack(pack){
  function finish(auto){
   if(finished)return;finished=true;stopTimer();foot.remove();
   try{localStorage.removeItem(STATE_KEY);}catch(e){}
-  var correct=0;
-  pack.questions.forEach(function(q){if(answers[q.id]===q.answer)correct++;});
   var attempt={clientAttemptId:pack.manifest.packId+":"+Date.now(),packId:pack.manifest.packId,
    manifest:pack.manifest,signature:pack.signature,answeredAt:new Date().toISOString(),
    answers:pack.questions.map(function(q){return{questionId:q.id,chosen:answers[q.id]!=null?answers[q.id]:null};})};
   var queue=readJson(QUEUE_KEY,[]);if(!Array.isArray(queue))queue=[];
   queue=queue.filter(function(a){return a.clientAttemptId!==attempt.clientAttemptId;});
   queue.push(attempt);writeJson(QUEUE_KEY,queue);
-  app.innerHTML="";subtitle.textContent="Offline test submitted — review your answers below.";
-  var result=el("div","card");
-  var isMock=pack.manifest.kind==="full-mock";
-  result.appendChild(el("div","score",isMock?"You scored "+Math.round(correct/total*400)+"/400":"You scored "+correct+"/"+total));
-  if(isMock){var bySub={};pack.questions.forEach(function(q){var k=q.subjectName||"Subject";
-    bySub[k]=bySub[k]||{c:0,t:0};bySub[k].t++;if(answers[q.id]===q.answer)bySub[k].c++;});
-   Object.keys(bySub).forEach(function(k){result.appendChild(el("div","muted",
-     k+": "+Math.round(bySub[k].c/bySub[k].t*100)+"/100 ("+bySub[k].c+"/"+bySub[k].t+")"));});}
-  result.appendChild(el("p","muted",(auto?"Time up — submitted automatically. ":"")+
-   "Your answers are saved on this device and will sync automatically when you have data."));
-  var row=el("div","row"),again=el("button","primary","Retake pack"),back=el("button","ghost","Back to packs");
-  again.onclick=function(){showPack(pack);};back.onclick=showPacks;
-  row.appendChild(again);row.appendChild(back);result.appendChild(row);app.appendChild(result);
-  pack.questions.forEach(function(q,i){
-   var card=el("div","card");card.appendChild(el("div","qmeta","Question "+(i+1)));
-   card.appendChild(el("p","q",q.question));
-   q.options.forEach(function(option,oi){
-    var cls="opt";if(oi===q.answer)cls+=" correct";
-    else if(answers[q.id]===oi)cls+=" wrong";
-    var label=el("label",cls);label.appendChild(el("span","letter","ABCD"[oi]+"."));
-    label.appendChild(el("span",null,option));card.appendChild(label);});
-   var ok=answers[q.id]===q.answer;
-   card.appendChild(el("div","verdict "+(ok?"ok":"bad"),
-     answers[q.id]==null?"Not answered — correct answer: "+"ABCD"[q.answer]
-     :ok?"Correct":"Wrong — correct answer: "+"ABCD"[q.answer]));
-   if(q.explanation)card.appendChild(el("p","expl",q.explanation));
-   app.appendChild(card);});
-  window.scrollTo(0,0);
+  // Keep the review on the device: closing the app or syncing
+  // must not lose it — Review answers stays on the pack card
+  // until the pack itself expires or is deleted.
+  var reviews=readJson(REVIEW_KEY,{});if(!reviews||typeof reviews!=="object")reviews={};
+  reviews[pack.manifest.packId]={answers:answers,answeredAt:attempt.answeredAt};
+  writeJson(REVIEW_KEY,reviews);
+  showReview(pack,answers,(auto?"Time up — submitted automatically. ":"")+
+   "Your answers are saved on this device and will sync automatically when you have data. "+
+   "You can reopen this review any time from Review answers on the pack.");
  }
  render();
 }
