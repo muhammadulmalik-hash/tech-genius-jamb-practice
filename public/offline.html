@@ -23,6 +23,10 @@
   .timer.low{color:#b42318;background:#fdecea}
   .progress{height:8px;background:#e3eef7;border-radius:99px;overflow:hidden;margin-top:10px}
   .progress i{display:block;height:100%;background:linear-gradient(90deg,#1287e4,#e8590c);transition:width .25s}
+  .sections{display:flex;gap:6px;margin-top:8px;overflow-x:auto;padding-bottom:2px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+  .sections::-webkit-scrollbar{display:none}
+  .sections button{flex:0 0 auto;min-height:32px;padding:5px 11px;font-size:12.5px;white-space:nowrap}
+  .sections button.active{background:#1287e4;color:#fff}
   .nav{display:flex;flex-wrap:wrap;gap:7px;margin-top:12px}
   .nav button{min-height:40px;width:42px;padding:0;border-radius:11px;background:#eef5fb;color:#0b5fa5;border:2px solid transparent}
   .nav button.answered{background:#1287e4;color:#fff}
@@ -151,9 +155,11 @@ function showPack(pack){
  toggleRow.appendChild(toggle);bar.appendChild(toggleRow);
  var nav=el("div","nav");bar.appendChild(nav);
  var sections=[];pack.questions.forEach(function(q,i){if(q.subjectName&&!sections.some(function(x){return x.name===q.subjectName;}))sections.push({name:q.subjectName,at:i});});
- if(sections.length>1){var srow=el("div","row");
+ var sectionChips=[];
+ if(sections.length>1){var srow=el("div","sections");
   sections.forEach(function(sec){var b=el("button","ghost",sec.name);
-   b.onclick=function(){current=sec.at;persist();render();};srow.appendChild(b);});
+   b.onclick=function(){current=sec.at;persist();render();};
+   sectionChips.push({at:sec.at,btn:b});srow.appendChild(b);});
   bar.appendChild(srow);}
  app.appendChild(bar);
  var qcard=el("div","card");app.appendChild(qcard);
@@ -184,6 +190,9 @@ function showPack(pack){
    label.appendChild(input);label.appendChild(el("span","letter","ABCD"[oi]+"."));
    label.appendChild(el("span",null,option));qcard.appendChild(label);});
   prev.disabled=current===0;next.disabled=current===total-1;
+  sectionChips.forEach(function(chip,i){
+   var end=i+1<sectionChips.length?sectionChips[i+1].at:total;
+   chip.btn.className=current>=chip.at&&current<end?"active":"ghost";});
   renderNav();window.scrollTo(0,0);}
  prev.onclick=function(){if(current>0){current--;persist();render();}};
  next.onclick=function(){if(current<total-1){current++;persist();render();}};
