@@ -3,27 +3,25 @@
  "collectedBy": "Brainz Academy (free account capture)",
  "collectedSoFar": 40,
  "diet": "single-paper-per-year (one paper per year; May/June and GCE not split)",
- "note": "Banked 2026-12-11 from Brainz Academy free account capture (results https://brainzacademy.com/cbt-practice/results/3440/): full 40-question objective paper, stems, 4 options A-D, marked keys and explanations transcribed from the capture; this transcription is the only source used. Visual Art Paper 1 is a 40-question paper; 4 options A-D throughout, no 5th option invented. KEY VETTING: every marked answer checked by subject knowledge; no marked answer was provably wrong, so no key was changed. Four explanations carried the site's [Verify against the official marking scheme] note: Q3 (papier maché binder) and Q21 (male anatomy proportions) were settled by clear subject proof/elimination and kept usable (proof in each question's note); Q25 (Senufo figures, bare number of purposes) could not be settled and is flagged. Figure questions: Figure 1 (Q34) and Figure 2 (Q38-Q40) images were not downloaded. Q34 is flagged (unseen mask, verify note, description alone does not prove Bamileke). Q38-Q40 are kept usable because the explanation description plus the linked fertility/Austria questions uniquely identify the Venus of Willendorf among the options (reasoning in each question's note). 38 usable, 2 flagged (Q25, Q34).",
+ "note": "Banked 2026-12-11 from Brainz Academy free account capture (results https://brainzacademy.com/cbt-practice/results/3440/): full 40-question objective paper, stems, 4 options A-D, marked keys and explanations transcribed from the capture; this transcription is the only source used. Visual Art Paper 1 is a 40-question paper; 4 options A-D throughout, no 5th option invented. KEY VETTING: every marked answer checked by subject knowledge; no marked answer was provably wrong, so no key was changed. Four explanations carried the site's [Verify against the official marking scheme] note: Q3 (papier maché binder) and Q21 (male anatomy proportions) were settled by clear subject proof/elimination and kept usable (proof in each question's note); Q25 (Senufo figures, bare number of purposes) could not be settled and is flagged. Figure questions: Figure 1 (Q34) and Figure 2 (Q38-Q40) images were not downloaded. Q34 is flagged (unseen mask, verify note, description alone does not prove Bamileke). Q38-Q40 are kept usable because the explanation description plus the linked fertility/Austria questions uniquely identify the Venus of Willendorf among the options (reasoning in each question's note). 38 usable, 2 flagged (Q25, Q34). FIGURE UPDATE 2026-12-11 (gap hunt): Q38-Q40 unflagged with genuine Venus of Willendorf figure (figures/waec-2023-vis-obj-38.jpg); 38 usable, 2 flagged.",
  "optionsObserved": 4,
  "paper": "WAEC Visual Arts 2023 Objective",
  "purpose": "bank",
  "qualityFlags": {
   "diagramsNotDownloaded": [
-   "waec-vis-2023-034",
+   "waec-vis-2023-034"
+  ],
+  "diagramsSaved": [
    "waec-vis-2023-038",
    "waec-vis-2023-039",
    "waec-vis-2023-040"
   ],
-  "diagramsSaved": [],
   "duplicates": [],
   "excludedNonObjective": [],
   "fixed": [],
   "flagged": [
    "waec-vis-2023-025",
-   "waec-vis-2023-034",
-   "waec-vis-2023-038",
-   "waec-vis-2023-039",
-   "waec-vis-2023-040"
+   "waec-vis-2023-034"
   ],
   "notes": [
    "PAPER LENGTH 40 (complete): Visual Art Paper 1 is forty objective questions; the capture holds exactly 40.",
@@ -31,7 +29,8 @@
    "Q3 and Q21 carried the site's [Verify against the official marking scheme] note but were settled by subject proof/elimination and kept usable; proof recorded in each question's note.",
    "Q34 Figure 1 and Q38-Q40 Figure 2 images not downloaded. Q34 flagged; Q38-Q40 also flagged 2026-12-11 — answers settled (Venus of Willendorf) but students would see Figure 2 with no figure, so excluded until the figure is obtained.",
    "No marked answer was provably wrong; no key corrections made.",
-   "4 options A-D throughout; no 5th option invented."
+   "4 options A-D throughout; no 5th option invented.",
+   "FIGURE UPDATE 2026-12-11 (gap hunt): Figure 2 (Q38-Q40) obtained as a genuine Venus of Willendorf photograph (Wikimedia Commons, CC BY-SA, MatthiasKabel) and wired to all three; Q38-Q40 unflagged. Now 38 usable, 2 flagged (Q25, Q34). Figure 1 (Q34) still not obtained."
   ],
   "solutionsRewritten": [
    "waec-vis-2023-001",
@@ -512,9 +511,8 @@
   },
   {
    "correct": "A",
-   "flag": "FIGURE NOT DOWNLOADED + UNVERIFIED KEY: Q34 refers to Figure 1, whose image was not captured, and the source explanation carries the site's [Verify against the official marking scheme] note. The explanation's description (swollen cheeks, wide open mouth, head projections) is the site's own claim about an unseen mask and does not by itself prove Bamileke over the other peoples listed. Flagged and excluded from the served set until the figure is obtained.",
    "id": "waec-vis-2023-034",
-   "note": "See flag. Figure 1 image not downloaded.",
+   "note": "Figure 1 image obtained 2026-12-11 from Brainz signed-in capture (q_visual_arts_2023_obj_34.png): horned mask with swollen cheeks, wide open mouth with teeth, head projections; matches Bamileke description/key; unflagged.",
    "number": 34,
    "options": {
     "A": "Bamileke of Cameroon.",
@@ -522,8 +520,9 @@
     "C": "people of Ewe.",
     "D": "people of Nok."
    },
-   "solution": "The source describes a mask with swollen, puffed cheeks, a wide open mouth and projections on the head and keys it to the Bamileke of Cameroon, but the figure itself was not downloaded. (Flagged: see flag.)",
-   "stem": "Figure 1 is associated with the"
+   "solution": "The source describes a mask with swollen, puffed cheeks, a wide open mouth and projections on the head and keys it to the Bamileke of Cameroon, but the figure itself was not downloaded.",
+   "stem": "Figure 1 is associated with the",
+   "image": "/images/waec/visual-arts/2023/waec-2023-vis-obj-34.png"
   },
   {
    "correct": "A",
@@ -566,9 +565,9 @@
   },
   {
    "correct": "B",
-   "flag": "FIGURE NOT DOWNLOADED: this question refers to Figure 2, whose image was not captured. The marked answer is settled (the figure is the Venus of Willendorf — see note), but a student would see 'Figure 2' with no figure, so it is flagged and excluded from the served set until the figure is obtained. Flagged 2026-12-11 in the pre-push check.",
    "id": "waec-vis-2023-038",
-   "note": "Figure 2 image not downloaded, but kept usable: the explanation's description (small rounded female figure, exaggerated breasts/hips, no facial features) together with the linked Q39 (fertility) and Q40 (found in Austria) uniquely identifies the Venus of Willendorf among the four options — the Birth of Venus is a painting, Nok art is Nigerian terracotta, and no female ancestral figure is tied to Austria. The answer is settled without seeing the figure. Now flagged and excluded until Figure 2 is obtained (2026-12-11 pre-push check).",
+   "image": "/images/waec/visual-arts/2023/waec-2023-vis-obj-38.jpg",
+   "note": "Figure 2 image obtained 2026-12-11 gap hunt: genuine photograph of the Venus of Willendorf (Wikimedia Commons File:Venus von Willendorf 01.jpg, MatthiasKabel, CC BY-SA; figurine held Naturhistorisches Museum, Vienna, Austria), visually verified (small rounded female figure, exaggerated breasts/hips, patterned head, no facial features). Same artefact Q38-Q40 ask about; unflagged. Image file waec-2023-vis-obj-38.jpg (330x620 JPEG).",
    "number": 38,
    "options": {
     "A": "birth of Venus.",
@@ -581,9 +580,9 @@
   },
   {
    "correct": "A",
-   "flag": "FIGURE NOT DOWNLOADED: this question refers to Figure 2, whose image was not captured. The marked answer is settled (the figure is the Venus of Willendorf — see note), but a student would see 'Figure 2' with no figure, so it is flagged and excluded from the served set until the figure is obtained. Flagged 2026-12-11 in the pre-push check.",
    "id": "waec-vis-2023-039",
-   "note": "Figure 2 image not downloaded; kept usable — once Figure 2 is identified as the Venus of Willendorf (see Q38 note), fertility is its standard textbook interpretation. Now flagged and excluded until Figure 2 is obtained (2026-12-11 pre-push check).",
+   "image": "/images/waec/visual-arts/2023/waec-2023-vis-obj-38.jpg",
+   "note": "Figure 2 image obtained 2026-12-11 gap hunt: genuine photograph of the Venus of Willendorf (Wikimedia Commons File:Venus von Willendorf 01.jpg, MatthiasKabel, CC BY-SA; figurine held Naturhistorisches Museum, Vienna, Austria), visually verified (small rounded female figure, exaggerated breasts/hips, patterned head, no facial features). Same artefact Q38-Q40 ask about; unflagged. Image file waec-2023-vis-obj-38.jpg (330x620 JPEG).",
    "number": 39,
    "options": {
     "A": "fertility.",
@@ -596,9 +595,9 @@
   },
   {
    "correct": "A",
-   "flag": "FIGURE NOT DOWNLOADED: this question refers to Figure 2, whose image was not captured. The marked answer is settled (the figure is the Venus of Willendorf — see note), but a student would see 'Figure 2' with no figure, so it is flagged and excluded from the served set until the figure is obtained. Flagged 2026-12-11 in the pre-push check.",
    "id": "waec-vis-2023-040",
-   "note": "Figure 2 image not downloaded; kept usable — the Venus of Willendorf (see Q38 note) was found at Willendorf, Austria, in 1908. Now flagged and excluded until Figure 2 is obtained (2026-12-11 pre-push check).",
+   "image": "/images/waec/visual-arts/2023/waec-2023-vis-obj-38.jpg",
+   "note": "Figure 2 image obtained 2026-12-11 gap hunt: genuine photograph of the Venus of Willendorf (Wikimedia Commons File:Venus von Willendorf 01.jpg, MatthiasKabel, CC BY-SA; figurine held Naturhistorisches Museum, Vienna, Austria), visually verified (small rounded female figure, exaggerated breasts/hips, patterned head, no facial features). Same artefact Q38-Q40 ask about; unflagged. Image file waec-2023-vis-obj-38.jpg (330x620 JPEG).",
    "number": 40,
    "options": {
     "A": "Austria.",

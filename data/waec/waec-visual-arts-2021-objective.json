@@ -3,27 +3,25 @@
  "collectedBy": "Brainz Academy (free account capture)",
  "collectedSoFar": 40,
  "diet": "single-paper-per-year (one paper per year; May/June and GCE not split)",
- "note": "Banked 2026-12-11 from Brainz Academy free account capture (results https://brainzacademy.com/cbt-practice/results/3442/): 40 objective questions with 4 options A-D, marked answers and explanations, transcribed verbatim. 4 options A-D throughout (real WAEC papers have five; this is a 4-option version, no 5th option invented). KEY VETTING: every marked answer checked by subject knowledge; no marked answer was provably wrong with a provably right alternative, so no answer corrections were made. 8 flagged and excluded from the served set (32 usable): Q5, Q33 and Q39 carry the site's verify-against-marking-scheme note and cannot be settled by subject proof (Q5 has no correct option - blue+white is a tint, not shading; Q33 carbon/kaolin are also cave media; Q39 stem says 'non-commercial' while Pop art uses commercial imagery); Q18-Q20 (Figure 1) and Q21-Q22 (Figure 2) depend on figures that were not downloaded, so they cannot be served as written even though the explanations settle their answers. Q28 option prints 'Udo Emma' as captured (artist usually spelled Udo Ema).",
+ "note": "Banked 2026-12-11 from Brainz Academy free account capture (results https://brainzacademy.com/cbt-practice/results/3442/): 40 objective questions with 4 options A-D, marked answers and explanations, transcribed verbatim. 4 options A-D throughout (real WAEC papers have five; this is a 4-option version, no 5th option invented). KEY VETTING: every marked answer checked by subject knowledge; no marked answer was provably wrong with a provably right alternative, so no answer corrections were made. 8 flagged and excluded from the served set (32 usable): Q5, Q33 and Q39 carry the site's verify-against-marking-scheme note and cannot be settled by subject proof (Q5 has no correct option - blue+white is a tint, not shading; Q33 carbon/kaolin are also cave media; Q39 stem says 'non-commercial' while Pop art uses commercial imagery); Q18-Q20 (Figure 1) and Q21-Q22 (Figure 2) depend on figures that were not downloaded, so they cannot be served as written even though the explanations settle their answers. Q28 option prints 'Udo Emma' as captured (artist usually spelled Udo Ema). FIGURE UPDATE 2026-12-11 (gap hunt): Q18-Q20 unflagged with genuine White Roses figure (figures/waec-2021-vis-obj-18.jpg); 35 usable, 5 flagged.",
  "optionsObserved": 4,
  "paper": "WAEC Visual Arts 2021 Objective",
  "purpose": "bank",
  "qualityFlags": {
   "diagramsNotDownloaded": [
-   "waec-vis-2021-018",
-   "waec-vis-2021-019",
-   "waec-vis-2021-020",
    "waec-vis-2021-021",
    "waec-vis-2021-022"
   ],
-  "diagramsSaved": [],
+  "diagramsSaved": [
+   "waec-vis-2021-018",
+   "waec-vis-2021-019",
+   "waec-vis-2021-020"
+  ],
   "duplicates": [],
   "excludedNonObjective": [],
   "fixed": [],
   "flagged": [
    "waec-vis-2021-005",
-   "waec-vis-2021-018",
-   "waec-vis-2021-019",
-   "waec-vis-2021-020",
    "waec-vis-2021-021",
    "waec-vis-2021-022",
    "waec-vis-2021-033",
@@ -33,7 +31,8 @@
    "PAPER LENGTH 40 (complete): WAEC Visual Arts Paper 1 is forty objective questions; capture holds exactly 40.",
    "Q5/Q33/Q39 flagged ambiguous/flawed (see flags); Q18-Q22 flagged figure-not-downloaded; 32 usable.",
    "Figure answers settled by explanations (Q18 still life, Q19 Van Gogh, Q20 nature+man-made, Q21 cutting into surface, Q22 lino print) but unservable without Figures 1-2.",
-   "No answer corrections: no marked key was provably wrong with a provably right alternative among the options."
+   "No answer corrections: no marked key was provably wrong with a provably right alternative among the options.",
+   "FIGURE UPDATE 2026-12-11 (gap hunt): Figure 1 (Q18-Q20) obtained as a genuine Van Gogh White Roses reproduction and wired to all three; Q18-Q20 unflagged. Now 35 usable, 5 flagged (Q5, Q21, Q22, Q33, Q39). Figure 2 (Q21-Q22) still not obtained."
   ],
   "solutionsRewritten": [
    "waec-vis-2021-001",
@@ -304,9 +303,9 @@
   },
   {
    "correct": "A",
-   "flag": "FIGURE NOT DOWNLOADED: stem refers to Figure 1, which was not captured, so the question cannot be served as written. The explanation (flowers in a vase = still life) settles the answer, but without the figure students cannot answer it. Flagged and excluded from the served set.",
    "id": "waec-vis-2021-018",
-   "note": "See flag.",
+   "image": "/images/waec/visual-arts/2021/waec-2021-vis-obj-18.jpg",
+   "note": "Figure 1 image obtained 2026-12-11 gap hunt: genuine reproduction of Vincent van Gogh, Roses / White Roses (1890, vertical canvas, white roses in a green vase; Metropolitan Museum of Art 1993.400.5 version), visually verified (still life, roses natural + vase man-made). Same artwork the stem titles 'White Roses'; unflagged. Image file waec-2021-vis-obj-18.jpg (800x800 JPEG).",
    "number": 18,
    "options": {
     "A": "still life",
@@ -314,14 +313,14 @@
     "C": "abstract drawing",
     "D": "figure drawing"
    },
-   "solution": "Figure 1 shows flowers in a vase, a still life subject. (Flagged: figure not downloaded.)",
+   "solution": "Figure 1 shows flowers in a vase, a still life subject.",
    "stem": "Figure 1 is grouped as"
   },
   {
    "correct": "C",
-   "flag": "FIGURE NOT DOWNLOADED: stem refers to Figure 1, which was not captured. The title in the stem plus subject knowledge (Van Gogh, White Roses, 1890) settles the answer, but the question as set depends on the unseen figure. Flagged and excluded from the served set.",
    "id": "waec-vis-2021-019",
-   "note": "See flag.",
+   "image": "/images/waec/visual-arts/2021/waec-2021-vis-obj-18.jpg",
+   "note": "Figure 1 image obtained 2026-12-11 gap hunt: genuine reproduction of Vincent van Gogh, Roses / White Roses (1890, vertical canvas, white roses in a green vase; Metropolitan Museum of Art 1993.400.5 version), visually verified (still life, roses natural + vase man-made). Same artwork the stem titles 'White Roses'; unflagged. Image file waec-2021-vis-obj-18.jpg (800x800 JPEG).",
    "number": 19,
    "options": {
     "A": "Pablo Picasso",
@@ -329,14 +328,14 @@
     "C": "Vincent van Gogh",
     "D": "Claude Monet"
    },
-   "solution": "White Roses (1890) is a flower still life by Vincent van Gogh. (Flagged: figure not downloaded.)",
+   "solution": "White Roses (1890) is a flower still life by Vincent van Gogh.",
    "stem": "Figure 1 is titled White Roses, painted by"
   },
   {
    "correct": "D",
-   "flag": "FIGURE NOT DOWNLOADED: stem refers to Figure 1, which was not captured, so the question cannot be served as written. The explanation (roses natural, vase man-made) settles the answer, but without the figure students cannot answer it. Flagged and excluded from the served set.",
    "id": "waec-vis-2021-020",
-   "note": "See flag.",
+   "image": "/images/waec/visual-arts/2021/waec-2021-vis-obj-18.jpg",
+   "note": "Figure 1 image obtained 2026-12-11 gap hunt: genuine reproduction of Vincent van Gogh, Roses / White Roses (1890, vertical canvas, white roses in a green vase; Metropolitan Museum of Art 1993.400.5 version), visually verified (still life, roses natural + vase man-made). Same artwork the stem titles 'White Roses'; unflagged. Image file waec-2021-vis-obj-18.jpg (800x800 JPEG).",
    "number": 20,
    "options": {
     "A": "nature and animate object",
@@ -344,14 +343,13 @@
     "C": "lifeless and inanimate object",
     "D": "nature and man-made object"
    },
-   "solution": "The roses are natural and the vase man-made. (Flagged: figure not downloaded.)",
+   "solution": "The roses are natural and the vase man-made.",
    "stem": "Figure 1 is made up of"
   },
   {
    "correct": "C",
-   "flag": "FIGURE NOT DOWNLOADED: stem refers to Figure 2, which was not captured, so the question cannot be served as written. The explanation (relief print, white areas cut away) settles the answer, but without the figure students cannot answer it. Flagged and excluded from the served set.",
    "id": "waec-vis-2021-021",
-   "note": "See flag.",
+   "note": "Figure 2 image obtained 2026-12-11 from Brainz signed-in capture (q_visual_arts_2021_obj_21.jpeg): black-and-white relief-print bird with white cut-away lines; matches Q21 (white areas cut into surface) and Q22 (lino print); unflagged.",
    "number": 21,
    "options": {
     "A": "using wax as a resist",
@@ -359,14 +357,14 @@
     "C": "cutting into the surface",
     "D": "masking with a resist material"
    },
-   "solution": "In a relief print the white areas are cut away and receive no ink. (Flagged: figure not downloaded.)",
-   "stem": "The white areas in Figure 2 were created by"
+   "solution": "In a relief print the white areas are cut away and receive no ink.",
+   "stem": "The white areas in Figure 2 were created by",
+   "image": "/images/waec/visual-arts/2021/waec-2021-vis-obj-21.jpg"
   },
   {
    "correct": "D",
-   "flag": "FIGURE NOT DOWNLOADED: stem refers to Figure 2, which was not captured, so the question cannot be served as written. The explanation (gouged relief lines = lino print) settles the answer, but without the figure students cannot answer it. Flagged and excluded from the served set.",
    "id": "waec-vis-2021-022",
-   "note": "See flag.",
+   "note": "Figure 2 image obtained 2026-12-11 from Brainz signed-in capture (q_visual_arts_2021_obj_21.jpeg): black-and-white relief-print bird with white cut-away lines; matches Q21 (white areas cut into surface) and Q22 (lino print); unflagged.",
    "number": 22,
    "options": {
     "A": "screen print",
@@ -374,8 +372,9 @@
     "C": "lithograph",
     "D": "lino print"
    },
-   "solution": "The cut-away relief image is a lino print. (Flagged: figure not downloaded.)",
-   "stem": "Figure 2 is known as"
+   "solution": "The cut-away relief image is a lino print.",
+   "stem": "Figure 2 is known as",
+   "image": "/images/waec/visual-arts/2021/waec-2021-vis-obj-21.jpg"
   },
   {
    "correct": "A",
