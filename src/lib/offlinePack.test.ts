@@ -38,10 +38,8 @@ describe("offline pack selection", () => {
     expect(selectPackQuestions(bank, "free-rotating", { topic: "Cells" }, "u").length).toBe(10);
   });
 
-  it("mock-section pack takes one group only, capped at 40", () => {
-    const picked = selectPackQuestions(bank, "mock-section", { group: 3 }, "u");
-    expect(picked.length).toBeLessThanOrEqual(40);
-    expect(picked.every((q) => bank.find((b) => b.id === q.id)?.group === 3)).toBe(true);
+  it("mock-section packs are no longer offered", () => {
+    expect(parsePackRequest({ kind: "mock-section", subject: "biology", group: 3 }, new Set(["biology"])).ok).toBe(false);
   });
 
   it("order is per-account: same scope, different students, different order", () => {
@@ -102,10 +100,9 @@ describe("pack request parsing", () => {
     );
     expect(parsed).toEqual({ ok: true, kind: "free-rotating", subject: null, topic: null, group: null });
   });
-  it("rejects bad kinds, subjects and groups", () => {
+  it("rejects bad kinds and subjects", () => {
     expect(parsePackRequest({ kind: "everything" }, valid).ok).toBe(false);
     expect(parsePackRequest({ kind: "topic", subject: "nope", topic: "Ecology" }, valid).ok).toBe(false);
-    expect(parsePackRequest({ kind: "mock-section", subject: "biology", group: 9 }, valid).ok).toBe(false);
     expect(parsePackRequest({ kind: "topic", subject: "biology", topic: "" }, valid).ok).toBe(false);
   });
 });
@@ -171,6 +168,6 @@ describe("full mock pack", () => {
     expect(picked.length).toBe(180);
     expect(picked.filter(q=>q.subject==="english").length).toBe(60);
     expect(picked.filter(q=>q.subject==="biology").length).toBe(40);
-    expect(parsePackRequest({kind:"full-mock",group:2}, new Set(["english"])).ok).toBe(true);
+    expect(parsePackRequest({kind:"full-mock"}, new Set(["english"]))).toEqual({ok:true,kind:"full-mock",subject:"english",topic:null,group:null});
   });
 });
