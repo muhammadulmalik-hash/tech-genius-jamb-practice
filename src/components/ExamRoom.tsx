@@ -34,6 +34,7 @@ import { setExamActive } from "@/lib/examLock";
 import * as Sentry from "@sentry/nextjs";
 import LabBackground from "@/components/LabBackground";
 import QuestionImage from "@/components/QuestionImage";
+import ReportQuestionButton from "@/components/ReportQuestionButton";
 
 /** sessionStorage key for the finished attempt (result + review, for the results page). */
 export const RESULT_STORAGE_KEY = "tg-jamb-result";
@@ -2110,6 +2111,17 @@ export default function ExamRoom({
                       </div>
                     </label>
                   ))}
+                </div>
+                {/* Phase 1 slice 3 (search/bookmarks/report): the
+                    ONE exam-room touch. Batch is unknown here;
+                    the server resolves it. Keyed by question so
+                    the form resets per question. */}
+                <div className="mt-4">
+                  <ReportQuestionButton
+                    key={currentQuestion.id}
+                    subject={currentQuestion.subject}
+                    questionId={currentQuestion.id}
+                  />
                 </div>
               </div>
 
