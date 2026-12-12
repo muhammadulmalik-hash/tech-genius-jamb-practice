@@ -62,7 +62,7 @@ beforeEach(() => {
 });
 
 describe("createCentre", () => {
-  it("stores only the join-code hash and marks the account role=centre", async () => {
+  it("stores the join code for the dashboard, its hash for lookup, and marks role=centre", async () => {
     mocks.centreCreate.mockResolvedValue({ id: "centre-1", name: "Elite Pen" });
     const result = await createCentre("owner-1", "Elite Pen");
     expect(result.ok).toBe(true);
@@ -70,7 +70,7 @@ describe("createCentre", () => {
     expect(result.value.joinCode).toMatch(/^[A-Z2-9]{8}$/);
     const stored = mocks.centreCreate.mock.calls[0][0].data;
     expect(stored.joinCodeHash).toBe(hashJoinCode(result.value.joinCode));
-    expect(JSON.stringify(stored)).not.toContain(result.value.joinCode);
+    expect(stored.joinCode).toBe(result.value.joinCode);
     expect(mocks.userUpdate).toHaveBeenCalledWith({
       where: { id: "owner-1" },
       data: { role: "centre" },
@@ -207,7 +207,7 @@ describe("shapeCohortDashboard privacy + aggregates", () => {
       ["student-2", { attempts: [], extraSessions: [] }],
     ]);
     const dashboard = shapeCohortDashboard(
-      { id: "centre-1", name: "Elite Pen" },
+      { id: "centre-1", name: "Elite Pen", joinCode: "K7MP2QX4" },
       [
         { id: "student-1", name: "Adaeze" },
         { id: "student-2", name: "Bello" },
@@ -215,6 +215,7 @@ describe("shapeCohortDashboard privacy + aggregates", () => {
       inputs,
       NOW,
     );
+    expect(dashboard.joinCode).toBe("K7MP2QX4");
     expect(dashboard.memberCount).toBe(2);
     expect(dashboard.activeLast7Days).toBe(1);
     expect(dashboard.totalSessionsLast7Days).toBe(2);

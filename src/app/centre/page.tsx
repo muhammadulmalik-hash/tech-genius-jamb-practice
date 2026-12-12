@@ -34,6 +34,25 @@ export default async function CentrePage() {
         <>
           <div className="card mt-6">
             <h2 className="section-title">{view.centreName}</h2>
+            <div className="mt-4 rounded-xl border border-slate-200 px-4 py-3">
+              <p className="text-xs font-semibold uppercase tracking-wide text-slate-500">
+                Centre join code
+              </p>
+              {view.joinCode ? (
+                <p className="mt-1 text-sm text-slate-600">
+                  <strong className="text-lg tracking-widest text-tg-blue-deep">
+                    {view.joinCode}
+                  </strong>{" "}
+                  — share this code with your students; they enter it at /centre/join to join
+                  your cohort.
+                </p>
+              ) : (
+                <p className="mt-1 text-sm text-slate-600">
+                  This centre was created before codes were kept on the dashboard. Use
+                  &ldquo;New join code&rdquo; below once — the new code will stay shown here.
+                </p>
+              )}
+            </div>
             <dl className="mt-4 grid gap-3 text-sm sm:grid-cols-3">
               <div>
                 <dt className="text-xs font-semibold uppercase tracking-wide text-slate-500">

@@ -65,7 +65,7 @@ export type CentreResult<T> =
 export interface CreatedCentre {
   id: string;
   name: string;
-  /** Plain join code, returned once; only its hash is stored. */
+  /** Plain join code; also stored so the dashboard can show it. */
   joinCode: string;
 }
 
@@ -79,7 +79,7 @@ export async function createCentre(
   if (trimmed.length < 2 || trimmed.length > 80) return { ok: false, error: "invalid-name" };
   const joinCode = newJoinCode();
   const centre = await prisma.centre.create({
-    data: { ownerId, name: trimmed, joinCodeHash: hashJoinCode(joinCode) },
+    data: { ownerId, name: trimmed, joinCodeHash: hashJoinCode(joinCode), joinCode },
     select: { id: true, name: true },
   });
   await prisma.user.update({ where: { id: ownerId }, data: { role: "centre" } });
@@ -112,7 +112,7 @@ export async function rotateJoinCode(
   const joinCode = newJoinCode();
   const result = await prisma.centre.updateMany({
     where: { id: centreId, ownerId },
-    data: { joinCodeHash: hashJoinCode(joinCode) },
+    data: { joinCodeHash: hashJoinCode(joinCode), joinCode },
   });
   if (result.count === 0) return { ok: false, error: "not-owner" };
   return { ok: true, value: { joinCode } };
@@ -204,6 +204,8 @@ export interface CohortMemberView {
 export interface CentreDashboard {
   centreId: string;
   centreName: string;
+  /** Current join code for the owner to share; null for centres created before codes were stored. */
+  joinCode: string | null;
   memberCount: number;
   /** Students with at least one session in the last 7 days. */
   activeLast7Days: number;
@@ -217,7 +219,7 @@ export interface CentreDashboard {
  * answers/questions; outputs carry aggregates only.
  */
 export function shapeCohortDashboard(
-  centre: { id: string; name: string },
+  centre: { id: string; name: string; joinCode?: string | null },
   members: { id: string; name: string }[],
   inputsByUser: Map<string, ProgressInputs>,
   now: Date,
@@ -245,6 +247,7 @@ export function shapeCohortDashboard(
   return {
     centreId: centre.id,
     centreName: centre.name,
+    joinCode: centre.joinCode ?? null,
     memberCount: members.length,
     activeLast7Days: memberViews.filter((m) => m.sessionsLast7Days > 0).length,
     totalSessionsLast7Days: memberViews.reduce((sum, m) => sum + m.sessionsLast7Days, 0),
@@ -262,7 +265,7 @@ export async function getCentreDashboard(
   if (!prisma) return { ok: false, error: "unavailable" };
   const centre = await prisma.centre.findFirst({
     where: { id: centreId, ownerId },
-    select: { id: true, name: true },
+    select: { id: true, name: true, joinCode: true },
   });
   if (!centre) return { ok: false, error: "not-owner" };
   const memberships = await prisma.centreMember.findMany({
