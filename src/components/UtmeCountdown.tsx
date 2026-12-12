@@ -36,7 +36,7 @@ export default function UtmeCountdown({ nowIso }: { nowIso?: string }) {
   return (
     <section aria-label="UTME countdown" className="card mt-6">
       <div className="flex flex-wrap items-start justify-between gap-4">
-        <div>
+        <div className="min-w-0 flex-1">
           <p className="text-xs font-bold uppercase tracking-[0.14em] text-tg-blue">
             UTME 2027 countdown
           </p>
@@ -52,17 +52,48 @@ export default function UtmeCountdown({ nowIso }: { nowIso?: string }) {
               c.headline
             )}
           </p>
-          <p className="mt-1 text-sm text-slate-600">
-            Exam window {UTME_WINDOW_LABEL} — counting to the first day, {UTME_START_LABEL}.
-            {c.phase === "before-mock" && (
-              <>
-                {" "}
-                JAMB mock: {JAMB_MOCK_LABEL} ({c.daysToMock}{" "}
-                {c.daysToMock === 1 ? "day" : "days"} away).
-              </>
-            )}
-            {c.phase === "mock-to-utme" && <> The JAMB mock ({JAMB_MOCK_LABEL}) is done.</>}
-          </p>
+          <div className="mt-4 grid gap-3 sm:grid-cols-2">
+            <div className="rounded-2xl border border-tg-blue/15 bg-gradient-to-br from-tg-mist to-white p-4 shadow-sm">
+              <p className="text-[11px] font-extrabold uppercase tracking-[0.16em] text-tg-blue">
+                Exam window
+              </p>
+              <p className="mt-1.5 text-xl font-extrabold tracking-tight text-tg-blue-deep">
+                {UTME_WINDOW_LABEL}
+              </p>
+              <p className="mt-1 text-sm leading-relaxed text-slate-600">
+                Counting to the first day,{" "}
+                <span className="font-bold text-slate-800">{UTME_START_LABEL}</span>
+              </p>
+              {counting && (
+                <p className="mt-3 inline-flex rounded-full bg-tg-blue px-3 py-1 text-xs font-extrabold text-white">
+                  {c.daysToUtme} {c.daysToUtme === 1 ? "day" : "days"} away
+                </p>
+              )}
+            </div>
+
+            <div className="rounded-2xl border border-tg-orange/20 bg-gradient-to-br from-orange-50 to-white p-4 shadow-sm">
+              <p className="text-[11px] font-extrabold uppercase tracking-[0.16em] text-tg-orange">
+                JAMB mock
+              </p>
+              <p className="mt-1.5 text-xl font-extrabold tracking-tight text-tg-blue-deep">
+                {JAMB_MOCK_LABEL}
+              </p>
+              <p className="mt-1 text-sm leading-relaxed text-slate-600">
+                {c.phase === "before-mock"
+                  ? "Your full rehearsal before the main exam."
+                  : "The mock date has passed — focus on the main exam."}
+              </p>
+              {c.phase === "before-mock" ? (
+                <p className="mt-3 inline-flex rounded-full bg-tg-orange px-3 py-1 text-xs font-extrabold text-white">
+                  {c.daysToMock} {c.daysToMock === 1 ? "day" : "days"} away
+                </p>
+              ) : (
+                <p className="mt-3 inline-flex rounded-full bg-slate-100 px-3 py-1 text-xs font-extrabold text-slate-600">
+                  Done
+                </p>
+              )}
+            </div>
+          </div>
         </div>
         {counting && c.weeksToUtme > 0 && (
           <p className="rounded-xl bg-tg-mist px-3 py-2 text-sm font-bold text-tg-blue-deep">
