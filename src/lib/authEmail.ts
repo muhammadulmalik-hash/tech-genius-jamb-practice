@@ -15,6 +15,7 @@
 
 import { type Transporter } from "nodemailer";
 import { createMailTransport } from "./mailTransport";
+import { emailCodeBox, renderBrandedEmail } from "./emailTemplate";
 
 /** The sender the student sees on the Gmail fallback. */
 export const AUTH_EMAIL_FROM = "Tech Genius JAMB Practice <techgenius872@gmail.com>";
@@ -105,12 +106,11 @@ If you did not create a Tech Genius JAMB Practice account, ignore this email.
 — Tech Genius JAMB Practice
 techgenius872@gmail.com`;
 
-  const html = `<p>Hello,</p>
-<p>Your verification code is:</p>
-<p style="font-size: 28px; font-weight: bold; letter-spacing: 6px;">${code}</p>
-<p>Enter it on the verification page to confirm your email and finish creating your account. The code expires in ${minutesValid} minutes.</p>
-<p>If you did not create a Tech Genius JAMB Practice account, ignore this email.</p>
-<p>— Tech Genius JAMB Practice<br><a href="mailto:techgenius872@gmail.com">techgenius872@gmail.com</a></p>`;
+  const html = renderBrandedEmail({
+    preheader: `Your verification code is ${code} — it expires in ${minutesValid} minutes.`,
+    heading: "Confirm your email ✉️",
+    bodyHtml: `<p style="margin:0;">Hello,</p><p style="margin:12px 0 0 0;">Your verification code is:</p>${emailCodeBox(code)}<p style="margin:0;">Enter it on the verification page to confirm your email and finish creating your account. The code expires in <strong>${minutesValid} minutes</strong>.</p><p style="margin:16px 0 0 0;color:#5b7a90;">If you did not create a Tech Genius JAMB Practice account, ignore this email.</p>`,
+  });
 
   return { subject, text, html };
 }
@@ -140,12 +140,11 @@ If you did not try to sign in, ignore this email.
 — Tech Genius JAMB Practice
 techgenius872@gmail.com`;
 
-  const html = `<p>Hello,</p>
-<p>Your sign-in code is:</p>
-<p style="font-size: 28px; font-weight: bold; letter-spacing: 6px;">${code}</p>
-<p>Enter it on the sign-in page to finish signing in to your Tech Genius JAMB Practice account. The code expires in ${minutesValid} minutes.</p>
-<p>If you did not try to sign in, ignore this email.</p>
-<p>— Tech Genius JAMB Practice<br><a href="mailto:techgenius872@gmail.com">techgenius872@gmail.com</a></p>`;
+  const html = renderBrandedEmail({
+    preheader: `Your sign-in code is ${code} — it expires in ${minutesValid} minutes.`,
+    heading: "Finish signing in 🔐",
+    bodyHtml: `<p style="margin:0;">Hello,</p><p style="margin:12px 0 0 0;">Your sign-in code is:</p>${emailCodeBox(code)}<p style="margin:0;">Enter it on the sign-in page to finish signing in to your Tech Genius JAMB Practice account. The code expires in <strong>${minutesValid} minutes</strong>.</p><p style="margin:16px 0 0 0;color:#5b7a90;">If you did not try to sign in, ignore this email.</p>`,
+  });
 
   return { subject, text, html };
 }
@@ -174,12 +173,12 @@ If you did not ask for this, ignore this email — your password stays as it is.
 — Tech Genius JAMB Practice
 techgenius872@gmail.com`;
 
-  const html = `<p>Hello,</p>
-<p>Someone asked to reset the password for your Tech Genius JAMB Practice account. Follow this link to choose a new one:</p>
-<p><a href="${resetUrl}">${resetUrl}</a></p>
-<p>The link expires in ${minutesValid} minutes and can only be used once. After you reset your password, you will be signed out on every device.</p>
-<p>If you did not ask for this, ignore this email — your password stays as it is.</p>
-<p>— Tech Genius JAMB Practice<br><a href="mailto:techgenius872@gmail.com">techgenius872@gmail.com</a></p>`;
+  const html = renderBrandedEmail({
+    preheader: "Choose a new password for your Tech Genius JAMB Practice account.",
+    heading: "Reset your password 🔑",
+    bodyHtml: `<p style="margin:0;">Hello,</p><p style="margin:12px 0 0 0;">Someone asked to reset the password for your Tech Genius JAMB Practice account. Tap the button below to choose a new one.</p><p style="margin:16px 0 0 0;">The link expires in <strong>${minutesValid} minutes</strong> and can only be used once. After you reset your password, you will be signed out on every device.</p><p style="margin:16px 0 0 0;color:#5b7a90;">If you did not ask for this, ignore this email — your password stays as it is.</p><p style="margin:16px 0 0 0;font-size:13px;word-break:break-all;">Button not working? Open this link: <a href="${resetUrl}" style="color:#0284c7;">${resetUrl}</a></p>`,
+    cta: { label: "Choose a new password →", url: resetUrl },
+  });
 
   return { subject, text, html };
 }
