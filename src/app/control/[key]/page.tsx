@@ -1,0 +1,156 @@
+import type { Metadata } from "next";
+import { notFound, redirect } from "next/navigation";
+import { revalidatePath } from "next/cache";
+import { getCurrentUser } from "@/lib/auth";
+import { isAdminEmail, verifyAdminKey } from "@/lib/admin";
+import { prisma } from "@/lib/prisma";
+import { loadAllBanks } from "@/lib/questions";
+import { listWaecPapers } from "@/lib/waec";
+import { PRACTICE_SUBJECTS } from "@/lib/jamb";
+import styles from "./page.module.css";
+
+export const metadata: Metadata = { title: "Control", robots: { index: false, follow: false } };
+export const dynamic = "force-dynamic";
+
+const fmtDate = (d: Date) => d.toLocaleString("en-NG", { dateStyle: "medium", timeStyle: "short" });
+const fmtNaira = (kobo: number) => `₦${(kobo / 100).toLocaleString("en-NG")}`;
+
+export default async function AdminPage({ params }: { params: Promise<{ key: string }> }) {
+  const { key } = await params;
+  // Wrong secret address: plain 404, reveals nothing.
+  if (!verifyAdminKey(key)) notFound();
+  const user = await getCurrentUser();
+  if (!user) redirect(`/signin?next=${encodeURIComponent(`/control/${key}`)}`);
+  // Right address, wrong account: also 404.
+  if (!isAdminEmail(user.email)) notFound();
+  if (!prisma) return <main className={styles.wrap}><p>Database not set up.</p></main>;
+  const db = prisma;
+  const now = new Date();
+  const since7 = new Date(now.getTime() - 7 * 864e5);
+
+  async function setReportStatus(formData: FormData) {
+    "use server";
+    const me = await getCurrentUser();
+    if (!me || !isAdminEmail(me.email) || !prisma) return;
+    const id = String(formData.get("id") ?? "");
+    const status = String(formData.get("status") ?? "");
+    if (!id || !["open", "reviewed", "dismissed"].includes(status)) return;
+    await prisma.questionReport.update({ where: { id }, data: { status, reviewedAt: status === "open" ? null : new Date() } });
+    revalidatePath(`/control/${key}`);
+  }
+
+  const [userCount, newUsers7, activeSubs, paidAgg, openFlags, attemptCount,
+    users, payments, subscriptions, flags, banks1, banks2, waecPapers] = await Promise.all([
+    db.user.count(),
+    db.user.count({ where: { createdAt: { gte: since7 } } }),
+    db.subscription.count({ where: { endsAt: { gt: now } } }),
+    db.payment.aggregate({ where: { status: "success" }, _sum: { amountKobo: true }, _count: true }),
+    db.questionReport.count({ where: { status: "open" } }),
+    db.attempt.count(),
+    db.user.findMany({ orderBy: { createdAt: "desc" }, take: 50, select: { id: true, name: true, email: true, course: true, emailVerified: true, utmSource: true, utmCampaign: true, createdAt: true, subscriptions: { select: { endsAt: true }, orderBy: { endsAt: "desc" }, take: 1 } } }),
+    db.payment.findMany({ orderBy: { createdAt: "desc" }, take: 50, include: { user: { select: { name: true, email: true } } } }),
+    db.subscription.findMany({ orderBy: { endsAt: "desc" }, take: 50, include: { user: { select: { name: true, email: true } } } }),
+    db.questionReport.findMany({ orderBy: [{ status: "asc" }, { createdAt: "desc" }], take: 100, include: { user: { select: { name: true, email: true } } } }),
+    loadAllBanks(1).catch(() => null),
+    loadAllBanks(2).catch(() => null),
+    listWaecPapers().catch(() => []),
+  ]);
+  const jambCount = (banks: Record<string, unknown[]> | null) =>
+    banks ? Object.values(banks).reduce((n, qs) => n + qs.length, 0) : 0;
+  const waecSubjects = new Set(waecPapers.map((p) => p.subjectSlug)).size;
+
+  const stats: [string, string][] = [
+    ["Registered users", String(userCount)],
+    ["New users (7 days)", String(newUsers7)],
+    ["Active subscriptions", String(activeSubs)],
+    ["Successful payments", String(paidAgg._count)],
+    ["Revenue (successful)", fmtNaira(paidAgg._sum.amountKobo ?? 0)],
+    ["Open flagged questions", String(openFlags)],
+    ["Finished attempts", String(attemptCount)],
+  ];
+  const sections = ["Overview", "Flagged", "Users", "Payments", "Subscriptions", "Content"];
+
+  return (
+    <main className={styles.wrap}>
+      <header className={styles.hero}>
+        <p className={styles.eyebrow}>Tech Genius · Private control</p>
+        <h1>Site admin</h1>
+        <p>Signed in as {user.email}. This page is hidden: no public links, not indexed, admin account only.</p>
+        <nav className={styles.nav}>{sections.map((s) => <a key={s} href={`#${s.toLowerCase()}`}>{s}{s === "Flagged" && openFlags ? ` (${openFlags})` : ""}</a>)}</nav>
+      </header>
+
+      <section id="overview" className={styles.card}>
+        <h2>Overview</h2>
+        <div className={styles.stats}>{stats.map(([k, v]) => <div key={k} className={styles.stat}><span>{k}</span><strong>{v}</strong></div>)}</div>
+      </section>
+
+      <section id="flagged" className={styles.card}>
+        <h2>Flagged questions {openFlags ? `· ${openFlags} open` : ""}</h2>
+        <p className={styles.muted}>You also get an email alert for every new flag. Marking reviewed/dismissed here only updates this queue — it never hides a question by itself.</p>
+        {flags.length === 0 ? <p className={styles.muted}>No flagged questions yet.</p> : flags.map((f) => (
+          <article key={f.id} className={styles.row}>
+            <div>
+              <strong>{f.subject} · {f.questionId}{f.batch ? ` · set ${f.batch}` : ""}</strong>
+              <span className={f.status === "open" ? styles.badgeOpen : styles.badge}>{f.status}</span>
+              <p>{f.reason}{f.note ? ` — “${f.note}”` : ""}</p>
+              {f.stemSnapshot && <p className={styles.muted}>{f.stemSnapshot}</p>}
+              <p className={styles.muted}>{f.user.name} ({f.user.email}) · {fmtDate(f.createdAt)}</p>
+            </div>
+            <form action={setReportStatus} className={styles.actions}>
+              <input type="hidden" name="id" value={f.id} />
+              {f.status === "open" ? <>
+                <button name="status" value="reviewed">Mark reviewed</button>
+                <button name="status" value="dismissed">Dismiss</button>
+              </> : <button name="status" value="open">Reopen</button>}
+            </form>
+          </article>
+        ))}
+      </section>
+
+      <section id="users" className={styles.card}>
+        <h2>Users <span className={styles.muted}>(latest 50 of {userCount})</span></h2>
+        {users.map((u) => {
+          const ends = u.subscriptions[0]?.endsAt;
+          const active = ends && ends > now;
+          return <article key={u.id} className={styles.row}><div>
+            <strong>{u.name}</strong><span className={active ? styles.badgeOpen : styles.badge}>{active ? "subscribed" : "free"}</span>
+            <p className={styles.muted}>{u.email} · {u.course ?? "no course"} · {u.emailVerified ? "email verified" : "email not verified"}</p>
+            <p className={styles.muted}>Joined {fmtDate(u.createdAt)}{u.utmSource ? ` · via ${u.utmSource}${u.utmCampaign ? ` / ${u.utmCampaign}` : ""}` : ""}{ends ? ` · subscription ends ${fmtDate(ends)}` : ""}</p>
+          </div></article>;
+        })}
+      </section>
+
+      <section id="payments" className={styles.card}>
+        <h2>Payments <span className={styles.muted}>(latest 50)</span></h2>
+        {payments.length === 0 ? <p className={styles.muted}>No payments yet.</p> : payments.map((p) => (
+          <article key={p.id} className={styles.row}><div>
+            <strong>{fmtNaira(p.amountKobo)}</strong><span className={p.status === "success" ? styles.badgeOpen : styles.badge}>{p.status}</span>
+            <p className={styles.muted}>{p.user.name} ({p.user.email}) · {fmtDate(p.paidAt ?? p.createdAt)} · ref {p.reference}</p>
+          </div></article>
+        ))}
+      </section>
+
+      <section id="subscriptions" className={styles.card}>
+        <h2>Subscriptions <span className={styles.muted}>({activeSubs} active)</span></h2>
+        {subscriptions.length === 0 ? <p className={styles.muted}>No subscriptions yet.</p> : subscriptions.map((s) => (
+          <article key={s.id} className={styles.row}><div>
+            <strong>{s.user.name}</strong><span className={s.endsAt > now ? styles.badgeOpen : styles.badge}>{s.endsAt > now ? "active" : "expired"}</span>
+            <p className={styles.muted}>{s.user.email} · {fmtDate(s.startsAt)} → {fmtDate(s.endsAt)}</p>
+          </div></article>
+        ))}
+      </section>
+
+      <section id="content" className={styles.card}>
+        <h2>Content</h2>
+        <div className={styles.stats}>
+          <div className={styles.stat}><span>JAMB subjects</span><strong>{PRACTICE_SUBJECTS.length}</strong></div>
+          <div className={styles.stat}><span>JAMB questions (set 1)</span><strong>{jambCount(banks1)}</strong></div>
+          <div className={styles.stat}><span>JAMB questions (set 2)</span><strong>{jambCount(banks2)}</strong></div>
+          <div className={styles.stat}><span>WAEC/GCE papers</span><strong>{waecPapers.length}</strong></div>
+          <div className={styles.stat}><span>WAEC/GCE subjects</span><strong>{waecSubjects}</strong></div>
+          <div className={styles.stat}><span>WAEC/GCE questions</span><strong>{waecPapers.reduce((n, p) => n + p.totalQuestions, 0)}</strong></div>
+        </div>
+      </section>
+    </main>
+  );
+}
