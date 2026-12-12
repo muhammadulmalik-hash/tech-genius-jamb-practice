@@ -55,3 +55,11 @@ export async function POST(request: Request) {
   });
   return NextResponse.json({ ok: true });
 }
+
+/** Name + profile-picture state for the score card. */
+export async function GET() {
+  const user = await getCurrentUser();
+  if (!user) return NextResponse.json({ error: "Sign in first." }, { status: 401 });
+  const row = prisma ? await prisma.user.findUnique({ where:{id:user.id}, select:{profilePictureUpdatedAt:true} }) : null;
+  return NextResponse.json({ name:user.name, hasPicture:Boolean(row?.profilePictureUpdatedAt), pictureUpdatedAt:row?.profilePictureUpdatedAt?.toISOString() ?? null });
+}

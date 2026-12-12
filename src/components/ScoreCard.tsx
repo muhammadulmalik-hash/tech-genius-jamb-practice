@@ -46,7 +46,19 @@ async function renderPng(data: ScoreCardData, url: string): Promise<Blob> {
   ctx.textBaseline="alphabetic";
   ctx.fillStyle="#ffd166"; ctx.font=font(800,44); ctx.fillText("TECH GENIUS",120,150);
   ctx.fillStyle="rgba(255,255,255,0.9)"; ctx.font=font(400,34); ctx.fillText("JAMB Practice",120,205);
-  ctx.font=font(400,42); ctx.fillText(data.title,120,320);
+  let textX=120;
+  if(data.photoDataUrl){
+    try{
+      const img=await new Promise<HTMLImageElement>((res,rej)=>{const i=new Image();i.onload=()=>res(i);i.onerror=rej;i.src=data.photoDataUrl!;});
+      ctx.save(); ctx.beginPath(); ctx.arc(180,300,60,0,Math.PI*2); ctx.clip();
+      const side=Math.min(img.width,img.height);
+      ctx.drawImage(img,(img.width-side)/2,(img.height-side)/2,side,side,120,240,120,120); ctx.restore();
+      ctx.strokeStyle="#ffd166"; ctx.lineWidth=6; ctx.beginPath(); ctx.arc(180,300,60,0,Math.PI*2); ctx.stroke();
+      textX=270;
+    }catch{ /* photo optional on card */ }
+  }
+  if(data.username){ ctx.fillStyle="#ffffff"; ctx.font=font(800,46); ctx.fillText(data.username,textX,292); }
+  ctx.fillStyle="rgba(255,255,255,0.9)"; ctx.font=font(400,42); ctx.fillText(data.title,textX,data.username?345:320);
   const score=Math.min(data.totalPossible,Math.max(0,Math.round(data.totalScore)));
   ctx.fillStyle="#ffffff"; ctx.font=font(800,230);
   const scoreText=String(score); ctx.fillText(scoreText,120,560);
@@ -82,7 +94,28 @@ async function renderPng(data: ScoreCardData, url: string): Promise<Blob> {
   });
 }
 
-export default function ScoreCard({ data }: { data: ScoreCardData }) {
+export default function ScoreCard({ data: baseData }: { data: ScoreCardData }) {
+  const [identity, setIdentity] = useState<{username?:string;photoDataUrl?:string}>({});
+  const data = useMemo(()=>({ ...baseData, ...identity }),[baseData,identity]);
+  useEffect(()=>{
+    let live=true;
+    (async()=>{
+      try{
+        const res=await fetch("/api/profile"); if(!res.ok) return;
+        const profile=await res.json();
+        let photoDataUrl:string|undefined;
+        if(profile.hasPicture){
+          const pic=await fetch(`/api/profile/picture?v=${encodeURIComponent(profile.pictureUpdatedAt||"")}`);
+          if(pic.ok){
+            const blob=await pic.blob();
+            photoDataUrl=await new Promise<string>((res,rej)=>{const r=new FileReader();r.onload=()=>res(String(r.result));r.onerror=rej;r.readAsDataURL(blob);});
+          }
+        }
+        if(live) setIdentity({username:profile.name||undefined,photoDataUrl});
+      }catch{ /* card still works without identity */ }
+    })();
+    return ()=>{live=false;};
+  },[]);
   const [notice, setNotice] = useState<string | null>(null);
   const [ready, setReady] = useState(false);
   const pngRef = useRef<Blob | null>(null);

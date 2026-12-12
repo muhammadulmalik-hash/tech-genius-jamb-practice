@@ -114,3 +114,13 @@ describe("scoreBandLine / file name / date", () => {
     expect(formatCardDate(new Date(2026, 11, 12))).toBe("12 December 2026");
   });
 });
+
+describe("score card identity", () => {
+  it("includes username and photo in svg and share text", async () => {
+    const { buildScoreCardSvg, buildShareText } = await import("./scoreCard");
+    const data = { title:"JAMB Mock Exam", totalScore:300, totalPossible:400, subjects:[], date:new Date("2026-12-12"), username:"Adaeze Okafor", photoDataUrl:"data:image/jpeg;base64,abc" };
+    expect(buildScoreCardSvg(data)).toContain("Adaeze Okafor");
+    expect(buildScoreCardSvg(data)).toContain("data:image/jpeg;base64,abc");
+    expect(buildShareText(data)).toContain("Adaeze Okafor scored 300 / 400");
+  });
+});

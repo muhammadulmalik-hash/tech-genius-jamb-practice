@@ -38,6 +38,9 @@ model User {
   /// src/lib/welcomeEmail.ts.
   welcomeSentAt DateTime?
   course        String?
+  profilePicture Bytes?
+  profilePictureType String?
+  profilePictureUpdatedAt DateTime?
   /// JAMB subject slugs to practise, e.g. ["english","biology",
   /// "chemistry","physics"]. Auto-selected from the course's JAMB
   /// combination, or picked manually.
