@@ -14,10 +14,10 @@
  * to null — the parent page cannot tell them apart, so probing
  * learns nothing.
  *
- * Gift extension is deliberately just a link to the existing
- * /subscribe page: pricing (₦3,000/month) and Paystack are
- * untouched by this slice, and paying for another account is a
- * payments decision for the owner, not smuggled in here.
+ * Gift extension is token-scoped: a guest parent pays through
+ * Paystack without an account, and the verified payment is
+ * applied only to the student who issued this link. Pricing is
+ * the server-side ₦3,000/month in ./pricing.
  *
  * Server only: never import from a browser page.
  */
@@ -117,8 +117,8 @@ export interface ParentView {
   studentFirstName: string;
   summary: ProgressSummary;
   countdown: { daysToUtme: number; headline: string };
-  /** Existing subscribe page — gift extension, price untouched. */
-  giftHref: "/subscribe";
+  /** Guest gift checkout scoped to this parent token. */
+  giftHref: string;
   linkExpiresAt: string;
 }
 
@@ -148,7 +148,43 @@ export async function resolveParentView(
     studentFirstName: link.user.name.trim().split(/\s+/)[0] ?? "",
     summary: summariseProgress(inputs?.attempts ?? [], now, inputs?.extraSessions ?? []),
     countdown: { daysToUtme: countdown.daysToUtme, headline: countdown.headline },
-    giftHref: "/subscribe",
+    giftHref: `/parent/${token}/gift`,
     linkExpiresAt: link.expiresAt.toISOString(),
+  };
+}
+
+export interface ParentGiftBeneficiary {
+  userId: string;
+  studentFirstName: string;
+  studentName: string;
+  studentEmail: string;
+}
+
+/**
+ * Resolve a parent token to the ONE student a guest gift payment
+ * may be applied to. Unknown/revoked/expired/malformed tokens all
+ * return null. The student's email stays server-side (receipts);
+ * pages show only the first name.
+ */
+export async function resolveParentGiftBeneficiary(
+  token: string,
+  now: Date = new Date(),
+): Promise<ParentGiftBeneficiary | null> {
+  if (!prisma || !/^[0-9a-f]{64}$/.test(token)) return null;
+  const link = await prisma.parentLink.findUnique({
+    where: { tokenHash: hashParentToken(token) },
+    select: {
+      userId: true,
+      expiresAt: true,
+      revokedAt: true,
+      user: { select: { name: true, email: true } },
+    },
+  });
+  if (!link || !isParentLinkUsable(link, now)) return null;
+  return {
+    userId: link.userId,
+    studentFirstName: link.user.name.trim().split(/\s+/)[0] ?? "",
+    studentName: link.user.name,
+    studentEmail: link.user.email,
   };
 }

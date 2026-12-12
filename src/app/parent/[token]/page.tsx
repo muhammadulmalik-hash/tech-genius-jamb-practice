@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
-import Link from "next/link";
 import { resolveParentView } from "@/lib/parentLink";
 import { practiceSubjectBySlug } from "@/lib/jamb";
+import ParentGiftForm from "@/components/ParentGiftForm";
+import { formatNaira, getMonthlyPriceNgn } from "@/lib/pricing";
 
 export const metadata: Metadata = {
   title: "Student Progress | Tech Genius JAMB Practice",
@@ -11,8 +12,8 @@ export const metadata: Metadata = {
 /**
  * Parent progress view (Phase 2, §2.20): read-only, no account,
  * aggregates only. An unknown, revoked or expired link all show
- * the same message. The gift button goes to the existing
- * subscribe page — pricing and Paystack are untouched.
+ * the same message. The gift button opens guest checkout scoped
+ * to this token; no parent account is needed.
  */
 export default async function ParentPage({
   params,
@@ -112,19 +113,7 @@ export default async function ParentPage({
             ))}
           </ul>
         )}
-        <p className="mt-4 text-sm leading-relaxed text-slate-600">
-          This is a read-only summary your child chose to share. It never shows their answers.
-          The link expires on{" "}
-          {new Date(view.linkExpiresAt).toLocaleDateString("en-GB", {
-            day: "numeric",
-            month: "long",
-            year: "numeric",
-          })}
-          , and your child can revoke it at any time.
-        </p>
-        <Link href={view.giftHref} className="btn btn-primary mt-4">
-          Gift or extend a subscription
-        </Link>
+        <ParentGiftForm token={token} studentFirstName={view.studentFirstName} priceDisplay={formatNaira(getMonthlyPriceNgn())} label="Gift or extend a subscription" />
       </div>
     </div>
   );

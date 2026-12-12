@@ -155,7 +155,7 @@ describe("resolveParentView", () => {
     const view = await resolveParentView(token, NOW);
     expect(view).not.toBeNull();
     expect(view?.studentFirstName).toBe("Adaeze");
-    expect(view?.giftHref).toBe("/subscribe");
+    expect(view?.giftHref).toBe(`/parent/${token}/gift`);
     expect(view?.countdown.daysToUtme).toBe(93);
     expect(view?.summary.projected?.latest).toBe(248);
     expect(view?.summary.weakTopics[0]?.topic).toBe("Ecology");
