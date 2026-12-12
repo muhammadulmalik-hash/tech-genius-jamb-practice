@@ -7,12 +7,20 @@ import type { AssembledExam, ExamQuestion, SubjectSlug } from "@/lib/jamb";
 
 /**
  * "Retry mistakes" for one saved attempt on the account page.
- * Loads the attempt through GET /api/attempts/[id], picks out the
+ * Loads the attempt through GET /api/attempts/[id] — or, for a
+ * synced offline-pack test, GET /api/offline-packs/attempts/[id],
+ * which returns the same shape — picks out the
  * questions the student got wrong or left unanswered, stores them
  * in sessionStorage, and opens the retry room. The button only
  * renders for attempts that have wrong answers.
  */
-export default function RetryMistakesButton({ attemptId }: { attemptId: string }) {
+export default function RetryMistakesButton({
+  attemptId,
+  offline = false,
+}: {
+  attemptId: string;
+  offline?: boolean;
+}) {
   const router = useRouter();
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -21,7 +29,11 @@ export default function RetryMistakesButton({ attemptId }: { attemptId: string }
     setBusy(true);
     setError(null);
     try {
-      const res = await fetch(`/api/attempts/${attemptId}`);
+      const res = await fetch(
+        offline
+          ? `/api/offline-packs/attempts/${attemptId}`
+          : `/api/attempts/${attemptId}`,
+      );
       if (!res.ok) throw new Error("Could not load that session.");
       const data = (await res.json()) as {
         mode?: unknown;

@@ -60,6 +60,7 @@ export default async function AccountPage() {
       createdAt: a.createdAt,
       scoreLabel: `${a.totalScore}/${a.totalPossible} (${a.correct}/${a.total} correct)`,
       retryAttemptId: a.correct < a.total ? a.id : null,
+      retryOffline: false,
     })),
     ...offlineAttempts.map((a) => {
       const d = downloadById.get(a.packDownloadId);
@@ -78,7 +79,8 @@ export default async function AccountPage() {
         kindLabel: "Offline pack",
         createdAt: a.createdAt,
         scoreLabel: `${a.correct}/${a.total} correct`,
-        retryAttemptId: null as string | null,
+        retryAttemptId: a.correct < a.total ? a.id : null,
+        retryOffline: true,
       };
     }),
   ]
@@ -197,12 +199,12 @@ export default async function AccountPage() {
 
       <div className={styles.sectionHead}><div><p>History</p><h2>Recent sessions</h2></div></div>
       <div className="card">
-        <div className="flex flex-wrap items-baseline justify-between gap-2"><h2 className="section-title">Recent sessions</h2>{attempts.length > 0 && <ClearSessionsButton />}</div>
+        <div className="flex flex-wrap items-baseline justify-between gap-2"><h2 className="section-title">Recent sessions</h2>{recentSessions.length > 0 && <ClearSessionsButton />}</div>
         {recentSessions.length === 0 ? <p className="mt-3 text-sm text-slate-600">No sessions yet. Take a mock exam or practise a subject and your scores will show up here.</p> : (
           <ul className="mt-4 space-y-3">{recentSessions.map((a) => (
               <li key={a.id} className={`flex flex-wrap items-baseline justify-between gap-2 border text-sm ${styles.session}`}>
                 <span><strong className="text-tg-blue-deep">{a.title}</strong>{" "}<span className="text-slate-500">· {a.kindLabel} · {a.createdAt.toLocaleDateString("en-GB",{day:"numeric",month:"short",year:"numeric"})}</span></span>
-                <span className="flex flex-wrap items-center gap-3"><span className="font-bold">{a.scoreLabel}</span>{a.retryAttemptId && <RetryMistakesButton attemptId={a.retryAttemptId} />}</span>
+                <span className="flex flex-wrap items-center gap-3"><span className="font-bold">{a.scoreLabel}</span>{a.retryAttemptId && <RetryMistakesButton attemptId={a.retryAttemptId} offline={a.retryOffline} />}</span>
               </li>))}</ul>)}
       </div>
 
