@@ -8,6 +8,7 @@ const mocks = vi.hoisted(() => ({
   findFirst: vi.fn(),
   count: vi.fn(),
   create: vi.fn(),
+  sendFlagAlertEmail: vi.fn(),
 }));
 
 vi.mock("@/lib/prisma", () => ({
@@ -20,6 +21,7 @@ vi.mock("@/lib/prisma", () => ({
   },
 }));
 vi.mock("@/lib/auth", () => ({ getCurrentUser: mocks.getCurrentUser }));
+vi.mock("@/lib/adminAlert", () => ({ sendFlagAlertEmail: mocks.sendFlagAlertEmail }));
 vi.mock("@/lib/questionLookup.server", () => ({
   findQuestion: mocks.findQuestion,
   resolveQuestionAnyBatch: mocks.resolveQuestionAnyBatch,
@@ -47,7 +49,8 @@ function req(body: unknown) {
 
 beforeEach(() => {
   vi.clearAllMocks();
-  mocks.getCurrentUser.mockResolvedValue({ id: "user-1" });
+  mocks.getCurrentUser.mockResolvedValue({ id: "user-1", name: "Ada", email: "ada@example.com" });
+  mocks.sendFlagAlertEmail.mockResolvedValue(true);
   mocks.findQuestion.mockResolvedValue(entry);
   mocks.resolveQuestionAnyBatch.mockResolvedValue(entry);
   mocks.findFirst.mockResolvedValue(null);

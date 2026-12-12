@@ -4,6 +4,7 @@ import { getCurrentUser } from "@/lib/auth";
 import { REPORT_DAILY_LIMIT, validateReportInput } from "@/lib/notebook";
 import { findQuestion, resolveQuestionAnyBatch } from "@/lib/questionLookup.server";
 import { previewStem } from "@/lib/questionSearch";
+import { sendFlagAlertEmail } from "@/lib/adminAlert";
 
 /**
  * POST /api/question-reports {subject, batch?, questionId, reason, note?}
@@ -93,6 +94,13 @@ export async function POST(request: Request) {
       stemSnapshot,
     },
     select: { id: true },
+  });
+  // Email the owner about every new flag (best-effort: a mail
+  // failure never fails the student's report).
+  await sendFlagAlertEmail({
+    subject: input.subject, batch, questionId: input.questionId,
+    reason: input.reason, note: input.note, stemSnapshot,
+    reporterName: user.name, reporterEmail: user.email,
   });
   return NextResponse.json({ ok: true, id: row.id, alreadyReported: false });
 }
