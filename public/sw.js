@@ -21,7 +21,7 @@
  * - API calls and non-GET requests: network only, never cached
  *   (exam answers, auth, subscriptions, payments untouched).
  */
-const CACHE = "tg-jamb-shell-v2";
+const CACHE = "tg-jamb-shell-v3";
 const SHELL = [
   "/offline.html",
   "/manifest.json",

@@ -6,6 +6,7 @@ import {
   isPackUsable,
   parsePackRequest,
   parsePackSync,
+  selectFullMockQuestions,
   selectPackQuestions,
   subscriberPackExpiry,
   watWeekKey,
@@ -151,5 +152,25 @@ describe("pack sync parsing", () => {
       parsePackSync({ ...body, answeredAt: "2026-12-21T00:00:00Z" }, manifest, new Date("2026-12-21T00:00:00Z")).ok,
     ).toBe(false);
     expect(parsePackSync(body, manifest, new Date("2027-01-10T00:00:00Z")).ok).toBe(false);
+  });
+});
+
+describe("full mock pack", () => {
+  it("selects English 60 + 3 subjects x40 = 180 from one group", () => {
+    const mk = (prefix: string, n: number) => Array.from({length:n},(_,i)=>({
+      id:`${prefix}-${i}`, topic:"T", question:"Q?", options:["a","b","c","d"] as [string,string,string,string],
+      answer:0, group:2,
+    }));
+    const banks = [
+      {subject:"english" as const, subjectName:"Use of English", bank:mk("eng",70)},
+      {subject:"biology" as const, subjectName:"Biology", bank:mk("bio",50)},
+      {subject:"chemistry" as const, subjectName:"Chemistry", bank:mk("che",50)},
+      {subject:"physics" as const, subjectName:"Physics", bank:mk("phy",50)},
+    ];
+    const picked = selectFullMockQuestions(banks, 2, "u1");
+    expect(picked.length).toBe(180);
+    expect(picked.filter(q=>q.subject==="english").length).toBe(60);
+    expect(picked.filter(q=>q.subject==="biology").length).toBe(40);
+    expect(parsePackRequest({kind:"full-mock",group:2}, new Set(["english"])).ok).toBe(true);
   });
 });

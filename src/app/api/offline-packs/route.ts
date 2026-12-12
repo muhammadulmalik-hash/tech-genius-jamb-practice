@@ -15,6 +15,7 @@ import {
   MAX_LIVE_PACKS_SUBSCRIBER,
   PACK_MAX_BYTES,
   parsePackRequest,
+  selectFullMockQuestions,
   selectPackQuestions,
   subscriberPackExpiry,
   watWeekKey,
@@ -74,6 +75,8 @@ export async function GET(request: Request) {
     livePacks: await livePackCount(user.id),
     livePackCap: sub ? MAX_LIVE_PACKS_SUBSCRIBER : MAX_LIVE_PACKS_FREE,
     subjects: PRACTICE_SUBJECTS.map((s) => ({ slug: s.slug, name: s.name })),
+    mySubjects: ["english", ...user.jambSubjects.filter((x) => x !== "english")].slice(0, 4)
+      .map((slug) => ({ slug, name: practiceSubjectBySlug(slug as SubjectSlug)?.name ?? slug })),
     topics,
     freePack: {
       weekKey,
@@ -137,8 +140,30 @@ export async function POST(request: Request) {
     expiresAt = subscriberPackExpiry((sub as NonNullable<typeof sub>).endsAt);
   }
 
-  const bank = await loadQuestionBank(subject, batch);
-  const questions = selectPackQuestions(bank, parsed.kind, { topic, group: parsed.group }, user.id);
+  let questions;
+  let mockSubjects: SubjectSlug[] | undefined;
+  if (parsed.kind === "full-mock") {
+    const chosen = [...new Set(user.jambSubjects.filter(
+      (x) => x !== "english" && VALID_SUBJECTS.has(x as SubjectSlug)))].slice(0, 3) as SubjectSlug[];
+    if (chosen.length < 3) {
+      return NextResponse.json(
+        { error: "Choose your 3 JAMB subjects in My Account first, then download the full mock." },
+        { status: 422 });
+    }
+    mockSubjects = ["english", ...chosen];
+    const banks = await Promise.all(mockSubjects.map(async (slug) => ({
+      subject: slug,
+      subjectName: practiceSubjectBySlug(slug)?.name ?? slug,
+      bank: await loadQuestionBank(slug, batch),
+    })));
+    questions = selectFullMockQuestions(banks, parsed.group as number, user.id);
+    if (questions.length !== 180) {
+      return NextResponse.json({ error: "That mock group is not complete yet. Try another group." }, { status: 422 });
+    }
+  } else {
+    const bank = await loadQuestionBank(subject, batch);
+    questions = selectPackQuestions(bank, parsed.kind, { topic, group: parsed.group }, user.id);
+  }
   if (questions.length === 0) {
     return NextResponse.json(
       { error: "No offline questions in that scope (diagram questions stay online)." },
@@ -152,6 +177,7 @@ export async function POST(request: Request) {
     userId: user.id,
     kind: parsed.kind,
     subject,
+    ...(mockSubjects ? { subjects: mockSubjects } : {}),
     batch,
     topic,
     group: parsed.group,
@@ -167,7 +193,9 @@ export async function POST(request: Request) {
     ? `Free pack: ${subjectName} — ${topic}`
     : parsed.kind === "topic"
       ? `${subjectName} — ${topic}`
-      : `${subjectName} mock section (group ${parsed.group})`;
+      : parsed.kind === "full-mock"
+        ? `Full mock — English + ${(mockSubjects ?? []).slice(1).map((x) => practiceSubjectBySlug(x)?.name ?? x).join(", ")} (group ${parsed.group})`
+        : `${subjectName} mock section (group ${parsed.group})`;
 
   const unsigned = { manifest, signature, title, questions };
   const sizeBytes = estimatePackBytes(unsigned);

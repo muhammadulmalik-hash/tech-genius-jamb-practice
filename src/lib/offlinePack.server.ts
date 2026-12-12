@@ -35,6 +35,7 @@ function canonical(manifest: PackManifest): string {
     manifest.userId,
     manifest.kind,
     manifest.subject,
+    manifest.subjects ?? null,
     manifest.batch,
     manifest.topic,
     manifest.group,
@@ -69,12 +70,12 @@ export function parseManifest(raw: unknown): PackManifest | null {
   if (m.v !== 1) return null;
   if (typeof m.packId !== "string" || !m.packId) return null;
   if (typeof m.userId !== "string" || !m.userId) return null;
-  if (m.kind !== "topic" && m.kind !== "mock-section" && m.kind !== "free-rotating") return null;
+  if (m.kind !== "topic" && m.kind !== "mock-section" && m.kind !== "free-rotating" && m.kind !== "full-mock") return null;
   if (typeof m.subject !== "string" || !m.subject) return null;
   if (!Number.isInteger(m.batch)) return null;
   if (m.topic !== null && typeof m.topic !== "string") return null;
   if (m.group !== null && !Number.isInteger(m.group)) return null;
-  if (!Array.isArray(m.questionIds) || m.questionIds.length === 0 || m.questionIds.length > 40) return null;
+  if (!Array.isArray(m.questionIds) || m.questionIds.length === 0 || m.questionIds.length > 180) return null;
   if (!m.questionIds.every((id) => typeof id === "string")) return null;
   if (typeof m.issuedAt !== "string" || Number.isNaN(new Date(m.issuedAt).getTime())) return null;
   if (typeof m.expiresAt !== "string" || Number.isNaN(new Date(m.expiresAt).getTime())) return null;
