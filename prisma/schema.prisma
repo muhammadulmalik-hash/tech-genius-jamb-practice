@@ -62,6 +62,24 @@ model User {
   verificationTokens VerificationToken[]
   passwordResets    PasswordReset[]
   googleAppHandoffTokens GoogleAppHandoffToken[]
+  bookmarks         Bookmark[]
+  questionReports   QuestionReport[]
+  mistakeCardStates MistakeCardState[]
+  /// Account role (Phase 2, strategy §2.18): "student" for every
+  /// existing account; "centre" once the account creates a tutorial
+  /// centre partner dashboard (see Centre below). Additive marker
+  /// only — centre authorisation is by Centre ownership, never by
+  /// this field alone, and nothing else reads it.
+  role          String   @default("student")
+  studyActivities   StudyActivity[]
+  parentLinks       ParentLink[]
+  ownedCentres      Centre[]
+  centreMemberships CentreMember[]
+  offlinePackDownloads OfflinePackDownload[]
+  offlinePackAttempts  OfflinePackAttempt[]
+  leagueEntries        LeagueEntry[]
+  explanationUsages    ExplanationUsage[]
+  flashcardFlips       FlashcardFlip[]
 }
 
 /// One signed-in session: the token itself lives only in the
@@ -387,4 +405,325 @@ model GoogleAppHandoffToken {
   user User @relation(fields: [userId], references: [id], onDelete: Cascade)
 
   @@index([userId])
+}
+
+/// One question a student saved to My Notebook (see
+/// src/lib/notebook.ts). The question itself lives in the bank
+/// files, so the row stores only its name: subject + set
+/// (batch) + question id — ids are unique inside one subject's
+/// one set, and the same id can exist in another set, so the
+/// set is part of the name. The notebook page resolves the ref
+/// back to the bank; a non-subscriber sees only a truncated
+/// preview there, exactly as in search — bookmarking while
+/// subscribed never becomes a free copy of the bank.
+model Bookmark {
+  id         String   @id @default(cuid())
+  userId     String
+  subject    String
+  batch      Int
+  questionId String
+  createdAt  DateTime @default(now())
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, subject, batch, questionId])
+  @@index([userId, createdAt])
+}
+
+/// One "report this question" from a student — the quality
+/// pipeline's inbox (see src/lib/notebook.ts). A report NEVER
+/// hides or changes the question: it waits here for a human to
+/// review it against the bank, and `status` records the
+/// outcome (open → fixed / not-a-problem / duplicate).
+/// `batch` is null when the report came from the exam room
+/// (which never receives the set) and the id exists in more
+/// than one set with different stems; `stemSnapshot` then
+/// records the stem as filed so the reviewer can tell which
+/// question was meant. It is a snapshot for triage, never
+/// served back to students.
+model QuestionReport {
+  id           String   @id @default(cuid())
+  userId       String
+  subject      String
+  batch        Int?
+  questionId   String
+  reason       String
+  note         String?
+  stemSnapshot String?
+  status       String   @default("open")
+  createdAt    DateTime @default(now())
+  reviewedAt   DateTime?
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([status, createdAt])
+  @@index([subject, questionId])
+  @@index([userId, createdAt])
+}
+
+/// Spaced-repetition state for one Mistake Card (strategy
+/// section 2.6): a flashcard auto-generated from a question the
+/// student answered and got wrong. The card CONTENT is never
+/// stored here — it is re-derived from the student's saved
+/// Attempt rows on every read (see src/lib/mistakeCards.ts), so
+/// a question answered correctly later retires its card by
+/// itself and no answer text is duplicated. This row holds only
+/// the schedule: consecutive "know" reviews (repetitions, which
+/// indexes the interval ladder), the interval last applied,
+/// "don't know" count (lapses), and when the card is next due.
+/// One row per (student, question). Rows for questions no
+/// longer missed are harmless leftovers, ignored on read.
+model MistakeCardState {
+  id             String    @id @default(cuid())
+  userId         String
+  questionId     String
+  subject        String
+  repetitions    Int       @default(0)
+  intervalDays   Int       @default(1)
+  lapses         Int       @default(0)
+  dueAt          DateTime
+  lastReviewedAt DateTime?
+  createdAt      DateTime  @default(now())
+  updatedAt      DateTime  @updatedAt
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, questionId])
+  @@index([userId, dueAt])
+}
+
+/// One meaningful study session that is not a saved Attempt —
+/// a topic drill, a mistake-card session, a WAEC paper finished
+/// outside the attempt flow (Phase 2, strategy §2.7). Mock and
+/// practice attempts already record themselves (Attempt rows), so
+/// they are NOT duplicated here; the streak reads both sources
+/// (see src/lib/streak.ts and src/lib/studyActivity.ts). Only
+/// counts are stored — never questions or answers.
+model StudyActivity {
+  id            String   @id @default(cuid())
+  userId        String
+  /// "drill" | "cards" | "waec" (mock/practice live in Attempt).
+  kind          String
+  answeredCount Int
+  minutes       Int?
+  createdAt     DateTime @default(now())
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId, createdAt])
+}
+
+/// One read-only parent progress link (Phase 2, strategy §2.20).
+/// The student creates it and can revoke it at any time; the
+/// parent needs no account. Only the SHA-256 hash of the token is
+/// stored — the link itself is shown to the student once, at
+/// creation. Links expire (90 days) and a revoked or expired link
+/// resolves exactly like a wrong one. The parent view is
+/// aggregates only (see src/lib/progressSummary.ts): sessions,
+/// streak, projected movement, weak topics, countdown — never
+/// answers, never chat. See src/lib/parentLink.ts.
+model ParentLink {
+  id        String    @id @default(cuid())
+  userId    String
+  tokenHash String    @unique
+  /// Student-chosen label, e.g. "Mummy" — display only.
+  label     String?
+  expiresAt DateTime
+  revokedAt DateTime?
+  createdAt DateTime  @default(now())
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+}
+
+/// One tutorial centre partner (Phase 2, strategy §2.18) —
+/// dashboard basics only: NO seat pricing, NO payments. The owner
+/// account sees cohort aggregates (activity, weak topics), never
+/// a student's answers or password. Students join by a shareable
+/// join code (only its SHA-256 hash is stored; the owner can
+/// rotate it) or are added by the owner by email. See
+/// src/lib/centre.ts.
+model Centre {
+  id           String   @id @default(cuid())
+  ownerId      String
+  name         String
+  joinCodeHash String   @unique
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+
+  owner   User           @relation(fields: [ownerId], references: [id], onDelete: Cascade)
+  members CentreMember[]
+
+  @@index([ownerId])
+}
+
+/// One student in a centre's cohort. Removing a student sets
+/// `removedAt` (the row stays so a re-join is one update, and the
+/// history of who was in the cohort is not silently rewritten).
+/// Membership grants the centre aggregates only — it never
+/// changes the student's account, subscription or access.
+model CentreMember {
+  id        String    @id @default(cuid())
+  centreId  String
+  userId    String
+  /// "join-code" (student joined) | "email" (owner added them).
+  joinedVia String
+  removedAt DateTime?
+  createdAt DateTime  @default(now())
+
+  centre Centre @relation(fields: [centreId], references: [id], onDelete: Cascade)
+  user   User   @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([centreId, userId])
+  @@index([userId])
+}
+
+/// One offline pack issued to one account (Phase 3, see
+/// src/lib/offlinePack.ts). The pack itself lives on the
+/// student's device; this row is the server's record that it
+/// was issued, to whom, with what scope and expiry — so the
+/// caps (free: 1 rotating pack; subscriber: a few live packs)
+/// and the sync check have something to count. `manifestHash`
+/// is the SHA-256 of the signed manifest issued with the pack.
+/// Expiry = subscription end + 7-day grace for subscribers;
+/// the end of the rotation week for the free pack.
+model OfflinePackDownload {
+  id           String   @id @default(cuid())
+  userId       String
+  kind         String
+  subject      String
+  batch        Int
+  topic        String?
+  group        Int?
+  questionIds  Json
+  questionCount Int
+  sizeBytes    Int
+  manifestHash String
+  expiresAt    DateTime
+  createdAt    DateTime @default(now())
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId, expiresAt])
+  @@index([userId, createdAt])
+}
+
+/// One synced offline-pack attempt: answers queued on the
+/// device and sent when data returned. Scored server-side
+/// from the bank — the client's own score is never trusted.
+/// `clientAttemptId` is generated on the device, so a retried
+/// sync of the same attempt lands once (unique per student).
+model OfflinePackAttempt {
+  id              String   @id @default(cuid())
+  userId          String
+  packDownloadId  String
+  clientAttemptId String
+  answers         Json
+  correct         Int
+  total           Int
+  answeredAt      DateTime
+  createdAt       DateTime @default(now())
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, clientAttemptId])
+  @@index([userId, createdAt])
+}
+
+/// One student's one attempt at one Saturday Mock League
+/// (Phase 3, see src/lib/league.ts). `leagueId` is the
+/// Saturday's date in WAT (YYYY-MM-DD). The paper is derived
+/// deterministically from the leagueId + subject, so the row
+/// stores only the student's subjects and result — never the
+/// questions. One row per student per league is the
+/// one-attempt rule, enforced by the unique index.
+/// `state` / `centre` are the optional league fields the
+/// student typed at entry (state/centre leaderboards).
+/// `improvement` is score minus the student's previous league
+/// score (or recent mock average for a first league), null
+/// when there is nothing to compare against. No cash prizes.
+model LeagueEntry {
+  id           String    @id @default(cuid())
+  userId       String
+  leagueId     String
+  subjects     String[]
+  state        String?
+  centre       String?
+  startedAt    DateTime  @default(now())
+  deadline     DateTime
+  submittedAt  DateTime?
+  score        Int?
+  correct      Int?
+  total        Int?
+  breakdown    Json?
+  improvement  Int?
+  createdAt    DateTime  @default(now())
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, leagueId])
+  @@index([leagueId, score])
+  @@index([leagueId, improvement])
+  @@index([leagueId, state])
+}
+
+/// One cached grounded explanation (Phase 3, see
+/// src/lib/groundedExplanation.ts). Built ONLY from the
+/// verified answer + the bank's existing explanation,
+/// templated — no live AI call. `sourceHash` fingerprints
+/// the answer+explanation it was built from; if the bank
+/// question is corrected, the hash changes and the cache row
+/// is rebuilt, so a stale explanation can never contradict
+/// a corrected key.
+model ExplanationCache {
+  id           String   @id @default(cuid())
+  subject      String
+  batch        Int
+  questionId   String
+  style        String   @default("standard")
+  sourceHash   String
+  body         Json
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+
+  @@unique([subject, batch, questionId, style])
+}
+
+/// Fair-use counter for explanations: one row per student
+/// per month (monthKey YYYY-MM in WAT). Shown to the student
+/// as "used / limit left this month" — never a surprise
+/// mid-question wall (see EXPLANATION_MONTHLY_LIMIT).
+model ExplanationUsage {
+  id        String   @id @default(cuid())
+  userId    String
+  monthKey  String
+  count     Int      @default(0)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, monthKey])
+}
+
+/// One distinct flashcard a non-subscriber has flipped. The
+/// free limit is 10 flips per subject across all its topics
+/// (owner's rule), counted from these rows under a per-user
+/// advisory lock at reveal time (see src/lib/flashcardFlips.ts).
+/// `batch` scopes the count to the student's current rotating
+/// set, whose question ids the flip refers to. Re-flipping a
+/// recorded card is free and adds no row.
+model FlashcardFlip {
+  id         String   @id @default(cuid())
+  userId     String
+  subject    String
+  batch      Int
+  questionId String
+  createdAt  DateTime @default(now())
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, subject, batch, questionId])
+  @@index([userId, subject, batch])
 }
