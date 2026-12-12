@@ -89,7 +89,7 @@ export default function CentrePanel({
         {joinCode && (
           <p className="alert alert-ok mt-3 text-sm">
             Your join code is <strong>{joinCode}</strong> — students enter it at /centre/join.
-            Copy it now; it is shown only once (you can rotate it later).
+            It also stays on your centre dashboard, so you can find it any time.
           </p>
         )}
       </div>
@@ -103,8 +103,8 @@ export default function CentrePanel({
       {error && <p className="alert alert-warn mt-3 text-sm">{error}</p>}
       {joinCode && (
         <p className="alert alert-ok mt-3 text-sm">
-          New join code: <strong>{joinCode}</strong> — the old code no longer works. Copy it
-          now; it is shown only once.
+          New join code: <strong>{joinCode}</strong> — the old code no longer works. The new
+          code is shown on your dashboard above.
         </p>
       )}
 

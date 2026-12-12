@@ -549,6 +549,9 @@ model Centre {
   ownerId      String
   name         String
   joinCodeHash String   @unique
+  // Plain code kept so the owner dashboard can always show it.
+  // It is a shareable invite code, not a password; lookup stays by hash.
+  joinCode     String?
   createdAt    DateTime @default(now())
   updatedAt    DateTime @updatedAt
 
