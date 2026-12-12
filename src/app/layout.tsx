@@ -5,6 +5,7 @@ import AttributionCapture from "@/components/AttributionCapture";
 import FooterNav from "@/components/FooterNav";
 import JsonLd from "@/components/JsonLd";
 import ServiceWorkerRegister from "@/components/ServiceWorkerRegister";
+import OfflineAutoSync from "@/components/OfflineAutoSync";
 import SiteHeader from "@/components/SiteHeader";
 import { HOME_SEO, SITE_URL, organizationJsonLd, webSiteJsonLd } from "@/lib/seo";
 import { getCurrentUser } from "@/lib/auth";
@@ -54,6 +55,7 @@ export default async function RootLayout({ children }: { children: ReactNode }) 
         <Script src="https://www.clarity.ms/tag/zois55csav" strategy="afterInteractive" />
         <AttributionCapture />
         <ServiceWorkerRegister />
+        {user !== null && <OfflineAutoSync />}
         <JsonLd data={organizationJsonLd()} />
         <JsonLd data={webSiteJsonLd()} />
         <SiteHeader signedIn={user !== null} />
