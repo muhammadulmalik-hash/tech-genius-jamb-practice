@@ -10,6 +10,8 @@ const mocks = vi.hoisted(() => ({
   count: vi.fn(),
   create: vi.fn(),
   deleteMany: vi.fn(),
+  claimOfflineMockGroup: vi.fn(),
+  releaseOfflineMockDownload: vi.fn(),
 }));
 
 vi.mock("@/lib/prisma", () => ({
@@ -18,7 +20,8 @@ vi.mock("@/lib/prisma", () => ({
 vi.mock("@/lib/auth", () => ({ getCurrentUser: mocks.getCurrentUser }));
 vi.mock("@/lib/subscription", () => ({
   getActiveSubscription: mocks.getActiveSubscription,
-  getMockGroup: vi.fn().mockResolvedValue(1),
+  claimOfflineMockGroup: mocks.claimOfflineMockGroup,
+  releaseOfflineMockDownload: mocks.releaseOfflineMockDownload,
   getQuestionBatch: mocks.getQuestionBatch,
 }));
 vi.mock("@/lib/questions", () => ({ loadQuestionBank: mocks.loadQuestionBank }));
@@ -56,6 +59,8 @@ beforeEach(() => {
   mocks.count.mockResolvedValue(0);
   mocks.create.mockResolvedValue({});
   mocks.deleteMany.mockResolvedValue({ count: 0 });
+  mocks.claimOfflineMockGroup.mockResolvedValue(1);
+  mocks.releaseOfflineMockDownload.mockResolvedValue(undefined);
 });
 
 describe("POST /api/offline-packs", () => {
@@ -125,6 +130,32 @@ describe("POST /api/offline-packs", () => {
     expect(mocks.deleteMany).toHaveBeenCalledWith(
       expect.objectContaining({ where: expect.objectContaining({ expiresAt: expect.anything() }) }),
     );
+  });
+
+  it("each full-mock download claims the next group in rotation", async () => {
+    mocks.getCurrentUser.mockResolvedValue({
+      id: "user-1",
+      jambSubjects: ["english", "biology", "chemistry", "physics"],
+    });
+    mocks.getActiveSubscription.mockResolvedValue({
+      id: "sub-1", startsAt: new Date(), endsAt: new Date(Date.now() + 86400_000),
+    });
+    mocks.loadQuestionBank.mockImplementation(async (slug: string) =>
+      [1, 2].flatMap((group) =>
+        Array.from({ length: 70 }, (_, i) => ({
+          id: `${slug}-g${group}-${i}`, topic: "T", question: `Q ${i}?`,
+          options: ["a", "b", "c", "d"], answer: 0, group,
+        }))));
+    mocks.claimOfflineMockGroup.mockResolvedValueOnce(1).mockResolvedValueOnce(2);
+
+    const first = await (await POST(req({ kind: "full-mock" }))).json();
+    const second = await (await POST(req({ kind: "full-mock" }))).json();
+    expect(first.pack.manifest.group).toBe(1);
+    expect(first.pack.questions).toHaveLength(180);
+    expect(second.pack.manifest.group).toBe(2);
+    expect(second.pack.questions).toHaveLength(180);
+    expect(mocks.claimOfflineMockGroup).toHaveBeenCalledTimes(2);
+    expect(mocks.releaseOfflineMockDownload).not.toHaveBeenCalled();
   });
 
   it("DELETE frees the deleted pack's slot", async () => {

@@ -1,5 +1,5 @@
 import { describe, expect, it, vi } from "vitest";
-import { grantSubscriptionFromPayment, getCompletedMockCount, getMockGroup, getQuestionBatch, questionBatchFor } from "./subscription";
+import { claimOfflineMockGroup, grantSubscriptionFromPayment, getCompletedMockCount, getMockGroup, getQuestionBatch, questionBatchFor } from "./subscription";
 
 const mocks = vi.hoisted(() => ({
   findUnique: vi.fn(),
@@ -7,6 +7,8 @@ const mocks = vi.hoisted(() => ({
   count: vi.fn().mockResolvedValue(0),
   update: vi.fn().mockResolvedValue({}),
   create: vi.fn().mockResolvedValue({}),
+  userFindUnique: vi.fn().mockResolvedValue({ offlineMockDownloadCount: 0 }),
+  userUpdate: vi.fn(),
   $transaction: vi.fn(async (ops: unknown[]) => {
     // Run the queued operations in order, as a transaction would.
     for (const op of ops) await op;
@@ -19,6 +21,7 @@ vi.mock("./prisma", () => ({
     payment: { findUnique: mocks.findUnique, update: mocks.update },
     subscription: { findFirst: mocks.findFirst, create: mocks.create },
     attempt: { count: mocks.count },
+    user: { findUnique: mocks.userFindUnique, update: mocks.userUpdate, updateMany: vi.fn() },
     $transaction: mocks.$transaction,
   },
 }));
@@ -237,5 +240,22 @@ describe("getMockGroup", () => {
     // Only finished mocks count: the query is scoped to mode "mock",
     // so finished practice sessions never move the group on.
     expect(mocks.count).toHaveBeenCalledWith({ where: { userId: "user-1", mode: "mock" } });
+  });
+
+  it("offline full-mock downloads advance the same rotation", async () => {
+    // 1 finished online mock + 2 offline downloads → next is group 4.
+    mocks.count.mockResolvedValue(1);
+    mocks.userFindUnique.mockResolvedValue({ offlineMockDownloadCount: 2 });
+    expect(await getMockGroup("user-1")).toBe(4);
+
+    // Claiming a download returns this download's group and moves
+    // the counter on, so the next download is the next group.
+    let downloads = 2;
+    mocks.userUpdate.mockImplementation(async () => ({ offlineMockDownloadCount: ++downloads }));
+    expect(await claimOfflineMockGroup("user-1")).toBe(4);
+    expect(await claimOfflineMockGroup("user-1")).toBe(5);
+    expect(mocks.userUpdate).toHaveBeenCalledWith(expect.objectContaining({
+      data: { offlineMockDownloadCount: { increment: 1 } },
+    }));
   });
 });

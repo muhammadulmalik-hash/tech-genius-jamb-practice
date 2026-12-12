@@ -2,7 +2,7 @@ import { randomUUID } from "node:crypto";
 import { NextResponse } from "next/server";
 import { prisma } from "@/lib/prisma";
 import { getCurrentUser } from "@/lib/auth";
-import { getActiveSubscription, getMockGroup, getQuestionBatch } from "@/lib/subscription";
+import { claimOfflineMockGroup, getActiveSubscription, getQuestionBatch, releaseOfflineMockDownload } from "@/lib/subscription";
 import { PRACTICE_SUBJECTS, practiceSubjectBySlug, type SubjectSlug } from "@/lib/jamb";
 import { loadQuestionBank } from "@/lib/questions";
 import { loadSubjectTopics } from "@/lib/questionLookup.server";
@@ -170,9 +170,12 @@ export async function POST(request: Request) {
       subjectName: practiceSubjectBySlug(slug)?.name ?? slug,
       bank: await loadQuestionBank(slug, batch),
     })));
-    packGroup = await getMockGroup(user.id);
+    // Downloading claims this group and advances the rotation:
+    // the next download is the next group, like online mocks.
+    packGroup = await claimOfflineMockGroup(user.id);
     questions = selectFullMockQuestions(banks, packGroup, user.id);
     if (questions.length !== 180) {
+      await releaseOfflineMockDownload(user.id);
       return NextResponse.json({ error: "The full mock is not ready yet. Please try again later." }, { status: 422 });
     }
   } else {
@@ -201,7 +204,10 @@ export async function POST(request: Request) {
     expiresAt: expiresAt.toISOString(),
   };
   const signature = signManifest(manifest);
-  if (!signature) return NextResponse.json({ error: "Offline packs are not switched on yet." }, { status: 503 });
+  if (!signature) {
+    if (parsed.kind === "full-mock") await releaseOfflineMockDownload(user.id);
+    return NextResponse.json({ error: "Offline packs are not switched on yet." }, { status: 503 });
+  }
 
   const subjectName = practiceSubjectBySlug(subject)?.name ?? subject;
   const title = isFree
@@ -213,26 +219,32 @@ export async function POST(request: Request) {
   const unsigned = { manifest, signature, title, questions };
   const sizeBytes = estimatePackBytes(unsigned);
   if (sizeBytes > PACK_MAX_BYTES) {
+    if (parsed.kind === "full-mock") await releaseOfflineMockDownload(user.id);
     return NextResponse.json({ error: "That pack would be too large to download." }, { status: 422 });
   }
   const pack: OfflinePack = { ...unsigned, sizeBytes };
 
-  await prisma.offlinePackDownload.create({
-    data: {
-      id: manifest.packId,
-      userId: user.id,
-      kind: manifest.kind,
-      subject,
-      batch,
-      topic,
-      group: packGroup,
-      questionIds: manifest.questionIds,
-      questionCount: questions.length,
-      sizeBytes,
-      manifestHash: manifestHash(manifest),
-      expiresAt,
-    },
-  });
+  try {
+    await prisma.offlinePackDownload.create({
+      data: {
+        id: manifest.packId,
+        userId: user.id,
+        kind: manifest.kind,
+        subject,
+        batch,
+        topic,
+        group: packGroup,
+        questionIds: manifest.questionIds,
+        questionCount: questions.length,
+        sizeBytes,
+        manifestHash: manifestHash(manifest),
+        expiresAt,
+      },
+    });
+  } catch {
+    if (parsed.kind === "full-mock") await releaseOfflineMockDownload(user.id);
+    return NextResponse.json({ error: "That pack could not be issued. Please try again." }, { status: 503 });
+  }
 
   return NextResponse.json({ pack, sizeLabel: formatPackSize(sizeBytes) });
 }
