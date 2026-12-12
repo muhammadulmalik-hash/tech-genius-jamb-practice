@@ -60,6 +60,7 @@ import {
 import { findUserByEmail, normaliseEmail } from "./auth";
 import { prisma } from "./prisma";
 import { SITE_URL } from "./authEmail";
+import { syncContactToResend } from "./resendAudience";
 
 /** Google's authorization page. */
 export const GOOGLE_AUTH_URL = "https://accounts.google.com/o/oauth2/v2/auth";
@@ -314,6 +315,9 @@ export async function resolveGoogleAccount(
       where: { id: byEmail.id },
       data: { googleId: profile.sub, emailVerified: true, ...(fill ?? {}) },
     });
+    // Google has just verified this email: join the Resend
+    // audience (best-effort, never blocks sign-in).
+    await syncContactToResend({ email: linked.email, name: linked.name });
     return { userId: linked.id, isNew: false, needsOnboarding: !linked.course };
   }
   const email = normaliseEmail(profile.email);
@@ -328,6 +332,7 @@ export async function resolveGoogleAccount(
       ...toAttributionFields(attribution),
     },
   });
+  await syncContactToResend({ email: created.email, name: created.name });
   return { userId: created.id, isNew: true, needsOnboarding: true };
 }
 
