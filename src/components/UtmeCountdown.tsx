@@ -52,43 +52,43 @@ export default function UtmeCountdown({ nowIso }: { nowIso?: string }) {
               c.headline
             )}
           </p>
-          <div className="mt-4 grid gap-3 sm:grid-cols-2">
-            <div className="rounded-2xl border border-tg-blue/15 bg-gradient-to-br from-tg-mist to-white p-4 shadow-sm">
+          <div className="mt-4 grid grid-cols-2 gap-2.5 sm:gap-3">
+            <div className="rounded-2xl border border-tg-blue/15 bg-gradient-to-br from-tg-mist to-white p-3 sm:p-4 shadow-sm">
               <p className="text-[11px] font-extrabold uppercase tracking-[0.16em] text-tg-blue">
                 Exam window
               </p>
-              <p className="mt-1.5 text-xl font-extrabold tracking-tight text-tg-blue-deep">
+              <p className="mt-1.5 text-base font-extrabold leading-snug tracking-tight text-tg-blue-deep sm:text-xl">
                 {UTME_WINDOW_LABEL}
               </p>
-              <p className="mt-1 text-sm leading-relaxed text-slate-600">
+              <p className="mt-1 text-xs leading-relaxed text-slate-600 sm:text-sm">
                 Counting to the first day,{" "}
                 <span className="font-bold text-slate-800">{UTME_START_LABEL}</span>
               </p>
               {counting && (
-                <p className="mt-3 inline-flex rounded-full bg-tg-blue px-3 py-1 text-xs font-extrabold text-white">
+                <p className="mt-2.5 inline-flex rounded-full sm:mt-3 bg-tg-blue px-3 py-1 text-xs font-extrabold text-white">
                   {c.daysToUtme} {c.daysToUtme === 1 ? "day" : "days"} away
                 </p>
               )}
             </div>
 
-            <div className="rounded-2xl border border-tg-orange/20 bg-gradient-to-br from-orange-50 to-white p-4 shadow-sm">
+            <div className="rounded-2xl border border-tg-orange/20 bg-gradient-to-br from-orange-50 to-white p-3 sm:p-4 shadow-sm">
               <p className="text-[11px] font-extrabold uppercase tracking-[0.16em] text-tg-orange">
                 JAMB mock
               </p>
-              <p className="mt-1.5 text-xl font-extrabold tracking-tight text-tg-blue-deep">
+              <p className="mt-1.5 text-base font-extrabold leading-snug tracking-tight text-tg-blue-deep sm:text-xl">
                 {JAMB_MOCK_LABEL}
               </p>
-              <p className="mt-1 text-sm leading-relaxed text-slate-600">
+              <p className="mt-1 text-xs leading-relaxed text-slate-600 sm:text-sm">
                 {c.phase === "before-mock"
                   ? "Your full rehearsal before the main exam."
                   : "The mock date has passed — focus on the main exam."}
               </p>
               {c.phase === "before-mock" ? (
-                <p className="mt-3 inline-flex rounded-full bg-tg-orange px-3 py-1 text-xs font-extrabold text-white">
+                <p className="mt-2.5 inline-flex rounded-full sm:mt-3 bg-tg-orange px-3 py-1 text-xs font-extrabold text-white">
                   {c.daysToMock} {c.daysToMock === 1 ? "day" : "days"} away
                 </p>
               ) : (
-                <p className="mt-3 inline-flex rounded-full bg-slate-100 px-3 py-1 text-xs font-extrabold text-slate-600">
+                <p className="mt-2.5 inline-flex rounded-full sm:mt-3 bg-slate-100 px-3 py-1 text-xs font-extrabold text-slate-600">
                   Done
                 </p>
               )}

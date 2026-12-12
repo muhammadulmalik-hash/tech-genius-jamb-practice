@@ -56,7 +56,7 @@ export default async function PracticePage({
           with answers and explanations. Nothing is saved anywhere.
         </p>
         <div className="card mt-6">
-          <p className="font-bold text-tg-blue-deep">Flashcards</p>
+          <p className="text-base font-black tracking-tight text-tg-ink">Flashcards</p>
           <p className="mt-1 text-sm text-slate-600">
             Quick revision by topic — pick a subject, pick a topic, flip through its
             cards.
@@ -66,7 +66,7 @@ export default async function PracticePage({
           </Link>
         </div>
         <div className="card mt-6">
-          <p className="font-bold text-tg-blue-deep">Fix my weak topics</p>
+          <p className="text-base font-black tracking-tight text-tg-ink">Fix my weak topics</p>
           <p className="mt-1 text-sm text-slate-600">
             Today&apos;s drill, built from your weakest topics and the questions
             you missed before.
@@ -75,16 +75,16 @@ export default async function PracticePage({
             See today&apos;s drill
           </Link>
         </div>
-        <div className="mt-6 grid gap-3 sm:grid-cols-2">
+        <div className="mt-6 grid gap-3 sm:grid-cols-2 sm:gap-4">
           {PRACTICE_SUBJECTS.map((s) => {
             // The novel opens its story page first — students read
             // the story, then start the questions from there. Every
             // other subject starts its session straight away.
             const storyPath = storyPathForSubject(s.slug);
             return (
-              <div key={s.slug} className="card">
-                <p className="font-bold text-tg-blue-deep">{s.name}</p>
-                <div className="mt-3 flex flex-wrap gap-2">
+              <div key={s.slug} className="card transition hover:-translate-y-0.5 hover:border-sky-200 hover:shadow-[0_20px_42px_rgb(11_94_168/0.13)]">
+                <p className="text-base font-black tracking-tight text-tg-ink">{s.name}</p>
+                <div className="mt-4 flex flex-wrap gap-2 [&>a]:flex-1">
                   {storyPath ? (
                     <Link href={storyPath} className="btn btn-primary btn-sm">
                       Read the story

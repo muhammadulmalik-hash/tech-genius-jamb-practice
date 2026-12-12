@@ -14,15 +14,16 @@ export interface WaecPickerSubject {
 export default function WaecPicker({ subjects }: { subjects: WaecPickerSubject[] }) {
   return (
     <div>
-      <p className="text-sm font-bold text-tg-blue-deep">1. Pick a subject</p>
-      <div className="mt-3 grid gap-3 sm:grid-cols-2">
+      <p className="text-base font-black tracking-tight text-tg-ink">1. Pick a subject</p>
+      <div className="mt-4 grid gap-3 sm:grid-cols-2 sm:gap-4">
         {subjects.map((subject) => (
           <Link
             key={subject.slug}
             href={`/waec/${subject.slug}`}
-            className="card text-left font-bold text-tg-blue-deep"
+            className="card flex min-h-16 items-center justify-between gap-3 text-left text-base font-black tracking-tight text-tg-ink transition hover:-translate-y-0.5 hover:border-sky-200 active:scale-[0.99]"
           >
-            {subject.name}
+            <span>{subject.name}</span>
+            <span aria-hidden="true" className="text-tg-blue">→</span>
           </Link>
         ))}
       </div>
