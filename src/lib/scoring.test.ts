@@ -207,6 +207,37 @@ describe("scoreSubmission", () => {
     expect(scored.exam.questions.every((q) => q.subject === "physics")).toBe(true);
   });
 
+  it("scores a multi-subject practice drill, section by section", async () => {
+    // The weak-topic daily drill spans the subjects its weakest
+    // topics live in. Each section is scored out of 100 and the
+    // questions must run subject by subject in declared order.
+    const submission: ScoreSubmission = {
+      mode: "practice",
+      title: "Today's weak-topic drill",
+      durationMin: null,
+      subjects: ["english", "physics", "chemistry"],
+      answers: [
+        ...mocks.banks.english.slice(0, 5).map((q) => ({ id: q.id, chosen: q.answer })),
+        ...mocks.banks.physics
+          .slice(0, 5)
+          .map((q, i) => ({ id: q.id, chosen: i < 2 ? q.answer : (q.answer + 1) % 4 })),
+        ...mocks.banks.chemistry.slice(0, 5).map((q) => ({ id: q.id, chosen: q.answer })),
+      ],
+    };
+    const scored = await scoreSubmission(submission, true);
+    expect(scored.result.subjects).toEqual([
+      { subject: "english", correct: 5, total: 5, score: 100 },
+      { subject: "physics", correct: 2, total: 5, score: 40 },
+      { subject: "chemistry", correct: 5, total: 5, score: 100 },
+    ]);
+    // Out-of-order sections are still refused.
+    const shuffled: ScoreSubmission = {
+      ...submission,
+      answers: [...submission.answers].reverse(),
+    };
+    await expect(scoreSubmission(shuffled, true)).rejects.toThrow(ScoringError);
+  });
+
   it("accepts a practice session spanning both sets, up to the whole bank", async () => {
     // Both sets together hold 160 unique Physics questions; a
     // session of all 160 is legitimate (the whole bank).
