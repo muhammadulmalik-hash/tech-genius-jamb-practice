@@ -48,22 +48,30 @@ export default function ProfilePictureManager({ initials, name, initialUpdatedAt
   }
   return (
     <div style={{display:"flex",flexDirection:"column",alignItems:"center",gap:".55rem"}}>
-      <div className={className} style={{overflow:"hidden",padding:0}} aria-label={updatedAt ? `${name} profile picture` : undefined}>
-        {updatedAt ? (
-          // eslint-disable-next-line @next/next/no-img-element -- private API image
-          <img src={`/api/profile/picture?v=${encodeURIComponent(updatedAt)}`} alt={`${name} profile picture`} style={{width:"100%",height:"100%",objectFit:"cover",display:"block"}} />
-        ) : initials}
+      <div style={{position:"relative",flex:"0 0 auto"}}>
+        <button type="button" disabled={busy} onClick={()=>inputRef.current?.click()}
+          className={className}
+          aria-label={busy ? "Working on profile picture" : updatedAt ? "Change profile photo" : "Add profile photo"}
+          title={updatedAt ? "Tap to change photo" : "Tap to add photo"}
+          style={{position:"relative",overflow:"hidden",padding:0,border:0,cursor:busy?"wait":"pointer",font:"inherit"}}>
+          {updatedAt ? (
+            // eslint-disable-next-line @next/next/no-img-element -- private API image
+            <img src={`/api/profile/picture?v=${encodeURIComponent(updatedAt)}`} alt={`${name} profile picture`} style={{width:"100%",height:"100%",objectFit:"cover",display:"block"}} />
+          ) : initials}
+          <span aria-hidden="true" style={{position:"absolute",right:".35rem",bottom:".35rem",display:"grid",placeItems:"center",width:"1.55rem",height:"1.55rem",borderRadius:999,background:"#da491f",color:"#fff",fontSize:"1rem",fontWeight:950,lineHeight:1,boxShadow:"0 6px 16px rgb(0 0 0/.28)",border:"2px solid #fff"}}>
+            {busy ? "…" : updatedAt ? "↻" : "+"}
+          </span>
+        </button>
+        {updatedAt && (
+          <button type="button" disabled={busy} onClick={()=>void remove()}
+            aria-label="Remove profile photo" title="Remove photo"
+            style={{position:"absolute",top:"-.45rem",right:"-.45rem",zIndex:2,display:"grid",placeItems:"center",width:"1.7rem",height:"1.7rem",padding:0,borderRadius:999,border:"2px solid #fff",background:"#0f2340",color:"#fff",fontSize:".95rem",fontWeight:950,lineHeight:1,cursor:busy?"wait":"pointer",boxShadow:"0 6px 16px rgb(0 0 0/.3)"}}>
+            ×
+          </button>
+        )}
       </div>
       <input ref={inputRef} type="file" accept="image/jpeg,image/png,image/webp" hidden
         onChange={(e)=>{ const f=e.target.files?.[0]; e.target.value=""; if(f) void onFile(f); }} />
-      <div style={{display:"flex",gap:".45rem",flexWrap:"wrap",justifyContent:"center"}}>
-        <button type="button" disabled={busy} onClick={()=>inputRef.current?.click()}
-          style={{minHeight:44,padding:".55rem .9rem",borderRadius:999,border:"1px solid rgb(255 255 255/.45)",background:"rgb(255 255 255/.16)",color:"#fff",fontWeight:850,backdropFilter:"blur(8px)"}}>
-          {busy ? "Working…" : updatedAt ? "Change photo" : "Add photo"}
-        </button>
-        {updatedAt && <button type="button" disabled={busy} onClick={()=>void remove()}
-          style={{minHeight:44,padding:".55rem .9rem",borderRadius:999,border:"1px solid rgb(255 255 255/.3)",background:"transparent",color:"#d8efff",fontWeight:800}}>Remove</button>}
-      </div>
       {notice && <p role="status" style={{fontSize:".8rem",color:"#d8efff",textAlign:"center",maxWidth:"11rem"}}>{notice}</p>}
     </div>
   );
