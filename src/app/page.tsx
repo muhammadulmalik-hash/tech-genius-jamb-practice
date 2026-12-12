@@ -5,11 +5,16 @@ import MockPicker from "@/components/MockPicker";
 import FaqAccordion from "@/components/FaqAccordion";
 import { HOME_SEO, faqJsonLd, pageMetadata, softwareApplicationJsonLd } from "@/lib/seo";
 import { getCurrentUser } from "@/lib/auth";
+import { hasActiveSubscription } from "@/lib/subscription";
+import LevelCheckCard from "@/components/LevelCheckCard";
 
 export const metadata: Metadata = pageMetadata(HOME_SEO);
 
 export default async function HomePage() {
   const user = await getCurrentUser();
+  // The level-check hook is for non-subscribers only: a
+  // subscriber never sees it.
+  const showLevelCheck = !user || !(await hasActiveSubscription(user.id));
 
   return (
     <div>
@@ -43,6 +48,8 @@ export default async function HomePage() {
           </Link>
         </div>
       </section>
+
+      {showLevelCheck && <LevelCheckCard signedIn={user !== null} />}
 
       {/* Mock exam setup */}
       <section id="mock-exam" className="card mt-8 scroll-mt-24">

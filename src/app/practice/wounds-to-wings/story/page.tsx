@@ -2,6 +2,9 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { requireUser } from "@/lib/gating";
 import { WOUNDS_STORY } from "@/lib/woundsStory";
+import { novelChapterInfos, questionsForChapter } from "@/lib/novelChapters";
+import { loadAllNovelQuestions } from "@/lib/novelChapters.server";
+import NovelChapterList from "@/components/NovelChapterList";
 
 /**
  * The full story of Wounds to Wings, the JAMB Use of English
@@ -32,6 +35,11 @@ export const metadata: Metadata = {
 
 export default async function WoundsToWingsStoryPage() {
   await requireUser("/practice/wounds-to-wings/story");
+  const novelQuestions = await loadAllNovelQuestions();
+  const chapterInfos = novelChapterInfos(novelQuestions);
+  const chapterQuestionIds = Object.fromEntries(
+    chapterInfos.map((c) => [c.number, questionsForChapter(novelQuestions, c.number).map((q) => q.id)]),
+  );
   return (
     <div>
       <div className="page-heading-panel">
@@ -63,17 +71,8 @@ export default async function WoundsToWingsStoryPage() {
 
       <div className="card mt-6">
         <h2 className="section-title">Chapters</h2>
+        <NovelChapterList chapters={chapterInfos} chapterQuestionIds={chapterQuestionIds} />
         <ol className="mt-3 space-y-1.5 text-sm">
-          {WOUNDS_STORY.chapters.map((chapter) => (
-            <li key={chapter.number}>
-              <a
-                href={`#chapter-${chapter.number}`}
-                className="font-semibold text-tg-blue underline"
-              >
-                Chapter {chapter.number}: {chapter.title}
-              </a>
-            </li>
-          ))}
           <li>
             <a href="#characters" className="font-semibold text-tg-blue underline">
               The people
@@ -96,6 +95,12 @@ export default async function WoundsToWingsStoryPage() {
           <h2 className="section-title">
             Chapter {chapter.number}: {chapter.title}
           </h2>
+          <Link
+            href={`/practice/wounds-to-wings/chapter/${chapter.number}`}
+            className="btn btn-primary btn-sm mt-2"
+          >
+            Practise Chapter {chapter.number} questions &rarr;
+          </Link>
           {chapter.paragraphs.map((paragraph, i) => (
             <p key={i} className="mt-2 text-sm leading-relaxed text-slate-700">
               {paragraph}
