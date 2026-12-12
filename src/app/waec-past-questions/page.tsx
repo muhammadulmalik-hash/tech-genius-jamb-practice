@@ -13,7 +13,8 @@ const SUBJECTS = [
   "Civic Education", "Agricultural Science", "Computer Studies",
   "Data Processing", "Commerce", "Principles of Accounts", "Geography",
   "Christian Religious Studies", "Islamic Religious Studies", "Marketing",
-  "Animal Husbandry", "Yoruba", "Visual Arts",
+  "Animal Husbandry", "Yoruba", "Visual Arts", "Physical Education",
+  "Catering Craft Practice",
 ];
 
 /**
@@ -31,7 +32,7 @@ export default function WaecPastQuestionsPage() {
           WAEC / GCE Past Questions, Practised Online
         </h1>
         <p className="mt-3 max-w-2xl text-base leading-relaxed text-sky-100">
-          Over 200 real WAEC / GCE past papers across 22 subjects, from 2016
+          Over 200 real WAEC / GCE past papers across 24 subjects, from 2016
           to 2025 — including English Language and Mathematics. Pick a
           subject and a year, take the paper as a practice test, timed or
           untimed, and review your answers and worked solutions after
@@ -48,7 +49,7 @@ export default function WaecPastQuestionsPage() {
       </section>
 
       <section className="mt-8">
-        <p className="eyebrow">All 22 subjects</p>
+        <p className="eyebrow">All 24 subjects</p>
         <h2 className="section-title mt-1">Subjects you can practise</h2>
         <div className="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
           {SUBJECTS.map((name) => (

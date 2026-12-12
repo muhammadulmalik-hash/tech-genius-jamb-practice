@@ -52,6 +52,9 @@ const SUBJECT_ORDER = [
   "marketing",
   "animal-husbandry",
   "yoruba",
+  "visual-arts",
+  "physical-education",
+  "catering-craft-practice",
 ];
 
 function subjectRank(slug: string): number {
