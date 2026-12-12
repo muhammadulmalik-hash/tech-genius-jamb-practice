@@ -5,7 +5,7 @@
  * NERDC syllabus topic, or a chapter title for the practice-only
  * novel — see PracticeQuestion in ./jamb), so topic practice is
  * the existing practice flow with the bank filtered to one
- * topic: subject → topic list with question counts → an untimed
+ * topic: subject → topic list → straight into an untimed
  * drill in the same exam room, pinned the same way, marked on
  * submit with the same explanations. There is no year tag in
  * the bank (no `year` field on any question), so there is no
@@ -73,15 +73,19 @@ export function questionsForTopic(
 }
 
 /**
- * The question counts offered for a topic drill: a short drill
- * (10), a medium one (20) and the whole topic, capped at what
- * the topic holds and de-duplicated — a 7-question topic offers
- * just 7. The whole topic is always offered, and always last.
+ * How many questions a topic drill holds. Clicking "Practise
+ * this topic" goes straight into the exam room with every
+ * question on the topic — there is no drill-size chooser. A
+ * valid count already in the address (an older link, or
+ * returning from the subscribe prompt) is honoured so that
+ * exact drill resumes; anything else defaults to the whole
+ * topic.
  */
-export function topicCountOptions(topicSize: number): number[] {
-  if (!Number.isInteger(topicSize) || topicSize < 1) return [];
-  const options = [10, 20, topicSize].filter((n) => n <= topicSize);
-  return [...new Set(options)].sort((a, b) => a - b);
+export function topicDrillCount(topicSize: number, rawCount?: string): number {
+  const requested = Number(rawCount);
+  return Number.isInteger(requested) && requested >= 1 && requested <= topicSize
+    ? requested
+    : topicSize;
 }
 
 /**
@@ -148,7 +152,7 @@ export function topicSessionKey(
   return `practice:${slug}:topic=${encodeURIComponent(topic)}:count=${count}:timed=0:shuffle=1:batch=${batch}`;
 }
 
-/** The address of a topic drill (or, without a count, of its count choice). */
+/** The address of a topic drill; without a count it holds the whole topic. */
 export function topicDrillPath(
   slug: SubjectSlug,
   topic: string,

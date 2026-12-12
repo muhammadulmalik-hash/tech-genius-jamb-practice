@@ -18,7 +18,7 @@ import { getMonthlyPriceNgn } from "@/lib/pricing";
 import {
   assembleTopicPractice,
   questionsForTopic,
-  topicCountOptions,
+  topicDrillCount,
   topicDrillPath,
   topicListPath,
   topicSessionKey,
@@ -31,8 +31,7 @@ export const metadata: Metadata = {
 };
 
 /**
- * Practice by topic: subject → the subject's topics with their
- * question counts → an untimed drill on one topic, in the same
+ * Practice by topic: subject → the subject's topics → straight into an untimed drill on one topic, in the same
  * exam room as practice by subject (see src/lib/topics). The
  * bank carries topic tags but no year tags, so this is by
  * topic only. A drill is a new test start and counts towards
@@ -145,46 +144,12 @@ export default async function TopicPracticePage({
     );
   }
 
-  // Topic picked, no count yet — offer the drill sizes. Nothing
-  // is started (and no free start is used) until the student
-  // picks a size, exactly like the subject count picker.
-  const rawCount = Number(params.count);
-  const chosenCount =
-    Number.isInteger(rawCount) && rawCount >= 1 && rawCount <= topicBank.length
-      ? rawCount
-      : null;
-  if (chosenCount === null) {
-    return (
-      <div>
-        <div className="page-heading-panel">
-          <h1 className="page-title">{topic}</h1>
-        </div>
-        <p className="mt-4 max-w-2xl text-sm leading-relaxed text-slate-600">
-          {subject.name} — {topicBank.length} question{topicBank.length === 1 ? "" : "s"} on
-          this topic. Pick how many to attempt; the drill is untimed, and your answers are
-          marked when you submit, with an explanation for each question.
-        </p>
-        <div className="card mt-6">
-          <div className="flex flex-wrap gap-2">
-            {topicCountOptions(topicBank.length).map((n) => (
-              <Link
-                key={n}
-                href={topicDrillPath(slug, topic, n)}
-                className="btn btn-primary btn-sm"
-              >
-                {n === topicBank.length ? `All ${n} questions` : `${n} questions`}
-              </Link>
-            ))}
-          </div>
-        </div>
-        <p className="mt-4 text-center text-xs text-slate-500">
-          <Link href={topicListPath(slug)} className="font-bold text-tg-blue underline">
-            Choose another topic
-          </Link>
-        </p>
-      </div>
-    );
-  }
+  // Topic picked — straight into the exam room. There is no
+  // drill-size chooser: the drill defaults to every question
+  // on the topic. A count in the address (an older link, or
+  // returning from the subscribe prompt) still resumes that
+  // exact drill size.
+  const chosenCount = topicDrillCount(topicBank.length, params.count);
 
   // The drill itself: the existing practice flow filtered to
   // this topic — always shuffled, always untimed, never
