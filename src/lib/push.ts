@@ -22,13 +22,13 @@ export function isDue(lastSentAt: Date | null, now: Date): boolean {
 }
 
 const MESSAGES = [
-  { title: "Time to practise 📚", body: "A short practice now keeps your JAMB score climbing." },
-  { title: "Your streak is waiting 🔥", body: "Answer a few questions and keep today counted." },
-  { title: "Weak topic check 🎯", body: "Practise the topic costing you marks — it takes minutes." },
-  { title: "Mock mindset ⏱️", body: "Train under real JAMB timing: 180 questions, 2 hours." },
-  { title: "Flashcard flip 🃏", body: "Flip a few cards for your subjects and lock in answers." },
-  { title: "WAEC/GCE papers 📝", body: "A past paper by subject and year is ready when you are." },
-  { title: "Offline pack ready 📥", body: "Download a pack and practise even without data." },
+  { title: "JAMB practice time 📚", body: "A short JAMB practice now keeps your score climbing." },
+  { title: "Your JAMB streak is waiting 🔥", body: "Answer a few JAMB questions and keep today counted." },
+  { title: "JAMB weak topic check 🎯", body: "Practise the JAMB topic costing you marks — it takes minutes." },
+  { title: "JAMB mock mindset ⏱️", body: "Train under real JAMB timing: 180 questions, 2 hours." },
+  { title: "JAMB flashcard flip 🃏", body: "Flip a few JAMB cards for your subjects and lock in answers." },
+  { title: "JAMB + WAEC/GCE papers 📝", body: "Practise JAMB questions or a WAEC/GCE past paper by subject and year." },
+  { title: "JAMB offline pack ready 📥", body: "Download a JAMB pack and practise even without data." },
 ];
 
 export function reminderMessage(now: Date) {

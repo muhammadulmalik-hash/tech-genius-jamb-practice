@@ -18,6 +18,11 @@ describe("push reminders", () => {
   });
   it("rotates messages and validates subscriptions", () => {
     expect(reminderMessage(new Date()).url).toBe("/practice");
+    for (let slot = 0; slot < 14; slot++) {
+      const message = reminderMessage(new Date(slot * 2 * 60 * 60 * 1000));
+      expect(message.title).toContain("JAMB");
+      expect(message.body).toContain("JAMB");
+    }
     expect(parseSubscription({ endpoint: "https://x", keys: { p256dh: "a", auth: "b" } })).not.toBeNull();
     expect(parseSubscription({ endpoint: "http://x", keys: { p256dh: "a", auth: "b" } })).toBeNull();
     expect(parseSubscription(null)).toBeNull();
