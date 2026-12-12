@@ -32,6 +32,8 @@ export interface ScoreCardData {
   subjects: ScoreCardSubject[];
   /** When the attempt finished. */
   date: Date;
+  username?: string;
+  photoDataUrl?: string;
 }
 
 export const SCORE_CARD_SITE_URL = "https://techgeniusjambpractice.com";
@@ -83,7 +85,7 @@ export function formatCardDate(date: Date): string {
  */
 export function buildShareText(data: ScoreCardData, url: string = buildScoreCardUrl()): string {
   const lines = [
-    `I scored ${formatScore(data.totalScore, data.totalPossible)} in my ${data.title} on Tech Genius JAMB Practice!`,
+    data.username ? `${data.username} scored ${formatScore(data.totalScore, data.totalPossible)} in ${data.title} on Tech Genius JAMB Practice!` : `I scored ${formatScore(data.totalScore, data.totalPossible)} in my ${data.title} on Tech Genius JAMB Practice!`,
     ...data.subjects.map((s) => `${s.name}: ${Math.round(s.score)}/100`),
     "Real JAMB past questions, full timed mocks and WAEC/GCE papers — practise the real way:",
     url,
@@ -146,7 +148,9 @@ export function buildScoreCardSvg(data: ScoreCardData, url: string = buildScoreC
     `<circle cx="40" cy="${H - 120}" r="220" fill="#ffffff" opacity="0.06"/>`,
     `<text x="120" y="150" font-family="Arial, Helvetica, sans-serif" font-size="44" font-weight="800" fill="#ffd166" letter-spacing="2">TECH GENIUS</text>`,
     `<text x="120" y="205" font-family="Arial, Helvetica, sans-serif" font-size="34" fill="#ffffff" opacity="0.9">JAMB Practice</text>`,
-    `<text x="120" y="320" font-family="Arial, Helvetica, sans-serif" font-size="42" fill="#ffffff" opacity="0.9">${escapeXml(data.title)}</text>`,
+    ...(data.photoDataUrl ? [`<defs><clipPath id="avatarClip"><circle cx="180" cy="300" r="60"/></clipPath></defs><image href="${data.photoDataUrl}" x="120" y="240" width="120" height="120" preserveAspectRatio="xMidYMid slice" clip-path="url(#avatarClip)"/><circle cx="180" cy="300" r="60" fill="none" stroke="#ffd166" stroke-width="6"/>`] : []),
+    ...(data.username ? [`<text x="${data.photoDataUrl ? 270 : 120}" y="292" font-family="Arial, Helvetica, sans-serif" font-size="46" font-weight="800" fill="#ffffff">${escapeXml(data.username)}</text>`] : []),
+    `<text x="${data.photoDataUrl ? 270 : 120}" y="${data.username ? 345 : 320}" font-family="Arial, Helvetica, sans-serif" font-size="42" fill="#ffffff" opacity="0.9">${escapeXml(data.title)}</text>`,
     `<text x="120" y="560" font-family="Arial, Helvetica, sans-serif" font-size="230" font-weight="800" fill="#ffffff">${Math.min(data.totalPossible, Math.max(0, Math.round(data.totalScore)))}<tspan font-size="90" fill="#ffffff" opacity="0.7"> / ${Math.round(data.totalPossible)}</tspan></text>`,
     `<text x="120" y="645" font-family="Arial, Helvetica, sans-serif" font-size="42" font-weight="700" fill="#ffd166">${escapeXml(scoreBandLine(data.totalScore, data.totalPossible))}</text>`,
     `<g font-family="Arial, Helvetica, sans-serif">${rows}</g>`,

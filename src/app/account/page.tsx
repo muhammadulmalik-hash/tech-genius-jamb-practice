@@ -8,6 +8,7 @@ import RetryMistakesButton from "@/components/RetryMistakesButton";
 import UtmeCountdown from "@/components/UtmeCountdown";
 import StreakCard from "@/components/StreakCard";
 import ParentLinkManager from "@/components/ParentLinkManager";
+import ProfilePictureManager from "@/components/ProfilePictureManager";
 import { computeStreak } from "@/lib/streak";
 import { sessionsFromAttempts } from "@/lib/progressSummary";
 import { loadProgressInputs } from "@/lib/progressData";
@@ -69,13 +70,14 @@ export default async function AccountPage() {
     }
   }
 
+  const pictureRow = prisma ? await prisma.user.findUnique({ where:{id:user.id}, select:{profilePictureUpdatedAt:true} }) : null;
   const initials = user.name.split(/\s+/).filter(Boolean).slice(0,2).map((part)=>part[0]?.toUpperCase()).join("") || "TG";
   return (
     <div className={styles.account}>
       <section className={styles.hero}>
         <p className={styles.eyebrow}>My account · Student dashboard</p>
         <div className={styles.profile}>
-          <div className={styles.avatar} aria-hidden="true">{initials}</div>
+          <ProfilePictureManager initials={initials} name={user.name} initialUpdatedAt={pictureRow?.profilePictureUpdatedAt?.toISOString() ?? null} className={styles.avatar} />
           <div>
             <h1 className={styles.name}>{user.name}</h1>
             <p className={styles.email}>{user.email}</p>

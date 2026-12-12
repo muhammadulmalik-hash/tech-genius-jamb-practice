@@ -79,14 +79,16 @@ describe("Results page sitting identity", () => {
     root = createRoot(container);
     sessionStorage.clear();
     recoveredScore = 231;
-    fetchMock = vi.fn(async () => ({
-      ok: true,
-      json: async () => ({
-        result: makeResult(recoveredScore),
-        review: [],
-        savedToAccount: true,
-      }),
-    }));
+    fetchMock = vi.fn(async (url: string) => url === "/api/profile"
+      ? { ok: true, json: async () => ({ name: "Test Student", hasPicture: false }) }
+      : {
+          ok: true,
+          json: async () => ({
+            result: makeResult(recoveredScore),
+            review: [],
+            savedToAccount: true,
+          }),
+        });
     vi.stubGlobal("fetch", fetchMock);
   });
 
@@ -122,7 +124,7 @@ describe("Results page sitting identity", () => {
       JSON.stringify(pendingSubmission("mock:group=2", 2_000)),
     );
     await renderResults();
-    expect(fetchMock).toHaveBeenCalledTimes(1);
+    expect(fetchMock.mock.calls.filter(([u]) => u !== "/api/profile")).toHaveLength(1);
     expect(container.textContent).toContain("231");
     expect(container.textContent).not.toContain("28 / 400");
     expect(sessionStorage.getItem(PENDING_STORAGE_KEY)).toBeNull();
@@ -158,7 +160,7 @@ describe("Results page sitting identity", () => {
       JSON.stringify(pendingSubmission("mock:group=1", 1_000)),
     );
     await renderResults();
-    expect(fetchMock).not.toHaveBeenCalled();
+    expect(fetchMock.mock.calls.filter(([u]) => u !== "/api/profile")).toHaveLength(0);
     expect(container.textContent).toContain("231");
     // The stale pending is dropped so it cannot surface later.
     expect(sessionStorage.getItem(PENDING_STORAGE_KEY)).toBeNull();
@@ -170,7 +172,7 @@ describe("Results page sitting identity", () => {
       JSON.stringify(storedResult("mock:group=1", 1_000, 264, false)),
     );
     await renderResults();
-    expect(fetchMock).not.toHaveBeenCalled();
+    expect(fetchMock.mock.calls.filter(([u]) => u !== "/api/profile")).toHaveLength(0);
     expect(container.textContent).toContain("264");
     expect(container.textContent).not.toContain("submitted automatically");
   });
@@ -181,7 +183,7 @@ describe("Results page sitting identity", () => {
       JSON.stringify(pendingSubmission("mock:group=1", 1_000)),
     );
     await renderResults();
-    expect(fetchMock).toHaveBeenCalledTimes(1);
+    expect(fetchMock.mock.calls.filter(([u]) => u !== "/api/profile")).toHaveLength(1);
     expect(container.textContent).toContain("231");
     expect(container.textContent).toContain("submitted automatically");
   });
