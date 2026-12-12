@@ -5,7 +5,8 @@ import { useRouter } from "next/navigation";
 
 /**
  * "Clear history" on the account page. Deletes every saved session
- * in the student's history (DELETE /api/attempts) — free and paid
+ * in the student's history (DELETE /api/attempts), including
+ * synced offline-pack tests — free and paid
  * alike, only ever their own. Two taps on purpose: the first opens
  * the confirmation, the second does the deleting, so a stray tap
  * cannot wipe the history. The account page refreshes afterwards,

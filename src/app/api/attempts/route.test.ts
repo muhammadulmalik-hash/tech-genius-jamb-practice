@@ -8,6 +8,8 @@ const mocks = vi.hoisted(() => ({
   findUnique: vi.fn(),
   upsert: vi.fn(),
   deleteMany: vi.fn().mockResolvedValue({ count: 3 }),
+  offlineDeleteMany: vi.fn().mockResolvedValue({ count: 2 }),
+  transaction: vi.fn(async (ops: Promise<unknown>[]) => Promise.all(ops)),
   getCurrentUser: vi.fn(),
   hasActiveSubscription: vi.fn(),
   captureException: vi.fn(),
@@ -25,6 +27,8 @@ const rateLimitMocks = vi.hoisted(() => ({
 
 vi.mock("@/lib/prisma", () => ({
   prisma: {
+    $transaction: mocks.transaction,
+    offlinePackAttempt: { deleteMany: mocks.offlineDeleteMany },
     attempt: {
       create: mocks.create,
       findUnique: mocks.findUnique,
@@ -101,19 +105,29 @@ async function physicsSubmission(
 }
 
 describe("DELETE /api/attempts", () => {
-  it("deletes only the signed-in student's own sessions", async () => {
+  it("deletes only the signed-in student's own sessions, offline synced included", async () => {
+    mocks.deleteMany.mockClear();
+    mocks.offlineDeleteMany.mockClear();
     mocks.getCurrentUser.mockResolvedValue({ id: "user-1" });
     const res = await DELETE();
     expect(res.status).toBe(200);
     expect(mocks.deleteMany).toHaveBeenCalledWith({ where: { userId: "user-1" } });
-    expect(await res.json()).toEqual({ ok: true, deleted: 3 });
+    // Synced offline-pack tests sit in Recent sessions too, so
+    // Clear history must remove them with the online sessions.
+    expect(mocks.offlineDeleteMany).toHaveBeenCalledWith({
+      where: { userId: "user-1" },
+    });
+    expect(await res.json()).toEqual({ ok: true, deleted: 5 });
   });
 
   it("refuses without sign-in", async () => {
+    mocks.deleteMany.mockClear();
+    mocks.offlineDeleteMany.mockClear();
     mocks.getCurrentUser.mockResolvedValue(null);
     const res = await DELETE();
     expect(res.status).toBe(401);
     expect(mocks.deleteMany).not.toHaveBeenCalled();
+    expect(mocks.offlineDeleteMany).not.toHaveBeenCalled();
   });
 });
 

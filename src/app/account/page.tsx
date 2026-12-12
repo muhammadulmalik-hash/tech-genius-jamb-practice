@@ -197,7 +197,7 @@ export default async function AccountPage() {
 
       <div className={styles.sectionHead}><div><p>History</p><h2>Recent sessions</h2></div></div>
       <div className="card">
-        <div className="flex flex-wrap items-baseline justify-between gap-2"><h2 className="section-title">Recent sessions</h2>{attempts.length > 0 && <ClearSessionsButton />}</div>
+        <div className="flex flex-wrap items-baseline justify-between gap-2"><h2 className="section-title">Recent sessions</h2>{recentSessions.length > 0 && <ClearSessionsButton />}</div>
         {recentSessions.length === 0 ? <p className="mt-3 text-sm text-slate-600">No sessions yet. Take a mock exam or practise a subject and your scores will show up here.</p> : (
           <ul className="mt-4 space-y-3">{recentSessions.map((a) => (
               <li key={a.id} className={`flex flex-wrap items-baseline justify-between gap-2 border text-sm ${styles.session}`}>
