@@ -97,6 +97,7 @@ export default async function AccountPage() {
         <Link href="/forecast" className={styles.tile}><i className={styles.tileMark}>↗</i><strong>Score forecaster</strong><span>Your projected score range</span></Link>
         <Link href="/cards" className={styles.tile}><i className={styles.tileMark}>▦</i><strong>Mistake cards</strong><span>Review questions you missed</span></Link>
         <Link href="/flashcards" className={styles.tile}><i className={styles.tileMark}>◇</i><strong>Flashcards</strong><span>Revise by subject and topic</span></Link>
+        <Link href="/offline-packs" className={styles.tile}><i className={styles.tileMark}>↓</i><strong>Offline packs</strong><span>Download now, practise with no data</span></Link>
       </nav>
 
       <div className={styles.sectionHead}><div><p>Your momentum</p><h2>Countdown &amp; consistency</h2></div></div>
