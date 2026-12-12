@@ -22,7 +22,7 @@ export default async function OfflinePacksPage() {
       <p className="mt-4 max-w-2xl text-sm leading-relaxed text-slate-600">
         Download a small pack while you have data, practise with none, and your answers sync
         when data returns. Packs are tied to your account and expire on their own — a free
-        rotating pack every week, topic and mock-section packs for subscribers.
+        rotating pack every week, topic packs and a full mock session for subscribers.
       </p>
       <OfflinePacks userId={user.id} />
     </div>

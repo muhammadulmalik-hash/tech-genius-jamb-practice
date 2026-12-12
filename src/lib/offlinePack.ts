@@ -4,9 +4,8 @@
  * A pack is a SMALL, account-bound, expiring slice of the bank
  * downloaded to the student's device — never the warehouse:
  *
- * - Subscriber: a topic pack (≤20 questions) or one mock
- *   subject-section pack (≤40 questions, one group of one
- *   subject). At most MAX_LIVE_PACKS unexpired packs at once,
+ * - Subscriber: a topic pack (≤20 questions) or a full mock
+ *   session (180 questions). At most MAX_LIVE_PACKS unexpired packs at once,
  *   so packs cannot be walked topic-by-topic into a bank copy
  *   faster than they expire.
  * - Free user: ONE rotating pack, ≤10 questions (the same 10
@@ -224,27 +223,20 @@ export function parsePackRequest(body: unknown, validSubjects: Set<string>): Pac
     return { ok: true, kind, subject: null, topic: null, group: null };
   }
   if (kind === "full-mock") {
-    if (!Number.isInteger(b.group) || (b.group as number) < 1 || (b.group as number) > 7) {
-      return { ok: false, error: "Choose a mock group from 1 to 7." };
-    }
-    return { ok: true, kind, subject: "english", topic: null, group: b.group as number };
+    // The server picks the student's current mock sitting —
+    // no group is chosen (or shown) by the student.
+    return { ok: true, kind, subject: "english", topic: null, group: null };
   }
-  if (kind !== "topic" && kind !== "mock-section") {
-    return { ok: false, error: "Choose a topic pack or a mock-section pack." };
+  if (kind !== "topic") {
+    return { ok: false, error: "Choose a topic pack or a full mock." };
   }
   if (typeof b.subject !== "string" || !validSubjects.has(b.subject)) {
     return { ok: false, error: "Choose a subject." };
   }
-  if (kind === "topic") {
-    if (typeof b.topic !== "string" || !b.topic.trim() || b.topic.length > 120) {
-      return { ok: false, error: "Choose a topic." };
-    }
-    return { ok: true, kind, subject: b.subject as SubjectSlug, topic: b.topic.trim(), group: null };
+  if (typeof b.topic !== "string" || !b.topic.trim() || b.topic.length > 120) {
+    return { ok: false, error: "Choose a topic." };
   }
-  if (!Number.isInteger(b.group) || (b.group as number) < 1 || (b.group as number) > 7) {
-    return { ok: false, error: "Choose a mock group from 1 to 7." };
-  }
-  return { ok: true, kind, subject: b.subject as SubjectSlug, topic: null, group: b.group as number };
+  return { ok: true, kind, subject: b.subject as SubjectSlug, topic: b.topic.trim(), group: null };
 }
 
 /**

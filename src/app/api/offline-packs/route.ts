@@ -2,7 +2,7 @@ import { randomUUID } from "node:crypto";
 import { NextResponse } from "next/server";
 import { prisma } from "@/lib/prisma";
 import { getCurrentUser } from "@/lib/auth";
-import { getActiveSubscription, getQuestionBatch } from "@/lib/subscription";
+import { getActiveSubscription, getMockGroup, getQuestionBatch } from "@/lib/subscription";
 import { PRACTICE_SUBJECTS, practiceSubjectBySlug, type SubjectSlug } from "@/lib/jamb";
 import { loadQuestionBank } from "@/lib/questions";
 import { loadSubjectTopics } from "@/lib/questionLookup.server";
@@ -34,7 +34,7 @@ import { manifestHash, offlinePacksConfigured, signManifest } from "@/lib/offlin
  *        Sizes are shown before download: the POST response
  *        carries sizeBytes and the page shows it on the pack.
  * POST — issue one pack: small scope only (topic ≤20,
- *        mock-section ≤40, free rotating ≤10), current set
+ *        full mock 180, free rotating ≤10), current set
  *        only, signed manifest, expiry = subscription end
  *        + 7 days (free: end of rotation week). No bulk
  *        export exists anywhere in this surface.
@@ -44,6 +44,10 @@ const VALID_SUBJECTS = new Set(PRACTICE_SUBJECTS.map((s) => s.slug));
 
 async function livePackCount(userId: string): Promise<number> {
   if (!prisma) return 0;
+  // Expired packs free their slot: prune, then recount.
+  await prisma.offlinePackDownload.deleteMany({
+    where: { userId, expiresAt: { lte: new Date() } },
+  });
   return prisma.offlinePackDownload.count({
     where: { userId, expiresAt: { gt: new Date() } },
   });
@@ -113,6 +117,15 @@ export async function POST(request: Request) {
     );
   }
 
+  // Recount against the device: packs deleted on the device
+  // free their slot, even if the delete happened offline.
+  const devicePackIds = (body as { devicePackIds?: unknown })?.devicePackIds;
+  if (Array.isArray(devicePackIds) && devicePackIds.every((x) => typeof x === "string")) {
+    await prisma.offlinePackDownload.deleteMany({
+      where: { userId: user.id, id: { notIn: devicePackIds.slice(0, 50) as string[] } },
+    });
+  }
+
   const cap = sub ? MAX_LIVE_PACKS_SUBSCRIBER : MAX_LIVE_PACKS_FREE;
   if ((await livePackCount(user.id)) >= cap) {
     return NextResponse.json(
@@ -142,6 +155,7 @@ export async function POST(request: Request) {
 
   let questions;
   let mockSubjects: SubjectSlug[] | undefined;
+  let packGroup: number | null = null;
   if (parsed.kind === "full-mock") {
     const chosen = [...new Set(user.jambSubjects.filter(
       (x) => x !== "english" && VALID_SUBJECTS.has(x as SubjectSlug)))].slice(0, 3) as SubjectSlug[];
@@ -156,13 +170,14 @@ export async function POST(request: Request) {
       subjectName: practiceSubjectBySlug(slug)?.name ?? slug,
       bank: await loadQuestionBank(slug, batch),
     })));
-    questions = selectFullMockQuestions(banks, parsed.group as number, user.id);
+    packGroup = await getMockGroup(user.id);
+    questions = selectFullMockQuestions(banks, packGroup, user.id);
     if (questions.length !== 180) {
-      return NextResponse.json({ error: "That mock group is not complete yet. Try another group." }, { status: 422 });
+      return NextResponse.json({ error: "The full mock is not ready yet. Please try again later." }, { status: 422 });
     }
   } else {
     const bank = await loadQuestionBank(subject, batch);
-    questions = selectPackQuestions(bank, parsed.kind, { topic, group: parsed.group }, user.id);
+    questions = selectPackQuestions(bank, parsed.kind, { topic }, user.id);
   }
   if (questions.length === 0) {
     return NextResponse.json(
@@ -180,7 +195,7 @@ export async function POST(request: Request) {
     ...(mockSubjects ? { subjects: mockSubjects } : {}),
     batch,
     topic,
-    group: parsed.group,
+    group: packGroup,
     questionIds: questions.map((q) => q.id),
     issuedAt: new Date().toISOString(),
     expiresAt: expiresAt.toISOString(),
@@ -193,9 +208,7 @@ export async function POST(request: Request) {
     ? `Free pack: ${subjectName} — ${topic}`
     : parsed.kind === "topic"
       ? `${subjectName} — ${topic}`
-      : parsed.kind === "full-mock"
-        ? `Full mock — English + ${(mockSubjects ?? []).slice(1).map((x) => practiceSubjectBySlug(x)?.name ?? x).join(", ")} (group ${parsed.group})`
-        : `${subjectName} mock section (group ${parsed.group})`;
+      : `Full mock — English + ${(mockSubjects ?? []).slice(1).map((x) => practiceSubjectBySlug(x)?.name ?? x).join(", ")}`;
 
   const unsigned = { manifest, signature, title, questions };
   const sizeBytes = estimatePackBytes(unsigned);
@@ -212,7 +225,7 @@ export async function POST(request: Request) {
       subject,
       batch,
       topic,
-      group: parsed.group,
+      group: packGroup,
       questionIds: manifest.questionIds,
       questionCount: questions.length,
       sizeBytes,
@@ -222,4 +235,18 @@ export async function POST(request: Request) {
   });
 
   return NextResponse.json({ pack, sizeLabel: formatPackSize(sizeBytes) });
+}
+
+/** DELETE — a pack deleted on the device frees its slot. */
+export async function DELETE(request: Request) {
+  if (!prisma) return NextResponse.json({ error: "Account storage is not set up yet." }, { status: 503 });
+  const user = await getCurrentUser();
+  if (!user) return NextResponse.json({ error: "Sign in first." }, { status: 401 });
+  const body: unknown = await request.json().catch(() => null);
+  const packId = (body as { packId?: unknown })?.packId;
+  if (typeof packId !== "string" || !packId) {
+    return NextResponse.json({ error: "Missing pack id." }, { status: 400 });
+  }
+  await prisma.offlinePackDownload.deleteMany({ where: { id: packId, userId: user.id } });
+  return NextResponse.json({ livePacks: await livePackCount(user.id) });
 }
