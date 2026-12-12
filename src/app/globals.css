@@ -11,7 +11,7 @@
   --tg-orange-deep: #b93a16;
   --tg-ink: #0f2340;
   --tg-page: #f6f9fc;
-  --shadow-card: 0 1px 2px rgb(15 35 64 / 0.05), 0 1px 3px rgb(15 35 64 / 0.04);
+  --shadow-card: 0 14px 35px rgb(15 35 64 / 0.07);
   --shadow-lift: 0 8px 24px rgb(15 35 64 / 0.08);
   --shadow-hero: 0 24px 60px rgb(8 78 126 / 0.28);
 }
@@ -45,24 +45,24 @@ body {
 @layer components {
   /* Cards — the single card style used across every page. */
   .card {
-    @apply rounded-2xl border border-slate-200/90 bg-white p-5 shadow-[var(--shadow-card)] sm:p-6;
+    @apply rounded-[1.6rem] border border-blue-100 bg-gradient-to-b from-white to-[#fbfdff] p-5 shadow-[var(--shadow-card)] sm:p-7;
   }
   /* Card without padding — for tables and accordions, where the
      rows carry their own spacing. */
   .card-flush {
-    @apply overflow-hidden rounded-2xl border border-slate-200/90 bg-white shadow-[var(--shadow-card)];
+    @apply overflow-hidden rounded-[1.6rem] border border-blue-100 bg-white shadow-[var(--shadow-card)];
   }
 
   /* Buttons — one style per intent, used everywhere. All are at
      least 44px tall for comfortable touch use. */
   .btn {
-    @apply inline-flex min-h-11 cursor-pointer items-center justify-center gap-2 rounded-xl px-5 py-3 text-sm font-bold transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-tg-blue disabled:cursor-not-allowed disabled:opacity-50;
+    @apply inline-flex min-h-12 cursor-pointer items-center justify-center gap-2 rounded-[0.95rem] px-5 py-3 text-[0.95rem] font-extrabold transition active:scale-[0.98] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-tg-blue disabled:cursor-not-allowed disabled:opacity-50;
   }
   .btn-primary {
-    @apply bg-tg-blue text-white shadow-sm hover:bg-[#0f7ccb];
+    @apply bg-gradient-to-br from-tg-blue to-tg-blue-deep text-white shadow-[0_12px_25px_rgb(18_135_228/0.24)] hover:brightness-105;
   }
   .btn-secondary {
-    @apply bg-white text-tg-blue-deep shadow-[inset_0_0_0_1px_var(--tg-blue)] hover:bg-tg-mist;
+    @apply bg-[#f7fbff] text-tg-blue-deep shadow-[inset_0_0_0_1px_#b9dcf8] hover:bg-tg-mist;
   }
   .btn-accent {
     @apply bg-tg-orange text-white shadow-sm hover:bg-tg-orange-deep;
@@ -71,7 +71,7 @@ body {
     @apply text-tg-blue-deep hover:bg-tg-mist;
   }
   .btn-sm {
-    @apply min-h-9 rounded-lg px-3 py-1.5 text-xs;
+    @apply min-h-11 rounded-xl px-4 py-2 text-sm;
   }
   .btn-block {
     @apply w-full;
@@ -104,15 +104,15 @@ body {
 
   /* Small uppercase eyebrow label used above headings. */
   .eyebrow {
-    @apply text-xs font-bold uppercase tracking-[0.14em] text-tg-blue;
+    @apply text-[0.7rem] font-black uppercase tracking-[0.17em] text-tg-blue;
   }
 
   /* Page and section headings. */
   .page-title {
-    @apply text-2xl font-extrabold tracking-tight text-tg-blue-deep sm:text-[1.75rem];
+    @apply text-[1.7rem] font-black leading-tight tracking-[-0.035em] text-tg-ink sm:text-4xl;
   }
   .section-title {
-    @apply text-lg font-bold tracking-tight text-tg-blue-deep;
+    @apply text-xl font-black tracking-[-0.03em] text-tg-ink sm:text-2xl;
   }
 
   /* Status pill with a dot — Active / Off on the manage page. */
@@ -217,17 +217,18 @@ body {
 .page-heading-panel {
   width: fit-content;
   max-width: 100%;
-  background-color: var(--tg-cream);
-  border: 1px solid rgb(0 0 0 / 0.06);
-  border-radius: 1rem;
-  padding: 1rem 1.25rem;
-  box-shadow: var(--shadow-lift);
+  background: linear-gradient(160deg, #ffffff, #f4faff);
+  border: 1px solid #dbeafe;
+  border-radius: 1.6rem;
+  padding: 1.35rem 1.25rem;
+  box-shadow: 0 18px 45px rgb(15 35 64 / 0.09);
 }
 
 /* Premium hero gradient — deep blue to brand blue, with a soft
    radial highlight at the top. */
 .hero-gradient {
   background:
-    radial-gradient(60% 90% at 50% 0%, rgb(255 255 255 / 0.16), rgb(255 255 255 / 0) 60%),
-    linear-gradient(135deg, #084e7e 0%, #0b5ea8 48%, #1287e4 100%);
+    radial-gradient(55rem 28rem at 110% -20%, rgb(255 255 255 / 0.22), transparent 55%),
+    radial-gradient(28rem 18rem at -10% 115%, rgb(218 73 31 / 0.35), transparent 60%),
+    linear-gradient(135deg, #063d63 0%, #0b5ea8 52%, #1287e4 100%);
 }

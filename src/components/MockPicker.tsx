@@ -34,7 +34,7 @@ export default function MockPicker() {
         <strong className="text-tg-blue-deep">Use of English is compulsory.</strong> Pick any 3 other
         subjects for your mock exam.
       </p>
-      <div className="mt-4 grid gap-2 sm:grid-cols-2">
+      <div className="mt-5 grid gap-2.5 sm:grid-cols-2 sm:gap-3">
         {choices.map((subject) => {
           const on = picked.includes(subject.slug);
           return (
@@ -43,19 +43,20 @@ export default function MockPicker() {
               type="button"
               onClick={() => toggle(subject.slug)}
               aria-pressed={on}
-              className={`flex items-center justify-between gap-3 rounded-xl border px-4 py-3 text-left text-sm font-bold transition-colors ${
+              className={`flex items-center justify-between gap-3 min-h-[3.25rem] rounded-2xl border px-4 py-3 text-left text-[0.95rem] font-extrabold transition active:scale-[0.99] ${
                 on
                   ? "border-tg-blue bg-tg-mist text-tg-blue-deep shadow-[inset_0_0_0_1px_var(--tg-blue)]"
                   : "border-slate-300 bg-white text-slate-700 hover:border-tg-blue"
               }`}
             >
               <span>{subject.name}</span>
+              {on && <span aria-hidden="true" className="grid h-6 w-6 shrink-0 place-items-center rounded-full bg-tg-blue text-xs text-white">✓</span>}
             </button>
           );
         })}
       </div>
       {ready ? (
-        <Link href={href} className="btn btn-primary mt-4">
+        <Link href={href} className="btn btn-primary btn-block mt-5 sm:w-auto">
           Start mock exam — 2 hours
         </Link>
       ) : (
