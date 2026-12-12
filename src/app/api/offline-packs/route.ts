@@ -44,6 +44,10 @@ const VALID_SUBJECTS = new Set(PRACTICE_SUBJECTS.map((s) => s.slug));
 
 async function livePackCount(userId: string): Promise<number> {
   if (!prisma) return 0;
+  // Expired packs free their slot: prune, then recount.
+  await prisma.offlinePackDownload.deleteMany({
+    where: { userId, expiresAt: { lte: new Date() } },
+  });
   return prisma.offlinePackDownload.count({
     where: { userId, expiresAt: { gt: new Date() } },
   });
@@ -111,6 +115,15 @@ export async function POST(request: Request) {
       { error: "Topic and mock packs are for subscribers. The free rotating pack is open to you." },
       { status: 403 },
     );
+  }
+
+  // Recount against the device: packs deleted on the device
+  // free their slot, even if the delete happened offline.
+  const devicePackIds = (body as { devicePackIds?: unknown })?.devicePackIds;
+  if (Array.isArray(devicePackIds) && devicePackIds.every((x) => typeof x === "string")) {
+    await prisma.offlinePackDownload.deleteMany({
+      where: { userId: user.id, id: { notIn: devicePackIds.slice(0, 50) as string[] } },
+    });
   }
 
   const cap = sub ? MAX_LIVE_PACKS_SUBSCRIBER : MAX_LIVE_PACKS_FREE;
@@ -222,4 +235,18 @@ export async function POST(request: Request) {
   });
 
   return NextResponse.json({ pack, sizeLabel: formatPackSize(sizeBytes) });
+}
+
+/** DELETE — a pack deleted on the device frees its slot. */
+export async function DELETE(request: Request) {
+  if (!prisma) return NextResponse.json({ error: "Account storage is not set up yet." }, { status: 503 });
+  const user = await getCurrentUser();
+  if (!user) return NextResponse.json({ error: "Sign in first." }, { status: 401 });
+  const body: unknown = await request.json().catch(() => null);
+  const packId = (body as { packId?: unknown })?.packId;
+  if (typeof packId !== "string" || !packId) {
+    return NextResponse.json({ error: "Missing pack id." }, { status: 400 });
+  }
+  await prisma.offlinePackDownload.deleteMany({ where: { id: packId, userId: user.id } });
+  return NextResponse.json({ livePacks: await livePackCount(user.id) });
 }

@@ -68,7 +68,7 @@ export default function OfflinePacks({ userId }: { userId: string }) {
       const res = await fetch("/api/offline-packs", {
         method: "POST",
         headers: { "content-type": "application/json" },
-        body: JSON.stringify(body),
+        body: JSON.stringify({ ...body, devicePackIds: listPacks(userId).map((p) => p.manifest.packId) }),
       });
       const data = await res.json().catch(() => ({}));
       if (!res.ok) {
@@ -95,6 +95,19 @@ export default function OfflinePacks({ userId }: { userId: string }) {
     } finally {
       setBusy(false);
     }
+  }
+
+  async function removePack(packId: string) {
+    deletePack(packId);
+    refreshLocal();
+    try {
+      await fetch("/api/offline-packs", {
+        method: "DELETE",
+        headers: { "content-type": "application/json" },
+        body: JSON.stringify({ packId }),
+      });
+    } catch { /* offline delete still frees the slot at next download */ }
+    void loadCatalogue(subject);
   }
 
   async function syncQueue() {
@@ -196,7 +209,7 @@ export default function OfflinePacks({ userId }: { userId: string }) {
           <p className="mt-1 text-sm text-slate-600">
             A topic pack (up to 20 questions) or a full mock session — Use of English plus
             your 3 selected subjects, 180 questions, 2 hours.
-            You have {catalogue.livePacks}/{catalogue.livePackCap} live packs. Packs expire with
+            You have {packs.length}/{catalogue.livePackCap} live packs. Packs expire with
             your subscription plus 7 days&apos; grace, then delete themselves.
           </p>
           <div className="mt-3 flex flex-wrap gap-2">
@@ -248,7 +261,7 @@ export default function OfflinePacks({ userId }: { userId: string }) {
                 <span className="font-bold">{pack.title}</span>
                 <span>{pack.questions.length} questions · {formatPackSize(pack.sizeBytes)} · expires {new Date(pack.manifest.expiresAt).toLocaleDateString()}</span>
                 <button className="btn btn-primary" onClick={() => setActive(pack)}>Practise offline</button>
-                <button className="btn" onClick={() => { deletePack(pack.manifest.packId); refreshLocal(); }}>Delete</button>
+                <button className="btn" onClick={() => void removePack(pack.manifest.packId)}>Delete</button>
               </li>
             ))}
           </ul>

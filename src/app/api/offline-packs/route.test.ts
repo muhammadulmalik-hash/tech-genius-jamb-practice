@@ -1,5 +1,5 @@
 import { beforeEach, describe, expect, it, vi } from "vitest";
-import { POST } from "./route";
+import { DELETE, POST } from "./route";
 
 const mocks = vi.hoisted(() => ({
   getCurrentUser: vi.fn(),
@@ -9,14 +9,16 @@ const mocks = vi.hoisted(() => ({
   loadSubjectTopics: vi.fn(),
   count: vi.fn(),
   create: vi.fn(),
+  deleteMany: vi.fn(),
 }));
 
 vi.mock("@/lib/prisma", () => ({
-  prisma: { offlinePackDownload: { count: mocks.count, create: mocks.create } },
+  prisma: { offlinePackDownload: { count: mocks.count, create: mocks.create, deleteMany: mocks.deleteMany } },
 }));
 vi.mock("@/lib/auth", () => ({ getCurrentUser: mocks.getCurrentUser }));
 vi.mock("@/lib/subscription", () => ({
   getActiveSubscription: mocks.getActiveSubscription,
+  getMockGroup: vi.fn().mockResolvedValue(1),
   getQuestionBatch: mocks.getQuestionBatch,
 }));
 vi.mock("@/lib/questions", () => ({ loadQuestionBank: mocks.loadQuestionBank }));
@@ -53,6 +55,7 @@ beforeEach(() => {
   mocks.loadSubjectTopics.mockResolvedValue(["Ecology"]);
   mocks.count.mockResolvedValue(0);
   mocks.create.mockResolvedValue({});
+  mocks.deleteMany.mockResolvedValue({ count: 0 });
 });
 
 describe("POST /api/offline-packs", () => {
@@ -103,5 +106,35 @@ describe("POST /api/offline-packs", () => {
     const res = await POST(req({ kind: "topic", subject: "biology", topic: "Ecology" }));
     expect(res.status).toBe(409);
     expect(mocks.create).not.toHaveBeenCalled();
+  });
+  it("deleted packs free their slot: device recount before the cap", async () => {
+    mocks.getActiveSubscription.mockResolvedValue({
+      id: "sub-1", startsAt: new Date(), endsAt: new Date(Date.now() + 86400_000),
+    });
+    mocks.count.mockResolvedValue(4);
+    const res = await POST(req({ kind: "topic", subject: "biology", topic: "Ecology", devicePackIds: [] }));
+    expect(res.status).toBe(200);
+    expect(mocks.deleteMany).toHaveBeenCalledWith(
+      expect.objectContaining({ where: expect.objectContaining({ id: { notIn: [] } }) }),
+    );
+  });
+
+  it("expired packs are pruned before counting", async () => {
+    mocks.getActiveSubscription.mockResolvedValue(null);
+    await POST(req({ kind: "free-rotating" }));
+    expect(mocks.deleteMany).toHaveBeenCalledWith(
+      expect.objectContaining({ where: expect.objectContaining({ expiresAt: expect.anything() }) }),
+    );
+  });
+
+  it("DELETE frees the deleted pack's slot", async () => {
+    mocks.count.mockResolvedValue(4);
+    const res = await DELETE(new Request("http://localhost/api/offline-packs", {
+      method: "DELETE", headers: { "content-type": "application/json" },
+      body: JSON.stringify({ packId: "pack-1" }),
+    }));
+    expect(res.status).toBe(200);
+    expect(await res.json()).toEqual({ livePacks: 4 });
+    expect(mocks.deleteMany).toHaveBeenCalledWith({ where: { id: "pack-1", userId: "user-1" } });
   });
 });
