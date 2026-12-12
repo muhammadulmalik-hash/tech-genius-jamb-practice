@@ -2,7 +2,7 @@
 import { useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 
-/** Hero avatar: photo replaces initials; upload/change/remove. */
+/** Hero avatar: photo replaces initials; tap placeholder to add/change. */
 export default function ProfilePictureManager({ initials, name, initialUpdatedAt, className }: {
   initials: string; name: string; initialUpdatedAt: string | null; className?: string;
 }) {
@@ -37,15 +37,6 @@ export default function ProfilePictureManager({ initials, name, initialUpdatedAt
       setNotice(e instanceof Error ? e.message : "Upload failed — try another picture.");
     } finally { setBusy(false); }
   }
-  async function remove() {
-    setBusy(true); setNotice(null);
-    try {
-      const res = await fetch("/api/profile/picture", { method:"DELETE" });
-      if (!res.ok) throw new Error("Remove failed.");
-      setUpdatedAt(null); setNotice("Profile picture removed."); router.refresh();
-    } catch { setNotice("Could not remove it — try again."); }
-    finally { setBusy(false); }
-  }
   return (
     <div style={{display:"flex",flexDirection:"column",alignItems:"center",gap:".55rem"}}>
       <div style={{position:"relative",flex:"0 0 auto"}}>
@@ -58,17 +49,7 @@ export default function ProfilePictureManager({ initials, name, initialUpdatedAt
             // eslint-disable-next-line @next/next/no-img-element -- private API image
             <img src={`/api/profile/picture?v=${encodeURIComponent(updatedAt)}`} alt={`${name} profile picture`} style={{width:"100%",height:"100%",objectFit:"cover",display:"block"}} />
           ) : initials}
-          <span aria-hidden="true" style={{position:"absolute",right:".35rem",bottom:".35rem",display:"grid",placeItems:"center",width:"1.55rem",height:"1.55rem",borderRadius:999,background:"#da491f",color:"#fff",fontSize:"1rem",fontWeight:950,lineHeight:1,boxShadow:"0 6px 16px rgb(0 0 0/.28)",border:"2px solid #fff"}}>
-            {busy ? "…" : updatedAt ? "↻" : "+"}
-          </span>
         </button>
-        {updatedAt && (
-          <button type="button" disabled={busy} onClick={()=>void remove()}
-            aria-label="Remove profile photo" title="Remove photo"
-            style={{position:"absolute",top:"-.45rem",right:"-.45rem",zIndex:2,display:"grid",placeItems:"center",width:"1.7rem",height:"1.7rem",padding:0,borderRadius:999,border:"2px solid #fff",background:"#0f2340",color:"#fff",fontSize:".95rem",fontWeight:950,lineHeight:1,cursor:busy?"wait":"pointer",boxShadow:"0 6px 16px rgb(0 0 0/.3)"}}>
-            ×
-          </button>
-        )}
       </div>
       <input ref={inputRef} type="file" accept="image/jpeg,image/png,image/webp" hidden
         onChange={(e)=>{ const f=e.target.files?.[0]; e.target.value=""; if(f) void onFile(f); }} />
