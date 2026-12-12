@@ -87,9 +87,9 @@ export default function ParentLinkManager({
     <div className="card mt-6">
       <h2 className="section-title">Parent progress link</h2>
       <p className="mt-3 text-sm leading-relaxed text-slate-600">
-        Share a read-only view with a parent or guardian — your sessions, streak, projected
-        score movement, weak topics and the UTME countdown. They never see your answers, and
-        you can revoke the link any time. Links expire after 90 days.
+        Share your progress with a parent or guardian — sessions, streak, projected score
+        and weak topics, never your answers. Loved ones can also activate or extend your
+        subscription for you from that link. Revoke any time; links expire after 90 days.
       </p>
 
       {freshUrl && (
