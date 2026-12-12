@@ -12,6 +12,7 @@ import {
 import { MISTAKES_STORAGE_KEY, type StoredMistakes } from "@/lib/mistakes";
 import { directionFor } from "@/lib/rtl";
 import QuestionImage from "@/components/QuestionImage";
+import ScoreCard from "@/components/ScoreCard";
 import { practiceSubjectBySlug, type ExamQuestion, type ReviewItem } from "@/lib/jamb";
 
 /**
@@ -366,6 +367,21 @@ export default function ResultsPage() {
           })}
         </div>
       </div>
+
+      <ScoreCard
+        data={{
+          title: result.title,
+          totalScore: result.totalScore,
+          totalPossible: result.totalPossible,
+          subjects: result.subjects.map((s) => ({
+            name: practiceSubjectBySlug(s.subject)?.name ?? s.subject,
+            score: s.score,
+            correct: s.correct,
+            total: s.total,
+          })),
+          date: stored.startedAt ? new Date(stored.startedAt) : new Date(),
+        }}
+      />
 
       <div className="mt-6">
         <h2 className="section-title">Review your answers</h2>

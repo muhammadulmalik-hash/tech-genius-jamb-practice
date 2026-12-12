@@ -216,7 +216,13 @@ export async function scoreSubmission(
     seenIds.add(a.id);
   }
   // The shape of the exam itself: a mock is Use of English plus
-  // three other subjects; a practice session covers one subject.
+  // three other subjects; a practice session covers one subject
+  // — or, for the weak-topic daily drill, the few subjects its
+  // weakest topics span (see ./weakTopics). A practice session
+  // is still server-scored question by question, so spanning
+  // subjects gives a tampered client nothing: every id must
+  // exist, run subject by subject in the declared order, and
+  // stay within each subject's bank, exactly as below.
   if (mode === "mock") {
     if (subjects.length !== 4 || subjects[0] !== "english") {
       throw new ScoringError("A mock is Use of English plus three other subjects.");
@@ -227,8 +233,8 @@ export async function scoreSubmission(
     if (subjects.some((s) => subjectBySlug(s) === undefined)) {
       throw new ScoringError("A practice-only subject cannot be in a mock.");
     }
-  } else if (subjects.length !== 1) {
-    throw new ScoringError("A practice session covers one subject.");
+  } else if (new Set(subjects).size !== subjects.length) {
+    throw new ScoringError("A practice session needs different subjects.");
   }
   // Look every question up by id in the server's own banks. An
   // id the banks do not hold is not a question from this test —

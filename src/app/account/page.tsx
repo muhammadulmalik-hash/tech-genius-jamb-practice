@@ -1,8 +1,17 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import SignOutButton from "@/components/SignOutButton";
+import TodayCard from "@/components/TodayCard";
+import LevelCheckCard from "@/components/LevelCheckCard";
 import ClearSessionsButton from "@/components/ClearSessionsButton";
 import RetryMistakesButton from "@/components/RetryMistakesButton";
+import UtmeCountdown from "@/components/UtmeCountdown";
+import StreakCard from "@/components/StreakCard";
+import ParentLinkManager from "@/components/ParentLinkManager";
+import { computeStreak } from "@/lib/streak";
+import { sessionsFromAttempts } from "@/lib/progressSummary";
+import { loadProgressInputs } from "@/lib/progressData";
+import { listParentLinks } from "@/lib/parentLink";
 import { requireUser } from "@/lib/gating";
 import { prisma } from "@/lib/prisma";
 import { getLatestSubscription } from "@/lib/subscription";
@@ -26,6 +35,26 @@ export default async function AccountPage() {
       })
     : [];
 
+  // Streak (Phase 2, §2.7): every attempt plus drill/card/WAEC
+  // activity — the recent-20 list above is not the whole history,
+  // so the streak loads its own inputs.
+  const progressInputs = (await loadProgressInputs([user.id])).get(user.id);
+  const streak = computeStreak(
+    [
+      ...sessionsFromAttempts(progressInputs?.attempts ?? []),
+      ...(progressInputs?.extraSessions ?? []),
+    ],
+    new Date(),
+  );
+
+  const parentLinks = (await listParentLinks(user.id)).map((l) => ({
+    id: l.id,
+    label: l.label,
+    expiresAt: l.expiresAt.toISOString(),
+    revokedAt: l.revokedAt?.toISOString() ?? null,
+    createdAt: l.createdAt.toISOString(),
+  }));
+
   // Per-subject averages across all attempts: correct / total per subject.
   const perSubject = new Map<string, { correct: number; total: number; sessions: number }>();
   for (const a of attempts) {
@@ -44,6 +73,10 @@ export default async function AccountPage() {
       <div className="page-heading-panel">
         <h1 className="page-title">My account</h1>
       </div>
+
+      <UtmeCountdown nowIso={new Date().toISOString()} />
+
+      <StreakCard streak={streak} />
 
       <div className="card mt-6">
         <p className="text-lg font-extrabold text-tg-blue-deep">{user.name}</p>
@@ -72,9 +105,26 @@ export default async function AccountPage() {
               ? "Change course & subjects"
               : "Select course & subjects"}
           </Link>
+          <Link href="/syllabus" className="btn btn-secondary">
+            Syllabus mastery map
+          </Link>
+          <Link href="/forecast" className="btn btn-secondary">
+            Score forecaster
+          </Link>
+          <Link href="/cards" className="btn btn-secondary">
+            Mistake cards
+          </Link>
+          <Link href="/flashcards" className="btn btn-secondary">
+            Flashcards
+          </Link>
           <SignOutButton />
         </div>
       </div>
+
+      <TodayCard user={user} />
+
+      {/* The level-check hook is for non-subscribers only. */}
+      {!active && <LevelCheckCard signedIn />}
 
       <div className="card mt-6">
         <h2 className="section-title">Subscription</h2>
@@ -200,6 +250,24 @@ export default async function AccountPage() {
             ))}
           </ul>
         )}
+      </div>
+
+      <ParentLinkManager initialLinks={parentLinks} />
+
+      <div className="card mt-6">
+        <h2 className="section-title">Tutorial centre</h2>
+        <p className="mt-3 text-sm leading-relaxed text-slate-600">
+          Students: join your centre&rsquo;s cohort with its join code. Centres: follow your
+          students&rsquo; practice summaries from the centre dashboard.
+        </p>
+        <div className="mt-4 flex flex-wrap gap-3">
+          <Link href="/centre/join" className="btn btn-secondary">
+            Join my centre
+          </Link>
+          <Link href="/centre" className="btn btn-secondary">
+            Centre dashboard
+          </Link>
+        </div>
       </div>
     </div>
   );

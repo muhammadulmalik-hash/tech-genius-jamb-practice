@@ -412,6 +412,24 @@ export async function getExamPin(
 }
 
 /**
+ * How many distinct questions of this test the student has
+ * opened — the view-budget record on the pin row. The
+ * level-check page reads it to tell a started check from a
+ * paywalled one (see levelCheckVisibility in ./levelCheck).
+ * Null when there is no pin row at all.
+ */
+export async function getExamPinViewedCount(
+  userId: string,
+  sessionKey: string,
+): Promise<number | null> {
+  const row = await readExamSessionRow(userId, sessionKey);
+  if (!row) return null;
+  return parseViewedIndices(
+    (row as { viewedIndices?: unknown }).viewedIndices,
+  ).length;
+}
+
+/**
  * Report a stored pin row that had to be replaced because it
  * was expired or did not hold a usable shell. The question
  * endpoint answers a deliberate 404 for such a test, which is

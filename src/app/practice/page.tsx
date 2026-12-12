@@ -12,6 +12,7 @@ import { loadQuestionBank } from "@/lib/questions";
 import { requireUser } from "@/lib/gating";
 import { hasActiveSubscription, getQuestionBatch } from "@/lib/subscription";
 import { getMonthlyPriceNgn } from "@/lib/pricing";
+import { topicListPath } from "@/lib/topics";
 
 export const metadata: Metadata = pageMetadata(PRACTICE_SEO);
 
@@ -54,6 +55,26 @@ export default async function PracticePage({
           Pick a subject, choose how many questions to attempt, then practise timed or untimed —
           with answers and explanations. Nothing is saved anywhere.
         </p>
+        <div className="card mt-6">
+          <p className="font-bold text-tg-blue-deep">Flashcards</p>
+          <p className="mt-1 text-sm text-slate-600">
+            Quick revision by topic — pick a subject, pick a topic, flip through its
+            cards.
+          </p>
+          <Link href="/flashcards" className="btn btn-primary btn-sm mt-3">
+            Open flashcards
+          </Link>
+        </div>
+        <div className="card mt-6">
+          <p className="font-bold text-tg-blue-deep">Fix my weak topics</p>
+          <p className="mt-1 text-sm text-slate-600">
+            Today&apos;s drill, built from your weakest topics and the questions
+            you missed before.
+          </p>
+          <Link href="/practice/weak-topics" className="btn btn-primary btn-sm mt-3">
+            See today&apos;s drill
+          </Link>
+        </div>
         <div className="mt-6 grid gap-3 sm:grid-cols-2">
           {PRACTICE_SUBJECTS.map((s) => {
             // The novel opens its story page first — students read
@@ -73,6 +94,12 @@ export default async function PracticePage({
                       Practise
                     </Link>
                   )}
+                  <Link
+                    href={topicListPath(s.slug as SubjectSlug)}
+                    className="btn btn-secondary btn-sm"
+                  >
+                    Practise by topic
+                  </Link>
                 </div>
               </div>
             );
@@ -119,6 +146,13 @@ export default async function PracticePage({
         <p className="mt-4 text-center text-xs text-slate-500">
           <Link href="/practice" className="font-bold text-tg-blue underline">
             Choose another subject
+          </Link>
+          {" · "}
+          <Link
+            href={topicListPath(subject.slug as SubjectSlug)}
+            className="font-bold text-tg-blue underline"
+          >
+            Practise by topic
           </Link>
         </p>
       </div>
