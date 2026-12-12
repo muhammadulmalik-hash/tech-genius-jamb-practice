@@ -103,6 +103,8 @@ export function buildAnnouncementEmail(): { subject: string; text: string; html:
     ["📖", "Wounds to Wings chapter by chapter", "Practise each chapter and track your progress."],
     ["📥", "Offline packs", "Download a pack from My Account or Practice, practise without internet, and your answers sync when you are back online."],
     ["🏆", "Score card, search and bookmarks", "Download and share your score card, and keep your practice organised."],
+    ["🏫", "Centre room to track students", "Tutorial centres can track their students from the centre dashboard — students join with their centre's join code, and the centre follows each student's practice summary."],
+    ["💝", "Loved ones can subscribe for you", "Just give out your parent progress link from My Account — a loved one can activate or extend your subscription from that link, with no account needed."],
   ];
   const text = `Hello,
 
@@ -115,7 +117,7 @@ Start here: ${EMAIL_SITE_URL}/check-your-level
 Tech Genius
 ${EMAIL_PHONE}`;
   const html = renderBrandedEmail({
-    preheader: "Check your JAMB level, flashcards, topic practice and offline packs are now live.",
+    preheader: "Check your JAMB level, flashcards, offline packs, centre tracking and loved-ones subscription are now live.",
     heading: "New features are live 🎉",
     bodyHtml: `<p style="margin:0 0 18px 0;">Hello,</p><p style="margin:0 0 18px 0;">New features are now live on <strong>Tech Genius JAMB Practice</strong>:</p>${features.map(([e, t, d]) => emailFeatureRow(e, t, d)).join("")}`,
     cta: { label: "Check my level →", url: `${EMAIL_SITE_URL}/check-your-level` },

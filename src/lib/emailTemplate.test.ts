@@ -48,6 +48,13 @@ describe("branded email design", () => {
     expect(html).toContain("https://techgeniusjambpractice.com/check-your-level");
     expect(text).toContain("https://techgeniusjambpractice.com/check-your-level");
     expect(`${text} ${html}`).not.toMatch(/₦|free/i);
+    for (const content of [text, html]) {
+      expect(content).toContain("Centre room to track students");
+      expect(content).toContain("join code");
+      expect(content).toContain("Loved ones can subscribe for you");
+      expect(content).toContain("parent progress link");
+      expect(content).toContain("activate or extend your subscription");
+    }
   });
 
   it("receipt links the custom domain, not vercel.app", () => {
