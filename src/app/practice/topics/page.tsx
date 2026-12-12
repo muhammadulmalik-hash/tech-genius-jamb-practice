@@ -118,12 +118,9 @@ export default async function TopicPracticePage({
           </p>
         )}
         <div className="mt-6 grid gap-3 sm:grid-cols-2">
-          {summaries.map(({ topic: name, count }) => (
+          {summaries.map(({ topic: name }) => (
             <div key={name} className="card">
               <p className="font-bold text-tg-blue-deep">{name}</p>
-              <p className="mt-1 text-sm text-slate-600">
-                {count} question{count === 1 ? "" : "s"}
-              </p>
               <div className="mt-3 flex flex-wrap gap-2">
                 <Link href={topicDrillPath(slug, name)} className="btn btn-primary btn-sm">
                   Practise this topic
