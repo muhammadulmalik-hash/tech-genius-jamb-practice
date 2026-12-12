@@ -1,54 +1,91 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import {
   buildFacebookShareUrl,
   buildScoreCardSvg,
   buildScoreCardUrl,
   buildShareText,
   buildWhatsAppShareUrl,
+  formatCardDate,
+  scoreBandLine,
   scoreCardFileName,
   type ScoreCardData,
 } from "@/lib/scoreCard";
 
 /**
- * Shareable score card (Phase 1, spec §2.11) on the results
- * page: a designed card of the student's own result with
- * WhatsApp / Facebook / copy-link sharing and a PNG download.
- * The image is generated in the browser from SVG — nothing is
- * uploaded, and the card carries no name or email.
+ * Shareable score card on the results page.
+ *
+ * Mobile fix (2026-12-12): the PNG is drawn directly on a canvas
+ * (no SVG -> Image -> canvas step, which failed on the user's
+ * Android phone with "The image could not be made") and it is
+ * pre-rendered on mount, so Share/Download act inside the tap
+ * gesture — Android Chrome refuses navigator.share and downloads
+ * that start after a long async gap. Copy falls back to a
+ * textarea selection when the Clipboard API is unavailable.
  */
 
-/** Rasterise the card SVG to a PNG blob, entirely client-side. */
-async function renderPng(svg: string): Promise<Blob> {
-  const img = new Image();
-  const svgUrl = URL.createObjectURL(new Blob([svg], { type: "image/svg+xml" }));
-  try {
-    await new Promise<void>((resolve, reject) => {
-      img.onload = () => resolve();
-      img.onerror = () => reject(new Error("Card image failed to load."));
-      img.src = svgUrl;
-    });
-    const canvas = document.createElement("canvas");
-    canvas.width = 1080;
-    canvas.height = 1350;
-    const ctx = canvas.getContext("2d");
-    if (!ctx) throw new Error("Canvas is not available.");
-    ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
-    return await new Promise<Blob>((resolve, reject) =>
-      canvas.toBlob(
-        (blob) => (blob ? resolve(blob) : reject(new Error("PNG failed."))),
-        "image/png",
-      ),
-    );
-  } finally {
-    URL.revokeObjectURL(svgUrl);
-  }
+function roundRect(ctx: CanvasRenderingContext2D, x:number,y:number,w:number,h:number,r:number){
+  ctx.beginPath();
+  ctx.moveTo(x+r,y); ctx.arcTo(x+w,y,x+w,y+h,r); ctx.arcTo(x+w,y+h,x,y+h,r);
+  ctx.arcTo(x,y+h,x,y,r); ctx.arcTo(x,y,x+w,y,r); ctx.closePath();
+}
+
+async function renderPng(data: ScoreCardData, url: string): Promise<Blob> {
+  const W=1080,H=1350;
+  const canvas=document.createElement("canvas"); canvas.width=W; canvas.height=H;
+  const ctx=canvas.getContext("2d"); if(!ctx) throw new Error("Canvas unavailable");
+  const grad=ctx.createLinearGradient(0,0,W,H);
+  grad.addColorStop(0,"#1287e4"); grad.addColorStop(1,"#084e7e");
+  ctx.fillStyle=grad; ctx.fillRect(0,0,W,H);
+  ctx.fillStyle="rgba(255,255,255,0.08)";
+  ctx.beginPath(); ctx.arc(W-80,60,260,0,Math.PI*2); ctx.fill();
+  ctx.fillStyle="rgba(255,255,255,0.06)";
+  ctx.beginPath(); ctx.arc(40,H-120,220,0,Math.PI*2); ctx.fill();
+  const font=(w:number,s:number)=>`${w} ${s}px Arial, Helvetica, sans-serif`;
+  ctx.textBaseline="alphabetic";
+  ctx.fillStyle="#ffd166"; ctx.font=font(800,44); ctx.fillText("TECH GENIUS",120,150);
+  ctx.fillStyle="rgba(255,255,255,0.9)"; ctx.font=font(400,34); ctx.fillText("JAMB Practice",120,205);
+  ctx.font=font(400,42); ctx.fillText(data.title,120,320);
+  const score=Math.min(data.totalPossible,Math.max(0,Math.round(data.totalScore)));
+  ctx.fillStyle="#ffffff"; ctx.font=font(800,230);
+  const scoreText=String(score); ctx.fillText(scoreText,120,560);
+  const sw=ctx.measureText(scoreText).width;
+  ctx.fillStyle="rgba(255,255,255,0.7)"; ctx.font=font(800,90);
+  ctx.fillText(` / ${Math.round(data.totalPossible)}`,120+sw,560);
+  ctx.fillStyle="#ffd166"; ctx.font=font(700,42);
+  ctx.fillText(scoreBandLine(data.totalScore,data.totalPossible),120,645);
+  data.subjects.slice(0,4).forEach((s,i)=>{
+    const y=760+i*92; const pct=Math.min(100,Math.max(0,Math.round(s.score)));
+    ctx.fillStyle="#ffffff"; ctx.font=font(700,40); ctx.textAlign="left";
+    ctx.fillText(s.name,120,y);
+    ctx.textAlign="right"; ctx.fillText(`${Math.round(s.score)}/100`,W-120,y); ctx.textAlign="left";
+    ctx.fillStyle="rgba(255,255,255,0.25)"; roundRect(ctx,120,y+18,W-240,16,8); ctx.fill();
+    if(pct>0){ ctx.fillStyle="#ffd166"; roundRect(ctx,120,y+18,Math.max(16,(W-240)*pct/100),16,8); ctx.fill(); }
+  });
+  ctx.fillStyle="rgba(255,255,255,0.85)"; ctx.font=font(400,34);
+  ctx.fillText(formatCardDate(data.date),120,H-150);
+  ctx.fillStyle="#ffffff"; ctx.font=font(700,38);
+  ctx.fillText(url.replace(/^https?:\/\//,"").split("?")[0],120,H-90);
+  return await new Promise<Blob>((resolve,reject)=>{
+    if(canvas.toBlob){
+      canvas.toBlob(b=>b?resolve(b):reject(new Error("PNG failed")),"image/png");
+    } else {
+      // Very old browsers: data URL fallback.
+      try{
+        const bin=atob(canvas.toDataURL("image/png").split(",")[1]);
+        const bytes=new Uint8Array(bin.length);
+        for(let i=0;i<bin.length;i++) bytes[i]=bin.charCodeAt(i);
+        resolve(new Blob([bytes],{type:"image/png"}));
+      }catch(e){ reject(e instanceof Error?e:new Error("PNG failed")); }
+    }
+  });
 }
 
 export default function ScoreCard({ data }: { data: ScoreCardData }) {
   const [notice, setNotice] = useState<string | null>(null);
-  const [busy, setBusy] = useState(false);
+  const [ready, setReady] = useState(false);
+  const pngRef = useRef<Blob | null>(null);
 
   const url = useMemo(() => buildScoreCardUrl(), []);
   const text = useMemo(() => buildShareText(data, url), [data, url]);
@@ -58,57 +95,96 @@ export default function ScoreCard({ data }: { data: ScoreCardData }) {
     [svg],
   );
 
-  async function share() {
+  // Pre-render so taps act immediately (gesture preserved).
+  useEffect(() => {
+    let live = true;
+    renderPng(data, url)
+      .then((blob) => { if (live) { pngRef.current = blob; setReady(true); } })
+      .catch(() => { if (live) setReady(false); });
+    return () => { live = false; };
+  }, [data, url]);
+
+  async function ensurePng(): Promise<Blob> {
+    if (pngRef.current) return pngRef.current;
+    const blob = await renderPng(data, url);
+    pngRef.current = blob; setReady(true);
+    return blob;
+  }
+
+  function share() {
     setNotice(null);
-    // Prefer sharing the card image itself where the device
-    // supports it (WhatsApp status etc.); fall back to text.
+    const png = pngRef.current;
+    // Call share synchronously inside the tap when possible.
     try {
-      setBusy(true);
-      const png = await renderPng(svg);
-      const file = new File([png], scoreCardFileName(data), { type: "image/png" });
-      if (navigator.canShare?.({ files: [file] })) {
-        await navigator.share({ files: [file], text, title: "My Tech Genius score" });
-        return;
+      if (png) {
+        const file = new File([png], scoreCardFileName(data), { type: "image/png" });
+        if (navigator.canShare?.({ files: [file] })) {
+          void navigator.share({ files: [file], text, title: "My Tech Genius score" })
+            .catch((err) => {
+              if (err instanceof DOMException && err.name === "AbortError") return;
+              setNotice("Sharing did not work just now — try Download and post the image yourself.");
+            });
+          return;
+        }
       }
       if (navigator.share) {
-        await navigator.share({ text, url, title: "My Tech Genius score" });
+        void navigator.share({ text, url, title: "My Tech Genius score" })
+          .catch((err) => {
+            if (err instanceof DOMException && err.name === "AbortError") return;
+            setNotice("Sharing did not work just now — use WhatsApp or Download below.");
+          });
         return;
       }
       setNotice("Sharing is not supported on this device — use WhatsApp, Facebook or Download below.");
-    } catch (err) {
-      // A cancelled share sheet is not an error worth showing.
-      if (err instanceof DOMException && err.name === "AbortError") return;
-      setNotice("Sharing did not work just now — try Download and post the image yourself.");
-    } finally {
-      setBusy(false);
+    } catch {
+      setNotice("Sharing did not work just now — use WhatsApp or Download below.");
     }
   }
 
   async function download() {
     setNotice(null);
     try {
-      setBusy(true);
-      const png = await renderPng(svg);
+      const png = await ensurePng();
       const href = URL.createObjectURL(png);
       const a = document.createElement("a");
       a.href = href;
       a.download = scoreCardFileName(data);
+      a.rel = "noopener";
+      document.body.appendChild(a);
       a.click();
-      URL.revokeObjectURL(href);
+      a.remove();
+      // Revoking immediately can cancel the download on Android.
+      window.setTimeout(() => URL.revokeObjectURL(href), 4000);
+      setNotice("Image downloading — check your downloads / gallery.");
     } catch {
       setNotice("The image could not be made just now — try again, or screenshot the card.");
-    } finally {
-      setBusy(false);
     }
   }
 
   async function copyLink() {
     setNotice(null);
     try {
-      await navigator.clipboard.writeText(text);
+      if (navigator.clipboard?.writeText) {
+        await navigator.clipboard.writeText(text);
+      } else {
+        throw new Error("no clipboard");
+      }
       setNotice("Copied — paste it anywhere to share your score.");
     } catch {
-      setNotice("Copy did not work on this device — use the WhatsApp or Facebook button.");
+      // Fallback for browsers without Clipboard API permission.
+      try {
+        const ta = document.createElement("textarea");
+        ta.value = text;
+        ta.style.position = "fixed"; ta.style.opacity = "0";
+        document.body.appendChild(ta);
+        ta.focus(); ta.select();
+        const ok = document.execCommand("copy");
+        ta.remove();
+        setNotice(ok ? "Copied — paste it anywhere to share your score."
+                     : "Copy did not work on this device — use the WhatsApp button.");
+      } catch {
+        setNotice("Copy did not work on this device — use the WhatsApp button.");
+      }
     }
   }
 
@@ -128,15 +204,10 @@ export default function ScoreCard({ data }: { data: ScoreCardData }) {
         height={1350}
       />
       <div className="mt-4 flex flex-wrap justify-center gap-3">
-        <button type="button" className="btn btn-accent" onClick={share} disabled={busy}>
+        <button type="button" className="btn btn-accent" onClick={share}>
           Share card
         </button>
-        <a
-          className="btn btn-primary"
-          href={buildWhatsAppShareUrl(text)}
-          target="_blank"
-          rel="noopener noreferrer"
-        >
+        <a className="btn btn-primary" href={buildWhatsAppShareUrl(text)}>
           WhatsApp
         </a>
         <a
@@ -150,10 +221,15 @@ export default function ScoreCard({ data }: { data: ScoreCardData }) {
         <button type="button" className="btn btn-secondary" onClick={copyLink}>
           Copy link
         </button>
-        <button type="button" className="btn btn-secondary" onClick={download} disabled={busy}>
+        <button type="button" className="btn btn-secondary" onClick={download}>
           Download image
         </button>
       </div>
+      {!ready && (
+        <p className="mt-3 text-center text-sm text-slate-600" role="status">
+          Preparing your card image…
+        </p>
+      )}
       {notice && (
         <p className="mt-3 text-center text-sm text-slate-600" role="status">
           {notice}
