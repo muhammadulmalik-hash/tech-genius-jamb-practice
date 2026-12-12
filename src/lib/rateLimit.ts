@@ -145,6 +145,25 @@ export const WAEC_ANSWERS_IP_RULE: RateLimitRule = {
   blockMs: 60 * 60 * 1000,
 };
 
+/** Level-check diagnosis, per account: 30 in 1 hour → blocked
+ * for 1 hour. A real student diagnoses once per level check;
+ * the cap stops the endpoint being used as an answer oracle by
+ * resubmitting varied answers. On its own key, so a diagnosis
+ * never eats a scoring budget. */
+export const LEVEL_CHECK_USER_RULE: RateLimitRule = {
+  max: 30,
+  windowMs: 60 * 60 * 1000,
+  blockMs: 60 * 60 * 1000,
+};
+
+/** Level-check diagnosis, per address: 120 in 1 hour → blocked
+ * for 1 hour. Same classroom reasoning as the scorer. */
+export const LEVEL_CHECK_IP_RULE: RateLimitRule = {
+  max: 120,
+  windowMs: 60 * 60 * 1000,
+  blockMs: 60 * 60 * 1000,
+};
+
 export function signinAccountKey(email: string): string {
   return `signin:account:${email}`;
 }
@@ -191,6 +210,12 @@ export function waecAnswersUserKey(userId: string): string {
 
 export function waecAnswersIpKey(ip: string): string {
   return `waec-answers:ip:${ip}`;
+}
+export function levelCheckUserKey(userId: string): string {
+  return `level-check:user:${userId}`;
+}
+export function levelCheckIpKey(ip: string): string {
+  return `level-check:ip:${ip}`;
 }
 
 /** The caller's address: the LAST entry of x-forwarded-for,
