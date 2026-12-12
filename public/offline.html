@@ -1,0 +1,192 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Offline Packs | Tech Genius JAMB Practice</title>
+<meta name="theme-color" content="#1287e4" />
+<link rel="icon" href="/icons/icon-192.png" />
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; background: #f1f7fc; color: #0f2a43; }
+  header { background: linear-gradient(135deg, #0b5fa5, #1287e4); color: #fff; padding: 20px 16px; }
+  header h1 { margin: 0; font-size: 22px; }
+  header p { margin: 6px 0 0; font-size: 14px; opacity: .92; }
+  main { max-width: 720px; margin: 0 auto; padding: 16px; }
+  .card { background: #fff; border: 1px solid #d7e8f5; border-radius: 16px; padding: 16px; margin-bottom: 14px; box-shadow: 0 2px 10px rgba(11,95,165,.06); }
+  .title { font-weight: 800; font-size: 17px; }
+  .muted { color: #4b657d; font-size: 14px; margin-top: 4px; }
+  button { font: inherit; font-weight: 700; border: 0; border-radius: 999px; padding: 12px 20px; min-height: 48px; cursor: pointer; }
+  .primary { background: #1287e4; color: #fff; }
+  .ghost { background: #e8f2fa; color: #0b5fa5; }
+  .row { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 12px; }
+  .q { font-weight: 700; margin: 0 0 10px; }
+  label.opt { display: block; padding: 10px 12px; border: 1px solid #d7e8f5; border-radius: 12px; margin-bottom: 8px; font-size: 15px; }
+  .correct { border-color: #1a9e54; background: #e9f9f0; }
+  .expl { color: #4b657d; font-size: 14px; margin-top: 8px; }
+  .score { font-size: 18px; font-weight: 800; }
+</style>
+</head>
+<body>
+<header>
+  <h1>Tech Genius JAMB Practice</h1>
+  <p>You are offline — your downloaded packs are ready below.</p>
+</header>
+<main id="app"></main>
+<script>
+(function () {
+  var PACKS_KEY = "tg-offline-packs-v1";
+  var QUEUE_KEY = "tg-offline-pack-queue-v1";
+  var app = document.getElementById("app");
+
+  function readJson(key, fallback) {
+    try {
+      var raw = localStorage.getItem(key);
+      return raw ? JSON.parse(raw) : fallback;
+    } catch (e) { return fallback; }
+  }
+  function writeJson(key, value) {
+    try { localStorage.setItem(key, JSON.stringify(value)); return true; }
+    catch (e) { return false; }
+  }
+  function el(tag, cls, text) {
+    var node = document.createElement(tag);
+    if (cls) node.className = cls;
+    if (text != null) node.textContent = text;
+    return node;
+  }
+  function livePacks() {
+    var now = Date.now();
+    var all = readJson(PACKS_KEY, []);
+    if (!Array.isArray(all)) return [];
+    var live = all.filter(function (p) {
+      return p && p.manifest && new Date(p.manifest.expiresAt).getTime() > now;
+    });
+    if (live.length !== all.length) writeJson(PACKS_KEY, live);
+    return live;
+  }
+  function queuedCount() {
+    var q = readJson(QUEUE_KEY, []);
+    return Array.isArray(q) ? q.length : 0;
+  }
+
+  function showPacks() {
+    app.innerHTML = "";
+    var packs = livePacks();
+    if (!packs.length) {
+      var empty = el("div", "card");
+      empty.appendChild(el("div", "title", "No offline pack on this device yet"));
+      empty.appendChild(el("p", "muted",
+        "Turn your data on, open the app, go to Offline Packs and download a pack. " +
+        "After that, this page will show it here even with no data."));
+      var row = el("div", "row");
+      var retry = el("button", "primary", "Try again");
+      retry.onclick = function () { location.href = "/offline-packs"; };
+      row.appendChild(retry);
+      empty.appendChild(row);
+      app.appendChild(empty);
+    }
+    packs.forEach(function (pack) {
+      var card = el("div", "card");
+      card.appendChild(el("div", "title", pack.title || "Offline pack"));
+      card.appendChild(el("div", "muted",
+        pack.questions.length + " questions · expires " +
+        new Date(pack.manifest.expiresAt).toLocaleDateString()));
+      var row = el("div", "row");
+      var start = el("button", "primary", "Practise offline");
+      start.onclick = function () { showPack(pack); };
+      row.appendChild(start);
+      card.appendChild(row);
+      app.appendChild(card);
+    });
+    var q = queuedCount();
+    if (q > 0) {
+      var note = el("div", "card");
+      note.appendChild(el("div", "muted",
+        q + " offline attempt" + (q === 1 ? "" : "s") +
+        " waiting to sync. They will sync when you open Offline Packs with data on."));
+      app.appendChild(note);
+    }
+  }
+
+  function showPack(pack) {
+    app.innerHTML = "";
+    var answers = {};
+    var finished = false;
+    var backRow = el("div", "row");
+    var back = el("button", "ghost", "← Back to packs");
+    back.onclick = showPacks;
+    backRow.appendChild(back);
+    app.appendChild(backRow);
+    var heading = el("div", "card");
+    heading.appendChild(el("div", "title", pack.title || "Offline pack"));
+    app.appendChild(heading);
+
+    var cards = pack.questions.map(function (question, i) {
+      var card = el("div", "card");
+      card.appendChild(el("p", "q", "Q" + (i + 1) + ". " + question.question));
+      var labels = question.options.map(function (option, oi) {
+        var label = el("label", "opt");
+        var input = document.createElement("input");
+        input.type = "radio";
+        input.name = question.id;
+        input.onchange = function () { answers[question.id] = oi; };
+        label.appendChild(input);
+        label.appendChild(document.createTextNode(" " + "ABCD"[oi] + ". " + option));
+        card.appendChild(label);
+        return label;
+      });
+      app.appendChild(card);
+      return { question: question, card: card, labels: labels };
+    });
+
+    var finishRow = el("div", "row");
+    var finish = el("button", "primary", "Finish");
+    finish.onclick = function () {
+      if (finished) return;
+      finished = true;
+      var correct = 0;
+      cards.forEach(function (entry) {
+        if (answers[entry.question.id] === entry.question.answer) correct++;
+        entry.labels[entry.question.answer].className += " correct";
+        if (entry.question.explanation) {
+          entry.card.appendChild(el("p", "expl", entry.question.explanation));
+        }
+      });
+      var attempt = {
+        clientAttemptId: pack.manifest.packId + ":" + Date.now(),
+        packId: pack.manifest.packId,
+        manifest: pack.manifest,
+        signature: pack.signature,
+        answeredAt: new Date().toISOString(),
+        answers: pack.questions.map(function (question) {
+          return {
+            questionId: question.id,
+            chosen: answers[question.id] != null ? answers[question.id] : null,
+          };
+        }),
+      };
+      var queue = readJson(QUEUE_KEY, []);
+      if (!Array.isArray(queue)) queue = [];
+      queue = queue.filter(function (a) { return a.clientAttemptId !== attempt.clientAttemptId; });
+      queue.push(attempt);
+      writeJson(QUEUE_KEY, queue);
+      var result = el("div", "card");
+      result.appendChild(el("div", "score",
+        "You scored " + correct + "/" + pack.questions.length + "."));
+      result.appendChild(el("p", "muted",
+        "Your answers are saved on this device and will sync when you have data."));
+      app.appendChild(result);
+      finish.disabled = true;
+      result.scrollIntoView({ behavior: "smooth" });
+    };
+    finishRow.appendChild(finish);
+    app.appendChild(finishRow);
+    window.scrollTo(0, 0);
+  }
+
+  showPacks();
+})();
+</script>
+</body>
+</html>

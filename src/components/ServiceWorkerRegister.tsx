@@ -3,18 +3,24 @@
 import { useEffect } from "react";
 
 /**
- * Registers the minimal service worker (/sw.js) so the site is
- * installable as a PWA. The worker is a network-only passthrough —
- * it caches nothing — so it cannot change how the site behaves.
- * A failed registration is silently ignored: installability is a
- * progressive enhancement, and the site works fine without it.
+ * Registers the service worker (/sw.js, scope "/") so the
+ * installed PWA opens offline: the worker precaches the
+ * /offline.html shell that shows downloaded packs, and serves
+ * it for navigations when the network fails. Online behaviour
+ * is network-first, so sign-in, timers, subscriptions and
+ * payments are unchanged. updateViaCache "none" makes the
+ * browser always check for a newer worker, so fixes reach
+ * installed apps on their next online open.
  */
 export default function ServiceWorkerRegister() {
   useEffect(() => {
     if ("serviceWorker" in navigator) {
-      navigator.serviceWorker.register("/sw.js").catch(() => {
-        // Never break the page over installability.
-      });
+      navigator.serviceWorker
+        .register("/sw.js", { scope: "/", updateViaCache: "none" })
+        .then((registration) => registration.update())
+        .catch(() => {
+          // Never break the page over installability.
+        });
     }
   }, []);
   return null;
