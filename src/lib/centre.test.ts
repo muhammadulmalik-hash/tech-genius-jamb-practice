@@ -1,0 +1,258 @@
+import { beforeEach, describe, expect, it, vi } from "vitest";
+import {
+  addMemberByEmail,
+  createCentre,
+  getCentreDashboard,
+  hashJoinCode,
+  joinCentreByCode,
+  removeMember,
+  rotateJoinCode,
+  shapeCohortDashboard,
+} from "./centre";
+import type { ProgressInputs } from "./progressData";
+
+const mocks = vi.hoisted(() => ({
+  centreCreate: vi.fn(),
+  centreFindMany: vi.fn(),
+  centreFindFirst: vi.fn(),
+  centreFindUnique: vi.fn(),
+  centreUpdateMany: vi.fn(),
+  memberUpsert: vi.fn(),
+  memberUpdateMany: vi.fn(),
+  memberFindMany: vi.fn(),
+  userUpdate: vi.fn(),
+  userFindUnique: vi.fn(),
+  attemptFindMany: vi.fn(),
+  activityFindMany: vi.fn(),
+  waecFindMany: vi.fn(),
+}));
+
+vi.mock("@/lib/prisma", () => ({
+  prisma: {
+    centre: {
+      create: mocks.centreCreate,
+      findMany: mocks.centreFindMany,
+      findFirst: mocks.centreFindFirst,
+      findUnique: mocks.centreFindUnique,
+      updateMany: mocks.centreUpdateMany,
+    },
+    centreMember: {
+      upsert: mocks.memberUpsert,
+      updateMany: mocks.memberUpdateMany,
+      findMany: mocks.memberFindMany,
+    },
+    user: { update: mocks.userUpdate, findUnique: mocks.userFindUnique },
+    attempt: { findMany: mocks.attemptFindMany },
+    studyActivity: { findMany: mocks.activityFindMany },
+    waecSession: { findMany: mocks.waecFindMany },
+  },
+}));
+
+vi.mock("next/headers", () => ({
+  cookies: async () => ({ get: () => undefined, set: () => {}, delete: () => {} }),
+}));
+
+const NOW = new Date("2026-12-12T12:00:00Z");
+
+beforeEach(() => {
+  vi.clearAllMocks();
+  mocks.attemptFindMany.mockResolvedValue([]);
+  mocks.activityFindMany.mockResolvedValue([]);
+  mocks.waecFindMany.mockResolvedValue([]);
+});
+
+describe("createCentre", () => {
+  it("stores only the join-code hash and marks the account role=centre", async () => {
+    mocks.centreCreate.mockResolvedValue({ id: "centre-1", name: "Elite Pen" });
+    const result = await createCentre("owner-1", "Elite Pen");
+    expect(result.ok).toBe(true);
+    if (!result.ok) return;
+    expect(result.value.joinCode).toMatch(/^[A-Z2-9]{8}$/);
+    const stored = mocks.centreCreate.mock.calls[0][0].data;
+    expect(stored.joinCodeHash).toBe(hashJoinCode(result.value.joinCode));
+    expect(JSON.stringify(stored)).not.toContain(result.value.joinCode);
+    expect(mocks.userUpdate).toHaveBeenCalledWith({
+      where: { id: "owner-1" },
+      data: { role: "centre" },
+    });
+  });
+
+  it("rejects a blank name", async () => {
+    await expect(createCentre("owner-1", " ")).resolves.toEqual({
+      ok: false,
+      error: "invalid-name",
+    });
+    expect(mocks.centreCreate).not.toHaveBeenCalled();
+  });
+});
+
+describe("joinCentreByCode", () => {
+  it("unknown code joins nothing", async () => {
+    mocks.centreFindUnique.mockResolvedValue(null);
+    await expect(joinCentreByCode("student-1", "ZZZZZZZZ")).resolves.toEqual({
+      ok: false,
+      error: "centre-not-found",
+    });
+    expect(mocks.memberUpsert).not.toHaveBeenCalled();
+  });
+
+  it("student joins; code lookup is by hash, case-insensitive", async () => {
+    mocks.centreFindUnique.mockResolvedValue({
+      id: "centre-1",
+      name: "Elite Pen",
+      ownerId: "owner-1",
+    });
+    const result = await joinCentreByCode("student-1", "k7mp2qx4");
+    expect(result.ok).toBe(true);
+    expect(mocks.centreFindUnique).toHaveBeenCalledWith(
+      expect.objectContaining({ where: { joinCodeHash: hashJoinCode("K7MP2QX4") } }),
+    );
+    expect(mocks.memberUpsert).toHaveBeenCalledWith(
+      expect.objectContaining({
+        create: { centreId: "centre-1", userId: "student-1", joinedVia: "join-code" },
+      }),
+    );
+  });
+
+  it("the owner entering their own code does not become a member", async () => {
+    mocks.centreFindUnique.mockResolvedValue({
+      id: "centre-1",
+      name: "Elite Pen",
+      ownerId: "owner-1",
+    });
+    await joinCentreByCode("owner-1", "K7MP2QX4");
+    expect(mocks.memberUpsert).not.toHaveBeenCalled();
+  });
+});
+
+describe("owner-only operations", () => {
+  it("add by email: non-owner is refused before any lookup", async () => {
+    mocks.centreFindFirst.mockResolvedValue(null);
+    await expect(addMemberByEmail("intruder", "centre-1", "a@b.com")).resolves.toEqual({
+      ok: false,
+      error: "not-owner",
+    });
+    expect(mocks.userFindUnique).not.toHaveBeenCalled();
+    expect(mocks.memberUpsert).not.toHaveBeenCalled();
+  });
+
+  it("add by email: unknown student, then known student (gmail-normalised)", async () => {
+    mocks.centreFindFirst.mockResolvedValue({ id: "centre-1" });
+    mocks.userFindUnique.mockResolvedValue(null);
+    await expect(addMemberByEmail("owner-1", "centre-1", "nobody@gmail.com")).resolves.toEqual({
+      ok: false,
+      error: "student-not-found",
+    });
+
+    mocks.userFindUnique.mockResolvedValue({ id: "student-1", name: "Adaeze" });
+    const result = await addMemberByEmail("owner-1", "centre-1", "Ada.Eze+tag@gmail.com");
+    expect(result).toEqual({ ok: true, value: { studentName: "Adaeze" } });
+    expect(mocks.userFindUnique).toHaveBeenCalledWith(
+      expect.objectContaining({ where: { email: "adaeze@gmail.com" } }),
+    );
+  });
+
+  it("remove and rotate are owner-only", async () => {
+    mocks.centreFindFirst.mockResolvedValue(null);
+    await expect(removeMember("intruder", "centre-1", "student-1", NOW)).resolves.toEqual({
+      ok: false,
+      error: "not-owner",
+    });
+    mocks.centreUpdateMany.mockResolvedValue({ count: 0 });
+    await expect(rotateJoinCode("intruder", "centre-1")).resolves.toEqual({
+      ok: false,
+      error: "not-owner",
+    });
+  });
+
+  it("dashboard is owner-only", async () => {
+    mocks.centreFindFirst.mockResolvedValue(null);
+    await expect(getCentreDashboard("intruder", "centre-1", NOW)).resolves.toEqual({
+      ok: false,
+      error: "not-owner",
+    });
+    expect(mocks.memberFindMany).not.toHaveBeenCalled();
+  });
+});
+
+describe("shapeCohortDashboard privacy + aggregates", () => {
+  it("aggregates only: no answers, questions, emails or password hashes", () => {
+    const inputs = new Map<string, ProgressInputs>([
+      [
+        "student-1",
+        {
+          attempts: [
+            {
+              mode: "mock",
+              title: "Mock",
+              totalScore: 248,
+              totalPossible: 400,
+              correct: 10,
+              total: 40,
+              breakdown: [],
+              answers: Array.from({ length: 40 }, () => 1),
+              questions: Array.from({ length: 40 }, () => ({
+                topic: "Ecology",
+                subject: "biology",
+                answer: 0,
+                question: "SECRET STEM",
+                explanation: "SECRET",
+              })),
+              createdAt: new Date("2026-12-11T12:00:00Z"),
+            },
+          ],
+          extraSessions: [{ kind: "drill", answeredCount: 10, at: NOW }],
+        },
+      ],
+      ["student-2", { attempts: [], extraSessions: [] }],
+    ]);
+    const dashboard = shapeCohortDashboard(
+      { id: "centre-1", name: "Elite Pen" },
+      [
+        { id: "student-1", name: "Adaeze" },
+        { id: "student-2", name: "Bello" },
+      ],
+      inputs,
+      NOW,
+    );
+    expect(dashboard.memberCount).toBe(2);
+    expect(dashboard.activeLast7Days).toBe(1);
+    expect(dashboard.totalSessionsLast7Days).toBe(2);
+    expect(dashboard.cohortWeakTopics[0]).toEqual({
+      topic: "Ecology",
+      subject: "biology",
+      attempted: 40,
+      correct: 0,
+      accuracyPct: 0,
+    });
+    expect(Object.keys(dashboard.members[0]).sort()).toEqual(
+      [
+        "currentStreak",
+        "lastActiveAt",
+        "name",
+        "projectedDelta",
+        "projectedLatest",
+        "sessionsLast28Days",
+        "sessionsLast7Days",
+        "studentId",
+      ].sort(),
+    );
+    const serialised = JSON.stringify(dashboard);
+    expect(serialised).not.toContain("SECRET");
+    expect(serialised).not.toContain("@");
+    expect(serialised).not.toContain("password");
+  });
+
+  it("owner dashboard loads members and aggregates end to end", async () => {
+    mocks.centreFindFirst.mockResolvedValue({ id: "centre-1", name: "Elite Pen" });
+    mocks.memberFindMany.mockResolvedValue([
+      { user: { id: "student-1", name: "Adaeze" } },
+    ]);
+    // Member select must never pull email/passwordHash.
+    const result = await getCentreDashboard("owner-1", "centre-1", NOW);
+    expect(result.ok).toBe(true);
+    const select = mocks.memberFindMany.mock.calls[0][0].select;
+    expect(JSON.stringify(select)).not.toContain("email");
+    expect(JSON.stringify(select)).not.toContain("passwordHash");
+  });
+});
