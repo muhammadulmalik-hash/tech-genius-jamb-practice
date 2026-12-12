@@ -3,189 +3,183 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>Offline Packs | Tech Genius JAMB Practice</title>
+<title>Offline Exam Room | Tech Genius JAMB Practice</title>
 <meta name="theme-color" content="#1287e4" />
 <link rel="icon" href="/icons/icon-192.png" />
 <style>
   * { box-sizing: border-box; }
-  body { margin: 0; font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; background: #f1f7fc; color: #0f2a43; }
-  header { background: linear-gradient(135deg, #0b5fa5, #1287e4); color: #fff; padding: 20px 16px; }
-  header h1 { margin: 0; font-size: 22px; }
-  header p { margin: 6px 0 0; font-size: 14px; opacity: .92; }
-  main { max-width: 720px; margin: 0 auto; padding: 16px; }
-  .card { background: #fff; border: 1px solid #d7e8f5; border-radius: 16px; padding: 16px; margin-bottom: 14px; box-shadow: 0 2px 10px rgba(11,95,165,.06); }
-  .title { font-weight: 800; font-size: 17px; }
-  .muted { color: #4b657d; font-size: 14px; margin-top: 4px; }
-  button { font: inherit; font-weight: 700; border: 0; border-radius: 999px; padding: 12px 20px; min-height: 48px; cursor: pointer; }
-  .primary { background: #1287e4; color: #fff; }
-  .ghost { background: #e8f2fa; color: #0b5fa5; }
-  .row { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 12px; }
-  .q { font-weight: 700; margin: 0 0 10px; }
-  label.opt { display: block; padding: 10px 12px; border: 1px solid #d7e8f5; border-radius: 12px; margin-bottom: 8px; font-size: 15px; }
-  .correct { border-color: #1a9e54; background: #e9f9f0; }
-  .expl { color: #4b657d; font-size: 14px; margin-top: 8px; }
-  .score { font-size: 18px; font-weight: 800; }
+  body { margin:0; font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif; background:#f1f7fc; color:#0f2a43; }
+  header { background:linear-gradient(135deg,#0b5fa5,#1287e4); color:#fff; padding:18px 16px; }
+  header h1 { margin:0; font-size:22px; } header p { margin:6px 0 0; font-size:14px; opacity:.92; }
+  main { max-width:760px; margin:0 auto; padding:14px 14px 110px; }
+  .card { background:#fff; border:1px solid #d7e8f5; border-radius:16px; padding:16px; margin-bottom:14px; box-shadow:0 2px 10px rgba(11,95,165,.06); }
+  .title{font-weight:800;font-size:17px}.muted{color:#4b657d;font-size:14px;margin-top:4px}
+  button{font:inherit;font-weight:700;border:0;border-radius:999px;padding:12px 20px;min-height:48px;cursor:pointer}
+  button:disabled{opacity:.45}.primary{background:#1287e4;color:#fff}.ghost{background:#e8f2fa;color:#0b5fa5}
+  .danger{background:#e8590c;color:#fff}.row{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}
+  .roombar{position:sticky;top:0;z-index:5;background:#fff;border:1px solid #d7e8f5;border-radius:16px;padding:12px 14px;margin-bottom:12px;box-shadow:0 4px 16px rgba(11,95,165,.10)}
+  .roomtop{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+  .timer{font-variant-numeric:tabular-nums;font-weight:900;font-size:20px;color:#0b5fa5;background:#e8f2fa;border-radius:999px;padding:6px 14px}
+  .timer.low{color:#b42318;background:#fdecea}
+  .progress{height:8px;background:#e3eef7;border-radius:99px;overflow:hidden;margin-top:10px}
+  .progress i{display:block;height:100%;background:linear-gradient(90deg,#1287e4,#e8590c);transition:width .25s}
+  .nav{display:flex;flex-wrap:wrap;gap:7px;margin-top:12px}
+  .nav button{min-height:40px;width:42px;padding:0;border-radius:11px;background:#eef5fb;color:#0b5fa5;border:2px solid transparent}
+  .nav button.answered{background:#1287e4;color:#fff}
+  .nav button.current{border-color:#e8590c;outline:2px solid #ffd8b8}
+  .qmeta{color:#4b657d;font-size:13px;font-weight:800;letter-spacing:.04em;text-transform:uppercase}
+  .q{font-weight:750;font-size:18px;line-height:1.5;margin:8px 0 14px;white-space:pre-wrap}
+  .q img{max-width:100%;height:auto;border-radius:12px}
+  label.opt{display:flex;gap:10px;align-items:flex-start;padding:13px;border:1.5px solid #d7e8f5;border-radius:13px;margin-bottom:9px;font-size:16px;line-height:1.4;cursor:pointer}
+  label.opt.sel{border-color:#1287e4;background:#eaf4fd}
+  label.opt.correct{border-color:#1a9e54;background:#e9f9f0}
+  label.opt.wrong{border-color:#d92d20;background:#fdecea}
+  .letter{font-weight:900;color:#0b5fa5}
+  .footbar{position:fixed;left:0;right:0;bottom:0;z-index:6;background:rgba(255,255,255,.96);border-top:1px solid #d7e8f5;padding:10px 14px calc(10px + env(safe-area-inset-bottom))}
+  .footin{max-width:760px;margin:0 auto;display:flex;gap:10px}
+  .footin button{flex:1}.expl{color:#34536d;font-size:15px;line-height:1.5;margin-top:10px;white-space:pre-wrap}
+  .score{font-size:24px;font-weight:900}.verdict{font-weight:900;margin-top:6px}
+  .ok{color:#137a43}.bad{color:#b42318}
 </style>
 </head>
 <body>
-<header>
-  <h1>Tech Genius JAMB Practice</h1>
-  <p>You are offline — your downloaded packs are ready below.</p>
-</header>
+<header><h1>Tech Genius JAMB Practice</h1><p id="subtitle">You are offline — your downloaded packs are ready below.</p></header>
 <main id="app"></main>
 <script>
-(function () {
-  var PACKS_KEY = "tg-offline-packs-v1";
-  var QUEUE_KEY = "tg-offline-pack-queue-v1";
-  var app = document.getElementById("app");
+(function(){
+"use strict";
+var PACKS_KEY="tg-offline-packs-v1",QUEUE_KEY="tg-offline-pack-queue-v1",STATE_KEY="tg-offline-exam-state-v1";
+var app=document.getElementById("app"),subtitle=document.getElementById("subtitle"),timerId=null;
+function readJson(k,f){try{var r=localStorage.getItem(k);return r?JSON.parse(r):f;}catch(e){return f;}}
+function writeJson(k,v){try{localStorage.setItem(k,JSON.stringify(v));return true;}catch(e){return false;}}
+function el(tag,cls,text){var n=document.createElement(tag);if(cls)n.className=cls;if(text!=null)n.textContent=text;return n;}
+function stopTimer(){if(timerId){clearInterval(timerId);timerId=null;}}
+function livePacks(){var now=Date.now(),all=readJson(PACKS_KEY,[]);if(!Array.isArray(all))return[];
+ var live=all.filter(function(p){return p&&p.manifest&&new Date(p.manifest.expiresAt).getTime()>now;});
+ if(live.length!==all.length)writeJson(PACKS_KEY,live);return live;}
+function queuedCount(){var q=readJson(QUEUE_KEY,[]);return Array.isArray(q)?q.length:0;}
+function durationSec(pack){return Math.max(60,Math.ceil(pack.questions.length*2/3)*60);}
+function fmt(sec){sec=Math.max(0,sec);var m=Math.floor(sec/60),s=sec%60;
+ return (m<10?"0":"")+m+":"+(s<10?"0":"")+s;}
 
-  function readJson(key, fallback) {
-    try {
-      var raw = localStorage.getItem(key);
-      return raw ? JSON.parse(raw) : fallback;
-    } catch (e) { return fallback; }
-  }
-  function writeJson(key, value) {
-    try { localStorage.setItem(key, JSON.stringify(value)); return true; }
-    catch (e) { return false; }
-  }
-  function el(tag, cls, text) {
-    var node = document.createElement(tag);
-    if (cls) node.className = cls;
-    if (text != null) node.textContent = text;
-    return node;
-  }
-  function livePacks() {
-    var now = Date.now();
-    var all = readJson(PACKS_KEY, []);
-    if (!Array.isArray(all)) return [];
-    var live = all.filter(function (p) {
-      return p && p.manifest && new Date(p.manifest.expiresAt).getTime() > now;
-    });
-    if (live.length !== all.length) writeJson(PACKS_KEY, live);
-    return live;
-  }
-  function queuedCount() {
-    var q = readJson(QUEUE_KEY, []);
-    return Array.isArray(q) ? q.length : 0;
-  }
+function showPacks(){
+ stopTimer();subtitle.textContent="You are offline — your downloaded packs are ready below.";app.innerHTML="";
+ var packs=livePacks();
+ if(!packs.length){var empty=el("div","card");
+  empty.appendChild(el("div","title","No offline pack on this device yet"));
+  empty.appendChild(el("p","muted","Turn your data on, open the app, go to Offline Packs and download a pack. After that, this page will show it here even with no data."));
+  var row=el("div","row"),retry=el("button","primary","Try again");
+  retry.onclick=function(){location.href="/offline-packs";};row.appendChild(retry);empty.appendChild(row);app.appendChild(empty);}
+ packs.forEach(function(pack){var card=el("div","card");
+  card.appendChild(el("div","title",pack.title||"Offline pack"));
+  card.appendChild(el("div","muted",pack.questions.length+" questions · "+Math.ceil(durationSec(pack)/60)+" minutes · expires "+new Date(pack.manifest.expiresAt).toLocaleDateString()));
+  var saved=readJson(STATE_KEY,null),row=el("div","row"),start=el("button","primary",
+    saved&&saved.packId===pack.manifest.packId?"Resume exam":"Start exam");
+  start.onclick=function(){showPack(pack);};row.appendChild(start);card.appendChild(row);app.appendChild(card);});
+ var q=queuedCount();
+ if(q>0){var note=el("div","card");note.appendChild(el("div","muted",
+  q+" offline attempt"+(q===1?"":"s")+" waiting to sync. They will sync when you open Offline Packs with data on."));
+  app.appendChild(note);}
+ window.scrollTo(0,0);
+}
 
-  function showPacks() {
-    app.innerHTML = "";
-    var packs = livePacks();
-    if (!packs.length) {
-      var empty = el("div", "card");
-      empty.appendChild(el("div", "title", "No offline pack on this device yet"));
-      empty.appendChild(el("p", "muted",
-        "Turn your data on, open the app, go to Offline Packs and download a pack. " +
-        "After that, this page will show it here even with no data."));
-      var row = el("div", "row");
-      var retry = el("button", "primary", "Try again");
-      retry.onclick = function () { location.href = "/offline-packs"; };
-      row.appendChild(retry);
-      empty.appendChild(row);
-      app.appendChild(empty);
-    }
-    packs.forEach(function (pack) {
-      var card = el("div", "card");
-      card.appendChild(el("div", "title", pack.title || "Offline pack"));
-      card.appendChild(el("div", "muted",
-        pack.questions.length + " questions · expires " +
-        new Date(pack.manifest.expiresAt).toLocaleDateString()));
-      var row = el("div", "row");
-      var start = el("button", "primary", "Practise offline");
-      start.onclick = function () { showPack(pack); };
-      row.appendChild(start);
-      card.appendChild(row);
-      app.appendChild(card);
-    });
-    var q = queuedCount();
-    if (q > 0) {
-      var note = el("div", "card");
-      note.appendChild(el("div", "muted",
-        q + " offline attempt" + (q === 1 ? "" : "s") +
-        " waiting to sync. They will sync when you open Offline Packs with data on."));
-      app.appendChild(note);
-    }
-  }
+function showPack(pack){
+ stopTimer();subtitle.textContent="Offline exam room — answers save on this device and sync when data returns.";
+ var total=pack.questions.length,answers={},current=0,finished=false,showNav=true;
+ var saved=readJson(STATE_KEY,null),deadline;
+ if(saved&&saved.packId===pack.manifest.packId&&saved.answers){
+   answers=saved.answers;current=Math.min(saved.current||0,total-1);deadline=saved.deadline;
+ }else deadline=Date.now()+durationSec(pack)*1000;
+ function persist(){writeJson(STATE_KEY,{packId:pack.manifest.packId,answers:answers,current:current,deadline:deadline});}
+ function answeredCount(){return pack.questions.filter(function(q){return answers[q.id]!=null;}).length;}
+ persist();
 
-  function showPack(pack) {
-    app.innerHTML = "";
-    var answers = {};
-    var finished = false;
-    var backRow = el("div", "row");
-    var back = el("button", "ghost", "← Back to packs");
-    back.onclick = showPacks;
-    backRow.appendChild(back);
-    app.appendChild(backRow);
-    var heading = el("div", "card");
-    heading.appendChild(el("div", "title", pack.title || "Offline pack"));
-    app.appendChild(heading);
+ app.innerHTML="";
+ var bar=el("div","roombar"),top=el("div","roomtop");
+ var head=el("div");head.appendChild(el("div","title",pack.title||"Offline pack"));
+ var count=el("div","muted");head.appendChild(count);
+ var timer=el("div","timer");top.appendChild(head);top.appendChild(timer);bar.appendChild(top);
+ var prog=el("div","progress"),fill=document.createElement("i");prog.appendChild(fill);bar.appendChild(prog);
+ var toggleRow=el("div","row"),toggle=el("button","ghost","Hide questions");
+ toggleRow.appendChild(toggle);bar.appendChild(toggleRow);
+ var nav=el("div","nav");bar.appendChild(nav);app.appendChild(bar);
+ var qcard=el("div","card");app.appendChild(qcard);
+ var foot=el("div","footbar"),fin=el("div","footin");
+ var prev=el("button","ghost","← Previous"),next=el("button","primary","Next →"),submit=el("button","danger","Submit");
+ fin.appendChild(prev);fin.appendChild(next);fin.appendChild(submit);foot.appendChild(fin);document.body.appendChild(foot);
+ toggle.onclick=function(){showNav=!showNav;nav.style.display=showNav?"flex":"none";
+   toggle.textContent=showNav?"Hide questions":"Show questions";};
 
-    var cards = pack.questions.map(function (question, i) {
-      var card = el("div", "card");
-      card.appendChild(el("p", "q", "Q" + (i + 1) + ". " + question.question));
-      var labels = question.options.map(function (option, oi) {
-        var label = el("label", "opt");
-        var input = document.createElement("input");
-        input.type = "radio";
-        input.name = question.id;
-        input.onchange = function () { answers[question.id] = oi; };
-        label.appendChild(input);
-        label.appendChild(document.createTextNode(" " + "ABCD"[oi] + ". " + option));
-        card.appendChild(label);
-        return label;
-      });
-      app.appendChild(card);
-      return { question: question, card: card, labels: labels };
-    });
+ function renderNav(){nav.innerHTML="";
+  pack.questions.forEach(function(q,i){var b=el("button",null,String(i+1));
+   if(answers[q.id]!=null)b.className="answered";
+   if(i===current)b.className=(b.className+" current").trim();
+   b.setAttribute("aria-label","Go to question "+(i+1));
+   b.onclick=function(){current=i;persist();render();};
+   nav.appendChild(b);});}
+ function render(){
+  var q=pack.questions[current];
+  count.textContent="Question "+(current+1)+" of "+total+" · "+answeredCount()+" answered";
+  fill.style.width=(answeredCount()/total*100)+"%";
+  qcard.innerHTML="";qcard.appendChild(el("div","qmeta","Question "+(current+1)));
+  var stem=el("p","q",q.question);qcard.appendChild(stem);
+  if(q.image){var img=document.createElement("img");img.src=q.image;img.alt="Question diagram";stem.appendChild(img);}
+  q.options.forEach(function(option,oi){
+   var label=el("label","opt"+(answers[q.id]===oi?" sel":""));
+   var input=document.createElement("input");input.type="radio";input.name=q.id;input.checked=answers[q.id]===oi;
+   input.onchange=function(){answers[q.id]=oi;persist();render();};
+   label.appendChild(input);label.appendChild(el("span","letter","ABCD"[oi]+"."));
+   label.appendChild(el("span",null,option));qcard.appendChild(label);});
+  prev.disabled=current===0;next.disabled=current===total-1;
+  renderNav();window.scrollTo(0,0);}
+ prev.onclick=function(){if(current>0){current--;persist();render();}};
+ next.onclick=function(){if(current<total-1){current++;persist();render();}};
+ function tick(){var left=Math.round((deadline-Date.now())/1000);
+  timer.textContent="⏱ "+fmt(left);timer.className="timer"+(left<=60?" low":"");
+  if(left<=0)finish(true);}
+ timerId=setInterval(tick,500);tick();
+ submit.onclick=function(){var left=total-answeredCount();
+  if(left>0&&!confirm("You have "+left+" unanswered question"+(left===1?"":"s")+". Submit anyway?"))return;
+  if(!confirm("Submit this offline test?"))return;finish(false);};
 
-    var finishRow = el("div", "row");
-    var finish = el("button", "primary", "Finish");
-    finish.onclick = function () {
-      if (finished) return;
-      finished = true;
-      var correct = 0;
-      cards.forEach(function (entry) {
-        if (answers[entry.question.id] === entry.question.answer) correct++;
-        entry.labels[entry.question.answer].className += " correct";
-        if (entry.question.explanation) {
-          entry.card.appendChild(el("p", "expl", entry.question.explanation));
-        }
-      });
-      var attempt = {
-        clientAttemptId: pack.manifest.packId + ":" + Date.now(),
-        packId: pack.manifest.packId,
-        manifest: pack.manifest,
-        signature: pack.signature,
-        answeredAt: new Date().toISOString(),
-        answers: pack.questions.map(function (question) {
-          return {
-            questionId: question.id,
-            chosen: answers[question.id] != null ? answers[question.id] : null,
-          };
-        }),
-      };
-      var queue = readJson(QUEUE_KEY, []);
-      if (!Array.isArray(queue)) queue = [];
-      queue = queue.filter(function (a) { return a.clientAttemptId !== attempt.clientAttemptId; });
-      queue.push(attempt);
-      writeJson(QUEUE_KEY, queue);
-      var result = el("div", "card");
-      result.appendChild(el("div", "score",
-        "You scored " + correct + "/" + pack.questions.length + "."));
-      result.appendChild(el("p", "muted",
-        "Your answers are saved on this device and will sync when you have data."));
-      app.appendChild(result);
-      finish.disabled = true;
-      result.scrollIntoView({ behavior: "smooth" });
-    };
-    finishRow.appendChild(finish);
-    app.appendChild(finishRow);
-    window.scrollTo(0, 0);
-  }
-
-  showPacks();
+ function finish(auto){
+  if(finished)return;finished=true;stopTimer();foot.remove();
+  try{localStorage.removeItem(STATE_KEY);}catch(e){}
+  var correct=0;
+  pack.questions.forEach(function(q){if(answers[q.id]===q.answer)correct++;});
+  var attempt={clientAttemptId:pack.manifest.packId+":"+Date.now(),packId:pack.manifest.packId,
+   manifest:pack.manifest,signature:pack.signature,answeredAt:new Date().toISOString(),
+   answers:pack.questions.map(function(q){return{questionId:q.id,chosen:answers[q.id]!=null?answers[q.id]:null};})};
+  var queue=readJson(QUEUE_KEY,[]);if(!Array.isArray(queue))queue=[];
+  queue=queue.filter(function(a){return a.clientAttemptId!==attempt.clientAttemptId;});
+  queue.push(attempt);writeJson(QUEUE_KEY,queue);
+  app.innerHTML="";subtitle.textContent="Offline test submitted — review your answers below.";
+  var result=el("div","card");
+  result.appendChild(el("div","score","You scored "+correct+"/"+total));
+  result.appendChild(el("p","muted",(auto?"Time up — submitted automatically. ":"")+
+   "Your answers are saved on this device and will sync when you have data."));
+  var row=el("div","row"),again=el("button","primary","Retake pack"),back=el("button","ghost","Back to packs");
+  again.onclick=function(){showPack(pack);};back.onclick=showPacks;
+  row.appendChild(again);row.appendChild(back);result.appendChild(row);app.appendChild(result);
+  pack.questions.forEach(function(q,i){
+   var card=el("div","card");card.appendChild(el("div","qmeta","Question "+(i+1)));
+   card.appendChild(el("p","q",q.question));
+   q.options.forEach(function(option,oi){
+    var cls="opt";if(oi===q.answer)cls+=" correct";
+    else if(answers[q.id]===oi)cls+=" wrong";
+    var label=el("label",cls);label.appendChild(el("span","letter","ABCD"[oi]+"."));
+    label.appendChild(el("span",null,option));card.appendChild(label);});
+   var ok=answers[q.id]===q.answer;
+   card.appendChild(el("div","verdict "+(ok?"ok":"bad"),
+     answers[q.id]==null?"Not answered — correct answer: "+"ABCD"[q.answer]
+     :ok?"Correct":"Wrong — correct answer: "+"ABCD"[q.answer]));
+   if(q.explanation)card.appendChild(el("p","expl",q.explanation));
+   app.appendChild(card);});
+  window.scrollTo(0,0);
+ }
+ render();
+}
+showPacks();
 })();
 </script>
 </body>

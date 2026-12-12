@@ -50,7 +50,7 @@ function loadWorker(networkDown: boolean) {
     },
     caches: {
       open: async () => cache,
-      keys: async () => ["tg-jamb-shell-v2"],
+      keys: async () => ["tg-jamb-shell-v3"],
       delete: async () => true,
       match: (request: Request | string) => cache.match(request),
     },
@@ -118,7 +118,7 @@ describe("PWA offline open", () => {
   it("offline shell reads packs and queues answers in the app storage keys", () => {
     expect(offlineHtml).toContain("tg-offline-packs-v1");
     expect(offlineHtml).toContain("tg-offline-pack-queue-v1");
-    expect(offlineHtml).toContain("Practise offline");
+    expect(offlineHtml).toContain("Start exam");
   });
 
   it("never intercepts API or non-GET requests", async () => {
@@ -134,5 +134,13 @@ describe("PWA offline open", () => {
       }),
     });
     expect(post).toBeUndefined();
+  });
+});
+
+describe("offline exam room shell", () => {
+  it("mirrors the online exam room: navigator, timer, submit, review", () => {
+    for (const marker of ["Hide questions","Previous","Next","Submit","Retake pack","You scored","⏱"]) {
+      expect(offlineHtml).toContain(marker);
+    }
   });
 });
