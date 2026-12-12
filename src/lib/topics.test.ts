@@ -2,7 +2,7 @@ import { beforeEach, describe, expect, it, vi } from "vitest";
 import {
   assembleTopicPractice,
   questionsForTopic,
-  topicCountOptions,
+  topicDrillCount,
   topicDrillPath,
   topicListPath,
   topicSessionKey,
@@ -120,18 +120,23 @@ describe("questionsForTopic", () => {
   });
 });
 
-describe("topicCountOptions", () => {
-  it("offers 10, 20 and the whole topic, capped and de-duplicated", () => {
-    expect(topicCountOptions(56)).toEqual([10, 20, 56]);
-    expect(topicCountOptions(20)).toEqual([10, 20]);
-    expect(topicCountOptions(12)).toEqual([10, 12]);
-    expect(topicCountOptions(10)).toEqual([10]);
-    expect(topicCountOptions(7)).toEqual([7]);
-    expect(topicCountOptions(1)).toEqual([1]);
+describe("topicDrillCount", () => {
+  it("defaults to the whole topic — no size chooser", () => {
+    expect(topicDrillCount(56)).toBe(56);
+    expect(topicDrillCount(7)).toBe(7);
+    expect(topicDrillCount(1)).toBe(1);
   });
 
-  it("offers nothing for an empty topic", () => {
-    expect(topicCountOptions(0)).toEqual([]);
+  it("honours a valid count already in the address, so that drill resumes", () => {
+    expect(topicDrillCount(56, "10")).toBe(10);
+    expect(topicDrillCount(56, "20")).toBe(20);
+  });
+
+  it("falls back to the whole topic for an invalid count", () => {
+    expect(topicDrillCount(56, "0")).toBe(56);
+    expect(topicDrillCount(56, "57")).toBe(56);
+    expect(topicDrillCount(56, "abc")).toBe(56);
+    expect(topicDrillCount(56, "2.5")).toBe(56);
   });
 });
 
