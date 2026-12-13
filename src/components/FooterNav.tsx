@@ -43,6 +43,12 @@ export default function FooterNav() {
       <LockedLink href="/practice" className="transition-colors hover:text-tg-blue-deep">
         Practise by subject
       </LockedLink>
+      <LockedLink href="/subjects" className="transition-colors hover:text-tg-blue-deep">
+        JAMB subjects
+      </LockedLink>
+      <LockedLink href="/waec-past-questions" className="transition-colors hover:text-tg-blue-deep">
+        WAEC/GCE past questions
+      </LockedLink>
       <LockedLink href="/" className="transition-colors hover:text-tg-blue-deep">
         Home
       </LockedLink>

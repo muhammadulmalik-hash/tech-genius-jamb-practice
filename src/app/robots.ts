@@ -8,7 +8,7 @@ import { SITE_URL } from "@/lib/seo";
  * shows a result from the current session.
  */
 export default function robots(): MetadataRoute.Robots {
-  const disallow = ["/results", "/control"];
+  const disallow = ["/api/", "/results", "/control"];
   return {
     rules: [
       { userAgent: "*", allow: "/", disallow },
