@@ -52,10 +52,10 @@ export async function POST(request: Request) {
   if (!result.granted) {
     return NextResponse.json({ error: result.reason }, { status: 402 });
   }
-  // Fresh grant only: a repeat verification must not re-send. The
-  // receipt is best-effort — the subscription is already granted,
-  // so a failed email never fails this response.
-  if (!result.alreadyGranted) {
+  // Attempt on every granted verification: the receipt claim is
+  // atomic, so repeats cannot re-send, but a first attempt that
+  // failed (claim released) is retried here instead of lost.
+  {
     await sendSubscriptionReceiptOnce(prisma, {
       reference,
       studentName: user.name,

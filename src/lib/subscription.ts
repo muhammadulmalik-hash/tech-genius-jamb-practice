@@ -222,6 +222,9 @@ export async function grantSubscriptionFromPayment(
 ): Promise<GrantResult> {
   if (!prisma) return { granted: false, reason: "Account storage is not set up yet." };
   if (!verified.ok) return { granted: false, reason: `Payment ${verified.status || "not successful"}.` };
+  if (verified.reference && verified.reference !== reference) {
+    return { granted: false, reason: "That payment reference does not match." };
+  }
   if (verified.currency !== "NGN") {
     return { granted: false, reason: `Payment was charged in ${verified.currency || "an unknown currency"}, not Naira.` };
   }
@@ -260,7 +263,11 @@ export async function grantSubscriptionFromPayment(
   // passes the transaction fee on to the payer, so a payment that
   // covers the plan price grants access. Paying less never does,
   // and overpaying buys no extra days.
-  if (verified.amountKobo < priceNgn * 100) {
+  // Floor is the higher of today's plan price and the amount
+  // snapshotted when checkout started, so a later price change
+  // can never make an old checkout grant for less than it quoted.
+  const floorKobo = Math.max(priceNgn * 100, payment.amountKobo ?? 0);
+  if (verified.amountKobo < floorKobo) {
     return { granted: false, reason: `Payment is less than the ${label} price.` };
   }
   const paidAt = verified.paidAt ?? new Date();
@@ -303,6 +310,17 @@ export async function grantSubscriptionFromPayment(
     return { alreadyGranted: false as const, startsAt, endsAt };
   });
   if (outcome.alreadyGranted) {
+    if (isCentreSeats) {
+      const startsAt = payment.paidAt ?? paidAt;
+      return {
+        granted: true,
+        startsAt,
+        endsAt: new Date(startsAt.getTime() + durationDays * 24 * 60 * 60 * 1000),
+        alreadyGranted: true,
+        planLabel: label,
+        durationDays,
+      };
+    }
     const existing = await prisma.subscription.findFirst({
       where: { userId },
       orderBy: { endsAt: "desc" },

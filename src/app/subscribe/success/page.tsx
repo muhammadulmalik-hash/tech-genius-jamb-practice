@@ -56,7 +56,7 @@ export default async function SubscribeSuccessPage({
       // granted, so a failed email never fails this page. Without
       // this, a payment confirmed here (rather than by the webhook
       // or the verify API) grants access but never emails a receipt.
-      if (result.granted && !result.alreadyGranted && prisma) {
+      if (result.granted && prisma) {
         try {
           await sendSubscriptionReceiptOnce(prisma, {
             reference,

@@ -33,7 +33,7 @@ export default async function CentreSeatsSuccessPage({
         message = result.alreadyGranted
           ? "This payment was already confirmed — your seats are on your dashboard."
           : `Payment confirmed — ${result.planLabel}. Seats are ready on your dashboard; students consume one each when they join.`;
-        if (!result.alreadyGranted && prisma) {
+        if (prisma) {
           await sendSubscriptionReceiptOnce(prisma, {
             reference,
             studentName: user.name,

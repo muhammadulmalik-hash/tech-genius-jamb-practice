@@ -41,7 +41,7 @@ function verified(paidAt: Date) {
     amountKobo: 300000,
     paidAt,
     email: "student@example.com",
-    reference: "ref",
+    reference: "", // empty = not asserted; mismatch test sets it explicitly
   };
 }
 
@@ -275,6 +275,31 @@ describe("grantSubscriptionFromPayment — simultaneous verification race", () =
       grantSubscriptionFromPayment("owner-1", "ref-seats-race", { ...verified(paidAt), amountKobo: 2000000 }),
     ]);
     expect(mocks.seatCreateMany).toHaveBeenCalledTimes(1);
+    expect(mocks.create).not.toHaveBeenCalled();
+  });
+});
+
+describe("grantSubscriptionFromPayment — audit guards", () => {
+  it("refuses when Paystack verified a different reference", async () => {
+    const paidAt = new Date("2026-12-13T10:00:00.000Z");
+    mocks.create.mockClear();
+    mocks.findUnique.mockResolvedValue({ userId: "user-1", status: "initialized", plan: "week", durationDays: 7, amountKobo: 50000 });
+    const result = await grantSubscriptionFromPayment("user-1", "ref-a", {
+      ...verified(paidAt), amountKobo: 50000, reference: "ref-b",
+    });
+    expect(result.granted).toBe(false);
+    expect(mocks.create).not.toHaveBeenCalled();
+  });
+
+  it("refuses below the amount snapshotted at checkout even if plan price dropped", async () => {
+    const paidAt = new Date("2026-12-13T10:00:00.000Z");
+    mocks.create.mockClear();
+    // Checkout quoted ₦3,000 (legacy snapshot); paying ₦1,500 must not grant.
+    mocks.findUnique.mockResolvedValue({ userId: "user-1", status: "initialized", plan: "month", durationDays: 30, amountKobo: 300000 });
+    const result = await grantSubscriptionFromPayment("user-1", "ref-snap", {
+      ...verified(paidAt), amountKobo: 150000, reference: "ref-snap",
+    });
+    expect(result.granted).toBe(false);
     expect(mocks.create).not.toHaveBeenCalled();
   });
 });
