@@ -31,7 +31,7 @@ export const SUBSCRIPTION_PLANS: SubscriptionPlan[] = [
 
 /** Centre seats: per student per 3 months, minimum 10 students.
  *  Centre dashboard only — never in the student plan picker. */
-export const CENTRE_SEAT_PRICE_NGN = 2500;
+export const CENTRE_SEAT_PRICE_NGN = 2000;
 export const CENTRE_SEAT_MIN_STUDENTS = 10;
 /** Seats are sold in multiples of 10 (10, 20, 30, …). */
 export const CENTRE_SEAT_STEP = 10;

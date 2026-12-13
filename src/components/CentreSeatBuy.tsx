@@ -10,7 +10,7 @@ import {
 } from "@/lib/pricing";
 
 /** Buy centre seats by quantity — dashboard only. Server prices
- * quantity × ₦2,500; one tap opens Paystack checkout. */
+ * quantity × ₦2,000; one tap opens Paystack checkout. */
 export default function CentreSeatBuy({ centreId }: { centreId: string }) {
   const [quantity, setQuantity] = useState(CENTRE_SEAT_MIN_STUDENTS);
   const [error, setError] = useState("");

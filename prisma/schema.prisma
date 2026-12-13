@@ -607,7 +607,7 @@ model CentreMember {
   @@index([userId])
 }
 
-/// One purchased centre seat (₦2,500 for 3 months). Buying creates
+/// One purchased centre seat (₦2,000 for 3 months). Buying creates
 /// quantity rows; a student joining consumes one unassigned (or
 /// expired) seat, which grants them 90 days and is occupied until
 /// expiresAt, then it can be consumed again.

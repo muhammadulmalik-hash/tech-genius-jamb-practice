@@ -6,7 +6,7 @@ import { CENTRE_SEAT_DAYS, CENTRE_SEAT_PRICE_NGN, isValidSeatQuantity } from "@/
 import { SITE_URL } from "@/lib/seo";
 
 /**
- * Buy centre seats by quantity: ₦2,500 per student for 3 months,
+ * Buy centre seats by quantity: ₦2,000 per student for 3 months,
  * minimum 10, multiples of 10. Owner only; the server prices quantity × seat
  * price — the browser never sends an amount. Seats are created
  * only after Paystack verification (success page / webhook);
