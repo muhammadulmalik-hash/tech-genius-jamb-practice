@@ -57,6 +57,15 @@ export function planById(id: unknown): SubscriptionPlan | null {
   return SUBSCRIPTION_PLANS.find((p) => p.id === id) ?? null;
 }
 
+/**
+ * Deep link that opens checkout for one plan — used in emails so
+ * each plan's link goes straight to its Paystack checkout (after
+ * sign-in if needed): /subscribe?plan=week | month | term | year.
+ */
+export function planCheckoutPath(planId: SubscriptionPlan["id"]): string {
+  return `/subscribe?plan=${planId}`;
+}
+
 /** The monthly plan price in Naira. */
 export function getMonthlyPriceNgn(): number {
   return MONTHLY_PRICE_NGN;
