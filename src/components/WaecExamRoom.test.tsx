@@ -745,88 +745,6 @@ describe("WaecExamRoom — delivery", () => {
     expect(runFetches().some((u) => u.includes("indices=10,11,12,13,14,15,16,17,18,19"))).toBe(true);
     expect(runFetches().some((u) => u.includes("indices=20,21,22,23,24"))).toBe(true);
   });
-
-  it("a free user can view and jump to any question; the banner comes only on answering an 11th distinct question, and changing an existing answer stays allowed", async () => {
-    // Default mock serves every stem (viewing is free) and the
-    // room is unsubscribed by default.
-    const el = renderRoom({ questionIds: makeQuestions(12).map((q) => q.id) });
-    await flush();
-    const jump = async (n: number) => {
-      act(() => {
-        el.querySelector(`button[aria-label="Question ${n}"]`)!.dispatchEvent(
-          new MouseEvent("click", { bubbles: true }),
-        );
-      });
-      await flush();
-    };
-    // Jump straight past the free answers: stems show, no banner.
-    await jump(12);
-    expect(el.textContent).toContain("Question 12 of 12");
-    expect(el.textContent).toContain("WAEC question 12?");
-    await jump(11);
-    expect(el.textContent).toContain("WAEC question 11?");
-    expect(el.textContent).not.toContain(
-      "You have answered your 10 free questions",
-    );
-    // Answer 10 distinct questions: the 10th brings no banner.
-    await jump(1);
-    for (let n = 1; n <= 10; n += 1) {
-      act(() => {
-        buttonByText(`Q${n} option A`).click();
-      });
-      if (n < 10) {
-        act(() => {
-          buttonByText("Next →").click();
-        });
-        await flush();
-      }
-    }
-    expect(el.textContent).toContain("10 of 12 answered");
-    expect(el.textContent).not.toContain(
-      "You have answered your 10 free questions",
-    );
-    // Changing one of the 10 answers stays allowed.
-    await jump(1);
-    act(() => {
-      buttonByText("Q1 option B").click();
-    });
-    expect(el.textContent).not.toContain(
-      "You have answered your 10 free questions",
-    );
-    expect(el.textContent).toContain("10 of 12 answered");
-    expect(buttonByText("Q1 option B").getAttribute("aria-pressed")).toBe("true");
-    // Viewing an 11th distinct question is still free; trying
-    // to answer it shows the banner above the question — the
-    // stem and navigator stay up, and the pick is not recorded.
-    await jump(12);
-    expect(el.textContent).toContain("WAEC question 12?");
-    expect(el.textContent).not.toContain(
-      "You have answered your 10 free questions",
-    );
-    act(() => {
-      buttonByText("Q12 option A").click();
-    });
-    expect(el.textContent).toContain("You have answered your 10 free questions");
-    expect(el.textContent).toContain(
-      "You can keep viewing and jumping to any question.",
-    );
-    expect(el.textContent).toContain("WAEC question 12?");
-    expect(el.querySelector('[aria-label="Question navigator"]')).not.toBeNull();
-    expect(el.textContent).toContain("10 of 12 answered");
-    expect(buttonByText("Q12 option A").getAttribute("aria-pressed")).toBe("false");
-    // Keep viewing dismisses the banner; jumping on still works.
-    act(() => {
-      buttonByText("Keep viewing questions").click();
-    });
-    expect(el.textContent).not.toContain(
-      "You have answered your 10 free questions",
-    );
-    await jump(11);
-    expect(el.textContent).toContain("WAEC question 11?");
-    expect(el.textContent).not.toContain(
-      "You have answered your 10 free questions",
-    );
-  });
 });
 
 describe("WaecExamRoom — jump-to-question navigator", () => {
@@ -1033,7 +951,7 @@ describe("WaecExamRoom — submitting", () => {
     expect(el.textContent).toContain("You did not answer this question.");
   });
 
-  it("shows the capped note when the server scored only their 10 free questions", async () => {
+  it("shows the capped note when the server scored only the first 10", async () => {
     const review: WaecReviewItem[] = QUESTIONS.slice(0, 1).map((q) => ({
       id: q.id,
       displayNumber: 1,
@@ -1070,7 +988,7 @@ describe("WaecExamRoom — submitting", () => {
     await act(async () => {
       buttonByText("Tap again to submit").click();
     });
-    expect(el.textContent).toContain("This is your score for your 10 free questions.");
+    expect(el.textContent).toContain("This is your score for the first 10 questions.");
   });
 
   it("never submits a 0-answer test, and never shows a review for one", async () => {
@@ -1383,31 +1301,6 @@ describe("WaecExamRoom — answer persistence", () => {
     });
     await flush();
     expect(el.textContent).toContain("Question 10 of 12");
-  });
-
-  it("resumes with 10 answers saved straight into taking, not the banner", async () => {
-    const el = renderRoom({
-      questionIds: makeQuestions(12).map((q) => q.id),
-      initialAnswers: [...Array(10).fill("A"), null, null],
-      initialCurrent: 10,
-    });
-    await flush();
-    // Taking, on question 11, answers kept, no banner yet.
-    expect(el.textContent).toContain("Question 11 of 12");
-    expect(el.textContent).toContain("WAEC question 11?");
-    expect(el.textContent).toContain("10 of 12 answered");
-    expect(el.textContent).not.toContain(
-      "You have answered your 10 free questions",
-    );
-    // The banner returns only on answering that 11th question,
-    // with the question still visible and the pick unrecorded.
-    act(() => {
-      buttonByText("Q11 option A").click();
-    });
-    expect(el.textContent).toContain("You have answered your 10 free questions");
-    expect(el.textContent).toContain("WAEC question 11?");
-    expect(el.textContent).toContain("10 of 12 answered");
-    expect(buttonByText("Q11 option A").getAttribute("aria-pressed")).toBe("false");
   });
 
   it("saves on pagehide with a keepalive request", async () => {

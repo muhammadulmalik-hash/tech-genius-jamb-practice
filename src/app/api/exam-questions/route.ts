@@ -191,11 +191,7 @@ async function serveRun(userId: string, sessionKey: string, rawIndices: string) 
   // nowhere: the stems the budget allows are served, the rest
   // are refused entries. A subscriber is never checked.
   let allowed: Set<number> | null = null;
-  // Viewing is free in ordinary Practice/Mock: a student may open
-  // and jump to any question. Only the level-check diagnostic pin
-  // keeps the 10-stem budget, so its designed 10 cannot be used
-  // to read the whole mock before subscribing.
-  if (sessionKey.startsWith("level:mock:") && !(await hasActiveSubscription(userId))) {
+  if (!(await hasActiveSubscription(userId))) {
     const decisions = await checkQuestionRun(userId, sessionKey, indices);
     if (decisions === null) {
       // The pin was there a moment ago and its row is gone now.
@@ -275,7 +271,7 @@ async function serveOne(userId: string, sessionKey: string, url: URL) {
   // refused fetch never leaks the question it asked for. A
   // prefetch only checks the budget and records nothing: the
   // view is recorded when the student opens the question.
-  if (sessionKey.startsWith("level:mock:") && !(await hasActiveSubscription(userId))) {
+  if (!(await hasActiveSubscription(userId))) {
     if (isPrefetch) {
       const decision = await checkQuestionView(userId, sessionKey, index);
       if (decision === null) {
@@ -291,11 +287,6 @@ async function serveOne(userId: string, sessionKey: string, url: URL) {
       }
       if (!view.allowed) return viewBudgetRefused();
     }
-  } else if (!isPrefetch && !(await hasActiveSubscription(userId))) {
-    // Ordinary test: record the opened question (telemetry for
-    // the funnel) but never refuse the stem — the subscribe
-    // prompt now comes only when answering an 11th question.
-    await recordQuestionView(userId, sessionKey, index);
   }
   const bank = await loadQuestionBank(pinned.subject, pinned.batch);
   const found = bank.find((q) => q.id === pinned.id);

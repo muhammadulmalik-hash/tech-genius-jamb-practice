@@ -45,54 +45,48 @@ describe("buildFunnelReport", () => {
     mocks.findMany.mockResolvedValue([
       // Facebook group, jamb-practice: signed up, never started.
       user({ utmSource: "facebook", utmMedium: "group", utmCampaign: "jamb-practice" }),
-      // Facebook group, jamb-practice: started and viewed 10
-      // stems, but finished no attempt — viewing alone no longer
-      // reaches the 10-question point.
+      // Facebook group, jamb-practice: started, viewed all 10 free stems.
       user({
         utmSource: "facebook",
         utmMedium: "group",
         utmCampaign: "jamb-practice",
         examSessions: [session(10)],
       }),
-      // Nairaland thread: started, finished a test with exactly
-      // 10 answered, paid once.
+      // Nairaland thread: started, finished a test with 12 answered, paid once.
       user({
         utmSource: "nairaland",
         utmMedium: "thread",
         utmCampaign: "jamb-practice",
         examSessions: [session(3)],
-        attempts: [attempt(10)],
+        attempts: [attempt(12)],
         subscriptions: [{ id: "sub-1" }],
       }),
-      // Direct (no tagged link): viewed 10 stems and finished a
-      // test with 15 answered; paid twice — a renewal.
+      // Direct (no tagged link): paid twice — a renewal.
       user({
         examSessions: [session(10)],
         attempts: [attempt(15)],
         subscriptions: [{ id: "sub-2" }, { id: "sub-3" }],
       }),
-      // Facebook profile: started, viewed 9 stems and finished
-      // with 9 answered — short of the 10-question point.
+      // Facebook profile: started, viewed 9 stems — short of the 10-question point.
       user({
         utmSource: "facebook",
         utmMedium: "profile",
         utmCampaign: "jamb-practice",
         examSessions: [session(9)],
-        attempts: [attempt(9)],
       }),
     ]);
     const report = await buildFunnelReport();
     expect(report?.totals).toMatchObject({
       signups: 5,
       firstTest: 4,
-      tenReached: 2,
-      paywallShown: 2,
+      tenReached: 3,
+      paywallShown: 3,
       paid: 2,
       renewed: 1,
     });
     expect(report?.totals.rates).toMatchObject({
       firstTest: 0.8,
-      tenReached: 0.4,
+      tenReached: 0.6,
       paid: 0.4,
       renewedOfPaid: 0.5,
     });
@@ -108,8 +102,8 @@ describe("buildFunnelReport", () => {
     expect(byKey.get("facebook / group / jamb-practice")).toMatchObject({
       signups: 2,
       firstTest: 1,
-      tenReached: 0,
-      paywallShown: 0,
+      tenReached: 1,
+      paywallShown: 1,
       paid: 0,
       renewed: 0,
     });
@@ -117,7 +111,6 @@ describe("buildFunnelReport", () => {
       signups: 1,
       firstTest: 1,
       tenReached: 1,
-      paywallShown: 1,
       paid: 1,
       renewed: 0,
     });
@@ -125,7 +118,6 @@ describe("buildFunnelReport", () => {
       signups: 1,
       firstTest: 1,
       tenReached: 1,
-      paywallShown: 1,
       paid: 1,
       renewed: 1,
     });
