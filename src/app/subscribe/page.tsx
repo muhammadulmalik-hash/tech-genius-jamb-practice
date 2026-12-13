@@ -110,10 +110,6 @@ export default async function SubscribePage({
               next={next}
               verb={active ? "Extend subscription" : latest ? "Renew subscription" : "Pay with Paystack"}
             />
-            <p className="mt-2 text-xs text-slate-500">
-              Charged in Naira. Your access starts only after the payment is verified — you
-              will be taken back here once it is confirmed.
-            </p>
           </>
         ) : (
           <p className="alert alert-warn mt-4">
