@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useState } from "react";
 import { formatNaira, SUBSCRIPTION_PLANS, type SubscriptionPlan } from "@/lib/pricing";
 
 /**
@@ -16,31 +16,27 @@ export default function PlanPicker({
   next,
   verb,
   defaultPlanId = "term",
-  autoStart = false,
 }: {
   endpoint: string;
   extraBody?: Record<string, string>;
   next?: string;
   verb: string;
   defaultPlanId?: SubscriptionPlan["id"];
-  /** Deep link (?plan=…): open checkout for the preselected plan on load. */
-  autoStart?: boolean;
 }) {
   const [selected, setSelected] = useState<SubscriptionPlan>(
     SUBSCRIPTION_PLANS.find((p) => p.id === defaultPlanId) ?? SUBSCRIPTION_PLANS[1],
   );
   const [error, setError] = useState("");
-  const [loading, setLoading] = useState(autoStart);
-  const autoStarted = useRef(false);
+  const [loading, setLoading] = useState(false);
 
-  async function start(plan: SubscriptionPlan = selected) {
+  async function start() {
     setError("");
     setLoading(true);
     try {
       const res = await fetch(endpoint, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ ...extraBody, plan: plan.id, ...(next ? { next } : {}) }),
+        body: JSON.stringify({ ...extraBody, plan: selected.id, ...(next ? { next } : {}) }),
       });
       const data = (await res.json().catch(() => ({}))) as {
         authorizationUrl?: string;
@@ -58,22 +54,8 @@ export default function PlanPicker({
     }
   }
 
-  useEffect(() => {
-    if (!autoStart || autoStarted.current) return;
-    autoStarted.current = true;
-    void start(selected);
-    // Runs once on mount for the deep-linked plan only.
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [autoStart]);
-
   return (
     <div>
-      {autoStart && loading && !error && (
-        <p className="alert alert-info mt-4" role="status">
-          Taking you to checkout for {selected.name} — {formatNaira(selected.priceNgn)} for{" "}
-          {selected.durationLabel}…
-        </p>
-      )}
       <div className="mt-4 grid gap-3 sm:grid-cols-2" role="radiogroup" aria-label="Choose a plan">
         {SUBSCRIPTION_PLANS.map((plan) => {
           const active = plan.id === selected.id;
@@ -83,7 +65,6 @@ export default function PlanPicker({
               type="button"
               role="radio"
               aria-checked={active}
-              disabled={loading}
               onClick={() => setSelected(plan)}
               className={`rounded-2xl border-2 px-4 py-4 text-left transition ${
                 active
