@@ -3,7 +3,7 @@
  *
  * A tutorial centre gets a partner account and sees its cohort:
  * who practised, activity aggregates, cohort weak topics. Centre
- * seats (₦2,500/student/3 months, min 10, dashboard only) are
+ * seats (₦2,000/student/3 months, min 10, dashboard only) are
  * bought by quantity through Paystack; a student joining
  * consumes one available seat and gains 90 days. Student
  * pricing ladder lives in ./pricing.

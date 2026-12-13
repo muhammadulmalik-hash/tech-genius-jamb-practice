@@ -2,6 +2,7 @@ import { describe, expect, it } from "vitest";
 import {
   CENTRE_SEAT_MIN_STUDENTS,
   CENTRE_SEAT_PRICE_NGN,
+  isValidSeatQuantity,
   formatNaira,
   getMonthlyPriceKobo,
   getMonthlyPriceNgn,
@@ -28,10 +29,18 @@ describe("pricing ladder", () => {
     expect(getMonthlyPriceKobo()).toBe(150000);
   });
 
-  it("centre seats are ₦2,500 per student per 3 months, minimum 10, not a student plan", () => {
-    expect(CENTRE_SEAT_PRICE_NGN).toBe(2500);
+  it("centre seats are ₦2,000 per student per 3 months, minimum 10, not a student plan", () => {
+    expect(CENTRE_SEAT_PRICE_NGN).toBe(2000);
     expect(CENTRE_SEAT_MIN_STUDENTS).toBe(10);
     expect(SUBSCRIPTION_PLANS.some((p) => p.priceNgn === CENTRE_SEAT_PRICE_NGN && p.days === 90)).toBe(false);
+    // Minimum 10, multiples of 10 only.
+    expect(isValidSeatQuantity(10)).toBe(true);
+    expect(isValidSeatQuantity(20)).toBe(true);
+    expect(isValidSeatQuantity(500)).toBe(true);
+    expect(isValidSeatQuantity(0)).toBe(false);
+    expect(isValidSeatQuantity(9)).toBe(false);
+    expect(isValidSeatQuantity(15)).toBe(false);
+    expect(isValidSeatQuantity(510)).toBe(false);
   });
 
   it("planById only accepts real plan ids", () => {

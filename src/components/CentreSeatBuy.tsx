@@ -4,16 +4,18 @@ import { useState } from "react";
 import {
   CENTRE_SEAT_MIN_STUDENTS,
   CENTRE_SEAT_PRICE_NGN,
+  CENTRE_SEAT_STEP,
   formatNaira,
+  isValidSeatQuantity,
 } from "@/lib/pricing";
 
 /** Buy centre seats by quantity — dashboard only. Server prices
- * quantity × ₦2,500; one tap opens Paystack checkout. */
+ * quantity × ₦2,000; one tap opens Paystack checkout. */
 export default function CentreSeatBuy({ centreId }: { centreId: string }) {
   const [quantity, setQuantity] = useState(CENTRE_SEAT_MIN_STUDENTS);
   const [error, setError] = useState("");
   const [loading, setLoading] = useState(false);
-  const valid = Number.isFinite(quantity) && quantity >= CENTRE_SEAT_MIN_STUDENTS && quantity <= 500;
+  const valid = isValidSeatQuantity(quantity);
 
   async function start() {
     if (!valid) return;
@@ -46,12 +48,13 @@ export default function CentreSeatBuy({ centreId }: { centreId: string }) {
       <div className="flex flex-wrap items-end gap-3">
         <label className="text-sm">
           <span className="mb-1 block font-semibold text-slate-600">
-            Seats (minimum {CENTRE_SEAT_MIN_STUDENTS})
+            Seats (multiples of {CENTRE_SEAT_STEP}, minimum {CENTRE_SEAT_MIN_STUDENTS})
           </span>
           <input
             type="number"
             min={CENTRE_SEAT_MIN_STUDENTS}
             max={500}
+            step={CENTRE_SEAT_STEP}
             value={quantity}
             onChange={(e) => setQuantity(Math.floor(Number(e.target.value)))}
             className="w-28 rounded-xl border border-slate-300 px-3 py-2"
@@ -65,7 +68,7 @@ export default function CentreSeatBuy({ centreId }: { centreId: string }) {
       </div>
       {!valid && (
         <p className="mt-2 text-sm text-slate-600">
-          Choose between {CENTRE_SEAT_MIN_STUDENTS} and 500 seats.
+          Choose a multiple of {CENTRE_SEAT_STEP} — 10, 20, 30, up to 500 seats.
         </p>
       )}
       {error && (

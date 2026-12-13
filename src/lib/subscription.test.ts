@@ -93,7 +93,7 @@ function verified(paidAt: Date) {
     });
     const result = await grantSubscriptionFromPayment("owner-1", "ref-seats", {
       ...verified(paidAt),
-      amountKobo: 2500000,
+      amountKobo: 2000000,
     });
     expect(result).toMatchObject({ granted: true, durationDays: 90 });
     expect(mocks.seatCreateMany).toHaveBeenCalledWith({
@@ -110,7 +110,7 @@ function verified(paidAt: Date) {
     });
     const result = await grantSubscriptionFromPayment("owner-1", "ref-seats-under", {
       ...verified(paidAt),
-      amountKobo: 250000,
+      amountKobo: 200000,
     });
     expect(result.granted).toBe(false);
     expect(mocks.seatCreateMany).not.toHaveBeenCalled();
