@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="420" viewBox="0 0 640 420" role="img">
+<rect x="0" y="0" width="640" height="420" fill="#ffffff"/>
+<defs>
+<marker id="arrN" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#12324a"/></marker>
+<marker id="arrB" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1f7ac0"/></marker>
+<marker id="arrG" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1a936f"/></marker>
+<marker id="arrR" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#c0392b"/></marker>
+</defs>
+<g font-family="Arial, Helvetica, sans-serif" fill="#12324a">
+<rect x="60.0" y="55.0" width="520.0" height="160.0" rx="0" fill="#dff1ff" stroke="none" stroke-width="0"/>
+<rect x="60.0" y="215.0" width="520.0" height="160.0" rx="0" fill="#cfe6d8" stroke="none" stroke-width="0"/>
+<rect x="60.0" y="55.0" width="520.0" height="320.0" rx="0" fill="none" stroke="#12324a" stroke-width="3"/>
+<line x1="60.0" y1="215.0" x2="580.0" y2="215.0" stroke="#12324a" stroke-width="3" stroke-linecap="round"/>
+<text x="128.0" y="92.0" font-size="24" text-anchor="start" font-weight="bold" fill="#1f7ac0" >Water</text>
+<text x="128.0" y="120.0" font-size="20" text-anchor="start" font-weight="normal" fill="#1f7ac0" >n = 1.33</text>
+<text x="128.0" y="330.0" font-size="24" text-anchor="start" font-weight="bold" fill="#1a936f" >Glass</text>
+<text x="128.0" y="358.0" font-size="20" text-anchor="start" font-weight="normal" fill="#1a936f" >n = 1.52</text>
+<line x1="320.0" y1="70.0" x2="320.0" y2="365.0" stroke="#12324a" stroke-width="2.5" stroke-linecap="round" stroke-dasharray="9 7"/>
+<text x="334.0" y="84.0" font-size="17" text-anchor="start" font-weight="normal" fill="#12324a" >normal</text>
+<line x1="202.9" y1="345.1" x2="320.0" y2="215.0" stroke="#c0392b" stroke-width="4" stroke-linecap="round" marker-end="url(#arrR)"/>
+<text x="194.9" y="371.1" font-size="17" text-anchor="middle" font-weight="normal" fill="#c0392b" >incident ray</text>
+<path d="M320.0,287.0 A72,72 0 0 1 271.8,268.5" fill="none" stroke="#c0392b" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="278.0" y="307.0" font-size="28" text-anchor="middle" font-weight="bold" fill="#c0392b" >i</text>
+<line x1="320.0" y1="215.0" x2="548.0" y2="215.0" stroke="#1f7ac0" stroke-width="4" stroke-linecap="round" marker-end="url(#arrB)"/>
+<text x="455.0" y="193.0" font-size="17" text-anchor="middle" font-weight="normal" fill="#1f7ac0" >refracted ray along boundary</text>
+<path d="M320,181 L354,181 L354,215" fill="none" stroke="#1f7ac0" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="372.0" y="175.0" font-size="18" text-anchor="start" font-weight="bold" fill="#1f7ac0" >90°</text>
+<text x="320.0" y="36.0" font-size="21" text-anchor="middle" font-weight="bold" fill="#12324a" >Critical angle: glass → water</text>
+<text x="455.0" y="398.0" font-size="17" text-anchor="middle" font-weight="normal" fill="#c0392b" >i = critical angle</text>
+</g>
+</svg>
