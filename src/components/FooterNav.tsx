@@ -34,19 +34,19 @@ export default function FooterNav() {
 
   return (
     <nav
-      className="flex flex-wrap items-center justify-center gap-x-6 gap-y-2 text-sm font-semibold text-slate-600"
+      className="flex flex-wrap items-center justify-center gap-2 text-sm font-semibold"
       aria-label="Footer navigation"
     >
-      <LockedLink href="/mock" className="transition-colors hover:text-tg-blue-deep">
+      <LockedLink href="/mock" className="rounded-xl bg-tg-cream px-3.5 py-2 text-tg-blue-deep ring-1 ring-orange-100 transition-colors hover:bg-tg-mist">
         Mock exam
       </LockedLink>
-      <LockedLink href="/practice" className="transition-colors hover:text-tg-blue-deep">
+      <LockedLink href="/practice" className="rounded-xl bg-tg-cream px-3.5 py-2 text-tg-blue-deep ring-1 ring-orange-100 transition-colors hover:bg-tg-mist">
         Practise by subject
       </LockedLink>
-      <LockedLink href="/" className="transition-colors hover:text-tg-blue-deep">
+      <LockedLink href="/" className="rounded-xl bg-tg-cream px-3.5 py-2 text-tg-blue-deep ring-1 ring-orange-100 transition-colors hover:bg-tg-mist">
         Home
       </LockedLink>
-      <LockedLink href="/privacy" className="transition-colors hover:text-tg-blue-deep">
+      <LockedLink href="/privacy" className="rounded-xl bg-tg-cream px-3.5 py-2 text-tg-blue-deep ring-1 ring-orange-100 transition-colors hover:bg-tg-mist">
         Privacy
       </LockedLink>
     </nav>
