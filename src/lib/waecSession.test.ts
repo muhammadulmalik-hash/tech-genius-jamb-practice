@@ -1,7 +1,7 @@
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import {
   WAEC_FREE_TEST_LIMIT,
-  WAEC_FREE_VIEW_LIMIT,
+  WAEC_FREE_ANSWERS,
   addWaecViewedIndex,
   checkWaecQuestionRun,
   checkWaecQuestionView,
@@ -149,7 +149,7 @@ describe("the WAEC view budget (pure)", () => {
     expect(checkWaecViewBudget(viewed, 9)).toEqual({ allowed: true, alreadyViewed: false });
     const full = [...viewed, 9];
     expect(checkWaecViewBudget(full, 10)).toEqual({ allowed: false, alreadyViewed: false });
-    expect(WAEC_FREE_VIEW_LIMIT).toBe(10);
+    expect(WAEC_FREE_ANSWERS).toBe(10);
   });
 
   it("always allows re-opening a question already viewed, however full the budget is", () => {

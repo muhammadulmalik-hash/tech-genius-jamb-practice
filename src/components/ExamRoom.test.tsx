@@ -1033,6 +1033,38 @@ describe("ExamRoom leave auto-submit", () => {
     );
   }
 
+  /** The new delivery: viewing/jumping to any question is
+   * free, so every stem is served; only answering an 11th
+   * distinct question prompts (in the room, not here). */
+  function serveAllLeaveQuestions() {
+    fetchMock.mockImplementation(async (url: string) => {
+      const u = new URL(url, "http://localhost");
+      if (u.pathname === "/api/attempts") {
+        return { ok: true, json: async () => ({ ok: true }) } as Response;
+      }
+      const run = u.searchParams.get("indices");
+      if (run !== null) {
+        return runResponse(LEAVE_QUESTIONS, run.split(",").map(Number));
+      }
+      const index = Number(u.searchParams.get("index"));
+      return {
+        ok: true,
+        json: async () => ({ question: LEAVE_QUESTIONS[index] }),
+      } as Response;
+    });
+  }
+
+  /** Answer questions 1–10 (option A each), ending on Q10. */
+  async function answerFirst10() {
+    for (let i = 0; i < 10; i += 1) {
+      const radio = container.querySelector(
+        'input[type="radio"]',
+      ) as HTMLInputElement;
+      await click(radio);
+      if (i < 9) await click(buttonWith("Next"));
+    }
+  }
+
   async function leavePage() {
     await act(async () => {
       window.dispatchEvent(new Event("pagehide"));
@@ -1099,20 +1131,120 @@ describe("ExamRoom leave auto-submit", () => {
   });
 
   it("does not auto-submit when the subscribe prompt is showing", async () => {
+    serveAllLeaveQuestions();
     await renderLeaveRoom();
     await click(buttonWith("Start practice"));
-    // Answer 10 questions: the 10th brings up the subscribe prompt.
-    for (let i = 0; i < 10; i += 1) {
-      const radio = container.querySelector(
-        'input[type="radio"]',
-      ) as HTMLInputElement;
-      await click(radio);
-      if (i < 9) await click(buttonWith("Next"));
-    }
-    expect(container.textContent).toContain("You have used your 10 free answers");
+    // Answer 10 questions: the 10th answer brings up no prompt.
+    await answerFirst10();
+    expect(container.textContent).toContain("10 of 12 answered");
+    expect(container.textContent).not.toContain(
+      "You have answered your 10 free questions",
+    );
+    // Viewing the 11th question is free too; only trying to
+    // answer it brings up the subscribe prompt.
+    await click(buttonWith("Next"));
+    expect(container.textContent).toContain(LEAVE_QUESTIONS[10].question);
+    expect(container.textContent).not.toContain(
+      "You have answered your 10 free questions",
+    );
+    const radio = container.querySelector(
+      'input[type="radio"]',
+    ) as HTMLInputElement;
+    await click(radio);
+    expect(container.textContent).toContain(
+      "You have answered your 10 free questions",
+    );
     await leavePage();
     expect(submittedAttempts()).toHaveLength(0);
     expect(push).not.toHaveBeenCalled();
+  });
+
+  it("a free user can view and jump to any question; the prompt comes only on answering an 11th distinct question, and changing an existing answer stays allowed", async () => {
+    serveAllLeaveQuestions();
+    await renderLeaveRoom();
+    await click(buttonWith("Start practice"));
+    // Jump straight past the free answers, both ways: stems
+    // show, no prompt — viewing/jumping is free.
+    await click(navButton(12));
+    expect(container.textContent).toContain("Question 12 of 12");
+    expect(container.textContent).toContain(LEAVE_QUESTIONS[11].question);
+    await click(navButton(11));
+    expect(container.textContent).toContain(LEAVE_QUESTIONS[10].question);
+    expect(container.textContent).not.toContain(
+      "You have answered your 10 free questions",
+    );
+    // Answer 10 distinct questions: still no prompt.
+    await click(navButton(1));
+    await answerFirst10();
+    expect(container.textContent).toContain("10 of 12 answered");
+    expect(container.textContent).not.toContain(
+      "You have answered your 10 free questions",
+    );
+    // Changing one of the 10 answers stays allowed.
+    await click(navButton(1));
+    const radios = container.querySelectorAll('input[type="radio"]');
+    await click(radios[1] as HTMLInputElement);
+    expect(container.textContent).not.toContain(
+      "You have answered your 10 free questions",
+    );
+    expect(container.textContent).toContain("10 of 12 answered");
+    expect(
+      (container.querySelectorAll('input[type="radio"]')[1] as HTMLInputElement)
+        .checked,
+    ).toBe(true);
+    // Trying to answer an 11th distinct question prompts, and
+    // that pick is not recorded.
+    await click(navButton(12));
+    expect(container.textContent).toContain(LEAVE_QUESTIONS[11].question);
+    const radio = container.querySelector(
+      'input[type="radio"]',
+    ) as HTMLInputElement;
+    await click(radio);
+    expect(container.textContent).toContain(
+      "You have answered your 10 free questions",
+    );
+    expect(container.textContent).toContain("Submit with my 10 answers");
+    // Keep viewing returns to the question, still unanswered.
+    await click(buttonWith("Keep viewing questions"));
+    expect(container.textContent).toContain(LEAVE_QUESTIONS[11].question);
+    expect(container.textContent).toContain("10 of 12 answered");
+    expect(container.textContent).not.toContain(
+      "You have answered your 10 free questions",
+    );
+  });
+
+  it("resumes with 10 answers saved straight into taking, not the prompt", async () => {
+    serveAllLeaveQuestions();
+    sessionStorage.setItem(
+      "tg-jamb-in-progress:practice:physics:count=12:timed=0:shuffle=0:batch=1",
+      JSON.stringify({
+        shell: makeLeaveShell(),
+        answers: [...Array(10).fill(0), null, null],
+        order: Array.from({ length: 12 }, (_, i) => i),
+        current: 10,
+        startedAt: Date.now(),
+        finishedSections: [],
+        activeSection: 0,
+      }),
+    );
+    await renderLeaveRoom();
+    // Taking, on question 11, answers kept, no prompt yet.
+    expect(container.textContent).not.toContain("Start practice");
+    expect(container.textContent).toContain("Question 11 of 12");
+    expect(container.textContent).toContain(LEAVE_QUESTIONS[10].question);
+    expect(container.textContent).toContain("10 of 12 answered");
+    expect(container.textContent).not.toContain(
+      "You have answered your 10 free questions",
+    );
+    // The prompt returns only on answering that 11th question.
+    const radio = container.querySelector(
+      'input[type="radio"]',
+    ) as HTMLInputElement;
+    await click(radio);
+    expect(container.textContent).toContain(
+      "You have answered your 10 free questions",
+    );
+    expect(container.textContent).toContain("Submit with my 10 answers");
   });
 
   it("an 11th question shows the subscribe prompt, not a load error", async () => {
@@ -1163,17 +1295,23 @@ describe("ExamRoom leave auto-submit", () => {
   });
 
   it("keeps the exam active at the paywall, so the links stay gone until submission", async () => {
+    serveAllLeaveQuestions();
     await renderLeaveRoom();
     await click(buttonWith("Start practice"));
-    // Answer 10 questions: the 10th brings up the subscribe prompt.
-    for (let i = 0; i < 10; i += 1) {
-      const radio = container.querySelector(
-        'input[type="radio"]',
-      ) as HTMLInputElement;
-      await click(radio);
-      if (i < 9) await click(buttonWith("Next"));
-    }
-    expect(container.textContent).toContain("You have used your 10 free answers");
+    // Answer 10 questions (no prompt on the 10th), view the
+    // 11th, then try to answer it: the prompt shows.
+    await answerFirst10();
+    expect(container.textContent).not.toContain(
+      "You have answered your 10 free questions",
+    );
+    await click(buttonWith("Next"));
+    const radio = container.querySelector(
+      'input[type="radio"]',
+    ) as HTMLInputElement;
+    await click(radio);
+    expect(container.textContent).toContain(
+      "You have answered your 10 free questions",
+    );
     expect(document.documentElement.getAttribute(EXAM_ACTIVE_ATTRIBUTE)).toBe("practice");
   });
 

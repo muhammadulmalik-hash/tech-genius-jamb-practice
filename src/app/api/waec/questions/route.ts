@@ -1,16 +1,8 @@
 import { NextResponse } from "next/server";
 import { prisma } from "@/lib/prisma";
 import { getCurrentUser } from "@/lib/auth";
-import { hasActiveSubscription } from "@/lib/subscription";
 import { loadWaecPaper, toWaecClientQuestions } from "@/lib/waec";
-import {
-  WAEC_FREE_VIEW_LIMIT,
-  recordWaecQuestionRun,
-  checkWaecQuestionView,
-  getWaecPinnedQuestion,
-  getWaecPinnedQuestions,
-  recordWaecQuestionView,
-} from "@/lib/waecSession";
+import { getWaecPinnedQuestion, getWaecPinnedQuestions } from "@/lib/waecSession";
 
 /**
  * Serve WAEC question stems to the exam room — one at a time,
@@ -103,18 +95,6 @@ import {
 /** The longest run one request may ask for — the room fetches runs of 10; the cap only bounds the payload. */
 const MAX_RUN_LENGTH = 20;
 
-/** The 402 a free user gets for an 11th distinct question — display fetch or prefetch alike: the subscribe prompt, and no stem. */
-function viewBudgetRefused() {
-  return NextResponse.json(
-    {
-      error: `You have viewed your ${WAEC_FREE_VIEW_LIMIT} free questions for this test. Subscribe for full usage to see more.`,
-      needsSubscription: true,
-      freeViewLimit: WAEC_FREE_VIEW_LIMIT,
-    },
-    { status: 402 },
-  );
-}
-
 /** The one 404 for a missing pin or an index outside it — the response never says which. */
 function notPartOfThisTest() {
   return NextResponse.json(
@@ -184,22 +164,15 @@ async function serveRun(userId: string, sessionKey: string, rawIndices: string) 
   // subscription, checked in request order and recorded
   // nowhere: the stems the budget allows are served, the rest
   // are refused entries. A subscriber is never checked.
-  let allowed: Set<number> | null = null;
-  if (!(await hasActiveSubscription(userId))) {
-    const decisions = await recordWaecQuestionRun(userId, sessionKey, indices);
-    if (decisions === null) {
-      // The pin was there a moment ago and its row is gone now.
-      return notPartOfThisTest();
-    }
-    allowed = new Set(decisions.filter((d) => d.allowed).map((d) => d.index));
-  }
+  // Viewing is free: any question in the pinned paper may be
+  // opened or jumped to. The subscribe prompt comes only when
+  // answering an 11th distinct question.
   const paper = await loadWaecPaper(pinned.subjectSlug, pinned.year);
   if (!paper) return notPartOfThisTest();
   const byId = new Map(paper.questions.map((q) => [q.id, q]));
   const allowedFound = [];
   const seen = new Set<string>();
   for (const entry of pinned.questions) {
-    if (allowed !== null && !allowed.has(entry.index)) continue;
     if (seen.has(entry.id)) continue;
     seen.add(entry.id);
     const found = byId.get(entry.id);
@@ -211,14 +184,10 @@ async function serveRun(userId: string, sessionKey: string, rawIndices: string) 
   const clientById = new Map(
     toWaecClientQuestions({ ...paper, questions: allowedFound }).map((q) => [q.id, q]),
   );
-  const questions = pinned.questions.map((entry) => {
-    if (allowed !== null && !allowed.has(entry.index)) {
-      // Past the budget: a refused entry, and no stem at all —
-      // a free user never sees an 11th stem by way of a run.
-      return { index: entry.index, refused: true };
-    }
-    return { index: entry.index, question: clientById.get(entry.id) };
-  });
+  const questions = pinned.questions.map((entry) => ({
+    index: entry.index,
+    question: clientById.get(entry.id),
+  }));
   return NextResponse.json(
     { questions },
     { headers: { "Cache-Control": "no-store, private" } },
@@ -228,7 +197,6 @@ async function serveRun(userId: string, sessionKey: string, rawIndices: string) 
 /** Serve one question's stem — the display fetch, or its prefetch. */
 async function serveOne(userId: string, sessionKey: string, url: URL) {
   const rawIndex = url.searchParams.get("index") ?? "";
-  const isPrefetch = url.searchParams.get("prefetch") === "1";
   // Number("") is 0, so an empty index must be rejected
   // explicitly — it is not index 0.
   const index = rawIndex === "" ? NaN : Number(rawIndex);
@@ -242,25 +210,6 @@ async function serveOne(userId: string, sessionKey: string, url: URL) {
   // of them it was.
   const pinned = await getWaecPinnedQuestion(userId, sessionKey, index);
   if (!pinned) return notPartOfThisTest();
-  // The view budget, for a student without an active
-  // subscription: the first 10 distinct questions in this test
-  // are free to open; the 11th distinct one is refused with a
-  // 402 the exam room shows as a subscribe prompt. A prefetch
-  // only CHECKS the budget — it never records the view. A
-  // display fetch records it before the stem is served, so a
-  // refused fetch never leaks the question it asked for.
-  // Re-opening a question already viewed is always allowed, and
-  // a subscriber is never checked or recorded — no budget at all.
-  if (!(await hasActiveSubscription(userId))) {
-    const view = isPrefetch
-      ? await checkWaecQuestionView(userId, sessionKey, index)
-      : await recordWaecQuestionView(userId, sessionKey, index);
-    if (view === null) {
-      // The pin was there a moment ago and its row is gone now.
-      return notPartOfThisTest();
-    }
-    if (!view.allowed) return viewBudgetRefused();
-  }
   const paper = await loadWaecPaper(pinned.subjectSlug, pinned.year);
   if (!paper) return notPartOfThisTest();
   const found = paper.questions.find((q) => q.id === pinned.id);

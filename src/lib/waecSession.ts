@@ -59,7 +59,7 @@ export const WAEC_SESSION_TTL_MS = 30 * 24 * 60 * 60 * 1000;
  * view budget stops them opening an 11th distinct question
  * inside a test they did start.
  */
-export const WAEC_FREE_VIEW_LIMIT = 10;
+export const WAEC_FREE_ANSWERS = 10;
 
 /** How many WAEC tests a student WITHOUT an active subscription
  * may start, in total — the WAEC counterpart of FREE_TEST_LIMIT
@@ -123,7 +123,7 @@ export function parseWaecViewedIndices(value: unknown): number[] {
  * indices already viewed in this test. Pure — no database.
  * A question already viewed is always allowed, however full
  * the budget is; a new question is allowed only while fewer
- * than WAEC_FREE_VIEW_LIMIT distinct questions have been viewed.
+ * than WAEC_FREE_ANSWERS distinct questions have been viewed.
  */
 export function checkWaecViewBudget(
   viewed: number[],
@@ -131,7 +131,7 @@ export function checkWaecViewBudget(
 ): WaecViewBudgetDecision {
   const alreadyViewed = viewed.includes(index);
   return {
-    allowed: alreadyViewed || viewed.length < WAEC_FREE_VIEW_LIMIT,
+    allowed: alreadyViewed || viewed.length < WAEC_FREE_ANSWERS,
     alreadyViewed,
   };
 }
@@ -164,7 +164,7 @@ export function checkWaecRunBudget(
     if (alreadyViewed || allowedNew.has(index)) {
       return { index, allowed: true, alreadyViewed };
     }
-    if (viewed.length + allowedNew.size < WAEC_FREE_VIEW_LIMIT) {
+    if (viewed.length + allowedNew.size < WAEC_FREE_ANSWERS) {
       allowedNew.add(index);
       return { index, allowed: true, alreadyViewed: false };
     }
