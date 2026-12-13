@@ -33,6 +33,16 @@ export const SUBSCRIPTION_PLANS: SubscriptionPlan[] = [
  *  Centre dashboard only — never in the student plan picker. */
 export const CENTRE_SEAT_PRICE_NGN = 2500;
 export const CENTRE_SEAT_MIN_STUDENTS = 10;
+/** Seats are sold in multiples of 10 (10, 20, 30, …). */
+export const CENTRE_SEAT_STEP = 10;
+export function isValidSeatQuantity(quantity: number): boolean {
+  return (
+    Number.isInteger(quantity) &&
+    quantity >= CENTRE_SEAT_MIN_STUDENTS &&
+    quantity <= 500 &&
+    quantity % CENTRE_SEAT_STEP === 0
+  );
+}
 export const CENTRE_SEAT_DAYS = 90;
 
 /** The monthly plan price — kept for paywall/dashboard wording. */

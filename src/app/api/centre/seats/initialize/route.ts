@@ -2,12 +2,12 @@ import { NextResponse } from "next/server";
 import { prisma } from "@/lib/prisma";
 import { getCurrentUser } from "@/lib/auth";
 import { createPaystackClient, generatePaymentReference, getPaystackSecretKey } from "@/lib/paystack";
-import { CENTRE_SEAT_DAYS, CENTRE_SEAT_MIN_STUDENTS, CENTRE_SEAT_PRICE_NGN } from "@/lib/pricing";
+import { CENTRE_SEAT_DAYS, CENTRE_SEAT_PRICE_NGN, isValidSeatQuantity } from "@/lib/pricing";
 import { SITE_URL } from "@/lib/seo";
 
 /**
  * Buy centre seats by quantity: ₦2,500 per student for 3 months,
- * minimum 10. Owner only; the server prices quantity × seat
+ * minimum 10, multiples of 10. Owner only; the server prices quantity × seat
  * price — the browser never sends an amount. Seats are created
  * only after Paystack verification (success page / webhook);
  * students consume them on joining.
@@ -23,9 +23,9 @@ export async function POST(request: Request) {
   const centreId = typeof body.centreId === "string" ? body.centreId : "";
   const quantity = typeof body.quantity === "number" ? Math.floor(body.quantity) : NaN;
   if (!centreId) return NextResponse.json({ error: "Missing centre." }, { status: 400 });
-  if (!Number.isFinite(quantity) || quantity < CENTRE_SEAT_MIN_STUDENTS || quantity > 500) {
+  if (!isValidSeatQuantity(quantity)) {
     return NextResponse.json(
-      { error: `Choose between ${CENTRE_SEAT_MIN_STUDENTS} and 500 seats.` },
+      { error: "Seats are sold in multiples of 10 — choose 10, 20, 30, up to 500." },
       { status: 400 },
     );
   }

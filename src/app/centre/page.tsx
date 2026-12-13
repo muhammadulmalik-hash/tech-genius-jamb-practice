@@ -160,7 +160,7 @@ export default async function CentrePage() {
               <strong className="text-tg-blue-deep">
                 {formatNaira(CENTRE_SEAT_PRICE_NGN)} per student for 3 months
               </strong>{" "}
-              (minimum {CENTRE_SEAT_MIN_STUDENTS} students) — every seat gives that student
+              (minimum {CENTRE_SEAT_MIN_STUDENTS} students, in multiples of 10) — every seat gives that student
               full access on any phone for 3 months: JAMB mocks, WAEC/GCE papers, offline
               packs and progress tracking here. A student consumes one seat when they join
               with your join code.
