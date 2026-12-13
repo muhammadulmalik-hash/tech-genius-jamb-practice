@@ -59,8 +59,7 @@ beforeEach(() => {
   mocks.getPinnedQuestion.mockResolvedValue(null);
   mocks.getPinnedQuestions.mockResolvedValue(null);
   // A subscriber by default, so the existing serve tests run
-  // uncapped; the free-viewing and level-check budget tests
-  // below switch this off.
+  // uncapped; the budget tests below switch this off.
   mocks.hasActiveSubscription.mockResolvedValue(true);
   mocks.recordQuestionView.mockResolvedValue({ allowed: true, alreadyViewed: false });
   mocks.checkQuestionView.mockResolvedValue({ allowed: true, alreadyViewed: false });
@@ -184,7 +183,7 @@ describe("GET /api/exam-questions", () => {
     expect(mocks.recordQuestionView).not.toHaveBeenCalled();
   });
 
-  it("a non-subscriber may open a new ordinary question, and the view is recorded", async () => {
+  it("a non-subscriber may open a new question while the budget lasts, and the view is recorded", async () => {
     const bank = await loadQuestionBank("physics", 1);
     mocks.hasActiveSubscription.mockResolvedValue(false);
     mocks.getPinnedQuestion.mockResolvedValue({
@@ -219,45 +218,19 @@ describe("GET /api/exam-questions", () => {
     expect(mocks.recordQuestionView).toHaveBeenCalledWith("user-1", "k", 57);
   });
 
-  it("a non-subscriber opening an 11th distinct question in an ordinary Mock is served — viewing is free", async () => {
+  it("a non-subscriber opening an 11th distinct question gets a 402 with needsSubscription — and no stem", async () => {
     const bank = await loadQuestionBank("physics", 1);
-    const sessionKey = "mock:physics:shuffle=1:batch=1:group=1";
-    mocks.hasActiveSubscription.mockResolvedValue(false);
-    // Even when the recorded view is past the old 10-stem budget,
-    // an ordinary Practice/Mock stem is never refused: the
-    // subscribe prompt comes on answering an 11th question, not
-    // on viewing one.
-    mocks.recordQuestionView.mockResolvedValue({ allowed: false, alreadyViewed: false });
-    mocks.getPinnedQuestion.mockResolvedValue({
-      id: bank[0].id,
-      subject: "physics",
-      batch: 1,
-      mode: "mock",
-      title: "Physics Mock",
-      durationMin: null,
-    });
-    const res = await GET(getRequest(sessionKey, "42"));
-    expect(res.status).toBe(200);
-    const data = (await res.json()) as { question: { id: string } };
-    expect(data.question.id).toBe(bank[0].id);
-    expect(mocks.recordQuestionView).toHaveBeenCalledWith("user-1", sessionKey, 42);
-    expect(mocks.checkQuestionView).not.toHaveBeenCalled();
-  });
-
-  it("a non-subscriber opening an 11th distinct level-check question gets a 402 with needsSubscription — and no stem", async () => {
-    const bank = await loadQuestionBank("physics", 1);
-    const sessionKey = "level:mock:biology,chemistry,physics:batch=1:group=1";
     mocks.hasActiveSubscription.mockResolvedValue(false);
     mocks.recordQuestionView.mockResolvedValue({ allowed: false, alreadyViewed: false });
     mocks.getPinnedQuestion.mockResolvedValue({
       id: bank[0].id,
       subject: "physics",
       batch: 1,
-      mode: "mock",
-      title: "Level Check",
+      mode: "practice",
+      title: "Physics Practice",
       durationMin: null,
     });
-    const res = await GET(getRequest(sessionKey, "42"));
+    const res = await GET(getRequest("k", "42"));
     expect(res.status).toBe(402);
     const data = (await res.json()) as {
       error: string;
@@ -269,19 +242,18 @@ describe("GET /api/exam-questions", () => {
     expect(data.error).toContain("10 free questions");
     // The refusal carries no question at all.
     expect(JSON.stringify(data)).not.toContain(bank[0].question);
-    expect(mocks.recordQuestionView).toHaveBeenCalledWith("user-1", sessionKey, 42);
+    expect(mocks.recordQuestionView).toHaveBeenCalledWith("user-1", "k", 42);
   });
 
-  it("an unpinned index is a 404, not a 402 — and no view is recorded", async () => {
+  it("the budget is checked only after the pin — an unpinned index is a 404, not a 402", async () => {
     mocks.hasActiveSubscription.mockResolvedValue(false);
     const res = await GET(getRequest("k", "0"));
     expect(res.status).toBe(404);
     expect(mocks.recordQuestionView).not.toHaveBeenCalled();
   });
 
-  it("an ordinary Practice prefetch serves the stem without checking or recording the view", async () => {
+  it("a prefetch serves the stem without recording the view", async () => {
     const bank = await loadQuestionBank("physics", 1);
-    const sessionKey = "practice:physics:count=40:timed=0:shuffle=1:batch=1";
     mocks.hasActiveSubscription.mockResolvedValue(false);
     mocks.getPinnedQuestion.mockResolvedValue({
       id: bank[0].id,
@@ -291,52 +263,29 @@ describe("GET /api/exam-questions", () => {
       title: "Physics Practice",
       durationMin: null,
     });
-    const res = await GET(getRequest(sessionKey, "57", "&prefetch=1"));
+    const res = await GET(getRequest("k", "57", "&prefetch=1"));
     expect(res.status).toBe(200);
     const data = (await res.json()) as { question: { id: string } };
     expect(data.question.id).toBe(bank[0].id);
-    // Viewing is free, so there is no budget to check; and a
-    // prefetch records nothing — the view is recorded by the
-    // display fetch when the student opens it.
-    expect(mocks.checkQuestionView).not.toHaveBeenCalled();
+    // The budget was only checked, never recorded: the view is
+    // recorded by the display fetch when the student opens it.
+    expect(mocks.checkQuestionView).toHaveBeenCalledWith("user-1", "k", 57);
     expect(mocks.recordQuestionView).not.toHaveBeenCalled();
   });
 
-  it("an ordinary Mock prefetch of an 11th distinct question is served — and nothing is checked or recorded", async () => {
+  it("a prefetch of an 11th distinct question is refused with 402 and no stem — and nothing is recorded", async () => {
     const bank = await loadQuestionBank("physics", 1);
-    const sessionKey = "mock:physics:shuffle=1:batch=1:group=1";
     mocks.hasActiveSubscription.mockResolvedValue(false);
     mocks.checkQuestionView.mockResolvedValue({ allowed: false, alreadyViewed: false });
     mocks.getPinnedQuestion.mockResolvedValue({
       id: bank[0].id,
       subject: "physics",
       batch: 1,
-      mode: "mock",
-      title: "Physics Mock",
+      mode: "practice",
+      title: "Physics Practice",
       durationMin: null,
     });
-    const res = await GET(getRequest(sessionKey, "42", "&prefetch=1"));
-    expect(res.status).toBe(200);
-    const data = (await res.json()) as { question: { id: string } };
-    expect(data.question.id).toBe(bank[0].id);
-    expect(mocks.checkQuestionView).not.toHaveBeenCalled();
-    expect(mocks.recordQuestionView).not.toHaveBeenCalled();
-  });
-
-  it("a level-check prefetch of an 11th distinct question is refused with 402 and no stem — and nothing is recorded", async () => {
-    const bank = await loadQuestionBank("physics", 1);
-    const sessionKey = "level:mock:biology,chemistry,physics:batch=1:group=1";
-    mocks.hasActiveSubscription.mockResolvedValue(false);
-    mocks.checkQuestionView.mockResolvedValue({ allowed: false, alreadyViewed: false });
-    mocks.getPinnedQuestion.mockResolvedValue({
-      id: bank[0].id,
-      subject: "physics",
-      batch: 1,
-      mode: "mock",
-      title: "Level Check",
-      durationMin: null,
-    });
-    const res = await GET(getRequest(sessionKey, "42", "&prefetch=1"));
+    const res = await GET(getRequest("k", "42", "&prefetch=1"));
     expect(res.status).toBe(402);
     const data = (await res.json()) as {
       error: string;
@@ -346,26 +295,25 @@ describe("GET /api/exam-questions", () => {
     expect(data.needsSubscription).toBe(true);
     expect(data.freeViewLimit).toBe(10);
     expect(JSON.stringify(data)).not.toContain(bank[0].question);
-    expect(mocks.checkQuestionView).toHaveBeenCalledWith("user-1", sessionKey, 42);
+    expect(mocks.checkQuestionView).toHaveBeenCalledWith("user-1", "k", 42);
     expect(mocks.recordQuestionView).not.toHaveBeenCalled();
   });
 
-  it("a level-check prefetch of a question already viewed is served", async () => {
+  it("a prefetch of a question already viewed is served", async () => {
     const bank = await loadQuestionBank("physics", 1);
-    const sessionKey = "level:mock:biology,chemistry,physics:batch=1:group=1";
     mocks.hasActiveSubscription.mockResolvedValue(false);
     mocks.checkQuestionView.mockResolvedValue({ allowed: true, alreadyViewed: true });
     mocks.getPinnedQuestion.mockResolvedValue({
       id: bank[0].id,
       subject: "physics",
       batch: 1,
-      mode: "mock",
-      title: "Level Check",
+      mode: "practice",
+      title: "Physics Practice",
       durationMin: null,
     });
-    const res = await GET(getRequest(sessionKey, "57", "&prefetch=1"));
+    const res = await GET(getRequest("k", "57", "&prefetch=1"));
     expect(res.status).toBe(200);
-    expect(mocks.checkQuestionView).toHaveBeenCalledWith("user-1", sessionKey, 57);
+    expect(mocks.checkQuestionView).toHaveBeenCalledWith("user-1", "k", 57);
     expect(mocks.recordQuestionView).not.toHaveBeenCalled();
   });
 
@@ -385,7 +333,7 @@ describe("GET /api/exam-questions", () => {
     expect(mocks.recordQuestionView).not.toHaveBeenCalled();
   });
 
-  it("a prefetch of an unpinned index is a 404, not a 402 — and nothing is checked or recorded", async () => {
+  it("a prefetch checks the budget only after the pin — an unpinned index is a 404, not a 402", async () => {
     mocks.hasActiveSubscription.mockResolvedValue(false);
     const res = await GET(getRequest("k", "0", "&prefetch=1"));
     expect(res.status).toBe(404);
@@ -437,41 +385,8 @@ describe("GET /api/exam-questions — a run of questions in one request", () => 
     expect(mocks.recordQuestionView).not.toHaveBeenCalled();
   });
 
-  it("a free user's ordinary Mock run is served whole, past the old 10-stem budget", async () => {
+  it("a free user's run withholds every stem past the budget — refused entries, no stems", async () => {
     const bank = await pinRun([8, 9, 10, 11]);
-    const sessionKey = "mock:physics:shuffle=1:batch=1:group=1";
-    mocks.hasActiveSubscription.mockResolvedValue(false);
-    // Even a run decision that would have withheld the last two
-    // stems is never consulted for an ordinary Practice/Mock:
-    // viewing and jumping to any question is free.
-    mocks.checkQuestionRun.mockResolvedValue([
-      { index: 8, allowed: true, alreadyViewed: false },
-      { index: 9, allowed: true, alreadyViewed: false },
-      { index: 10, allowed: false, alreadyViewed: false },
-      { index: 11, allowed: false, alreadyViewed: false },
-    ]);
-    const res = await GET(runRequest(sessionKey, "8,9,10,11"));
-    expect(res.status).toBe(200);
-    const data = (await res.json()) as {
-      questions: { index: number; question?: { id: string }; refused?: boolean }[];
-    };
-    expect(data.questions.map((q) => q.index)).toEqual([8, 9, 10, 11]);
-    expect(data.questions.map((q) => q.question?.id)).toEqual([
-      bank[8].id,
-      bank[9].id,
-      bank[10].id,
-      bank[11].id,
-    ]);
-    expect(data.questions.some((q) => q.refused)).toBe(false);
-    expect(mocks.checkQuestionRun).not.toHaveBeenCalled();
-    // A run records no views: each stem's view is recorded by
-    // the display fetch when the student opens it.
-    expect(mocks.recordQuestionView).not.toHaveBeenCalled();
-  });
-
-  it("a free user's level-check run withholds every stem past the budget — refused entries, no stems", async () => {
-    const bank = await pinRun([8, 9, 10, 11]);
-    const sessionKey = "level:mock:biology,chemistry,physics:batch=1:group=1";
     mocks.hasActiveSubscription.mockResolvedValue(false);
     // Eight viewed, two of budget left: the run's first two
     // stems are served, the rest withheld.
@@ -481,7 +396,7 @@ describe("GET /api/exam-questions — a run of questions in one request", () => 
       { index: 10, allowed: false, alreadyViewed: false },
       { index: 11, allowed: false, alreadyViewed: false },
     ]);
-    const res = await GET(runRequest(sessionKey, "8,9,10,11"));
+    const res = await GET(runRequest("k", "8,9,10,11"));
     expect(res.status).toBe(200);
     const data = (await res.json()) as {
       questions: { index: number; question?: { id: string }; refused?: boolean }[];
@@ -494,25 +409,23 @@ describe("GET /api/exam-questions — a run of questions in one request", () => 
     const json = JSON.stringify(data);
     expect(json).not.toContain(bank[10].question);
     expect(json).not.toContain(bank[11].question);
-    expect(mocks.checkQuestionRun).toHaveBeenCalledWith("user-1", sessionKey, [8, 9, 10, 11]);
+    expect(mocks.checkQuestionRun).toHaveBeenCalledWith("user-1", "k", [8, 9, 10, 11]);
     // A run records no views: each stem's view is recorded by
     // the display fetch when the student opens it.
     expect(mocks.recordQuestionView).not.toHaveBeenCalled();
   });
 
-  it("a free user's level-check run of already-viewed questions is served whole", async () => {
+  it("a free user's run of already-viewed questions is served whole", async () => {
     await pinRun([0, 1]);
-    const sessionKey = "level:mock:biology,chemistry,physics:batch=1:group=1";
     mocks.hasActiveSubscription.mockResolvedValue(false);
     mocks.checkQuestionRun.mockResolvedValue([
       { index: 0, allowed: true, alreadyViewed: true },
       { index: 1, allowed: true, alreadyViewed: true },
     ]);
-    const res = await GET(runRequest(sessionKey, "0,1"));
+    const res = await GET(runRequest("k", "0,1"));
     expect(res.status).toBe(200);
     const data = (await res.json()) as { questions: { question?: unknown }[] };
     expect(data.questions.every((q) => q.question)).toBe(true);
-    expect(mocks.checkQuestionRun).toHaveBeenCalledWith("user-1", sessionKey, [0, 1]);
     expect(mocks.recordQuestionView).not.toHaveBeenCalled();
   });
 

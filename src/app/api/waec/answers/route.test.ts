@@ -22,7 +22,7 @@ vi.mock("@/lib/auth", () => ({
 vi.mock("@/lib/waecSession", () => ({
   getWaecSession: mocks.getWaecSession,
   saveWaecAnswers: mocks.saveWaecAnswers,
-  WAEC_FREE_ANSWERS: 10,
+  WAEC_FREE_VIEW_LIMIT: 10,
 }));
 
 vi.mock("@/lib/subscription", () => ({

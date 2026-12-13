@@ -189,7 +189,6 @@ export default async function WaecTestPage({
             durationMin={pin.durationMin}
             initialAnswers={stored.answers}
             initialCurrent={stored.current}
-            subscribed={subscribed}
           />
         </div>
       </div>
@@ -217,7 +216,6 @@ export default async function WaecTestPage({
           durationMin={existingPin.durationMin}
           initialAnswers={stored.answers}
           initialCurrent={stored.current}
-          subscribed={subscribed}
         />
       </div>
     </div>

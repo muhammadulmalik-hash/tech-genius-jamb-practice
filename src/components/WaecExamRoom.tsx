@@ -342,7 +342,6 @@ export default function WaecExamRoom({
   durationMin,
   initialAnswers,
   initialCurrent,
-  subscribed = false,
 }: {
   title: string;
   subject: string;
@@ -372,7 +371,6 @@ export default function WaecExamRoom({
    * subscribe prompt there, exactly as if the student had
    * navigated to it. */
   initialCurrent?: number;
-  subscribed?: boolean;
 }) {
   const total = questionIds.length;
   // The question the student was on — restored from the pin
@@ -486,7 +484,6 @@ export default function WaecExamRoom({
   // to a question already opened loads it as normal, so the
   // number stays tied to the refused question, not to the room.
   const [viewPaywalledFor, setViewPaywalledFor] = useState<number | null>(null);
-  const [answerPaywalled, setAnswerPaywalled] = useState(false);
   // Indices whose view the server has already recorded for
   // this test. A stem counts only once the recording fetch for
   // it has landed: a run fetch records no views, so every stem
@@ -792,18 +789,6 @@ export default function WaecExamRoom({
 
   function choose(letter: string) {
     if (stage !== "answering") return;
-    // Prompt only on trying to answer an 11th DISTINCT question.
-    // Viewing/jumping is free; changing one of the 10 answers
-    // stays allowed. The 11th pick is not recorded or saved.
-    if (
-      !subscribed &&
-      answersRef.current[current] === null &&
-      answersRef.current.filter((a) => a !== null).length >= 10
-    ) {
-      setAnswerPaywalled(true);
-      return;
-    }
-    setAnswerPaywalled(false);
     const next = answersRef.current.map((a, i) => (i === current ? letter : a));
     answersRef.current = next;
     setAnswers(next);
@@ -946,7 +931,7 @@ export default function WaecExamRoom({
           </p>
           {result.limitedToFree && (
             <p className="alert alert-info mt-4">
-              This is your score for your 10 free questions.{" "}
+              This is your score for the first 10 questions.{" "}
               <Link
                 href={`/subscribe?next=${encodeURIComponent(`/waec/${subject}/${year}`)}`}
                 className="font-bold text-tg-blue underline"
@@ -1097,32 +1082,6 @@ export default function WaecExamRoom({
           </>
         )}
       </aside>
-
-      {answerPaywalled && (
-        <div className="card mt-4">
-          <p className="eyebrow">Full usage</p>
-          <h2 className="section-title mt-1">You have answered your 10 free questions</h2>
-          <p className="mt-3 text-sm leading-relaxed text-slate-600">
-            You can keep viewing and jumping to any question. Subscribe for full usage to
-            answer more than your 10 free questions.
-          </p>
-          <div className="mt-4 flex flex-wrap gap-3">
-            <Link
-              href={`/subscribe?next=${encodeURIComponent(`/waec/${subject}/${year}`)}`}
-              className="btn btn-primary"
-            >
-              Subscribe for full usage
-            </Link>
-            <button
-              type="button"
-              className="btn btn-secondary"
-              onClick={() => setAnswerPaywalled(false)}
-            >
-              Keep viewing questions
-            </button>
-          </div>
-        </div>
-      )}
 
       {viewPaywalledFor === current ? (
         <div ref={questionRef} className="card mt-4">

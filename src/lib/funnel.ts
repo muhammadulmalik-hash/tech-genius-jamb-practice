@@ -44,6 +44,7 @@
  */
 
 import { FREE_ANSWERS } from "./jamb";
+import { FREE_VIEW_LIMIT } from "./examSession";
 import { prisma } from "./prisma";
 
 export type FunnelAttribution = {
@@ -119,6 +120,11 @@ function emptyCounts(): Omit<FunnelRow, "rates" | "attribution"> {
   };
 }
 
+/** Distinct stems opened in one pinned test (a Json array). */
+function countViewed(viewedIndices: unknown): number {
+  return Array.isArray(viewedIndices) ? viewedIndices.length : 0;
+}
+
 /** Answered questions in a finished attempt: non-null entries in the answers array. */
 function countAnswered(answers: unknown): number {
   if (!Array.isArray(answers)) return 0;
@@ -176,14 +182,9 @@ export async function buildFunnelReport(range?: {
       byKey.set(key, row);
     }
     const startedTest = user.examSessions.length > 0;
-    // Viewing is free now, so opening 10 stems is not reaching
-    // the paywall. The measurable point is answering the 10
-    // free questions in a finished attempt; a student who hits
-    // the 11th-answer prompt and neither pays nor submits leaves
-    // no server trace (answers are client-side until submit).
-    const tenReached = user.attempts.some(
-      (attempt) => countAnswered(attempt.answers) >= FREE_ANSWERS,
-    );
+    const tenReached =
+      user.examSessions.some((session) => countViewed(session.viewedIndices) >= FREE_VIEW_LIMIT) ||
+      user.attempts.some((attempt) => countAnswered(attempt.answers) >= FREE_ANSWERS);
     const paid = user.subscriptions.length > 0;
     const renewed = user.subscriptions.length >= 2;
 

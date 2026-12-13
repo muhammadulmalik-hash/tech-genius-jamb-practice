@@ -912,10 +912,13 @@ export default function ExamRoom({
         }
         setActiveSection(idx);
       }
-      // Resume in the test even with 10 answers saved: viewing
-      // and jumping stay free; the prompt returns only when the
-      // student tries to answer an 11th distinct question.
-      setStage("taking");
+      const answered = saved.answers.filter((a) => a !== null).length;
+      if (paywallReached(answered, subscribed)) {
+        paywallRef.current = true;
+        setStage("paywall");
+      } else {
+        setStage("taking");
+      }
     }
     setBooted(true);
     // Runs once, on mount: the saved session belongs to this visit.
@@ -1288,19 +1291,19 @@ export default function ExamRoom({
   // lost when they leave to pay.
   function chooseAnswer(optionIndex: number) {
     if (leaveSubmittedRef.current) return;
-    const answered = answers.filter((a) => a !== null).length;
-    // Prompt only on trying to answer an 11th DISTINCT question.
-    // Viewing/jumping to any question is free, the 10th answer
-    // does not prompt, and changing one of the 10 answers stays
-    // allowed. The 11th pick is not recorded.
-    if (!subscribed && answers[displayIndex] === null && paywallReached(answered, subscribed)) {
-      paywallRef.current = true;
-      setStage("paywall");
-      return;
-    }
     const next = answers.map((a, i) => (i === displayIndex ? optionIndex : a));
     setAnswers(next);
+    // Answering disarms a half-tapped submit, so a stray tap from
+    // before never closes the subject.
     setConfirmSubmitSection(false);
+    const answered = next.filter((a) => a !== null).length;
+    if (paywallReached(answered, subscribed)) {
+      // Set the flag at once, not only on the next render: the
+      // student could close the tab in the same instant, and the
+      // leave handler must already know not to auto-submit.
+      paywallRef.current = true;
+      setStage("paywall");
+    }
   }
 
   // Jump to a numbered question from the navigator. On a small
@@ -1861,10 +1864,10 @@ export default function ExamRoom({
       {stage === "paywall" && (
         <div className="card mt-6">
           <p className="eyebrow">Full usage</p>
-          <h2 className="section-title mt-1">You have answered your 10 free questions</h2>
+          <h2 className="section-title mt-1">You have used your 10 free answers</h2>
           <p className="mt-3 text-sm leading-relaxed text-slate-600">
             Subscribe for full usage — plans from ₦500/week ({formatNaira(priceNgn)}/month) — to keep answering this{" "}
-            {examMode === "mock" ? "mock exam" : "practice session"}. Your 10
+            {examMode === "mock" ? "mock exam" : "practice session"}. Your first 10
             answers are saved, and you will pick up from where you stopped.
           </p>
           <div className="mt-4 flex flex-wrap gap-3">
@@ -1880,16 +1883,6 @@ export default function ExamRoom({
               className="btn btn-secondary"
             >
               I have subscribed — continue
-            </button>
-            <button
-              type="button"
-              onClick={() => {
-                paywallRef.current = false;
-                setStage("taking");
-              }}
-              className="btn btn-secondary"
-            >
-              Keep viewing questions
             </button>
           </div>
           <p className="mt-3 text-xs text-slate-500">

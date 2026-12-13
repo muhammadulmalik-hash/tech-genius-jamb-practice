@@ -12,7 +12,7 @@ import {
   waecScoringUserKey,
 } from "@/lib/rateLimit";
 import { loadWaecPaper, scoreWaecPaper, type WaecSubmittedAnswer } from "@/lib/waec";
-import { WAEC_FREE_ANSWERS, closeWaecSession, getWaecSession, waecSessionKey } from "@/lib/waecSession";
+import { WAEC_FREE_VIEW_LIMIT, closeWaecSession, getWaecSession, waecSessionKey } from "@/lib/waecSession";
 
 /**
  * Score a finished WAEC paper and return the result with the
@@ -134,12 +134,9 @@ export async function POST(request: Request) {
   // student actually saw — so the review lines up question by
   // question with how they answered. A subscriber is scored on
   // the whole pinned test; a non-subscriber only its first 10.
-  const answeredIds = pin.questionIds.filter((id) =>
-    submission.answers.some((a) => a.id === id && a.chosen !== null),
-  );
   const questionIds = subscribed
     ? pin.questionIds
-    : answeredIds.slice(0, WAEC_FREE_ANSWERS);
+    : pin.questionIds.slice(0, WAEC_FREE_VIEW_LIMIT);
   let scored: ReturnType<typeof scoreWaecPaper>;
   try {
     scored = scoreWaecPaper(paper, submission.answers, { questionIds });
@@ -159,25 +156,14 @@ export async function POST(request: Request) {
   } catch {
     // Result still returned below.
   }
-  const review = subscribed
-    ? scored.review
-    : scored.review.map((item) => ({
-        ...item,
-        displayNumber: pin.questionIds.indexOf(item.id) + 1,
-      }));
   return NextResponse.json({
     ok: true,
     result: {
       correct: scored.correct,
-      // A free student is scored out of their 10 free answers,
-      // even when they answered fewer; review covers only the
-      // questions they actually answered.
-      total: subscribed ? scored.total : WAEC_FREE_ANSWERS,
-      percent: subscribed
-        ? scored.percent
-        : Math.round((scored.correct / WAEC_FREE_ANSWERS) * 100),
+      total: scored.total,
+      percent: scored.percent,
     },
-    review,
+    review: scored.review,
     ...(subscribed ? {} : { limitedToFree: true }),
   });
 }
