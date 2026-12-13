@@ -8,6 +8,7 @@ import {
   getMonthlyPriceNgn,
   MONTHLY_PRICE_NGN,
   planById,
+  planCheckoutPath,
   planLabel,
   SUBSCRIPTION_DAYS,
   SUBSCRIPTION_PLANS,
@@ -48,6 +49,15 @@ describe("pricing ladder", () => {
     expect(planById("free")).toBeNull();
     expect(planById(undefined)).toBeNull();
     expect(planById(500)).toBeNull();
+  });
+
+  it("plan deep links point at that plan's checkout", () => {
+    expect(SUBSCRIPTION_PLANS.map((p) => planCheckoutPath(p.id))).toEqual([
+      "/subscribe?plan=week",
+      "/subscribe?plan=month",
+      "/subscribe?plan=term",
+      "/subscribe?plan=year",
+    ]);
   });
 
   it("labels show price and duration", () => {

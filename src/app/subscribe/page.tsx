@@ -4,6 +4,7 @@ import PlanPicker from "@/components/PlanPicker";
 import { requireUser } from "@/lib/gating";
 import { getActiveSubscription, getLatestSubscription } from "@/lib/subscription";
 import { getPaystackSecretKey } from "@/lib/paystack";
+import { planById, planCheckoutPath } from "@/lib/pricing";
 import { pageMetadata } from "@/lib/seo";
 
 /**
@@ -25,11 +26,15 @@ export const metadata: Metadata = {
 export default async function SubscribePage({
   searchParams,
 }: {
-  searchParams: Promise<{ next?: string }>;
+  searchParams: Promise<{ next?: string; plan?: string }>;
 }) {
   const params = await searchParams;
   const next = params.next ?? "/mock";
-  const user = await requireUser("/subscribe");
+  // Plan deep link (e.g. from an email): /subscribe?plan=week goes
+  // straight to that plan's checkout. An unknown plan id is ignored
+  // and the normal picker shows — never a silent different plan.
+  const deepPlan = planById(params.plan);
+  const user = await requireUser(deepPlan ? planCheckoutPath(deepPlan.id) : "/subscribe");
   const active = await getActiveSubscription(user.id);
   const latest = active ?? (await getLatestSubscription(user.id));
   const paymentsReady = Boolean(getPaystackSecretKey());
@@ -108,6 +113,8 @@ export default async function SubscribePage({
             <PlanPicker
               endpoint="/api/subscribe/initialize"
               next={next}
+              defaultPlanId={deepPlan?.id}
+              autoStart={Boolean(deepPlan)}
               verb={active ? "Extend subscription" : latest ? "Renew subscription" : "Pay with Paystack"}
             />
           </>
