@@ -28,12 +28,19 @@ export const metadata: Metadata = {
 export default async function AccountPage() {
   const user = await requireUser("/account");
   const latest = await getLatestSubscription(user.id);
+  // Never let the centre-seat lookup crash My Account (e.g. while a
+  // migration is still rolling out) — the rest of the page must load.
   const centreMembership = prisma
-    ? await prisma.centreMember.findFirst({
-        where: { userId: user.id, removedAt: null },
-        select: { seatEndsAt: true, centre: { select: { name: true } } },
-        orderBy: { createdAt: "desc" },
-      })
+    ? await prisma.centreMember
+        .findFirst({
+          where: { userId: user.id, removedAt: null },
+          select: { seatEndsAt: true, centre: { select: { name: true } } },
+          orderBy: { createdAt: "desc" },
+        })
+        .catch((err) => {
+          console.error("centre membership lookup failed", err);
+          return null;
+        })
     : null;
   const active = latest && latest.endsAt > new Date() ? latest : null;
   const attempts = prisma

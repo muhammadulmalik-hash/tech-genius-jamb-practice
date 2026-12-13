@@ -63,7 +63,7 @@ export default async function AdminPage({ params, searchParams }: { params: Prom
     db.questionReport.count({ where: { status: "open" } }),
     db.attempt.count(),
     db.user.findMany({ orderBy: { createdAt: "desc" }, take: 50, select: { id: true, name: true, email: true, course: true, emailVerified: true, utmSource: true, utmCampaign: true, createdAt: true, subscriptions: { select: { endsAt: true }, orderBy: { endsAt: "desc" }, take: 1 } } }),
-    db.payment.findMany({ orderBy: { createdAt: "desc" }, take: 50, include: { user: { select: { name: true, email: true } } } }),
+    db.payment.findMany({ orderBy: { createdAt: "desc" }, take: 50, select: { id: true, amountKobo: true, status: true, reference: true, paidAt: true, createdAt: true, user: { select: { name: true, email: true } } } }),
     db.subscription.findMany({ orderBy: { endsAt: "desc" }, take: 50, include: { user: { select: { name: true, email: true } } } }),
     db.questionReport.findMany({ orderBy: [{ status: "asc" }, { createdAt: "desc" }], take: 100, include: { user: { select: { name: true, email: true } } } }),
     loadAllBanks(1).catch(() => null),
