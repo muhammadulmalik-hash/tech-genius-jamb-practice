@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="420" viewBox="0 0 640 420" role="img">
+<rect x="0" y="0" width="640" height="420" fill="#ffffff"/>
+<defs>
+<marker id="arrN" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#12324a"/></marker>
+<marker id="arrB" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1f7ac0"/></marker>
+<marker id="arrG" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1a936f"/></marker>
+<marker id="arrR" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#c0392b"/></marker>
+</defs>
+<g font-family="Arial, Helvetica, sans-serif" fill="#12324a">
+<polygon points="80.0,350.0 545.0,350.0 545.0,150.0" fill="#eaf3fb" stroke="#12324a" stroke-width="3" stroke-linejoin="round"/>
+<line x1="90.0" y1="350.0" x2="76.0" y2="368.0" stroke="#1f7ac0" stroke-width="2" stroke-linecap="round"/>
+<line x1="126.0" y1="350.0" x2="112.0" y2="368.0" stroke="#1f7ac0" stroke-width="2" stroke-linecap="round"/>
+<line x1="162.0" y1="350.0" x2="148.0" y2="368.0" stroke="#1f7ac0" stroke-width="2" stroke-linecap="round"/>
+<line x1="198.0" y1="350.0" x2="184.0" y2="368.0" stroke="#1f7ac0" stroke-width="2" stroke-linecap="round"/>
+<line x1="234.0" y1="350.0" x2="220.0" y2="368.0" stroke="#1f7ac0" stroke-width="2" stroke-linecap="round"/>
+<line x1="270.0" y1="350.0" x2="256.0" y2="368.0" stroke="#1f7ac0" stroke-width="2" stroke-linecap="round"/>
+<line x1="306.0" y1="350.0" x2="292.0" y2="368.0" stroke="#1f7ac0" stroke-width="2" stroke-linecap="round"/>
+<line x1="342.0" y1="350.0" x2="328.0" y2="368.0" stroke="#1f7ac0" stroke-width="2" stroke-linecap="round"/>
+<line x1="378.0" y1="350.0" x2="364.0" y2="368.0" stroke="#1f7ac0" stroke-width="2" stroke-linecap="round"/>
+<line x1="414.0" y1="350.0" x2="400.0" y2="368.0" stroke="#1f7ac0" stroke-width="2" stroke-linecap="round"/>
+<line x1="450.0" y1="350.0" x2="436.0" y2="368.0" stroke="#1f7ac0" stroke-width="2" stroke-linecap="round"/>
+<line x1="486.0" y1="350.0" x2="472.0" y2="368.0" stroke="#1f7ac0" stroke-width="2" stroke-linecap="round"/>
+<line x1="522.0" y1="350.0" x2="508.0" y2="368.0" stroke="#1f7ac0" stroke-width="2" stroke-linecap="round"/>
+<line x1="55.0" y1="350.0" x2="575.0" y2="350.0" stroke="#12324a" stroke-width="3" stroke-linecap="round"/>
+<path d="M168.0,350.0 A88,88 0 0 0 160.8,315.2" fill="none" stroke="#1a936f" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="192.0" y="328.0" font-size="30" text-anchor="middle" font-weight="bold" fill="#1a936f" >α</text>
+<text x="138.0" y="380.0" font-size="17" text-anchor="middle" font-weight="normal" fill="#12324a" >horizontal</text>
+<polygon points="277.7,265.0 365.9,227.0 342.2,171.9 254.0,209.8" fill="#ffe9b8" stroke="#12324a" stroke-width="3" stroke-linejoin="round"/>
+<circle cx="309.9" cy="218.4" r="4" fill="#12324a" stroke="#12324a" stroke-width="2"/>
+<line x1="309.9" y1="218.4" x2="309.9" y2="336.4" stroke="#c0392b" stroke-width="4" stroke-linecap="round" marker-end="url(#arrR)"/>
+<text x="343.9" y="330.4" font-size="26" text-anchor="middle" font-weight="bold" fill="#c0392b" >mg</text>
+<line x1="309.9" y1="218.4" x2="265.7" y2="115.6" stroke="#1f7ac0" stroke-width="4" stroke-linecap="round" marker-end="url(#arrB)"/>
+<text x="247.7" y="107.6" font-size="26" text-anchor="middle" font-weight="bold" fill="#1f7ac0" >N</text>
+<text x="213.7" y="133.6" font-size="16" text-anchor="middle" font-weight="normal" fill="#1f7ac0" >(normal)</text>
+<line x1="318.6" y1="238.7" x2="427.0" y2="192.0" stroke="#1a936f" stroke-width="4" stroke-linecap="round" marker-end="url(#arrG)"/>
+<text x="435.0" y="178.0" font-size="26" text-anchor="middle" font-weight="bold" fill="#1a936f" >f</text>
+<text x="461.0" y="204.0" font-size="16" text-anchor="middle" font-weight="normal" fill="#1a936f" >(friction)</text>
+<text x="320.0" y="42.0" font-size="21" text-anchor="middle" font-weight="bold" fill="#12324a" >Block just about to slide down the incline</text>
+</g>
+</svg>

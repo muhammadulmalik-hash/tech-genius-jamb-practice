@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="420" viewBox="0 0 640 420" role="img">
+<rect x="0" y="0" width="640" height="420" fill="#ffffff"/>
+<defs>
+<marker id="arrN" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#12324a"/></marker>
+<marker id="arrB" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1f7ac0"/></marker>
+<marker id="arrG" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1a936f"/></marker>
+<marker id="arrR" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#c0392b"/></marker>
+</defs>
+<g font-family="Arial, Helvetica, sans-serif" fill="#12324a">
+<rect x="70.0" y="210.0" width="400.0" height="16.0" rx="2" fill="#d9c7a7" stroke="#12324a" stroke-width="3"/>
+<line x1="105.0" y1="226.0" x2="105.0" y2="365.0" stroke="#12324a" stroke-width="5" stroke-linecap="round"/>
+<line x1="430.0" y1="226.0" x2="430.0" y2="365.0" stroke="#12324a" stroke-width="5" stroke-linecap="round"/>
+<line x1="70.0" y1="365.0" x2="470.0" y2="365.0" stroke="#12324a" stroke-width="3" stroke-linecap="round"/>
+<line x1="80.0" y1="365.0" x2="66.0" y2="382.0" stroke="#1f7ac0" stroke-width="2" stroke-linecap="round"/>
+<line x1="116.0" y1="365.0" x2="102.0" y2="382.0" stroke="#1f7ac0" stroke-width="2" stroke-linecap="round"/>
+<line x1="152.0" y1="365.0" x2="138.0" y2="382.0" stroke="#1f7ac0" stroke-width="2" stroke-linecap="round"/>
+<line x1="188.0" y1="365.0" x2="174.0" y2="382.0" stroke="#1f7ac0" stroke-width="2" stroke-linecap="round"/>
+<line x1="224.0" y1="365.0" x2="210.0" y2="382.0" stroke="#1f7ac0" stroke-width="2" stroke-linecap="round"/>
+<line x1="260.0" y1="365.0" x2="246.0" y2="382.0" stroke="#1f7ac0" stroke-width="2" stroke-linecap="round"/>
+<line x1="296.0" y1="365.0" x2="282.0" y2="382.0" stroke="#1f7ac0" stroke-width="2" stroke-linecap="round"/>
+<line x1="332.0" y1="365.0" x2="318.0" y2="382.0" stroke="#1f7ac0" stroke-width="2" stroke-linecap="round"/>
+<line x1="368.0" y1="365.0" x2="354.0" y2="382.0" stroke="#1f7ac0" stroke-width="2" stroke-linecap="round"/>
+<line x1="404.0" y1="365.0" x2="390.0" y2="382.0" stroke="#1f7ac0" stroke-width="2" stroke-linecap="round"/>
+<line x1="440.0" y1="365.0" x2="426.0" y2="382.0" stroke="#1f7ac0" stroke-width="2" stroke-linecap="round"/>
+<text x="210.0" y="258.0" font-size="17" text-anchor="middle" font-weight="normal" fill="#12324a" >table</text>
+<rect x="190.0" y="148.0" width="104.0" height="62.0" rx="4" fill="#ffe9b8" stroke="#12324a" stroke-width="3"/>
+<text x="242.0" y="186.0" font-size="28" text-anchor="middle" font-weight="bold" fill="#12324a" >m₁</text>
+<line x1="470.0" y1="210.0" x2="488.0" y2="182.0" stroke="#12324a" stroke-width="4" stroke-linecap="round"/>
+<circle cx="488.0" cy="182.0" r="30" fill="#ffffff" stroke="#12324a" stroke-width="4"/>
+<circle cx="488.0" cy="182.0" r="5" fill="#12324a" stroke="#12324a" stroke-width="2"/>
+<text x="496.0" y="134.0" font-size="17" text-anchor="middle" font-weight="normal" fill="#1f7ac0" >pulley</text>
+<line x1="294.0" y1="152.0" x2="488.0" y2="152.0" stroke="#1a936f" stroke-width="3.5" stroke-linecap="round"/>
+<path d="M488,152 A30,30 0 0 1 518,182" fill="none" stroke="#1a936f" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+<line x1="518.0" y1="182.0" x2="518.0" y2="285.0" stroke="#1a936f" stroke-width="3.5" stroke-linecap="round"/>
+<text x="375.0" y="148.0" font-size="17" text-anchor="middle" font-weight="normal" fill="#1a936f" >string</text>
+<rect x="476.0" y="285.0" width="84.0" height="66.0" rx="4" fill="#cfe6d8" stroke="#12324a" stroke-width="3"/>
+<text x="518.0" y="326.0" font-size="28" text-anchor="middle" font-weight="bold" fill="#12324a" >m₂</text>
+<line x1="518.0" y1="351.0" x2="518.0" y2="388.0" stroke="#c0392b" stroke-width="3.5" stroke-linecap="round" marker-end="url(#arrR)"/>
+<text x="552.0" y="386.0" font-size="18" text-anchor="start" font-weight="bold" fill="#c0392b" >m₂g</text>
+<text x="300.0" y="52.0" font-size="21" text-anchor="middle" font-weight="bold" fill="#12324a" >Mass on a table connected over a pulley</text>
+</g>
+</svg>
