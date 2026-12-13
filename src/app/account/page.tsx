@@ -28,6 +28,13 @@ export const metadata: Metadata = {
 export default async function AccountPage() {
   const user = await requireUser("/account");
   const latest = await getLatestSubscription(user.id);
+  const centreMembership = prisma
+    ? await prisma.centreMember.findFirst({
+        where: { userId: user.id, removedAt: null },
+        select: { seatEndsAt: true, centre: { select: { name: true } } },
+        orderBy: { createdAt: "desc" },
+      })
+    : null;
   const active = latest && latest.endsAt > new Date() ? latest : null;
   const attempts = prisma
     ? await prisma.attempt.findMany({
@@ -214,7 +221,16 @@ export default async function AccountPage() {
       <PushReminders />
       <div className="card">
         <h2 className="section-title">Tutorial centre</h2>
-        <p className="mt-3 text-sm leading-relaxed text-slate-600">Students: join your centre&rsquo;s cohort with its join code. Centres: follow your students&rsquo; practice summaries from the centre dashboard.</p>
+        {centreMembership ? (
+          <p className="mt-3 text-sm leading-relaxed text-slate-600">
+            You are in <strong>{centreMembership.centre.name}</strong>&rsquo;s cohort.
+            {centreMembership.seatEndsAt && centreMembership.seatEndsAt > new Date()
+              ? <> Your centre seat gives you <strong>full access until {centreMembership.seatEndsAt.toLocaleDateString("en-GB",{day:"numeric",month:"long",year:"numeric"})}</strong>.</>
+              : <> Enter your centre&rsquo;s join code to claim a seat if one is available.</>}
+          </p>
+        ) : (
+          <p className="mt-3 text-sm leading-relaxed text-slate-600">Students: enter your centre&rsquo;s join code to join its cohort and claim a seat for full access. Centres: follow your students&rsquo; practice summaries from the centre dashboard.</p>
+        )}
         <div className="mt-4 flex flex-wrap gap-3"><Link href="/centre/join" className="btn btn-secondary">Join my centre</Link><Link href="/centre" className="btn btn-secondary">Centre dashboard</Link></div>
       </div>
       </div>

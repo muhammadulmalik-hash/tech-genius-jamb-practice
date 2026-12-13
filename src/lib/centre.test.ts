@@ -246,6 +246,8 @@ describe("shapeCohortDashboard privacy + aggregates", () => {
         "name",
         "projectedDelta",
         "projectedLatest",
+        "seatActive",
+        "seatEndsAt",
         "sessionsLast28Days",
         "sessionsLast7Days",
         "studentId",
@@ -315,5 +317,20 @@ describe("centre seats", () => {
       used: 1,
       available: 2,
     });
+  });
+});
+
+describe("revoke membership", () => {
+  it("frees the seat; subscription expiry untouched (no subscription write)", async () => {
+    mocks.centreFindFirst.mockResolvedValue({ id: "centre-1" });
+    mocks.memberUpdateMany.mockResolvedValue({ count: 1 });
+    mocks.seatUpdateMany.mockResolvedValue({ count: 1 });
+    const result = await removeMember("owner-1", "centre-1", "student-1", NOW);
+    expect(result).toEqual({ ok: true, value: { removed: true } });
+    expect(mocks.seatUpdateMany).toHaveBeenCalledWith({
+      where: { centreId: "centre-1", assignedUserId: "student-1", expiresAt: { gt: NOW } },
+      data: { assignedUserId: null, assignedAt: null, expiresAt: null },
+    });
+    expect(mocks.subscriptionCreate).not.toHaveBeenCalled();
   });
 });

@@ -124,6 +124,10 @@ export default async function CentrePage() {
                     <span>
                       <strong className="text-tg-blue-deep">{m.name}</strong>{" "}
                       <span className="text-slate-500">
+                        ·{" "}
+                        {m.seatActive && m.seatEndsAt
+                          ? `Seat active until ${new Date(m.seatEndsAt).toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric" })}`
+                          : "No seat"}{" "}
                         · {m.sessionsLast7Days} session{m.sessionsLast7Days === 1 ? "" : "s"}{" "}
                         this week · {m.currentStreak}-day streak
                         {m.lastActiveAt

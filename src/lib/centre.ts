@@ -278,6 +278,15 @@ export async function removeMember(
     where: { centreId, userId: studentId, removedAt: null },
     data: { removedAt: now },
   });
+  if (result.count > 0) {
+    // Revoking membership frees the seat for another student.
+    // The student's already-granted access is NOT shortened —
+    // their subscription expiry stays exactly as it was.
+    await prisma.centreSeat.updateMany({
+      where: { centreId, assignedUserId: studentId, expiresAt: { gt: now } },
+      data: { assignedUserId: null, assignedAt: null, expiresAt: null },
+    });
+  }
   return { ok: true, value: { removed: result.count > 0 } };
 }
 
@@ -291,6 +300,9 @@ export interface CohortMemberView {
   /** Latest mock scaled to /400, or null when no mock yet. */
   projectedLatest: number | null;
   projectedDelta: number | null;
+  /** Centre-seat access expiry for this student, if a seat was claimed. */
+  seatEndsAt: string | null;
+  seatActive: boolean;
 }
 
 export interface CentreDashboard {
@@ -313,7 +325,7 @@ export interface CentreDashboard {
  */
 export function shapeCohortDashboard(
   centre: { id: string; name: string; joinCode?: string | null },
-  members: { id: string; name: string }[],
+  members: { id: string; name: string; seatEndsAt?: Date | null }[],
   inputsByUser: Map<string, ProgressInputs>,
   now: Date,
   seats: { total: number; used: number; available: number } = { total: 0, used: 0, available: 0 },
@@ -333,6 +345,8 @@ export function shapeCohortDashboard(
       currentStreak: summary.streak.current,
       projectedLatest: summary.projected?.latest ?? null,
       projectedDelta: summary.projected?.delta ?? null,
+      seatEndsAt: member.seatEndsAt ? member.seatEndsAt.toISOString() : null,
+      seatActive: Boolean(member.seatEndsAt && member.seatEndsAt > now),
     });
   }
   memberViews.sort(
@@ -365,10 +379,10 @@ export async function getCentreDashboard(
   if (!centre) return { ok: false, error: "not-owner" };
   const memberships = await prisma.centreMember.findMany({
     where: { centreId, removedAt: null },
-    select: { user: { select: { id: true, name: true } } },
+    select: { seatEndsAt: true, user: { select: { id: true, name: true } } },
     orderBy: { createdAt: "asc" },
   });
-  const members = memberships.map((m) => m.user);
+  const members = memberships.map((m) => ({ ...m.user, seatEndsAt: m.seatEndsAt }));
   const inputs = await loadProgressInputs(members.map((m) => m.id));
   const seats = await centreSeatCounts(centreId, now);
   return { ok: true, value: shapeCohortDashboard(centre, members, inputs, now, seats) };
