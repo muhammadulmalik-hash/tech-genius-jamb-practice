@@ -17,7 +17,6 @@ import { listParentLinks } from "@/lib/parentLink";
 import { requireUser } from "@/lib/gating";
 import { prisma } from "@/lib/prisma";
 import { getLatestSubscription } from "@/lib/subscription";
-import { formatNaira, getMonthlyPriceNgn } from "@/lib/pricing";
 import { practiceSubjectBySlug, subjectBySlug } from "@/lib/jamb";
 import styles from "./page.module.css";
 
@@ -175,11 +174,11 @@ export default async function AccountPage() {
             <div className="mt-4 flex flex-wrap gap-3"><Link href="/mock" className="btn btn-primary">Take a mock exam</Link><Link href="/subscribe" className="btn btn-secondary">Extend subscription</Link></div>
           </>) : latest ? (<>
             <p className="alert alert-warn mt-3">Your subscription ended on {latest.endsAt.toLocaleDateString("en-GB",{day:"numeric",month:"long",year:"numeric"})}.</p>
-            <p className="mt-3 text-sm leading-relaxed text-slate-600">You still get 10 free answers on each new test. Renew for full usage — unlimited questions on every mock exam and practice session — for {formatNaira(getMonthlyPriceNgn())} per month.</p>
-            <Link href="/subscribe" className="btn btn-primary mt-4">Renew subscription — {formatNaira(getMonthlyPriceNgn())} per month</Link>
+            <p className="mt-3 text-sm leading-relaxed text-slate-600">You still get 10 free answers on each new test. Renew for full usage — unlimited questions on every mock exam and practice session — — plans from ₦500 for a week.</p>
+            <Link href="/subscribe" className="btn btn-primary mt-4">Renew subscription — choose a plan</Link>
           </>) : (<>
-            <p className="mt-3 text-sm leading-relaxed text-slate-600">Every test starts with 10 free answers. Subscribe for full usage — unlimited questions on every mock exam and practice session — for {formatNaira(getMonthlyPriceNgn())} per month.</p>
-            <Link href="/subscribe" className="btn btn-primary mt-4">Subscribe for full usage — {formatNaira(getMonthlyPriceNgn())} per month</Link>
+            <p className="mt-3 text-sm leading-relaxed text-slate-600">Every test starts with 10 free answers. Subscribe for full usage — unlimited questions on every mock exam and practice session — — plans from ₦500 for a week.</p>
+            <Link href="/subscribe" className="btn btn-primary mt-4">Subscribe for full usage — choose a plan</Link>
           </>)}
       </div>
 

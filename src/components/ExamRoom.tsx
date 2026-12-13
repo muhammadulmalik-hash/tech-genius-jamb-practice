@@ -1866,7 +1866,7 @@ export default function ExamRoom({
           <p className="eyebrow">Full usage</p>
           <h2 className="section-title mt-1">You have used your 10 free answers</h2>
           <p className="mt-3 text-sm leading-relaxed text-slate-600">
-            Subscribe for full usage — {formatNaira(priceNgn)} per month — to keep answering this{" "}
+            Subscribe for full usage — plans from ₦500/week ({formatNaira(priceNgn)}/month) — to keep answering this{" "}
             {examMode === "mock" ? "mock exam" : "practice session"}. Your first 10
             answers are saved, and you will pick up from where you stopped.
           </p>
@@ -1875,7 +1875,7 @@ export default function ExamRoom({
               href={`/subscribe?next=${encodeURIComponent(returnUrl)}`}
               className="btn btn-primary"
             >
-              Subscribe for full usage — {formatNaira(priceNgn)}/month
+              Subscribe for full usage — plans from ₦500/week
             </Link>
             <button
               type="button"
@@ -2171,7 +2171,7 @@ export default function ExamRoom({
                   <p className="eyebrow mt-3">Full usage</p>
                   <p className="mt-3 text-sm leading-relaxed text-slate-600">
                     You have viewed your 10 free questions for this test. Subscribe for full
-                    usage — {formatNaira(priceNgn)} per month — to see this question and the
+                    usage — plans from ₦500/week ({formatNaira(priceNgn)}/month) — to see this question and the
                     rest of the test.
                   </p>
                   <div className="mt-4 flex flex-wrap gap-3">
@@ -2179,7 +2179,7 @@ export default function ExamRoom({
                       href={`/subscribe?next=${encodeURIComponent(returnUrl)}`}
                       className="btn btn-primary"
                     >
-                      Subscribe for full usage — {formatNaira(priceNgn)}/month
+                      Subscribe for full usage — plans from ₦500/week
                     </Link>
                     <button
                       type="button"

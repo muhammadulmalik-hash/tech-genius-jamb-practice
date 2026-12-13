@@ -33,6 +33,7 @@ const INPUT: SubscriptionReceiptInput = {
   studentName: "Onoruoiza Abdul",
   studentEmail: "student@example.com",
   amountKobo: 300000,
+  planLabel: "Term — ₦3,000 for 3 months",
   reference: "TGJAMB-testref-1",
   startsAt: new Date("2026-12-03T10:00:00Z"),
   endsAt: new Date("2027-01-02T10:00:00Z"),
@@ -82,7 +83,7 @@ describe("buildSubscriptionReceipt", () => {
     );
     for (const body of [text, html]) {
       expect(body).toContain("Onoruoiza Abdul");
-      expect(body).toContain("₦3,000/month");
+      expect(body).toContain("Term — ₦3,000 for 3 months");
       expect(body).toContain("3 December 2026");
       expect(body).toContain("2 January 2027");
       expect(body).toContain("₦3,000");
@@ -154,7 +155,7 @@ describe("sendSubscriptionReceiptEmail", () => {
     expect(mail.from).toContain("techgenius872@gmail.com");
     expect(mail.text).toContain("3 December 2026");
     expect(mail.text).toContain("2 January 2027");
-    expect(mail.html).toContain("₦3,000/month");
+    expect(mail.html).toContain("Term — ₦3,000 for 3 months");
   });
 
   it("sends the receipt through Resend from the brand domain", async () => {

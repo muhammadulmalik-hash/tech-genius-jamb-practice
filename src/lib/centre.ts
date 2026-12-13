@@ -5,7 +5,7 @@
  * who practised, activity aggregates, cohort weak topics. That is
  * all this slice builds. Deliberately NOT here: seat pricing,
  * bulk purchase, payments, commission — those are owner/pricing
- * decisions, and pricing stays ₦3,000/month untouched.
+ * decisions, and student pricing ladder lives in ./pricing.
  *
  * Privacy boundary: the centre sees AGGREGATES. Per student: name,
  * session counts, last active, streak, latest projected mock

@@ -1,37 +1,53 @@
 import { describe, expect, it } from "vitest";
 import {
+  CENTRE_SEAT_MIN_STUDENTS,
+  CENTRE_SEAT_PRICE_NGN,
   formatNaira,
   getMonthlyPriceKobo,
   getMonthlyPriceNgn,
   MONTHLY_PRICE_NGN,
+  planById,
+  planLabel,
   SUBSCRIPTION_DAYS,
+  SUBSCRIPTION_PLANS,
 } from "./pricing";
 
-describe("monthly price", () => {
-  it("is the decided ₦3,000 per month", () => {
-    expect(MONTHLY_PRICE_NGN).toBe(3000);
-    expect(getMonthlyPriceNgn({})).toBe(3000);
-    expect(getMonthlyPriceNgn()).toBe(3000);
+describe("pricing ladder", () => {
+  it("is Starter Week ₦500/7d, Monthly ₦1,500/30d, Term ₦3,000/90d, Admission Year ₦5,000/365d", () => {
+    expect(SUBSCRIPTION_PLANS.map((p) => [p.id, p.priceNgn, p.days])).toEqual([
+      ["week", 500, 7],
+      ["month", 1500, 30],
+      ["term", 3000, 90],
+      ["year", 5000, 365],
+    ]);
   });
 
-  it("takes the env var when set, and ignores a bad one", () => {
-    expect(getMonthlyPriceNgn({ MONTHLY_PRICE_NGN: "5000" })).toBe(5000);
-    expect(getMonthlyPriceNgn({ MONTHLY_PRICE_NGN: "abc" })).toBe(3000);
-    expect(getMonthlyPriceNgn({ MONTHLY_PRICE_NGN: "-100" })).toBe(3000);
-    expect(getMonthlyPriceNgn({ MONTHLY_PRICE_NGN: "  " })).toBe(3000);
+  it("monthly price is ₦1,500", () => {
+    expect(MONTHLY_PRICE_NGN).toBe(1500);
+    expect(getMonthlyPriceNgn()).toBe(1500);
+    expect(getMonthlyPriceKobo()).toBe(150000);
   });
 
-  it("converts to kobo for Paystack: ₦3,000 = 300,000 kobo", () => {
-    expect(getMonthlyPriceKobo({})).toBe(300000);
-    expect(getMonthlyPriceKobo({ MONTHLY_PRICE_NGN: "5000" })).toBe(500000);
+  it("centre seats are ₦2,500 per student per 3 months, minimum 10, not a student plan", () => {
+    expect(CENTRE_SEAT_PRICE_NGN).toBe(2500);
+    expect(CENTRE_SEAT_MIN_STUDENTS).toBe(10);
+    expect(SUBSCRIPTION_PLANS.some((p) => p.priceNgn === CENTRE_SEAT_PRICE_NGN && p.days === 90)).toBe(false);
   });
 
-  it("formats Naira with commas", () => {
-    expect(formatNaira(3000)).toBe("₦3,000");
-    expect(formatNaira(100000)).toBe("₦100,000");
+  it("planById only accepts real plan ids", () => {
+    expect(planById("term")?.priceNgn).toBe(3000);
+    expect(planById("free")).toBeNull();
+    expect(planById(undefined)).toBeNull();
+    expect(planById(500)).toBeNull();
   });
 
-  it("a month is 30 days", () => {
+  it("labels show price and duration", () => {
+    expect(planLabel(planById("week")!)).toBe("Starter Week — ₦500 for 7 days");
+    expect(planLabel(planById("year")!)).toBe("Admission Year — ₦5,000 for 12 months");
+  });
+
+  it("formats Naira with commas; a month is 30 days", () => {
+    expect(formatNaira(1500)).toBe("₦1,500");
     expect(SUBSCRIPTION_DAYS).toBe(30);
   });
 });

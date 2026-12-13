@@ -1,7 +1,7 @@
 // Tech Genius JAMB Practice — accounts, subscriptions, payments, progress.
 //
 // A student signs up with email + password, picks an aspiring course,
-// subscribes for ₦3,000/month through Paystack, and practises while
+// subscribes to a plan through Paystack, and practises while
 // subscribed. Progress (mock and practice attempts) is stored per account.
 //
 // Access is NEVER granted from the browser: the subscription is
@@ -131,6 +131,11 @@ model Payment {
   userId     String
   reference  String    @unique
   amountKobo Int
+  /// Pricing-ladder plan id snapshot ("week"|"month"|"term"|"year");
+  /// null on payments started before the ladder (old ₦3,000 month).
+  plan         String?
+  /// Days this payment grants, snapshotted at checkout.
+  durationDays Int?
   currency   String    @default("NGN")
   status     String    @default("initialized")
   paidAt     DateTime?

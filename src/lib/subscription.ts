@@ -11,17 +11,17 @@
  *   idempotent on the Paystack reference: the Payment row is
  *   unique on reference, so a second verification of the same
  *   payment finds the row already marked success and does nothing.
- * - A month is 30 days. Extending adds 30 days onto the end of a
- *   still-active subscription, so renewing early never wastes days;
- *   when nothing is active, a payment starts a fresh 30 days from
- *   the payment date.
- * - The amount is checked against the decided monthly price
- *   (₦3,000, see ./pricing): a payment for less never grants.
+ * - Extending adds the plan's days onto the end of a still-active
+ *   subscription, so renewing early never wastes days; when
+ *   nothing is active, a payment starts fresh from payment date.
+ * - The amount is checked against the plan snapshot stored on
+ *   the Payment row (see ./pricing): a payment for less never
+ *   grants. Pre-ladder payments (no plan) grant the old 30 days.
  */
 
 import { prisma } from "./prisma";
 import { withDbRetry } from "./dbRetry";
-import { getMonthlyPriceKobo, SUBSCRIPTION_DAYS } from "./pricing";
+import { formatNaira, LEGACY_MONTHLY_PRICE_NGN, planById, planLabel, SUBSCRIPTION_DAYS } from "./pricing";
 import { QUESTION_BATCH_COUNT } from "./questions";
 import { groupForMockIndex } from "./jamb";
 import type { PaystackVerifyResult } from "./paystack";
@@ -188,23 +188,30 @@ export async function getLatestSubscription(userId: string): Promise<ActiveSubsc
 }
 
 export type GrantResult =
-  | { granted: true; endsAt: Date; alreadyGranted: boolean }
+  | {
+      granted: true;
+      startsAt: Date;
+      endsAt: Date;
+      alreadyGranted: boolean;
+      planLabel: string;
+      durationDays: number;
+    }
   | { granted: false; reason: string };
 
 /**
- * Grant (or confirm) one month of access from a verified Paystack
+ * Grant (or confirm) the paid plan's access from a verified Paystack
  * payment. Checks, in order: the payment succeeded, it was charged
- * in Naira, the amount is exactly the monthly price, and the
+ * in Naira, the amount covers the plan price, and the
  * payment belongs to this student. Then marks the Payment row
  * success and creates the Subscription — or, when the reference was
  * already granted, reports alreadyGranted without creating a second
  * subscription.
  *
  * Extending vs renewing: when the student still has an active
- * subscription, the new month is added onto the end of it
+ * subscription, the plan's days are added onto the end of it
  * (startsAt is the current endsAt), so days are never lost by
  * paying early. When nothing is active — expired or never had
- * one — the month starts fresh from the payment date.
+ * one — access starts fresh from the payment date.
  */
 export async function grantSubscriptionFromPayment(
   userId: string,
@@ -216,29 +223,43 @@ export async function grantSubscriptionFromPayment(
   if (verified.currency !== "NGN") {
     return { granted: false, reason: `Payment was charged in ${verified.currency || "an unknown currency"}, not Naira.` };
   }
-  // Paystack can charge more than the price when the checkout passes
-  // the transaction fee on to the payer — ₦3,000 plus the 1.5% +
-  // ₦100 fee is ₦3,147.21 — so a payment that covers the monthly
-  // price grants access. Paying less than the price never does. The
-  // subscription is one fixed month either way, so overpaying buys
-  // no extra access.
-  if (verified.amountKobo < getMonthlyPriceKobo()) {
-    return { granted: false, reason: "Payment is less than the ₦3,000 monthly price." };
-  }
   const payment = await prisma.payment.findUnique({ where: { reference } });
   if (!payment) return { granted: false, reason: "No payment with that reference." };
   if (payment.userId !== userId) {
     return { granted: false, reason: "That payment belongs to a different account." };
+  }
+  // The plan snapshot stored when checkout started decides price
+  // and duration. Payments started before the pricing ladder have
+  // no plan: they are the old ₦3,000 month and grant 30 days.
+  const plan = planById(payment.plan);
+  const priceNgn = plan ? plan.priceNgn : LEGACY_MONTHLY_PRICE_NGN;
+  const durationDays =
+    payment.durationDays && payment.durationDays > 0
+      ? payment.durationDays
+      : plan
+        ? plan.days
+        : SUBSCRIPTION_DAYS;
+  const label = plan ? planLabel(plan) : `${formatNaira(LEGACY_MONTHLY_PRICE_NGN)}/month`;
+  // Paystack can charge more than the price when the checkout
+  // passes the transaction fee on to the payer, so a payment that
+  // covers the plan price grants access. Paying less never does,
+  // and overpaying buys no extra days.
+  if (verified.amountKobo < priceNgn * 100) {
+    return { granted: false, reason: `Payment is less than the ${label} price.` };
   }
   if (payment.status === "success") {
     const existing = await prisma.subscription.findFirst({
       where: { userId },
       orderBy: { endsAt: "desc" },
     });
+    const endsAt = existing?.endsAt ?? new Date();
     return {
       granted: true,
-      endsAt: existing?.endsAt ?? new Date(),
+      startsAt: new Date(endsAt.getTime() - durationDays * 24 * 60 * 60 * 1000),
+      endsAt,
       alreadyGranted: true,
+      planLabel: label,
+      durationDays,
     };
   }
   const paidAt = verified.paidAt ?? new Date();
@@ -246,11 +267,11 @@ export async function grantSubscriptionFromPayment(
     where: { userId },
     orderBy: { endsAt: "desc" },
   });
-  // Still subscribed? The extra month starts when the current one
-  // ends, so paying early loses no days. Otherwise a fresh month
-  // starts from the payment date.
+  // Still subscribed? The plan starts when the current access
+  // ends, so paying early loses no days. Otherwise it starts
+  // fresh from the payment date.
   const startsAt = latest && latest.endsAt > paidAt ? latest.endsAt : paidAt;
-  const endsAt = new Date(startsAt.getTime() + SUBSCRIPTION_DAYS * 24 * 60 * 60 * 1000);
+  const endsAt = new Date(startsAt.getTime() + durationDays * 24 * 60 * 60 * 1000);
   await prisma.$transaction([
     prisma.payment.update({
       where: { reference },
@@ -260,5 +281,5 @@ export async function grantSubscriptionFromPayment(
       data: { userId, startsAt, endsAt },
     }),
   ]);
-  return { granted: true, endsAt, alreadyGranted: false };
+  return { granted: true, startsAt, endsAt, alreadyGranted: false, planLabel: label, durationDays };
 }

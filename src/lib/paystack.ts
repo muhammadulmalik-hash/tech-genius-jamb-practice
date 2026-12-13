@@ -5,8 +5,8 @@
  * browser, and never written in the repo — it lives only in
  * PAYSTACK_SECRET_KEY (Vercel).
  *
- * One product: a monthly JAMB practice subscription, ₦3,000/month
- * (see ./pricing). Charged in Naira, always — Paystack only
+ * One product: a JAMB practice subscription plan (see ./pricing
+ * for the ladder). Charged in Naira, always — Paystack only
  * accepts Naira on this integration. Amounts are kobo (₦1 = 100).
  *
  * Access is NEVER granted from the browser or from the checkout
@@ -61,7 +61,7 @@ export function buildSubscribeSuccessUrl(siteUrl: string, next: string): string 
 
 export type PaystackInitializeInput = {
   email: string;
-  /** Amount in kobo (300,000 for the ₦3,000 monthly subscription). */
+  /** Amount in kobo for the chosen plan. */
   amountKobo: number;
   reference: string;
   callbackUrl: string;
@@ -117,7 +117,7 @@ export function createPaystackClient(
           callback_url: input.callbackUrl,
           metadata: {
             customer_name: input.customerName,
-            product: "tech-genius-jamb-practice-monthly",
+            product: "tech-genius-jamb-practice-subscription",
           },
         }),
       });

@@ -2,7 +2,6 @@ import type { Metadata } from "next";
 import { resolveParentView } from "@/lib/parentLink";
 import { practiceSubjectBySlug } from "@/lib/jamb";
 import ParentGiftForm from "@/components/ParentGiftForm";
-import { formatNaira, getMonthlyPriceNgn } from "@/lib/pricing";
 import styles from "./page.module.css";
 
 export const metadata: Metadata = {
@@ -156,13 +155,12 @@ export default async function ParentPage({
       <section className={styles.giftCard}>
         <h2>Support {view.studentFirstName}&rsquo;s preparation</h2>
         <p>
-          Gift or extend a subscription for {formatNaira(getMonthlyPriceNgn())} per month — no
-          account needed, checkout opens straight away.
+          Gift or extend a subscription — choose any plan below. No account needed,
+          checkout opens straight away.
         </p>
         <ParentGiftForm
           token={token}
           studentFirstName={view.studentFirstName}
-          priceDisplay={formatNaira(getMonthlyPriceNgn())}
           label="Gift or extend a subscription"
         />
       </section>

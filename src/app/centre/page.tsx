@@ -3,6 +3,7 @@ import CentrePanel from "@/components/CentrePanel";
 import { requireUser } from "@/lib/gating";
 import { getCentreDashboard, listOwnedCentres } from "@/lib/centre";
 import { practiceSubjectBySlug } from "@/lib/jamb";
+import { CENTRE_SEAT_MIN_STUDENTS, CENTRE_SEAT_PRICE_NGN, formatNaira } from "@/lib/pricing";
 
 export const metadata: Metadata = {
   title: "Centre Dashboard | Tech Genius JAMB Practice",
@@ -12,7 +13,8 @@ export const metadata: Metadata = {
 /**
  * Centre partner dashboard basics (Phase 2, §2.18). Cohort
  * aggregates only — activity, streaks, projected scores, cohort
- * weak topics. No answers, no emails, no seat pricing/payments.
+ * weak topics. No answers, no emails. Centre seat pricing is
+ * shown; seat checkout is arranged with Tech Genius directly.
  * First owned centre is shown; multi-centre switching is later.
  */
 export default async function CentrePage() {
@@ -143,6 +145,19 @@ export default async function CentrePage() {
             )}
             <p className="mt-4 text-sm text-slate-600">
               Summaries only: you never see a student&rsquo;s answers, email or password.
+            </p>
+          </div>
+
+          <div className="card mt-6">
+            <h2 className="section-title">Centre seats</h2>
+            <p className="mt-3 text-sm leading-relaxed text-slate-600">
+              <strong className="text-tg-blue-deep">
+                {formatNaira(CENTRE_SEAT_PRICE_NGN)} per student for 3 months
+              </strong>{" "}
+              (minimum {CENTRE_SEAT_MIN_STUDENTS} students) — every seat gives that student
+              full access on any phone: JAMB mocks, WAEC/GCE papers, offline packs and
+              progress tracking here. To buy or renew seats, contact Tech Genius on
+              +234 913 471 1463 or techgenius872@gmail.com.
             </p>
           </div>
 

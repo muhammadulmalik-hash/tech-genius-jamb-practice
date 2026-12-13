@@ -40,6 +40,49 @@ function verified(paidAt: Date) {
   };
 }
 
+  it("grants 7 days for a Starter Week payment", async () => {
+    const paidAt = new Date("2026-12-13T10:00:00.000Z");
+    mocks.findUnique.mockResolvedValue({ userId: "user-1", status: "pending", plan: "week", durationDays: 7 });
+    mocks.findFirst.mockResolvedValue(null);
+    const result = await grantSubscriptionFromPayment("user-1", "ref-week", {
+      ...verified(paidAt),
+      amountKobo: 50000,
+    });
+    expect(result).toMatchObject({ granted: true, durationDays: 7, planLabel: "Starter Week — ₦500 for 7 days" });
+    expect(mocks.create).toHaveBeenCalledWith({
+      data: { userId: "user-1", startsAt: paidAt, endsAt: new Date(paidAt.getTime() + 7 * DAY) },
+    });
+  });
+
+  it("grants 90 days for Term and 365 for Admission Year, stacking onto active access", async () => {
+    const paidAt = new Date("2026-12-13T10:00:00.000Z");
+    const currentEndsAt = new Date("2026-12-20T00:00:00.000Z");
+    mocks.findUnique.mockResolvedValue({ userId: "user-1", status: "pending", plan: "term", durationDays: 90 });
+    mocks.findFirst.mockResolvedValue({ endsAt: currentEndsAt });
+    const term = await grantSubscriptionFromPayment("user-1", "ref-term", {
+      ...verified(paidAt),
+      amountKobo: 300000,
+    });
+    expect(term).toMatchObject({ granted: true, durationDays: 90, endsAt: new Date(currentEndsAt.getTime() + 90 * DAY) });
+    mocks.findUnique.mockResolvedValue({ userId: "user-1", status: "pending", plan: "year", durationDays: 365 });
+    mocks.findFirst.mockResolvedValue(null);
+    const year = await grantSubscriptionFromPayment("user-1", "ref-year", {
+      ...verified(paidAt),
+      amountKobo: 500000,
+    });
+    expect(year).toMatchObject({ granted: true, durationDays: 365, endsAt: new Date(paidAt.getTime() + 365 * DAY) });
+  });
+
+  it("refuses underpaying the chosen plan even if it covers a cheaper plan", async () => {
+    const paidAt = new Date("2026-12-13T10:00:00.000Z");
+    mocks.findUnique.mockResolvedValue({ userId: "user-1", status: "pending", plan: "year", durationDays: 365 });
+    const result = await grantSubscriptionFromPayment("user-1", "ref-under", {
+      ...verified(paidAt),
+      amountKobo: 150000,
+    });
+    expect(result.granted).toBe(false);
+  });
+
 describe("grantSubscriptionFromPayment", () => {
   it("extends onto the end of a still-active subscription", async () => {
     const paidAt = new Date("2026-12-03T10:00:00.000Z");
@@ -57,8 +100,11 @@ describe("grantSubscriptionFromPayment", () => {
     });
     expect(result).toEqual({
       granted: true,
+      startsAt: currentEndsAt,
       endsAt: new Date(currentEndsAt.getTime() + 30 * DAY),
       alreadyGranted: false,
+      planLabel: "₦3,000/month",
+      durationDays: 30,
     });
   });
 
@@ -76,8 +122,11 @@ describe("grantSubscriptionFromPayment", () => {
     });
     expect(result).toEqual({
       granted: true,
+      startsAt: paidAt,
       endsAt: new Date(paidAt.getTime() + 30 * DAY),
       alreadyGranted: false,
+      planLabel: "₦3,000/month",
+      durationDays: 30,
     });
   });
 
@@ -105,8 +154,11 @@ describe("grantSubscriptionFromPayment", () => {
     expect(mocks.create).not.toHaveBeenCalled();
     expect(result).toEqual({
       granted: true,
+      startsAt: new Date(existingEndsAt.getTime() - 30 * DAY),
       endsAt: existingEndsAt,
       alreadyGranted: true,
+      planLabel: "₦3,000/month",
+      durationDays: 30,
     });
   });
 

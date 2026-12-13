@@ -4,7 +4,6 @@ import { createPaystackClient, getPaystackSecretKey } from "@/lib/paystack";
 import { grantSubscriptionFromPayment } from "@/lib/subscription";
 import {
   sendSubscriptionReceiptOnce,
-  subscriptionStartsAt,
 } from "@/lib/subscriptionReceipt";
 
 /**
@@ -54,7 +53,8 @@ export async function POST(request: Request) {
             studentName: student.name,
             studentEmail: student.email,
             amountKobo: verified.amountKobo,
-            startsAt: subscriptionStartsAt(result.endsAt),
+            startsAt: result.startsAt,
+            planLabel: result.planLabel,
             endsAt: result.endsAt,
             date: verified.paidAt ?? new Date(),
           });
