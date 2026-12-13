@@ -4,7 +4,7 @@ import { notFound } from "next/navigation";
 import { SUBJECTS, subjectBySlug } from "@/lib/jamb";
 import { QUESTION_BATCH_COUNT, loadQuestionBank } from "@/lib/questions";
 import { pageMetadata, subjectSeo } from "@/lib/seo";
-import { subjectPageIntro, topicsFromBank } from "@/lib/subjectPages";
+import { subjectPageIntro } from "@/lib/subjectPages";
 
 /**
  * One static landing page per JAMB subject. The pages describe
@@ -40,20 +40,14 @@ export default async function SubjectPage({
   const subject = subjectBySlug(slug);
   if (!subject) notFound();
 
-  // Both sets, so the topic list and the bank size cover the
-  // whole bank, not just the set a student happens to be on.
+  // Both sets, so the intro covers the whole bank, not just
+  // the set a student happens to be on.
   const banks = await Promise.all(
     Array.from({ length: QUESTION_BATCH_COUNT }, (_, i) =>
       loadQuestionBank(subject.slug, i + 1),
     ),
   );
   const setCounts = banks.map((bank) => bank.length);
-  const totalQuestions = setCounts.reduce((sum, count) => sum + count, 0);
-  const setText =
-    setCounts.length > 1 && setCounts.every((count) => count === setCounts[0])
-      ? `${setCounts.length} sets of ${setCounts[0]}`
-      : setCounts.join(" and ");
-  const topics = topicsFromBank(banks.flat());
   const otherSubjects = SUBJECTS.filter((s) => s.slug !== subject.slug);
 
   return (
@@ -81,53 +75,6 @@ export default async function SubjectPage({
             Take a full mock exam
           </Link>
         </div>
-      </section>
-
-      {/* What the bank holds */}
-      <section className="card mt-8">
-        <p className="eyebrow">What the bank holds</p>
-        <h2 className="section-title mt-1">Real past questions, by the numbers</h2>
-        <dl className="mt-4 grid gap-3 text-sm sm:grid-cols-3">
-          <div>
-            <dt className="font-bold text-tg-blue-deep">Questions in the bank</dt>
-            <dd className="mt-1 text-slate-600">
-              {totalQuestions} across {setText}
-            </dd>
-          </div>
-          <div>
-            <dt className="font-bold text-tg-blue-deep">Questions in a mock</dt>
-            <dd className="mt-1 text-slate-600">
-              {subject.mockCount}, scored out of 100
-            </dd>
-          </div>
-          <div>
-            <dt className="font-bold text-tg-blue-deep">Answers and explanations</dt>
-            <dd className="mt-1 text-slate-600">
-              Every question carries an answer and an explanation
-            </dd>
-          </div>
-        </dl>
-      </section>
-
-      {/* Topics covered */}
-      <section className="card mt-8">
-        <p className="eyebrow">Syllabus coverage</p>
-        <h2 className="section-title mt-1">Topics covered</h2>
-        <p className="mt-2 text-sm leading-relaxed text-slate-600">
-          The {subject.name} questions cover the JAMB syllabus topics below.
-          The count is the number of questions on each topic across both
-          sets of the bank.
-        </p>
-        <ul className="mt-4 grid gap-x-6 gap-y-2 text-sm sm:grid-cols-2">
-          {topics.map(({ topic, count }) => (
-            <li key={topic} className="flex items-baseline justify-between gap-3 border-b border-slate-100 pb-2">
-              <span className="font-medium text-slate-700">{topic}</span>
-              <span className="shrink-0 font-bold text-tg-blue-deep">
-                {count} {count === 1 ? "question" : "questions"}
-              </span>
-            </li>
-          ))}
-        </ul>
       </section>
 
       {/* How the exam works */}
