@@ -37,12 +37,12 @@ export default async function WaecSubjectPage({
         2. Pick a year — {papers[0].subject}
       </p>
       <div className="card mt-3">
-        <div className="flex flex-wrap gap-2">
+        <div className="grid grid-cols-2 gap-2 sm:grid-cols-3">
           {papers.map((paper) => (
             <Link
               key={paper.year}
               href={`/waec/${subject}/${paper.year}`}
-              className="btn btn-primary btn-sm"
+              className="btn btn-primary btn-sm w-full justify-center px-2 text-center"
             >
               {paper.year} · {paper.totalQuestions} questions
             </Link>
