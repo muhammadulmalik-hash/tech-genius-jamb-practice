@@ -25,7 +25,7 @@ vi.mock("@/lib/subscription", () => ({
 vi.mock("@/lib/waecSession", () => ({
   getWaecSession: mocks.getWaecSession,
   waecSessionKey: (subject: string, year: number) => `waec:${subject}:${year}`,
-  WAEC_FREE_VIEW_LIMIT: 10,
+  WAEC_FREE_ANSWERS: 10,
 }));
 
 /** The limiter itself is tested in rateLimit.test.ts; here it is
@@ -159,29 +159,34 @@ describe("POST /api/waec/attempts", () => {
     expect(data.result).toEqual({ correct: 48, total: 50, percent: 96 });
   });
 
-  it("scores a non-subscriber on the first 10 of their pinned test only, out of 10", async () => {
+  it("scores a non-subscriber on the first 10 ANSWERED in pin order only, out of 10", async () => {
     mocks.hasActiveSubscription.mockResolvedValue(false);
     const res = await POST(postRequest(await allCorrectBody()));
     expect(res.status).toBe(200);
     const data = (await res.json()) as {
       ok: boolean;
       result: { correct: number; total: number; percent: number };
-      review: { id: string; chosen: string; correct: string }[];
+      review: { id: string; chosen: string; correct: string; displayNumber: number }[];
       limitedToFree?: boolean;
     };
     expect(data.ok).toBe(true);
-    // All 50 answers were correct, but only the free 10 count.
+    // All 50 were answered correctly, but only the first 10
+    // answered (in pin order) count, and the total stays 10.
     expect(data.result).toEqual({ correct: 10, total: 10, percent: 100 });
     expect(data.review).toHaveLength(10);
     expect(data.review.map((r) => r.id)).toEqual(mathsPin.questionIds.slice(0, 10));
+    expect(data.review.map((r) => r.displayNumber)).toEqual([1, 2, 3, 4, 5, 6, 7, 8, 9, 10]);
     expect(data.limitedToFree).toBe(true);
   });
 
-  it("a non-subscriber's answers beyond the free 10 are ignored, not scored", async () => {
+  it("a non-subscriber's scattered answers count wherever they sit in the pin", async () => {
     mocks.hasActiveSubscription.mockResolvedValue(false);
     const paper = (await loadWaecPaper("mathematics", 2024))!;
-    // Only the questions AFTER the free 10 are answered, all
-    // correct — the score is still 0 out of 10.
+    // Nothing in the first 10 pin positions is answered; the
+    // answered questions are scattered through the rest of
+    // the paper, all correct. They are the free 10 answered,
+    // so the score is 10 out of 10 — viewing/jumping anywhere
+    // and answering there is exactly what counts.
     const body = {
       subject: "mathematics",
       year: 2024,
@@ -194,16 +199,108 @@ describe("POST /api/waec/attempts", () => {
     expect(res.status).toBe(200);
     const data = (await res.json()) as {
       result: { correct: number; total: number; percent: number };
-      review: { id: string; chosen: string | null }[];
+      review: { id: string; chosen: string | null; displayNumber: number }[];
+      limitedToFree?: boolean;
+    };
+    expect(data.result).toEqual({ correct: 10, total: 10, percent: 100 });
+    // The first 10 answered in pin order are pin positions
+    // 11-20; the remaining answered questions are not reviewed.
+    expect(data.review).toHaveLength(10);
+    expect(data.review.map((r) => r.id)).toEqual(mathsPin.questionIds.slice(10, 20));
+    expect(data.review.map((r) => r.displayNumber)).toEqual([
+      11, 12, 13, 14, 15, 16, 17, 18, 19, 20,
+    ]);
+    expect(data.review.every((r) => r.chosen !== null)).toBe(true);
+    expect(data.limitedToFree).toBe(true);
+  });
+
+  it("fewer than 10 scattered answers are still scored out of 10, reviewed in pin order", async () => {
+    mocks.hasActiveSubscription.mockResolvedValue(false);
+    // A shuffled pin, so pin order is not paper order: the
+    // review must follow the pin, not the submission order
+    // and not the paper.
+    const reversed = [...mathsPin.questionIds].reverse();
+    mathsPin = { questionIds: reversed };
+    const paper = (await loadWaecPaper("mathematics", 2024))!;
+    const byId = new Map(paper.questions.map((q) => [q.id, q]));
+    const wrongLetter = (id: string) =>
+      ["A", "B", "C", "D"].find((letter) => letter !== byId.get(id)!.correct)!;
+    // Answered at pin positions 6, 21 and 50 (1-based): two
+    // correct, one wrong, submitted in scrambled order.
+    const answeredPinIndices = [5, 20, 49];
+    const chosenById = new Map<string, string>([
+      [reversed[5], wrongLetter(reversed[5])],
+      [reversed[20], byId.get(reversed[20])!.correct as string],
+      [reversed[49], byId.get(reversed[49])!.correct as string],
+    ]);
+    const answers = [...chosenById.entries()]
+      .reverse()
+      .map(([id, chosen]) => ({ id, chosen: chosen as string | null }));
+    // Unanswered questions ride along as nulls, as the room sends them.
+    for (const q of paper.questions) {
+      if (!chosenById.has(q.id)) answers.push({ id: q.id, chosen: null });
+    }
+    const res = await POST(
+      postRequest({ subject: "mathematics", year: 2024, answers }),
+    );
+    expect(res.status).toBe(200);
+    const data = (await res.json()) as {
+      result: { correct: number; total: number; percent: number };
+      review: { id: string; chosen: string | null; displayNumber: number }[];
+      limitedToFree?: boolean;
+    };
+    // 2 correct out of the free 10, even though only 3 were answered.
+    expect(data.result).toEqual({ correct: 2, total: 10, percent: 20 });
+    // Review covers only the answered questions, in pin order.
+    expect(data.review.map((r) => r.id)).toEqual(
+      answeredPinIndices.map((index) => reversed[index]),
+    );
+    expect(data.review.map((r) => r.displayNumber)).toEqual([6, 21, 50]);
+    expect(data.limitedToFree).toBe(true);
+  });
+
+  it("answering more than 10 scattered questions scores only the first 10 answered", async () => {
+    mocks.hasActiveSubscription.mockResolvedValue(false);
+    const paper = (await loadWaecPaper("mathematics", 2024))!;
+    // 15 scattered answers: the first 10 answered in pin
+    // order are all WRONG, the 5 answered after them are all
+    // correct. Only the first 10 answered count, so the
+    // score is 0 out of 10 and the later correct answers are
+    // neither scored nor reviewed.
+    const answeredPinIndices = [0, 3, 6, 9, 12, 15, 18, 21, 24, 27, 30, 33, 36, 39, 42];
+    const answers = paper.questions.map((q, i) => {
+      const position = answeredPinIndices.indexOf(i);
+      if (position === -1) return { id: q.id, chosen: null as string | null };
+      const chosen =
+        position < 10
+          ? ["A", "B", "C", "D"].find((letter) => letter !== q.correct)!
+          : (q.correct as string);
+      return { id: q.id, chosen: chosen as string | null };
+    });
+    const res = await POST(
+      postRequest({ subject: "mathematics", year: 2024, answers }),
+    );
+    expect(res.status).toBe(200);
+    const data = (await res.json()) as {
+      result: { correct: number; total: number; percent: number };
+      review: { id: string; displayNumber: number }[];
+      limitedToFree?: boolean;
     };
     expect(data.result).toEqual({ correct: 0, total: 10, percent: 0 });
     expect(data.review).toHaveLength(10);
-    expect(data.review.every((r) => r.chosen === null)).toBe(true);
+    expect(data.review.map((r) => r.id)).toEqual(
+      answeredPinIndices.slice(0, 10).map((index) => mathsPin.questionIds[index]),
+    );
+    expect(data.review.map((r) => r.displayNumber)).toEqual(
+      answeredPinIndices.slice(0, 10).map((index) => index + 1),
+    );
+    expect(data.limitedToFree).toBe(true);
   });
 
   it("a non-subscriber's capped review follows their shuffled pin order", async () => {
     mocks.hasActiveSubscription.mockResolvedValue(false);
-    // A shuffled pin: the free 10 are the REVERSED first 10.
+    // A shuffled pin: the first 10 answered in pin order are
+    // the REVERSED first 10, whatever the paper order is.
     const reversed = [...mathsPin.questionIds].reverse();
     mathsPin = { questionIds: reversed };
     const res = await POST(postRequest(await allCorrectBody()));

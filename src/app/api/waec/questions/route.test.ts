@@ -2,6 +2,13 @@ import { beforeEach, describe, expect, it, vi } from "vitest";
 import { GET } from "./route";
 import { loadWaecPaper } from "@/lib/waec";
 
+// Viewing is free: a non-subscriber may open or jump to any
+// question in their pinned paper. The view-recording and
+// subscription mocks stay in place so every test below can
+// prove the route never records a view, never checks a view
+// budget, and never gates a stem on subscription — the
+// subscribe prompt belongs to answering an 11th question,
+// not to looking at one.
 const mocks = vi.hoisted(() => ({
   getCurrentUser: vi.fn(),
   getWaecPinnedQuestion: vi.fn(),
@@ -26,7 +33,7 @@ vi.mock("@/lib/waecSession", () => ({
   recordWaecQuestionView: mocks.recordWaecQuestionView,
   checkWaecQuestionView: mocks.checkWaecQuestionView,
   recordWaecQuestionRun: mocks.recordWaecQuestionRun,
-  WAEC_FREE_VIEW_LIMIT: 10,
+  WAEC_FREE_ANSWERS: 10,
 }));
 
 vi.mock("@/lib/subscription", () => ({
@@ -47,6 +54,14 @@ function getRunRequest(sessionKey: string, indices: string, extra = ""): Request
   );
 }
 
+/** No view recorded, no budget checked, no subscription gate. */
+function expectNoViewRecording() {
+  expect(mocks.recordWaecQuestionView).not.toHaveBeenCalled();
+  expect(mocks.checkWaecQuestionView).not.toHaveBeenCalled();
+  expect(mocks.recordWaecQuestionRun).not.toHaveBeenCalled();
+  expect(mocks.hasActiveSubscription).not.toHaveBeenCalled();
+}
+
 beforeEach(() => {
   mocks.getCurrentUser.mockClear();
   mocks.getWaecPinnedQuestion.mockClear();
@@ -58,9 +73,9 @@ beforeEach(() => {
   mocks.getCurrentUser.mockResolvedValue({ id: "user-1" });
   mocks.getWaecPinnedQuestion.mockResolvedValue(null);
   mocks.getWaecPinnedQuestions.mockResolvedValue(null);
-  // A subscriber by default, so the existing serve tests run
-  // uncapped; the budget tests below switch this off.
-  mocks.hasActiveSubscription.mockResolvedValue(true);
+  // A non-subscriber by default: viewing is free for them too,
+  // so no test needs a subscription to be served a stem.
+  mocks.hasActiveSubscription.mockResolvedValue(false);
   mocks.recordWaecQuestionView.mockResolvedValue({ allowed: true, alreadyViewed: false });
   mocks.checkWaecQuestionView.mockResolvedValue({ allowed: true, alreadyViewed: false });
   mocks.recordWaecQuestionRun.mockResolvedValue([]);
@@ -101,6 +116,7 @@ describe("GET /api/waec/questions", () => {
       "waec:mathematics:2024",
       0,
     );
+    expectNoViewRecording();
   });
 
   it("serves a different question for a different index of the same pinned test", async () => {
@@ -120,128 +136,92 @@ describe("GET /api/waec/questions", () => {
     expect(q1.id).toBe(paper.questions[1].id);
   });
 
-  it("serves a subscriber without any budget check", async () => {
+  it("serves a non-subscriber any index they jump to, recording nothing", async () => {
     const paper = (await loadWaecPaper("mathematics", 2024))!;
-    mocks.getWaecPinnedQuestion.mockResolvedValue({
-      id: paper.questions[0].id,
-      subjectSlug: "mathematics",
-      year: 2024,
-    });
-    const res = await GET(getRequest("k", "0"));
-    expect(res.status).toBe(200);
-    expect(mocks.recordWaecQuestionView).not.toHaveBeenCalled();
-    expect(mocks.checkWaecQuestionView).not.toHaveBeenCalled();
+    mocks.getWaecPinnedQuestion.mockImplementation(
+      async (_userId: string, _key: string, index: number) => ({
+        id: paper.questions[index].id,
+        subjectSlug: "mathematics",
+        year: 2024,
+      }),
+    );
+    // Jump straight to the end of the paper, back to the
+    // middle, then to the start — every stem is served.
+    for (const index of [49, 25, 10, 0]) {
+      const res = await GET(getRequest("k", String(index)));
+      expect(res.status).toBe(200);
+      const data = (await res.json()) as {
+        question: { id: string; stem: string };
+        needsSubscription?: boolean;
+      };
+      expect(data.question.id).toBe(paper.questions[index].id);
+      expect(data.question.stem).toBe(paper.questions[index].stem);
+      expect(data.needsSubscription).toBeUndefined();
+    }
+    expectNoViewRecording();
   });
 
-  it("records the view on a non-subscriber display fetch", async () => {
+  it("serves a non-subscriber's 11th distinct question — and every one after it", async () => {
     const paper = (await loadWaecPaper("mathematics", 2024))!;
-    mocks.hasActiveSubscription.mockResolvedValue(false);
-    mocks.getWaecPinnedQuestion.mockResolvedValue({
-      id: paper.questions[0].id,
-      subjectSlug: "mathematics",
-      year: 2024,
-    });
-    const res = await GET(getRequest("k", "0"));
-    expect(res.status).toBe(200);
-    expect(mocks.recordWaecQuestionView).toHaveBeenCalledWith("user-1", "k", 0);
-    expect(mocks.checkWaecQuestionView).not.toHaveBeenCalled();
+    mocks.getWaecPinnedQuestion.mockImplementation(
+      async (_userId: string, _key: string, index: number) => ({
+        id: paper.questions[index].id,
+        subjectSlug: "mathematics",
+        year: 2024,
+      }),
+    );
+    // Open more than 10 distinct questions one by one: none
+    // is refused, however many came before it.
+    for (let index = 0; index < 15; index += 1) {
+      const res = await GET(getRequest("k", String(index)));
+      expect(res.status).toBe(200);
+      const data = (await res.json()) as { question: { stem: string } };
+      expect(data.question.stem).toBe(paper.questions[index].stem);
+    }
+    expectNoViewRecording();
   });
 
-  it("refuses a non-subscriber's 11th distinct question with 402 and no stem", async () => {
+  it("a prefetch serves the stem without recording or checking anything", async () => {
     const paper = (await loadWaecPaper("mathematics", 2024))!;
-    mocks.hasActiveSubscription.mockResolvedValue(false);
-    mocks.recordWaecQuestionView.mockResolvedValue({ allowed: false, alreadyViewed: false });
     mocks.getWaecPinnedQuestion.mockResolvedValue({
-      id: paper.questions[10].id,
-      subjectSlug: "mathematics",
-      year: 2024,
-    });
-    const res = await GET(getRequest("k", "10"));
-    expect(res.status).toBe(402);
-    const data = (await res.json()) as {
-      error: string;
-      needsSubscription?: boolean;
-      freeViewLimit?: number;
-    };
-    expect(data.needsSubscription).toBe(true);
-    expect(data.freeViewLimit).toBe(10);
-    expect(JSON.stringify(data)).not.toContain(paper.questions[10].stem);
-  });
-
-  it("a prefetch serves the stem without recording the view", async () => {
-    const paper = (await loadWaecPaper("mathematics", 2024))!;
-    mocks.hasActiveSubscription.mockResolvedValue(false);
-    mocks.getWaecPinnedQuestion.mockResolvedValue({
-      id: paper.questions[0].id,
+      id: paper.questions[1].id,
       subjectSlug: "mathematics",
       year: 2024,
     });
     const res = await GET(getRequest("k", "1", "&prefetch=1"));
     expect(res.status).toBe(200);
     const data = (await res.json()) as { question: { id: string } };
-    expect(data.question.id).toBe(paper.questions[0].id);
-    // The budget was only checked, never recorded: the view is
-    // recorded by the display fetch when the student opens it.
-    expect(mocks.checkWaecQuestionView).toHaveBeenCalledWith("user-1", "k", 1);
-    expect(mocks.recordWaecQuestionView).not.toHaveBeenCalled();
+    expect(data.question.id).toBe(paper.questions[1].id);
+    expectNoViewRecording();
   });
 
-  it("a prefetch of an 11th distinct question is refused with 402 and no stem — and nothing is recorded", async () => {
+  it("a prefetch of any index — 11th, last — is served to a non-subscriber", async () => {
     const paper = (await loadWaecPaper("mathematics", 2024))!;
-    mocks.hasActiveSubscription.mockResolvedValue(false);
-    mocks.checkWaecQuestionView.mockResolvedValue({ allowed: false, alreadyViewed: false });
-    mocks.getWaecPinnedQuestion.mockResolvedValue({
-      id: paper.questions[10].id,
-      subjectSlug: "mathematics",
-      year: 2024,
-    });
-    const res = await GET(getRequest("k", "10", "&prefetch=1"));
-    expect(res.status).toBe(402);
-    const data = (await res.json()) as {
-      error: string;
-      needsSubscription?: boolean;
-      freeViewLimit?: number;
-    };
-    expect(data.needsSubscription).toBe(true);
-    expect(data.freeViewLimit).toBe(10);
-    expect(JSON.stringify(data)).not.toContain(paper.questions[10].stem);
-    expect(mocks.checkWaecQuestionView).toHaveBeenCalledWith("user-1", "k", 10);
-    expect(mocks.recordWaecQuestionView).not.toHaveBeenCalled();
-  });
-
-  it("a prefetch of a question already viewed is served", async () => {
-    const paper = (await loadWaecPaper("mathematics", 2024))!;
-    mocks.hasActiveSubscription.mockResolvedValue(false);
-    mocks.checkWaecQuestionView.mockResolvedValue({ allowed: true, alreadyViewed: true });
-    mocks.getWaecPinnedQuestion.mockResolvedValue({
-      id: paper.questions[0].id,
-      subjectSlug: "mathematics",
-      year: 2024,
-    });
-    const res = await GET(getRequest("k", "1", "&prefetch=1"));
-    expect(res.status).toBe(200);
-    expect(mocks.checkWaecQuestionView).toHaveBeenCalledWith("user-1", "k", 1);
-    expect(mocks.recordWaecQuestionView).not.toHaveBeenCalled();
-  });
-
-  it("a prefetch for a subscriber is served without any budget check", async () => {
-    const paper = (await loadWaecPaper("mathematics", 2024))!;
-    mocks.getWaecPinnedQuestion.mockResolvedValue({
-      id: paper.questions[0].id,
-      subjectSlug: "mathematics",
-      year: 2024,
-    });
-    const res = await GET(getRequest("k", "1", "&prefetch=1"));
-    expect(res.status).toBe(200);
-    expect(mocks.checkWaecQuestionView).not.toHaveBeenCalled();
-    expect(mocks.recordWaecQuestionView).not.toHaveBeenCalled();
+    mocks.getWaecPinnedQuestion.mockImplementation(
+      async (_userId: string, _key: string, index: number) => ({
+        id: paper.questions[index].id,
+        subjectSlug: "mathematics",
+        year: 2024,
+      }),
+    );
+    for (const index of [10, 49]) {
+      const res = await GET(getRequest("k", String(index), "&prefetch=1"));
+      expect(res.status).toBe(200);
+      const data = (await res.json()) as {
+        question: { id: string; stem: string };
+        needsSubscription?: boolean;
+      };
+      expect(data.question.id).toBe(paper.questions[index].id);
+      expect(data.question.stem).toBe(paper.questions[index].stem);
+      expect(data.needsSubscription).toBeUndefined();
+    }
+    expectNoViewRecording();
   });
 
   it("returns 404 when there is no pin, and 401 when signed out", async () => {
     const res = await GET(getRequest("k", "0"));
     expect(res.status).toBe(404);
-    expect(mocks.recordWaecQuestionView).not.toHaveBeenCalled();
-    expect(mocks.checkWaecQuestionView).not.toHaveBeenCalled();
+    expectNoViewRecording();
 
     mocks.getCurrentUser.mockResolvedValue(null);
     expect((await GET(getRequest("k", "0"))).status).toBe(401);
@@ -257,7 +237,8 @@ describe("GET /api/waec/questions", () => {
     );
     expect((await GET(withId)).status).toBe(400);
   });
-  it("serves a subscriber a full run in one response, with no budget check and nothing recorded", async () => {
+
+  it("serves a full run in one response, with nothing recorded", async () => {
     const paper = (await loadWaecPaper("mathematics", 2024))!;
     mocks.getWaecPinnedQuestions.mockResolvedValue({
       subjectSlug: "mathematics",
@@ -288,87 +269,63 @@ describe("GET /api/waec/questions", () => {
       "waec:mathematics:2024",
       [0, 1, 2],
     );
-    expect(mocks.recordWaecQuestionRun).not.toHaveBeenCalled();
-    expect(mocks.recordWaecQuestionView).not.toHaveBeenCalled();
-    expect(mocks.checkWaecQuestionView).not.toHaveBeenCalled();
+    expectNoViewRecording();
   });
 
-  it("withholds run stems past a non-subscriber's remaining budget as refused entries, recording nothing", async () => {
+  it("serves a non-subscriber a run from anywhere in the paper, whole", async () => {
     const paper = (await loadWaecPaper("mathematics", 2024))!;
-    mocks.hasActiveSubscription.mockResolvedValue(false);
+    // A run well past the old free-10 line, plus a jump back:
+    // every stem comes back, none refused, nothing recorded.
+    const indices = [40, 41, 49, 10, 11];
     mocks.getWaecPinnedQuestions.mockResolvedValue({
       subjectSlug: "mathematics",
       year: 2024,
-      questions: [8, 9, 10, 11].map((index) => ({ index, id: paper.questions[index].id })),
+      questions: indices.map((index) => ({ index, id: paper.questions[index].id })),
     });
-    // Two views remain: indices 8 and 9 may be sent, 10 and 11
-    // are past the budget and must carry no stem at all.
-    mocks.recordWaecQuestionRun.mockResolvedValue([
-      { index: 8, allowed: true, alreadyViewed: false },
-      { index: 9, allowed: true, alreadyViewed: false },
-      { index: 10, allowed: false, alreadyViewed: false },
-      { index: 11, allowed: false, alreadyViewed: false },
-    ]);
-    const res = await GET(getRunRequest("k", "8,9,10,11"));
+    const res = await GET(getRunRequest("k", indices.join(",")));
     expect(res.status).toBe(200);
     const data = (await res.json()) as {
-      questions: { index: number; refused?: boolean; question?: { stem: string } }[];
+      questions: {
+        index: number;
+        refused?: boolean;
+        question?: { id: string; stem: string };
+      }[];
     };
-    expect(data.questions[0].question?.stem).toBe(paper.questions[8].stem);
-    expect(data.questions[1].question?.stem).toBe(paper.questions[9].stem);
-    expect(data.questions[2]).toEqual({ index: 10, refused: true });
-    expect(data.questions[3]).toEqual({ index: 11, refused: true });
-    const json = JSON.stringify(data);
-    expect(json).not.toContain(paper.questions[10].stem);
-    expect(json).not.toContain(paper.questions[11].stem);
-    expect(mocks.recordWaecQuestionRun).toHaveBeenCalledWith("user-1", "k", [8, 9, 10, 11]);
-    // A run records no views: the display fetch records each
-    // stem's view when the student opens it.
-    expect(mocks.recordWaecQuestionView).not.toHaveBeenCalled();
-    expect(mocks.checkWaecQuestionView).not.toHaveBeenCalled();
+    expect(data.questions.map((q) => q.index)).toEqual(indices);
+    for (const [position, index] of indices.entries()) {
+      expect(data.questions[position].refused).toBeUndefined();
+      expect(data.questions[position].question?.id).toBe(paper.questions[index].id);
+      expect(data.questions[position].question?.stem).toBe(paper.questions[index].stem);
+    }
+    expect(mocks.getWaecPinnedQuestions).toHaveBeenCalledWith("user-1", "k", indices);
+    expectNoViewRecording();
   });
 
-  it("serves a repeated index in a run twice from one budget decision", async () => {
+  it("serves a repeated index in a run twice", async () => {
     const paper = (await loadWaecPaper("mathematics", 2024))!;
-    mocks.hasActiveSubscription.mockResolvedValue(false);
     mocks.getWaecPinnedQuestions.mockResolvedValue({
       subjectSlug: "mathematics",
       year: 2024,
       questions: [
-        { index: 0, id: paper.questions[0].id },
-        { index: 0, id: paper.questions[0].id },
+        { index: 30, id: paper.questions[30].id },
+        { index: 30, id: paper.questions[30].id },
       ],
     });
-    mocks.recordWaecQuestionRun.mockResolvedValue([
-      { index: 0, allowed: true, alreadyViewed: false },
-      { index: 0, allowed: true, alreadyViewed: false },
-    ]);
-    const res = await GET(getRunRequest("k", "0,0"));
+    const res = await GET(getRunRequest("k", "30,30"));
     expect(res.status).toBe(200);
     const data = (await res.json()) as {
       questions: { index: number; question?: { id: string } }[];
     };
     expect(data.questions.map((q) => q.question?.id)).toEqual([
-      paper.questions[0].id,
-      paper.questions[0].id,
+      paper.questions[30].id,
+      paper.questions[30].id,
     ]);
-    expect(mocks.recordWaecQuestionView).not.toHaveBeenCalled();
+    expectNoViewRecording();
   });
 
-  it("returns 404 for a run with no pin or an index outside it, and when the pin vanishes mid-check", async () => {
+  it("returns 404 for a run with no pin or an index outside it", async () => {
     expect((await GET(getRunRequest("k", "0,1,2"))).status).toBe(404);
-    expect(mocks.recordWaecQuestionRun).not.toHaveBeenCalled();
-
-    const paper = (await loadWaecPaper("mathematics", 2024))!;
-    mocks.hasActiveSubscription.mockResolvedValue(false);
-    mocks.getWaecPinnedQuestions.mockResolvedValue({
-      subjectSlug: "mathematics",
-      year: 2024,
-      questions: [{ index: 0, id: paper.questions[0].id }],
-    });
-    mocks.recordWaecQuestionRun.mockResolvedValue(null);
-    expect((await GET(getRunRequest("k", "0"))).status).toBe(404);
-    expect(mocks.recordWaecQuestionView).not.toHaveBeenCalled();
+    expectNoViewRecording();
   });
 
   it("returns 400 for bad run indices, index+indices together, or an id parameter", async () => {
@@ -386,5 +343,4 @@ describe("GET /api/waec/questions", () => {
     expect((await GET(withId)).status).toBe(400);
     expect(mocks.getWaecPinnedQuestions).not.toHaveBeenCalled();
   });
-
 });
