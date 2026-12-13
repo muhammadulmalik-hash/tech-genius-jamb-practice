@@ -26,7 +26,7 @@ export const SUBSCRIPTION_PLANS: SubscriptionPlan[] = [
   { id: "week", name: "Starter Week", priceNgn: 500, days: 7, durationLabel: "7 days", note: "A one-week sprint to start" },
   { id: "month", name: "Monthly", priceNgn: 1500, days: 30, durationLabel: "30 days", note: "Flexible, month by month" },
   { id: "term", name: "Term", priceNgn: 3000, days: 90, durationLabel: "3 months", note: "₦1,000 a month" },
-  { id: "year", name: "Admission Year", priceNgn: 5000, days: 365, durationLabel: "12 months", note: "Best value — the full admission year" },
+  { id: "year", name: "Admission Year", priceNgn: 10000, days: 365, durationLabel: "12 months", note: "The full admission year, no renewals" },
 ];
 
 /** Centre seats: per student per 3 months, minimum 10 students.

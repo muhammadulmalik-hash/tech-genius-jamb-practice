@@ -13,12 +13,12 @@ import {
 } from "./pricing";
 
 describe("pricing ladder", () => {
-  it("is Starter Week ₦500/7d, Monthly ₦1,500/30d, Term ₦3,000/90d, Admission Year ₦5,000/365d", () => {
+  it("is Starter Week ₦500/7d, Monthly ₦1,500/30d, Term ₦3,000/90d, Admission Year ₦10,000/365d", () => {
     expect(SUBSCRIPTION_PLANS.map((p) => [p.id, p.priceNgn, p.days])).toEqual([
       ["week", 500, 7],
       ["month", 1500, 30],
       ["term", 3000, 90],
-      ["year", 5000, 365],
+      ["year", 10000, 365],
     ]);
   });
 
@@ -43,7 +43,7 @@ describe("pricing ladder", () => {
 
   it("labels show price and duration", () => {
     expect(planLabel(planById("week")!)).toBe("Starter Week — ₦500 for 7 days");
-    expect(planLabel(planById("year")!)).toBe("Admission Year — ₦5,000 for 12 months");
+    expect(planLabel(planById("year")!)).toBe("Admission Year — ₦10,000 for 12 months");
   });
 
   it("formats Naira with commas; a month is 30 days", () => {

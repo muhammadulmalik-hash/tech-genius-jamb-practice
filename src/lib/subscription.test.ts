@@ -68,7 +68,7 @@ function verified(paidAt: Date) {
     mocks.findFirst.mockResolvedValue(null);
     const year = await grantSubscriptionFromPayment("user-1", "ref-year", {
       ...verified(paidAt),
-      amountKobo: 500000,
+      amountKobo: 1000000,
     });
     expect(year).toMatchObject({ granted: true, durationDays: 365, endsAt: new Date(paidAt.getTime() + 365 * DAY) });
   });
