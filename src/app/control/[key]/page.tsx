@@ -5,6 +5,7 @@ import { getCurrentUser } from "@/lib/auth";
 import { isAdminEmail, verifyAdminKey } from "@/lib/admin";
 import { prisma } from "@/lib/prisma";
 import { loadAllBanks } from "@/lib/questions";
+import { syncAllContactsToResend } from "@/lib/resendAudience";
 import { listWaecPapers } from "@/lib/waec";
 import { PRACTICE_SUBJECTS } from "@/lib/jamb";
 import styles from "./page.module.css";
@@ -15,8 +16,9 @@ export const dynamic = "force-dynamic";
 const fmtDate = (d: Date) => d.toLocaleString("en-NG", { dateStyle: "medium", timeStyle: "short" });
 const fmtNaira = (kobo: number) => `₦${(kobo / 100).toLocaleString("en-NG")}`;
 
-export default async function AdminPage({ params }: { params: Promise<{ key: string }> }) {
+export default async function AdminPage({ params, searchParams }: { params: Promise<{ key: string }>; searchParams: Promise<{ sync?: string }> }) {
   const { key } = await params;
+  const syncNotice = (await searchParams).sync;
   // Wrong secret address: plain 404, reveals nothing.
   if (!verifyAdminKey(key)) notFound();
   const user = await getCurrentUser();
@@ -37,6 +39,19 @@ export default async function AdminPage({ params }: { params: Promise<{ key: str
     if (!id || !["open", "reviewed", "dismissed"].includes(status)) return;
     await prisma.questionReport.update({ where: { id }, data: { status, reviewedAt: status === "open" ? null : new Date() } });
     revalidatePath(`/control/${key}`);
+  }
+
+  async function syncAllToResend() {
+    "use server";
+    const me = await getCurrentUser();
+    if (!me || !isAdminEmail(me.email) || !prisma) return;
+    const all = await prisma.user.findMany({
+      where: { emailVerified: true },
+      select: { email: true, name: true },
+      orderBy: { createdAt: "asc" },
+    });
+    const r = await syncAllContactsToResend(all);
+    redirect(`/control/${key}?sync=${encodeURIComponent(`${r.synced} added, ${r.exists} already in Resend, ${r.failed} failed, of ${r.total} verified users`)}#users`);
   }
 
   const [userCount, newUsers7, activeSubs, paidAgg, openFlags, attemptCount,
@@ -109,6 +124,12 @@ export default async function AdminPage({ params }: { params: Promise<{ key: str
 
       <section id="users" className={styles.card}>
         <h2>Users <span className={styles.muted}>(latest 50 of {userCount})</span></h2>
+        <p className={styles.muted}>Every verified registration is added to the Resend audience automatically. Use these to reconcile older accounts: download every registered email, or sync all verified users into Resend in one tap.</p>
+        {syncNotice && <p className={styles.muted}><strong>Resend sync:</strong> {syncNotice}.</p>}
+        <div className={styles.actions}>
+          <a href={`/control/${key}/export`}><button type="button">Download all emails (CSV)</button></a>
+          <form action={syncAllToResend}><button type="submit">Sync all verified users to Resend</button></form>
+        </div>
         {users.map((u) => {
           const ends = u.subscriptions[0]?.endsAt;
           const active = ends && ends > now;

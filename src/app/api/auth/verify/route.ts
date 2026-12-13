@@ -3,6 +3,7 @@ import { prisma } from "@/lib/prisma";
 import { createSession, isValidEmail, normaliseEmail } from "@/lib/auth";
 import { verifyCode } from "@/lib/verification";
 import { sendWelcomeEmailOnce } from "@/lib/welcomeEmail";
+import { syncContactToResend } from "@/lib/resendAudience";
 
 function unavailable() {
   return NextResponse.json(
@@ -64,6 +65,11 @@ export async function POST(request: Request) {
       where: { id: result.userId },
       select: { name: true, email: true, passwordHash: true },
     });
+    if (user) {
+      // Verified registration joins the Resend audience at once,
+      // so broadcasts reach every registered student.
+      await syncContactToResend({ email: user.email, name: user.name });
+    }
     if (user?.passwordHash) {
       await sendWelcomeEmailOnce(prisma, {
         userId: result.userId,
