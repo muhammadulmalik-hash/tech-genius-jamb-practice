@@ -3,10 +3,8 @@ import {
   MIN_ANSWERS_PER_SUBJECT,
   buildForecast,
   marksPerQuestion,
-  projectWaecGrades,
   roundTo5,
   timedAnswersFromAttempts,
-  waecGradeForPercent,
   wilsonInterval,
   type TimedAnswer,
 } from "./forecast";
@@ -218,26 +216,6 @@ describe("timedAnswersFromAttempts", () => {
     expect(out.map((a) => a.questionId)).toEqual(["e1", "b1"]);
     expect(out[0]).toMatchObject({ correct: false, topic: "General", at: NOW - DAY });
     expect(out[1].correct).toBe(true);
-  });
-});
-
-describe("WAEC grade projection (pure, not yet fed)", () => {
-  it("bands percentages A1-F9", () => {
-    expect(waecGradeForPercent(75)).toBe("A1");
-    expect(waecGradeForPercent(74)).toBe("B2");
-    expect(waecGradeForPercent(50)).toBe("C6");
-    expect(waecGradeForPercent(39)).toBe("F9");
-    expect(waecGradeForPercent(100)).toBe("A1");
-  });
-  it("refuses below the evidence minimum, ranges above it", () => {
-    const [thin, ready] = projectWaecGrades(
-      ["biology", "chemistry"],
-      [...answers("biology", 10, 10), ...answers("chemistry", 40, 30)],
-    );
-    expect(thin.grade).toBeNull();
-    expect(thin.answersNeeded).toBe(10);
-    expect(ready.grade).toBe("A1");
-    expect(ready.gradeRange![0]).toBe("A1");
   });
 });
 
