@@ -135,6 +135,16 @@ describe("createPaystackClient", () => {
     expect(out.paidAt).toBeNull();
   });
 
+  it("passes an abort timeout so a hung Paystack call fails instead of hanging", async () => {
+    const seen: RequestInit[] = [];
+    const client = createPaystackClient("sk_live_test", async (_url, init) => {
+      seen.push(init);
+      return { ok: true, json: async () => ({ status: true, data: { authorization_url: "https://checkout.paystack.com/abc", reference: "r" } }) } as Response;
+    });
+    await client.initializePayment({ email: "a@example.com", amountKobo: 50000, reference: "r", callbackUrl: "https://example.com/", customerName: "A" });
+    expect(seen[0].signal).toBeInstanceOf(AbortSignal);
+  });
+
   it("verifies webhook signatures and rejects wrong ones", () => {
     const secret = "sk_live_test";
     const client = createPaystackClient(secret);

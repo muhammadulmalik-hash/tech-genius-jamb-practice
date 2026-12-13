@@ -81,6 +81,12 @@ export async function POST(request: Request) {
       customerName: user.name,
     }));
   } catch {
+    // No checkout was created: mark the row failed instead of
+    // leaving it "initialized" forever. Best-effort, and grant
+    // still works if Paystack had in fact taken the payment.
+    await prisma.payment
+      .updateMany({ where: { reference, status: "initialized" }, data: { status: "failed" } })
+      .catch(() => undefined);
     return NextResponse.json(
       { error: "Paystack could not start the payment — try again." },
       { status: 502 },

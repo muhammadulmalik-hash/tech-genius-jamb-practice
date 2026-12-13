@@ -40,5 +40,8 @@ export async function POST(request: Request) {
       customerName: name || `Parent of ${beneficiary.studentFirstName}`,
     });
     return NextResponse.json({ ok: true, authorizationUrl, reference });
-  } catch { return NextResponse.json({ error: "Paystack could not start the payment — try again." }, { status: 502 }); }
+  } catch {
+    await prisma.payment.updateMany({ where: { reference, status: "initialized" }, data: { status: "failed" } }).catch(() => undefined);
+    return NextResponse.json({ error: "Paystack could not start the payment — try again." }, { status: 502 });
+  }
 }

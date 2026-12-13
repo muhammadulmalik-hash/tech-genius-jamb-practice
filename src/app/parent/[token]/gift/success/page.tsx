@@ -25,7 +25,7 @@ export default async function ParentGiftSuccessPage({ params, searchParams }: { 
         if (result.granted) {
           ok = true; endsAt = result.endsAt;
           message = result.alreadyGranted ? `This payment was already confirmed — ${beneficiary.studentFirstName}'s subscription is active.` : `Payment confirmed — ${beneficiary.studentFirstName}'s subscription is active.`;
-          if (!result.alreadyGranted) await sendSubscriptionReceiptOnce(prisma, { reference, studentName: beneficiary.studentName, studentEmail: beneficiary.studentEmail, amountKobo: verified.amountKobo, startsAt: result.startsAt, planLabel: result.planLabel, endsAt: result.endsAt, date: verified.paidAt ?? new Date() }).catch(() => undefined);
+          await sendSubscriptionReceiptOnce(prisma, { reference, studentName: beneficiary.studentName, studentEmail: beneficiary.studentEmail, amountKobo: verified.amountKobo, startsAt: result.startsAt, planLabel: result.planLabel, endsAt: result.endsAt, date: verified.paidAt ?? new Date() }).catch(() => undefined);
         } else message = result.reason;
       } catch { message = "Your payment could not be confirmed right now. If money left your account, it will still be confirmed by our payment check."; }
     }

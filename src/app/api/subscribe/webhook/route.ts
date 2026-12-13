@@ -39,9 +39,9 @@ export async function POST(request: Request) {
   try {
     const verified = await client.verifyPayment(reference);
     const result = await grantSubscriptionFromPayment(payment.userId, reference, verified);
-    // Fresh grant only: a repeat webhook must not re-send. The
-    // receipt is best-effort and never changes the 200 response.
-    if (result.granted && !result.alreadyGranted) {
+    // Attempt whenever granted: atomic receipt claim dedupes
+    // repeats and retries a previously failed send.
+    if (result.granted) {
       try {
         const student = await prisma.user.findUnique({
           where: { id: payment.userId },

@@ -59,6 +59,7 @@ export async function POST(request: Request) {
     });
     return NextResponse.json({ ok: true, authorizationUrl, reference, quantity, amountNgn: quantity * CENTRE_SEAT_PRICE_NGN });
   } catch {
+    await prisma.payment.updateMany({ where: { reference, status: "initialized" }, data: { status: "failed" } }).catch(() => undefined);
     return NextResponse.json({ error: "Paystack could not start the payment — try again." }, { status: 502 });
   }
 }

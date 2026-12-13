@@ -3,11 +3,12 @@ import { POST } from "./route";
 
 const mocks = vi.hoisted(() => ({
   paymentCreate: vi.fn().mockResolvedValue({}),
+  paymentUpdateMany: vi.fn().mockResolvedValue({ count: 1 }),
   initializePayment: vi.fn().mockResolvedValue({ authorizationUrl: "https://paystack.example/checkout" }),
 }));
 
 vi.mock("@/lib/prisma", () => ({
-  prisma: { payment: { create: mocks.paymentCreate } },
+  prisma: { payment: { create: mocks.paymentCreate, updateMany: mocks.paymentUpdateMany } },
 }));
 vi.mock("@/lib/auth", () => ({ isValidEmail: () => true }));
 vi.mock("@/lib/parentLink", () => ({

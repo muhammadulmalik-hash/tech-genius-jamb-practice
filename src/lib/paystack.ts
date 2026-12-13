@@ -20,6 +20,8 @@
 import { createHmac, randomBytes, timingSafeEqual } from "node:crypto";
 
 const PAYSTACK_API = "https://api.paystack.co";
+/** A hung Paystack call must fail, not hang checkout/verification. */
+export const PAYSTACK_TIMEOUT_MS = 15_000;
 
 /** A fetch with the same shape as the global one, so tests can fake it. */
 export type PaystackFetch = (url: string, init: RequestInit) => Promise<Response>;
@@ -108,6 +110,7 @@ export function createPaystackClient(
     async initializePayment(input) {
       const res = await fetchImpl(`${PAYSTACK_API}/transaction/initialize`, {
         method: "POST",
+        signal: AbortSignal.timeout(PAYSTACK_TIMEOUT_MS),
         headers,
         body: JSON.stringify({
           email: input.email,
@@ -138,7 +141,7 @@ export function createPaystackClient(
     async verifyPayment(reference) {
       const res = await fetchImpl(
         `${PAYSTACK_API}/transaction/verify/${encodeURIComponent(reference)}`,
-        { method: "GET", headers },
+        { method: "GET", headers, signal: AbortSignal.timeout(PAYSTACK_TIMEOUT_MS) },
       );
       const data = (await res.json().catch(() => ({}))) as {
         data?: {

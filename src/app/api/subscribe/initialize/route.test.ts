@@ -3,11 +3,12 @@ import { POST } from "./route";
 
 const mocks = vi.hoisted(() => ({
   paymentCreate: vi.fn().mockResolvedValue({}),
+  paymentUpdateMany: vi.fn().mockResolvedValue({ count: 1 }),
   initializePayment: vi.fn().mockResolvedValue({ authorizationUrl: "https://paystack.example/checkout" }),
 }));
 
 vi.mock("@/lib/prisma", () => ({
-  prisma: { payment: { create: mocks.paymentCreate } },
+  prisma: { payment: { create: mocks.paymentCreate, updateMany: mocks.paymentUpdateMany } },
 }));
 vi.mock("@/lib/auth", () => ({
   getCurrentUser: vi.fn().mockResolvedValue({ id: "user-1", email: "student@example.com", name: "Student" }),
@@ -41,6 +42,16 @@ describe("POST /api/subscribe/initialize — plan selection", () => {
     const res = await POST(request({ next: "/mock" }));
     expect(res.status).toBe(400);
     expect(mocks.paymentCreate).not.toHaveBeenCalled();
+  });
+
+  it("marks the payment failed when Paystack cannot start checkout", async () => {
+    mocks.initializePayment.mockRejectedValueOnce(new Error("down"));
+    const res = await POST(request({ plan: "week" }));
+    expect(res.status).toBe(502);
+    expect(mocks.paymentUpdateMany).toHaveBeenCalledWith({
+      where: { reference: "ref-test", status: "initialized" },
+      data: { status: "failed" },
+    });
   });
 
   it("prices a valid Starter Week pick at ₦500 for 7 days", async () => {
