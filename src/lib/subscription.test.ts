@@ -6,20 +6,23 @@ const mocks = vi.hoisted(() => ({
   findFirst: vi.fn(),
   count: vi.fn().mockResolvedValue(0),
   update: vi.fn().mockResolvedValue({}),
+  updateMany: vi.fn().mockResolvedValue({ count: 1 }),
   create: vi.fn().mockResolvedValue({}),
   userFindUnique: vi.fn().mockResolvedValue({ offlineMockDownloadCount: 0 }),
   userUpdate: vi.fn(),
   seatCreateMany: vi.fn().mockResolvedValue({ count: 10 }),
-  $transaction: vi.fn(async (ops: unknown[]) => {
-    // Run the queued operations in order, as a transaction would.
-    for (const op of ops) await op;
-    return [];
-  }),
+  $transaction: vi.fn(async (fn: (tx: unknown) => Promise<unknown>) =>
+    fn({
+      payment: { updateMany: mocks.updateMany },
+      subscription: { findFirst: mocks.findFirst, create: mocks.create },
+      centreSeat: { createMany: mocks.seatCreateMany },
+    }),
+  ),
 }));
 
 vi.mock("./prisma", () => ({
   prisma: {
-    payment: { findUnique: mocks.findUnique, update: mocks.update },
+    payment: { findUnique: mocks.findUnique, update: mocks.update, updateMany: mocks.updateMany },
     subscription: { findFirst: mocks.findFirst, create: mocks.create },
     attempt: { count: mocks.count },
     user: { findUnique: mocks.userFindUnique, update: mocks.userUpdate, updateMany: vi.fn() },
@@ -181,7 +184,10 @@ describe("grantSubscriptionFromPayment", () => {
   it("does not create a second subscription for an already-granted payment", async () => {
     const paidAt = new Date("2026-12-03T10:00:00.000Z");
     const existingEndsAt = new Date("2027-01-19T00:00:00.000Z");
+    mocks.create.mockClear();
     mocks.findUnique.mockResolvedValue({ userId: "user-1", status: "success" });
+    // Already success in the DB: the atomic claim matches no row.
+    mocks.updateMany.mockResolvedValueOnce({ count: 0 });
     mocks.findFirst.mockResolvedValue({ endsAt: existingEndsAt });
     const result = await grantSubscriptionFromPayment("user-1", "ref-4", verified(paidAt));
     expect(mocks.create).not.toHaveBeenCalled();
@@ -224,6 +230,52 @@ describe("grantSubscriptionFromPayment", () => {
         endsAt: new Date(paidAt.getTime() + 30 * DAY),
       },
     });
+  });
+});
+
+
+describe("grantSubscriptionFromPayment — simultaneous verification race", () => {
+  it("grants exactly once when webhook and callback verify at the same instant", async () => {
+    const paidAt = new Date("2026-12-13T10:00:00.000Z");
+    mocks.create.mockClear(); mocks.updateMany.mockClear();
+    // Both verifications read the payment before either grants.
+    mocks.findUnique.mockResolvedValue({ userId: "user-1", status: "initialized", plan: "week", durationDays: 7 });
+    mocks.findFirst.mockResolvedValue(null);
+    // The atomic claim: first updateMany wins (count 1), second loses (count 0).
+    mocks.updateMany
+      .mockResolvedValueOnce({ count: 1 })
+      .mockResolvedValueOnce({ count: 0 });
+    const [a, b] = await Promise.all([
+      grantSubscriptionFromPayment("user-1", "ref-race", { ...verified(paidAt), amountKobo: 50000 }),
+      grantSubscriptionFromPayment("user-1", "ref-race", { ...verified(paidAt), amountKobo: 50000 }),
+    ]);
+    expect(mocks.create).toHaveBeenCalledTimes(1);
+    expect([a, b].filter((r) => r.granted && !r.alreadyGranted)).toHaveLength(1);
+    expect([a, b].filter((r) => r.granted && r.alreadyGranted)).toHaveLength(1);
+    // The claim itself is the guard: only a not-yet-success row matches.
+    expect(mocks.updateMany).toHaveBeenCalledWith({
+      where: { reference: "ref-race", status: { not: "success" } },
+      data: { status: "success", paidAt },
+    });
+  });
+
+  it("creates centre seats exactly once under the same race", async () => {
+    const paidAt = new Date("2026-12-13T10:00:00.000Z");
+    mocks.create.mockClear(); mocks.seatCreateMany.mockClear(); mocks.updateMany.mockClear();
+    mocks.findUnique.mockResolvedValue({
+      userId: "owner-1", status: "initialized", plan: "centre-seat",
+      durationDays: 90, quantity: 10, centreId: "centre-1",
+    });
+    mocks.findFirst.mockResolvedValue(null);
+    mocks.updateMany
+      .mockResolvedValueOnce({ count: 1 })
+      .mockResolvedValueOnce({ count: 0 });
+    await Promise.all([
+      grantSubscriptionFromPayment("owner-1", "ref-seats-race", { ...verified(paidAt), amountKobo: 2000000 }),
+      grantSubscriptionFromPayment("owner-1", "ref-seats-race", { ...verified(paidAt), amountKobo: 2000000 }),
+    ]);
+    expect(mocks.seatCreateMany).toHaveBeenCalledTimes(1);
+    expect(mocks.create).not.toHaveBeenCalled();
   });
 });
 

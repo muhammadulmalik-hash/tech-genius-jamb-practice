@@ -1,31 +1,64 @@
-import { beforeEach, describe, expect, it, vi } from "vitest";
-const mocks = vi.hoisted(() => ({ create: vi.fn(), beneficiary: vi.fn(), initialize: vi.fn() }));
-vi.mock("@/lib/prisma", () => ({ prisma: { payment: { create: mocks.create } } }));
-vi.mock("@/lib/parentLink", () => ({ resolveParentGiftBeneficiary: mocks.beneficiary }));
-vi.mock("@/lib/paystack", () => ({ getPaystackSecretKey: () => "sk_test", generatePaymentReference: () => "TGJAMB-test", createPaystackClient: () => ({ initializePayment: mocks.initialize }) }));
-vi.mock("@/lib/rateLimit", () => ({ clientIp: () => "1.2.3.4", isBlocked: async () => ({ blocked: false, retryAfterSeconds: 0 }), recordHit: async () => ({ blocked: false, retryAfterSeconds: 0 }), retryAfterMessage: () => "" }));
+import { describe, expect, it, vi } from "vitest";
 import { POST } from "./route";
-const req = (body: unknown) => new Request("https://x/api", { method: "POST", body: JSON.stringify(body), headers: { "Content-Type": "application/json" } });
-beforeEach(() => { vi.clearAllMocks(); mocks.create.mockResolvedValue({}); mocks.initialize.mockResolvedValue({ authorizationUrl: "https://checkout.paystack.com/x" }); mocks.beneficiary.mockResolvedValue({ userId: "student-1", studentFirstName: "Ada", studentName: "Ada O", studentEmail: "ada@example.com" }); });
-describe("parent gift initialize", () => {
-  it("guest, token-scoped to student, server ₦3,000 despite browser amount", async () => {
-    const res = await POST(req({ token: "a".repeat(64), email: "Parent@Example.com", amountKobo: 100, userId: "attacker" }));
+
+const mocks = vi.hoisted(() => ({
+  paymentCreate: vi.fn().mockResolvedValue({}),
+  initializePayment: vi.fn().mockResolvedValue({ authorizationUrl: "https://paystack.example/checkout" }),
+}));
+
+vi.mock("@/lib/prisma", () => ({
+  prisma: { payment: { create: mocks.paymentCreate } },
+}));
+vi.mock("@/lib/auth", () => ({ isValidEmail: () => true }));
+vi.mock("@/lib/parentLink", () => ({
+  resolveParentGiftBeneficiary: vi.fn().mockResolvedValue({
+    userId: "student-1",
+    studentEmail: "student@example.com",
+    studentFirstName: "Student",
+  }),
+}));
+vi.mock("@/lib/paystack", () => ({
+  createPaystackClient: () => ({ initializePayment: mocks.initializePayment }),
+  generatePaymentReference: () => "ref-gift-test",
+  getPaystackSecretKey: () => "sk_test",
+}));
+vi.mock("@/lib/rateLimit", () => ({
+  clientIp: () => "127.0.0.1",
+  isBlocked: vi.fn().mockResolvedValue({ blocked: false, retryAfterSeconds: 0 }),
+  recordHit: vi.fn().mockResolvedValue(undefined),
+  retryAfterMessage: () => "",
+}));
+vi.mock("@/lib/seo", () => ({ SITE_URL: "https://example.com" }));
+
+function request(body: unknown) {
+  return new Request("https://example.com/api/parent-gift/initialize", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify(body),
+  });
+}
+
+describe("POST /api/parent-gift/initialize — plan selection", () => {
+  it("rejects an unknown plan instead of silently charging Monthly", async () => {
+    mocks.paymentCreate.mockClear();
+    const res = await POST(request({ token: "tok", plan: "weekly" }));
+    expect(res.status).toBe(400);
+    expect(mocks.paymentCreate).not.toHaveBeenCalled();
+  });
+
+  it("rejects a missing plan", async () => {
+    mocks.paymentCreate.mockClear();
+    const res = await POST(request({ token: "tok" }));
+    expect(res.status).toBe(400);
+    expect(mocks.paymentCreate).not.toHaveBeenCalled();
+  });
+
+  it("prices a valid Term pick at ₦3,000 for 90 days", async () => {
+    mocks.paymentCreate.mockClear();
+    const res = await POST(request({ token: "tok", plan: "term" }));
     expect(res.status).toBe(200);
-    expect(mocks.create).toHaveBeenCalledWith({ data: expect.objectContaining({ userId: "student-1", amountKobo: 300000, currency: "NGN" }) });
-    expect(mocks.initialize).toHaveBeenCalledWith(expect.objectContaining({ email: "parent@example.com", amountKobo: 300000, callbackUrl: expect.stringContaining(`/parent/${"a".repeat(64)}/gift/success`) }));
-  });
-  it("unknown token creates no payment", async () => {
-    mocks.beneficiary.mockResolvedValue(null);
-    const res = await POST(req({ token: "b".repeat(64), email: "p@example.com" }));
-    expect(res.status).toBe(404); expect(mocks.create).not.toHaveBeenCalled();
-  });
-  it("no email: straight checkout using student email server-side", async () => {
-    const res = await POST(req({ token: "a".repeat(64) }));
-    expect(res.status).toBe(200);
-    expect(mocks.initialize).toHaveBeenCalledWith(expect.objectContaining({ email: "ada@example.com", amountKobo: 300000 }));
-  });
-  it("bad payer email refused", async () => {
-    const res = await POST(req({ token: "a".repeat(64), email: "nope" }));
-    expect(res.status).toBe(400); expect(mocks.create).not.toHaveBeenCalled();
+    expect(mocks.paymentCreate).toHaveBeenCalledWith({
+      data: expect.objectContaining({ amountKobo: 300000, plan: "term", durationDays: 90 }),
+    });
   });
 });

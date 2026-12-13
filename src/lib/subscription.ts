@@ -8,9 +8,11 @@
  *
  * - `grantSubscriptionFromPayment` is the single grant path, used
  *   by both the checkout callback and the Paystack webhook. It is
- *   idempotent on the Paystack reference: the Payment row is
- *   unique on reference, so a second verification of the same
- *   payment finds the row already marked success and does nothing.
+ *   idempotent on the Paystack reference: inside one transaction
+ *   it atomically claims the Payment row (status not-success ->
+ *   success via updateMany) and only the claim winner creates the
+ *   subscription/seats, so simultaneous webhook + callback
+ *   verifications cannot grant twice.
  * - Extending adds the plan's days onto the end of a still-active
  *   subscription, so renewing early never wastes days; when
  *   nothing is active, a payment starts fresh from payment date.
@@ -261,7 +263,46 @@ export async function grantSubscriptionFromPayment(
   if (verified.amountKobo < priceNgn * 100) {
     return { granted: false, reason: `Payment is less than the ${label} price.` };
   }
-  if (payment.status === "success") {
+  const paidAt = verified.paidAt ?? new Date();
+  // Atomic claim + grant in ONE transaction: updateMany only
+  // matches while the row is not yet success, so when the webhook
+  // and the success page verify at the same instant exactly one
+  // of them claims the payment and grants; the other sees count 0
+  // and reports alreadyGranted. If creating the subscription or
+  // seats fails, the claim rolls back with it, so a later retry
+  // can still grant.
+  const outcome = await prisma.$transaction(async (tx) => {
+    const claim = await tx.payment.updateMany({
+      where: { reference, status: { not: "success" } },
+      data: { status: "success", paidAt },
+    });
+    if (claim.count === 0) return { alreadyGranted: true as const };
+    if (isCentreSeats) {
+      // Seat purchase: create the seat pool rows for the centre;
+      // the owner gains no personal subscription from it. Students
+      // consume seats on joining (see ./centre consumeCentreSeat).
+      await tx.centreSeat.createMany({
+        data: Array.from({ length: quantity }, () => ({ centreId: payment.centreId! })),
+      });
+      return {
+        alreadyGranted: false as const,
+        startsAt: paidAt,
+        endsAt: new Date(paidAt.getTime() + durationDays * 24 * 60 * 60 * 1000),
+      };
+    }
+    const latest = await tx.subscription.findFirst({
+      where: { userId },
+      orderBy: { endsAt: "desc" },
+    });
+    // Still subscribed? The plan starts when the current access
+    // ends, so paying early loses no days. Otherwise it starts
+    // fresh from the payment date.
+    const startsAt = latest && latest.endsAt > paidAt ? latest.endsAt : paidAt;
+    const endsAt = new Date(startsAt.getTime() + durationDays * 24 * 60 * 60 * 1000);
+    await tx.subscription.create({ data: { userId, startsAt, endsAt } });
+    return { alreadyGranted: false as const, startsAt, endsAt };
+  });
+  if (outcome.alreadyGranted) {
     const existing = await prisma.subscription.findFirst({
       where: { userId },
       orderBy: { endsAt: "desc" },
@@ -276,43 +317,12 @@ export async function grantSubscriptionFromPayment(
       durationDays,
     };
   }
-  const paidAt = verified.paidAt ?? new Date();
-  const latest = await prisma.subscription.findFirst({
-    where: { userId },
-    orderBy: { endsAt: "desc" },
-  });
-  // Still subscribed? The plan starts when the current access
-  // ends, so paying early loses no days. Otherwise it starts
-  // fresh from the payment date.
-  const startsAt = isCentreSeats
-    ? paidAt
-    : latest && latest.endsAt > paidAt
-      ? latest.endsAt
-      : paidAt;
-  const endsAt = new Date(startsAt.getTime() + durationDays * 24 * 60 * 60 * 1000);
-  if (isCentreSeats) {
-    // Seat purchase: create the seat pool rows for the centre;
-    // the owner gains no personal subscription from it. Students
-    // consume seats on joining (see ./centre consumeCentreSeat).
-    await prisma.$transaction([
-      prisma.payment.update({
-        where: { reference },
-        data: { status: "success", paidAt },
-      }),
-      prisma.centreSeat.createMany({
-        data: Array.from({ length: quantity }, () => ({ centreId: payment.centreId! })),
-      }),
-    ]);
-  } else {
-    await prisma.$transaction([
-      prisma.payment.update({
-        where: { reference },
-        data: { status: "success", paidAt },
-      }),
-      prisma.subscription.create({
-        data: { userId, startsAt, endsAt },
-      }),
-    ]);
-  }
-  return { granted: true, startsAt, endsAt, alreadyGranted: false, planLabel: label, durationDays };
+  return {
+    granted: true,
+    startsAt: outcome.startsAt,
+    endsAt: outcome.endsAt,
+    alreadyGranted: false,
+    planLabel: label,
+    durationDays,
+  };
 }
