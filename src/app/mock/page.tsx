@@ -9,7 +9,7 @@ import { MOCK_QUESTION_COUNT, assembleMockAvailable, subjectBySlug, type Subject
 import { getExamPin, getOrCreateExamPin, pinToShell } from "@/lib/examSession";
 import { freeTestLimitReached } from "@/lib/freeTestLimit";
 import { loadAllBanks } from "@/lib/questions";
-import { requireUser } from "@/lib/gating";
+import { getCurrentUser } from "@/lib/auth";
 import { hasActiveSubscription, getQuestionBatch, getMockGroup } from "@/lib/subscription";
 import { getMonthlyPriceNgn } from "@/lib/pricing";
 
@@ -23,9 +23,41 @@ export default async function MockPage({
   // The test starts free: only an account is needed. Whether the
   // student is subscribed decides what happens after 10 answers —
   // the exam room shows the paywall then (see components/ExamRoom).
-  const user = await requireUser("/mock");
-  const subscribed = await hasActiveSubscription(user.id);
   const params = await searchParams;
+  const user = await getCurrentUser();
+  if (!user) {
+    // Public landing for signed-out visitors and crawlers: /mock is
+    // in the sitemap, so it must return 200 indexable content here
+    // instead of redirecting to the noindex sign-in page. Features
+    // only — no prices or subscription mentions.
+    const query = new URLSearchParams();
+    if (params.subjects) query.set("subjects", params.subjects);
+    if (params.pick) query.set("pick", params.pick);
+    const next = `/mock${query.size ? `?${query.toString()}` : ""}`;
+    return (
+      <div>
+        <div className="page-heading-panel">
+          <h1 className="page-title">JAMB mock exam</h1>
+        </div>
+        <div className="card mt-6">
+          <p className="text-sm leading-relaxed text-slate-600">
+            Take a full JAMB mock exam with real JAMB past questions: Use of English plus any
+            3 subjects, 180 questions in 2 hours, scored out of 400 — like the real JAMB. Your
+            answers are marked instantly, with explanations and a score card you can share.
+          </p>
+          <p className="mt-3 text-sm leading-relaxed text-slate-600">
+            Browse the <Link href="/subjects" className="font-semibold text-tg-blue-deep">26 JAMB subjects</Link>,
+            practise <Link href="/practice" className="font-semibold text-tg-blue-deep">by subject and topic</Link>,
+            or try <Link href="/waec-past-questions" className="font-semibold text-tg-blue-deep">WAEC/GCE past questions</Link>.
+          </p>
+          <Link href={`/signin?next=${encodeURIComponent(next)}`} className="btn btn-primary mt-4">
+            Sign in to start your mock
+          </Link>
+        </div>
+      </div>
+    );
+  }
+  const subscribed = await hasActiveSubscription(user.id);
   // The student's question set, from their subscription history:
   // the sets rotate continuously, one per subscription month —
   // Set 1 in month 1, Set 2 in month 2, Set 1 again in month 3,

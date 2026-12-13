@@ -9,7 +9,7 @@ import { PRACTICE_SUBJECTS, assemblePractice, practiceSubjectBySlug, storyPathFo
 import { getExamPin, getOrCreateExamPin, pinToShell } from "@/lib/examSession";
 import { freeTestLimitReached } from "@/lib/freeTestLimit";
 import { loadQuestionBank } from "@/lib/questions";
-import { requireUser } from "@/lib/gating";
+import { getCurrentUser } from "@/lib/auth";
 import { hasActiveSubscription, getQuestionBatch } from "@/lib/subscription";
 import { getMonthlyPriceNgn } from "@/lib/pricing";
 import { topicListPath } from "@/lib/topics";
@@ -34,7 +34,42 @@ export default async function PracticePage({
   // The test starts free: only an account is needed. Whether the
   // student is subscribed decides what happens after 10 answers —
   // the exam room shows the paywall then (see components/ExamRoom).
-  const { id: userId } = await requireUser("/practice");
+  const user = await getCurrentUser();
+  if (!user) {
+    // Public landing for signed-out visitors and crawlers: /practice
+    // is in the sitemap, so it must return 200 indexable content
+    // here instead of redirecting to the noindex sign-in page.
+    // Features only — no prices or subscription mentions.
+    const query = new URLSearchParams();
+    if (params.subject) query.set("subject", params.subject);
+    if (params.timed) query.set("timed", params.timed);
+    if (params.count) query.set("count", params.count);
+    const next = `/practice${query.size ? `?${query.toString()}` : ""}`;
+    return (
+      <div>
+        <div className="page-heading-panel">
+          <h1 className="page-title">Practise JAMB questions by subject</h1>
+        </div>
+        <div className="card mt-6">
+          <p className="text-sm leading-relaxed text-slate-600">
+            Practise real JAMB past questions by subject and by topic — Use of English,
+            Mathematics, Physics, Chemistry, Biology, Economics, Government, Literature,
+            Geography and more — timed or untimed, with answers and explanations after every
+            question.
+          </p>
+          <p className="mt-3 text-sm leading-relaxed text-slate-600">
+            Browse the <Link href="/subjects" className="font-semibold text-tg-blue-deep">26 JAMB subjects</Link>,
+            take a <Link href="/mock" className="font-semibold text-tg-blue-deep">full JAMB mock exam</Link>,
+            or try <Link href="/waec-past-questions" className="font-semibold text-tg-blue-deep">WAEC/GCE past questions</Link>.
+          </p>
+          <Link href={`/signin?next=${encodeURIComponent(next)}`} className="btn btn-primary mt-4">
+            Sign in to start practising
+          </Link>
+        </div>
+      </div>
+    );
+  }
+  const userId = user.id;
   const subscribed = await hasActiveSubscription(userId);
   // The student's question set, from their subscription history:
   // the sets rotate continuously, one per subscription month —
