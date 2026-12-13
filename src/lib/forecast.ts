@@ -40,18 +40,6 @@
  * conditions differ. The page copy says so; the range and the
  * rounding keep the number itself from over-claiming.
  *
- * WAEC grade projection: the pure band maths lives here
- * (waecGradeForPercent / projectWaecGrades) so it is ready and
- * tested, but it is NOT fed by the page today — WAEC sessions
- * save no Attempt rows (the score lives in the test run and the
- * WaecSession pin expires in 30 days), so there is no durable
- * WAEC answer history to project from. Inventing a grade from
- * JAMB accuracy would be dishonest. When WAEC attempts are
- * persisted, projectWaecGrades takes that history directly.
- * Note also that WAEC grades combine objective + theory (+
- * practical) papers; an objective-only projection must be
- * labelled as such when it ships.
- *
  * Pure: no database, no bank loading, no React. The page loads
  * attempts and hands plain data in.
  */
@@ -426,72 +414,4 @@ export function timedAnswersFromAttempts(attempts: TimedAttemptLike[]): TimedAns
     });
   }
   return out;
-}
-
-/* ------------------------------------------------------------------ */
-/* WAEC grade projection — pure maths, not yet fed (see header).       */
-/* ------------------------------------------------------------------ */
-
-/** WAEC grade bands by percentage (objective papers; a full
- * WAEC grade also weighs theory/practical — label accordingly). */
-export const WAEC_GRADE_BANDS: { grade: string; minPercent: number }[] = [
-  { grade: "A1", minPercent: 75 },
-  { grade: "B2", minPercent: 70 },
-  { grade: "B3", minPercent: 65 },
-  { grade: "C4", minPercent: 60 },
-  { grade: "C5", minPercent: 55 },
-  { grade: "C6", minPercent: 50 },
-  { grade: "D7", minPercent: 45 },
-  { grade: "E8", minPercent: 40 },
-  { grade: "F9", minPercent: 0 },
-];
-
-export function waecGradeForPercent(percent: number): string {
-  const p = clamp(percent, 0, 100);
-  return WAEC_GRADE_BANDS.find((b) => p >= b.minPercent)?.grade ?? "F9";
-}
-
-export interface WaecGradeProjection {
-  subject: string;
-  answered: number;
-  /** Projected grade, or null below the evidence minimum. */
-  grade: string | null;
-  /** Grade range from the Wilson interval, best–worst, or null. */
-  gradeRange: [string, string] | null;
-  answersNeeded: number;
-}
-
-/**
- * Project WAEC grades from a WAEC answer history, when one
- * exists. Same evidence minimum and interval honesty as the
- * UTME projection. NOT wired to a page: no durable WAEC history
- * is stored today (see header).
- */
-export function projectWaecGrades(
-  subjects: string[],
-  answersOldestFirst: TimedAnswer[],
-): WaecGradeProjection[] {
-  const tallies = tallyBySubject(answersOldestFirst);
-  return subjects.map((subject) => {
-    const t = tallies.get(subject);
-    const answered = t?.answered ?? 0;
-    const correct = t?.correct ?? 0;
-    if (answered < MIN_ANSWERS_PER_SUBJECT) {
-      return {
-        subject,
-        answered,
-        grade: null,
-        gradeRange: null,
-        answersNeeded: MIN_ANSWERS_PER_SUBJECT - answered,
-      };
-    }
-    const [lo, hi] = wilsonInterval(correct, answered);
-    return {
-      subject,
-      answered,
-      grade: waecGradeForPercent((correct / answered) * 100),
-      gradeRange: [waecGradeForPercent(hi * 100), waecGradeForPercent(lo * 100)],
-      answersNeeded: 0,
-    };
-  });
 }

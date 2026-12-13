@@ -24,11 +24,6 @@ export const metadata: Metadata = {
  * chosen subjects. A student who has not chosen subjects yet is
  * sent to choose them first: projecting for subjects they may
  * not sit would be a number about somebody else's exam.
- *
- * WAEC grade projection is deliberately absent: WAEC sessions
- * save no attempt rows, so there is no durable WAEC history to
- * project from (see src/lib/forecast.ts header). The page says
- * so plainly rather than guessing a grade from JAMB practice.
  */
 export default async function ForecastPage() {
   const user = await requireUser("/forecast");
@@ -90,16 +85,6 @@ export default async function ForecastPage() {
       <div className="mt-6">
         <ForecastPanel forecast={forecast} subjectNames={subjectNames} />
       </div>
-      <section className="card mt-6" aria-label="WAEC grades">
-        <h2 className="section-title">WAEC grades</h2>
-        <p className="mt-3 text-sm leading-relaxed text-slate-600">
-          WAEC grade projection is not here yet. Your WAEC practice scores are not
-          saved to your account the way JAMB attempts are, so there is no honest
-          history to project a grade from — and guessing one from your JAMB
-          practice would mislead you. When WAEC attempts are saved, projected
-          grades (A1–F9) will appear here beside your UTME forecast.
-        </p>
-      </section>
     </div>
   );
 }
