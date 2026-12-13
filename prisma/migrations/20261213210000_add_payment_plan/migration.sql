@@ -20,3 +20,4 @@ CREATE TABLE "CentreSeat" (
 CREATE INDEX "CentreSeat_centreId_idx" ON "CentreSeat"("centreId");
 CREATE INDEX "CentreSeat_assignedUserId_idx" ON "CentreSeat"("assignedUserId");
 ALTER TABLE "CentreSeat" ADD CONSTRAINT "CentreSeat_centreId_fkey" FOREIGN KEY ("centreId") REFERENCES "Centre"("id") ON DELETE CASCADE ON UPDATE CASCADE;
+ALTER TABLE "Centre" ADD COLUMN "seatsLocked" BOOLEAN NOT NULL DEFAULT false;

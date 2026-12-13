@@ -570,6 +570,8 @@ model Centre {
   // Plain code kept so the owner dashboard can always show it.
   // It is a shareable invite code, not a password; lookup stays by hash.
   joinCode     String?
+  /// Owner lock: while true, joining students do not claim seats.
+  seatsLocked  Boolean  @default(false)
   createdAt    DateTime @default(now())
   updatedAt    DateTime @updatedAt
 

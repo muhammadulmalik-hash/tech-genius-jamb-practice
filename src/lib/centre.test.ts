@@ -70,6 +70,7 @@ beforeEach(() => {
   mocks.activityFindMany.mockResolvedValue([]);
   mocks.waecFindMany.mockResolvedValue([]);
   mocks.memberFindUnique.mockResolvedValue(null);
+  mocks.centreFindUnique.mockResolvedValue({ seatsLocked: false });
   mocks.seatFindMany.mockResolvedValue([]);
   mocks.subscriptionFindFirst.mockResolvedValue(null);
 });
@@ -332,5 +333,35 @@ describe("revoke membership", () => {
       data: { assignedUserId: null, assignedAt: null, expiresAt: null },
     });
     expect(mocks.subscriptionCreate).not.toHaveBeenCalled();
+  });
+});
+
+describe("seat claiming lock", () => {
+  it("locked centre: joining claims no seat", async () => {
+    const { consumeCentreSeat } = await import("./centre");
+    mocks.centreFindUnique.mockResolvedValue({ seatsLocked: true });
+    await expect(consumeCentreSeat("centre-1", "student-1", NOW)).resolves.toEqual({
+      seatGranted: false,
+      seatEndsAt: null,
+    });
+    expect(mocks.seatFindMany).not.toHaveBeenCalled();
+  });
+
+  it("owner can lock and unlock; non-owner cannot", async () => {
+    const { setSeatsLocked } = await import("./centre");
+    mocks.centreUpdateMany.mockResolvedValue({ count: 1 });
+    await expect(setSeatsLocked("owner-1", "centre-1", true)).resolves.toEqual({
+      ok: true,
+      value: { seatsLocked: true },
+    });
+    expect(mocks.centreUpdateMany).toHaveBeenCalledWith({
+      where: { id: "centre-1", ownerId: "owner-1" },
+      data: { seatsLocked: true },
+    });
+    mocks.centreUpdateMany.mockResolvedValue({ count: 0 });
+    await expect(setSeatsLocked("intruder", "centre-1", false)).resolves.toEqual({
+      ok: false,
+      error: "not-owner",
+    });
   });
 });

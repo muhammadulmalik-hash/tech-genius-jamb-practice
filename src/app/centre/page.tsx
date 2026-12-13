@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import CentrePanel from "@/components/CentrePanel";
 import CentreSeatBuy from "@/components/CentreSeatBuy";
+import CentreSeatLock from "@/components/CentreSeatLock";
 import { requireUser } from "@/lib/gating";
 import { getCentreDashboard, listOwnedCentres } from "@/lib/centre";
 import { practiceSubjectBySlug } from "@/lib/jamb";
@@ -179,6 +180,7 @@ export default async function CentrePage() {
               </div>
             </dl>
             <CentreSeatBuy centreId={view.centreId} />
+            <CentreSeatLock centreId={view.centreId} initialLocked={view.seatsLocked} />
           </div>
 
           <CentrePanel

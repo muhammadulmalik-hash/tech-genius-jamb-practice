@@ -139,6 +139,11 @@ export async function consumeCentreSeat(
   now: Date = new Date(),
 ): Promise<SeatConsumption> {
   if (!prisma) return { seatGranted: false, seatEndsAt: null };
+  const centre = await prisma.centre.findUnique({
+    where: { id: centreId },
+    select: { seatsLocked: true },
+  });
+  if (!centre || centre.seatsLocked) return { seatGranted: false, seatEndsAt: null };
   const member = await prisma.centreMember.findUnique({
     where: { centreId_userId: { centreId, userId } },
     select: { seatEndsAt: true },
@@ -195,6 +200,23 @@ export async function centreSeatCounts(
   });
   const used = seats.filter((seat) => seat.assignedUserId && seat.expiresAt && seat.expiresAt > now).length;
   return { total: seats.length, used, available: seats.length - used };
+}
+
+/** Owner locks/unlocks seat claiming. Locked: joining students
+ *  join the cohort but claim no seat until unlocked (they can
+ *  re-enter the code after unlocking to claim). */
+export async function setSeatsLocked(
+  ownerId: string,
+  centreId: string,
+  locked: boolean,
+): Promise<CentreResult<{ seatsLocked: boolean }>> {
+  if (!prisma) return { ok: false, error: "unavailable" };
+  const result = await prisma.centre.updateMany({
+    where: { id: centreId, ownerId },
+    data: { seatsLocked: locked },
+  });
+  if (result.count === 0) return { ok: false, error: "not-owner" };
+  return { ok: true, value: { seatsLocked: locked } };
 }
 
 async function upsertMember(
@@ -317,6 +339,7 @@ export interface CentreDashboard {
   cohortWeakTopics: WeakTopic[];
   members: CohortMemberView[];
   seats: { total: number; used: number; available: number };
+  seatsLocked: boolean;
 }
 
 /**
@@ -324,7 +347,7 @@ export interface CentreDashboard {
  * answers/questions; outputs carry aggregates only.
  */
 export function shapeCohortDashboard(
-  centre: { id: string; name: string; joinCode?: string | null },
+  centre: { id: string; name: string; joinCode?: string | null; seatsLocked?: boolean },
   members: { id: string; name: string; seatEndsAt?: Date | null }[],
   inputsByUser: Map<string, ProgressInputs>,
   now: Date,
@@ -362,6 +385,7 @@ export function shapeCohortDashboard(
     cohortWeakTopics: weakTopics(allAttempts, 5),
     members: memberViews,
     seats,
+    seatsLocked: Boolean(centre.seatsLocked),
   };
 }
 
@@ -374,7 +398,7 @@ export async function getCentreDashboard(
   if (!prisma) return { ok: false, error: "unavailable" };
   const centre = await prisma.centre.findFirst({
     where: { id: centreId, ownerId },
-    select: { id: true, name: true, joinCode: true },
+    select: { id: true, name: true, joinCode: true, seatsLocked: true },
   });
   if (!centre) return { ok: false, error: "not-owner" };
   const memberships = await prisma.centreMember.findMany({
