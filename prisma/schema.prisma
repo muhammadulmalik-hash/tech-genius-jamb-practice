@@ -136,6 +136,9 @@ model Payment {
   plan         String?
   /// Days this payment grants, snapshotted at checkout.
   durationDays Int?
+  /// Centre-seat purchases only: how many seats, and for which centre.
+  quantity     Int?
+  centreId     String?
   currency   String    @default("NGN")
   status     String    @default("initialized")
   paidAt     DateTime?
@@ -572,6 +575,7 @@ model Centre {
 
   owner   User           @relation(fields: [ownerId], references: [id], onDelete: Cascade)
   members CentreMember[]
+  seats   CentreSeat[]
 
   @@index([ownerId])
 }
@@ -579,14 +583,18 @@ model Centre {
 /// One student in a centre's cohort. Removing a student sets
 /// `removedAt` (the row stays so a re-join is one update, and the
 /// history of who was in the cohort is not silently rewritten).
-/// Membership grants the centre aggregates only — it never
-/// changes the student's account, subscription or access.
+/// Membership grants the centre aggregates; joining also
+/// consumes a purchased seat when one is available, granting
+/// the student 90 days (see src/lib/centre.ts).
 model CentreMember {
   id        String    @id @default(cuid())
   centreId  String
   userId    String
   /// "join-code" (student joined) | "email" (owner added them).
   joinedVia String
+  /// When this member's centre-seat access runs out, if a seat
+  /// was consumed for them on joining.
+  seatEndsAt DateTime?
   removedAt DateTime?
   createdAt DateTime  @default(now())
 
@@ -595,6 +603,24 @@ model CentreMember {
 
   @@unique([centreId, userId])
   @@index([userId])
+}
+
+/// One purchased centre seat (₦2,500 for 3 months). Buying creates
+/// quantity rows; a student joining consumes one unassigned (or
+/// expired) seat, which grants them 90 days and is occupied until
+/// expiresAt, then it can be consumed again.
+model CentreSeat {
+  id             String    @id @default(cuid())
+  centreId       String
+  assignedUserId String?
+  assignedAt     DateTime?
+  expiresAt      DateTime?
+  createdAt      DateTime  @default(now())
+
+  centre Centre @relation(fields: [centreId], references: [id], onDelete: Cascade)
+
+  @@index([centreId])
+  @@index([assignedUserId])
 }
 
 /// One offline pack issued to one account (Phase 3, see

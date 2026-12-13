@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import CentrePanel from "@/components/CentrePanel";
+import CentreSeatBuy from "@/components/CentreSeatBuy";
 import { requireUser } from "@/lib/gating";
 import { getCentreDashboard, listOwnedCentres } from "@/lib/centre";
 import { practiceSubjectBySlug } from "@/lib/jamb";
@@ -14,7 +15,7 @@ export const metadata: Metadata = {
  * Centre partner dashboard basics (Phase 2, §2.18). Cohort
  * aggregates only — activity, streaks, projected scores, cohort
  * weak topics. No answers, no emails. Centre seat pricing is
- * shown; seat checkout is arranged with Tech Genius directly.
+ * shown with quantity checkout; joining consumes a seat.
  * First owned centre is shown; multi-centre switching is later.
  */
 export default async function CentrePage() {
@@ -155,10 +156,25 @@ export default async function CentrePage() {
                 {formatNaira(CENTRE_SEAT_PRICE_NGN)} per student for 3 months
               </strong>{" "}
               (minimum {CENTRE_SEAT_MIN_STUDENTS} students) — every seat gives that student
-              full access on any phone: JAMB mocks, WAEC/GCE papers, offline packs and
-              progress tracking here. To buy or renew seats, contact Tech Genius on
-              +234 913 471 1463 or techgenius872@gmail.com.
+              full access on any phone for 3 months: JAMB mocks, WAEC/GCE papers, offline
+              packs and progress tracking here. A student consumes one seat when they join
+              with your join code.
             </p>
+            <dl className="mt-4 grid gap-3 text-sm sm:grid-cols-3">
+              <div>
+                <dt className="text-xs font-semibold uppercase tracking-wide text-slate-500">Seats bought</dt>
+                <dd className="font-bold">{view.seats.total}</dd>
+              </div>
+              <div>
+                <dt className="text-xs font-semibold uppercase tracking-wide text-slate-500">Seats in use</dt>
+                <dd className="font-bold">{view.seats.used}</dd>
+              </div>
+              <div>
+                <dt className="text-xs font-semibold uppercase tracking-wide text-slate-500">Seats available</dt>
+                <dd className="font-bold">{view.seats.available}</dd>
+              </div>
+            </dl>
+            <CentreSeatBuy centreId={view.centreId} />
           </div>
 
           <CentrePanel

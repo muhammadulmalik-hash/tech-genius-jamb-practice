@@ -20,5 +20,5 @@ export async function POST(request: Request) {
       { status: 404 },
     );
   }
-  return NextResponse.json({ ok: true, centreName: result.value.centreName });
+  return NextResponse.json({ ok: true, centreName: result.value.centreName, seatGranted: result.value.seatGranted, seatEndsAt: result.value.seatEndsAt?.toISOString() ?? null });
 }

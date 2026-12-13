@@ -20,6 +20,12 @@ const mocks = vi.hoisted(() => ({
   memberUpsert: vi.fn(),
   memberUpdateMany: vi.fn(),
   memberFindMany: vi.fn(),
+  memberFindUnique: vi.fn(),
+  seatFindMany: vi.fn(),
+  seatUpdateMany: vi.fn(),
+  subscriptionFindFirst: vi.fn(),
+  subscriptionCreate: vi.fn(),
+  transaction: vi.fn(async (ops: unknown[]) => { for (const op of ops) await op; return []; }),
   userUpdate: vi.fn(),
   userFindUnique: vi.fn(),
   attemptFindMany: vi.fn(),
@@ -40,7 +46,11 @@ vi.mock("@/lib/prisma", () => ({
       upsert: mocks.memberUpsert,
       updateMany: mocks.memberUpdateMany,
       findMany: mocks.memberFindMany,
+      findUnique: mocks.memberFindUnique,
     },
+    centreSeat: { findMany: mocks.seatFindMany, updateMany: mocks.seatUpdateMany },
+    subscription: { findFirst: mocks.subscriptionFindFirst, create: mocks.subscriptionCreate },
+    $transaction: mocks.transaction,
     user: { update: mocks.userUpdate, findUnique: mocks.userFindUnique },
     attempt: { findMany: mocks.attemptFindMany },
     studyActivity: { findMany: mocks.activityFindMany },
@@ -59,6 +69,9 @@ beforeEach(() => {
   mocks.attemptFindMany.mockResolvedValue([]);
   mocks.activityFindMany.mockResolvedValue([]);
   mocks.waecFindMany.mockResolvedValue([]);
+  mocks.memberFindUnique.mockResolvedValue(null);
+  mocks.seatFindMany.mockResolvedValue([]);
+  mocks.subscriptionFindFirst.mockResolvedValue(null);
 });
 
 describe("createCentre", () => {
@@ -146,7 +159,7 @@ describe("owner-only operations", () => {
 
     mocks.userFindUnique.mockResolvedValue({ id: "student-1", name: "Adaeze" });
     const result = await addMemberByEmail("owner-1", "centre-1", "Ada.Eze+tag@gmail.com");
-    expect(result).toEqual({ ok: true, value: { studentName: "Adaeze" } });
+    expect(result).toEqual({ ok: true, value: { studentName: "Adaeze", seatGranted: false, seatEndsAt: null } });
     expect(mocks.userFindUnique).toHaveBeenCalledWith(
       expect.objectContaining({ where: { email: "adaeze@gmail.com" } }),
     );
@@ -255,5 +268,52 @@ describe("shapeCohortDashboard privacy + aggregates", () => {
     const select = mocks.memberFindMany.mock.calls[0][0].select;
     expect(JSON.stringify(select)).not.toContain("email");
     expect(JSON.stringify(select)).not.toContain("passwordHash");
+  });
+});
+
+describe("centre seats", () => {
+  it("joining consumes an available seat and grants 90 days", async () => {
+    const { consumeCentreSeat } = await import("./centre");
+    mocks.memberFindUnique.mockResolvedValue({ seatEndsAt: null });
+    mocks.seatFindMany.mockResolvedValue([{ id: "seat-1" }]);
+    mocks.seatUpdateMany.mockResolvedValue({ count: 1 });
+    mocks.subscriptionFindFirst.mockResolvedValue(null);
+    const result = await consumeCentreSeat("centre-1", "student-1", NOW);
+    expect(result.seatGranted).toBe(true);
+    expect(result.seatEndsAt).toEqual(new Date(NOW.getTime() + 90 * 24 * 60 * 60 * 1000));
+    expect(mocks.subscriptionCreate).toHaveBeenCalledWith({
+      data: { userId: "student-1", startsAt: NOW, endsAt: result.seatEndsAt },
+    });
+  });
+
+  it("no available seat grants nothing; a running seat is not consumed twice", async () => {
+    const { consumeCentreSeat } = await import("./centre");
+    mocks.memberFindUnique.mockResolvedValue({ seatEndsAt: null });
+    mocks.seatFindMany.mockResolvedValue([]);
+    await expect(consumeCentreSeat("centre-1", "student-1", NOW)).resolves.toEqual({
+      seatGranted: false,
+      seatEndsAt: null,
+    });
+    const running = new Date(NOW.getTime() + 30 * 24 * 60 * 60 * 1000);
+    mocks.memberFindUnique.mockResolvedValue({ seatEndsAt: running });
+    await expect(consumeCentreSeat("centre-1", "student-1", NOW)).resolves.toEqual({
+      seatGranted: true,
+      seatEndsAt: running,
+    });
+    expect(mocks.seatUpdateMany).not.toHaveBeenCalled();
+  });
+
+  it("dashboard seat counts: total, used, available", async () => {
+    const { centreSeatCounts } = await import("./centre");
+    mocks.seatFindMany.mockResolvedValue([
+      { assignedUserId: "a", expiresAt: new Date(NOW.getTime() + 1000) },
+      { assignedUserId: "b", expiresAt: new Date(NOW.getTime() - 1000) },
+      { assignedUserId: null, expiresAt: null },
+    ]);
+    await expect(centreSeatCounts("centre-1", NOW)).resolves.toEqual({
+      total: 3,
+      used: 1,
+      available: 2,
+    });
   });
 });

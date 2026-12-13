@@ -9,6 +9,7 @@ const mocks = vi.hoisted(() => ({
   create: vi.fn().mockResolvedValue({}),
   userFindUnique: vi.fn().mockResolvedValue({ offlineMockDownloadCount: 0 }),
   userUpdate: vi.fn(),
+  seatCreateMany: vi.fn().mockResolvedValue({ count: 10 }),
   $transaction: vi.fn(async (ops: unknown[]) => {
     // Run the queued operations in order, as a transaction would.
     for (const op of ops) await op;
@@ -22,6 +23,7 @@ vi.mock("./prisma", () => ({
     subscription: { findFirst: mocks.findFirst, create: mocks.create },
     attempt: { count: mocks.count },
     user: { findUnique: mocks.userFindUnique, update: mocks.userUpdate, updateMany: vi.fn() },
+    centreSeat: { createMany: mocks.seatCreateMany },
     $transaction: mocks.$transaction,
   },
 }));
@@ -81,6 +83,37 @@ function verified(paidAt: Date) {
       amountKobo: 150000,
     });
     expect(result.granted).toBe(false);
+  });
+
+  it("centre-seat payment creates quantity seats, no personal subscription", async () => {
+    const paidAt = new Date("2026-12-13T10:00:00.000Z");
+    mocks.findUnique.mockResolvedValue({
+      userId: "owner-1", status: "pending", plan: "centre-seat",
+      durationDays: 90, quantity: 10, centreId: "centre-1",
+    });
+    const result = await grantSubscriptionFromPayment("owner-1", "ref-seats", {
+      ...verified(paidAt),
+      amountKobo: 2500000,
+    });
+    expect(result).toMatchObject({ granted: true, durationDays: 90 });
+    expect(mocks.seatCreateMany).toHaveBeenCalledWith({
+      data: Array.from({ length: 10 }, () => ({ centreId: "centre-1" })),
+    });
+    expect(mocks.create).not.toHaveBeenCalled();
+  });
+
+  it("refuses underpaying centre seats", async () => {
+    const paidAt = new Date("2026-12-13T10:00:00.000Z");
+    mocks.findUnique.mockResolvedValue({
+      userId: "owner-1", status: "pending", plan: "centre-seat",
+      durationDays: 90, quantity: 10, centreId: "centre-1",
+    });
+    const result = await grantSubscriptionFromPayment("owner-1", "ref-seats-under", {
+      ...verified(paidAt),
+      amountKobo: 250000,
+    });
+    expect(result.granted).toBe(false);
+    expect(mocks.seatCreateMany).not.toHaveBeenCalled();
   });
 
 describe("grantSubscriptionFromPayment", () => {

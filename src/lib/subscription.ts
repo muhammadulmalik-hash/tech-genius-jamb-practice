@@ -21,7 +21,7 @@
 
 import { prisma } from "./prisma";
 import { withDbRetry } from "./dbRetry";
-import { formatNaira, LEGACY_MONTHLY_PRICE_NGN, planById, planLabel, SUBSCRIPTION_DAYS } from "./pricing";
+import { CENTRE_SEAT_DAYS, CENTRE_SEAT_PRICE_NGN, formatNaira, LEGACY_MONTHLY_PRICE_NGN, planById, planLabel, SUBSCRIPTION_DAYS } from "./pricing";
 import { QUESTION_BATCH_COUNT } from "./questions";
 import { groupForMockIndex } from "./jamb";
 import type { PaystackVerifyResult } from "./paystack";
@@ -231,15 +231,29 @@ export async function grantSubscriptionFromPayment(
   // The plan snapshot stored when checkout started decides price
   // and duration. Payments started before the pricing ladder have
   // no plan: they are the old ₦3,000 month and grant 30 days.
+  const isCentreSeats = payment.plan === "centre-seat";
+  const quantity = payment.quantity && payment.quantity > 0 ? payment.quantity : 0;
   const plan = planById(payment.plan);
-  const priceNgn = plan ? plan.priceNgn : LEGACY_MONTHLY_PRICE_NGN;
-  const durationDays =
-    payment.durationDays && payment.durationDays > 0
+  const priceNgn = isCentreSeats
+    ? CENTRE_SEAT_PRICE_NGN * quantity
+    : plan
+      ? plan.priceNgn
+      : LEGACY_MONTHLY_PRICE_NGN;
+  const durationDays = isCentreSeats
+    ? CENTRE_SEAT_DAYS
+    : payment.durationDays && payment.durationDays > 0
       ? payment.durationDays
       : plan
         ? plan.days
         : SUBSCRIPTION_DAYS;
-  const label = plan ? planLabel(plan) : `${formatNaira(LEGACY_MONTHLY_PRICE_NGN)}/month`;
+  const label = isCentreSeats
+    ? `Centre seats — ${quantity} × ${formatNaira(CENTRE_SEAT_PRICE_NGN)} for 3 months`
+    : plan
+      ? planLabel(plan)
+      : `${formatNaira(LEGACY_MONTHLY_PRICE_NGN)}/month`;
+  if (isCentreSeats && (!quantity || !payment.centreId)) {
+    return { granted: false, reason: "That seat payment is missing its centre or quantity." };
+  }
   // Paystack can charge more than the price when the checkout
   // passes the transaction fee on to the payer, so a payment that
   // covers the plan price grants access. Paying less never does,
@@ -270,16 +284,35 @@ export async function grantSubscriptionFromPayment(
   // Still subscribed? The plan starts when the current access
   // ends, so paying early loses no days. Otherwise it starts
   // fresh from the payment date.
-  const startsAt = latest && latest.endsAt > paidAt ? latest.endsAt : paidAt;
+  const startsAt = isCentreSeats
+    ? paidAt
+    : latest && latest.endsAt > paidAt
+      ? latest.endsAt
+      : paidAt;
   const endsAt = new Date(startsAt.getTime() + durationDays * 24 * 60 * 60 * 1000);
-  await prisma.$transaction([
-    prisma.payment.update({
-      where: { reference },
-      data: { status: "success", paidAt },
-    }),
-    prisma.subscription.create({
-      data: { userId, startsAt, endsAt },
-    }),
-  ]);
+  if (isCentreSeats) {
+    // Seat purchase: create the seat pool rows for the centre;
+    // the owner gains no personal subscription from it. Students
+    // consume seats on joining (see ./centre consumeCentreSeat).
+    await prisma.$transaction([
+      prisma.payment.update({
+        where: { reference },
+        data: { status: "success", paidAt },
+      }),
+      prisma.centreSeat.createMany({
+        data: Array.from({ length: quantity }, () => ({ centreId: payment.centreId! })),
+      }),
+    ]);
+  } else {
+    await prisma.$transaction([
+      prisma.payment.update({
+        where: { reference },
+        data: { status: "success", paidAt },
+      }),
+      prisma.subscription.create({
+        data: { userId, startsAt, endsAt },
+      }),
+    ]);
+  }
   return { granted: true, startsAt, endsAt, alreadyGranted: false, planLabel: label, durationDays };
 }
