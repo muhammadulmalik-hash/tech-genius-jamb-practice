@@ -26,7 +26,7 @@ export async function POST(request: Request) {
           : "Account storage is not set up yet.";
     return NextResponse.json({ error }, { status });
   }
-  return NextResponse.json({ ok: true, studentName: result.value.studentName });
+  return NextResponse.json({ ok: true, studentName: result.value.studentName, seatGranted: result.value.seatGranted });
 }
 
 export async function DELETE(request: Request) {

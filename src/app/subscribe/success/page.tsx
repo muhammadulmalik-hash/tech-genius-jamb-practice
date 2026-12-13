@@ -5,10 +5,7 @@ import { requireUser } from "@/lib/gating";
 import { createPaystackClient, getPaystackSecretKey } from "@/lib/paystack";
 import { firstSearchParam } from "@/lib/searchParams";
 import { grantSubscriptionFromPayment } from "@/lib/subscription";
-import {
-  sendSubscriptionReceiptOnce,
-  subscriptionStartsAt,
-} from "@/lib/subscriptionReceipt";
+import { sendSubscriptionReceiptOnce } from "@/lib/subscriptionReceipt";
 import { isSafeReturnPath } from "@/lib/returnPath";
 
 export const metadata: Metadata = {
@@ -20,7 +17,7 @@ export const metadata: Metadata = {
  * The page Paystack returns the student to. The reference in the
  * address is verified with Paystack HERE, on the server — and the
  * subscription is granted only when that verification confirms a
- * successful ₦3,000 Naira payment. Reaching this page alone never
+ * successful Naira plan payment. Reaching this page alone never
  * grants access.
  *
  * The `next` in the address is where the student goes back to —
@@ -66,7 +63,8 @@ export default async function SubscribeSuccessPage({
             studentName: user.name,
             studentEmail: user.email,
             amountKobo: verified.amountKobo,
-            startsAt: subscriptionStartsAt(result.endsAt),
+            startsAt: result.startsAt,
+            planLabel: result.planLabel,
             endsAt: result.endsAt,
             date: verified.paidAt ?? new Date(),
           });

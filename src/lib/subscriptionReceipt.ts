@@ -1,7 +1,7 @@
 /**
  * Subscription receipt emails — SERVER ONLY.
  *
- * When a student pays ₦3,000 for a month of JAMB Practice, they
+ * When a student pays for a JAMB Practice plan, they
  * get a receipt by email with the subscription details: the plan,
  * the subscription period, the amount paid, the Paystack
  * reference, the payment date, and how to use it. Access is
@@ -34,7 +34,7 @@
 
 import { type Transporter } from "nodemailer";
 import { createMailTransport } from "./mailTransport";
-import { formatNaira, getMonthlyPriceNgn, SUBSCRIPTION_DAYS } from "./pricing";
+import { formatNaira, SUBSCRIPTION_DAYS } from "./pricing";
 import { renderBrandedEmail } from "./emailTemplate";
 
 /** The sender the student sees on the Gmail fallback. */
@@ -52,7 +52,9 @@ export type SubscriptionReceiptInput = {
   amountKobo: number;
   /** The Paystack reference for this payment. */
   reference: string;
-  /** The month this payment bought: startsAt → endsAt. */
+  /** Plan label, e.g. "Term — ₦3,000 for 3 months". */
+  planLabel?: string;
+  /** The period this payment bought: startsAt → endsAt. */
   startsAt: Date;
   endsAt: Date;
   /** When the payment arrived. */
@@ -100,8 +102,8 @@ function escapeHtml(value: string): string {
  * extend the new month starts at the old endsAt — so endsAt minus
  * 30 days is always the new month's start.
  */
-export function subscriptionStartsAt(endsAt: Date): Date {
-  return new Date(endsAt.getTime() - SUBSCRIPTION_DAYS * 24 * 60 * 60 * 1000);
+export function subscriptionStartsAt(endsAt: Date, durationDays = SUBSCRIPTION_DAYS): Date {
+  return new Date(endsAt.getTime() - durationDays * 24 * 60 * 60 * 1000);
 }
 
 /**
@@ -118,7 +120,7 @@ export function buildSubscriptionReceipt(input: SubscriptionReceiptInput): {
   html: string;
 } {
   const subject = "Your Tech Genius JAMB Practice receipt — subscription confirmed";
-  const plan = `${formatNaira(getMonthlyPriceNgn())}/month`;
+  const plan = input.planLabel ?? "Subscription";
   const amount = formatNaira(input.amountKobo / 100);
   const period = `${formatReceiptDate(input.startsAt)} – ${formatReceiptDate(input.endsAt)}`;
   const date = formatReceiptDate(input.date);

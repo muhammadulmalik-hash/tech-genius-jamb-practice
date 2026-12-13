@@ -5,7 +5,6 @@ import { createPaystackClient, getPaystackSecretKey } from "@/lib/paystack";
 import { grantSubscriptionFromPayment } from "@/lib/subscription";
 import {
   sendSubscriptionReceiptOnce,
-  subscriptionStartsAt,
 } from "@/lib/subscriptionReceipt";
 
 function unavailable() {
@@ -18,7 +17,7 @@ function unavailable() {
 /**
  * Verify a payment after the student returns from Paystack and
  * grant the subscription when — and only when — Paystack confirms
- * a successful ₦3,000 Naira payment for this student. Idempotent:
+ * a successful Naira plan payment for this student. Idempotent:
  * verifying the same reference twice grants once.
  * Body: { reference }.
  */
@@ -62,7 +61,8 @@ export async function POST(request: Request) {
       studentName: user.name,
       studentEmail: user.email,
       amountKobo: verified.amountKobo,
-      startsAt: subscriptionStartsAt(result.endsAt),
+      startsAt: result.startsAt,
+      planLabel: result.planLabel,
       endsAt: result.endsAt,
       date: verified.paidAt ?? new Date(),
     });

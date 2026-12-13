@@ -2,7 +2,7 @@ import { NextResponse } from "next/server";
 import { prisma } from "@/lib/prisma";
 import { getCurrentUser } from "@/lib/auth";
 import { createPaystackClient, buildSubscribeSuccessUrl, generatePaymentReference, getPaystackSecretKey } from "@/lib/paystack";
-import { formatNaira, getMonthlyPriceKobo, getMonthlyPriceNgn } from "@/lib/pricing";
+import { planById, planLabel } from "@/lib/pricing";
 import { isSafeReturnPath } from "@/lib/returnPath";
 import { SITE_URL } from "@/lib/seo";
 
@@ -21,8 +21,10 @@ function paymentsUnavailable() {
 }
 
 /**
- * Start a monthly subscription payment: ₦3,000/month, charged in
- * Naira through Paystack. A Payment row is created first (status
+ * Start a subscription payment for the chosen pricing-ladder
+ * plan, charged in Naira through Paystack. The browser sends only
+ * the plan id; the server prices it. A Payment row is created
+ * first (status
  * "initialized", no access yet), then Paystack is asked for the
  * checkout link. Access is granted only later, after the server
  * verifies the payment — never from this step.
@@ -40,20 +42,25 @@ export async function POST(request: Request) {
   if (!secretKey) return paymentsUnavailable();
 
   let next = "/mock";
+  let planId: unknown;
   try {
-    const body = (await request.json()) as { next?: unknown };
+    const body = (await request.json()) as { next?: unknown; plan?: unknown };
     if (isSafeReturnPath(body?.next)) next = body.next;
+    planId = body?.plan;
   } catch {
-    // No body, or not JSON — the default return is /mock.
+    // No body, or not JSON — defaults below.
   }
+  const plan = planById(planId) ?? planById("month")!;
 
   const reference = generatePaymentReference();
-  const amountKobo = getMonthlyPriceKobo();
+  const amountKobo = plan.priceNgn * 100;
   await prisma.payment.create({
     data: {
       userId: user.id,
       reference,
       amountKobo,
+      plan: plan.id,
+      durationDays: plan.days,
       currency: "NGN",
       status: "initialized",
     },
@@ -78,7 +85,9 @@ export async function POST(request: Request) {
     ok: true,
     authorizationUrl,
     reference,
-    amountNgn: getMonthlyPriceNgn(),
-    amountDisplay: `${formatNaira(getMonthlyPriceNgn())} per month`,
+    amountNgn: plan.priceNgn,
+    amountDisplay: planLabel(plan),
+    plan: plan.id,
+    durationDays: plan.days,
   });
 }

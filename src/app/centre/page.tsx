@@ -1,8 +1,11 @@
 import type { Metadata } from "next";
 import CentrePanel from "@/components/CentrePanel";
+import CentreSeatBuy from "@/components/CentreSeatBuy";
+import CentreSeatLock from "@/components/CentreSeatLock";
 import { requireUser } from "@/lib/gating";
 import { getCentreDashboard, listOwnedCentres } from "@/lib/centre";
 import { practiceSubjectBySlug } from "@/lib/jamb";
+import { CENTRE_SEAT_MIN_STUDENTS, CENTRE_SEAT_PRICE_NGN, formatNaira } from "@/lib/pricing";
 
 export const metadata: Metadata = {
   title: "Centre Dashboard | Tech Genius JAMB Practice",
@@ -12,7 +15,8 @@ export const metadata: Metadata = {
 /**
  * Centre partner dashboard basics (Phase 2, §2.18). Cohort
  * aggregates only — activity, streaks, projected scores, cohort
- * weak topics. No answers, no emails, no seat pricing/payments.
+ * weak topics. No answers, no emails. Centre seat pricing is
+ * shown with quantity checkout; joining consumes a seat.
  * First owned centre is shown; multi-centre switching is later.
  */
 export default async function CentrePage() {
@@ -121,6 +125,10 @@ export default async function CentrePage() {
                     <span>
                       <strong className="text-tg-blue-deep">{m.name}</strong>{" "}
                       <span className="text-slate-500">
+                        ·{" "}
+                        {m.seatActive && m.seatEndsAt
+                          ? `Seat active until ${new Date(m.seatEndsAt).toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric" })}`
+                          : "No seat"}{" "}
                         · {m.sessionsLast7Days} session{m.sessionsLast7Days === 1 ? "" : "s"}{" "}
                         this week · {m.currentStreak}-day streak
                         {m.lastActiveAt
@@ -144,6 +152,35 @@ export default async function CentrePage() {
             <p className="mt-4 text-sm text-slate-600">
               Summaries only: you never see a student&rsquo;s answers, email or password.
             </p>
+          </div>
+
+          <div className="card mt-6">
+            <h2 className="section-title">Centre seats</h2>
+            <p className="mt-3 text-sm leading-relaxed text-slate-600">
+              <strong className="text-tg-blue-deep">
+                {formatNaira(CENTRE_SEAT_PRICE_NGN)} per student for 3 months
+              </strong>{" "}
+              (minimum {CENTRE_SEAT_MIN_STUDENTS} students) — every seat gives that student
+              full access on any phone for 3 months: JAMB mocks, WAEC/GCE papers, offline
+              packs and progress tracking here. A student consumes one seat when they join
+              with your join code.
+            </p>
+            <dl className="mt-4 grid gap-3 text-sm sm:grid-cols-3">
+              <div>
+                <dt className="text-xs font-semibold uppercase tracking-wide text-slate-500">Seats bought</dt>
+                <dd className="font-bold">{view.seats.total}</dd>
+              </div>
+              <div>
+                <dt className="text-xs font-semibold uppercase tracking-wide text-slate-500">Seats in use</dt>
+                <dd className="font-bold">{view.seats.used}</dd>
+              </div>
+              <div>
+                <dt className="text-xs font-semibold uppercase tracking-wide text-slate-500">Seats available</dt>
+                <dd className="font-bold">{view.seats.available}</dd>
+              </div>
+            </dl>
+            <CentreSeatBuy centreId={view.centreId} />
+            <CentreSeatLock centreId={view.centreId} initialLocked={view.seatsLocked} />
           </div>
 
           <CentrePanel

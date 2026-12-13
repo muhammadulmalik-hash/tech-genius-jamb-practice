@@ -24,14 +24,14 @@ export default function FreeTestLimitPrompt({
       <p className="eyebrow">Full usage</p>
       <h2 className="section-title mt-1">You have used your 5 free tests</h2>
       <p className="mt-3 text-sm leading-relaxed text-slate-600">
-        Subscribe for full usage — {formatNaira(priceNgn)} per month — to start another test.
+        Subscribe for full usage — plans from ₦500/week ({formatNaira(priceNgn)}/month) — to start another test.
       </p>
       <div className="mt-4 flex flex-wrap gap-3">
         <Link
           href={`/subscribe?next=${encodeURIComponent(returnUrl)}`}
           className="btn btn-primary"
         >
-          Subscribe for full usage — {formatNaira(priceNgn)}/month
+          Subscribe for full usage — plans from ₦500/week
         </Link>
         <Link href={returnUrl} className="btn btn-secondary">
           I have subscribed — start my test
