@@ -27,7 +27,9 @@ export async function POST(request: Request) {
   await recordHit(key, RULE);
   const beneficiary = await resolveParentGiftBeneficiary(token);
   if (!beneficiary) return NextResponse.json({ error: "This progress link is not available." }, { status: 404 });
-  const plan = planById(body.plan) ?? planById("month")!;
+  const plan = planById(body.plan);
+  // Never silently substitute a plan (see subscribe initialize).
+  if (!plan) return NextResponse.json({ error: "Choose a valid plan." }, { status: 400 });
   const reference = generatePaymentReference();
   const amountKobo = plan.priceNgn * 100;
   await prisma.payment.create({ data: { userId: beneficiary.userId, reference, amountKobo, plan: plan.id, durationDays: plan.days, currency: "NGN", status: "initialized" } });

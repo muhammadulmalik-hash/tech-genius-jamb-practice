@@ -50,7 +50,12 @@ export async function POST(request: Request) {
   } catch {
     // No body, or not JSON — defaults below.
   }
-  const plan = planById(planId) ?? planById("month")!;
+  const plan = planById(planId);
+  // Never silently substitute a plan: a damaged/missing plan id
+  // must stop here, not charge Monthly for a Starter Week pick.
+  if (!plan) {
+    return NextResponse.json({ error: "Choose a valid plan." }, { status: 400 });
+  }
 
   const reference = generatePaymentReference();
   const amountKobo = plan.priceNgn * 100;
