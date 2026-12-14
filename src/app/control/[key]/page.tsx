@@ -57,6 +57,29 @@ export default async function AdminPage({ params, searchParams }: { params: Prom
     revalidatePath(`/control/${key}`);
   }
 
+  async function banChat(formData: FormData) {
+    "use server";
+    const me = await getCurrentUser();
+    if (!me || !isAdminEmail(me.email) || !prisma) return;
+    const userId = String(formData.get("userId") ?? "");
+    const action = String(formData.get("action") ?? "");
+    if (!userId) return;
+    if (action === "unban") {
+      await prisma.chatBan.deleteMany({ where: { userId } });
+    } else if (action === "ban") {
+      const target = await prisma.user.findUnique({ where: { id: userId }, select: { email: true } });
+      // Admin accounts cannot be banned, and never ban yourself.
+      if (!target || target.email === me.email || isAdminEmail(target.email)) return;
+      const reason = String(formData.get("reason") ?? "").replace(/\s+/g, " ").trim().slice(0, 300) || null;
+      await prisma.chatBan.upsert({
+        where: { userId },
+        create: { userId, reason, bannedById: me.id },
+        update: { reason, bannedById: me.id },
+      });
+    }
+    revalidatePath(`/control/${key}`);
+  }
+
   async function saveAnnouncement(formData: FormData) {
     "use server";
     const me = await getCurrentUser();
@@ -90,7 +113,7 @@ export default async function AdminPage({ params, searchParams }: { params: Prom
   }
 
   const [userCount, newUsers7, activeSubs, paidAgg, openFlags, attemptCount,
-    users, payments, subscriptions, flags, chatReports, chatMessages, chatAnnouncement, banks1, banks2, waecPapers] = await Promise.all([
+    users, payments, subscriptions, flags, chatReports, chatMessages, chatAnnouncement, chatBans, banks1, banks2, waecPapers] = await Promise.all([
     db.user.count(),
     db.user.count({ where: { createdAt: { gte: since7 } } }),
     db.subscription.count({ where: { endsAt: { gt: now } } }),
@@ -101,9 +124,10 @@ export default async function AdminPage({ params, searchParams }: { params: Prom
     db.payment.findMany({ orderBy: { createdAt: "desc" }, take: 50, select: { id: true, amountKobo: true, status: true, reference: true, paidAt: true, createdAt: true, user: { select: { name: true, email: true } } } }),
     db.subscription.findMany({ orderBy: { endsAt: "desc" }, take: 50, include: { user: { select: { name: true, email: true } } } }),
     db.questionReport.findMany({ orderBy: [{ status: "asc" }, { createdAt: "desc" }], take: 100, include: { user: { select: { name: true, email: true } } } }),
-    db.chatReport.findMany({ where: { status: "open" }, orderBy: { createdAt: "desc" }, take: 100, select: { id: true, messageId: true, createdAt: true, reporter: { select: { name: true, email: true } }, message: { select: { body: true, imageType: true, createdAt: true, user: { select: { name: true, email: true } } } } } }).catch(() => []),
-    db.chatMessage.findMany({ where: { deletedAt: null }, orderBy: { createdAt: "desc" }, take: 50, select: { id: true, body: true, imageType: true, createdAt: true, user: { select: { name: true, email: true } } } }).catch(() => []),
+    db.chatReport.findMany({ where: { status: "open" }, orderBy: { createdAt: "desc" }, take: 100, select: { id: true, messageId: true, createdAt: true, reporter: { select: { name: true, email: true } }, message: { select: { body: true, imageType: true, createdAt: true, user: { select: { id: true, name: true, email: true } } } } } }).catch(() => []),
+    db.chatMessage.findMany({ where: { deletedAt: null }, orderBy: { createdAt: "desc" }, take: 50, select: { id: true, body: true, imageType: true, createdAt: true, user: { select: { id: true, name: true, email: true } } } }).catch(() => []),
     db.chatAnnouncement.findUnique({ where: { id: "chatroom" } }).catch(() => null),
+    db.chatBan.findMany({ orderBy: { createdAt: "desc" }, take: 100, select: { userId: true, reason: true, createdAt: true, user: { select: { name: true, email: true } } } }).catch(() => []),
     loadAllBanks(1).catch(() => null),
     loadAllBanks(2).catch(() => null),
     listWaecPapers().catch(() => []),
@@ -170,6 +194,20 @@ export default async function AdminPage({ params, searchParams }: { params: Prom
           <button name="action" value="save">Publish announcement</button>
           {chatAnnouncement && <button name="action" value="remove">Remove announcement</button>}
         </form>
+        <h3>Banned from posting ({chatBans.length})</h3>
+        <p className={styles.muted}>Banned students can still read the chatroom and report messages, but cannot post or upload images. Banning does not delete their past messages.</p>
+        {chatBans.length === 0 ? <p className={styles.muted}>No students are banned from posting.</p> : chatBans.map((b) => (
+          <article key={b.userId} className={styles.row}>
+            <div>
+              <strong>{b.user.name}</strong><span className={styles.badgeOpen}>banned</span>
+              <p className={styles.muted}>{b.user.email} · banned {fmtDate(b.createdAt)}{b.reason ? ` · Reason: ${b.reason}` : ""}</p>
+            </div>
+            <form action={banChat} className={styles.actions}>
+              <input type="hidden" name="userId" value={b.userId} />
+              <button name="action" value="unban">Unban</button>
+            </form>
+          </article>
+        ))}
         {chatReports.length === 0 ? <p className={styles.muted}>No open chat reports.</p> : chatReports.map((r) => (
           <article key={r.id} className={styles.row}>
             <div>
@@ -183,6 +221,13 @@ export default async function AdminPage({ params, searchParams }: { params: Prom
               <button name="action" value="delete">Delete message</button>
               <button name="action" value="dismiss">Dismiss report</button>
             </form>
+            {!isAdminEmail(r.message.user.email) && (
+              <form action={banChat} className={styles.actions}>
+                <input type="hidden" name="userId" value={r.message.user.id} />
+                <input name="reason" maxLength={300} placeholder="Ban reason (optional)" />
+                <button name="action" value="ban">Ban from posting</button>
+              </form>
+            )}
           </article>
         ))}
         <h3>Latest messages</h3>
@@ -198,6 +243,13 @@ export default async function AdminPage({ params, searchParams }: { params: Prom
               <input type="hidden" name="messageId" value={m.id} />
               <button name="action" value="delete">Delete</button>
             </form>
+            {!isAdminEmail(m.user.email) && (
+              <form action={banChat} className={styles.actions}>
+                <input type="hidden" name="userId" value={m.user.id} />
+                <input name="reason" maxLength={300} placeholder="Ban reason (optional)" />
+                <button name="action" value="ban">Ban from posting</button>
+              </form>
+            )}
           </article>
         ))}
       </section>

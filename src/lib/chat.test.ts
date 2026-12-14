@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { CHAT_COOLDOWN_MS, canDeleteChatMessage, chatCooldownRetryAfterSeconds, chatImageAccessible, mergeChatMessages, splitChatPage, validateChatAnnouncement, validateChatCaption, validateChatImage, validateChatMessage, type ChatMessageView } from "./chat";
+import { CHAT_BANNED_MESSAGE, CHAT_COOLDOWN_MS, canDeleteChatMessage, canPostToChat, chatCooldownRetryAfterSeconds, chatImageAccessible, mergeChatMessages, splitChatPage, validateChatAnnouncement, validateChatBanReason, validateChatBanTarget, validateChatCaption, validateChatImage, validateChatMessage, type ChatMessageView } from "./chat";
 
 describe("validateChatMessage", () => {
   it("accepts and tidies a normal message", () => {
@@ -114,5 +114,27 @@ describe("chat permissions and announcement", () => {
     expect(validateChatAnnouncement({ body: "  Mock league Saturday  " })).toEqual({ ok: true, body: "Mock league Saturday" });
     expect(validateChatAnnouncement({ body: "" }).ok).toBe(false);
     expect(validateChatAnnouncement({ body: "a".repeat(501) }).ok).toBe(false);
+  });
+});
+
+describe("chatroom posting ban (read-only)", () => {
+  it("banned user cannot post; unbanned user can post again", () => {
+    expect(canPostToChat({ id: "ban1" })).toBe(false);
+    expect(canPostToChat(null)).toBe(true);
+    expect(canPostToChat(undefined)).toBe(true);
+    expect(CHAT_BANNED_MESSAGE).toContain("banned from posting");
+  });
+  it("only admin can ban; never self, never another admin", () => {
+    expect(validateChatBanTarget({ actorId: "s1", actorIsAdmin: false, targetId: "s2", targetIsAdmin: false }))
+      .toEqual({ ok: false, error: "Only an admin can ban a user.", status: 403 });
+    expect(validateChatBanTarget({ actorId: "a1", actorIsAdmin: true, targetId: "a1", targetIsAdmin: true }).ok).toBe(false);
+    expect(validateChatBanTarget({ actorId: "a1", actorIsAdmin: true, targetId: "a2", targetIsAdmin: true }).ok).toBe(false);
+    expect(validateChatBanTarget({ actorId: "a1", actorIsAdmin: true, targetId: "s2", targetIsAdmin: false }))
+      .toEqual({ ok: true });
+  });
+  it("ban reason is optional and length-limited", () => {
+    expect(validateChatBanReason(undefined)).toEqual({ ok: true, reason: null });
+    expect(validateChatBanReason("  spam  ")).toEqual({ ok: true, reason: "spam" });
+    expect(validateChatBanReason("a".repeat(301)).ok).toBe(false);
   });
 });

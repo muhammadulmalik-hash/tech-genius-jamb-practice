@@ -92,6 +92,7 @@ model User {
   flashcardFlips       FlashcardFlip[]
   chatMessages         ChatMessage[]
   chatReports          ChatReport[]
+  chatBan              ChatBan?
 }
 
 /// One signed-in session: the token itself lives only in the
@@ -843,4 +844,20 @@ model ChatAnnouncement {
   updatedById String?
   createdAt   DateTime @default(now())
   updatedAt   DateTime @updatedAt
+}
+
+/// Chatroom posting ban (admin-imposed, permanent until an
+/// admin unbans). Banned students can still read the chatroom
+/// and report messages, but cannot post text or upload images.
+/// Chatroom only — the site account, subscription, practice,
+/// mock and WAEC are unaffected. Past messages are not deleted
+/// by a ban; admins delete messages separately.
+model ChatBan {
+  id         String   @id @default(cuid())
+  userId     String   @unique
+  reason     String?
+  bannedById String?
+  createdAt  DateTime @default(now())
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
 }
