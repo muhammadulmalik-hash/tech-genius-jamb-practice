@@ -50,6 +50,10 @@ export default function ChatRoom() {
   // overwrite the older-history button state.
   const loadedOlderRef = useRef(false);
   const newestIdRef = useRef<string | null>(null);
+  // Whether the student is reading at (or near) the bottom of
+  // the message list. New messages only auto-scroll then, so
+  // reading older history is never yanked away.
+  const nearBottomRef = useRef(true);
 
   useEffect(() => {
     if (waitSeconds <= 0) return;
@@ -152,14 +156,20 @@ export default function ChatRoom() {
       .catch(() => { /* badge clears on the next new message */ });
   }, [messages, announcementUpdatedAt, loadedOnce]);
 
-  // Scroll to the bottom on first load and when a genuinely
-  // new message arrives — never when older history is prepended
-  // or a message is deleted.
+  // Scroll to the bottom on first load, and when a genuinely
+  // new message arrives while the student is near the bottom
+  // — never when older history is prepended, a message is
+  // deleted, or the student has scrolled up to read history.
+  // Scrolls the message list itself, not the page.
   useEffect(() => {
     const newestId = messages[messages.length - 1]?.id ?? null;
     if (newestId && newestId !== newestIdRef.current) {
+      const firstLoad = newestIdRef.current === null;
       newestIdRef.current = newestId;
-      bottomRef.current?.scrollIntoView({ behavior: "smooth" });
+      if (firstLoad || nearBottomRef.current) {
+        const list = listRef.current;
+        if (list) list.scrollTo({ top: list.scrollHeight, behavior: firstLoad ? "auto" : "smooth" });
+      }
     }
   }, [messages]);
 
@@ -302,24 +312,25 @@ export default function ChatRoom() {
   }
 
   return (
-    <div className="mx-auto max-w-2xl">
-      <h1 className="text-2xl font-extrabold text-tg-blue-deep">Student chatroom</h1>
-      <p className="mt-1 text-sm text-slate-600">Talk with other Tech Genius students. Be kind — no links, no phone numbers, no spam.</p>
+    <div className="flex min-h-0 w-full flex-1 flex-col">
+      <h1 className="shrink-0 text-2xl font-extrabold text-tg-blue-deep">Student chatroom</h1>
+      <p className="mt-1 shrink-0 text-sm text-slate-600">Talk with other Tech Genius students. Be kind — no links, no phone numbers, no spam.</p>
       {announcement && (
-        <div className="mt-4 rounded-2xl bg-amber-50 p-4 ring-1 ring-amber-200">
+        <div className="mt-3 shrink-0 rounded-2xl bg-amber-50 p-4 ring-1 ring-amber-200">
           <p className="text-xs font-extrabold uppercase tracking-wide text-amber-700">Announcement</p>
           <p className="mt-1 whitespace-pre-wrap break-words text-sm font-semibold text-slate-900">{announcement}</p>
           {isAdmin && <button onClick={removeAnnouncement} className="mt-2 text-[11px] font-semibold text-red-600">Remove announcement</button>}
         </div>
       )}
       {isAdmin && (
-        <div className="mt-3 flex gap-2">
+        <div className="mt-3 flex shrink-0 gap-2">
           <input value={announcementDraft} onChange={(e) => setAnnouncementDraft(e.target.value)} maxLength={500}
             placeholder="Admin: write a chatroom announcement…" className="min-w-0 flex-1 rounded-full border border-amber-300 bg-white px-4 py-2 text-sm" />
           <button onClick={saveAnnouncement} disabled={!announcementDraft.trim()} className="btn btn-primary btn-sm">Publish</button>
         </div>
       )}
-      <div ref={listRef} className="mt-4 flex max-h-[60vh] flex-col gap-2 overflow-y-auto rounded-2xl bg-white p-4 shadow-sm ring-1 ring-slate-200">
+      <div ref={listRef} onScroll={(e) => { const el = e.currentTarget; nearBottomRef.current = el.scrollHeight - el.scrollTop - el.clientHeight < 160; }}
+        className="mt-3 flex min-h-0 flex-1 flex-col gap-2 overflow-y-auto rounded-2xl bg-white p-3 shadow-sm ring-1 ring-slate-200 sm:p-4">
         {hasMoreOlder && messages.length > 0 && (
           <button onClick={loadOlder} disabled={loadingOlder}
             className="self-center rounded-full bg-slate-100 px-4 py-1.5 text-xs font-semibold text-tg-blue-deep ring-1 ring-slate-200 disabled:opacity-60">
@@ -327,8 +338,8 @@ export default function ChatRoom() {
           </button>
         )}
         {messages.length === 0 ? <p className="text-sm text-slate-500">No messages yet. Start the conversation.</p> : messages.map((m) => (
-          <div key={m.id} id={`chat-msg-${m.id}`} className={`relative ${m.mine ? "self-end" : "self-start"}`}
-            style={{ maxWidth: "85%", touchAction: "pan-y", transform: swipe?.id === m.id ? `translateX(${swipe.dx}px)` : undefined, transition: swipe?.id === m.id ? "none" : "transform 150ms ease" }}
+          <div key={m.id} id={`chat-msg-${m.id}`} className={`relative max-w-[85%] sm:max-w-[75%] ${m.mine ? "self-end" : "self-start"}`}
+            style={{ touchAction: "pan-y", transform: swipe?.id === m.id ? `translateX(${swipe.dx}px)` : undefined, transition: swipe?.id === m.id ? "none" : "transform 150ms ease" }}
             onPointerDown={(e) => onSwipeStart(m, e)} onPointerMove={(e) => onSwipeMove(m, e)}
             onPointerUp={() => onSwipeEnd(m)} onPointerCancel={() => onSwipeEnd(m)}
             onClickCapture={(e) => { if (Date.now() - suppressClickRef.current < 400) { e.preventDefault(); e.stopPropagation(); } }}>
@@ -376,10 +387,10 @@ export default function ChatRoom() {
         ))}
         <div ref={bottomRef} />
       </div>
-      {error && <p className="mt-2 text-sm font-semibold text-red-600">{error}</p>}
-      {notice && <p className="mt-2 text-sm font-semibold text-emerald-700">{notice}</p>}
+      {error && <p className="mt-2 shrink-0 text-sm font-semibold text-red-600">{error}</p>}
+      {notice && <p className="mt-2 shrink-0 text-sm font-semibold text-emerald-700">{notice}</p>}
       {banned ? (
-        <div className="mt-3 rounded-2xl bg-red-50 p-4 ring-1 ring-red-200">
+        <div className="mt-3 shrink-0 rounded-2xl bg-red-50 p-4 ring-1 ring-red-200">
           <p className="text-sm font-semibold text-red-700">
             You have been banned from posting in the chatroom for violating the rules.
             {banned.reason ? ` Reason: ${banned.reason}` : ""} You can still read messages.
@@ -387,7 +398,7 @@ export default function ChatRoom() {
         </div>
       ) : (<>
       {replyTo && (
-        <div className="mt-3 flex items-center gap-3 rounded-2xl bg-slate-50 px-3 py-2 ring-1 ring-slate-200">
+        <div className="mt-3 flex shrink-0 items-center gap-3 rounded-2xl bg-slate-50 px-3 py-2 ring-1 ring-slate-200">
           {replyTo.hasImage && (
             // eslint-disable-next-line @next/next/no-img-element
             <img src={`/api/chat/${replyTo.id}/image`} alt="" className="h-10 w-10 shrink-0 rounded-lg object-cover" />
@@ -400,13 +411,13 @@ export default function ChatRoom() {
         </div>
       )}
       {imagePreview && (
-        <div className="mt-3 flex items-center gap-3">
+        <div className="mt-3 flex shrink-0 items-center gap-3">
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img src={imagePreview} alt="Image to send" className="h-16 w-16 rounded-xl object-cover ring-1 ring-slate-200" />
           <button onClick={clearImage} className="text-xs font-semibold text-red-600">Remove image</button>
         </div>
       )}
-      <div className="mt-3 flex gap-2">
+      <div className="mt-3 flex shrink-0 gap-2">
         <input ref={fileRef} type="file" accept="image/jpeg,image/png,image/webp" className="hidden"
           onChange={(e) => pickImage(e.target.files?.[0] ?? null)} />
         <button onClick={() => fileRef.current?.click()} disabled={sending} aria-label="Attach image"

@@ -2,7 +2,7 @@ import type { Metadata, Viewport } from "next";
 import type { ReactNode } from "react";
 import Script from "next/script";
 import AttributionCapture from "@/components/AttributionCapture";
-import FooterNav from "@/components/FooterNav";
+import LayoutShell from "@/components/LayoutShell";
 import JsonLd from "@/components/JsonLd";
 import ServiceWorkerRegister from "@/components/ServiceWorkerRegister";
 import NotificationPrompt from "@/components/NotificationPrompt";
@@ -51,7 +51,7 @@ export default async function RootLayout({ children }: { children: ReactNode }) 
   const user = await getCurrentUser();
   return (
     <html lang="en">
-      <body className="flex min-h-screen flex-col antialiased">
+      <body className="flex min-h-dvh flex-col antialiased">
         {/* Microsoft Clarity analytics for this site. */}
         <Script src="https://www.clarity.ms/tag/zois55csav" strategy="afterInteractive" />
         <AttributionCapture />
@@ -61,19 +61,7 @@ export default async function RootLayout({ children }: { children: ReactNode }) 
         <JsonLd data={organizationJsonLd()} />
         <JsonLd data={webSiteJsonLd()} />
         <SiteHeader signedIn={user !== null} />
-        <main className="mx-auto w-full max-w-6xl flex-1 px-4 py-8 sm:px-6 sm:py-10">{children}</main>
-        <footer className="border-t border-slate-200 bg-white">
-          <div className="mx-auto w-full max-w-3xl px-4 py-6 sm:px-6">
-            <div className="flex flex-col items-center gap-6 text-center sm:flex-row sm:items-start sm:justify-between sm:text-left">
-              <div>
-                <p className="text-base font-extrabold tracking-tight text-tg-blue-deep">Tech Genius</p>
-                <p className="mt-1 text-sm italic text-slate-500">Technology. Innovation. Excellence.</p>
-                <p className="mt-2 text-sm font-medium text-slate-600">{/* Contact */}techgenius872@gmail.com</p>
-              </div>
-              <FooterNav />
-            </div>
-          </div>
-        </footer>
+        <LayoutShell>{children}</LayoutShell>
       </body>
     </html>
   );
