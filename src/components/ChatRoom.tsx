@@ -18,6 +18,13 @@ export default function ChatRoom() {
   // Older history: button shows while the server says another
   // batch exists before the oldest message on screen.
   const [announcement, setAnnouncement] = useState<string | null>(null);
+  const [announcementUpdatedAt, setAnnouncementUpdatedAt] = useState<string | null>(null);
+  const [loadedOnce, setLoadedOnce] = useState(false);
+  // Highest points already marked read, so the 2-second
+  // refresh only posts a mark when something newer shows.
+  const markedRef = useRef<{ through: string | null; announcementThrough: string | null }>({
+    through: null, announcementThrough: null,
+  });
   const [banned, setBanned] = useState<{ reason: string | null } | null>(null);
   // Swipe-to-reply: the message selected for reply, the live
   // swipe offset while sliding, and the briefly highlighted
@@ -63,7 +70,11 @@ export default function ChatRoom() {
         if (replyToRef.current && (data.deletedIds ?? []).includes(replyToRef.current.id)) setReplyTo(null);
         setIsAdmin(Boolean(data.isAdmin));
         setBanned(data.banned ?? null);
-        if ("announcement" in data) setAnnouncement(data.announcement?.body ?? null);
+        if ("announcement" in data) {
+          setAnnouncement(data.announcement?.body ?? null);
+          setAnnouncementUpdatedAt(data.announcement?.updatedAt ?? null);
+        }
+        setLoadedOnce(true);
         if (!loadedOlderRef.current) setHasMoreOlder(Boolean(data.hasMore));
       }
     } catch { /* keep showing what we have; next poll retries */ }
@@ -107,6 +118,39 @@ export default function ChatRoom() {
     document.addEventListener("visibilitychange", onVisible);
     return () => { clearInterval(t); document.removeEventListener("visibilitychange", onVisible); };
   }, [load]);
+
+  // Opening the chatroom (and each new message arriving
+  // while it is visible) marks read up to what is on screen,
+  // clearing the header badge. While the tab/app is hidden
+  // nothing is marked; the visibility reload marks it then.
+  useEffect(() => {
+    if (!loadedOnce || document.hidden) return;
+    const through = messages[messages.length - 1]?.createdAt ?? null;
+    const marked = markedRef.current;
+    const messagesNewer = through !== null && (marked.through === null || through > marked.through);
+    const announcementNewer = announcementUpdatedAt !== null &&
+      (marked.announcementThrough === null || announcementUpdatedAt > marked.announcementThrough);
+    if (!messagesNewer && !announcementNewer && marked.through !== null) return;
+    const next = {
+      through: through ?? new Date().toISOString(),
+      announcementThrough: announcementUpdatedAt,
+    };
+    markedRef.current = {
+      through: messagesNewer || marked.through === null ? next.through : marked.through,
+      announcementThrough: announcementNewer ? next.announcementThrough : marked.announcementThrough,
+    };
+    fetch("/api/chat/unread", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        through: markedRef.current.through,
+        ...(markedRef.current.announcementThrough
+          ? { announcementThrough: markedRef.current.announcementThrough } : {}),
+      }),
+    })
+      .then(() => window.dispatchEvent(new Event("tg-chat-read")))
+      .catch(() => { /* badge clears on the next new message */ });
+  }, [messages, announcementUpdatedAt, loadedOnce]);
 
   // Scroll to the bottom on first load and when a genuinely
   // new message arrives — never when older history is prepended

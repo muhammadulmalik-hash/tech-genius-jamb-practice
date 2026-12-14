@@ -93,6 +93,7 @@ model User {
   chatMessages         ChatMessage[]
   chatReports          ChatReport[]
   chatBan              ChatBan?
+  chatReadState        ChatReadState?
 }
 
 /// One signed-in session: the token itself lives only in the
@@ -865,6 +866,21 @@ model ChatBan {
   reason     String?
   bannedById String?
   createdAt  DateTime @default(now())
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+}
+
+/// Per-student chatroom read point for the header unread
+/// badge: messages (and announcement changes) after these
+/// points badge the Chatroom link until the chatroom is
+/// opened. Created at first badge check with both points at
+/// "now", so existing history never badges anyone.
+model ChatReadState {
+  id                 String   @id @default(cuid())
+  userId             String   @unique
+  lastReadAt         DateTime @default(now())
+  announcementReadAt DateTime @default(now())
+  updatedAt          DateTime @updatedAt
 
   user User @relation(fields: [userId], references: [id], onDelete: Cascade)
 }
