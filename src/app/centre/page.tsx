@@ -109,6 +109,44 @@ export default async function CentrePage() {
           </div>
 
           <div className="card mt-6">
+            <h2 className="section-title">Centre leaderboard</h2>
+            <p className="mt-2 text-sm text-slate-600">
+              Ranked by latest projected mock score. Students with no mock yet sit below
+              scored students, ordered by sessions this week.
+            </p>
+            {view.leaderboard.length === 0 ? (
+              <p className="mt-3 text-sm text-slate-600">
+                No students yet — the leaderboard fills in as your cohort joins and practises.
+              </p>
+            ) : (
+              <ol className="mt-3 space-y-2">
+                {view.leaderboard.map((entry) => (
+                  <li
+                    key={entry.studentId}
+                    className="flex flex-wrap items-baseline justify-between gap-2 rounded-xl border border-slate-200 px-4 py-3 text-sm"
+                  >
+                    <span>
+                      <strong className="text-tg-blue-deep">
+                        #{entry.rank} {entry.name}
+                      </strong>{" "}
+                      <span className="text-slate-500">
+                        · {entry.sessionsLast7Days} session
+                        {entry.sessionsLast7Days === 1 ? "" : "s"} this week ·{" "}
+                        {entry.currentStreak}-day streak
+                      </span>
+                    </span>
+                    <span className="font-bold">
+                      {entry.projectedLatest !== null
+                        ? `${entry.projectedLatest}/400 projected`
+                        : "No mock yet"}
+                    </span>
+                  </li>
+                ))}
+              </ol>
+            )}
+          </div>
+
+          <div className="card mt-6">
             <h2 className="section-title">Students</h2>
             {view.members.length === 0 ? (
               <p className="mt-3 text-sm text-slate-600">

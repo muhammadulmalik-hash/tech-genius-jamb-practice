@@ -5,6 +5,7 @@ import {
   getCentreDashboard,
   hashJoinCode,
   joinCentreByCode,
+  rankCohortLeaderboard,
   removeMember,
   rotateJoinCode,
   shapeCohortDashboard,
@@ -363,5 +364,28 @@ describe("seat claiming lock", () => {
       ok: false,
       error: "not-owner",
     });
+  });
+});
+
+describe("rankCohortLeaderboard", () => {
+  const member = (name: string, projectedLatest: number | null, sessionsLast7Days = 0, currentStreak = 0) => ({
+    studentId: name, name, sessionsLast7Days, sessionsLast28Days: 0,
+    lastActiveAt: null, currentStreak, projectedLatest, projectedDelta: null,
+    seatEndsAt: null, seatActive: false,
+  });
+  it("ranks by projected score, unscored below scored, ties share a rank", () => {
+    const board = rankCohortLeaderboard([
+      member("NoMockActive", null, 9, 5),
+      member("Top", 320, 1),
+      member("TiedB", 280, 3),
+      member("TiedA", 280, 7),
+      member("NoMockQuiet", null, 1),
+    ]);
+    expect(board.map((e) => [e.rank, e.name])).toEqual([
+      [1, "Top"], [2, "TiedA"], [2, "TiedB"], [4, "NoMockActive"], [5, "NoMockQuiet"],
+    ]);
+  });
+  it("empty cohort gives an empty leaderboard", () => {
+    expect(rankCohortLeaderboard([])).toEqual([]);
   });
 });

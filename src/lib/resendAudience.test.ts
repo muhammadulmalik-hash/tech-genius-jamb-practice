@@ -116,8 +116,28 @@ describe("admin users CSV export", () => {
     expect(lines[1]).toContain('"ada@example.com"');
     expect(lines[1]).toContain('"Ada ""Countess"" Lovelace"');
     expect(lines[1]).toContain('"yes"');
+    // A chosen course is exported exactly as stored.
+    expect(lines[1]).toContain('"Medicine"');
     // Formula-looking names are neutralised for spreadsheets.
     expect(lines[2]).toContain(`"'=2+2"`);
     expect(lines[2]).toContain('"no"');
+    // No course picked reads "Not set", never a blank cell.
+    expect(lines[2]).toContain('"Not set"');
+  });
+
+  it("reads a whitespace-only course as Not set", () => {
+    const csv = buildUsersCsv([
+      {
+        email: "chidi@example.com",
+        name: "Chidi",
+        emailVerified: true,
+        course: "   ",
+        utmSource: null,
+        utmCampaign: null,
+        createdAt: new Date("2026-12-03T10:00:00Z"),
+        subscriptionEndsAt: null,
+      },
+    ]);
+    expect(csv).toContain('"Not set"');
   });
 });

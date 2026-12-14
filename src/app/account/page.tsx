@@ -149,7 +149,7 @@ export default async function AccountPage() {
           </div>
         </div>
         <dl className={styles.meta}>
-          <div className={styles.metaCard}><dt>Aspiring course</dt><dd>{user.course ?? "Not set yet"}</dd></div>
+          <div className={styles.metaCard}><dt>Aspiring course</dt><dd>{user.course?.trim() ? user.course : "Not set yet"}</dd></div>
           <div className={styles.metaCard}><dt>JAMB subjects</dt><dd>{user.jambSubjects.length > 0 ? user.jambSubjects.map((s) => subjectBySlug(s)?.name ?? s).join(" · ") : "Not set yet"}</dd></div>
         </dl>
         <div className={styles.heroActions}>

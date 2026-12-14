@@ -135,7 +135,7 @@ export default async function AdminPage({ params, searchParams }: { params: Prom
           const active = ends && ends > now;
           return <article key={u.id} className={styles.row}><div>
             <strong>{u.name}</strong><span className={active ? styles.badgeOpen : styles.badge}>{active ? "subscribed" : "free"}</span>
-            <p className={styles.muted}>{u.email} · {u.course ?? "no course"} · {u.emailVerified ? "email verified" : "email not verified"}</p>
+            <p className={styles.muted}>{u.email} · {u.course?.trim() ? u.course : "Not set"} · {u.emailVerified ? "email verified" : "email not verified"}</p>
             <p className={styles.muted}>Joined {fmtDate(u.createdAt)}{u.utmSource ? ` · via ${u.utmSource}${u.utmCampaign ? ` / ${u.utmCampaign}` : ""}` : ""}{ends ? ` · subscription ends ${fmtDate(ends)}` : ""}</p>
           </div></article>;
         })}

@@ -327,6 +327,55 @@ export interface CohortMemberView {
   seatActive: boolean;
 }
 
+export interface CohortLeaderboardEntry {
+  rank: number;
+  studentId: string;
+  name: string;
+  /** Latest mock scaled to /400, or null when no mock yet. */
+  projectedLatest: number | null;
+  sessionsLast7Days: number;
+  currentStreak: number;
+}
+
+/**
+ * Rank the cohort for the centre leaderboard: highest latest
+ * projected mock score first; students with no mock yet rank
+ * below scored students. Ties break on sessions this week, then
+ * streak, then name — aggregates only, same privacy allowlist
+ * as the rest of the dashboard. Equal projected scores share a
+ * rank (the next rank skips accordingly).
+ */
+export function rankCohortLeaderboard(
+  members: CohortMemberView[],
+): CohortLeaderboardEntry[] {
+  const sorted = [...members].sort((a, b) => {
+    if (a.projectedLatest === null && b.projectedLatest !== null) return 1;
+    if (a.projectedLatest !== null && b.projectedLatest === null) return -1;
+    if (a.projectedLatest !== null && b.projectedLatest !== null && a.projectedLatest !== b.projectedLatest) {
+      return b.projectedLatest - a.projectedLatest;
+    }
+    return (
+      b.sessionsLast7Days - a.sessionsLast7Days ||
+      b.currentStreak - a.currentStreak ||
+      a.name.localeCompare(b.name)
+    );
+  });
+  let rank = 0;
+  return sorted.map((m, i) => {
+    if (i === 0 || m.projectedLatest === null || m.projectedLatest !== sorted[i - 1].projectedLatest) {
+      rank = i + 1;
+    }
+    return {
+      rank,
+      studentId: m.studentId,
+      name: m.name,
+      projectedLatest: m.projectedLatest,
+      sessionsLast7Days: m.sessionsLast7Days,
+      currentStreak: m.currentStreak,
+    };
+  });
+}
+
 export interface CentreDashboard {
   centreId: string;
   centreName: string;
@@ -338,6 +387,8 @@ export interface CentreDashboard {
   totalSessionsLast7Days: number;
   cohortWeakTopics: WeakTopic[];
   members: CohortMemberView[];
+  /** Cohort ranked by latest projected mock score (see rankCohortLeaderboard). */
+  leaderboard: CohortLeaderboardEntry[];
   seats: { total: number; used: number; available: number };
   seatsLocked: boolean;
 }
@@ -384,6 +435,7 @@ export function shapeCohortDashboard(
     totalSessionsLast7Days: memberViews.reduce((sum, m) => sum + m.sessionsLast7Days, 0),
     cohortWeakTopics: weakTopics(allAttempts, 5),
     members: memberViews,
+    leaderboard: rankCohortLeaderboard(memberViews),
     seats,
     seatsLocked: Boolean(centre.seatsLocked),
   };

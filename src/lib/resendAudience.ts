@@ -137,7 +137,10 @@ export function buildUsersCsv(users: ExportUser[]): string {
       u.name,
       u.emailVerified ? "yes" : "no",
       u.createdAt.toISOString(),
-      u.course ?? "",
+      // Blank means the student never picked a course — say so
+      // plainly instead of leaving an empty cell. A chosen course
+      // is exported exactly as stored.
+      u.course?.trim() ? u.course : "Not set",
       u.utmSource ?? "",
       u.utmCampaign ?? "",
       u.subscriptionEndsAt ? u.subscriptionEndsAt.toISOString() : "",
