@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { CHAT_COOLDOWN_MS, chatCooldownRetryAfterSeconds, validateChatMessage } from "./chat";
+import { CHAT_COOLDOWN_MS, chatCooldownRetryAfterSeconds, mergeChatMessages, splitChatPage, validateChatMessage, type ChatMessageView } from "./chat";
 
 describe("validateChatMessage", () => {
   it("accepts and tidies a normal message", () => {
@@ -35,5 +35,43 @@ describe("chatCooldownRetryAfterSeconds (one message every 10 seconds)", () => {
     expect(chatCooldownRetryAfterSeconds(sentAt, sentAt.getTime() + 9_000)).toBe(1);
     // Part-seconds round up, so the wait is never understated.
     expect(chatCooldownRetryAfterSeconds(sentAt, sentAt.getTime() + 9_500)).toBe(1);
+  });
+});
+
+describe("splitChatPage (older-message pagination)", () => {
+  it("reports more older messages only when the extra row exists", () => {
+    const rows = Array.from({ length: 101 }, (_, i) => 101 - i);
+    const page = splitChatPage(rows, 100);
+    expect(page.rows).toHaveLength(100);
+    expect(page.rows[0]).toBe(101);
+    expect(page.hasMore).toBe(true);
+    expect(splitChatPage(rows.slice(0, 100), 100)).toEqual({ rows: rows.slice(0, 100), hasMore: false });
+    expect(splitChatPage([], 100)).toEqual({ rows: [], hasMore: false });
+  });
+});
+
+describe("mergeChatMessages (poll refresh keeps loaded history)", () => {
+  const msg = (id: string, minute: number): ChatMessageView => ({
+    id, body: id, name: "Student", mine: false,
+    createdAt: new Date(Date.UTC(2026, 11, 14, 12, minute)).toISOString(),
+  });
+
+  it("keeps older loaded messages, adds new ones, dedupes overlap", () => {
+    const onScreen = [msg("a", 1), msg("b", 2), msg("c", 3)];
+    const latestPoll = [msg("b", 2), msg("c", 3), msg("d", 4)];
+    expect(mergeChatMessages(onScreen, latestPoll).map((m) => m.id)).toEqual(["a", "b", "c", "d"]);
+  });
+
+  it("prepends an older batch in chronological order", () => {
+    const onScreen = [msg("c", 3), msg("d", 4)];
+    const olderBatch = [msg("a", 1), msg("b", 2)];
+    expect(mergeChatMessages(onScreen, olderBatch).map((m) => m.id)).toEqual(["a", "b", "c", "d"]);
+  });
+
+  it("removes recently deleted messages wherever they sit", () => {
+    const onScreen = [msg("a", 1), msg("b", 2), msg("c", 3)];
+    expect(mergeChatMessages(onScreen, [msg("c", 3)], ["a"]).map((m) => m.id)).toEqual(["b", "c"]);
+    // A deleted id in the incoming batch never reappears either.
+    expect(mergeChatMessages(onScreen, [msg("a", 1)], ["a"]).map((m) => m.id)).toEqual(["b", "c"]);
   });
 });

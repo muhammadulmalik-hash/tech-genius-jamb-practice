@@ -1,7 +1,8 @@
 "use client";
 import { useCallback, useEffect, useRef, useState } from "react";
+import { mergeChatMessages, type ChatMessageView } from "@/lib/chat";
 
-type Message = { id: string; body: string; name: string; mine: boolean; createdAt: string };
+type Message = ChatMessageView;
 
 export default function ChatRoom() {
   const [messages, setMessages] = useState<Message[]>([]);
@@ -14,7 +15,17 @@ export default function ChatRoom() {
   // 429), Send stays disabled with a countdown. Typing the
   // next message is still allowed while waiting.
   const [waitSeconds, setWaitSeconds] = useState(0);
+  // Older history: button shows while the server says another
+  // batch exists before the oldest message on screen.
+  const [hasMoreOlder, setHasMoreOlder] = useState(false);
+  const [loadingOlder, setLoadingOlder] = useState(false);
   const bottomRef = useRef<HTMLDivElement>(null);
+  const listRef = useRef<HTMLDivElement>(null);
+  // Once older history is loaded, the latest-batch poll's
+  // hasMore (about messages before the latest 100) must not
+  // overwrite the older-history button state.
+  const loadedOlderRef = useRef(false);
+  const newestIdRef = useRef<string | null>(null);
 
   useEffect(() => {
     if (waitSeconds <= 0) return;
@@ -26,17 +37,65 @@ export default function ChatRoom() {
     try {
       const res = await fetch("/api/chat", { cache: "no-store" });
       const data = await res.json();
-      if (res.ok) { setMessages(data.messages); setIsAdmin(Boolean(data.isAdmin)); }
+      if (res.ok) {
+        // Merge, never replace: older history already loaded
+        // stays, new messages arrive, recent deletions vanish.
+        setMessages((prev) => mergeChatMessages(prev, data.messages, data.deletedIds ?? []));
+        setIsAdmin(Boolean(data.isAdmin));
+        if (!loadedOlderRef.current) setHasMoreOlder(Boolean(data.hasMore));
+      }
     } catch { /* keep showing what we have; next poll retries */ }
   }, []);
 
+  async function loadOlder() {
+    const oldest = messages[0];
+    if (!oldest || loadingOlder) return;
+    setLoadingOlder(true); setError("");
+    const list = listRef.current;
+    const prevHeight = list?.scrollHeight ?? 0;
+    const prevTop = list?.scrollTop ?? 0;
+    try {
+      const res = await fetch(`/api/chat?before=${encodeURIComponent(oldest.id)}`, { cache: "no-store" });
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok) {
+        setError(data.error ?? "Could not load older messages. Try again.");
+      } else {
+        loadedOlderRef.current = true;
+        setMessages((prev) => mergeChatMessages(prev, data.messages, data.deletedIds ?? []));
+        setHasMoreOlder(Boolean(data.hasMore));
+        // Keep the student's place: shift scroll by however
+        // much taller the list grew above them.
+        requestAnimationFrame(() => {
+          const el = listRef.current;
+          if (el) el.scrollTop = el.scrollHeight - prevHeight + prevTop;
+        });
+      }
+    } catch { setError("Could not load older messages. Check your connection and try again."); }
+    setLoadingOlder(false);
+  }
+
   useEffect(() => {
     load();
-    const t = setInterval(load, 5000);
-    return () => clearInterval(t);
+    // Refresh every 2 seconds so other students' messages (and
+    // admin deletions) appear within about 2 seconds. Skip
+    // polling while the tab/app is hidden to save data and
+    // battery, then load immediately when it becomes visible.
+    const t = setInterval(() => { if (!document.hidden) load(); }, 2000);
+    const onVisible = () => { if (!document.hidden) load(); };
+    document.addEventListener("visibilitychange", onVisible);
+    return () => { clearInterval(t); document.removeEventListener("visibilitychange", onVisible); };
   }, [load]);
 
-  useEffect(() => { bottomRef.current?.scrollIntoView({ behavior: "smooth" }); }, [messages.length]);
+  // Scroll to the bottom on first load and when a genuinely
+  // new message arrives — never when older history is prepended
+  // or a message is deleted.
+  useEffect(() => {
+    const newestId = messages[messages.length - 1]?.id ?? null;
+    if (newestId && newestId !== newestIdRef.current) {
+      newestIdRef.current = newestId;
+      bottomRef.current?.scrollIntoView({ behavior: "smooth" });
+    }
+  }, [messages]);
 
   async function send() {
     const body = draft.trim();
@@ -65,7 +124,13 @@ export default function ChatRoom() {
     <div className="mx-auto max-w-2xl">
       <h1 className="text-2xl font-extrabold text-tg-blue-deep">Student chatroom</h1>
       <p className="mt-1 text-sm text-slate-600">Talk with other Tech Genius students. Be kind — no links, no phone numbers, no spam. One message every 10 seconds. Report anything wrong and an admin will review it.</p>
-      <div className="mt-4 flex max-h-[60vh] flex-col gap-2 overflow-y-auto rounded-2xl bg-white p-4 shadow-sm ring-1 ring-slate-200">
+      <div ref={listRef} className="mt-4 flex max-h-[60vh] flex-col gap-2 overflow-y-auto rounded-2xl bg-white p-4 shadow-sm ring-1 ring-slate-200">
+        {hasMoreOlder && messages.length > 0 && (
+          <button onClick={loadOlder} disabled={loadingOlder}
+            className="self-center rounded-full bg-slate-100 px-4 py-1.5 text-xs font-semibold text-tg-blue-deep ring-1 ring-slate-200 disabled:opacity-60">
+            {loadingOlder ? "Loading older messages…" : "Load older messages"}
+          </button>
+        )}
         {messages.length === 0 ? <p className="text-sm text-slate-500">No messages yet. Start the conversation.</p> : messages.map((m) => (
           <div key={m.id} className={m.mine ? "self-end" : "self-start"} style={{ maxWidth: "85%" }}>
             <div className={m.mine ? "rounded-2xl rounded-br-sm bg-tg-blue px-3.5 py-2 text-white" : "rounded-2xl rounded-bl-sm bg-slate-100 px-3.5 py-2 text-slate-900"}>
