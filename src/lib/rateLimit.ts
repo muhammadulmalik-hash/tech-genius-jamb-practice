@@ -164,6 +164,13 @@ export const LEVEL_CHECK_IP_RULE: RateLimitRule = {
   blockMs: 60 * 60 * 1000,
 };
 
+/** Chatroom posting, per address: 30 in 1 minute (classroom-safe).
+ * Per account the brake is stricter and lives in the chat route:
+ * one message every 10 seconds (see CHAT_COOLDOWN_MS in chat.ts). */
+export const CHAT_IP_RULE: RateLimitRule = { max: 30, windowMs: 60 * 1000, blockMs: 5 * 60 * 1000 };
+/** Chatroom reports, per account: 10 in 1 hour. */
+export const CHAT_REPORT_RULE: RateLimitRule = { max: 10, windowMs: 60 * 60 * 1000, blockMs: 60 * 60 * 1000 };
+
 export function signinAccountKey(email: string): string {
   return `signin:account:${email}`;
 }
@@ -229,6 +236,9 @@ export function levelCheckIpKey(ip: string): string {
  * header-less request — and a block on a shared key would lock
  * out users who never did anything. (On Vercel the headers are
  * always present; this only bites in local dev and tests.) */
+export function chatIpKey(ip: string): string { return `chat:ip:${ip}`; }
+export function chatReportKey(userId: string): string { return `chat-report:user:${userId}`; }
+
 export function clientIp(request: Request): string {
   const forwarded = request.headers.get("x-forwarded-for");
   if (forwarded) {
