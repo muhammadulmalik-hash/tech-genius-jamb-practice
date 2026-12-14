@@ -2,7 +2,7 @@ import { NextResponse } from "next/server";
 import { prisma } from "@/lib/prisma";
 import { getCurrentUser } from "@/lib/auth";
 import { isAdminEmail } from "@/lib/admin";
-import { CHAT_PAGE_SIZE, chatCooldownRetryAfterSeconds, splitChatPage, validateChatMessage } from "@/lib/chat";
+import { CHAT_ANNOUNCEMENT_ID, CHAT_PAGE_SIZE, chatCooldownRetryAfterSeconds, splitChatPage, validateChatCaption, validateChatImage } from "@/lib/chat";
 import { CHAT_IP_RULE, chatIpKey, clientIp, isBlocked, recordHit, retryAfterMessage } from "@/lib/rateLimit";
 
 /** Student chatroom: every signed-in user reads and posts.
@@ -46,7 +46,7 @@ export async function GET(request: Request) {
     orderBy: [{ createdAt: "desc" }, { id: "desc" }],
     // One extra row proves whether another older batch exists.
     take: CHAT_PAGE_SIZE + 1,
-    include: { user: { select: { name: true } } },
+    select: { id: true, body: true, userId: true, imageType: true, createdAt: true, user: { select: { name: true } } },
   });
   const { rows, hasMore } = splitChatPage(fetched);
   const deletedIds = olderThan ? [] : (await prisma.chatMessage.findMany({
@@ -55,13 +55,18 @@ export async function GET(request: Request) {
     take: CHAT_PAGE_SIZE,
     select: { id: true },
   })).map((m) => m.id);
+  const announcement = olderThan ? null : await prisma.chatAnnouncement.findUnique({
+    where: { id: CHAT_ANNOUNCEMENT_ID }, select: { body: true, updatedAt: true },
+  }).catch(() => null);
   return NextResponse.json({
     me: user.id,
     isAdmin: isAdminEmail(user.email),
     hasMore,
     deletedIds,
+    announcement: announcement ? { body: announcement.body, updatedAt: announcement.updatedAt.toISOString() } : null,
     messages: rows.reverse().map((m) => ({
       id: m.id, body: m.body, name: m.user.name, mine: m.userId === user.id,
+      hasImage: Boolean(m.imageType),
       createdAt: m.createdAt.toISOString(),
     })),
   });
@@ -75,9 +80,25 @@ export async function POST(request: Request) {
   const blocked = await isBlocked(ipKey);
   if (blocked.blocked)
     return NextResponse.json({ error: `You are sending too fast. ${retryAfterMessage(blocked.retryAfterSeconds)}` }, { status: 429 });
-  let input: unknown;
-  try { input = await request.json(); } catch { return NextResponse.json({ error: "Invalid JSON." }, { status: 400 }); }
-  const parsed = validateChatMessage(input);
+  let captionRaw: unknown = null;
+  let image: { bytes: Uint8Array<ArrayBuffer>; type: string } | null = null;
+  if ((request.headers.get("content-type") ?? "").includes("multipart/form-data")) {
+    const form = await request.formData().catch(() => null);
+    if (!form) return NextResponse.json({ error: "Could not read that upload." }, { status: 400 });
+    captionRaw = form.get("body");
+    const file = form.get("image");
+    if (file instanceof File && file.size > 0) {
+      const bytes = new Uint8Array(await file.arrayBuffer());
+      const check = validateChatImage(bytes);
+      if (!check.ok) return NextResponse.json({ error: check.error }, { status: 400 });
+      image = { bytes: Uint8Array.from(bytes), type: check.type };
+    }
+  } else {
+    let input: unknown;
+    try { input = await request.json(); } catch { return NextResponse.json({ error: "Invalid JSON." }, { status: 400 }); }
+    captionRaw = (input as { body?: unknown } | null)?.body;
+  }
+  const parsed = validateChatCaption(captionRaw, Boolean(image));
   if (!parsed.ok) return NextResponse.json({ error: parsed.error }, { status: 400 });
   // Cooldown, duplicate check and insert in ONE transaction
   // under a per-user advisory lock, so two racing sends (double
@@ -93,12 +114,17 @@ export async function POST(request: Request) {
     });
     const retryAfterSeconds = chatCooldownRetryAfterSeconds(last?.createdAt);
     if (retryAfterSeconds > 0) return { kind: "cooldown" as const, retryAfterSeconds };
-    const duplicate = await tx.chatMessage.findFirst({
-      where: { userId: user.id, body: parsed.body, createdAt: { gt: new Date(Date.now() - 60_000) } },
-      select: { id: true },
-    });
-    if (duplicate) return { kind: "duplicate" as const };
-    const row = await tx.chatMessage.create({ data: { userId: user.id, body: parsed.body } });
+    if (parsed.body) {
+      const duplicate = await tx.chatMessage.findFirst({
+        where: { userId: user.id, body: parsed.body, createdAt: { gt: new Date(Date.now() - 60_000) } },
+        select: { id: true },
+      });
+      if (duplicate) return { kind: "duplicate" as const };
+    }
+    const row = await tx.chatMessage.create({ data: {
+      userId: user.id, body: parsed.body,
+      image: image?.bytes ?? null, imageType: image?.type ?? null,
+    } });
     return { kind: "sent" as const, id: row.id };
   });
   if (result.kind === "cooldown")

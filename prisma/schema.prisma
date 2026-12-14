@@ -807,6 +807,8 @@ model ChatMessage {
   id        String    @id @default(cuid())
   userId    String
   body      String
+  image     Bytes?
+  imageType String?
   deletedAt DateTime?
   createdAt DateTime  @default(now())
 
@@ -831,4 +833,14 @@ model ChatReport {
 
   @@unique([messageId, reporterId])
   @@index([status, createdAt])
+}
+
+/// One active announcement pinned at the top of the chatroom
+/// only (singleton row id "chatroom"), managed by admins.
+model ChatAnnouncement {
+  id          String   @id
+  body        String
+  updatedById String?
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
 }

@@ -1,4 +1,5 @@
 /** Chatroom rules shared by the API and its tests. */
+import { sniffProfilePictureType, type ProfilePictureType } from "./profilePicture";
 export const CHAT_MAX_LENGTH = 500;
 export const CHAT_PAGE_SIZE = 100;
 /** One message per user every 10 seconds (owner's rule). */
@@ -24,7 +25,7 @@ export type ChatValidation = { ok: true; body: string } | { ok: false; error: st
 
 /** A message as the chatroom page displays it. */
 export type ChatMessageView = {
-  id: string; body: string; name: string; mine: boolean; createdAt: string;
+  id: string; body: string; name: string; mine: boolean; createdAt: string; hasImage?: boolean;
 };
 
 /**
@@ -72,4 +73,47 @@ export function validateChatMessage(input: unknown): ChatValidation {
   if (/(?:\+?\d[\s-]?){10,}/.test(body))
     return { ok: false, error: "Phone numbers are not allowed in the chatroom." };
   return { ok: true, body };
+}
+
+export const CHAT_MAX_IMAGE_BYTES = 2 * 1024 * 1024;
+export const CHAT_ANNOUNCEMENT_MAX_LENGTH = 500;
+export const CHAT_ANNOUNCEMENT_ID = "chatroom";
+
+/** Images only (JPG/PNG/WebP), max 2MB, magic bytes checked. */
+export function validateChatImage(bytes: Uint8Array): { ok: true; type: ProfilePictureType } | { ok: false; error: string } {
+  if (bytes.length === 0) return { ok: false, error: "Choose an image first." };
+  if (bytes.length > CHAT_MAX_IMAGE_BYTES) return { ok: false, error: "Image is too large — choose one under 2 MB." };
+  const type = sniffProfilePictureType(bytes);
+  if (!type) return { ok: false, error: "Only JPG, PNG or WebP images are allowed." };
+  return { ok: true, type };
+}
+
+/** Caption may be empty only when an image is attached. */
+export function validateChatCaption(raw: unknown, hasImage: boolean): ChatValidation {
+  if (typeof raw !== "string" || !raw.trim()) {
+    return hasImage ? { ok: true, body: "" } : { ok: false, error: "Write a message first." };
+  }
+  return validateChatMessage({ body: raw });
+}
+
+/** Admin announcement: plain text, length-limited, exempt from
+ * student link/phone spam rules, rendered escaped by React. */
+export function validateChatAnnouncement(input: unknown): ChatValidation {
+  const raw = (input as { body?: unknown } | null)?.body;
+  if (typeof raw !== "string") return { ok: false, error: "Write the announcement first." };
+  const body = raw.replace(/\s+/g, " ").trim();
+  if (!body) return { ok: false, error: "Write the announcement first." };
+  if (body.length > CHAT_ANNOUNCEMENT_MAX_LENGTH)
+    return { ok: false, error: `Keep the announcement under ${CHAT_ANNOUNCEMENT_MAX_LENGTH} characters.` };
+  return { ok: true, body };
+}
+
+/** Author deletes own message; admin deletes any; others report. */
+export function canDeleteChatMessage(userId: string, isAdmin: boolean, messageUserId: string): boolean {
+  return userId === messageUserId || isAdmin;
+}
+
+/** Deleted (or imageless) messages serve no image. */
+export function chatImageAccessible(message: { deletedAt: Date | null; imageType: string | null } | null): boolean {
+  return Boolean(message && !message.deletedAt && message.imageType);
 }

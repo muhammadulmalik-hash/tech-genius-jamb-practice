@@ -57,6 +57,25 @@ export default async function AdminPage({ params, searchParams }: { params: Prom
     revalidatePath(`/control/${key}`);
   }
 
+  async function saveAnnouncement(formData: FormData) {
+    "use server";
+    const me = await getCurrentUser();
+    if (!me || !isAdminEmail(me.email) || !prisma) return;
+    const action = String(formData.get("action") ?? "");
+    if (action === "remove") {
+      await prisma.chatAnnouncement.deleteMany({ where: { id: "chatroom" } });
+    } else {
+      const body = String(formData.get("body") ?? "").replace(/\s+/g, " ").trim().slice(0, 500);
+      if (!body) return;
+      await prisma.chatAnnouncement.upsert({
+        where: { id: "chatroom" },
+        create: { id: "chatroom", body, updatedById: me.id },
+        update: { body, updatedById: me.id },
+      });
+    }
+    revalidatePath(`/control/${key}`);
+  }
+
   async function syncAllToResend() {
     "use server";
     const me = await getCurrentUser();
@@ -71,7 +90,7 @@ export default async function AdminPage({ params, searchParams }: { params: Prom
   }
 
   const [userCount, newUsers7, activeSubs, paidAgg, openFlags, attemptCount,
-    users, payments, subscriptions, flags, chatReports, chatMessages, banks1, banks2, waecPapers] = await Promise.all([
+    users, payments, subscriptions, flags, chatReports, chatMessages, chatAnnouncement, banks1, banks2, waecPapers] = await Promise.all([
     db.user.count(),
     db.user.count({ where: { createdAt: { gte: since7 } } }),
     db.subscription.count({ where: { endsAt: { gt: now } } }),
@@ -82,8 +101,9 @@ export default async function AdminPage({ params, searchParams }: { params: Prom
     db.payment.findMany({ orderBy: { createdAt: "desc" }, take: 50, select: { id: true, amountKobo: true, status: true, reference: true, paidAt: true, createdAt: true, user: { select: { name: true, email: true } } } }),
     db.subscription.findMany({ orderBy: { endsAt: "desc" }, take: 50, include: { user: { select: { name: true, email: true } } } }),
     db.questionReport.findMany({ orderBy: [{ status: "asc" }, { createdAt: "desc" }], take: 100, include: { user: { select: { name: true, email: true } } } }),
-    db.chatReport.findMany({ where: { status: "open" }, orderBy: { createdAt: "desc" }, take: 100, include: { reporter: { select: { name: true, email: true } }, message: { include: { user: { select: { name: true, email: true } } } } } }).catch(() => []),
-    db.chatMessage.findMany({ where: { deletedAt: null }, orderBy: { createdAt: "desc" }, take: 50, include: { user: { select: { name: true, email: true } } } }).catch(() => []),
+    db.chatReport.findMany({ where: { status: "open" }, orderBy: { createdAt: "desc" }, take: 100, select: { id: true, messageId: true, createdAt: true, reporter: { select: { name: true, email: true } }, message: { select: { body: true, imageType: true, createdAt: true, user: { select: { name: true, email: true } } } } } }).catch(() => []),
+    db.chatMessage.findMany({ where: { deletedAt: null }, orderBy: { createdAt: "desc" }, take: 50, select: { id: true, body: true, imageType: true, createdAt: true, user: { select: { name: true, email: true } } } }).catch(() => []),
+    db.chatAnnouncement.findUnique({ where: { id: "chatroom" } }).catch(() => null),
     loadAllBanks(1).catch(() => null),
     loadAllBanks(2).catch(() => null),
     listWaecPapers().catch(() => []),
@@ -143,11 +163,19 @@ export default async function AdminPage({ params, searchParams }: { params: Prom
       <section id="chat" className={styles.card}>
         <h2>Chatroom {chatReports.length ? `· ${chatReports.length} open report${chatReports.length === 1 ? "" : "s"}` : ""}</h2>
         <p className={styles.muted}>Reported messages first. Delete removes a message for every student; dismiss keeps it and closes the reports.</p>
+        <h3>Chatroom announcement</h3>
+        {chatAnnouncement ? <p><strong>Announcement:</strong> {chatAnnouncement.body}</p> : <p className={styles.muted}>No announcement is showing at the top of the chatroom.</p>}
+        <form action={saveAnnouncement} className={styles.actions}>
+          <input name="body" maxLength={500} placeholder="Write a chatroom announcement…" style={{ minWidth: 280 }} />
+          <button name="action" value="save">Publish announcement</button>
+          {chatAnnouncement && <button name="action" value="remove">Remove announcement</button>}
+        </form>
         {chatReports.length === 0 ? <p className={styles.muted}>No open chat reports.</p> : chatReports.map((r) => (
           <article key={r.id} className={styles.row}>
             <div>
               <strong>{r.message.user.name}</strong><span className={styles.badgeOpen}>reported</span>
-              <p>“{r.message.body}”</p>
+              {r.message.body && <p>“{r.message.body}”</p>}
+              {r.message.imageType && <p><a href={`/api/chat/${r.messageId}/image`} target="_blank" rel="noreferrer"><img src={`/api/chat/${r.messageId}/image`} alt="Reported chat image" style={{ maxWidth: 220, borderRadius: 12 }} /></a></p>}
               <p className={styles.muted}>By {r.message.user.email} · {fmtDate(r.message.createdAt)} · reported by {r.reporter.name} ({r.reporter.email})</p>
             </div>
             <form action={moderateChat} className={styles.actions}>
@@ -162,7 +190,8 @@ export default async function AdminPage({ params, searchParams }: { params: Prom
           <article key={m.id} className={styles.row}>
             <div>
               <strong>{m.user.name}</strong>
-              <p>“{m.body}”</p>
+              {m.body && <p>“{m.body}”</p>}
+              {m.imageType && <p><a href={`/api/chat/${m.id}/image`} target="_blank" rel="noreferrer"><img src={`/api/chat/${m.id}/image`} alt="Chat image" style={{ maxWidth: 220, borderRadius: 12 }} /></a></p>}
               <p className={styles.muted}>{m.user.email} · {fmtDate(m.createdAt)}</p>
             </div>
             <form action={moderateChat} className={styles.actions}>
