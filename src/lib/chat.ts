@@ -23,12 +23,48 @@ export function chatCooldownRetryAfterSeconds(
 
 export type ChatValidation = { ok: true; body: string } | { ok: false; error: string };
 
+/** Quoted original shown inside a reply (swipe-to-reply). */
+export type ChatQuoteView = {
+  id: string; name: string; excerpt: string; hasImage: boolean; deleted: boolean;
+};
+
 /** A message as the chatroom page displays it. */
 export type ChatMessageView = {
   id: string; body: string; name: string; mine: boolean; createdAt: string; hasImage?: boolean;
   /** Author id, sent only to admins so they can ban from a message. */
   authorId?: string;
+  /** Quoted original when this message is a reply. */
+  replyTo?: ChatQuoteView | null;
 };
+
+export const CHAT_DELETED_QUOTE = "This message was deleted";
+export const CHAT_QUOTE_EXCERPT_MAX = 140;
+
+/**
+ * Quote data for a reply. A deleted (or missing) original is
+ * fully redacted: no author, no text, no image — only the
+ * deleted note, so replies never leak removed content.
+ */
+export function chatQuoteView(original: {
+  id: string; body: string; imageType: string | null; deletedAt: Date | null; name: string;
+} | null | undefined): ChatQuoteView {
+  if (!original || original.deletedAt)
+    return { id: original?.id ?? "", name: "", excerpt: CHAT_DELETED_QUOTE, hasImage: false, deleted: true };
+  const text = original.body.replace(/\s+/g, " ").trim();
+  const excerpt = text
+    ? (text.length > CHAT_QUOTE_EXCERPT_MAX ? `${text.slice(0, CHAT_QUOTE_EXCERPT_MAX)}…` : text)
+    : "Image";
+  return { id: original.id, name: original.name, excerpt, hasImage: Boolean(original.imageType), deleted: false };
+}
+
+/** Shape-check the reply target id sent by the composer. */
+export function validateChatReplyTarget(raw: unknown):
+  { ok: true; replyToId: string | null } | { ok: false; error: string } {
+  if (raw === null || raw === undefined || raw === "") return { ok: true, replyToId: null };
+  if (typeof raw !== "string" || raw.length > 100)
+    return { ok: false, error: "That message is no longer available to reply to." };
+  return { ok: true, replyToId: raw };
+}
 
 /**
  * Split a newest-first query result fetched with one extra row
@@ -57,6 +93,13 @@ export function mergeChatMessages(
   const byId = new Map<string, ChatMessageView>();
   for (const m of existing) if (!deleted.has(m.id)) byId.set(m.id, m);
   for (const m of incoming) if (!deleted.has(m.id)) byId.set(m.id, m);
+  // A reply whose quoted original was just deleted must stop
+  // showing its content, even if the reply itself is older
+  // history outside the latest batch.
+  for (const [id, m] of byId) {
+    if (m.replyTo && !m.replyTo.deleted && deleted.has(m.replyTo.id))
+      byId.set(id, { ...m, replyTo: { id: m.replyTo.id, name: "", excerpt: CHAT_DELETED_QUOTE, hasImage: false, deleted: true } });
+  }
   return [...byId.values()].sort((a, b) =>
     a.createdAt === b.createdAt ? (a.id < b.id ? -1 : a.id > b.id ? 1 : 0)
       : (a.createdAt < b.createdAt ? -1 : 1));
@@ -126,6 +169,11 @@ export const CHAT_BANNED_MESSAGE =
 /** Banned students read and report, but cannot post or upload. */
 export function canPostToChat(ban: { id: string } | null | undefined): boolean {
   return !ban;
+}
+
+/** Replying is posting: banned students cannot reply either. */
+export function canReplyToChat(ban: { id: string } | null | undefined): boolean {
+  return canPostToChat(ban);
 }
 
 /** Only an admin may ban, never themselves, never another admin. */

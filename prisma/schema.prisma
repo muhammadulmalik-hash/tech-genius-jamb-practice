@@ -812,12 +812,19 @@ model ChatMessage {
   imageType String?
   deletedAt DateTime?
   createdAt DateTime  @default(now())
+  /// Swipe-to-reply: the message this one quotes, if any.
+  /// Soft-deleting the original keeps the row, so quotes can
+  /// show "This message was deleted" without leaking content.
+  replyToId String?
 
-  user    User         @relation(fields: [userId], references: [id], onDelete: Cascade)
+  user    User          @relation(fields: [userId], references: [id], onDelete: Cascade)
   reports ChatReport[]
+  replyTo ChatMessage?  @relation("ChatReplies", fields: [replyToId], references: [id], onDelete: SetNull)
+  replies ChatMessage[] @relation("ChatReplies")
 
   @@index([createdAt])
   @@index([userId, createdAt])
+  @@index([replyToId])
 }
 
 /// A student's report of a chatroom message, reviewed in the

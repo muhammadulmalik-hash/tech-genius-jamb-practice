@@ -19,6 +19,17 @@ export default function ChatRoom() {
   // batch exists before the oldest message on screen.
   const [announcement, setAnnouncement] = useState<string | null>(null);
   const [banned, setBanned] = useState<{ reason: string | null } | null>(null);
+  // Swipe-to-reply: the message selected for reply, the live
+  // swipe offset while sliding, and the briefly highlighted
+  // original after tapping a quote.
+  const [replyTo, setReplyTo] = useState<Message | null>(null);
+  const [swipe, setSwipe] = useState<{ id: string; dx: number } | null>(null);
+  const [highlightedId, setHighlightedId] = useState<string | null>(null);
+  const inputRef = useRef<HTMLInputElement>(null);
+  const swipeStartRef = useRef<{ id: string; x: number; y: number } | null>(null);
+  const suppressClickRef = useRef(0);
+  const replyToRef = useRef<Message | null>(null);
+  replyToRef.current = replyTo;
   const [announcementDraft, setAnnouncementDraft] = useState("");
   const [imageFile, setImageFile] = useState<File | null>(null);
   const [imagePreview, setImagePreview] = useState<string | null>(null);
@@ -47,6 +58,9 @@ export default function ChatRoom() {
         // Merge, never replace: older history already loaded
         // stays, new messages arrive, recent deletions vanish.
         setMessages((prev) => mergeChatMessages(prev, data.messages, data.deletedIds ?? []));
+        // If the message being replied to was deleted, drop
+        // the reply selection instead of quoting removed text.
+        if (replyToRef.current && (data.deletedIds ?? []).includes(replyToRef.current.id)) setReplyTo(null);
         setIsAdmin(Boolean(data.isAdmin));
         setBanned(data.banned ?? null);
         if ("announcement" in data) setAnnouncement(data.announcement?.body ?? null);
@@ -146,19 +160,78 @@ export default function ChatRoom() {
     else setError("Could not remove the announcement.");
   }
 
+  function startReply(m: Message) {
+    if (banned) return;
+    setReplyTo(m); setError("");
+    inputRef.current?.focus();
+  }
+  // Slide a message right to reply (WhatsApp-style). Touch/pen
+  // only; mouse and keyboard users get the Reply button.
+  // touch-action pan-y keeps vertical scrolling working.
+  function onSwipeStart(m: Message, e: React.PointerEvent) {
+    if (banned || e.pointerType === "mouse") return;
+    swipeStartRef.current = { id: m.id, x: e.clientX, y: e.clientY };
+  }
+  function onSwipeMove(m: Message, e: React.PointerEvent) {
+    const start = swipeStartRef.current;
+    if (!start || start.id !== m.id) return;
+    const dx = e.clientX - start.x;
+    const dy = e.clientY - start.y;
+    if (Math.abs(dy) > Math.abs(dx) && Math.abs(dy) > 12) { swipeStartRef.current = null; setSwipe(null); return; }
+    if (dx > 4) setSwipe({ id: m.id, dx: Math.min(dx, 84) });
+  }
+  function onSwipeEnd(m: Message) {
+    const dx = swipe?.id === m.id ? swipe.dx : 0;
+    swipeStartRef.current = null; setSwipe(null);
+    if (dx >= 56) { suppressClickRef.current = Date.now(); startReply(m); }
+  }
+  function highlightOriginal(id: string) {
+    const el = document.getElementById(`chat-msg-${id}`);
+    if (!el) return false;
+    el.scrollIntoView({ behavior: "smooth", block: "center" });
+    setHighlightedId(id);
+    setTimeout(() => setHighlightedId((cur) => (cur === id ? null : cur)), 1800);
+    return true;
+  }
+  // Tapping a quote jumps to the original; if it is older than
+  // the loaded history, load older batches (up to 10) until it
+  // is found, then scroll and highlight it.
+  async function jumpToOriginal(quoteId: string) {
+    if (!quoteId) return;
+    if (highlightOriginal(quoteId)) return;
+    let current = messages;
+    let more = hasMoreOlder;
+    for (let i = 0; i < 10 && more && current.length > 0; i++) {
+      try {
+        const res = await fetch(`/api/chat?before=${encodeURIComponent(current[0].id)}`, { cache: "no-store" });
+        const data = await res.json().catch(() => ({}));
+        if (!res.ok) break;
+        loadedOlderRef.current = true;
+        current = mergeChatMessages(current, data.messages, data.deletedIds ?? []);
+        more = Boolean(data.hasMore);
+        setMessages(current); setHasMoreOlder(more);
+        if (current.some((m) => m.id === quoteId)) {
+          requestAnimationFrame(() => highlightOriginal(quoteId));
+          return;
+        }
+      } catch { break; }
+    }
+    setNotice("That original message is too far back to jump to.");
+  }
+
   async function send() {
     const body = draft.trim();
     if ((!body && !imageFile) || sending || waitSeconds > 0) return;
     setSending(true); setError(""); setNotice("");
     try {
       const res = imageFile
-        ? await fetch("/api/chat", { method: "POST", body: (() => { const f = new FormData(); f.set("body", body); f.set("image", imageFile); return f; })() })
-        : await fetch("/api/chat", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ body }) });
+        ? await fetch("/api/chat", { method: "POST", body: (() => { const f = new FormData(); f.set("body", body); f.set("image", imageFile); if (replyTo) f.set("replyToId", replyTo.id); return f; })() })
+        : await fetch("/api/chat", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ body, ...(replyTo ? { replyToId: replyTo.id } : {}) }) });
       const data = await res.json();
       if (!res.ok) {
         setError(data.error ?? "Could not send. Try again.");
         if (typeof data.retryAfterSeconds === "number") setWaitSeconds(data.retryAfterSeconds);
-      } else { setDraft(""); clearImage(); setWaitSeconds(10); await load(); }
+      } else { setDraft(""); clearImage(); setReplyTo(null); setWaitSeconds(10); await load(); }
     } catch { setError("Could not send. Check your connection."); }
     setSending(false);
   }
@@ -210,9 +283,34 @@ export default function ChatRoom() {
           </button>
         )}
         {messages.length === 0 ? <p className="text-sm text-slate-500">No messages yet. Start the conversation.</p> : messages.map((m) => (
-          <div key={m.id} className={m.mine ? "self-end" : "self-start"} style={{ maxWidth: "85%" }}>
-            <div className={m.mine ? "rounded-2xl rounded-br-sm bg-tg-blue px-3.5 py-2 text-white" : "rounded-2xl rounded-bl-sm bg-slate-100 px-3.5 py-2 text-slate-900"}>
+          <div key={m.id} id={`chat-msg-${m.id}`} className={`relative ${m.mine ? "self-end" : "self-start"}`}
+            style={{ maxWidth: "85%", touchAction: "pan-y", transform: swipe?.id === m.id ? `translateX(${swipe.dx}px)` : undefined, transition: swipe?.id === m.id ? "none" : "transform 150ms ease" }}
+            onPointerDown={(e) => onSwipeStart(m, e)} onPointerMove={(e) => onSwipeMove(m, e)}
+            onPointerUp={() => onSwipeEnd(m)} onPointerCancel={() => onSwipeEnd(m)}
+            onClickCapture={(e) => { if (Date.now() - suppressClickRef.current < 400) { e.preventDefault(); e.stopPropagation(); } }}>
+            {swipe?.id === m.id && swipe.dx > 8 && (
+              <span aria-hidden className="absolute -left-9 top-2 flex h-7 w-7 items-center justify-center rounded-full bg-tg-blue text-sm font-bold text-white"
+                style={{ opacity: Math.min(1, swipe.dx / 56) }}>↩</span>
+            )}
+            <div className={`${m.mine ? "rounded-2xl rounded-br-sm bg-tg-blue px-3.5 py-2 text-white" : "rounded-2xl rounded-bl-sm bg-slate-100 px-3.5 py-2 text-slate-900"}${highlightedId === m.id || (swipe?.id === m.id && swipe.dx >= 56) ? " ring-2 ring-amber-400" : ""}`}>
               {!m.mine && <p className="text-xs font-bold text-tg-blue-deep">{m.name}</p>}
+              {m.replyTo && (
+                <button type="button" onClick={() => jumpToOriginal(m.replyTo!.id)}
+                  className={m.mine ? "mb-1 block w-full rounded-lg bg-white/15 px-2 py-1 text-left" : "mb-1 block w-full rounded-lg bg-white px-2 py-1 text-left ring-1 ring-slate-200"}>
+                  {m.replyTo.deleted ? (
+                    <span className={m.mine ? "text-xs italic text-white/80" : "text-xs italic text-slate-500"}>This message was deleted</span>
+                  ) : (<>
+                    <span className={m.mine ? "block text-[11px] font-bold text-white" : "block text-[11px] font-bold text-tg-blue-deep"}>{m.replyTo.name}</span>
+                    <span className="flex items-center gap-2">
+                      {m.replyTo.hasImage && (
+                        // eslint-disable-next-line @next/next/no-img-element
+                        <img src={`/api/chat/${m.replyTo.id}/image`} alt="" className="h-8 w-8 shrink-0 rounded object-cover" loading="lazy" />
+                      )}
+                      <span className={m.mine ? "line-clamp-2 text-xs text-white/90" : "line-clamp-2 text-xs text-slate-600"}>{m.replyTo.excerpt}</span>
+                    </span>
+                  </>)}
+                </button>
+              )}
               {m.hasImage && (
                 <a href={`/api/chat/${m.id}/image`} target="_blank" rel="noreferrer">
                   {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -225,7 +323,8 @@ export default function ChatRoom() {
               </p>
             </div>
             <div className={m.mine ? "mt-0.5 text-right" : "mt-0.5"}>
-              {(m.mine || isAdmin) && <button onClick={() => act(m.id, "delete")} className="text-[11px] font-semibold text-red-600">Delete</button>}
+              {!banned && <button onClick={() => startReply(m)} className="text-[11px] font-semibold text-tg-blue-deep">Reply</button>}
+              {(m.mine || isAdmin) && <button onClick={() => act(m.id, "delete")} className="ml-2 text-[11px] font-semibold text-red-600">Delete</button>}
               {!m.mine && <button onClick={() => act(m.id, "report")} className="ml-2 text-[11px] font-semibold text-slate-500">Report</button>}
               {isAdmin && !m.mine && m.authorId && <button onClick={() => banUser(m.authorId!, m.name)} className="ml-2 text-[11px] font-semibold text-red-700">Ban</button>}
             </div>
@@ -243,6 +342,19 @@ export default function ChatRoom() {
           </p>
         </div>
       ) : (<>
+      {replyTo && (
+        <div className="mt-3 flex items-center gap-3 rounded-2xl bg-slate-50 px-3 py-2 ring-1 ring-slate-200">
+          {replyTo.hasImage && (
+            // eslint-disable-next-line @next/next/no-img-element
+            <img src={`/api/chat/${replyTo.id}/image`} alt="" className="h-10 w-10 shrink-0 rounded-lg object-cover" />
+          )}
+          <div className="min-w-0 flex-1">
+            <p className="text-[11px] font-bold text-tg-blue-deep">Replying to {replyTo.mine ? "yourself" : replyTo.name}</p>
+            <p className="line-clamp-2 text-xs text-slate-600">{replyTo.body || "Image"}</p>
+          </div>
+          <button onClick={() => setReplyTo(null)} aria-label="Cancel reply" className="shrink-0 rounded-full bg-slate-200 px-2 py-0.5 text-sm font-bold text-slate-600">×</button>
+        </div>
+      )}
       {imagePreview && (
         <div className="mt-3 flex items-center gap-3">
           {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -255,8 +367,8 @@ export default function ChatRoom() {
           onChange={(e) => pickImage(e.target.files?.[0] ?? null)} />
         <button onClick={() => fileRef.current?.click()} disabled={sending} aria-label="Attach image"
           className="rounded-full bg-slate-100 px-3 py-2.5 text-sm font-semibold text-tg-blue-deep ring-1 ring-slate-200 disabled:opacity-60">Image</button>
-        <input value={draft} onChange={(e) => setDraft(e.target.value)} onKeyDown={(e) => { if (e.key === "Enter") send(); }}
-          maxLength={500} placeholder={imageFile ? "Add a caption (optional)…" : "Write a message…"} className="min-w-0 flex-1 rounded-full border border-slate-300 bg-white px-4 py-2.5 text-sm" />
+        <input ref={inputRef} value={draft} onChange={(e) => setDraft(e.target.value)} onKeyDown={(e) => { if (e.key === "Enter") send(); }}
+          maxLength={500} placeholder={replyTo ? "Write your reply…" : imageFile ? "Add a caption (optional)…" : "Write a message…"} className="min-w-0 flex-1 rounded-full border border-slate-300 bg-white px-4 py-2.5 text-sm" />
         <button onClick={send} disabled={sending || waitSeconds > 0 || (!draft.trim() && !imageFile)} className="btn btn-primary btn-sm">{sending ? "Sending…" : waitSeconds > 0 ? `Wait ${waitSeconds}s` : "Send"}</button>
       </div>
       </>)}
