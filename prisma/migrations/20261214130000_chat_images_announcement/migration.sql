@@ -1,0 +1,10 @@
+ALTER TABLE "ChatMessage" ADD COLUMN IF NOT EXISTS "image" BYTEA;
+ALTER TABLE "ChatMessage" ADD COLUMN IF NOT EXISTS "imageType" TEXT;
+CREATE TABLE IF NOT EXISTS "ChatAnnouncement" (
+    "id" TEXT NOT NULL,
+    "body" TEXT NOT NULL,
+    "updatedById" TEXT,
+    "createdAt" TIMESTAMP(3) NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    "updatedAt" TIMESTAMP(3) NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    CONSTRAINT "ChatAnnouncement_pkey" PRIMARY KEY ("id")
+);

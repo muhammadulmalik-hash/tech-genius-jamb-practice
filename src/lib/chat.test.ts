@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { CHAT_COOLDOWN_MS, chatCooldownRetryAfterSeconds, mergeChatMessages, splitChatPage, validateChatMessage, type ChatMessageView } from "./chat";
+import { CHAT_COOLDOWN_MS, canDeleteChatMessage, chatCooldownRetryAfterSeconds, chatImageAccessible, mergeChatMessages, splitChatPage, validateChatAnnouncement, validateChatCaption, validateChatImage, validateChatMessage, type ChatMessageView } from "./chat";
 
 describe("validateChatMessage", () => {
   it("accepts and tidies a normal message", () => {
@@ -73,5 +73,46 @@ describe("mergeChatMessages (poll refresh keeps loaded history)", () => {
     expect(mergeChatMessages(onScreen, [msg("c", 3)], ["a"]).map((m) => m.id)).toEqual(["b", "c"]);
     // A deleted id in the incoming batch never reappears either.
     expect(mergeChatMessages(onScreen, [msg("a", 1)], ["a"]).map((m) => m.id)).toEqual(["b", "c"]);
+  });
+});
+
+describe("chat image uploads (images only)", () => {
+  const jpeg = new Uint8Array([0xff, 0xd8, 0xff, 0xe0, 1, 2, 3]);
+  const png = new Uint8Array([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a, 1]);
+  it("accepts JPG/PNG by magic bytes", () => {
+    expect(validateChatImage(jpeg)).toEqual({ ok: true, type: "image/jpeg" });
+    expect(validateChatImage(png)).toEqual({ ok: true, type: "image/png" });
+  });
+  it("rejects disguised files and oversize images", () => {
+    expect(validateChatImage(new TextEncoder().encode("%PDF-1.7 fake")).ok).toBe(false);
+    const big = new Uint8Array(2 * 1024 * 1024 + 1); big.set([0xff, 0xd8, 0xff]);
+    expect(validateChatImage(big).ok).toBe(false);
+    expect(validateChatImage(new Uint8Array()).ok).toBe(false);
+  });
+  it("caption may be empty only with an image; caption rules still apply", () => {
+    expect(validateChatCaption("", true)).toEqual({ ok: true, body: "" });
+    expect(validateChatCaption("", false).ok).toBe(false);
+    expect(validateChatCaption("see www.example.com", true).ok).toBe(false);
+    expect(validateChatCaption("call 0803 123 4567", true).ok).toBe(false);
+    expect(validateChatCaption("my working", true)).toEqual({ ok: true, body: "my working" });
+  });
+  it("deleted message images are inaccessible", () => {
+    expect(chatImageAccessible({ deletedAt: null, imageType: "image/jpeg" })).toBe(true);
+    expect(chatImageAccessible({ deletedAt: new Date(), imageType: "image/jpeg" })).toBe(false);
+    expect(chatImageAccessible({ deletedAt: null, imageType: null })).toBe(false);
+    expect(chatImageAccessible(null)).toBe(false);
+  });
+});
+
+describe("chat permissions and announcement", () => {
+  it("only author or admin can delete; other students report only", () => {
+    expect(canDeleteChatMessage("a", false, "a")).toBe(true);
+    expect(canDeleteChatMessage("b", false, "a")).toBe(false);
+    expect(canDeleteChatMessage("b", true, "a")).toBe(true);
+  });
+  it("announcement is length-limited plain text", () => {
+    expect(validateChatAnnouncement({ body: "  Mock league Saturday  " })).toEqual({ ok: true, body: "Mock league Saturday" });
+    expect(validateChatAnnouncement({ body: "" }).ok).toBe(false);
+    expect(validateChatAnnouncement({ body: "a".repeat(501) }).ok).toBe(false);
   });
 });

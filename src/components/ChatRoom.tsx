@@ -17,6 +17,11 @@ export default function ChatRoom() {
   const [waitSeconds, setWaitSeconds] = useState(0);
   // Older history: button shows while the server says another
   // batch exists before the oldest message on screen.
+  const [announcement, setAnnouncement] = useState<string | null>(null);
+  const [announcementDraft, setAnnouncementDraft] = useState("");
+  const [imageFile, setImageFile] = useState<File | null>(null);
+  const [imagePreview, setImagePreview] = useState<string | null>(null);
+  const fileRef = useRef<HTMLInputElement>(null);
   const [hasMoreOlder, setHasMoreOlder] = useState(false);
   const [loadingOlder, setLoadingOlder] = useState(false);
   const bottomRef = useRef<HTMLDivElement>(null);
@@ -42,6 +47,7 @@ export default function ChatRoom() {
         // stays, new messages arrive, recent deletions vanish.
         setMessages((prev) => mergeChatMessages(prev, data.messages, data.deletedIds ?? []));
         setIsAdmin(Boolean(data.isAdmin));
+        if ("announcement" in data) setAnnouncement(data.announcement?.body ?? null);
         if (!loadedOlderRef.current) setHasMoreOlder(Boolean(data.hasMore));
       }
     } catch { /* keep showing what we have; next poll retries */ }
@@ -97,17 +103,60 @@ export default function ChatRoom() {
     }
   }, [messages]);
 
+  async function pickImage(file: File | null) {
+    setError("");
+    if (!file) return;
+    if (!["image/jpeg", "image/png", "image/webp"].includes(file.type)) {
+      setError("Only JPG, PNG or WebP images are allowed."); return;
+    }
+    // Resize/compress on the phone: cap 1600px, JPEG output,
+    // which also strips EXIF/location metadata.
+    let out: File = file;
+    try {
+      const bitmap = await createImageBitmap(file);
+      const scale = Math.min(1, 1600 / Math.max(bitmap.width, bitmap.height));
+      const canvas = document.createElement("canvas");
+      canvas.width = Math.max(1, Math.round(bitmap.width * scale));
+      canvas.height = Math.max(1, Math.round(bitmap.height * scale));
+      canvas.getContext("2d")?.drawImage(bitmap, 0, 0, canvas.width, canvas.height);
+      const blob = await new Promise<Blob | null>((r) => canvas.toBlob(r, "image/jpeg", 0.85));
+      if (blob) out = new File([blob], "chat-image.jpg", { type: "image/jpeg" });
+    } catch { /* fall back to original; server still validates */ }
+    if (out.size > 2 * 1024 * 1024) { setError("Image is too large — choose one under 2 MB."); return; }
+    if (imagePreview) URL.revokeObjectURL(imagePreview);
+    setImageFile(out);
+    setImagePreview(URL.createObjectURL(out));
+  }
+  function clearImage() {
+    if (imagePreview) URL.revokeObjectURL(imagePreview);
+    setImageFile(null); setImagePreview(null);
+    if (fileRef.current) fileRef.current.value = "";
+  }
+  async function saveAnnouncement() {
+    const res = await fetch("/api/chat/announcement", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ body: announcementDraft }) });
+    const data = await res.json().catch(() => ({}));
+    if (!res.ok) setError(data.error ?? "Could not save the announcement.");
+    else { setAnnouncement(data.announcement?.body ?? null); setAnnouncementDraft(""); setNotice("Announcement published."); }
+  }
+  async function removeAnnouncement() {
+    const res = await fetch("/api/chat/announcement", { method: "DELETE" });
+    if (res.ok) { setAnnouncement(null); setNotice("Announcement removed."); }
+    else setError("Could not remove the announcement.");
+  }
+
   async function send() {
     const body = draft.trim();
-    if (!body || sending || waitSeconds > 0) return;
+    if ((!body && !imageFile) || sending || waitSeconds > 0) return;
     setSending(true); setError(""); setNotice("");
     try {
-      const res = await fetch("/api/chat", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ body }) });
+      const res = imageFile
+        ? await fetch("/api/chat", { method: "POST", body: (() => { const f = new FormData(); f.set("body", body); f.set("image", imageFile); return f; })() })
+        : await fetch("/api/chat", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ body }) });
       const data = await res.json();
       if (!res.ok) {
         setError(data.error ?? "Could not send. Try again.");
         if (typeof data.retryAfterSeconds === "number") setWaitSeconds(data.retryAfterSeconds);
-      } else { setDraft(""); setWaitSeconds(10); await load(); }
+      } else { setDraft(""); clearImage(); setWaitSeconds(10); await load(); }
     } catch { setError("Could not send. Check your connection."); }
     setSending(false);
   }
@@ -124,6 +173,20 @@ export default function ChatRoom() {
     <div className="mx-auto max-w-2xl">
       <h1 className="text-2xl font-extrabold text-tg-blue-deep">Student chatroom</h1>
       <p className="mt-1 text-sm text-slate-600">Talk with other Tech Genius students. Be kind — no links, no phone numbers, no spam.</p>
+      {announcement && (
+        <div className="mt-4 rounded-2xl bg-amber-50 p-4 ring-1 ring-amber-200">
+          <p className="text-xs font-extrabold uppercase tracking-wide text-amber-700">Announcement</p>
+          <p className="mt-1 whitespace-pre-wrap break-words text-sm font-semibold text-slate-900">{announcement}</p>
+          {isAdmin && <button onClick={removeAnnouncement} className="mt-2 text-[11px] font-semibold text-red-600">Remove announcement</button>}
+        </div>
+      )}
+      {isAdmin && (
+        <div className="mt-3 flex gap-2">
+          <input value={announcementDraft} onChange={(e) => setAnnouncementDraft(e.target.value)} maxLength={500}
+            placeholder="Admin: write a chatroom announcement…" className="min-w-0 flex-1 rounded-full border border-amber-300 bg-white px-4 py-2 text-sm" />
+          <button onClick={saveAnnouncement} disabled={!announcementDraft.trim()} className="btn btn-primary btn-sm">Publish</button>
+        </div>
+      )}
       <div ref={listRef} className="mt-4 flex max-h-[60vh] flex-col gap-2 overflow-y-auto rounded-2xl bg-white p-4 shadow-sm ring-1 ring-slate-200">
         {hasMoreOlder && messages.length > 0 && (
           <button onClick={loadOlder} disabled={loadingOlder}
@@ -135,7 +198,13 @@ export default function ChatRoom() {
           <div key={m.id} className={m.mine ? "self-end" : "self-start"} style={{ maxWidth: "85%" }}>
             <div className={m.mine ? "rounded-2xl rounded-br-sm bg-tg-blue px-3.5 py-2 text-white" : "rounded-2xl rounded-bl-sm bg-slate-100 px-3.5 py-2 text-slate-900"}>
               {!m.mine && <p className="text-xs font-bold text-tg-blue-deep">{m.name}</p>}
-              <p className="whitespace-pre-wrap break-words text-sm">{m.body}</p>
+              {m.hasImage && (
+                <a href={`/api/chat/${m.id}/image`} target="_blank" rel="noreferrer">
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img src={`/api/chat/${m.id}/image`} alt="Shared image" className="mb-1 max-h-72 w-full rounded-xl object-cover" loading="lazy" />
+                </a>
+              )}
+              {m.body && <p className="whitespace-pre-wrap break-words text-sm">{m.body}</p>}
               <p className={m.mine ? "mt-0.5 text-right text-[11px] text-white/70" : "mt-0.5 text-[11px] text-slate-400"}>
                 {new Date(m.createdAt).toLocaleTimeString("en-NG", { hour: "numeric", minute: "2-digit" })}
               </p>
@@ -150,10 +219,21 @@ export default function ChatRoom() {
       </div>
       {error && <p className="mt-2 text-sm font-semibold text-red-600">{error}</p>}
       {notice && <p className="mt-2 text-sm font-semibold text-emerald-700">{notice}</p>}
+      {imagePreview && (
+        <div className="mt-3 flex items-center gap-3">
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img src={imagePreview} alt="Image to send" className="h-16 w-16 rounded-xl object-cover ring-1 ring-slate-200" />
+          <button onClick={clearImage} className="text-xs font-semibold text-red-600">Remove image</button>
+        </div>
+      )}
       <div className="mt-3 flex gap-2">
+        <input ref={fileRef} type="file" accept="image/jpeg,image/png,image/webp" className="hidden"
+          onChange={(e) => pickImage(e.target.files?.[0] ?? null)} />
+        <button onClick={() => fileRef.current?.click()} disabled={sending} aria-label="Attach image"
+          className="rounded-full bg-slate-100 px-3 py-2.5 text-sm font-semibold text-tg-blue-deep ring-1 ring-slate-200 disabled:opacity-60">Image</button>
         <input value={draft} onChange={(e) => setDraft(e.target.value)} onKeyDown={(e) => { if (e.key === "Enter") send(); }}
-          maxLength={500} placeholder="Write a message…" className="min-w-0 flex-1 rounded-full border border-slate-300 bg-white px-4 py-2.5 text-sm" />
-        <button onClick={send} disabled={sending || waitSeconds > 0 || !draft.trim()} className="btn btn-primary btn-sm">{waitSeconds > 0 ? `Wait ${waitSeconds}s` : "Send"}</button>
+          maxLength={500} placeholder={imageFile ? "Add a caption (optional)…" : "Write a message…"} className="min-w-0 flex-1 rounded-full border border-slate-300 bg-white px-4 py-2.5 text-sm" />
+        <button onClick={send} disabled={sending || waitSeconds > 0 || (!draft.trim() && !imageFile)} className="btn btn-primary btn-sm">{sending ? "Sending…" : waitSeconds > 0 ? `Wait ${waitSeconds}s` : "Send"}</button>
       </div>
     </div>
   );
