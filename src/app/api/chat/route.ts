@@ -2,7 +2,7 @@ import { NextResponse } from "next/server";
 import { prisma } from "@/lib/prisma";
 import { getCurrentUser } from "@/lib/auth";
 import { isAdminEmail } from "@/lib/admin";
-import { CHAT_ANNOUNCEMENT_ID, CHAT_PAGE_SIZE, chatCooldownRetryAfterSeconds, splitChatPage, validateChatCaption, validateChatImage } from "@/lib/chat";
+import { CHAT_ANNOUNCEMENT_ID, CHAT_BANNED_MESSAGE, CHAT_PAGE_SIZE, canPostToChat, chatCooldownRetryAfterSeconds, splitChatPage, validateChatCaption, validateChatImage } from "@/lib/chat";
 import { CHAT_IP_RULE, chatIpKey, clientIp, isBlocked, recordHit, retryAfterMessage } from "@/lib/rateLimit";
 
 /** Student chatroom: every signed-in user reads and posts.
@@ -58,14 +58,22 @@ export async function GET(request: Request) {
   const announcement = olderThan ? null : await prisma.chatAnnouncement.findUnique({
     where: { id: CHAT_ANNOUNCEMENT_ID }, select: { body: true, updatedAt: true },
   }).catch(() => null);
+  // Banned students still read everything; the ban only stops
+  // posting/uploading (enforced in POST below).
+  const ban = await prisma.chatBan.findUnique({
+    where: { userId: user.id }, select: { reason: true },
+  }).catch(() => null);
+  const admin = isAdminEmail(user.email);
   return NextResponse.json({
     me: user.id,
-    isAdmin: isAdminEmail(user.email),
+    isAdmin: admin,
+    banned: ban ? { reason: ban.reason } : null,
     hasMore,
     deletedIds,
     announcement: announcement ? { body: announcement.body, updatedAt: announcement.updatedAt.toISOString() } : null,
     messages: rows.reverse().map((m) => ({
       id: m.id, body: m.body, name: m.user.name, mine: m.userId === user.id,
+      ...(admin ? { authorId: m.userId } : {}),
       hasImage: Boolean(m.imageType),
       createdAt: m.createdAt.toISOString(),
     })),
@@ -76,6 +84,16 @@ export async function POST(request: Request) {
   if (!prisma) return NextResponse.json({ error: "Chat is not set up yet." }, { status: 503 });
   const user = await getCurrentUser();
   if (!user) return NextResponse.json({ error: "Sign in first." }, { status: 401 });
+  // Posting ban: text and image uploads both refused here,
+  // even if the composer UI is bypassed. Reading still works.
+  const ban = await prisma.chatBan.findUnique({
+    where: { userId: user.id }, select: { id: true, reason: true },
+  }).catch(() => null);
+  if (!canPostToChat(ban))
+    return NextResponse.json(
+      { error: ban?.reason ? `${CHAT_BANNED_MESSAGE} Reason: ${ban.reason}` : CHAT_BANNED_MESSAGE, banned: true },
+      { status: 403 },
+    );
   const ipKey = chatIpKey(clientIp(request));
   const blocked = await isBlocked(ipKey);
   if (blocked.blocked)

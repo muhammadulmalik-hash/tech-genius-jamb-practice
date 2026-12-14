@@ -26,6 +26,8 @@ export type ChatValidation = { ok: true; body: string } | { ok: false; error: st
 /** A message as the chatroom page displays it. */
 export type ChatMessageView = {
   id: string; body: string; name: string; mine: boolean; createdAt: string; hasImage?: boolean;
+  /** Author id, sent only to admins so they can ban from a message. */
+  authorId?: string;
 };
 
 /**
@@ -116,4 +118,32 @@ export function canDeleteChatMessage(userId: string, isAdmin: boolean, messageUs
 /** Deleted (or imageless) messages serve no image. */
 export function chatImageAccessible(message: { deletedAt: Date | null; imageType: string | null } | null): boolean {
   return Boolean(message && !message.deletedAt && message.imageType);
+}
+
+export const CHAT_BANNED_MESSAGE =
+  "You have been banned from posting in the chatroom for violating the rules.";
+
+/** Banned students read and report, but cannot post or upload. */
+export function canPostToChat(ban: { id: string } | null | undefined): boolean {
+  return !ban;
+}
+
+/** Only an admin may ban, never themselves, never another admin. */
+export function validateChatBanTarget(input: {
+  actorId: string; actorIsAdmin: boolean; targetId: string; targetIsAdmin: boolean;
+}): { ok: true } | { ok: false; error: string; status: number } {
+  if (!input.actorIsAdmin) return { ok: false, error: "Only an admin can ban a user.", status: 403 };
+  if (input.targetId === input.actorId) return { ok: false, error: "You cannot ban yourself.", status: 400 };
+  if (input.targetIsAdmin) return { ok: false, error: "Admin accounts cannot be banned.", status: 400 };
+  return { ok: true };
+}
+
+/** Optional ban reason shown to the banned student. */
+export function validateChatBanReason(raw: unknown): { ok: true; reason: string | null } | { ok: false; error: string } {
+  if (raw === null || raw === undefined || raw === "") return { ok: true, reason: null };
+  if (typeof raw !== "string") return { ok: false, error: "Invalid ban reason." };
+  const reason = raw.replace(/\s+/g, " ").trim();
+  if (!reason) return { ok: true, reason: null };
+  if (reason.length > 300) return { ok: false, error: "Keep the ban reason under 300 characters." };
+  return { ok: true, reason };
 }

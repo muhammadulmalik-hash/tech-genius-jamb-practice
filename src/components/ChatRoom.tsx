@@ -18,6 +18,7 @@ export default function ChatRoom() {
   // Older history: button shows while the server says another
   // batch exists before the oldest message on screen.
   const [announcement, setAnnouncement] = useState<string | null>(null);
+  const [banned, setBanned] = useState<{ reason: string | null } | null>(null);
   const [announcementDraft, setAnnouncementDraft] = useState("");
   const [imageFile, setImageFile] = useState<File | null>(null);
   const [imagePreview, setImagePreview] = useState<string | null>(null);
@@ -47,6 +48,7 @@ export default function ChatRoom() {
         // stays, new messages arrive, recent deletions vanish.
         setMessages((prev) => mergeChatMessages(prev, data.messages, data.deletedIds ?? []));
         setIsAdmin(Boolean(data.isAdmin));
+        setBanned(data.banned ?? null);
         if ("announcement" in data) setAnnouncement(data.announcement?.body ?? null);
         if (!loadedOlderRef.current) setHasMoreOlder(Boolean(data.hasMore));
       }
@@ -161,6 +163,19 @@ export default function ChatRoom() {
     setSending(false);
   }
 
+  async function banUser(authorId: string, name: string) {
+    const reason = window.prompt(`Ban ${name} from posting in the chatroom? They can still read messages. Reason (optional):`);
+    if (reason === null) return;
+    setError(""); setNotice("");
+    const res = await fetch("/api/chat/ban", {
+      method: "POST", headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ userId: authorId, reason: reason.trim() || undefined }),
+    });
+    const data = await res.json().catch(() => ({}));
+    if (!res.ok) setError(data.error ?? "Could not ban that user.");
+    else setNotice(`${name} has been banned from posting in the chatroom.`);
+  }
+
   async function act(id: string, kind: "delete" | "report") {
     setError(""); setNotice("");
     const res = await fetch(kind === "delete" ? `/api/chat/${id}` : `/api/chat/${id}/report`, { method: kind === "delete" ? "DELETE" : "POST" });
@@ -212,6 +227,7 @@ export default function ChatRoom() {
             <div className={m.mine ? "mt-0.5 text-right" : "mt-0.5"}>
               {(m.mine || isAdmin) && <button onClick={() => act(m.id, "delete")} className="text-[11px] font-semibold text-red-600">Delete</button>}
               {!m.mine && <button onClick={() => act(m.id, "report")} className="ml-2 text-[11px] font-semibold text-slate-500">Report</button>}
+              {isAdmin && !m.mine && m.authorId && <button onClick={() => banUser(m.authorId!, m.name)} className="ml-2 text-[11px] font-semibold text-red-700">Ban</button>}
             </div>
           </div>
         ))}
@@ -219,6 +235,14 @@ export default function ChatRoom() {
       </div>
       {error && <p className="mt-2 text-sm font-semibold text-red-600">{error}</p>}
       {notice && <p className="mt-2 text-sm font-semibold text-emerald-700">{notice}</p>}
+      {banned ? (
+        <div className="mt-3 rounded-2xl bg-red-50 p-4 ring-1 ring-red-200">
+          <p className="text-sm font-semibold text-red-700">
+            You have been banned from posting in the chatroom for violating the rules.
+            {banned.reason ? ` Reason: ${banned.reason}` : ""} You can still read messages.
+          </p>
+        </div>
+      ) : (<>
       {imagePreview && (
         <div className="mt-3 flex items-center gap-3">
           {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -235,6 +259,7 @@ export default function ChatRoom() {
           maxLength={500} placeholder={imageFile ? "Add a caption (optional)…" : "Write a message…"} className="min-w-0 flex-1 rounded-full border border-slate-300 bg-white px-4 py-2.5 text-sm" />
         <button onClick={send} disabled={sending || waitSeconds > 0 || (!draft.trim() && !imageFile)} className="btn btn-primary btn-sm">{sending ? "Sending…" : waitSeconds > 0 ? `Wait ${waitSeconds}s` : "Send"}</button>
       </div>
+      </>)}
     </div>
   );
 }
