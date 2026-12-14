@@ -11,6 +11,7 @@ import {
   type CourseSubjectSlot,
 } from "@/lib/courses";
 import { SUBJECTS } from "@/lib/jamb";
+import CourseInput from "@/components/CourseInput";
 
 /**
  * Onboarding: the student picks their aspiring course, sees the
@@ -259,23 +260,15 @@ export default function OnboardingForm({
 
         <label className="field-label mt-4">
           Aspiring course
-          <input
-            type="text"
+          <CourseInput
+            courses={courses}
             value={courseText}
-            onChange={(e) => {
-              setCourseText(e.target.value);
+            onChange={(text) => {
+              setCourseText(text);
               resetChoices();
             }}
-            list="course-list"
             placeholder="Start typing your course…"
-            autoComplete="off"
-            className="field"
           />
-          <datalist id="course-list">
-            {courses.map((c) => (
-              <option key={c.course} value={c.course} />
-            ))}
-          </datalist>
         </label>
         <p className="mt-1 text-xs text-slate-500">{courses.length} courses listed.</p>
       </div>
