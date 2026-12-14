@@ -123,7 +123,7 @@ export default function ChatRoom() {
   return (
     <div className="mx-auto max-w-2xl">
       <h1 className="text-2xl font-extrabold text-tg-blue-deep">Student chatroom</h1>
-      <p className="mt-1 text-sm text-slate-600">Talk with other Tech Genius students. Be kind — no links, no phone numbers, no spam. One message every 10 seconds. Report anything wrong and an admin will review it.</p>
+      <p className="mt-1 text-sm text-slate-600">Talk with other Tech Genius students. Be kind — no links, no phone numbers, no spam.</p>
       <div ref={listRef} className="mt-4 flex max-h-[60vh] flex-col gap-2 overflow-y-auto rounded-2xl bg-white p-4 shadow-sm ring-1 ring-slate-200">
         {hasMoreOlder && messages.length > 0 && (
           <button onClick={loadOlder} disabled={loadingOlder}
