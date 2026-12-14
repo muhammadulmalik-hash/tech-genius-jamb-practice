@@ -294,3 +294,37 @@ export function validateChosenSubjects(
   }
   return null;
 }
+
+/**
+ * Suggestions for the aspiring-course field while the student
+ * types: courses starting with the typed text first, then courses
+ * where a later word starts with it, then courses merely
+ * containing it — alphabetical inside each group, case-insensitive.
+ * An empty query suggests nothing, and so does a query that is
+ * already exactly a listed course (the student has picked it).
+ * Free text is still allowed: no match never blocks saving.
+ */
+export function suggestCourses(
+  courses: CourseEntry[],
+  query: string,
+  limit = 10,
+): CourseEntry[] {
+  const wanted = query.trim().replace(/\s+/g, " ").toLowerCase();
+  if (!wanted) return [];
+  if (courses.some((c) => c.course.toLowerCase() === wanted)) return [];
+  const starts: CourseEntry[] = [];
+  const wordStarts: CourseEntry[] = [];
+  const contains: CourseEntry[] = [];
+  for (const entry of courses) {
+    const name = entry.course.toLowerCase();
+    if (name.startsWith(wanted)) starts.push(entry);
+    else if (name.split(/[\s(/-]+/).some((word) => word.startsWith(wanted)))
+      wordStarts.push(entry);
+    else if (name.includes(wanted)) contains.push(entry);
+  }
+  const byName = (a: CourseEntry, b: CourseEntry) => a.course.localeCompare(b.course);
+  return [...starts.sort(byName), ...wordStarts.sort(byName), ...contains.sort(byName)].slice(
+    0,
+    limit,
+  );
+}

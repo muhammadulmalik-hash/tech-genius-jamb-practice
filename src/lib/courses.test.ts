@@ -6,6 +6,7 @@ import {
   hasQuestionBank,
   listCourses,
   splitAvailableSubjects,
+  suggestCourses,
   subjectDisplayName,
   validateChosenSubjects,
   validateCourseEntry,
@@ -335,5 +336,43 @@ describe("subject slots and alternatives", () => {
     expect(() =>
       validateCourseEntry(makeEntry({ alternatives: { english: ["geography"] } }), "x"),
     ).toThrow("alternatives");
+  });
+});
+
+describe("suggestCourses", () => {
+  const table = [
+    "Medicine and Surgery",
+    "Medical Laboratory Science",
+    "Nursing Science",
+    "Computer Science",
+    "Science Laboratory Technology",
+    "Law",
+  ].map((course) => makeEntry({ course }));
+
+  it("suggests nothing for an empty query or an exact listed course", () => {
+    expect(suggestCourses(table, "")).toEqual([]);
+    expect(suggestCourses(table, "   ")).toEqual([]);
+    expect(suggestCourses(table, "law")).toEqual([]);
+    expect(suggestCourses(table, "Medicine and Surgery")).toEqual([]);
+  });
+
+  it("ranks starts-with first, then word-starts, then contains", () => {
+    const names = suggestCourses(table, "sci").map((c) => c.course);
+    expect(names).toEqual([
+      "Science Laboratory Technology",
+      "Computer Science",
+      "Medical Laboratory Science",
+      "Nursing Science",
+    ]);
+    expect(suggestCourses(table, "MED").map((c) => c.course)).toEqual([
+      "Medical Laboratory Science",
+      "Medicine and Surgery",
+    ]);
+    expect(suggestCourses(table, "ursing").map((c) => c.course)).toEqual(["Nursing Science"]);
+  });
+
+  it("returns nothing when no course matches, and respects the limit", () => {
+    expect(suggestCourses(table, "astrophysics")).toEqual([]);
+    expect(suggestCourses(table, "s", 2)).toHaveLength(2);
   });
 });
