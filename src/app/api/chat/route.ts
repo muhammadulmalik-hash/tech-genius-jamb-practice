@@ -2,27 +2,64 @@ import { NextResponse } from "next/server";
 import { prisma } from "@/lib/prisma";
 import { getCurrentUser } from "@/lib/auth";
 import { isAdminEmail } from "@/lib/admin";
-import { CHAT_PAGE_SIZE, chatCooldownRetryAfterSeconds, validateChatMessage } from "@/lib/chat";
+import { CHAT_PAGE_SIZE, chatCooldownRetryAfterSeconds, splitChatPage, validateChatMessage } from "@/lib/chat";
 import { CHAT_IP_RULE, chatIpKey, clientIp, isBlocked, recordHit, retryAfterMessage } from "@/lib/rateLimit";
 
 /** Student chatroom: every signed-in user reads and posts.
- * GET latest messages (oldest first for display), POST one.
+ * GET latest messages (oldest first for display), or with
+ * ?before=<messageId> the next older batch before that message
+ * (cursor pagination for "Load older messages"). Deleted
+ * messages are never returned; the latest-batch response also
+ * carries recently deleted ids so deletions disappear from
+ * history a student already loaded. POST one message.
  * Spam brakes: one message per user every 10 seconds, a
  * per-address cap, no links/phone numbers, and the same
  * message twice in a minute is refused. */
-export async function GET() {
+export async function GET(request: Request) {
   if (!prisma) return NextResponse.json({ error: "Chat is not set up yet." }, { status: 503 });
   const user = await getCurrentUser();
   if (!user) return NextResponse.json({ error: "Sign in first." }, { status: 401 });
-  const rows = await prisma.chatMessage.findMany({
-    where: { deletedAt: null },
-    orderBy: { createdAt: "desc" },
-    take: CHAT_PAGE_SIZE,
+  const before = new URL(request.url).searchParams.get("before");
+  let olderThan: { createdAt: Date; id: string } | null = null;
+  if (before !== null) {
+    if (!before || before.length > 100)
+      return NextResponse.json({ error: "Could not load older messages." }, { status: 400 });
+    // Cursor lookup ignores deletedAt: the oldest shown message
+    // may have been deleted since it loaded, and it must still
+    // work as the boundary for the batch before it.
+    const cursor = await prisma.chatMessage.findUnique({
+      where: { id: before }, select: { createdAt: true, id: true },
+    });
+    if (!cursor) return NextResponse.json({ error: "Could not load older messages." }, { status: 400 });
+    olderThan = cursor;
+  }
+  const fetched = await prisma.chatMessage.findMany({
+    where: {
+      deletedAt: null,
+      ...(olderThan ? {
+        OR: [
+          { createdAt: { lt: olderThan.createdAt } },
+          { createdAt: olderThan.createdAt, id: { lt: olderThan.id } },
+        ],
+      } : {}),
+    },
+    orderBy: [{ createdAt: "desc" }, { id: "desc" }],
+    // One extra row proves whether another older batch exists.
+    take: CHAT_PAGE_SIZE + 1,
     include: { user: { select: { name: true } } },
   });
+  const { rows, hasMore } = splitChatPage(fetched);
+  const deletedIds = olderThan ? [] : (await prisma.chatMessage.findMany({
+    where: { deletedAt: { not: null } },
+    orderBy: { deletedAt: "desc" },
+    take: CHAT_PAGE_SIZE,
+    select: { id: true },
+  })).map((m) => m.id);
   return NextResponse.json({
     me: user.id,
     isAdmin: isAdminEmail(user.email),
+    hasMore,
+    deletedIds,
     messages: rows.reverse().map((m) => ({
       id: m.id, body: m.body, name: m.user.name, mine: m.userId === user.id,
       createdAt: m.createdAt.toISOString(),

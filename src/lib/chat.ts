@@ -22,6 +22,43 @@ export function chatCooldownRetryAfterSeconds(
 
 export type ChatValidation = { ok: true; body: string } | { ok: false; error: string };
 
+/** A message as the chatroom page displays it. */
+export type ChatMessageView = {
+  id: string; body: string; name: string; mine: boolean; createdAt: string;
+};
+
+/**
+ * Split a newest-first query result fetched with one extra row
+ * (pageSize + 1) into the page to show and whether older
+ * messages remain beyond it. The extra row itself is not shown;
+ * it only proves there is another older batch to load.
+ */
+export function splitChatPage<T>(rowsNewestFirst: T[], pageSize: number = CHAT_PAGE_SIZE): { rows: T[]; hasMore: boolean } {
+  return { rows: rowsNewestFirst.slice(0, pageSize), hasMore: rowsNewestFirst.length > pageSize };
+}
+
+/**
+ * Merge a freshly fetched batch (latest poll or an older batch)
+ * into the messages already on screen, without dropping older
+ * history the student loaded. Duplicates collapse by id (the
+ * fresh copy wins), ids the server reports as recently deleted
+ * are removed wherever they sit, and the result is in
+ * chronological order (createdAt, then id as tie-break).
+ */
+export function mergeChatMessages(
+  existing: ChatMessageView[],
+  incoming: ChatMessageView[],
+  deletedIds: string[] = [],
+): ChatMessageView[] {
+  const deleted = new Set(deletedIds);
+  const byId = new Map<string, ChatMessageView>();
+  for (const m of existing) if (!deleted.has(m.id)) byId.set(m.id, m);
+  for (const m of incoming) if (!deleted.has(m.id)) byId.set(m.id, m);
+  return [...byId.values()].sort((a, b) =>
+    a.createdAt === b.createdAt ? (a.id < b.id ? -1 : a.id > b.id ? 1 : 0)
+      : (a.createdAt < b.createdAt ? -1 : 1));
+}
+
 export function validateChatMessage(input: unknown): ChatValidation {
   const raw = (input as { body?: unknown } | null)?.body;
   if (typeof raw !== "string") return { ok: false, error: "Write a message first." };
