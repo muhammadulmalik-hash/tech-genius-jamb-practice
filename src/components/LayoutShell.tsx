@@ -11,7 +11,8 @@ import FooterNav from "@/components/FooterNav";
  * the whole screen height with the composer pinned at the
  * bottom instead of the page scrolling to reach it. Every
  * other page keeps the exact main width, padding and footer
- * it has always had.
+ * it has always had. The chat message list scrolls inside
+ * this column; the page itself does not scroll.
  */
 export function isChatroomPath(pathname: string | null): boolean {
   return pathname === "/chatroom";
