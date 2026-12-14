@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { isDue, isReminderHour, parseSubscription, reminderMessage, watHour } from "./push";
+import { announcementPushPreview, chatPushPreview, isDue, isReminderHour, isStandaloneDisplay, parseSubscription, reminderMessage, selectChatPushRecipients, shouldRequestNotificationPermission, shouldSubscribeSilently, watHour } from "./push";
 
 describe("push reminders", () => {
   it("uses Nigeria time for sensible hours", () => {
@@ -26,5 +26,62 @@ describe("push reminders", () => {
     expect(parseSubscription({ endpoint: "https://x", keys: { p256dh: "a", auth: "b" } })).not.toBeNull();
     expect(parseSubscription({ endpoint: "http://x", keys: { p256dh: "a", auth: "b" } })).toBeNull();
     expect(parseSubscription(null)).toBeNull();
+  });
+});
+
+describe("native-prompt-only opt-in (no button, no custom popup)", () => {
+  const base = { standalone: true, signedIn: true, supported: true };
+  it("prompts only on first installed-app open, signed in, undecided, not attempted", () => {
+    expect(shouldRequestNotificationPermission({ ...base, permission: "default", attempted: false })).toBe(true);
+    // Plain website browser: never prompt.
+    expect(shouldRequestNotificationPermission({ ...base, standalone: false, permission: "default", attempted: false })).toBe(false);
+    // Signed out / unsupported / already attempted: no nagging.
+    expect(shouldRequestNotificationPermission({ ...base, signedIn: false, permission: "default", attempted: false })).toBe(false);
+    expect(shouldRequestNotificationPermission({ ...base, supported: false, permission: "default", attempted: false })).toBe(false);
+    expect(shouldRequestNotificationPermission({ ...base, permission: "default", attempted: true })).toBe(false);
+    // Denied: browser blocks re-prompt; granted: no prompt needed.
+    expect(shouldRequestNotificationPermission({ ...base, permission: "denied", attempted: false })).toBe(false);
+    expect(shouldRequestNotificationPermission({ ...base, permission: "granted", attempted: false })).toBe(false);
+  });
+  it("one Allow subscribes silently, enabling reminders + chatroom together", () => {
+    expect(shouldSubscribeSilently({ ...base, permission: "granted" })).toBe(true);
+    expect(shouldSubscribeSilently({ ...base, standalone: false, permission: "granted" })).toBe(false);
+    expect(shouldSubscribeSilently({ ...base, permission: "denied" })).toBe(false);
+    expect(shouldSubscribeSilently({ ...base, permission: "default" })).toBe(false);
+  });
+  it("detects installed app display modes", () => {
+    expect(isStandaloneDisplay({ displayModeStandalone: true })).toBe(true);
+    expect(isStandaloneDisplay({ displayModeStandalone: false, navigatorStandalone: true })).toBe(true);
+    expect(isStandaloneDisplay({ displayModeStandalone: false })).toBe(false);
+  });
+});
+
+describe("chatroom push", () => {
+  const now = new Date("2026-12-14T19:45:00.000Z");
+  const sub = (userId: string, minutesAgo: number | null) => ({
+    userId,
+    lastChatPushAt: minutesAgo === null ? null : new Date(now.getTime() - minutesAgo * 60_000),
+  });
+
+  it("excludes the sender and throttles to one push per device per 5 minutes", () => {
+    const subs = [sub("sender", null), sub("ada", null), sub("bola", 2), sub("chi", 6), sub("ada", 1)];
+    const picked = selectChatPushRecipients(subs, "sender", now);
+    expect(picked.map((s) => s.userId)).toEqual(["ada", "chi"]);
+    // Announcement bypasses the throttle but still excludes sender.
+    expect(selectChatPushRecipients(subs, "sender", now, true).map((s) => s.userId))
+      .toEqual(["ada", "bola", "chi", "ada"]);
+  });
+
+  it("formats text, image and announcement previews without emails", () => {
+    expect(chatPushPreview({ senderName: "Ada", body: "Who is revising Physics?", hasImage: false }))
+      .toEqual({ title: "Tech Genius Chatroom", body: "Ada: Who is revising Physics?", url: "/chatroom", tag: "tg-chatroom" });
+    expect(chatPushPreview({ senderName: "Ada", body: "", hasImage: true }).body)
+      .toBe("Ada sent an image");
+    expect(chatPushPreview({ senderName: "Ada", body: "see this diagram", hasImage: true }).body)
+      .toBe("Ada sent an image: see this diagram");
+    const long = chatPushPreview({ senderName: "Ada", body: "x".repeat(300), hasImage: false });
+    expect(long.body.length).toBeLessThanOrEqual(121);
+    expect(announcementPushPreview("Mock league Saturday 10am"))
+      .toEqual({ title: "Tech Genius Chatroom announcement", body: "Mock league Saturday 10am", url: "/chatroom", tag: "tg-chatroom" });
   });
 });

@@ -21,7 +21,7 @@
  * - API calls and non-GET requests: network only, never cached
  *   (exam answers, auth, subscriptions, payments untouched).
  */
-const CACHE = "tg-jamb-shell-v6";
+const CACHE = "tg-jamb-shell-v7";
 const SHELL = [
   "/offline.html",
   "/manifest.json",
@@ -119,16 +119,19 @@ self.addEventListener("fetch", (event) => {
   }
 });
 
-/* Push study reminders: show the notification, tap opens practice. */
+/* Push notifications (study reminders + chatroom): show the
+ * notification, tap opens its page. Same-tag chat pushes
+ * replace the previous one instead of stacking. */
 self.addEventListener("push", (event) => {
-  let data = { title: "Tech Genius JAMB Practice", body: "Time to practise.", url: "/practice" };
+  let data = { title: "Tech Genius JAMB Practice", body: "Time to practise.", url: "/practice", tag: "tg-study-reminder" };
   try { data = { ...data, ...event.data.json() }; } catch (e) { /* keep defaults */ }
   event.waitUntil(
     self.registration.showNotification(data.title, {
       body: data.body,
       icon: "/icons/icon-192.png",
       badge: "/icons/icon-192.png",
-      tag: "tg-study-reminder",
+      tag: data.tag || "tg-study-reminder",
+      renotify: true,
       data: { url: data.url || "/practice" },
     }),
   );

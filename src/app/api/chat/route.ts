@@ -1,9 +1,11 @@
-import { NextResponse } from "next/server";
+import { NextResponse, after } from "next/server";
 import { prisma } from "@/lib/prisma";
 import { getCurrentUser } from "@/lib/auth";
 import { isAdminEmail } from "@/lib/admin";
 import { CHAT_ANNOUNCEMENT_ID, CHAT_BANNED_MESSAGE, CHAT_PAGE_SIZE, canPostToChat, chatCooldownRetryAfterSeconds, chatQuoteView, splitChatPage, validateChatCaption, validateChatImage, validateChatReplyTarget } from "@/lib/chat";
 import { CHAT_IP_RULE, chatIpKey, clientIp, isBlocked, recordHit, retryAfterMessage } from "@/lib/rateLimit";
+import { chatPushPreview } from "@/lib/push";
+import { sendChatPush } from "@/lib/push.server";
 
 /** Student chatroom: every signed-in user reads and posts.
  * GET latest messages (oldest first for display), or with
@@ -176,5 +178,16 @@ export async function POST(request: Request) {
   if (result.kind === "invalidReply")
     return NextResponse.json({ error: "That message is no longer available to reply to." }, { status: 400 });
   await recordHit(ipKey, CHAT_IP_RULE);
+  // Live push to opted-in installed-app devices of other
+  // students, after the response so posting is never slowed
+  // or blocked by push delivery. Throttled per device.
+  after(async () => {
+    await sendChatPush({
+      senderId: user.id,
+      payload: chatPushPreview({
+        senderName: user.name, body: parsed.body, hasImage: Boolean(image),
+      }),
+    }).catch(() => {});
+  });
   return NextResponse.json({ ok: true, id: result.id });
 }

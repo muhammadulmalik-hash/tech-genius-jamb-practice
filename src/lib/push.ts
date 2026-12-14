@@ -1,4 +1,7 @@
-/** Pure helpers for push study reminders (opt-in, every 2 hours). */
+/** Pure helpers for push notifications. One native permission
+ * decision in the installed app controls BOTH kinds: JAMB study
+ * reminders (every 2 hours) and chatroom message push. There is
+ * no notifications button or custom popup anywhere. */
 
 /** Reminders only inside sensible hours, Nigeria time (WAT = UTC+1). */
 export const PUSH_START_HOUR_WAT = 7;
@@ -57,4 +60,100 @@ export function base64UrlToBuffer(s: string): Buffer {
 }
 export function bufferToBase64Url(b: Buffer): string {
   return b.toString("base64").replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
+}
+
+/** Installed-app (standalone) detection inputs, kept pure for tests. */
+export function isStandaloneDisplay(input: {
+  displayModeStandalone: boolean;
+  navigatorStandalone?: boolean;
+}): boolean {
+  return input.displayModeStandalone || input.navigatorStandalone === true;
+}
+
+export type NotificationPermissionState = "default" | "granted" | "denied";
+
+/**
+ * When to trigger the phone's own native permission prompt:
+ * only on first open of the INSTALLED app, signed in, with
+ * permission not yet decided and no earlier attempt recorded.
+ * Plain website browser: never. Granted: subscribe silently
+ * (no prompt). Denied: never re-prompt (browser blocks it).
+ */
+export function shouldRequestNotificationPermission(input: {
+  standalone: boolean;
+  signedIn: boolean;
+  supported: boolean;
+  permission: NotificationPermissionState;
+  attempted: boolean;
+}): boolean {
+  return input.standalone && input.signedIn && input.supported &&
+    input.permission === "default" && !input.attempted;
+}
+
+/** Granted permission (new Allow or earlier) means subscribe
+ * this device silently — enabling reminders + chatroom push. */
+export function shouldSubscribeSilently(input: {
+  standalone: boolean;
+  signedIn: boolean;
+  supported: boolean;
+  permission: NotificationPermissionState;
+}): boolean {
+  return input.standalone && input.signedIn && input.supported && input.permission === "granted";
+}
+
+/** Chat push anti-spam: at most one per device per 5 minutes.
+ * Messages inside the window still badge the Chatroom link;
+ * the next push after the window carries the latest preview.
+ * Announcements bypass this (admin, important, rare). */
+export const CHAT_PUSH_THROTTLE_MS = 5 * 60 * 1000;
+
+export interface ChatPushSubscription {
+  userId: string;
+  lastChatPushAt: Date | null;
+}
+
+/** Recipients: opted-in devices of everyone except the sender,
+ * throttled per device unless bypassed (announcement). Banned
+ * students can read, so their devices may receive pushes. */
+export function selectChatPushRecipients<T extends ChatPushSubscription>(
+  subs: T[],
+  senderId: string,
+  now: Date,
+  bypassThrottle = false,
+): T[] {
+  return subs.filter((sub) =>
+    sub.userId !== senderId &&
+    (bypassThrottle || !sub.lastChatPushAt ||
+      now.getTime() - sub.lastChatPushAt.getTime() >= CHAT_PUSH_THROTTLE_MS));
+}
+
+function excerpt(text: string, max = 80): string {
+  const clean = text.replace(/\s+/g, " ").trim();
+  return clean.length > max ? `${clean.slice(0, max)}…` : clean;
+}
+
+/** Chatroom message push: sender display name + short preview
+ * only — never emails. Tap opens the chatroom. */
+export function chatPushPreview(input: {
+  senderName: string;
+  body: string;
+  hasImage: boolean;
+}): { title: string; body: string; url: string; tag: string } {
+  const caption = excerpt(input.body);
+  const body = input.hasImage
+    ? `${input.senderName} sent an image${caption ? `: ${caption}` : ""}`
+    : `${input.senderName}: ${caption}`;
+  return { title: "Tech Genius Chatroom", body: excerpt(body, 120), url: "/chatroom", tag: "tg-chatroom" };
+}
+
+/** Admin announcement push (always sent, bypasses throttle). */
+export function announcementPushPreview(body: string): {
+  title: string; body: string; url: string; tag: string;
+} {
+  return {
+    title: "Tech Genius Chatroom announcement",
+    body: excerpt(body, 120),
+    url: "/chatroom",
+    tag: "tg-chatroom",
+  };
 }

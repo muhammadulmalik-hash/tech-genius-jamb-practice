@@ -8,7 +8,6 @@ import RetryMistakesButton from "@/components/RetryMistakesButton";
 import UtmeCountdown from "@/components/UtmeCountdown";
 import StreakCard from "@/components/StreakCard";
 import ParentLinkManager from "@/components/ParentLinkManager";
-import PushReminders from "@/components/PushReminders";
 import ProfilePictureManager from "@/components/ProfilePictureManager";
 import { computeStreak } from "@/lib/streak";
 import { sessionsFromAttempts } from "@/lib/progressSummary";
@@ -225,7 +224,6 @@ export default async function AccountPage() {
       <div className={styles.sectionHead}><div><p>Support circle</p><h2>Parent &amp; centre</h2></div></div>
       <div className={`${styles.grid} ${styles.gridEqual}`}>
       <ParentLinkManager initialLinks={parentLinks} />
-      <PushReminders />
       <div className="card">
         <h2 className="section-title">Tutorial centre</h2>
         {centreMembership ? (
