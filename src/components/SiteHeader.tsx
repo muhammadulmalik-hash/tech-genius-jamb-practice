@@ -91,6 +91,11 @@ export default function SiteHeader({ signedIn }: { signedIn: boolean }) {
             <Link href="/waec" className={linkClass}>
               WAEC/GCE
             </Link>
+            {signedIn && (
+              <Link href="/chatroom" className={linkClass}>
+                Chatroom
+              </Link>
+            )}
             {signedIn ? (
               <Link href="/account" className="btn btn-primary btn-sm ml-1">
                 My account

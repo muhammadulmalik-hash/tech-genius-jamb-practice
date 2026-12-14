@@ -90,6 +90,8 @@ model User {
   explanationUsages    ExplanationUsage[]
   pushSubscriptions    PushSubscription[]
   flashcardFlips       FlashcardFlip[]
+  chatMessages         ChatMessage[]
+  chatReports          ChatReport[]
 }
 
 /// One signed-in session: the token itself lives only in the
@@ -796,4 +798,37 @@ model PushConfig {
   id         Int    @id
   publicKey  String
   privateJwk String
+}
+
+/// One message in the student chatroom (all signed-in users).
+/// Soft-deleted by its author or an admin: deletedAt set, body
+/// kept for moderation records, never served to students again.
+model ChatMessage {
+  id        String    @id @default(cuid())
+  userId    String
+  body      String
+  deletedAt DateTime?
+  createdAt DateTime  @default(now())
+
+  user    User         @relation(fields: [userId], references: [id], onDelete: Cascade)
+  reports ChatReport[]
+
+  @@index([createdAt])
+  @@index([userId, createdAt])
+}
+
+/// A student's report of a chatroom message, reviewed in the
+/// secret admin. One report per student per message.
+model ChatReport {
+  id         String   @id @default(cuid())
+  messageId  String
+  reporterId String
+  status     String   @default("open")
+  createdAt  DateTime @default(now())
+
+  message  ChatMessage @relation(fields: [messageId], references: [id], onDelete: Cascade)
+  reporter User        @relation(fields: [reporterId], references: [id], onDelete: Cascade)
+
+  @@unique([messageId, reporterId])
+  @@index([status, createdAt])
 }

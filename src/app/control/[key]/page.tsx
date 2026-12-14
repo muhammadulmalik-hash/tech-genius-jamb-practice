@@ -41,6 +41,22 @@ export default async function AdminPage({ params, searchParams }: { params: Prom
     revalidatePath(`/control/${key}`);
   }
 
+  async function moderateChat(formData: FormData) {
+    "use server";
+    const me = await getCurrentUser();
+    if (!me || !isAdminEmail(me.email) || !prisma) return;
+    const messageId = String(formData.get("messageId") ?? "");
+    const action = String(formData.get("action") ?? "");
+    if (!messageId) return;
+    if (action === "delete") {
+      await prisma.chatMessage.update({ where: { id: messageId }, data: { deletedAt: new Date() } });
+      await prisma.chatReport.updateMany({ where: { messageId, status: "open" }, data: { status: "reviewed" } });
+    } else if (action === "dismiss") {
+      await prisma.chatReport.updateMany({ where: { messageId, status: "open" }, data: { status: "dismissed" } });
+    }
+    revalidatePath(`/control/${key}`);
+  }
+
   async function syncAllToResend() {
     "use server";
     const me = await getCurrentUser();
@@ -55,7 +71,7 @@ export default async function AdminPage({ params, searchParams }: { params: Prom
   }
 
   const [userCount, newUsers7, activeSubs, paidAgg, openFlags, attemptCount,
-    users, payments, subscriptions, flags, banks1, banks2, waecPapers] = await Promise.all([
+    users, payments, subscriptions, flags, chatReports, chatMessages, banks1, banks2, waecPapers] = await Promise.all([
     db.user.count(),
     db.user.count({ where: { createdAt: { gte: since7 } } }),
     db.subscription.count({ where: { endsAt: { gt: now } } }),
@@ -66,6 +82,8 @@ export default async function AdminPage({ params, searchParams }: { params: Prom
     db.payment.findMany({ orderBy: { createdAt: "desc" }, take: 50, select: { id: true, amountKobo: true, status: true, reference: true, paidAt: true, createdAt: true, user: { select: { name: true, email: true } } } }),
     db.subscription.findMany({ orderBy: { endsAt: "desc" }, take: 50, include: { user: { select: { name: true, email: true } } } }),
     db.questionReport.findMany({ orderBy: [{ status: "asc" }, { createdAt: "desc" }], take: 100, include: { user: { select: { name: true, email: true } } } }),
+    db.chatReport.findMany({ where: { status: "open" }, orderBy: { createdAt: "desc" }, take: 100, include: { reporter: { select: { name: true, email: true } }, message: { include: { user: { select: { name: true, email: true } } } } } }).catch(() => []),
+    db.chatMessage.findMany({ where: { deletedAt: null }, orderBy: { createdAt: "desc" }, take: 50, include: { user: { select: { name: true, email: true } } } }).catch(() => []),
     loadAllBanks(1).catch(() => null),
     loadAllBanks(2).catch(() => null),
     listWaecPapers().catch(() => []),
@@ -83,7 +101,7 @@ export default async function AdminPage({ params, searchParams }: { params: Prom
     ["Open flagged questions", String(openFlags)],
     ["Finished attempts", String(attemptCount)],
   ];
-  const sections = ["Overview", "Flagged", "Users", "Payments", "Subscriptions", "Content"];
+  const sections = ["Overview", "Flagged", "Chat", "Users", "Payments", "Subscriptions", "Content"];
 
   return (
     <main className={styles.wrap}>
@@ -91,7 +109,7 @@ export default async function AdminPage({ params, searchParams }: { params: Prom
         <p className={styles.eyebrow}>Tech Genius · Private control</p>
         <h1>Site admin</h1>
         <p>Signed in as {user.email}. This page is hidden: no public links, not indexed, admin account only.</p>
-        <nav className={styles.nav}>{sections.map((s) => <a key={s} href={`#${s.toLowerCase()}`}>{s}{s === "Flagged" && openFlags ? ` (${openFlags})` : ""}</a>)}</nav>
+        <nav className={styles.nav}>{sections.map((s) => <a key={s} href={`#${s.toLowerCase()}`}>{s}{s === "Flagged" && openFlags ? ` (${openFlags})` : ""}{s === "Chat" && chatReports.length ? ` (${chatReports.length})` : ""}</a>)}</nav>
       </header>
 
       <section id="overview" className={styles.card}>
@@ -117,6 +135,39 @@ export default async function AdminPage({ params, searchParams }: { params: Prom
                 <button name="status" value="reviewed">Mark reviewed</button>
                 <button name="status" value="dismissed">Dismiss</button>
               </> : <button name="status" value="open">Reopen</button>}
+            </form>
+          </article>
+        ))}
+      </section>
+
+      <section id="chat" className={styles.card}>
+        <h2>Chatroom {chatReports.length ? `· ${chatReports.length} open report${chatReports.length === 1 ? "" : "s"}` : ""}</h2>
+        <p className={styles.muted}>Reported messages first. Delete removes a message for every student; dismiss keeps it and closes the reports.</p>
+        {chatReports.length === 0 ? <p className={styles.muted}>No open chat reports.</p> : chatReports.map((r) => (
+          <article key={r.id} className={styles.row}>
+            <div>
+              <strong>{r.message.user.name}</strong><span className={styles.badgeOpen}>reported</span>
+              <p>“{r.message.body}”</p>
+              <p className={styles.muted}>By {r.message.user.email} · {fmtDate(r.message.createdAt)} · reported by {r.reporter.name} ({r.reporter.email})</p>
+            </div>
+            <form action={moderateChat} className={styles.actions}>
+              <input type="hidden" name="messageId" value={r.messageId} />
+              <button name="action" value="delete">Delete message</button>
+              <button name="action" value="dismiss">Dismiss report</button>
+            </form>
+          </article>
+        ))}
+        <h3>Latest messages</h3>
+        {chatMessages.length === 0 ? <p className={styles.muted}>No chat messages yet.</p> : chatMessages.map((m) => (
+          <article key={m.id} className={styles.row}>
+            <div>
+              <strong>{m.user.name}</strong>
+              <p>“{m.body}”</p>
+              <p className={styles.muted}>{m.user.email} · {fmtDate(m.createdAt)}</p>
+            </div>
+            <form action={moderateChat} className={styles.actions}>
+              <input type="hidden" name="messageId" value={m.id} />
+              <button name="action" value="delete">Delete</button>
             </form>
           </article>
         ))}
