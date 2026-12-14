@@ -6,6 +6,7 @@ import { CHAT_ANNOUNCEMENT_ID, CHAT_BANNED_MESSAGE, CHAT_PAGE_SIZE, canPostToCha
 import { CHAT_IP_RULE, chatIpKey, clientIp, isBlocked, recordHit, retryAfterMessage } from "@/lib/rateLimit";
 import { chatPushPreview } from "@/lib/push";
 import { sendChatPush } from "@/lib/push.server";
+import { getBotStatus, maybeRunChatBot, noteStudentMessage } from "@/lib/chatBot.server";
 
 /** Student chatroom: every signed-in user reads and posts.
  * GET latest messages (oldest first for display), or with
@@ -35,6 +36,9 @@ export async function GET(request: Request) {
     if (!cursor) return NextResponse.json({ error: "Could not load older messages." }, { status: 400 });
     olderThan = cursor;
   }
+  // Tech Genius Bot: a due prompt/reply/closing posts before
+  // the latest batch is read, so it appears in this poll.
+  if (!olderThan) await maybeRunChatBot();
   const fetched = await prisma.chatMessage.findMany({
     where: {
       deletedAt: null,
@@ -48,8 +52,8 @@ export async function GET(request: Request) {
     orderBy: [{ createdAt: "desc" }, { id: "desc" }],
     // One extra row proves whether another older batch exists.
     take: CHAT_PAGE_SIZE + 1,
-    select: { id: true, body: true, userId: true, imageType: true, createdAt: true, user: { select: { name: true } },
-      replyTo: { select: { id: true, body: true, imageType: true, deletedAt: true, user: { select: { name: true } } } } },
+    select: { id: true, body: true, userId: true, imageType: true, isBot: true, createdAt: true, user: { select: { name: true } },
+      replyTo: { select: { id: true, body: true, imageType: true, isBot: true, deletedAt: true, user: { select: { name: true } } } } },
   });
   const { rows, hasMore } = splitChatPage(fetched);
   const deletedIds = olderThan ? [] : (await prisma.chatMessage.findMany({
@@ -74,8 +78,10 @@ export async function GET(request: Request) {
     hasMore,
     deletedIds,
     announcement: announcement ? { body: announcement.body, updatedAt: announcement.updatedAt.toISOString() } : null,
+    // Bot session status is admin-only control data.
+    ...(admin ? { bot: await getBotStatus() } : {}),
     messages: rows.reverse().map((m) => ({
-      id: m.id, body: m.body, name: m.user.name, mine: m.userId === user.id,
+      id: m.id, body: m.body, name: m.user.name, mine: m.userId === user.id, isBot: m.isBot,
       ...(admin ? { authorId: m.userId } : {}),
       hasImage: Boolean(m.imageType),
       // Quote carries author name/excerpt only — never the
@@ -152,18 +158,20 @@ export async function POST(request: Request) {
     }
     // Reply target must be a live chatroom message; replying
     // to a deleted or nonexistent message is refused.
+    let replyToIsBot = false;
     if (replyTarget.replyToId) {
       const original = await tx.chatMessage.findUnique({
-        where: { id: replyTarget.replyToId }, select: { deletedAt: true },
+        where: { id: replyTarget.replyToId }, select: { deletedAt: true, isBot: true },
       });
       if (!original || original.deletedAt) return { kind: "invalidReply" as const };
+      replyToIsBot = original.isBot;
     }
     const row = await tx.chatMessage.create({ data: {
       userId: user.id, body: parsed.body,
       image: image?.bytes ?? null, imageType: image?.type ?? null,
       replyToId: replyTarget.replyToId,
     } });
-    return { kind: "sent" as const, id: row.id };
+    return { kind: "sent" as const, id: row.id, replyToIsBot };
   });
   if (result.kind === "cooldown")
     return NextResponse.json(
@@ -178,6 +186,13 @@ export async function POST(request: Request) {
   if (result.kind === "invalidReply")
     return NextResponse.json({ error: "That message is no longer available to reply to." }, { status: 400 });
   await recordHit(ipKey, CHAT_IP_RULE);
+  // Bot: student activity resumes prompts; replying to or
+  // mentioning the bot queues one helpful reply. Best-effort.
+  await noteStudentMessage({
+    userId: user.id, userName: user.name,
+    body: parsed.body, messageId: result.id, replyToIsBot: result.replyToIsBot,
+    isAdmin: isAdminEmail(user.email),
+  });
   // Live push to opted-in installed-app devices of other
   // students, after the response so posting is never slowed
   // or blocked by push delivery. Throttled per device.

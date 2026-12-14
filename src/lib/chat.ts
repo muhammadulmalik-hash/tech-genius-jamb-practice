@@ -26,6 +26,8 @@ export type ChatValidation = { ok: true; body: string } | { ok: false; error: st
 /** Quoted original shown inside a reply (swipe-to-reply). */
 export type ChatQuoteView = {
   id: string; name: string; excerpt: string; hasImage: boolean; deleted: boolean;
+  /** Quoted original was a Tech Genius Bot message. */
+  isBot?: boolean;
 };
 
 /** A message as the chatroom page displays it. */
@@ -35,6 +37,8 @@ export type ChatMessageView = {
   authorId?: string;
   /** Quoted original when this message is a reply. */
   replyTo?: ChatQuoteView | null;
+  /** Tech Genius Bot message: UI shows a BOT label. */
+  isBot?: boolean;
 };
 
 export const CHAT_DELETED_QUOTE = "This message was deleted";
@@ -46,7 +50,7 @@ export const CHAT_QUOTE_EXCERPT_MAX = 140;
  * deleted note, so replies never leak removed content.
  */
 export function chatQuoteView(original: {
-  id: string; body: string; imageType: string | null; deletedAt: Date | null; name: string;
+  id: string; body: string; imageType: string | null; deletedAt: Date | null; name: string; isBot?: boolean;
 } | null | undefined): ChatQuoteView {
   if (!original || original.deletedAt)
     return { id: original?.id ?? "", name: "", excerpt: CHAT_DELETED_QUOTE, hasImage: false, deleted: true };
@@ -54,7 +58,7 @@ export function chatQuoteView(original: {
   const excerpt = text
     ? (text.length > CHAT_QUOTE_EXCERPT_MAX ? `${text.slice(0, CHAT_QUOTE_EXCERPT_MAX)}…` : text)
     : "Image";
-  return { id: original.id, name: original.name, excerpt, hasImage: Boolean(original.imageType), deleted: false };
+  return { id: original.id, name: original.name, excerpt, hasImage: Boolean(original.imageType), deleted: false, ...(original.isBot ? { isBot: true } : {}) };
 }
 
 /** Shape-check the reply target id sent by the composer. */

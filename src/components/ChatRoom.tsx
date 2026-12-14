@@ -38,6 +38,9 @@ export default function ChatRoom() {
   const replyToRef = useRef<Message | null>(null);
   replyToRef.current = replyTo;
   const [announcementDraft, setAnnouncementDraft] = useState("");
+  // Tech Genius Bot session (admin controls only).
+  const [bot, setBot] = useState<{ active: boolean; endsAt: string | null } | null>(null);
+  const [botDuration, setBotDuration] = useState("60");
   const [imageFile, setImageFile] = useState<File | null>(null);
   const [imagePreview, setImagePreview] = useState<string | null>(null);
   const fileRef = useRef<HTMLInputElement>(null);
@@ -73,6 +76,7 @@ export default function ChatRoom() {
         // the reply selection instead of quoting removed text.
         if (replyToRef.current && (data.deletedIds ?? []).includes(replyToRef.current.id)) setReplyTo(null);
         setIsAdmin(Boolean(data.isAdmin));
+        if (data.bot) setBot(data.bot);
         setBanned(data.banned ?? null);
         if ("announcement" in data) {
           setAnnouncement(data.announcement?.body ?? null);
@@ -290,6 +294,23 @@ export default function ChatRoom() {
     setSending(false);
   }
 
+  async function controlBot(action: "start" | "stop") {
+    setError(""); setNotice("");
+    const res = await fetch("/api/chat/bot", {
+      method: "POST", headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(action === "start"
+        ? { action, durationMinutes: botDuration === "until-stopped" ? null : Number(botDuration) }
+        : { action }),
+    });
+    const data = await res.json().catch(() => ({}));
+    if (!res.ok) setError(data.error ?? "Could not control the bot.");
+    else {
+      setBot(data.bot);
+      setNotice(action === "start" ? "Tech Genius Bot session started." : "Tech Genius Bot stopped.");
+      await load();
+    }
+  }
+
   async function banUser(authorId: string, name: string) {
     const reason = window.prompt(`Ban ${name} from posting in the chatroom? They can still read messages. Reason (optional):`);
     if (reason === null) return;
@@ -329,6 +350,27 @@ export default function ChatRoom() {
           <button onClick={saveAnnouncement} disabled={!announcementDraft.trim()} className="btn btn-primary btn-sm">Publish</button>
         </div>
       )}
+      {isAdmin && (
+        <div className="mt-3 flex shrink-0 flex-wrap items-center gap-2 rounded-2xl bg-emerald-50 px-3 py-2 ring-1 ring-emerald-200">
+          <span className="text-xs font-extrabold uppercase tracking-wide text-emerald-700">Tech Genius Bot</span>
+          <span className="text-xs font-semibold text-slate-700">
+            {bot?.active
+              ? bot.endsAt ? `Running until ${new Date(bot.endsAt).toLocaleTimeString("en-NG", { hour: "numeric", minute: "2-digit" })}` : "Running until stopped"
+              : "Stopped"}
+          </span>
+          {!bot?.active && (<>
+            <select value={botDuration} onChange={(e) => setBotDuration(e.target.value)} aria-label="Bot session duration"
+              className="rounded-full border border-emerald-300 bg-white px-2 py-1 text-xs font-semibold">
+              <option value="30">30 minutes</option>
+              <option value="60">1 hour</option>
+              <option value="120">2 hours</option>
+              <option value="until-stopped">Until stopped</option>
+            </select>
+            <button onClick={() => controlBot("start")} className="btn btn-primary btn-sm">Start bot</button>
+          </>)}
+          {bot?.active && <button onClick={() => controlBot("stop")} className="btn btn-sm bg-red-600 text-white">Stop bot</button>}
+        </div>
+      )}
       <div ref={listRef} onScroll={(e) => { const el = e.currentTarget; nearBottomRef.current = el.scrollHeight - el.scrollTop - el.clientHeight < 160; }}
         className="mt-3 flex min-h-0 flex-1 flex-col gap-2 overflow-y-auto rounded-2xl bg-white p-3 shadow-sm ring-1 ring-slate-200 sm:p-4">
         {hasMoreOlder && messages.length > 0 && (
@@ -347,15 +389,21 @@ export default function ChatRoom() {
               <span aria-hidden className="absolute -left-9 top-2 flex h-7 w-7 items-center justify-center rounded-full bg-tg-blue text-sm font-bold text-white"
                 style={{ opacity: Math.min(1, swipe.dx / 56) }}>↩</span>
             )}
-            <div className={`${m.mine ? "rounded-2xl rounded-br-sm bg-tg-blue px-3.5 py-2 text-white" : "rounded-2xl rounded-bl-sm bg-slate-100 px-3.5 py-2 text-slate-900"}${highlightedId === m.id || (swipe?.id === m.id && swipe.dx >= 56) ? " ring-2 ring-amber-400" : ""}`}>
-              {!m.mine && <p className="text-xs font-bold text-tg-blue-deep">{m.name}</p>}
+            <div className={`${m.mine ? "rounded-2xl rounded-br-sm bg-tg-blue px-3.5 py-2 text-white" : m.isBot ? "rounded-2xl rounded-bl-sm bg-emerald-50 px-3.5 py-2 text-slate-900 ring-1 ring-emerald-200" : "rounded-2xl rounded-bl-sm bg-slate-100 px-3.5 py-2 text-slate-900"}${highlightedId === m.id || (swipe?.id === m.id && swipe.dx >= 56) ? " ring-2 ring-amber-400" : ""}`}>
+              {!m.mine && (
+                <p className="flex items-center gap-1.5 text-xs font-bold text-tg-blue-deep">
+                  {m.isBot && <span aria-hidden className="flex h-5 w-5 items-center justify-center rounded-full bg-emerald-600 text-[9px] font-extrabold text-white">TG</span>}
+                  {m.name}
+                  {m.isBot && <span className="rounded bg-emerald-600 px-1 py-px text-[9px] font-extrabold uppercase tracking-wide text-white">Bot</span>}
+                </p>
+              )}
               {m.replyTo && (
                 <button type="button" onClick={() => jumpToOriginal(m.replyTo!.id)}
                   className={m.mine ? "mb-1 block w-full rounded-lg bg-white/15 px-2 py-1 text-left" : "mb-1 block w-full rounded-lg bg-white px-2 py-1 text-left ring-1 ring-slate-200"}>
                   {m.replyTo.deleted ? (
                     <span className={m.mine ? "text-xs italic text-white/80" : "text-xs italic text-slate-500"}>This message was deleted</span>
                   ) : (<>
-                    <span className={m.mine ? "block text-[11px] font-bold text-white" : "block text-[11px] font-bold text-tg-blue-deep"}>{m.replyTo.name}</span>
+                    <span className={m.mine ? "block text-[11px] font-bold text-white" : "block text-[11px] font-bold text-tg-blue-deep"}>{m.replyTo.name}{m.replyTo.isBot ? " · BOT" : ""}</span>
                     <span className="flex items-center gap-2">
                       {m.replyTo.hasImage && (
                         // eslint-disable-next-line @next/next/no-img-element
@@ -381,7 +429,7 @@ export default function ChatRoom() {
               {!banned && <button onClick={() => startReply(m)} className="text-[11px] font-semibold text-tg-blue-deep">Reply</button>}
               {(m.mine || isAdmin) && <button onClick={() => act(m.id, "delete")} className="ml-2 text-[11px] font-semibold text-red-600">Delete</button>}
               {!m.mine && <button onClick={() => act(m.id, "report")} className="ml-2 text-[11px] font-semibold text-slate-500">Report</button>}
-              {isAdmin && !m.mine && m.authorId && <button onClick={() => banUser(m.authorId!, m.name)} className="ml-2 text-[11px] font-semibold text-red-700">Ban</button>}
+              {isAdmin && !m.mine && !m.isBot && m.authorId && <button onClick={() => banUser(m.authorId!, m.name)} className="ml-2 text-[11px] font-semibold text-red-700">Ban</button>}
             </div>
           </div>
         ))}

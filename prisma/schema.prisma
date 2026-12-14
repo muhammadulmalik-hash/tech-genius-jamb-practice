@@ -819,6 +819,9 @@ model ChatMessage {
   /// Soft-deleting the original keeps the row, so quotes can
   /// show "This message was deleted" without leaking content.
   replyToId String?
+  /// Tech Genius Bot message: clearly labelled BOT in the UI,
+  /// never a fake student. Author is the dedicated bot account.
+  isBot     Boolean   @default(false)
 
   user    User          @relation(fields: [userId], references: [id], onDelete: Cascade)
   reports ChatReport[]
@@ -890,4 +893,45 @@ model ChatReadState {
   updatedAt          DateTime  @updatedAt
 
   user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+}
+
+/// Tech Genius Bot chatroom session (singleton row id
+/// "chatroom"), started/stopped by an admin for a set period.
+/// Prompts and helpful replies are posted by the dedicated bot
+/// account from chatroom polls, atomically under an advisory
+/// lock so concurrent polls never double-post.
+model ChatBotSession {
+  id                  String    @id
+  active              Boolean   @default(false)
+  startedById         String?
+  startedAt           DateTime?
+  endsAt              DateTime?
+  nextPromptAt        DateTime?
+  promptIndex         Int       @default(0)
+  promptsPosted       Int       @default(0)
+  unansweredPrompts   Int       @default(0)
+  lastBotMessageAt    DateTime?
+  updatedAt           DateTime  @updatedAt
+}
+
+/// Queued Tech Genius Bot messages (helpful replies and
+/// first-message welcomes), posted one at a time at most
+/// every 10 seconds by chatroom polls. Welcomes run whether
+/// or not a discussion session is active.
+model ChatBotQueue {
+  id        String   @id @default(cuid())
+  kind      String
+  body      String
+  replyToId String?
+  dueAt     DateTime
+  createdAt DateTime @default(now())
+
+  @@index([dueAt, createdAt])
+}
+
+/// One welcome per student ever: row created atomically when
+/// their first-ever chatroom message is welcomed.
+model ChatWelcome {
+  userId     String   @id
+  welcomedAt DateTime @default(now())
 }

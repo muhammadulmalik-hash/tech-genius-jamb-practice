@@ -17,8 +17,10 @@ export async function POST(request: Request) {
   const targetId = (input as { userId?: unknown } | null)?.userId;
   if (typeof targetId !== "string" || !targetId)
     return NextResponse.json({ error: "Choose a user to ban." }, { status: 400 });
-  const target = await prisma.user.findUnique({ where: { id: targetId }, select: { id: true, email: true, name: true } });
+  const target = await prisma.user.findUnique({ where: { id: targetId }, select: { id: true, email: true, name: true, role: true } });
   if (!target) return NextResponse.json({ error: "User not found." }, { status: 404 });
+  if (target.role === "bot")
+    return NextResponse.json({ error: "The Tech Genius Bot cannot be banned. Stop the bot session instead." }, { status: 400 });
   const check = validateChatBanTarget({
     actorId: me.id, actorIsAdmin: isAdminEmail(me.email),
     targetId: target.id, targetIsAdmin: isAdminEmail(target.email),
