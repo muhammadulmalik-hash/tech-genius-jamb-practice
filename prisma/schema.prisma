@@ -875,14 +875,19 @@ model ChatBan {
 /// Per-student chatroom read point for the header unread
 /// badge: messages (and announcement changes) after these
 /// points badge the Chatroom link until the chatroom is
-/// opened. Created at first badge check with both points at
-/// "now", so existing history never badges anyone.
+/// opened. openedAt is set only when the student actually
+/// opens the chatroom and marks read; while it is null (or
+/// no row exists, e.g. a brand-new account) every available
+/// message from other students counts as unread, so the
+/// badge shows there are messages to check. The badge poll
+/// itself never creates a baseline.
 model ChatReadState {
-  id                 String   @id @default(cuid())
-  userId             String   @unique
-  lastReadAt         DateTime @default(now())
-  announcementReadAt DateTime @default(now())
-  updatedAt          DateTime @updatedAt
+  id                 String    @id @default(cuid())
+  userId             String    @unique
+  lastReadAt         DateTime  @default(now())
+  announcementReadAt DateTime  @default(now())
+  openedAt           DateTime?
+  updatedAt          DateTime  @updatedAt
 
   user User @relation(fields: [userId], references: [id], onDelete: Cascade)
 }
