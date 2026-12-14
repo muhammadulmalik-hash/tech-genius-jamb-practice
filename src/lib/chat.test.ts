@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { CHAT_BANNED_MESSAGE, CHAT_COOLDOWN_MS, canDeleteChatMessage, canPostToChat, chatCooldownRetryAfterSeconds, chatImageAccessible, mergeChatMessages, splitChatPage, validateChatAnnouncement, validateChatBanReason, validateChatBanTarget, validateChatCaption, validateChatImage, validateChatMessage, type ChatMessageView } from "./chat";
+import { CHAT_BANNED_MESSAGE, CHAT_COOLDOWN_MS, CHAT_DELETED_QUOTE, canDeleteChatMessage, canPostToChat, canReplyToChat, chatCooldownRetryAfterSeconds, chatImageAccessible, chatQuoteView, mergeChatMessages, splitChatPage, validateChatAnnouncement, validateChatBanReason, validateChatBanTarget, validateChatCaption, validateChatImage, validateChatMessage, validateChatReplyTarget, type ChatMessageView } from "./chat";
 
 describe("validateChatMessage", () => {
   it("accepts and tidies a normal message", () => {
@@ -136,5 +136,47 @@ describe("chatroom posting ban (read-only)", () => {
     expect(validateChatBanReason(undefined)).toEqual({ ok: true, reason: null });
     expect(validateChatBanReason("  spam  ")).toEqual({ ok: true, reason: "spam" });
     expect(validateChatBanReason("a".repeat(301)).ok).toBe(false);
+  });
+});
+
+describe("swipe-to-reply quotes", () => {
+  const original = { id: "m1", body: "Who is revising Physics tonight?", imageType: null, deletedAt: null, name: "Ada" };
+  it("reply target is optional but must be a sane id", () => {
+    expect(validateChatReplyTarget(undefined)).toEqual({ ok: true, replyToId: null });
+    expect(validateChatReplyTarget("")).toEqual({ ok: true, replyToId: null });
+    expect(validateChatReplyTarget("m1")).toEqual({ ok: true, replyToId: "m1" });
+    expect(validateChatReplyTarget(42).ok).toBe(false);
+    expect(validateChatReplyTarget("x".repeat(101)).ok).toBe(false);
+  });
+  it("quote shows author and excerpt, image messages quote as Image with thumbnail flag", () => {
+    expect(chatQuoteView(original)).toEqual({
+      id: "m1", name: "Ada", excerpt: "Who is revising Physics tonight?", hasImage: false, deleted: false,
+    });
+    expect(chatQuoteView({ ...original, body: "", imageType: "image/jpeg" })).toEqual({
+      id: "m1", name: "Ada", excerpt: "Image", hasImage: true, deleted: false,
+    });
+    const long = chatQuoteView({ ...original, body: "a".repeat(300) });
+    expect(long.excerpt.length).toBeLessThanOrEqual(141);
+    expect(long.excerpt.endsWith("…")).toBe(true);
+  });
+  it("deleted or missing original is fully redacted", () => {
+    const deleted = chatQuoteView({ ...original, imageType: "image/jpeg", deletedAt: new Date() });
+    expect(deleted).toEqual({ id: "m1", name: "", excerpt: CHAT_DELETED_QUOTE, hasImage: false, deleted: true });
+    expect(chatQuoteView(null)).toEqual({ id: "", name: "", excerpt: CHAT_DELETED_QUOTE, hasImage: false, deleted: true });
+  });
+  it("banned user cannot reply (replying is posting, server returns 403)", () => {
+    expect(canReplyToChat({ id: "ban1" })).toBe(false);
+    expect(canReplyToChat(null)).toBe(true);
+  });
+  it("refresh redacts a quote whose original was just deleted", () => {
+    const reply: ChatMessageView = {
+      id: "m2", body: "Me!", name: "Bola", mine: false,
+      createdAt: "2026-12-14T12:02:00.000Z",
+      replyTo: { id: "m1", name: "Ada", excerpt: "Who is revising Physics tonight?", hasImage: false, deleted: false },
+    };
+    const merged = mergeChatMessages([reply], [], ["m1"]);
+    expect(merged[0].replyTo).toEqual({
+      id: "m1", name: "", excerpt: CHAT_DELETED_QUOTE, hasImage: false, deleted: true,
+    });
   });
 });

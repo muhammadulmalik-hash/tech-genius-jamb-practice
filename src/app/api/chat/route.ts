@@ -2,7 +2,7 @@ import { NextResponse } from "next/server";
 import { prisma } from "@/lib/prisma";
 import { getCurrentUser } from "@/lib/auth";
 import { isAdminEmail } from "@/lib/admin";
-import { CHAT_ANNOUNCEMENT_ID, CHAT_BANNED_MESSAGE, CHAT_PAGE_SIZE, canPostToChat, chatCooldownRetryAfterSeconds, splitChatPage, validateChatCaption, validateChatImage } from "@/lib/chat";
+import { CHAT_ANNOUNCEMENT_ID, CHAT_BANNED_MESSAGE, CHAT_PAGE_SIZE, canPostToChat, chatCooldownRetryAfterSeconds, chatQuoteView, splitChatPage, validateChatCaption, validateChatImage, validateChatReplyTarget } from "@/lib/chat";
 import { CHAT_IP_RULE, chatIpKey, clientIp, isBlocked, recordHit, retryAfterMessage } from "@/lib/rateLimit";
 
 /** Student chatroom: every signed-in user reads and posts.
@@ -46,7 +46,8 @@ export async function GET(request: Request) {
     orderBy: [{ createdAt: "desc" }, { id: "desc" }],
     // One extra row proves whether another older batch exists.
     take: CHAT_PAGE_SIZE + 1,
-    select: { id: true, body: true, userId: true, imageType: true, createdAt: true, user: { select: { name: true } } },
+    select: { id: true, body: true, userId: true, imageType: true, createdAt: true, user: { select: { name: true } },
+      replyTo: { select: { id: true, body: true, imageType: true, deletedAt: true, user: { select: { name: true } } } } },
   });
   const { rows, hasMore } = splitChatPage(fetched);
   const deletedIds = olderThan ? [] : (await prisma.chatMessage.findMany({
@@ -75,6 +76,9 @@ export async function GET(request: Request) {
       id: m.id, body: m.body, name: m.user.name, mine: m.userId === user.id,
       ...(admin ? { authorId: m.userId } : {}),
       hasImage: Boolean(m.imageType),
+      // Quote carries author name/excerpt only — never the
+      // original author's id or email for normal students.
+      replyTo: m.replyTo ? chatQuoteView({ ...m.replyTo, name: m.replyTo.user.name }) : null,
       createdAt: m.createdAt.toISOString(),
     })),
   });
@@ -99,11 +103,13 @@ export async function POST(request: Request) {
   if (blocked.blocked)
     return NextResponse.json({ error: `You are sending too fast. ${retryAfterMessage(blocked.retryAfterSeconds)}` }, { status: 429 });
   let captionRaw: unknown = null;
+  let replyToRaw: unknown = null;
   let image: { bytes: Uint8Array<ArrayBuffer>; type: string } | null = null;
   if ((request.headers.get("content-type") ?? "").includes("multipart/form-data")) {
     const form = await request.formData().catch(() => null);
     if (!form) return NextResponse.json({ error: "Could not read that upload." }, { status: 400 });
     captionRaw = form.get("body");
+    replyToRaw = form.get("replyToId");
     const file = form.get("image");
     if (file instanceof File && file.size > 0) {
       const bytes = new Uint8Array(await file.arrayBuffer());
@@ -115,7 +121,10 @@ export async function POST(request: Request) {
     let input: unknown;
     try { input = await request.json(); } catch { return NextResponse.json({ error: "Invalid JSON." }, { status: 400 }); }
     captionRaw = (input as { body?: unknown } | null)?.body;
+    replyToRaw = (input as { replyToId?: unknown } | null)?.replyToId;
   }
+  const replyTarget = validateChatReplyTarget(replyToRaw);
+  if (!replyTarget.ok) return NextResponse.json({ error: replyTarget.error }, { status: 400 });
   const parsed = validateChatCaption(captionRaw, Boolean(image));
   if (!parsed.ok) return NextResponse.json({ error: parsed.error }, { status: 400 });
   // Cooldown, duplicate check and insert in ONE transaction
@@ -139,9 +148,18 @@ export async function POST(request: Request) {
       });
       if (duplicate) return { kind: "duplicate" as const };
     }
+    // Reply target must be a live chatroom message; replying
+    // to a deleted or nonexistent message is refused.
+    if (replyTarget.replyToId) {
+      const original = await tx.chatMessage.findUnique({
+        where: { id: replyTarget.replyToId }, select: { deletedAt: true },
+      });
+      if (!original || original.deletedAt) return { kind: "invalidReply" as const };
+    }
     const row = await tx.chatMessage.create({ data: {
       userId: user.id, body: parsed.body,
       image: image?.bytes ?? null, imageType: image?.type ?? null,
+      replyToId: replyTarget.replyToId,
     } });
     return { kind: "sent" as const, id: row.id };
   });
@@ -155,6 +173,8 @@ export async function POST(request: Request) {
     );
   if (result.kind === "duplicate")
     return NextResponse.json({ error: "You just sent that message." }, { status: 409 });
+  if (result.kind === "invalidReply")
+    return NextResponse.json({ error: "That message is no longer available to reply to." }, { status: 400 });
   await recordHit(ipKey, CHAT_IP_RULE);
   return NextResponse.json({ ok: true, id: result.id });
 }
