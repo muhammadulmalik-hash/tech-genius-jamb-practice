@@ -1,8 +1,10 @@
-import { NextResponse } from "next/server";
+import { NextResponse, after } from "next/server";
 import { prisma } from "@/lib/prisma";
 import { getCurrentUser } from "@/lib/auth";
 import { isAdminEmail } from "@/lib/admin";
 import { CHAT_ANNOUNCEMENT_ID, validateChatAnnouncement } from "@/lib/chat";
+import { announcementPushPreview } from "@/lib/push";
+import { sendChatPush } from "@/lib/push.server";
 
 /** Chatroom-top announcement: admin-only create/update/remove.
  * Students read it through GET /api/chat; they cannot modify it. */
@@ -25,6 +27,15 @@ export async function POST(request: Request) {
     where: { id: CHAT_ANNOUNCEMENT_ID },
     create: { id: CHAT_ANNOUNCEMENT_ID, body: parsed.body, updatedById: gate.user.id },
     update: { body: parsed.body, updatedById: gate.user.id },
+  });
+  // Announcements are important and rare: push to opted-in
+  // devices, bypassing the chat throttle, after responding.
+  after(async () => {
+    await sendChatPush({
+      senderId: gate.user.id,
+      payload: announcementPushPreview(parsed.body),
+      bypassThrottle: true,
+    }).catch(() => {});
   });
   return NextResponse.json({ ok: true, announcement: { body: row.body, updatedAt: row.updatedAt.toISOString() } });
 }

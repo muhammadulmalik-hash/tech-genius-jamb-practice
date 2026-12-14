@@ -3,7 +3,7 @@ import {
   randomBytes, sign as cryptoSign,
 } from "node:crypto";
 import { prisma } from "@/lib/prisma";
-import { base64UrlToBuffer, bufferToBase64Url, isDue, reminderMessage, type PushSubscriptionInput } from "@/lib/push";
+import { base64UrlToBuffer, bufferToBase64Url, isDue, reminderMessage, selectChatPushRecipients, type PushSubscriptionInput } from "@/lib/push";
 
 /**
  * Web Push (RFC 8291 aes128gcm + VAPID) with no extra dependency.
@@ -138,4 +138,48 @@ export async function sendDueReminders(now = new Date()) {
     } else skipped++;
   }
   return { sent, removed, skipped };
+}
+
+/**
+ * Push a chatroom message/announcement to opted-in devices of
+ * everyone except the sender. One native Allow enables this
+ * and study reminders together (same subscription). Throttled
+ * to one chat push per device per 5 minutes unless bypassed
+ * (announcements). Best-effort: callers fire this after the
+ * message is saved and failures never block posting. Dead
+ * subscriptions (404/410) are pruned.
+ */
+export async function sendChatPush(input: {
+  senderId: string;
+  payload: { title: string; body: string; url: string; tag: string };
+  bypassThrottle?: boolean;
+  now?: Date;
+}) {
+  if (!prisma) return { sent: 0, removed: 0, skipped: 0 };
+  const db = prisma;
+  const keys = await getVapidKeys();
+  if (!keys) return { sent: 0, removed: 0, skipped: 0 };
+  const now = input.now ?? new Date();
+  const subs = await db.pushSubscription.findMany({
+    where: { userId: { not: input.senderId } },
+    take: 1000,
+  }).catch(() => []);
+  const recipients = selectChatPushRecipients(subs, input.senderId, now, input.bypassThrottle);
+  let sent = 0, removed = 0;
+  await Promise.all(recipients.map(async (sub) => {
+    const result = await sendPush(
+      { endpoint: sub.endpoint, keys: { p256dh: sub.p256dh, auth: sub.auth } },
+      input.payload, keys,
+    );
+    if (result === "gone") {
+      await db.pushSubscription.delete({ where: { id: sub.id } }).catch(() => {});
+      removed++;
+    } else if (result === "ok") {
+      await db.pushSubscription.update({
+        where: { id: sub.id }, data: { lastChatPushAt: now },
+      }).catch(() => {});
+      sent++;
+    }
+  }));
+  return { sent, removed, skipped: subs.length - recipients.length };
 }

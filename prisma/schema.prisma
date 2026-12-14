@@ -789,6 +789,8 @@ model PushSubscription {
   p256dh     String
   auth       String
   lastSentAt DateTime?
+  /// Last chatroom push to this device (5-minute throttle).
+  lastChatPushAt DateTime?
   createdAt  DateTime  @default(now())
 
   @@index([userId])
