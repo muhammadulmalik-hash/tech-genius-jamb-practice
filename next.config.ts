@@ -30,7 +30,10 @@ const nextConfig: NextConfig = {
    *   Microsoft Clarity (analytics), Sentry (error tracking,
    *   only once a DSN is set), the
    *   Tech Genius CBT site (header logo) and Wikimedia (JAMB
-   *   logo). 'unsafe-inline' stays for scripts and styles:
+   *   logo). blob: in img-src lets the chatroom show the
+   *   pre-send preview of an attached image (an object URL
+   *   created locally in the page); without it the browser
+   *   blocks the preview thumbnail. 'unsafe-inline' stays for scripts and styles:
    *   Next.js needs inline scripts to hydrate, and removing it
    *   would break the exam room — so the policy blocks foreign
    *   scripts, it does not yet block all inline ones.
@@ -53,7 +56,7 @@ const nextConfig: NextConfig = {
       "default-src 'self'",
       "script-src 'self' 'unsafe-inline' https://*.paystack.com https://accounts.google.com https://*.clarity.ms",
       "style-src 'self' 'unsafe-inline'",
-      "img-src 'self' data: https://tech-genius-cbt.vercel.app https://upload.wikimedia.org",
+      "img-src 'self' data: blob: https://tech-genius-cbt.vercel.app https://upload.wikimedia.org",
       "font-src 'self'",
       "connect-src 'self' https://*.paystack.com https://accounts.google.com https://*.clarity.ms https://*.sentry.io",
       "frame-src https://*.paystack.com",
