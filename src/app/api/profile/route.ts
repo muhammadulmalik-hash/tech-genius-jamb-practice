@@ -49,7 +49,11 @@ export async function POST(request: Request) {
   await prisma.user.update({
     where: { id: user.id },
     data: {
-      course: course || null,
+      // A course from the table is stored under its exact listed
+      // name (typed casing variants display the same everywhere);
+      // an unlisted course is stored exactly as typed; blank is
+      // null, which every display renders as "Not set".
+      course: entry ? entry.course : course || null,
       jambSubjects,
     },
   });
