@@ -195,3 +195,86 @@ export function validateChatBanReason(raw: unknown): { ok: true; reason: string 
   if (reason.length > 300) return { ok: false, error: "Keep the ban reason under 300 characters." };
   return { ok: true, reason };
 }
+
+/** Header badge poll: light enough to run on every page. */
+export const CHAT_UNREAD_POLL_MS = 20_000;
+/** Badge display cap: counts above this show as "99+". */
+export const CHAT_UNREAD_BADGE_MAX = 99;
+
+/** Red badge label, or null when there is nothing unread. */
+export function formatChatUnreadBadge(count: number): string | null {
+  if (!Number.isFinite(count) || count <= 0) return null;
+  return count > CHAT_UNREAD_BADGE_MAX ? `${CHAT_UNREAD_BADGE_MAX}+` : String(Math.floor(count));
+}
+
+/**
+ * Unread = other students' live messages after the reader's
+ * last-read point. Own messages never badge their sender and
+ * deleted messages do not count. The API mirrors this with an
+ * indexed query capped at 100 rows (enough for the 99+ badge).
+ */
+export function countChatUnread(
+  messages: { userId: string; deletedAt: Date | null; createdAt: Date }[],
+  userId: string,
+  lastReadAt: Date,
+): number {
+  return messages.filter(
+    (m) => m.userId !== userId && !m.deletedAt && m.createdAt.getTime() > lastReadAt.getTime(),
+  ).length;
+}
+
+/** A new/changed announcement also badges (+1) until the
+ * chatroom is opened — except for the admin who posted it. */
+export function chatAnnouncementUnread(
+  announcement: { updatedAt: Date; updatedById: string | null } | null | undefined,
+  userId: string,
+  announcementReadAt: Date,
+): boolean {
+  return Boolean(
+    announcement &&
+    announcement.updatedById !== userId &&
+    announcement.updatedAt.getTime() > announcementReadAt.getTime(),
+  );
+}
+
+export type ChatReadMark = { through: Date | null; announcementThrough: Date | null };
+
+/** Shape-check a mark-read request; future dates clamp to now
+ * so a skewed phone clock cannot hide future messages. */
+export function validateChatReadMark(
+  input: unknown,
+  now: Date = new Date(),
+): { ok: true; mark: ChatReadMark } | { ok: false; error: string } {
+  const raw = input as { through?: unknown; announcementThrough?: unknown } | null;
+  const parse = (value: unknown): Date | null | undefined => {
+    if (value === null || value === undefined || value === "") return null;
+    if (typeof value !== "string") return undefined;
+    const date = new Date(value);
+    if (Number.isNaN(date.getTime())) return undefined;
+    return date.getTime() > now.getTime() ? now : date;
+  };
+  const through = parse(raw?.through);
+  const announcementThrough = parse(raw?.announcementThrough);
+  if (through === undefined || announcementThrough === undefined || (!through && !announcementThrough))
+    return { ok: false, error: "Could not mark the chatroom as read." };
+  return { ok: true, mark: { through, announcementThrough } };
+}
+
+/**
+ * Apply a mark-read: each point only ever moves forward, so a
+ * stale tab marking an older point cannot resurrect a badge
+ * the student already cleared. Missing fields keep their
+ * existing point; a first-ever mark baselines missing fields
+ * at now, so history never badges a new/existing user.
+ */
+export function nextChatReadState(
+  existing: { lastReadAt: Date; announcementReadAt: Date } | null,
+  mark: ChatReadMark,
+  now: Date = new Date(),
+): { lastReadAt: Date; announcementReadAt: Date } {
+  const later = (a: Date, b: Date | null) => (b && b.getTime() > a.getTime() ? b : a);
+  return {
+    lastReadAt: later(existing?.lastReadAt ?? now, mark.through),
+    announcementReadAt: later(existing?.announcementReadAt ?? now, mark.announcementThrough),
+  };
+}

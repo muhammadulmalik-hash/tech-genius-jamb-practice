@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { CHAT_BANNED_MESSAGE, CHAT_COOLDOWN_MS, CHAT_DELETED_QUOTE, canDeleteChatMessage, canPostToChat, canReplyToChat, chatCooldownRetryAfterSeconds, chatImageAccessible, chatQuoteView, mergeChatMessages, splitChatPage, validateChatAnnouncement, validateChatBanReason, validateChatBanTarget, validateChatCaption, validateChatImage, validateChatMessage, validateChatReplyTarget, type ChatMessageView } from "./chat";
+import { CHAT_BANNED_MESSAGE, CHAT_COOLDOWN_MS, CHAT_DELETED_QUOTE, canDeleteChatMessage, canPostToChat, canReplyToChat, chatAnnouncementUnread, chatCooldownRetryAfterSeconds, countChatUnread, formatChatUnreadBadge, nextChatReadState, validateChatReadMark, chatImageAccessible, chatQuoteView, mergeChatMessages, splitChatPage, validateChatAnnouncement, validateChatBanReason, validateChatBanTarget, validateChatCaption, validateChatImage, validateChatMessage, validateChatReplyTarget, type ChatMessageView } from "./chat";
 
 describe("validateChatMessage", () => {
   it("accepts and tidies a normal message", () => {
@@ -178,5 +178,69 @@ describe("swipe-to-reply quotes", () => {
     expect(merged[0].replyTo).toEqual({
       id: "m1", name: "", excerpt: CHAT_DELETED_QUOTE, hasImage: false, deleted: true,
     });
+  });
+});
+
+describe("chatroom unread badge", () => {
+  const readAt = new Date("2026-12-14T19:00:00.000Z");
+  const msg = (userId: string, minutesAfter: number, deleted = false) => ({
+    userId,
+    deletedAt: deleted ? new Date(readAt.getTime() + minutesAfter * 60_000) : null,
+    createdAt: new Date(readAt.getTime() + minutesAfter * 60_000),
+  });
+
+  it("counts only other students' live messages after the read point", () => {
+    const messages = [
+      msg("ada", -5),        // before read point
+      msg("ada", 1),         // unread
+      msg("me", 2),          // own message never badges sender
+      msg("bola", 3, true),  // deleted does not count
+      msg("bola", 4),        // unread
+    ];
+    expect(countChatUnread(messages, "me", readAt)).toBe(2);
+    // A new message increments others, not the sender.
+    expect(countChatUnread([...messages, msg("me", 5)], "me", readAt)).toBe(2);
+    expect(countChatUnread([...messages, msg("me", 5)], "ada", readAt)).toBe(3);
+  });
+
+  it("badges a new announcement except for the admin who posted it", () => {
+    const announcement = { updatedAt: new Date(readAt.getTime() + 60_000), updatedById: "admin" };
+    expect(chatAnnouncementUnread(announcement, "me", readAt)).toBe(true);
+    expect(chatAnnouncementUnread(announcement, "admin", readAt)).toBe(false);
+    expect(chatAnnouncementUnread(null, "me", readAt)).toBe(false);
+    expect(chatAnnouncementUnread(
+      { updatedAt: readAt, updatedById: "admin" }, "me", readAt)).toBe(false);
+  });
+
+  it("formats the badge with a 99+ cap and hides zero", () => {
+    expect(formatChatUnreadBadge(0)).toBeNull();
+    expect(formatChatUnreadBadge(3)).toBe("3");
+    expect(formatChatUnreadBadge(99)).toBe("99");
+    expect(formatChatUnreadBadge(100)).toBe("99+");
+    expect(formatChatUnreadBadge(500)).toBe("99+");
+  });
+
+  it("mark-read clears and never moves a point backwards", () => {
+    const existing = { lastReadAt: readAt, announcementReadAt: readAt };
+    const later = new Date(readAt.getTime() + 10 * 60_000);
+    const cleared = nextChatReadState(existing, { through: later, announcementThrough: later });
+    expect(cleared).toEqual({ lastReadAt: later, announcementReadAt: later });
+    // A stale tab marking an older point cannot resurrect it.
+    expect(nextChatReadState(cleared, { through: readAt, announcementThrough: null }))
+      .toEqual(cleared);
+    // First-ever mark baselines the missing field at now.
+    expect(nextChatReadState(null, { through: later, announcementThrough: null }, readAt))
+      .toEqual({ lastReadAt: later, announcementReadAt: readAt });
+  });
+
+  it("validates mark-read dates and clamps future clock skew", () => {
+    const now = new Date("2026-12-14T19:30:00.000Z");
+    expect(validateChatReadMark({ through: "2026-12-14T19:29:00.000Z" }, now))
+      .toEqual({ ok: true, mark: { through: new Date("2026-12-14T19:29:00.000Z"), announcementThrough: null } });
+    expect(validateChatReadMark({ through: "2026-12-14T20:30:00.000Z" }, now))
+      .toEqual({ ok: true, mark: { through: now, announcementThrough: null } });
+    expect(validateChatReadMark({}, now).ok).toBe(false);
+    expect(validateChatReadMark({ through: "not-a-date" }, now).ok).toBe(false);
+    expect(validateChatReadMark(null, now).ok).toBe(false);
   });
 });
