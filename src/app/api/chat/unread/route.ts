@@ -13,34 +13,34 @@ import {
  * GET returns only a count — never message content or names.
  * Unread is other students' live messages after the reader's
  * last-read point, plus one for a new/changed announcement.
- * A student with no read state yet is baselined at "now", so
- * existing history never badges a new or existing user; only
- * messages arriving after that first check count. Banned
- * (read-only) students still get the badge. POST marks read
- * up to the point the open chatroom has actually shown. */
+ * A student who has never opened the chatroom — no read
+ * state, or a state with no openedAt (the old poll-created
+ * baseline) — badges for every available message from other
+ * students, so a brand-new account sees there are messages
+ * to check. GET never creates a baseline. Banned
+ * (read-only) students still get the badge. POST is the
+ * genuine open: it marks read up to the point the open
+ * chatroom has actually shown and stamps openedAt. */
 export async function GET() {
   if (!prisma) return NextResponse.json({ error: "Chat is not set up yet." }, { status: 503 });
   const user = await getCurrentUser();
   if (!user) return NextResponse.json({ error: "Sign in first." }, { status: 401 });
   try {
-    let state = await prisma.chatReadState.findUnique({
+    const state = await prisma.chatReadState.findUnique({
       where: { userId: user.id },
-      select: { lastReadAt: true, announcementReadAt: true },
+      select: { lastReadAt: true, announcementReadAt: true, openedAt: true },
     });
-    if (!state) {
-      const now = new Date();
-      state = await prisma.chatReadState.upsert({
-        where: { userId: user.id },
-        create: { userId: user.id, lastReadAt: now, announcementReadAt: now },
-        update: {},
-        select: { lastReadAt: true, announcementReadAt: true },
-      });
-      return NextResponse.json({ unread: 0 });
-    }
+    // Never opened the chatroom: no read point at all, so all
+    // available messages from other students are unread.
+    const neverOpened = !state || !state.openedAt;
     // One row past the badge cap is enough to show "99+";
     // the createdAt index keeps this light on every poll.
     const unreadMessages = await prisma.chatMessage.findMany({
-      where: { deletedAt: null, userId: { not: user.id }, createdAt: { gt: state.lastReadAt } },
+      where: {
+        deletedAt: null,
+        userId: { not: user.id },
+        ...(neverOpened ? {} : { createdAt: { gt: state.lastReadAt } }),
+      },
       select: { id: true },
       take: CHAT_UNREAD_BADGE_MAX + 1,
     });
@@ -49,7 +49,8 @@ export async function GET() {
       select: { updatedAt: true, updatedById: true },
     }).catch(() => null);
     const unread = unreadMessages.length +
-      (chatAnnouncementUnread(announcement, user.id, state.announcementReadAt) ? 1 : 0);
+      (chatAnnouncementUnread(
+        announcement, user.id, neverOpened ? null : state.announcementReadAt) ? 1 : 0);
     return NextResponse.json({ unread });
   } catch {
     // A badge must never break the header (e.g. in the brief
@@ -72,10 +73,13 @@ export async function POST(request: Request) {
       select: { lastReadAt: true, announcementReadAt: true },
     });
     const next = nextChatReadState(existing, parsed.mark);
+    // A mark-read only happens from the open chatroom, so
+    // stamp openedAt: from here the badge counts only
+    // messages after the read point.
     await prisma.chatReadState.upsert({
       where: { userId: user.id },
-      create: { userId: user.id, ...next },
-      update: next,
+      create: { userId: user.id, ...next, openedAt: new Date() },
+      update: { ...next, openedAt: new Date() },
     });
   } catch {
     // Same resilience as GET: marking read failing must not

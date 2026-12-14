@@ -203,6 +203,25 @@ describe("chatroom unread badge", () => {
     expect(countChatUnread([...messages, msg("me", 5)], "ada", readAt)).toBe(3);
   });
 
+  it("badges a never-opened account for available messages", () => {
+    // Brand-new account: no read point, existing messages
+    // from other students are all unread; own and deleted
+    // messages still never count.
+    const messages = [
+      msg("ada", -30), msg("bola", -10), msg("me", -5), msg("ada", -1, true),
+    ];
+    expect(countChatUnread(messages, "me", null)).toBe(2);
+    expect(countChatUnread(messages, "ada", null)).toBe(2);
+    // After opening the chatroom and marking read, cleared;
+    // a later message badges again.
+    expect(countChatUnread(messages, "me", readAt)).toBe(0);
+    expect(countChatUnread([...messages, msg("ada", 2)], "me", readAt)).toBe(1);
+    // An existing announcement is unseen until first open.
+    const announcement = { updatedAt: new Date(readAt.getTime() - 60_000), updatedById: "admin" };
+    expect(chatAnnouncementUnread(announcement, "me", null)).toBe(true);
+    expect(chatAnnouncementUnread(announcement, "admin", null)).toBe(false);
+  });
+
   it("badges a new announcement except for the admin who posted it", () => {
     const announcement = { updatedAt: new Date(readAt.getTime() + 60_000), updatedById: "admin" };
     expect(chatAnnouncementUnread(announcement, "me", readAt)).toBe(true);

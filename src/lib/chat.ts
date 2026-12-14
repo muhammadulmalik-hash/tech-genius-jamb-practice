@@ -210,30 +210,38 @@ export function formatChatUnreadBadge(count: number): string | null {
 /**
  * Unread = other students' live messages after the reader's
  * last-read point. Own messages never badge their sender and
- * deleted messages do not count. The API mirrors this with an
- * indexed query capped at 100 rows (enough for the 99+ badge).
+ * deleted messages do not count. A null read point means the
+ * student has never opened the chatroom (e.g. a brand-new
+ * account): every available message from other students is
+ * unread, so the badge shows there are messages to check.
+ * The API mirrors this with an indexed query capped at 100
+ * rows (enough for the 99+ badge).
  */
 export function countChatUnread(
   messages: { userId: string; deletedAt: Date | null; createdAt: Date }[],
   userId: string,
-  lastReadAt: Date,
+  lastReadAt: Date | null,
 ): number {
   return messages.filter(
-    (m) => m.userId !== userId && !m.deletedAt && m.createdAt.getTime() > lastReadAt.getTime(),
+    (m) => m.userId !== userId && !m.deletedAt &&
+      (lastReadAt === null || m.createdAt.getTime() > lastReadAt.getTime()),
   ).length;
 }
 
 /** A new/changed announcement also badges (+1) until the
- * chatroom is opened — except for the admin who posted it. */
+ * chatroom is opened — except for the admin who posted it.
+ * A null read point (never opened the chatroom) means any
+ * current announcement is unseen. */
 export function chatAnnouncementUnread(
   announcement: { updatedAt: Date; updatedById: string | null } | null | undefined,
   userId: string,
-  announcementReadAt: Date,
+  announcementReadAt: Date | null,
 ): boolean {
   return Boolean(
     announcement &&
     announcement.updatedById !== userId &&
-    announcement.updatedAt.getTime() > announcementReadAt.getTime(),
+    (announcementReadAt === null ||
+      announcement.updatedAt.getTime() > announcementReadAt.getTime()),
   );
 }
 
@@ -264,8 +272,8 @@ export function validateChatReadMark(
  * Apply a mark-read: each point only ever moves forward, so a
  * stale tab marking an older point cannot resurrect a badge
  * the student already cleared. Missing fields keep their
- * existing point; a first-ever mark baselines missing fields
- * at now, so history never badges a new/existing user.
+ * existing point; a first-ever mark (the student opening the
+ * chatroom) baselines missing fields at now.
  */
 export function nextChatReadState(
   existing: { lastReadAt: Date; announcementReadAt: Date } | null,
