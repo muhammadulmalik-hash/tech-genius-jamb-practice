@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { announcementPushPreview, chatPushPreview, isDue, isReminderHour, isStandaloneDisplay, parseSubscription, reminderMessage, selectChatPushRecipients, shouldRequestNotificationPermission, shouldSubscribeSilently, watHour } from "./push";
+import { announcementPushPreview, chatPushPreview, isDue, isReminderHour, isStandaloneDisplay, LEGACY_NOTIFICATION_PROMPT_ATTEMPT_KEY, NOTIFICATION_PROMPT_ATTEMPT_KEY, NOTIFICATION_PROMPT_GESTURE_EVENTS, parseSubscription, promptAttemptRecorded, reminderMessage, selectChatPushRecipients, shouldRecordPromptAttempt, shouldRequestNotificationPermission, shouldSubscribeSilently, watHour } from "./push";
 
 describe("push reminders", () => {
   it("uses Nigeria time for sensible hours", () => {
@@ -52,7 +52,28 @@ describe("native-prompt-only opt-in (no button, no custom popup)", () => {
   it("detects installed app display modes", () => {
     expect(isStandaloneDisplay({ displayModeStandalone: true })).toBe(true);
     expect(isStandaloneDisplay({ displayModeStandalone: false, navigatorStandalone: true })).toBe(true);
+    // Chrome home-screen installs can surface as minimal-ui.
+    expect(isStandaloneDisplay({ displayModeStandalone: false, displayModeMinimalUi: true })).toBe(true);
+    expect(isStandaloneDisplay({ displayModeStandalone: false, displayModeFullscreen: true })).toBe(true);
+    expect(isStandaloneDisplay({ displayModeStandalone: false, androidAppReferrer: true })).toBe(true);
     expect(isStandaloneDisplay({ displayModeStandalone: false })).toBe(false);
+  });
+  it("versioned attempt flag: legacy stuck phones prompt again", () => {
+    expect(NOTIFICATION_PROMPT_ATTEMPT_KEY).not.toBe(LEGACY_NOTIFICATION_PROMPT_ATTEMPT_KEY);
+    expect(promptAttemptRecorded("1")).toBe(true);
+    expect(promptAttemptRecorded(null)).toBe(false);
+    // Only a granted decision is recorded. Undecided (prompt
+    // never presented / dismissed) keeps the fallback armed;
+    // denied is not recorded so a settings reset re-arms.
+    expect(shouldRecordPromptAttempt("granted")).toBe(true);
+    expect(shouldRecordPromptAttempt("default")).toBe(false);
+    expect(shouldRecordPromptAttempt("denied")).toBe(false);
+    expect(shouldRequestNotificationPermission({ ...base, permission: "default", attempted: promptAttemptRecorded(null) })).toBe(true);
+  });
+  it("gesture fallback uses activation events, not pointerdown", () => {
+    expect(NOTIFICATION_PROMPT_GESTURE_EVENTS).toContain("click");
+    expect(NOTIFICATION_PROMPT_GESTURE_EVENTS).toContain("touchend");
+    expect(NOTIFICATION_PROMPT_GESTURE_EVENTS).not.toContain("pointerdown");
   });
 });
 
