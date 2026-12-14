@@ -175,7 +175,7 @@ export default async function AdminPage({ params, searchParams }: { params: Prom
             <div>
               <strong>{r.message.user.name}</strong><span className={styles.badgeOpen}>reported</span>
               {r.message.body && <p>“{r.message.body}”</p>}
-              {r.message.imageType && <p><a href={`/api/chat/${r.messageId}/image`} target="_blank" rel="noreferrer">{/* eslint-disable-next-line @next/next/no-img-element */}<img src={`/api/chat/${r.messageId}/image`} alt="Reported chat image" style={{ maxWidth: 220, borderRadius: 12 }} /></a></p>}
+              {r.message.imageType && <p><a href={`/api/chat/${r.messageId}/image`} target="_blank" rel="noreferrer"><img src={`/api/chat/${r.messageId}/image`} alt="Reported chat image" style={{ maxWidth: 220, borderRadius: 12 }} /></a></p>}
               <p className={styles.muted}>By {r.message.user.email} · {fmtDate(r.message.createdAt)} · reported by {r.reporter.name} ({r.reporter.email})</p>
             </div>
             <form action={moderateChat} className={styles.actions}>
@@ -191,7 +191,7 @@ export default async function AdminPage({ params, searchParams }: { params: Prom
             <div>
               <strong>{m.user.name}</strong>
               {m.body && <p>“{m.body}”</p>}
-              {m.imageType && <p><a href={`/api/chat/${m.id}/image`} target="_blank" rel="noreferrer">{/* eslint-disable-next-line @next/next/no-img-element */}<img src={`/api/chat/${m.id}/image`} alt="Chat image" style={{ maxWidth: 220, borderRadius: 12 }} /></a></p>}
+              {m.imageType && <p><a href={`/api/chat/${m.id}/image`} target="_blank" rel="noreferrer"><img src={`/api/chat/${m.id}/image`} alt="Chat image" style={{ maxWidth: 220, borderRadius: 12 }} /></a></p>}
               <p className={styles.muted}>{m.user.email} · {fmtDate(m.createdAt)}</p>
             </div>
             <form action={moderateChat} className={styles.actions}>
