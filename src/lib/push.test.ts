@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { announcementPushPreview, chatPushPreview, isDue, isReminderHour, isStandaloneDisplay, LEGACY_NOTIFICATION_PROMPT_ATTEMPT_KEY, NOTIFICATION_PROMPT_ATTEMPT_KEY, NOTIFICATION_PROMPT_GESTURE_EVENTS, parseSubscription, promptAttemptRecorded, reminderMessage, selectChatPushRecipients, shouldRecordPromptAttempt, shouldRequestNotificationPermission, shouldSubscribeSilently, watHour } from "./push";
+import { announcementPushPreview, chatPushPreview, isDue, isReminderHour, isStandaloneDisplay, LEGACY_NOTIFICATION_PROMPT_ATTEMPT_KEYS, NOTIFICATION_PROMPT_COOLDOWN_MS, NOTIFICATION_PROMPT_GESTURE_EVENTS, parseSubscription, promptRequestCooledDown, reminderMessage, selectChatPushRecipients, shouldRequestNotificationPermission, shouldSubscribeSilently, watHour } from "./push";
 
 describe("push reminders", () => {
   it("uses Nigeria time for sensible hours", () => {
@@ -31,17 +31,17 @@ describe("push reminders", () => {
 
 describe("native-prompt-only opt-in (no button, no custom popup)", () => {
   const base = { standalone: true, signedIn: true, supported: true };
-  it("prompts only on first installed-app open, signed in, undecided, not attempted", () => {
-    expect(shouldRequestNotificationPermission({ ...base, permission: "default", attempted: false })).toBe(true);
+  it("prompts in installed app, signed in, undecided — no attempt flag gate", () => {
+    expect(shouldRequestNotificationPermission({ ...base, permission: "default" })).toBe(true);
     // Plain website browser: never prompt.
-    expect(shouldRequestNotificationPermission({ ...base, standalone: false, permission: "default", attempted: false })).toBe(false);
-    // Signed out / unsupported / already attempted: no nagging.
-    expect(shouldRequestNotificationPermission({ ...base, signedIn: false, permission: "default", attempted: false })).toBe(false);
-    expect(shouldRequestNotificationPermission({ ...base, supported: false, permission: "default", attempted: false })).toBe(false);
-    expect(shouldRequestNotificationPermission({ ...base, permission: "default", attempted: true })).toBe(false);
-    // Denied: browser blocks re-prompt; granted: no prompt needed.
-    expect(shouldRequestNotificationPermission({ ...base, permission: "denied", attempted: false })).toBe(false);
-    expect(shouldRequestNotificationPermission({ ...base, permission: "granted", attempted: false })).toBe(false);
+    expect(shouldRequestNotificationPermission({ ...base, standalone: false, permission: "default" })).toBe(false);
+    // Signed out / unsupported: no prompt.
+    expect(shouldRequestNotificationPermission({ ...base, signedIn: false, permission: "default" })).toBe(false);
+    expect(shouldRequestNotificationPermission({ ...base, supported: false, permission: "default" })).toBe(false);
+    // Denied: Chrome blocks re-prompt until settings reset.
+    // Granted: no prompt needed, subscribes silently.
+    expect(shouldRequestNotificationPermission({ ...base, permission: "denied" })).toBe(false);
+    expect(shouldRequestNotificationPermission({ ...base, permission: "granted" })).toBe(false);
   });
   it("one Allow subscribes silently, enabling reminders + chatroom together", () => {
     expect(shouldSubscribeSilently({ ...base, permission: "granted" })).toBe(true);
@@ -58,17 +58,19 @@ describe("native-prompt-only opt-in (no button, no custom popup)", () => {
     expect(isStandaloneDisplay({ displayModeStandalone: false, androidAppReferrer: true })).toBe(true);
     expect(isStandaloneDisplay({ displayModeStandalone: false })).toBe(false);
   });
-  it("versioned attempt flag: legacy stuck phones prompt again", () => {
-    expect(NOTIFICATION_PROMPT_ATTEMPT_KEY).not.toBe(LEGACY_NOTIFICATION_PROMPT_ATTEMPT_KEY);
-    expect(promptAttemptRecorded("1")).toBe(true);
-    expect(promptAttemptRecorded(null)).toBe(false);
-    // Only a granted decision is recorded. Undecided (prompt
-    // never presented / dismissed) keeps the fallback armed;
-    // denied is not recorded so a settings reset re-arms.
-    expect(shouldRecordPromptAttempt("granted")).toBe(true);
-    expect(shouldRecordPromptAttempt("default")).toBe(false);
-    expect(shouldRecordPromptAttempt("denied")).toBe(false);
-    expect(shouldRequestNotificationPermission({ ...base, permission: "default", attempted: promptAttemptRecorded(null) })).toBe(true);
+  it("legacy attempt flags are cleared, never consulted", () => {
+    // Both the v1 flag (set without a prompt ever showing) and
+    // the v2 flag (set on grant, then blocking a later revoke)
+    // are retired: permission state alone gates the prompt, so
+    // a stuck phone prompts again on its next tap.
+    expect(LEGACY_NOTIFICATION_PROMPT_ATTEMPT_KEYS).toContain("tg-notification-prompt-attempted");
+    expect(LEGACY_NOTIFICATION_PROMPT_ATTEMPT_KEYS).toContain("tg-notification-prompt-attempted-v2");
+    expect(shouldRequestNotificationPermission({ ...base, permission: "default" })).toBe(true);
+  });
+  it("every tap retries until decided, touchend+click folded by cooldown", () => {
+    expect(promptRequestCooledDown(null, 10_000)).toBe(true);
+    expect(promptRequestCooledDown(10_000, 10_000 + NOTIFICATION_PROMPT_COOLDOWN_MS - 1)).toBe(false);
+    expect(promptRequestCooledDown(10_000, 10_000 + NOTIFICATION_PROMPT_COOLDOWN_MS)).toBe(true);
   });
   it("gesture fallback uses activation events, not pointerdown", () => {
     expect(NOTIFICATION_PROMPT_GESTURE_EVENTS).toContain("click");
