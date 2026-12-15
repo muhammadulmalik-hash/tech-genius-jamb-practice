@@ -53,29 +53,47 @@ export async function GET() {
     // from that membership's own read point.
     const memberships = await prisma.chatRoomMember.findMany({
       where: { userId: user.id },
-      select: { roomId: true, lastReadAt: true },
+      select: { roomId: true, lastReadAt: true, room: { select: { kind: true, dmPairKey: true } } },
     }).catch(() => []);
+    // DM threads badge only while the friendship stands.
+    const acceptedPairs = new Set((await prisma.chatFriendship.findMany({
+      where: {
+        status: "accepted",
+        OR: [{ requesterId: user.id }, { addresseeId: user.id }],
+      },
+      select: { pairKey: true },
+    }).catch(() => [])).map((f) => f.pairKey));
     let privateUnread = 0;
+    let inboxUnread = 0;
     for (const m of memberships) {
-      if (privateUnread > CHAT_UNREAD_BADGE_MAX) break;
+      const isDm = m.room.kind === "dm";
+      if (isDm && !(m.room.dmPairKey && acceptedPairs.has(m.room.dmPairKey))) continue;
+      const bucket = isDm ? inboxUnread : privateUnread;
+      if (bucket > CHAT_UNREAD_BADGE_MAX) continue;
       const rows = await prisma.chatMessage.findMany({
         where: {
           roomId: m.roomId, deletedAt: null,
           userId: { not: user.id }, createdAt: { gt: m.lastReadAt },
         },
         select: { id: true },
-        take: CHAT_UNREAD_BADGE_MAX + 1 - privateUnread,
+        take: CHAT_UNREAD_BADGE_MAX + 1 - bucket,
       }).catch(() => []);
-      privateUnread += rows.length;
+      if (isDm) inboxUnread += rows.length; else privateUnread += rows.length;
     }
-    const unread = unreadMessages.length + privateUnread +
+    // Pending incoming friend requests badge the Inbox tab.
+    const incomingRequests = await prisma.chatFriendship.count({
+      where: { addresseeId: user.id, status: "pending" },
+    }).catch(() => 0);
+    inboxUnread += incomingRequests;
+    const publicUnread = unreadMessages.length +
       (chatAnnouncementUnread(
         announcement, user.id, neverOpened ? null : state.announcementReadAt) ? 1 : 0);
-    return NextResponse.json({ unread });
+    const unread = publicUnread + privateUnread + inboxUnread;
+    return NextResponse.json({ unread, public: publicUnread, private: privateUnread, inbox: inboxUnread });
   } catch {
     // A badge must never break the header (e.g. in the brief
     // window before the read-state migration has run).
-    return NextResponse.json({ unread: 0 });
+    return NextResponse.json({ unread: 0, public: 0, private: 0, inbox: 0 });
   }
 }
 

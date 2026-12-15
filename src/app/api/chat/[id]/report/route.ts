@@ -3,6 +3,7 @@ import { prisma } from "@/lib/prisma";
 import { getCurrentUser } from "@/lib/auth";
 import { CHAT_REPORT_RULE, chatReportKey, isBlocked, recordHit, retryAfterMessage } from "@/lib/rateLimit";
 import { getRoomMembership } from "@/lib/chatRooms.server";
+import { canDirectChat, dmOtherMember } from "@/lib/chatFriends.server";
 
 /** Report a chatroom message for admin moderation. One report
  * per student per message; reporting your own is refused. */
@@ -23,6 +24,11 @@ export async function POST(_request: Request, { params }: { params: Promise<{ id
     const membership = await getRoomMembership(message.roomId, user.id);
     if (!membership)
       return NextResponse.json({ error: "You are not a member of this room." }, { status: 403 });
+    if (membership.room.kind === "dm") {
+      const other = await dmOtherMember(message.roomId, user.id);
+      if (!other || !(await canDirectChat(user.id, other.userId)))
+        return NextResponse.json({ error: "You can only message friends." }, { status: 403 });
+    }
   }
   if (message.userId === user.id) return NextResponse.json({ error: "That is your own message — delete it instead." }, { status: 400 });
   await recordHit(key, CHAT_REPORT_RULE);

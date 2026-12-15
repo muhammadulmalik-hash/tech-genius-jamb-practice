@@ -20,7 +20,7 @@ export async function POST(request: Request) {
   if (!code) return NextResponse.json({ error: "Enter the room code." }, { status: 400 });
   const db = prisma;
   const room = await db.chatRoom.findUnique({ where: { joinCode: code } }).catch(() => null);
-  if (!room) return NextResponse.json({ error: "That room code was not found." }, { status: 404 });
+  if (!room || room.kind !== "group") return NextResponse.json({ error: "That room code was not found." }, { status: 404 });
   const existing = await db.chatRoomMember.findUnique({
     where: { roomId_userId: { roomId: room.id, userId: user.id } },
     select: { role: true },
@@ -29,7 +29,7 @@ export async function POST(request: Request) {
     return NextResponse.json({ ok: true, status: "member", roomId: room.id, roomName: room.name });
   // Locked group: joining/requesting with the code still works;
   // new plain members can read, only admins post until unlocked.
-  const joined = await db.chatRoomMember.count({ where: { userId: user.id } });
+  const joined = await db.chatRoomMember.count({ where: { userId: user.id, room: { kind: "group" } } });
   if (joined >= CHAT_ROOM_JOIN_LIMIT)
     return NextResponse.json(
       { error: `You are already in ${CHAT_ROOM_JOIN_LIMIT} private rooms — leave one first.` },

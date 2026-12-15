@@ -17,6 +17,8 @@ export async function GET(_request: Request, { params }: { params: Promise<{ id:
   const { id } = await params;
   const membership = await getRoomMembership(id, user.id);
   if (!membership) return NextResponse.json({ error: "You are not a member of this room." }, { status: 403 });
+  if (membership.room.kind === "dm")
+    return NextResponse.json({ error: "Direct chats are managed from your Inbox." }, { status: 403 });
   const db = prisma;
   const members = await db.chatRoomMember.findMany({
     where: { roomId: id },
@@ -48,6 +50,8 @@ export async function PATCH(request: Request, { params }: { params: Promise<{ id
   const { id } = await params;
   const membership = await getRoomMembership(id, user.id);
   if (!membership) return NextResponse.json({ error: "You are not a member of this room." }, { status: 403 });
+  if (membership.room.kind === "dm")
+    return NextResponse.json({ error: "Direct chats are managed from your Inbox." }, { status: 403 });
   if (!canAdministerRoom(membership.role))
     return NextResponse.json({ error: "Only a room admin can change room settings." }, { status: 403 });
   let input: unknown;
@@ -97,6 +101,8 @@ export async function DELETE(_request: Request, { params }: { params: Promise<{ 
   const { id } = await params;
   const membership = await getRoomMembership(id, user.id);
   if (!membership) return NextResponse.json({ error: "You are not a member of this room." }, { status: 403 });
+  if (membership.room.kind === "dm")
+    return NextResponse.json({ error: "Direct chats are managed from your Inbox." }, { status: 403 });
   if (!canAdministerRoom(membership.role))
     return NextResponse.json({ error: "Only a room admin can delete this room." }, { status: 403 });
   await prisma.chatRoom.delete({ where: { id } });

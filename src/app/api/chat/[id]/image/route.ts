@@ -4,6 +4,7 @@ import { getCurrentUser } from "@/lib/auth";
 import { chatImageAccessible } from "@/lib/chat";
 import { isAdminEmail } from "@/lib/admin";
 import { getRoomMembership } from "@/lib/chatRooms.server";
+import { canDirectChat, dmOtherMember } from "@/lib/chatFriends.server";
 
 /** Chat image bytes, signed-in users only. Once the message is
  * deleted the image stops being accessible (404). */
@@ -23,6 +24,11 @@ export async function GET(_request: Request, { params }: { params: Promise<{ id:
     const membership = await getRoomMembership(message.roomId, user.id);
     if (!membership)
       return NextResponse.json({ error: "You are not a member of this room." }, { status: 403 });
+    if (membership.room.kind === "dm") {
+      const other = await dmOtherMember(message.roomId, user.id);
+      if (!other || !(await canDirectChat(user.id, other.userId)))
+        return NextResponse.json({ error: "You can only message friends." }, { status: 403 });
+    }
   }
   return new NextResponse(Buffer.from(message.image), { headers: {
     "Content-Type": message.imageType as string,
