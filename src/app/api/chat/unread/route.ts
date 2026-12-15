@@ -38,6 +38,7 @@ export async function GET() {
     const unreadMessages = await prisma.chatMessage.findMany({
       where: {
         deletedAt: null,
+        roomId: null,
         userId: { not: user.id },
         ...(neverOpened ? {} : { createdAt: { gt: state.lastReadAt } }),
       },
@@ -48,7 +49,26 @@ export async function GET() {
       where: { id: CHAT_ANNOUNCEMENT_ID },
       select: { updatedAt: true, updatedById: true },
     }).catch(() => null);
-    const unread = unreadMessages.length +
+    // Private rooms the student belongs to badge too, each
+    // from that membership's own read point.
+    const memberships = await prisma.chatRoomMember.findMany({
+      where: { userId: user.id },
+      select: { roomId: true, lastReadAt: true },
+    }).catch(() => []);
+    let privateUnread = 0;
+    for (const m of memberships) {
+      if (privateUnread > CHAT_UNREAD_BADGE_MAX) break;
+      const rows = await prisma.chatMessage.findMany({
+        where: {
+          roomId: m.roomId, deletedAt: null,
+          userId: { not: user.id }, createdAt: { gt: m.lastReadAt },
+        },
+        select: { id: true },
+        take: CHAT_UNREAD_BADGE_MAX + 1 - privateUnread,
+      }).catch(() => []);
+      privateUnread += rows.length;
+    }
+    const unread = unreadMessages.length + privateUnread +
       (chatAnnouncementUnread(
         announcement, user.id, neverOpened ? null : state.announcementReadAt) ? 1 : 0);
     return NextResponse.json({ unread });

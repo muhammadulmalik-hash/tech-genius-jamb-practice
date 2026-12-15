@@ -4,7 +4,39 @@ import { mergeChatMessages, type ChatMessageView } from "@/lib/chat";
 
 type Message = ChatMessageView;
 
-export default function ChatRoom() {
+type RoomSummary = {
+  id: string; name: string; description: string; joinRule: string;
+  active: boolean; myRole: string; memberCount: number; unread: number;
+  joinCode?: string;
+};
+type RoomMember = { userId: string; name: string; role: string; mine: boolean };
+
+export default function ChatRoom({ initialRoomId = null, initialJoinCode = null }: {
+  initialRoomId?: string | null;
+  initialJoinCode?: string | null;
+} = {}) {
+  // Public opens by default; Private is the second section.
+  // Invite links land on Private with the code filled in;
+  // push taps land inside the room itself.
+  const [section, setSection] = useState<"public" | "private">(
+    initialRoomId || initialJoinCode ? "private" : "public");
+  const [activeRoomId, setActiveRoomId] = useState<string | null>(initialRoomId);
+  const activeRoomRef = useRef<string | null>(initialRoomId);
+  const sectionRef = useRef(section);
+  sectionRef.current = section;
+  const [rooms, setRooms] = useState<RoomSummary[]>([]);
+  const [pendingRequests, setPendingRequests] = useState<{ roomId: string; roomName: string }[]>([]);
+  const [roomInfo, setRoomInfo] = useState<RoomSummary | null>(null);
+  const [roomMembers, setRoomMembers] = useState<RoomMember[]>([]);
+  const [roomRequests, setRoomRequests] = useState<{ userId: string; name: string }[]>([]);
+  const [showRoomSettings, setShowRoomSettings] = useState(false);
+  const [createName, setCreateName] = useState("");
+  const [createDescription, setCreateDescription] = useState("");
+  const [createRule, setCreateRule] = useState<"free" | "request">("free");
+  const [joinCode, setJoinCode] = useState(initialJoinCode ?? "");
+  const [roomBusy, setRoomBusy] = useState(false);
+  const [attachFile, setAttachFile] = useState<File | null>(null);
+  const attachRef = useRef<HTMLInputElement>(null);
   const [messages, setMessages] = useState<Message[]>([]);
   const [isAdmin, setIsAdmin] = useState(false);
   const [draft, setDraft] = useState("");
@@ -64,8 +96,10 @@ export default function ChatRoom() {
   }, [waitSeconds]);
 
   const load = useCallback(async () => {
+    const roomId = sectionRef.current === "private" ? activeRoomRef.current : null;
+    if (sectionRef.current === "private" && !roomId) return;
     try {
-      const res = await fetch("/api/chat", { cache: "no-store" });
+      const res = await fetch(roomId ? `/api/chat?room=${encodeURIComponent(roomId)}` : "/api/chat", { cache: "no-store" });
       const data = await res.json();
       if (res.ok) {
         // Merge, never replace: older history already loaded
@@ -75,6 +109,8 @@ export default function ChatRoom() {
         // the reply selection instead of quoting removed text.
         if (replyToRef.current && (data.deletedIds ?? []).includes(replyToRef.current.id)) setReplyTo(null);
         setIsAdmin(Boolean(data.isAdmin));
+        if (data.room) setRoomInfo(data.room);
+        if (roomId) window.dispatchEvent(new Event("tg-chat-read"));
         if (data.bot) setBot(data.bot);
         setBanned(data.banned ?? null);
         if ("announcement" in data) {
@@ -95,7 +131,8 @@ export default function ChatRoom() {
     const prevHeight = list?.scrollHeight ?? 0;
     const prevTop = list?.scrollTop ?? 0;
     try {
-      const res = await fetch(`/api/chat?before=${encodeURIComponent(oldest.id)}`, { cache: "no-store" });
+      const roomId = sectionRef.current === "private" ? activeRoomRef.current : null;
+      const res = await fetch(`/api/chat?before=${encodeURIComponent(oldest.id)}${roomId ? `&room=${encodeURIComponent(roomId)}` : ""}`, { cache: "no-store" });
       const data = await res.json().catch(() => ({}));
       if (!res.ok) {
         setError(data.error ?? "Could not load older messages. Try again.");
@@ -131,7 +168,7 @@ export default function ChatRoom() {
   // clearing the header badge. While the tab/app is hidden
   // nothing is marked; the visibility reload marks it then.
   useEffect(() => {
-    if (!loadedOnce || document.hidden) return;
+    if (!loadedOnce || document.hidden || section !== "public") return;
     const through = messages[messages.length - 1]?.createdAt ?? null;
     const marked = markedRef.current;
     const messagesNewer = through !== null && (marked.through === null || through > marked.through);
@@ -157,7 +194,7 @@ export default function ChatRoom() {
     })
       .then(() => window.dispatchEvent(new Event("tg-chat-read")))
       .catch(() => { /* badge clears on the next new message */ });
-  }, [messages, announcementUpdatedAt, loadedOnce]);
+  }, [messages, announcementUpdatedAt, loadedOnce, section]);
 
   // Scroll to the bottom on first load, and when a genuinely
   // new message arrives while the student is near the bottom
@@ -218,7 +255,7 @@ export default function ChatRoom() {
   }
 
   function startReply(m: Message) {
-    if (banned) return;
+    if (banned || roomDeactivated) return;
     setReplyTo(m); setError("");
     inputRef.current?.focus();
   }
@@ -226,7 +263,7 @@ export default function ChatRoom() {
   // only; mouse and keyboard users get the Reply button.
   // touch-action pan-y keeps vertical scrolling working.
   function onSwipeStart(m: Message, e: React.PointerEvent) {
-    if (banned || e.pointerType === "mouse") return;
+    if (banned || roomDeactivated || e.pointerType === "mouse") return;
     swipeStartRef.current = { id: m.id, x: e.clientX, y: e.clientY };
   }
   function onSwipeMove(m: Message, e: React.PointerEvent) {
@@ -260,7 +297,8 @@ export default function ChatRoom() {
     let more = hasMoreOlder;
     for (let i = 0; i < 10 && more && current.length > 0; i++) {
       try {
-        const res = await fetch(`/api/chat?before=${encodeURIComponent(current[0].id)}`, { cache: "no-store" });
+        const roomId = sectionRef.current === "private" ? activeRoomRef.current : null;
+        const res = await fetch(`/api/chat?before=${encodeURIComponent(current[0].id)}${roomId ? `&room=${encodeURIComponent(roomId)}` : ""}`, { cache: "no-store" });
         const data = await res.json().catch(() => ({}));
         if (!res.ok) break;
         loadedOlderRef.current = true;
@@ -276,19 +314,195 @@ export default function ChatRoom() {
     setNotice("That original message is too far back to jump to.");
   }
 
+
+  const inPrivateRoom = section === "private" && Boolean(activeRoomId);
+  const roomAdmin = roomInfo?.myRole === "owner" || roomInfo?.myRole === "admin";
+  const roomDeactivated = inPrivateRoom && roomInfo?.active === false;
+
+  function resetChatView() {
+    setMessages([]); setLoadedOnce(false); setHasMoreOlder(false);
+    loadedOlderRef.current = false; newestIdRef.current = null;
+    setReplyTo(null); setAnnouncement(null); setAnnouncementUpdatedAt(null);
+    setError(""); setNotice(""); clearImage(); setAttachFile(null);
+  }
+  async function loadRooms() {
+    try {
+      const res = await fetch("/api/chat/rooms", { cache: "no-store" });
+      const data = await res.json().catch(() => ({}));
+      if (res.ok) { setRooms(data.rooms ?? []); setPendingRequests(data.pendingRequests ?? []); }
+    } catch { /* next visit retries */ }
+  }
+  async function loadRoomDetail(roomId: string) {
+    try {
+      const res = await fetch(`/api/chat/rooms/${encodeURIComponent(roomId)}`, { cache: "no-store" });
+      const data = await res.json().catch(() => ({}));
+      if (res.ok) {
+        setRoomInfo(data.room); setRoomMembers(data.members ?? []);
+        setRoomRequests(data.requests ?? []);
+      } else if (res.status === 403) {
+        setError(data.error ?? "You are not a member of this room.");
+        backToRooms();
+      }
+    } catch { /* poll retries */ }
+  }
+  function openRoom(roomId: string) {
+    resetChatView();
+    activeRoomRef.current = roomId; setActiveRoomId(roomId);
+    setSection("private"); sectionRef.current = "private";
+    setShowRoomSettings(false);
+    void loadRoomDetail(roomId);
+    setTimeout(() => void load(), 0);
+  }
+  function backToRooms() {
+    resetChatView();
+    activeRoomRef.current = null; setActiveRoomId(null);
+    setRoomInfo(null); setRoomMembers([]); setRoomRequests([]);
+    setSection("private"); sectionRef.current = "private";
+    void loadRooms();
+  }
+  function switchSection(next: "public" | "private") {
+    if (next === section) return;
+    resetChatView();
+    setSection(next); sectionRef.current = next;
+    if (next === "private") {
+      activeRoomRef.current = null; setActiveRoomId(null); setRoomInfo(null);
+      void loadRooms();
+    } else {
+      setTimeout(() => void load(), 0);
+    }
+  }
+  useEffect(() => {
+    if (section === "private" && !activeRoomId) void loadRooms();
+    if (activeRoomId) void loadRoomDetail(activeRoomId);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+  // Keep room members/requests fresh while inside a room.
+  useEffect(() => {
+    if (!inPrivateRoom || !activeRoomId) return;
+    const t = setInterval(() => { if (!document.hidden) void loadRoomDetail(activeRoomId); }, 10000);
+    return () => clearInterval(t);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [inPrivateRoom, activeRoomId]);
+
+  async function createRoom() {
+    if (roomBusy || !createName.trim()) return;
+    setRoomBusy(true); setError(""); setNotice("");
+    try {
+      const res = await fetch("/api/chat/rooms", {
+        method: "POST", headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ name: createName, description: createDescription, joinRule: createRule }),
+      });
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok) setError(data.error ?? "Could not create the room.");
+      else {
+        setCreateName(""); setCreateDescription("");
+        setNotice(`Room created. Share code ${data.room.joinCode} or the invite link from room settings.`);
+        openRoom(data.room.id);
+      }
+    } catch { setError("Could not create the room. Check your connection."); }
+    setRoomBusy(false);
+  }
+  async function joinRoom() {
+    if (roomBusy || !joinCode.trim()) return;
+    setRoomBusy(true); setError(""); setNotice("");
+    try {
+      const res = await fetch("/api/chat/rooms/join", {
+        method: "POST", headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ code: joinCode }),
+      });
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok) setError(data.error ?? "Could not join that room.");
+      else if (data.status === "pending") {
+        setNotice(`Request sent to ${data.roomName}. A room admin must accept it before you can enter.`);
+        setJoinCode(""); void loadRooms();
+      } else {
+        setJoinCode("");
+        setNotice(`You joined ${data.roomName}.`);
+        openRoom(data.roomId);
+      }
+    } catch { setError("Could not join that room. Check your connection."); }
+    setRoomBusy(false);
+  }
+  async function roomAction(action: string, userId?: string, confirmText?: string) {
+    if (!activeRoomId || roomBusy) return;
+    if (confirmText && !window.confirm(confirmText)) return;
+    setRoomBusy(true); setError(""); setNotice("");
+    try {
+      const res = await fetch(`/api/chat/rooms/${encodeURIComponent(activeRoomId)}/actions`, {
+        method: "POST", headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ action, ...(userId ? { userId } : {}) }),
+      });
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok) setError(data.error ?? "Something went wrong.");
+      else if (action === "leave") { setNotice("You left the room."); backToRooms(); }
+      else { setNotice("Done."); await loadRoomDetail(activeRoomId); }
+    } catch { setError("Something went wrong. Check your connection."); }
+    setRoomBusy(false);
+  }
+  async function patchRoom(patch: Record<string, unknown>, doneNotice: string) {
+    if (!activeRoomId || roomBusy) return;
+    setRoomBusy(true); setError(""); setNotice("");
+    try {
+      const res = await fetch(`/api/chat/rooms/${encodeURIComponent(activeRoomId)}`, {
+        method: "PATCH", headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(patch),
+      });
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok) setError(data.error ?? "Could not update the room.");
+      else { setRoomInfo(data.room); setNotice(doneNotice); await load(); }
+    } catch { setError("Could not update the room. Check your connection."); }
+    setRoomBusy(false);
+  }
+  async function deleteRoom() {
+    if (!activeRoomId || roomBusy) return;
+    if (!window.confirm("Delete this group permanently? All members and messages will be removed. This cannot be undone.")) return;
+    setRoomBusy(true); setError("");
+    try {
+      const res = await fetch(`/api/chat/rooms/${encodeURIComponent(activeRoomId)}`, { method: "DELETE" });
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok) setError(data.error ?? "Could not delete the room.");
+      else { setNotice("Room deleted."); backToRooms(); }
+    } catch { setError("Could not delete the room. Check your connection."); }
+    setRoomBusy(false);
+  }
+  function inviteLink(code: string) {
+    return `${window.location.origin}/chatroom?join=${code}`;
+  }
+  async function copyInvite(code: string) {
+    try {
+      await navigator.clipboard.writeText(inviteLink(code));
+      setNotice("Invite link copied. Share it with students you want in this room.");
+    } catch { setNotice(`Invite link: ${inviteLink(code)}`); }
+  }
+  function pickAttach(file: File | null) {
+    setError("");
+    if (!file) return;
+    if (/\.apk$/i.test(file.name)) { setError("APK files are not allowed in private rooms."); return; }
+    if (file.size > 10 * 1024 * 1024) { setError("File is too large — choose one under 10 MB."); return; }
+    // Pictures still show inline; everything else is a
+    // downloadable file attachment.
+    if (["image/jpeg", "image/png", "image/webp"].includes(file.type)) { void pickImage(file); return; }
+    clearImage();
+    setAttachFile(file);
+  }
+
   async function send() {
     const body = draft.trim();
-    if ((!body && !imageFile) || sending || waitSeconds > 0) return;
+    if ((!body && !imageFile && !attachFile) || sending) return;
+    // No message countdown in private rooms; public keeps 10s.
+    if (!inPrivateRoom && waitSeconds > 0) return;
     setSending(true); setError(""); setNotice("");
     try {
-      const res = imageFile
-        ? await fetch("/api/chat", { method: "POST", body: (() => { const f = new FormData(); f.set("body", body); f.set("image", imageFile); if (replyTo) f.set("replyToId", replyTo.id); return f; })() })
-        : await fetch("/api/chat", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ body, ...(replyTo ? { replyToId: replyTo.id } : {}) }) });
+      const endpoint = inPrivateRoom && activeRoomId
+        ? `/api/chat?room=${encodeURIComponent(activeRoomId)}` : "/api/chat";
+      const res = imageFile || attachFile
+        ? await fetch(endpoint, { method: "POST", body: (() => { const f = new FormData(); f.set("body", body); if (imageFile) f.set("image", imageFile); if (attachFile) f.set("file", attachFile); if (replyTo) f.set("replyToId", replyTo.id); return f; })() })
+        : await fetch(endpoint, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ body, ...(replyTo ? { replyToId: replyTo.id } : {}) }) });
       const data = await res.json();
       if (!res.ok) {
         setError(data.error ?? "Could not send. Try again.");
         if (typeof data.retryAfterSeconds === "number") setWaitSeconds(data.retryAfterSeconds);
-      } else { setDraft(""); clearImage(); setReplyTo(null); setWaitSeconds(10); await load(); }
+      } else { setDraft(""); clearImage(); setAttachFile(null); setReplyTo(null); if (!inPrivateRoom) setWaitSeconds(10); await load(); }
     } catch { setError("Could not send. Check your connection."); }
     setSending(false);
   }
@@ -335,21 +549,164 @@ export default function ChatRoom() {
     <div className="flex min-h-0 w-full flex-1 flex-col">
       <h1 className="shrink-0 text-2xl font-extrabold text-tg-blue-deep">Student chatroom</h1>
       <p className="mt-1 shrink-0 text-sm text-slate-600">Talk with other Tech Genius students. Be kind — no links, no phone numbers, no spam.</p>
-      {announcement && (
+
+      <div className="mt-3 flex shrink-0 gap-2" role="tablist" aria-label="Chatroom sections">
+        <button onClick={() => switchSection("public")} role="tab" aria-selected={section === "public"}
+          className={section === "public" ? "btn btn-primary btn-sm" : "btn btn-sm bg-slate-100 text-tg-blue-deep ring-1 ring-slate-200"}>Public</button>
+        <button onClick={() => switchSection("private")} role="tab" aria-selected={section === "private"}
+          className={section === "private" ? "btn btn-primary btn-sm" : "btn btn-sm bg-slate-100 text-tg-blue-deep ring-1 ring-slate-200"}>Private</button>
+      </div>
+      {section === "private" && !activeRoomId && (
+        <div className="mt-3 flex min-h-0 flex-1 flex-col gap-3 overflow-y-auto">
+          <p className="text-sm text-slate-600">Private rooms are found only by code or invite link. Create your own room, or join one with its code.</p>
+          {error && <p className="text-sm font-semibold text-red-600">{error}</p>}
+          {notice && <p className="text-sm font-semibold text-emerald-700">{notice}</p>}
+          <div className="rounded-2xl bg-white p-4 shadow-sm ring-1 ring-slate-200">
+            <h2 className="text-sm font-extrabold text-tg-blue-deep">Create a private room</h2>
+            <input value={createName} onChange={(e) => setCreateName(e.target.value)} maxLength={60}
+              placeholder="Room name, e.g. Physics revision group" className="mt-2 w-full rounded-xl border border-slate-300 px-3 py-2 text-sm" />
+            <input value={createDescription} onChange={(e) => setCreateDescription(e.target.value)} maxLength={200}
+              placeholder="Short description (optional)" className="mt-2 w-full rounded-xl border border-slate-300 px-3 py-2 text-sm" />
+            <div className="mt-2 flex flex-wrap gap-2 text-xs font-semibold">
+              <button onClick={() => setCreateRule("free")}
+                className={createRule === "free" ? "btn btn-primary btn-sm" : "btn btn-sm bg-slate-100 text-tg-blue-deep ring-1 ring-slate-200"}>Anyone with code joins freely</button>
+              <button onClick={() => setCreateRule("request")}
+                className={createRule === "request" ? "btn btn-primary btn-sm" : "btn btn-sm bg-slate-100 text-tg-blue-deep ring-1 ring-slate-200"}>I accept join requests</button>
+            </div>
+            <button onClick={createRoom} disabled={roomBusy || !createName.trim()} className="btn btn-primary btn-sm mt-3">Create room</button>
+            <p className="mt-2 text-[11px] text-slate-500">You are the room admin. You can create up to 3 rooms and be in up to 10.</p>
+          </div>
+          <div className="rounded-2xl bg-white p-4 shadow-sm ring-1 ring-slate-200">
+            <h2 className="text-sm font-extrabold text-tg-blue-deep">Join with a code</h2>
+            <div className="mt-2 flex gap-2">
+              <input value={joinCode} onChange={(e) => setJoinCode(e.target.value.toUpperCase())} maxLength={12}
+                placeholder="Room code" className="min-w-0 flex-1 rounded-full border border-slate-300 px-4 py-2 text-sm uppercase" />
+              <button onClick={joinRoom} disabled={roomBusy || !joinCode.trim()} className="btn btn-primary btn-sm">Join room</button>
+            </div>
+          </div>
+          {pendingRequests.length > 0 && (
+            <div className="rounded-2xl bg-amber-50 p-4 ring-1 ring-amber-200">
+              <h2 className="text-sm font-extrabold text-amber-800">Waiting for acceptance</h2>
+              {pendingRequests.map((r) => (
+                <p key={r.roomId} className="mt-1 text-sm text-slate-700">{r.roomName} — a room admin must accept your request.</p>
+              ))}
+            </div>
+          )}
+          <div className="rounded-2xl bg-white p-4 shadow-sm ring-1 ring-slate-200">
+            <h2 className="text-sm font-extrabold text-tg-blue-deep">Your private rooms</h2>
+            {rooms.length === 0
+              ? <p className="mt-2 text-sm text-slate-500">No private rooms yet. Create one above, or join with a code.</p>
+              : rooms.map((r) => (
+                <button key={r.id} onClick={() => openRoom(r.id)}
+                  className="mt-2 flex w-full items-center gap-2 rounded-xl bg-slate-50 px-3 py-2.5 text-left ring-1 ring-slate-200">
+                  <span className="min-w-0 flex-1">
+                    <span className="block truncate text-sm font-bold text-slate-900">{r.name}</span>
+                    <span className="block text-[11px] text-slate-500">
+                      {r.memberCount} member{r.memberCount === 1 ? "" : "s"} · {r.myRole}{r.active ? "" : " · deactivated"}
+                    </span>
+                  </span>
+                  {r.unread > 0 && (
+                    <span className="rounded-full bg-red-600 px-2 py-0.5 text-[11px] font-extrabold text-white">{r.unread > 99 ? "99+" : r.unread}</span>
+                  )}
+                </button>
+              ))}
+          </div>
+        </div>
+      )}
+      {inPrivateRoom && roomInfo && (
+        <div className="mt-3 shrink-0 rounded-2xl bg-white p-3 shadow-sm ring-1 ring-slate-200">
+          <div className="flex flex-wrap items-center gap-2">
+            <button onClick={backToRooms} className="text-xs font-bold text-tg-blue-deep">← Rooms</button>
+            <span className="min-w-0 flex-1 truncate text-sm font-extrabold text-slate-900">{roomInfo.name}</span>
+            <span className="text-[11px] font-semibold text-slate-500">{roomInfo.memberCount} members · {roomInfo.myRole}</span>
+            <button onClick={() => setShowRoomSettings((v) => !v)} className="btn btn-sm bg-slate-100 text-tg-blue-deep ring-1 ring-slate-200">
+              {showRoomSettings ? "Close settings" : "Room settings"}
+            </button>
+          </div>
+          {roomInfo.description && <p className="mt-1 text-xs text-slate-600">{roomInfo.description}</p>}
+          {roomDeactivated && (
+            <p className="mt-2 rounded-xl bg-red-50 px-3 py-2 text-xs font-semibold text-red-700 ring-1 ring-red-200">
+              This room is deactivated by its admin. Past messages can be read; nobody can post or join until it is reactivated.
+            </p>
+          )}
+          {showRoomSettings && (
+            <div className="mt-3 border-t border-slate-100 pt-3">
+              {roomAdmin && roomInfo.joinCode && (
+                <div className="flex flex-wrap items-center gap-2 text-xs">
+                  <span className="font-bold text-slate-700">Join code: {roomInfo.joinCode}</span>
+                  <button onClick={() => copyInvite(roomInfo.joinCode!)} className="btn btn-sm bg-slate-100 text-tg-blue-deep ring-1 ring-slate-200">Copy invite link</button>
+                  <button onClick={() => patchRoom({ resetCode: true }, "Join code reset. The old code and link no longer work.")}
+                    className="btn btn-sm bg-slate-100 text-red-600 ring-1 ring-slate-200">Reset code</button>
+                </div>
+              )}
+              {roomAdmin && (
+                <div className="mt-2 flex flex-wrap gap-2 text-xs font-semibold">
+                  <button onClick={() => patchRoom({ joinRule: "free" }, "Anyone with the code can now join freely.")}
+                    className={roomInfo.joinRule === "free" ? "btn btn-primary btn-sm" : "btn btn-sm bg-slate-100 text-tg-blue-deep ring-1 ring-slate-200"}>Anyone with code joins freely</button>
+                  <button onClick={() => patchRoom({ joinRule: "request" }, "New people must now request; a room admin accepts them.")}
+                    className={roomInfo.joinRule === "request" ? "btn btn-primary btn-sm" : "btn btn-sm bg-slate-100 text-tg-blue-deep ring-1 ring-slate-200"}>I accept join requests</button>
+                  {roomInfo.active
+                    ? <button onClick={() => patchRoom({ active: false }, "Room deactivated. Members can read past messages; nobody can post or join.")}
+                        className="btn btn-sm bg-amber-600 text-white">Deactivate group</button>
+                    : <button onClick={() => patchRoom({ active: true }, "Room reactivated. Members can post and join again.")}
+                        className="btn btn-sm bg-emerald-600 text-white">Reactivate group</button>}
+                  <button onClick={deleteRoom} className="btn btn-sm bg-red-600 text-white">Delete group</button>
+                </div>
+              )}
+              {roomAdmin && roomRequests.length > 0 && (
+                <div className="mt-3">
+                  <p className="text-xs font-extrabold text-amber-800">Join requests ({roomRequests.length})</p>
+                  {roomRequests.map((r) => (
+                    <div key={r.userId} className="mt-1 flex items-center gap-2 text-sm">
+                      <span className="min-w-0 flex-1 truncate">{r.name}</span>
+                      <button onClick={() => roomAction("accept", r.userId)} className="btn btn-primary btn-sm">Accept</button>
+                      <button onClick={() => roomAction("reject", r.userId)} className="btn btn-sm bg-slate-100 text-red-600 ring-1 ring-slate-200">Reject</button>
+                    </div>
+                  ))}
+                </div>
+              )}
+              <div className="mt-3">
+                <p className="text-xs font-extrabold text-slate-700">Members ({roomMembers.length})</p>
+                {roomMembers.map((m) => (
+                  <div key={m.userId} className="mt-1 flex flex-wrap items-center gap-2 text-sm">
+                    <span className="min-w-0 flex-1 truncate">{m.name}{m.mine ? " (you)" : ""} · {m.role}</span>
+                    {roomAdmin && !m.mine && m.role === "member" && (
+                      <button onClick={() => roomAction("promote", m.userId)} className="text-[11px] font-bold text-tg-blue-deep">Make admin</button>
+                    )}
+                    {roomInfo.myRole === "owner" && !m.mine && m.role === "admin" && (
+                      <button onClick={() => roomAction("demote", m.userId)} className="text-[11px] font-bold text-slate-600">Remove admin</button>
+                    )}
+                    {roomAdmin && !m.mine && (roomInfo.myRole === "owner" ? m.role !== "owner" : m.role === "member") && (
+                      <button onClick={() => roomAction("remove", m.userId, `Remove ${m.name} from this room?`)}
+                        className="text-[11px] font-bold text-red-600">Remove</button>
+                    )}
+                  </div>
+                ))}
+              </div>
+              <button onClick={() => roomAction("leave", undefined,
+                roomInfo.myRole === "owner"
+                  ? "Leave this room? Admin passes to the oldest remaining admin or member."
+                  : "Leave this room?")}
+                className="mt-3 text-xs font-bold text-red-600">Leave room</button>
+            </div>
+          )}
+        </div>
+      )}
+      {section === "public" && announcement && (
         <div className="mt-3 shrink-0 rounded-2xl bg-amber-50 p-4 ring-1 ring-amber-200">
           <p className="text-xs font-extrabold uppercase tracking-wide text-amber-700">Announcement</p>
           <p className="mt-1 whitespace-pre-wrap break-words text-sm font-semibold text-slate-900">{announcement}</p>
           {isAdmin && <button onClick={removeAnnouncement} className="mt-2 text-[11px] font-semibold text-red-600">Remove announcement</button>}
         </div>
       )}
-      {isAdmin && (
+      {section === "public" && isAdmin && (
         <div className="mt-3 flex shrink-0 gap-2">
           <input value={announcementDraft} onChange={(e) => setAnnouncementDraft(e.target.value)} maxLength={500}
             placeholder="Admin: write a chatroom announcement…" className="min-w-0 flex-1 rounded-full border border-amber-300 bg-white px-4 py-2 text-sm" />
           <button onClick={saveAnnouncement} disabled={!announcementDraft.trim()} className="btn btn-primary btn-sm">Publish</button>
         </div>
       )}
-      {isAdmin && (
+      {section === "public" && isAdmin && (
         <div className="mt-3 flex shrink-0 flex-wrap items-center gap-2 rounded-2xl bg-emerald-50 px-3 py-2 ring-1 ring-emerald-200">
           <span className="text-xs font-extrabold uppercase tracking-wide text-emerald-700">Tech Genius Bot</span>
           <span className="text-xs font-semibold text-slate-700">
@@ -360,6 +717,7 @@ export default function ChatRoom() {
             : <button onClick={() => controlBot("off")} className="btn btn-sm bg-red-600 text-white">Turn off</button>}
         </div>
       )}
+      {(section === "public" || inPrivateRoom) && (<>
       <div ref={listRef} onScroll={(e) => { const el = e.currentTarget; nearBottomRef.current = el.scrollHeight - el.scrollTop - el.clientHeight < 160; }}
         className="mt-3 flex min-h-0 flex-1 flex-col gap-2 overflow-y-auto rounded-2xl bg-white p-3 shadow-sm ring-1 ring-slate-200 sm:p-4">
         {hasMoreOlder && messages.length > 0 && (
@@ -409,14 +767,26 @@ export default function ChatRoom() {
                   <img src={`/api/chat/${m.id}/image`} alt="Shared image" className="mb-1 max-h-72 w-full rounded-xl object-cover" loading="lazy" />
                 </a>
               )}
+              {m.file && (
+                <a href={`/api/chat/${m.id}/file`} download={m.file.name}
+                  className={m.mine ? "mb-1 flex items-center gap-2 rounded-xl bg-white/15 px-3 py-2" : "mb-1 flex items-center gap-2 rounded-xl bg-white px-3 py-2 ring-1 ring-slate-200"}>
+                  <span aria-hidden className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-tg-blue text-[10px] font-extrabold uppercase text-white">
+                    {(m.file.name.split(".").pop() ?? "file").slice(0, 4)}
+                  </span>
+                  <span className="min-w-0 flex-1">
+                    <span className={m.mine ? "block truncate text-xs font-bold text-white" : "block truncate text-xs font-bold text-slate-900"}>{m.file.name}</span>
+                    <span className={m.mine ? "block text-[11px] text-white/80" : "block text-[11px] text-slate-500"}>{m.file.sizeLabel} · Tap to download</span>
+                  </span>
+                </a>
+              )}
               {m.body && <p className="whitespace-pre-wrap break-words text-sm">{m.body}</p>}
               <p className={m.mine ? "mt-0.5 text-right text-[11px] text-white/70" : "mt-0.5 text-[11px] text-slate-400"}>
                 {new Date(m.createdAt).toLocaleTimeString("en-NG", { hour: "numeric", minute: "2-digit" })}
               </p>
             </div>
             <div className={m.mine ? "mt-0.5 text-right" : "mt-0.5"}>
-              {!banned && <button onClick={() => startReply(m)} className="text-[11px] font-semibold text-tg-blue-deep">Reply</button>}
-              {(m.mine || isAdmin) && <button onClick={() => act(m.id, "delete")} className="ml-2 text-[11px] font-semibold text-red-600">Delete</button>}
+              {!banned && !roomDeactivated && <button onClick={() => startReply(m)} className="text-[11px] font-semibold text-tg-blue-deep">Reply</button>}
+              {(m.mine || isAdmin || roomAdmin) && <button onClick={() => act(m.id, "delete")} className="ml-2 text-[11px] font-semibold text-red-600">Delete</button>}
               {!m.mine && <button onClick={() => act(m.id, "report")} className="ml-2 text-[11px] font-semibold text-slate-500">Report</button>}
               {isAdmin && !m.mine && !m.isBot && m.authorId && <button onClick={() => banUser(m.authorId!, m.name)} className="ml-2 text-[11px] font-semibold text-red-700">Ban</button>}
             </div>
@@ -426,7 +796,14 @@ export default function ChatRoom() {
       </div>
       {error && <p className="mt-2 shrink-0 text-sm font-semibold text-red-600">{error}</p>}
       {notice && <p className="mt-2 shrink-0 text-sm font-semibold text-emerald-700">{notice}</p>}
-      {banned ? (
+      {roomDeactivated ? (
+        <div className="mt-3 shrink-0 rounded-2xl bg-red-50 p-4 ring-1 ring-red-200">
+          <p className="text-sm font-semibold text-red-700">
+            This room is deactivated by its admin. You can read past messages.
+            {roomAdmin ? " Reactivate it from Room settings to post again." : ""}
+          </p>
+        </div>
+      ) : banned ? (
         <div className="mt-3 shrink-0 rounded-2xl bg-red-50 p-4 ring-1 ring-red-200">
           <p className="text-sm font-semibold text-red-700">
             You have been banned from posting in the chatroom for violating the rules.
@@ -454,15 +831,28 @@ export default function ChatRoom() {
           <button onClick={clearImage} className="text-xs font-semibold text-red-600">Remove image</button>
         </div>
       )}
+      {attachFile && (
+        <div className="mt-3 flex shrink-0 items-center gap-3 rounded-2xl bg-slate-50 px-3 py-2 ring-1 ring-slate-200">
+          <span className="min-w-0 flex-1 truncate text-xs font-bold text-slate-900">{attachFile.name}</span>
+          <span className="text-[11px] text-slate-500">{(attachFile.size / (1024 * 1024)).toFixed(1)} MB</span>
+          <button onClick={() => setAttachFile(null)} className="text-xs font-semibold text-red-600">Remove file</button>
+        </div>
+      )}
       <div className="mt-3 flex shrink-0 gap-2">
         <input ref={fileRef} type="file" accept="image/jpeg,image/png,image/webp" className="hidden"
           onChange={(e) => pickImage(e.target.files?.[0] ?? null)} />
-        <button onClick={() => fileRef.current?.click()} disabled={sending} aria-label="Attach image"
-          className="rounded-full bg-slate-100 px-3 py-2.5 text-sm font-semibold text-tg-blue-deep ring-1 ring-slate-200 disabled:opacity-60">Image</button>
+        <input ref={attachRef} type="file" className="hidden"
+          onChange={(e) => { pickAttach(e.target.files?.[0] ?? null); e.target.value = ""; }} />
+        {inPrivateRoom
+          ? <button onClick={() => attachRef.current?.click()} disabled={sending} aria-label="Attach file"
+              className="rounded-full bg-slate-100 px-3 py-2.5 text-sm font-semibold text-tg-blue-deep ring-1 ring-slate-200 disabled:opacity-60">Attach</button>
+          : <button onClick={() => fileRef.current?.click()} disabled={sending} aria-label="Attach image"
+              className="rounded-full bg-slate-100 px-3 py-2.5 text-sm font-semibold text-tg-blue-deep ring-1 ring-slate-200 disabled:opacity-60">Image</button>}
         <input ref={inputRef} value={draft} onChange={(e) => setDraft(e.target.value)} onKeyDown={(e) => { if (e.key === "Enter") send(); }}
-          maxLength={500} placeholder={replyTo ? "Write your reply…" : imageFile ? "Add a caption (optional)…" : "Write a message…"} className="min-w-0 flex-1 rounded-full border border-slate-300 bg-white px-4 py-2.5 text-sm" />
-        <button onClick={send} disabled={sending || waitSeconds > 0 || (!draft.trim() && !imageFile)} className="btn btn-primary btn-sm">{sending ? "Sending…" : waitSeconds > 0 ? `Wait ${waitSeconds}s` : "Send"}</button>
+          maxLength={500} placeholder={replyTo ? "Write your reply…" : imageFile || attachFile ? "Add a caption (optional)…" : "Write a message…"} className="min-w-0 flex-1 rounded-full border border-slate-300 bg-white px-4 py-2.5 text-sm" />
+        <button onClick={send} disabled={sending || (!inPrivateRoom && waitSeconds > 0) || (!draft.trim() && !imageFile && !attachFile)} className="btn btn-primary btn-sm">{sending ? "Sending…" : !inPrivateRoom && waitSeconds > 0 ? `Wait ${waitSeconds}s` : "Send"}</button>
       </div>
+      </>)}
       </>)}
     </div>
   );

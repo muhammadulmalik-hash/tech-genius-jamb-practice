@@ -154,6 +154,8 @@ export async function sendChatPush(input: {
   payload: { title: string; body: string; url: string; tag: string };
   bypassThrottle?: boolean;
   now?: Date;
+  /** Private room: only these members' devices are pushed. */
+  recipientUserIds?: string[];
 }) {
   if (!prisma) return { sent: 0, removed: 0, skipped: 0 };
   const db = prisma;
@@ -161,7 +163,9 @@ export async function sendChatPush(input: {
   if (!keys) return { sent: 0, removed: 0, skipped: 0 };
   const now = input.now ?? new Date();
   const subs = await db.pushSubscription.findMany({
-    where: { userId: { not: input.senderId } },
+    where: input.recipientUserIds
+      ? { userId: { in: input.recipientUserIds } }
+      : { userId: { not: input.senderId } },
     take: 1000,
   }).catch(() => []);
   const recipients = selectChatPushRecipients(subs, input.senderId, now, input.bypassThrottle);

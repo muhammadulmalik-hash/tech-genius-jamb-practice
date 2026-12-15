@@ -73,7 +73,7 @@ export async function noteStudentMessage(input: {
   await prisma.$transaction(async (tx) => {
     await tx.$executeRaw`SELECT pg_advisory_xact_lock(hashtext('chat:bot'))`;
     const prior = await tx.chatMessage.count({
-      where: { userId: input.userId, id: { not: input.messageId } },
+      where: { userId: input.userId, roomId: null, id: { not: input.messageId } },
     });
     if (prior > 0) return;
     const welcomed = await tx.chatWelcome.findUnique({ where: { userId: input.userId } });
