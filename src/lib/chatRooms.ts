@@ -227,3 +227,4 @@ export function linkifyChatText(body: string): ChatTextSegment[] {
   if (last < body.length) segments.push({ kind: "text", text: body.slice(last) });
   return segments.length ? segments : [{ kind: "text", text: body }];
 }
+
