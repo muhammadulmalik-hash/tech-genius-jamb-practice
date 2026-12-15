@@ -9,6 +9,7 @@ import UtmeCountdown from "@/components/UtmeCountdown";
 import StreakCard from "@/components/StreakCard";
 import ParentLinkManager from "@/components/ParentLinkManager";
 import ProfilePictureManager from "@/components/ProfilePictureManager";
+import NewUserTips from "@/components/NewUserTips";
 import { computeStreak } from "@/lib/streak";
 import { sessionsFromAttempts } from "@/lib/progressSummary";
 import { loadProgressInputs } from "@/lib/progressData";
@@ -164,6 +165,8 @@ export default async function AccountPage() {
         <Link href="/flashcards" className={styles.tile}><i className={styles.tileMark}>◇</i><strong>Flashcards</strong><span>Revise by subject and topic</span></Link>
         <Link href="/offline-packs" className={styles.tile}><i className={styles.tileMark}>↓</i><strong>Offline packs</strong><span>Download now, practise with no data</span></Link>
       </nav>
+
+      <NewUserTips userId={user.id} firstName={user.name.split(/\s+/)[0]} variant="account" />
 
       <div className={styles.sectionHead}><div><p>Your momentum</p><h2>Countdown &amp; consistency</h2></div></div>
       <div className={`${styles.grid} ${styles.gridTwo}`}>

@@ -7,6 +7,7 @@ import { HOME_SEO, faqJsonLd, pageMetadata, softwareApplicationJsonLd } from "@/
 import { getCurrentUser } from "@/lib/auth";
 import { hasActiveSubscription } from "@/lib/subscription";
 import LevelCheckCard from "@/components/LevelCheckCard";
+import NewUserTips from "@/components/NewUserTips";
 
 export const metadata: Metadata = pageMetadata(HOME_SEO);
 
@@ -48,6 +49,14 @@ export default async function HomePage() {
           </Link>
         </div>
       </section>
+
+      {user && (
+        <NewUserTips
+          userId={user.id}
+          firstName={user.name.split(/\s+/)[0]}
+          variant="home"
+        />
+      )}
 
       {showLevelCheck && <LevelCheckCard signedIn={user !== null} />}
 
