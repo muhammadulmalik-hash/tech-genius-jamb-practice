@@ -99,6 +99,10 @@ model User {
   chatRoomJoinRequests ChatRoomJoinRequest[]
   startedChatCalls     ChatCall[]            @relation("ChatCallStarter")
   chatCallParticipants ChatCallParticipant[]
+  friendRequestsSent     ChatFriendship[] @relation("FriendRequester")
+  friendRequestsReceived ChatFriendship[] @relation("FriendAddressee")
+  chatBlocksMade         ChatBlock[]      @relation("ChatBlocker")
+  chatBlocksReceived     ChatBlock[]      @relation("ChatBlocked")
 }
 
 /// One signed-in session: the token itself lives only in the
@@ -972,6 +976,13 @@ model ChatRoom {
   joinCode    String   @unique
   ownerId     String
   active      Boolean  @default(true)
+  /// "group" = private room joined by code; "dm" = two-friend
+  /// direct-message thread (never listed as a room, no code
+  /// joining, no lock/settings — friends only, see Inbox).
+  kind        String   @default("group")
+  /// Canonical friend-pair key for DM threads (unique), so a
+  /// pair of friends has exactly one direct thread.
+  dmPairKey   String?  @unique
   createdAt   DateTime @default(now())
   updatedAt   DateTime @updatedAt
 
@@ -993,6 +1004,9 @@ model ChatRoomMember {
   role       String   @default("member")
   joinedAt   DateTime @default(now())
   lastReadAt DateTime @default(now())
+  /// DM typing indicator + delivered ticks (Inbox).
+  typingAt   DateTime?
+  lastSeenAt DateTime?
 
   room ChatRoom @relation(fields: [roomId], references: [id], onDelete: Cascade)
   user User     @relation(fields: [userId], references: [id], onDelete: Cascade)
@@ -1076,4 +1090,42 @@ model ChatCallSignal {
   call ChatCall @relation(fields: [callId], references: [id], onDelete: Cascade)
 
   @@index([callId, toUserId, id])
+}
+
+/// Inbox friendship between two students. One row per pair
+/// (pairKey canonical): pending request, accepted friends,
+/// or declined (declinedAt drives the 24h re-request wait).
+/// Unfriending deletes the row; blocking is ChatBlock.
+model ChatFriendship {
+  id            String    @id @default(cuid())
+  pairKey       String    @unique
+  requesterId   String
+  addresseeId   String
+  status        String    @default("pending")
+  declinedAt    DateTime?
+  lastRequestedAt DateTime @default(now())
+  createdAt     DateTime  @default(now())
+  updatedAt     DateTime  @updatedAt
+
+  requester User @relation("FriendRequester", fields: [requesterId], references: [id], onDelete: Cascade)
+  addressee User @relation("FriendAddressee", fields: [addresseeId], references: [id], onDelete: Cascade)
+
+  @@index([addresseeId, status])
+  @@index([requesterId, status])
+  @@index([requesterId, lastRequestedAt])
+}
+
+/// Inbox block: blocked student cannot friend-request or DM
+/// the blocker (either direction blocks the DM thread).
+model ChatBlock {
+  id        String   @id @default(cuid())
+  blockerId String
+  blockedId String
+  createdAt DateTime @default(now())
+
+  blocker User @relation("ChatBlocker", fields: [blockerId], references: [id], onDelete: Cascade)
+  blocked User @relation("ChatBlocked", fields: [blockedId], references: [id], onDelete: Cascade)
+
+  @@unique([blockerId, blockedId])
+  @@index([blockedId])
 }

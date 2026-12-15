@@ -33,6 +33,7 @@ export type RoomMembership = {
   room: {
     id: string; name: string; description: string; joinRule: string;
     joinCode: string; ownerId: string; active: boolean; createdAt: Date;
+    kind: string; dmPairKey: string | null;
   };
 };
 
@@ -56,6 +57,7 @@ export function roomView(membership: RoomMembership, memberCount: number, unread
     description: room.description,
     joinRule: room.joinRule,
     active: room.active,
+    kind: room.kind,
     myRole: membership.role,
     memberCount,
     unread,

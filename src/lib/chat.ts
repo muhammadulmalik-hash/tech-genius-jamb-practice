@@ -50,6 +50,8 @@ export type ChatMessageView = {
   replyTo?: ChatQuoteView | null;
   /** Tech Genius Bot message: UI shows a BOT label. */
   isBot?: boolean;
+  /** DM read ticks for my messages: sent/delivered/read. */
+  readState?: "sent" | "delivered" | "read";
 };
 
 export const CHAT_DELETED_QUOTE = "This message was deleted";
