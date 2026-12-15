@@ -89,6 +89,16 @@ export default function ChatRoom({ initialRoomId = null }: {
   // the message list. New messages only auto-scroll then, so
   // reading older history is never yanked away.
   const nearBottomRef = useRef(true);
+  // View generation: bumped on every Public<->Private or
+  // room-to-room switch. A poll response captured under an
+  // older generation is discarded, so a slow public poll
+  // can never sync public messages into a private room
+  // (2026-12-15 leak), nor private into public.
+  const viewGenRef = useRef(0);
+  const currentScope = () =>
+    sectionRef.current === "private"
+      ? (activeRoomRef.current ? `room:${activeRoomRef.current}` : "private-list")
+      : "public";
 
   useEffect(() => {
     if (waitSeconds <= 0) return;
@@ -99,13 +109,20 @@ export default function ChatRoom({ initialRoomId = null }: {
   const load = useCallback(async () => {
     const roomId = sectionRef.current === "private" ? activeRoomRef.current : null;
     if (sectionRef.current === "private" && !roomId) return;
+    const scope = roomId ? `room:${roomId}` : "public";
+    const gen = viewGenRef.current;
     try {
       const res = await fetch(roomId ? `/api/chat?room=${encodeURIComponent(roomId)}` : "/api/chat", { cache: "no-store" });
       const data = await res.json();
+      // Student switched view while this poll was in flight:
+      // discard it whole — applying it would sync the old
+      // view's messages into the newly opened one.
+      if (gen !== viewGenRef.current || scope !== currentScope()) return;
       if (res.ok) {
         // Merge, never replace: older history already loaded
         // stays, new messages arrive, recent deletions vanish.
-        setMessages((prev) => mergeChatMessages(prev, data.messages, data.deletedIds ?? []));
+        // Scope-filtered: only this view's messages may merge.
+        setMessages((prev) => mergeChatMessages(prev, data.messages, data.deletedIds ?? [], roomId ?? null));
         // If the message being replied to was deleted, drop
         // the reply selection instead of quoting removed text.
         if (replyToRef.current && (data.deletedIds ?? []).includes(replyToRef.current.id)) setReplyTo(null);
@@ -131,15 +148,18 @@ export default function ChatRoom({ initialRoomId = null }: {
     const list = listRef.current;
     const prevHeight = list?.scrollHeight ?? 0;
     const prevTop = list?.scrollTop ?? 0;
+    const gen = viewGenRef.current;
     try {
       const roomId = sectionRef.current === "private" ? activeRoomRef.current : null;
+      const scope = roomId ? `room:${roomId}` : "public";
       const res = await fetch(`/api/chat?before=${encodeURIComponent(oldest.id)}${roomId ? `&room=${encodeURIComponent(roomId)}` : ""}`, { cache: "no-store" });
       const data = await res.json().catch(() => ({}));
+      if (gen !== viewGenRef.current || scope !== currentScope()) { setLoadingOlder(false); return; }
       if (!res.ok) {
         setError(data.error ?? "Could not load older messages. Try again.");
       } else {
         loadedOlderRef.current = true;
-        setMessages((prev) => mergeChatMessages(prev, data.messages, data.deletedIds ?? []));
+        setMessages((prev) => mergeChatMessages(prev, data.messages, data.deletedIds ?? [], roomId ?? null));
         setHasMoreOlder(Boolean(data.hasMore));
         // Keep the student's place: shift scroll by however
         // much taller the list grew above them.
@@ -296,14 +316,17 @@ export default function ChatRoom({ initialRoomId = null }: {
     if (highlightOriginal(quoteId)) return;
     let current = messages;
     let more = hasMoreOlder;
+    const gen = viewGenRef.current;
     for (let i = 0; i < 10 && more && current.length > 0; i++) {
       try {
         const roomId = sectionRef.current === "private" ? activeRoomRef.current : null;
+        const scope = roomId ? `room:${roomId}` : "public";
         const res = await fetch(`/api/chat?before=${encodeURIComponent(current[0].id)}${roomId ? `&room=${encodeURIComponent(roomId)}` : ""}`, { cache: "no-store" });
         const data = await res.json().catch(() => ({}));
+        if (gen !== viewGenRef.current || scope !== currentScope()) return;
         if (!res.ok) break;
         loadedOlderRef.current = true;
-        current = mergeChatMessages(current, data.messages, data.deletedIds ?? []);
+        current = mergeChatMessages(current, data.messages, data.deletedIds ?? [], roomId ?? null);
         more = Boolean(data.hasMore);
         setMessages(current); setHasMoreOlder(more);
         if (current.some((m) => m.id === quoteId)) {
@@ -322,6 +345,7 @@ export default function ChatRoom({ initialRoomId = null }: {
   const lockedMember = roomLocked && !roomAdmin;
 
   function resetChatView() {
+    viewGenRef.current += 1;
     setMessages([]); setLoadedOnce(false); setHasMoreOlder(false);
     loadedOlderRef.current = false; newestIdRef.current = null;
     setReplyTo(null); setAnnouncement(null); setAnnouncementUpdatedAt(null);
@@ -331,6 +355,7 @@ export default function ChatRoom({ initialRoomId = null }: {
     try {
       const res = await fetch("/api/chat/rooms", { cache: "no-store" });
       const data = await res.json().catch(() => ({}));
+      if (currentScope() !== "private-list") return;
       if (res.ok) { setRooms(data.rooms ?? []); setPendingRequests(data.pendingRequests ?? []); }
     } catch { /* next visit retries */ }
   }
@@ -338,6 +363,9 @@ export default function ChatRoom({ initialRoomId = null }: {
     try {
       const res = await fetch(`/api/chat/rooms/${encodeURIComponent(roomId)}`, { cache: "no-store" });
       const data = await res.json().catch(() => ({}));
+      // Switched room/section meanwhile: never paint another
+      // room's info, members or requests into this view.
+      if (sectionRef.current !== "private" || activeRoomRef.current !== roomId) return;
       if (res.ok) {
         setRoomInfo(data.room); setRoomMembers(data.members ?? []);
         setRoomRequests(data.requests ?? []);
@@ -623,7 +651,7 @@ export default function ChatRoom({ initialRoomId = null }: {
             </button>
           </div>
           {roomInfo.description && <p className="mt-1 text-xs text-slate-600">{roomInfo.description}</p>}
-          <RoomCall roomId={roomInfo.id} roomAdmin={roomAdmin} roomLocked={roomLocked}
+          <RoomCall key={roomInfo.id} roomId={roomInfo.id} roomAdmin={roomAdmin} roomLocked={roomLocked}
             banned={Boolean(banned)} onNotice={(text) => { setNotice(text); setError(""); }} />
           {roomLocked && (
             <p className="mt-2 rounded-xl bg-amber-50 px-3 py-2 text-xs font-semibold text-amber-800 ring-1 ring-amber-200">

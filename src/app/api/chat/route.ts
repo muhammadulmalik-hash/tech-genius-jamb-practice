@@ -66,8 +66,8 @@ export async function GET(request: Request) {
     orderBy: [{ createdAt: "desc" }, { id: "desc" }],
     // One extra row proves whether another older batch exists.
     take: CHAT_PAGE_SIZE + 1,
-    select: { id: true, body: true, userId: true, imageType: true, fileName: true, fileType: true, fileSize: true, isBot: true, createdAt: true, user: { select: { name: true } },
-      replyTo: { select: { id: true, body: true, imageType: true, isBot: true, deletedAt: true, user: { select: { name: true } } } } },
+    select: { id: true, body: true, userId: true, roomId: true, imageType: true, fileName: true, fileType: true, fileSize: true, isBot: true, createdAt: true, user: { select: { name: true } },
+      replyTo: { select: { id: true, body: true, imageType: true, isBot: true, deletedAt: true, roomId: true, user: { select: { name: true } } } } },
   });
   const { rows, hasMore } = splitChatPage(fetched);
   const deletedIds = olderThan ? [] : (await prisma.chatMessage.findMany({
@@ -106,12 +106,21 @@ export async function GET(request: Request) {
     ...(admin && !roomId ? { bot: await getBotStatus() } : {}),
     messages: rows.reverse().map((m) => ({
       id: m.id, body: m.body, name: m.user.name, mine: m.userId === user.id, isBot: m.isBot,
+      // Scope tag so the client can refuse to merge a stale
+      // response into a different view (public vs private).
+      roomId: m.roomId,
       ...(admin ? { authorId: m.userId } : {}),
       hasImage: Boolean(m.imageType),
       ...(m.fileName ? { file: { name: m.fileName, type: m.fileType ?? "", size: m.fileSize ?? 0, sizeLabel: formatChatFileSize(m.fileSize ?? 0) } } : {}),
       // Quote carries author name/excerpt only — never the
       // original author's id or email for normal students.
-      replyTo: m.replyTo ? chatQuoteView({ ...m.replyTo, name: m.replyTo.user.name }) : null,
+      // A quote whose original sits in a different scope is
+      // redacted, never shown across public/private lines.
+      replyTo: m.replyTo
+        ? (m.replyTo.roomId === (roomId ?? null)
+          ? chatQuoteView({ ...m.replyTo, name: m.replyTo.user.name })
+          : chatQuoteView({ ...m.replyTo, name: "", deletedAt: new Date() }))
+        : null,
       createdAt: m.createdAt.toISOString(),
     })),
   });

@@ -68,6 +68,24 @@ describe("mergeChatMessages (poll refresh keeps loaded history)", () => {
     expect(mergeChatMessages(onScreen, olderBatch).map((m) => m.id)).toEqual(["a", "b", "c", "d"]);
   });
 
+  it("scope guard: public never merges into a private room (2026-12-15 leak)", () => {
+    const pub = { ...msg("pub1", 1), roomId: null };
+    const priv = { ...msg("priv1", 2), roomId: "room-a" };
+    // Stale public poll landing after switching to room-a.
+    expect(mergeChatMessages([priv], [pub], [], "room-a").map((m) => m.id)).toEqual(["priv1"]);
+    // Public leftovers already on screen are purged too.
+    expect(mergeChatMessages([pub, priv], [priv], [], "room-a").map((m) => m.id)).toEqual(["priv1"]);
+  });
+
+  it("scope guard: private never merges into public, room never into room", () => {
+    const pub = { ...msg("pub1", 1), roomId: null };
+    const a = { ...msg("a1", 2), roomId: "room-a" };
+    const b = { ...msg("b1", 3), roomId: "room-b" };
+    expect(mergeChatMessages([pub], [a], [], null).map((m) => m.id)).toEqual(["pub1"]);
+    expect(mergeChatMessages([b], [a], [], "room-b").map((m) => m.id)).toEqual(["b1"]);
+    expect(mergeChatMessages([], [pub, a, b], [], "room-a").map((m) => m.id)).toEqual(["a1"]);
+  });
+
   it("removes recently deleted messages wherever they sit", () => {
     const onScreen = [msg("a", 1), msg("b", 2), msg("c", 3)];
     expect(mergeChatMessages(onScreen, [msg("c", 3)], ["a"]).map((m) => m.id)).toEqual(["b", "c"]);
