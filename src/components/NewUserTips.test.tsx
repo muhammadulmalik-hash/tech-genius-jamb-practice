@@ -1,0 +1,110 @@
+// @vitest-environment jsdom
+import { afterEach, beforeEach, describe, expect, it } from "vitest";
+import { act } from "react";
+import { createRoot, type Root } from "react-dom/client";
+import NewUserTips from "./NewUserTips";
+import { PLATFORM_TIPS, platformTipsStorageKey } from "@/lib/platformTips";
+
+(globalThis as { IS_REACT_ACT_ENVIRONMENT?: boolean }).IS_REACT_ACT_ENVIRONMENT = true;
+
+describe("NewUserTips", () => {
+  let container: HTMLDivElement;
+  let root: Root;
+
+  beforeEach(() => {
+    window.localStorage.clear();
+    container = document.createElement("div");
+    document.body.appendChild(container);
+    root = createRoot(container);
+  });
+
+  afterEach(async () => {
+    await act(async () => {
+      root.unmount();
+    });
+    container.remove();
+  });
+
+  async function render(variant: "home" | "account" = "home", userId = "user-1") {
+    await act(async () => {
+      root.render(<NewUserTips userId={userId} firstName="Ada" variant={variant} />);
+    });
+  }
+
+  async function click(label: string) {
+    const found = [...container.querySelectorAll("button")].find((b) =>
+      b.textContent?.includes(label),
+    );
+    expect(found, `button ${label}`).toBeDefined();
+    await act(async () => {
+      found!.dispatchEvent(new MouseEvent("click", { bubbles: true }));
+    });
+  }
+
+  it("shows the first tip to a new student and steps through with progress", async () => {
+    await render();
+    expect(container.textContent).toContain("Welcome, Ada.");
+    expect(container.textContent).toContain(PLATFORM_TIPS[0].title);
+    expect(container.textContent).toContain(`Tip 1 of ${PLATFORM_TIPS.length}`);
+
+    await click("Next tip");
+    expect(container.textContent).toContain(PLATFORM_TIPS[1].title);
+    expect(container.textContent).toContain(`Tip 2 of ${PLATFORM_TIPS.length}`);
+    // Halfway progress is remembered for this account.
+    expect(
+      JSON.parse(window.localStorage.getItem(platformTipsStorageKey("user-1"))!),
+    ).toEqual({ done: false, step: 1 });
+
+    await click("Back");
+    expect(container.textContent).toContain(PLATFORM_TIPS[0].title);
+  });
+
+  it("resumes at the remembered step on a later visit", async () => {
+    window.localStorage.setItem(
+      platformTipsStorageKey("user-1"),
+      JSON.stringify({ done: false, step: 4 }),
+    );
+    await render();
+    expect(container.textContent).toContain(PLATFORM_TIPS[4].title);
+    expect(container.textContent).toContain(`Tip 5 of ${PLATFORM_TIPS.length}`);
+  });
+
+  it("skip dismisses for good on home, and another account still sees tips", async () => {
+    await render();
+    await click("Skip tips");
+    expect(container.textContent).toBe("");
+    expect(
+      JSON.parse(window.localStorage.getItem(platformTipsStorageKey("user-1"))!),
+    ).toEqual({ done: true, step: 0 });
+
+    await render("home", "user-2");
+    expect(container.textContent).toContain(PLATFORM_TIPS[0].title);
+  });
+
+  it("finishing the last tip dismisses it", async () => {
+    window.localStorage.setItem(
+      platformTipsStorageKey("user-1"),
+      JSON.stringify({ done: false, step: PLATFORM_TIPS.length - 1 }),
+    );
+    await render();
+    expect(container.textContent).toContain(PLATFORM_TIPS.at(-1)!.title);
+    await click("Finish");
+    expect(container.textContent).toBe("");
+  });
+
+  it("My Account keeps a reopen card after dismissal and reopens from step 1", async () => {
+    window.localStorage.setItem(
+      platformTipsStorageKey("user-1"),
+      JSON.stringify({ done: true, step: 0 }),
+    );
+    await render("account");
+    expect(container.textContent).toContain("How this platform works");
+    expect(container.textContent).not.toContain(PLATFORM_TIPS[0].title);
+
+    await click("View platform tips");
+    expect(container.textContent).toContain(PLATFORM_TIPS[0].title);
+
+    await click("Skip tips");
+    expect(container.textContent).toContain("View platform tips");
+  });
+});
