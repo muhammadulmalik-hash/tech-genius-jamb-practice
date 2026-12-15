@@ -98,8 +98,17 @@ describe("NewUserTips", () => {
       JSON.stringify({ done: false, step: 2 }),
     );
     await render();
-    // Brand header + per-tip icon medallion.
+    // Brand header with the actual Tech Genius logo (not a TG
+    // text badge) + per-tip icon medallion.
     expect(container.textContent).toContain("Tech Genius guide");
+    const logo = container.querySelector<HTMLImageElement>(
+      'img[alt="Tech Genius logo"]',
+    );
+    expect(logo).not.toBeNull();
+    expect(decodeURIComponent(logo!.src)).toContain(
+      "tech-genius-logo.jpg",
+    );
+    expect(logo!.className).toContain("object-contain");
     expect(container.querySelector("svg")).not.toBeNull();
     // One progress segment per tip, filled up to the current step.
     const segments = container.querySelectorAll("[data-tip-segment]");
@@ -127,6 +136,10 @@ describe("NewUserTips", () => {
     );
     await render("account");
     expect(container.textContent).toContain("How this platform works");
+    // The reopen card carries the actual logo too.
+    expect(
+      container.querySelector('img[alt="Tech Genius logo"]'),
+    ).not.toBeNull();
     expect(container.textContent).not.toContain(PLATFORM_TIPS[0].title);
 
     await click("View platform tips");
