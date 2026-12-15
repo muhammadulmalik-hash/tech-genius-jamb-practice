@@ -33,6 +33,11 @@ export type ChatQuoteView = {
 /** A message as the chatroom page displays it. */
 export type ChatMessageView = {
   id: string; body: string; name: string; mine: boolean; createdAt: string; hasImage?: boolean;
+  /** Scope the message belongs to: null = public chatroom,
+   * a room id = that private room. The client filters on
+   * this so a late poll response from one view can never
+   * sync another view's messages into the open one. */
+  roomId?: string | null;
   /** Private-room file attachment (download, never inline). */
   file?: { name: string; type: string; size: number; sizeLabel: string };
   /** Author id, sent only to admins so they can ban from a message. */
@@ -94,11 +99,20 @@ export function mergeChatMessages(
   existing: ChatMessageView[],
   incoming: ChatMessageView[],
   deletedIds: string[] = [],
+  scope?: string | null,
 ): ChatMessageView[] {
   const deleted = new Set(deletedIds);
   const byId = new Map<string, ChatMessageView>();
-  for (const m of existing) if (!deleted.has(m.id)) byId.set(m.id, m);
-  for (const m of incoming) if (!deleted.has(m.id)) byId.set(m.id, m);
+  // Scope guard (2026-12-15 leak): when a scope is given —
+  // null for public, a room id for a private room — only
+  // messages belonging to that exact scope may enter or
+  // stay on screen. Public messages can never merge into a
+  // private room, private into public, or room into room,
+  // even if a stale poll response arrives after switching.
+  const inScope = (m: ChatMessageView) =>
+    scope === undefined || (m.roomId ?? null) === scope;
+  for (const m of existing) if (!deleted.has(m.id) && inScope(m)) byId.set(m.id, m);
+  for (const m of incoming) if (!deleted.has(m.id) && inScope(m)) byId.set(m.id, m);
   // A reply whose quoted original was just deleted must stop
   // showing its content, even if the reply itself is older
   // history outside the latest batch.
