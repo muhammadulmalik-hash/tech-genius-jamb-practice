@@ -12,6 +12,24 @@ describe("validateChatMessage", () => {
     expect(validateChatMessage({ body: "a".repeat(501) }).ok).toBe(false);
     expect(validateChatMessage(null).ok).toBe(false);
   });
+  it("admin may drop lengthy messages, students stay at 500", () => {
+    const long = "Admin update.\n\n" + "Details for everyone. ".repeat(200);
+    expect(long.length).toBeGreaterThan(500);
+    expect(validateChatMessage({ body: long }).ok).toBe(false);
+    const ok = validateChatMessage({ body: long }, { isAdmin: true });
+    expect(ok.ok).toBe(true);
+    if (ok.ok) expect(ok.body).toContain("\n\n");
+    expect(validateChatMessage({ body: "a".repeat(10_000) }, { isAdmin: true }).ok).toBe(true);
+    expect(validateChatMessage({ body: "a".repeat(10_001) }, { isAdmin: true }).ok).toBe(false);
+    // Admin caption with attachment gets the same lengthy allowance.
+    expect(validateChatCaption("c".repeat(2_000), true, { isAdmin: true }).ok).toBe(true);
+    expect(validateChatCaption("c".repeat(501), true).ok).toBe(false);
+  });
+  it("preserves line breaks, collapses excess blank lines", () => {
+    expect(validateChatMessage({ body: "Line one\n\n\n\nLine   two" })).toEqual({
+      ok: true, body: "Line one\n\nLine two",
+    });
+  });
   it("rejects links and phone numbers (spam brake)", () => {
     expect(validateChatMessage({ body: "join www.example.com now" }).ok).toBe(false);
     expect(validateChatMessage({ body: "call 0803 123 4567" }).ok).toBe(false);
@@ -131,7 +149,8 @@ describe("chat permissions and announcement", () => {
   it("announcement is length-limited plain text", () => {
     expect(validateChatAnnouncement({ body: "  Mock league Saturday  " })).toEqual({ ok: true, body: "Mock league Saturday" });
     expect(validateChatAnnouncement({ body: "" }).ok).toBe(false);
-    expect(validateChatAnnouncement({ body: "a".repeat(501) }).ok).toBe(false);
+    expect(validateChatAnnouncement({ body: "a".repeat(501) }).ok).toBe(true);
+    expect(validateChatAnnouncement({ body: "a".repeat(5001) }).ok).toBe(false);
   });
 });
 

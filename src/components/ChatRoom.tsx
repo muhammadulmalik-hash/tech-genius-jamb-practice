@@ -1,6 +1,6 @@
 "use client";
 import { useCallback, useEffect, useRef, useState } from "react";
-import { mergeChatMessages, type ChatMessageView } from "@/lib/chat";
+import { CHAT_ADMIN_MAX_LENGTH, CHAT_ANNOUNCEMENT_MAX_LENGTH, CHAT_MAX_LENGTH, mergeChatMessages, type ChatMessageView } from "@/lib/chat";
 import { linkifyChatText } from "@/lib/chatRooms";
 import type { ChatPinnedView } from "@/lib/chatPin";
 
@@ -183,7 +183,7 @@ export default function ChatRoom({ initialRoomId = null, initialSection = null }
   // Long-press / right-click / hover-button action popup.
   const [menuMessage, setMenuMessage] = useState<Message | null>(null);
   const longPressTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
-  const inputRef = useRef<HTMLInputElement>(null);
+  const inputRef = useRef<HTMLTextAreaElement>(null);
   const swipeStartRef = useRef<{ id: string; x: number; y: number } | null>(null);
   const suppressClickRef = useRef(0);
   const replyToRef = useRef<Message | null>(null);
@@ -1176,14 +1176,15 @@ export default function ChatRoom({ initialRoomId = null, initialSection = null }
       {section === "public" && announcement && (
         <div className="mt-3 shrink-0 rounded-2xl bg-amber-50 p-4 ring-1 ring-amber-200">
           <p className="text-xs font-extrabold uppercase tracking-wide text-amber-700">Announcement</p>
-          <p className="mt-1 whitespace-pre-wrap break-words text-sm font-semibold text-slate-900">{announcement}</p>
+          <p className="mt-1 whitespace-pre-wrap break-words [overflow-wrap:anywhere] text-sm font-semibold text-slate-900">{announcement}</p>
           {isAdmin && <button onClick={removeAnnouncement} className="mt-2 text-[11px] font-semibold text-red-600">Remove announcement</button>}
         </div>
       )}
       {section === "public" && isAdmin && (
         <div className="mt-3 flex shrink-0 gap-2">
-          <input value={announcementDraft} onChange={(e) => setAnnouncementDraft(e.target.value)} maxLength={500}
-            placeholder="Admin: write a chatroom announcement…" className="min-w-0 flex-1 rounded-full border border-amber-300 bg-white px-4 py-2 text-sm" />
+          <textarea value={announcementDraft} onChange={(e) => setAnnouncementDraft(e.target.value)} maxLength={CHAT_ANNOUNCEMENT_MAX_LENGTH}
+            rows={Math.min(5, Math.max(1, announcementDraft.split("\n").length))}
+            placeholder="Admin: write a chatroom announcement… (lengthy is fine, up to 5,000 characters)" className="min-w-0 flex-1 resize-none overflow-y-auto rounded-2xl border border-amber-300 bg-white px-4 py-2 text-sm" />
           <button onClick={saveAnnouncement} disabled={!announcementDraft.trim()} className="btn btn-primary btn-sm">Publish</button>
         </div>
       )}
@@ -1304,7 +1305,7 @@ export default function ChatRoom({ initialRoomId = null, initialSection = null }
                 </a>
               )}
               {m.body && (
-                <p className="whitespace-pre-wrap break-words text-sm">
+                <p className="whitespace-pre-wrap break-words [overflow-wrap:anywhere] text-sm">
                   {inRoom
                     ? linkifyChatText(m.body).map((seg, i) =>
                         seg.kind === "text"
@@ -1418,14 +1419,15 @@ export default function ChatRoom({ initialRoomId = null, initialSection = null }
         <button onClick={() => { if (!recording) void startRecording(); }} disabled={sending || recording}
           aria-label="Record a voice note" title="Record a voice note"
           className="rounded-full bg-slate-100 px-3 py-2.5 text-sm font-semibold text-tg-blue-deep ring-1 ring-slate-200 disabled:opacity-60">🎙</button>
-        <input ref={inputRef} value={draft} onChange={(e) => {
+        <textarea ref={inputRef} value={draft} onChange={(e) => {
             setDraft(e.target.value);
             if (inDm && activeRoomId && Date.now() - lastTypingRef.current > 3000) {
               lastTypingRef.current = Date.now();
               void fetch("/api/chat/typing", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ roomId: activeRoomId }) }).catch(() => {});
             }
-          }} onKeyDown={(e) => { if (e.key === "Enter") send(); }}
-          maxLength={500} placeholder={replyTo ? "Write your reply…" : imageFile || attachFile || voiceFile ? "Add a caption (optional)…" : "Write a message…"} className="min-w-0 flex-1 rounded-full border border-slate-300 bg-white px-4 py-2.5 text-sm shadow-sm outline-none focus:border-tg-blue focus:ring-2 focus:ring-tg-blue/20" />
+          }} onKeyDown={(e) => { if (e.key === "Enter" && !e.shiftKey) { e.preventDefault(); send(); } }}
+          rows={Math.min(6, Math.max(1, draft.split("\n").length))}
+          maxLength={isAdmin ? CHAT_ADMIN_MAX_LENGTH : CHAT_MAX_LENGTH} placeholder={replyTo ? "Write your reply…" : imageFile || attachFile || voiceFile ? "Add a caption (optional)…" : isAdmin ? "Write a message… (admin: lengthy is fine)" : "Write a message…"} className="min-w-0 flex-1 resize-none overflow-y-auto rounded-3xl border border-slate-300 bg-white px-4 py-2.5 text-sm shadow-sm outline-none focus:border-tg-blue focus:ring-2 focus:ring-tg-blue/20" />
         <button onClick={send} disabled={sending || recording || (!inRoom && waitSeconds > 0) || (!draft.trim() && !imageFile && !attachFile && !voiceFile)} className="btn btn-primary btn-sm">{sending ? "Sending…" : !inRoom && waitSeconds > 0 ? `Wait ${waitSeconds}s` : "Send"}</button>
       </div>
       </>)}

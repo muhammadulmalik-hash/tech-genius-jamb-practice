@@ -202,9 +202,9 @@ export default async function AdminPage({ params, searchParams }: { params: Prom
         <h2>Chatroom {chatReports.length ? `· ${chatReports.length} open report${chatReports.length === 1 ? "" : "s"}` : ""}</h2>
         <p className={styles.muted}>Reported messages first. Delete removes a message for every student; dismiss keeps it and closes the reports.</p>
         <h3>Chatroom announcement</h3>
-        {chatAnnouncement ? <p><strong>Announcement:</strong> {chatAnnouncement.body}</p> : <p className={styles.muted}>No announcement is showing at the top of the chatroom.</p>}
+        {chatAnnouncement ? <p style={{ whiteSpace: "pre-wrap", overflowWrap: "anywhere" }}><strong>Announcement:</strong> {chatAnnouncement.body}</p> : <p className={styles.muted}>No announcement is showing at the top of the chatroom.</p>}
         <form action={saveAnnouncement} className={styles.actions}>
-          <input name="body" maxLength={500} placeholder="Write a chatroom announcement…" style={{ minWidth: 280 }} />
+          <textarea name="body" maxLength={5000} rows={4} placeholder="Write a chatroom announcement… (lengthy is fine, up to 5,000 characters)" style={{ minWidth: 280, width: "100%" }} />
           <button name="action" value="save">Publish announcement</button>
           {chatAnnouncement && <button name="action" value="remove">Remove announcement</button>}
         </form>
