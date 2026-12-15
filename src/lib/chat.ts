@@ -33,6 +33,8 @@ export type ChatQuoteView = {
 /** A message as the chatroom page displays it. */
 export type ChatMessageView = {
   id: string; body: string; name: string; mine: boolean; createdAt: string; hasImage?: boolean;
+  /** Private-room file attachment (download, never inline). */
+  file?: { name: string; type: string; size: number; sizeLabel: string };
   /** Author id, sent only to admins so they can ban from a message. */
   authorId?: string;
   /** Quoted original when this message is a reply. */

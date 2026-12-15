@@ -94,6 +94,9 @@ model User {
   chatReports          ChatReport[]
   chatBan              ChatBan?
   chatReadState        ChatReadState?
+  ownedChatRooms       ChatRoom[] @relation("ChatRoomOwner")
+  chatRoomMemberships  ChatRoomMember[]
+  chatRoomJoinRequests ChatRoomJoinRequest[]
 }
 
 /// One signed-in session: the token itself lives only in the
@@ -819,11 +822,21 @@ model ChatMessage {
   /// Soft-deleting the original keeps the row, so quotes can
   /// show "This message was deleted" without leaking content.
   replyToId String?
+  /// Private room this message belongs to; null = public chatroom.
+  roomId    String?
+  /// Private-room file attachment (all types except APK, max
+  /// 10 MB, stored like chat images). Public room stays
+  /// image-only and never sets these.
+  file      Bytes?
+  fileName  String?
+  fileType  String?
+  fileSize  Int?
   /// Tech Genius Bot message: clearly labelled BOT in the UI,
   /// never a fake student. Author is the dedicated bot account.
   isBot     Boolean   @default(false)
 
   user    User          @relation(fields: [userId], references: [id], onDelete: Cascade)
+  room    ChatRoom?     @relation(fields: [roomId], references: [id], onDelete: Cascade)
   reports ChatReport[]
   replyTo ChatMessage?  @relation("ChatReplies", fields: [replyToId], references: [id], onDelete: SetNull)
   replies ChatMessage[] @relation("ChatReplies")
@@ -831,6 +844,7 @@ model ChatMessage {
   @@index([createdAt])
   @@index([userId, createdAt])
   @@index([replyToId])
+  @@index([roomId, createdAt])
 }
 
 /// A student's report of a chatroom message, reviewed in the
@@ -932,4 +946,65 @@ model ChatBotQueue {
 model ChatWelcome {
   userId     String   @id
   welcomedAt DateTime @default(now())
+}
+
+/// Private chat room: found only by join code / invite link,
+/// never publicly listed. Creator is owner; owner/admins run
+/// the room. Deactivated rooms keep readable history but take
+/// no new messages or joins until reactivated. Deleting the
+/// room cascades members, requests and messages.
+model ChatRoom {
+  id          String   @id @default(cuid())
+  name        String
+  description String   @default("")
+  /// "free" = anyone with the code joins at once;
+  /// "request" = a room admin must accept each request.
+  joinRule    String   @default("free")
+  joinCode    String   @unique
+  ownerId     String
+  active      Boolean  @default(true)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  owner    User                  @relation("ChatRoomOwner", fields: [ownerId], references: [id], onDelete: Cascade)
+  members  ChatRoomMember[]
+  requests ChatRoomJoinRequest[]
+  messages ChatMessage[]
+
+  @@index([ownerId])
+}
+
+/// Room membership. Role: "owner" | "admin" | "member".
+/// lastReadAt drives the private part of the header badge.
+model ChatRoomMember {
+  id         String   @id @default(cuid())
+  roomId     String
+  userId     String
+  role       String   @default("member")
+  joinedAt   DateTime @default(now())
+  lastReadAt DateTime @default(now())
+
+  room ChatRoom @relation(fields: [roomId], references: [id], onDelete: Cascade)
+  user User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([roomId, userId])
+  @@index([userId])
+}
+
+/// Join request for request-rule rooms. Status "pending" |
+/// "rejected" (rejected rows keep the cooldown timestamp;
+/// accepted requests are deleted and become memberships).
+model ChatRoomJoinRequest {
+  id        String   @id @default(cuid())
+  roomId    String
+  userId    String
+  status    String   @default("pending")
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  room ChatRoom @relation(fields: [roomId], references: [id], onDelete: Cascade)
+  user User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([roomId, userId])
+  @@index([roomId, status])
 }

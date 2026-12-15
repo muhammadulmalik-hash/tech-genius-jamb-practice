@@ -178,12 +178,23 @@ export function chatPushPreview(input: {
   senderName: string;
   body: string;
   hasImage: boolean;
+  hasFile?: boolean;
+  /** Private room: title carries the room, tap opens it. */
+  roomName?: string;
+  url?: string;
 }): { title: string; body: string; url: string; tag: string } {
   const caption = excerpt(input.body);
   const body = input.hasImage
     ? `${input.senderName} sent an image${caption ? `: ${caption}` : ""}`
-    : `${input.senderName}: ${caption}`;
-  return { title: "Tech Genius Chatroom", body: excerpt(body, 120), url: "/chatroom", tag: "tg-chatroom" };
+    : input.hasFile
+      ? `${input.senderName} sent a file${caption ? `: ${caption}` : ""}`
+      : `${input.senderName}: ${caption}`;
+  return {
+    title: input.roomName ? excerpt(input.roomName, 60) : "Tech Genius Chatroom",
+    body: excerpt(body, 120),
+    url: input.url ?? "/chatroom",
+    tag: "tg-chatroom",
+  };
 }
 
 /** Admin announcement push (always sent, bypasses throttle). */
