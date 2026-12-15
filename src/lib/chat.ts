@@ -164,8 +164,8 @@ export function validateChatImage(bytes: Uint8Array): { ok: true; type: ProfileP
   return { ok: true, type };
 }
 
-export const CHAT_MAX_VOICE_BYTES = 5 * 1024 * 1024;
-export const CHAT_MAX_VOICE_SECONDS = 120;
+export const CHAT_MAX_VOICE_BYTES = 25 * 1024 * 1024;
+export const CHAT_MAX_VOICE_SECONDS = 600;
 
 /** Sniff a recorded voice note by magic bytes. MediaRecorder
  * produces WebM/Opus (Chrome/Android) or MP4/M4A (Safari);
@@ -186,18 +186,18 @@ export function sniffChatVoiceType(bytes: Uint8Array): string | null {
   return null;
 }
 
-/** Voice note: max 2 minutes, max 5 MB, real audio bytes. */
+/** Voice note: max 10 minutes, max 25 MB, real audio bytes. */
 export function validateChatVoice(
   bytes: Uint8Array, durationSeconds: unknown,
 ): { ok: true; type: string; duration: number } | { ok: false; error: string } {
   if (bytes.length === 0) return { ok: false, error: "Record a voice note first." };
   if (bytes.length > CHAT_MAX_VOICE_BYTES)
-    return { ok: false, error: "Voice note is too large — keep it under 5 MB." };
+    return { ok: false, error: "Voice note is too large — keep it under 25 MB." };
   const duration = typeof durationSeconds === "string" ? Number(durationSeconds) : durationSeconds;
   if (typeof duration !== "number" || !Number.isFinite(duration) || duration < 1)
     return { ok: false, error: "That voice note was too short. Record again." };
   if (duration > CHAT_MAX_VOICE_SECONDS)
-    return { ok: false, error: "Voice notes can be up to 2 minutes." };
+    return { ok: false, error: "Voice notes can be up to 10 minutes." };
   const type = sniffChatVoiceType(bytes);
   if (!type) return { ok: false, error: "That recording is not a supported voice note." };
   return { ok: true, type, duration: Math.round(duration) };

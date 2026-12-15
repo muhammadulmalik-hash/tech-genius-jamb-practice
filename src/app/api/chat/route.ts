@@ -175,7 +175,7 @@ export async function POST(request: Request) {
       image = { bytes: Uint8Array.from(bytes), type: check.type };
     }
     // Voice note (public + private rooms): recorded audio,
-    // max 2 minutes / 5 MB, magic bytes checked server-side.
+    // max 10 minutes / 25 MB, magic bytes checked server-side.
     const voiceUpload = form.get("voice");
     if (voiceUpload instanceof File && voiceUpload.size > 0) {
       if (image)
