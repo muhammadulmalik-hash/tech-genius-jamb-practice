@@ -188,7 +188,9 @@ export async function POST(request: Request) {
   }
   const replyTarget = validateChatReplyTarget(replyToRaw);
   if (!replyTarget.ok) return NextResponse.json({ error: replyTarget.error }, { status: 400 });
-  const parsed = validateChatCaption(captionRaw, Boolean(image || attachment));
+  const parsed = validateChatCaption(captionRaw, Boolean(image || attachment), {
+    allowLinksAndPhones: Boolean(membership),
+  });
   if (!parsed.ok) return NextResponse.json({ error: parsed.error }, { status: 400 });
   // Cooldown, duplicate check and insert in ONE transaction
   // under a per-user advisory lock, so two racing sends (double
