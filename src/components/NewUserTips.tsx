@@ -1,7 +1,9 @@
 "use client";
 
+import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useState } from "react";
+import { LOGO_URL } from "@/lib/seo";
 import {
   PLATFORM_TIPS,
   parsePlatformTipsState,
@@ -22,8 +24,10 @@ import {
  * - After it is done, the home page shows nothing (no clutter);
  *   My Account keeps a small "Platform tips" card to reopen it.
  *
- * Presentation: a premium brand-gradient header, one clean line
- * icon per tip in a soft medallion, segmented progress, and
+ * Presentation: a premium brand-gradient header carrying the
+ * actual Tech Genius logo (the same logo file the site header
+ * uses), one clean line icon per tip in a soft medallion,
+ * segmented progress, and
  * buttons that always wrap inside the card on small phones —
  * nothing is ever cut off at the right edge.
  */
@@ -163,9 +167,13 @@ export default function NewUserTips({
         aria-label="Platform tips"
       >
         <div className="flex flex-wrap items-center gap-4 px-5 py-5 sm:px-7">
-          <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-gradient-to-br from-tg-mist to-white text-tg-blue-deep shadow-[inset_0_0_0_1px_#b9dcf8]">
-            <TipIcon id="welcome" />
-          </span>
+          <Image
+            src={LOGO_URL}
+            alt="Tech Genius logo"
+            width={56}
+            height={56}
+            className="h-14 w-14 shrink-0 rounded-2xl bg-white object-contain shadow-sm ring-1 ring-blue-100"
+          />
           <div className="min-w-0 flex-1 basis-56">
             <p className="eyebrow">Help</p>
             <h2 className="mt-1 text-lg font-black tracking-[-0.02em] text-tg-ink">
@@ -220,12 +228,13 @@ export default function NewUserTips({
         />
         <div className="relative flex items-center justify-between gap-3">
           <div className="flex min-w-0 items-center gap-3">
-            <span
-              aria-hidden
-              className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-white/15 text-sm font-black tracking-tight text-white shadow-[inset_0_0_0_1px_rgb(255_255_255/0.35)]"
-            >
-              TG
-            </span>
+            <Image
+              src={LOGO_URL}
+              alt="Tech Genius logo"
+              width={48}
+              height={48}
+              className="h-11 w-11 shrink-0 rounded-xl bg-white object-contain shadow-sm ring-1 ring-white/60 sm:h-12 sm:w-12"
+            />
             <div className="min-w-0">
               <p className="text-[0.68rem] font-black uppercase tracking-[0.17em] text-white/75">
                 New here? Start with these tips
