@@ -9,15 +9,18 @@ export const dynamic = "force-dynamic";
 export default async function ChatroomPage({
   searchParams,
 }: {
-  searchParams: Promise<{ roomId?: string }>;
+  searchParams: Promise<{ roomId?: string; section?: string }>;
 }) {
   const user = await getCurrentUser();
   const params = await searchParams;
   if (!user) {
-    const next = params.roomId
-      ? `/chatroom?roomId=${encodeURIComponent(params.roomId)}`
-      : "/chatroom";
+    const qs = new URLSearchParams();
+    if (params.section) qs.set("section", params.section);
+    if (params.roomId) qs.set("roomId", params.roomId);
+    const next = qs.size ? `/chatroom?${qs.toString()}` : "/chatroom";
     redirect(`/signin?next=${encodeURIComponent(next)}`);
   }
-  return <ChatRoom initialRoomId={params.roomId ?? null} />;
+  const initialSection = params.section === "inbox" || params.section === "private" || params.section === "public"
+    ? params.section : null;
+  return <ChatRoom initialRoomId={params.roomId ?? null} initialSection={initialSection} />;
 }

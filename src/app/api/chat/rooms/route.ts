@@ -16,7 +16,7 @@ export async function GET() {
   if (!user) return NextResponse.json({ error: "Sign in first." }, { status: 401 });
   const db = prisma;
   const memberships = await db.chatRoomMember.findMany({
-    where: { userId: user.id },
+    where: { userId: user.id, room: { kind: "group" } },
     include: { room: true },
     orderBy: { joinedAt: "asc" },
   }).catch(() => []);
@@ -61,8 +61,8 @@ export async function POST(request: Request) {
   if (!joinRule.ok) return NextResponse.json({ error: joinRule.error }, { status: 400 });
   const db = prisma;
   const [owned, joined] = await Promise.all([
-    db.chatRoom.count({ where: { ownerId: user.id } }),
-    db.chatRoomMember.count({ where: { userId: user.id } }),
+    db.chatRoom.count({ where: { ownerId: user.id, kind: "group" } }),
+    db.chatRoomMember.count({ where: { userId: user.id, room: { kind: "group" } } }),
   ]);
   if (owned >= CHAT_ROOM_CREATE_LIMIT)
     return NextResponse.json(

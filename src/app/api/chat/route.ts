@@ -9,6 +9,8 @@ import { sendChatPush } from "@/lib/push.server";
 import { getBotStatus, maybeRunChatBot, noteStudentMessage } from "@/lib/chatBot.server";
 import { canPostInRoom, formatChatFileSize, validateChatRoomFile } from "@/lib/chatRooms";
 import { getRoomMembership, roomView } from "@/lib/chatRooms.server";
+import { dmReadState, isTypingFresh } from "@/lib/chatFriends";
+import { canDirectChat, dmOtherMember, personView } from "@/lib/chatFriends.server";
 
 /** Student chatroom: every signed-in user reads and posts.
  * GET latest messages (oldest first for display), or with
@@ -32,6 +34,11 @@ export async function GET(request: Request) {
   const membership = roomId ? await getRoomMembership(roomId, user.id) : null;
   if (roomId && !membership)
     return NextResponse.json({ error: "You are not a member of this room." }, { status: 403 });
+  // DM thread: only accepted, unblocked friends may read.
+  const isDm = membership?.room.kind === "dm";
+  const dmOther = isDm && roomId ? await dmOtherMember(roomId, user.id) : null;
+  if (isDm && (!dmOther || !(await canDirectChat(user.id, dmOther.userId))))
+    return NextResponse.json({ error: "You can only message friends. Send a friend request first." }, { status: 403 });
   let olderThan: { createdAt: Date; id: string } | null = null;
   if (before !== null) {
     if (!before || before.length > 100)
@@ -89,13 +96,20 @@ export async function GET(request: Request) {
   // point moves to now whenever the latest batch is read.
   if (membership && !olderThan)
     await prisma.chatRoomMember.update({
-      where: { id: membership.id }, data: { lastReadAt: new Date() },
+      where: { id: membership.id },
+      data: { lastReadAt: new Date(), lastSeenAt: new Date() },
     }).catch(() => {});
   const roomMemberCount = membership
     ? await prisma.chatRoomMember.count({ where: { roomId: membership.roomId } }).catch(() => 0)
     : 0;
   return NextResponse.json({
     ...(membership ? { room: roomView(membership, roomMemberCount) } : {}),
+    ...(isDm && dmOther ? {
+      dm: {
+        friend: personView(dmOther.user),
+        typing: isTypingFresh(dmOther.typingAt),
+      },
+    } : {}),
     me: user.id,
     isAdmin: admin,
     banned: ban ? { reason: ban.reason } : null,
@@ -122,6 +136,13 @@ export async function GET(request: Request) {
           ? chatQuoteView({ ...m.replyTo, name: m.replyTo.user.name })
           : chatQuoteView({ ...m.replyTo, name: "", deletedAt: new Date() }))
         : null,
+      ...(isDm && dmOther && m.userId === user.id ? {
+        readState: dmReadState({
+          createdAt: m.createdAt,
+          friendLastReadAt: dmOther.lastReadAt,
+          friendLastSeenAt: dmOther.lastSeenAt,
+        }),
+      } : {}),
       createdAt: m.createdAt.toISOString(),
     })),
   });
@@ -149,7 +170,11 @@ export async function POST(request: Request) {
   const membership = roomId ? await getRoomMembership(roomId, user.id) : null;
   if (roomId && !membership)
     return NextResponse.json({ error: "You are not a member of this room." }, { status: 403 });
-  if (membership && !canPostInRoom(membership.room.active, membership.role))
+  const isDm = membership?.room.kind === "dm";
+  const dmOther = isDm && roomId ? await dmOtherMember(roomId, user.id) : null;
+  if (isDm && (!dmOther || !(await canDirectChat(user.id, dmOther.userId))))
+    return NextResponse.json({ error: "You can only message friends. Send a friend request first." }, { status: 403 });
+  if (membership && !isDm && !canPostInRoom(membership.room.active, membership.role))
     return NextResponse.json(
       { error: "This group is locked. Only admins can send messages." },
       { status: 403 });
@@ -192,7 +217,7 @@ export async function POST(request: Request) {
     if (upload instanceof File && upload.size > 0) {
       if (!membership)
         return NextResponse.json(
-          { error: "Files are only allowed in private rooms. The public chatroom is image-only." },
+          { error: "Files are only allowed in private rooms and direct chats. The public chatroom is image-only." },
           { status: 400 });
       if (image || voice)
         return NextResponse.json({ error: "Send one attachment per message." }, { status: 400 });
@@ -304,7 +329,9 @@ export async function POST(request: Request) {
       payload: chatPushPreview({
         senderName: user.name, body: parsed.body,
         hasImage: Boolean(image), hasFile: Boolean(attachment), hasVoice: Boolean(voice),
-        ...(membership ? {
+        ...(membership && isDm ? {
+          url: `/chatroom?section=inbox&roomId=${membership.roomId}`,
+        } : membership ? {
           roomName: membership.room.name,
           url: `/chatroom?roomId=${membership.roomId}`,
         } : {}),

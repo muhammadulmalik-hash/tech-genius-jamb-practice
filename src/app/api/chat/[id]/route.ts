@@ -5,6 +5,7 @@ import { isAdminEmail } from "@/lib/admin";
 import { canDeleteChatMessage } from "@/lib/chat";
 import { isChatRoomAdmin } from "@/lib/chatRooms";
 import { getRoomMembership } from "@/lib/chatRooms.server";
+import { canDirectChat, dmOtherMember } from "@/lib/chatFriends.server";
 
 /** Delete a chatroom message: its author, or an admin. Soft
  * delete — students stop seeing it, moderation keeps the record. */
@@ -22,7 +23,12 @@ export async function DELETE(_request: Request, { params }: { params: Promise<{ 
   let roomAdmin = false;
   if (message.roomId) {
     const membership = await getRoomMembership(message.roomId, user.id);
-    roomAdmin = isChatRoomAdmin(membership?.role);
+    roomAdmin = membership?.room.kind === "dm" ? false : isChatRoomAdmin(membership?.role);
+    if (membership?.room.kind === "dm" && !isAdminEmail(user.email)) {
+      const other = await dmOtherMember(message.roomId, user.id);
+      if (!other || !(await canDirectChat(user.id, other.userId)))
+        return NextResponse.json({ error: "You can only message friends." }, { status: 403 });
+    }
     if (!membership && !isAdminEmail(user.email))
       return NextResponse.json({ error: "You are not a member of this room." }, { status: 403 });
   }

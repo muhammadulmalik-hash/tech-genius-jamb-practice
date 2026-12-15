@@ -19,6 +19,8 @@ export async function POST(request: Request, { params }: { params: Promise<{ id:
   const { id } = await params;
   const membership = await getRoomMembership(id, user.id);
   if (!membership) return NextResponse.json({ error: "You are not a member of this room." }, { status: 403 });
+  if (membership.room.kind === "dm")
+    return NextResponse.json({ error: "Direct chats are managed from your Inbox." }, { status: 403 });
   let input: unknown;
   try { input = await request.json(); } catch { return NextResponse.json({ error: "Invalid JSON." }, { status: 400 }); }
   const raw = input as { action?: unknown; userId?: unknown } | null;
@@ -66,7 +68,7 @@ export async function POST(request: Request, { params }: { params: Promise<{ id:
     // Locked group: admins can still accept join requests.
     const [memberCount, joined] = await Promise.all([
       db.chatRoomMember.count({ where: { roomId: id } }),
-      db.chatRoomMember.count({ where: { userId: targetId } }),
+      db.chatRoomMember.count({ where: { userId: targetId, room: { kind: "group" } } }),
     ]);
     if (memberCount >= CHAT_ROOM_MEMBER_CAP)
       return NextResponse.json({ error: "This room is full." }, { status: 400 });
