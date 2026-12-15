@@ -26,7 +26,8 @@ import {
  *
  * Presentation: a premium brand-gradient header carrying the
  * actual Tech Genius logo (the same logo file the site header
- * uses), one clean line icon per tip in a soft medallion,
+ * uses via LOGO_URL, so the tips always match the site
+ * header branding), one clean line icon per tip in a soft medallion,
  * segmented progress, and
  * buttons that always wrap inside the card on small phones —
  * nothing is ever cut off at the right edge.
