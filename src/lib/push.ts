@@ -179,12 +179,15 @@ export function chatPushPreview(input: {
   body: string;
   hasImage: boolean;
   hasFile?: boolean;
+  hasVoice?: boolean;
   /** Private room: title carries the room, tap opens it. */
   roomName?: string;
   url?: string;
 }): { title: string; body: string; url: string; tag: string } {
   const caption = excerpt(input.body);
-  const body = input.hasImage
+  const body = input.hasVoice
+    ? `${input.senderName} sent a voice note${caption ? `: ${caption}` : ""}`
+    : input.hasImage
     ? `${input.senderName} sent an image${caption ? `: ${caption}` : ""}`
     : input.hasFile
       ? `${input.senderName} sent a file${caption ? `: ${caption}` : ""}`

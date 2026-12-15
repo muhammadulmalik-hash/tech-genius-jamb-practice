@@ -281,3 +281,36 @@ describe("chatroom unread badge", () => {
     expect(validateChatReadMark(null, now).ok).toBe(false);
   });
 });
+
+describe("voice notes (replacing group calls, 2026-12-15)", () => {
+  const webm = new Uint8Array([0x1a, 0x45, 0xdf, 0xa3, 0, 0, 0, 0, 0, 0, 0, 0, 1, 2, 3]);
+  const ogg = new Uint8Array([...Buffer.from("OggS"), 0, 0, 0, 0, 0, 0, 0, 0, 1]);
+  const m4a = new Uint8Array([0, 0, 0, 24, ...Buffer.from("ftypM4A "), 0, 0, 0, 0]);
+  it("accepts webm/ogg/mp4 recordings by magic bytes", async () => {
+    const { validateChatVoice } = await import("./chat");
+    expect(validateChatVoice(webm, "12")).toEqual({ ok: true, type: "audio/webm", duration: 12 });
+    expect(validateChatVoice(ogg, 30)).toEqual({ ok: true, type: "audio/ogg", duration: 30 });
+    expect(validateChatVoice(m4a, 5)).toEqual({ ok: true, type: "audio/mp4", duration: 5 });
+  });
+  it("refuses renamed non-audio, over-2-minute and oversize recordings", async () => {
+    const { validateChatVoice, CHAT_MAX_VOICE_BYTES } = await import("./chat");
+    const png = new Uint8Array([0x89, 0x50, 0x4e, 0x47, 0, 0, 0, 0, 0, 0, 0, 0, 1]);
+    expect(validateChatVoice(png, 10).ok).toBe(false);
+    expect(validateChatVoice(webm, 121).ok).toBe(false);
+    expect(validateChatVoice(webm, 0).ok).toBe(false);
+    expect(validateChatVoice(new Uint8Array(CHAT_MAX_VOICE_BYTES + 1), 10).ok).toBe(false);
+  });
+  it("deleted voice notes are not accessible; quotes name the voice note", async () => {
+    const { chatVoiceAccessible } = await import("./chat");
+    expect(chatVoiceAccessible({ deletedAt: null, voiceType: "audio/webm" })).toBe(true);
+    expect(chatVoiceAccessible({ deletedAt: new Date(), voiceType: "audio/webm" })).toBe(false);
+    expect(chatVoiceAccessible(null)).toBe(false);
+    const quote = chatQuoteView({ id: "v1", body: "", imageType: null, voiceType: "audio/webm", deletedAt: null, name: "Ada" });
+    expect(quote.excerpt).toBe("Voice note");
+    expect(quote.hasVoice).toBe(true);
+  });
+  it("banned students cannot send voice notes (posting ban covers uploads)", () => {
+    expect(canPostToChat({ id: "ban1" })).toBe(false);
+    expect(canPostToChat(null)).toBe(true);
+  });
+});

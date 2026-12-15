@@ -2,7 +2,7 @@ import { NextResponse, after } from "next/server";
 import { prisma } from "@/lib/prisma";
 import { getCurrentUser } from "@/lib/auth";
 import { isAdminEmail } from "@/lib/admin";
-import { CHAT_ANNOUNCEMENT_ID, CHAT_BANNED_MESSAGE, CHAT_PAGE_SIZE, canPostToChat, chatCooldownRetryAfterSeconds, chatQuoteView, splitChatPage, validateChatCaption, validateChatImage, validateChatReplyTarget } from "@/lib/chat";
+import { CHAT_ANNOUNCEMENT_ID, CHAT_BANNED_MESSAGE, CHAT_PAGE_SIZE, canPostToChat, chatCooldownRetryAfterSeconds, chatQuoteView, splitChatPage, validateChatCaption, validateChatImage, validateChatReplyTarget, validateChatVoice } from "@/lib/chat";
 import { CHAT_IP_RULE, chatIpKey, clientIp, isBlocked, recordHit, retryAfterMessage } from "@/lib/rateLimit";
 import { chatPushPreview } from "@/lib/push";
 import { sendChatPush } from "@/lib/push.server";
@@ -66,8 +66,8 @@ export async function GET(request: Request) {
     orderBy: [{ createdAt: "desc" }, { id: "desc" }],
     // One extra row proves whether another older batch exists.
     take: CHAT_PAGE_SIZE + 1,
-    select: { id: true, body: true, userId: true, roomId: true, imageType: true, fileName: true, fileType: true, fileSize: true, isBot: true, createdAt: true, user: { select: { name: true } },
-      replyTo: { select: { id: true, body: true, imageType: true, isBot: true, deletedAt: true, roomId: true, user: { select: { name: true } } } } },
+    select: { id: true, body: true, userId: true, roomId: true, imageType: true, voiceType: true, voiceDuration: true, fileName: true, fileType: true, fileSize: true, isBot: true, createdAt: true, user: { select: { name: true } },
+      replyTo: { select: { id: true, body: true, imageType: true, voiceType: true, isBot: true, deletedAt: true, roomId: true, user: { select: { name: true } } } } },
   });
   const { rows, hasMore } = splitChatPage(fetched);
   const deletedIds = olderThan ? [] : (await prisma.chatMessage.findMany({
@@ -111,6 +111,7 @@ export async function GET(request: Request) {
       roomId: m.roomId,
       ...(admin ? { authorId: m.userId } : {}),
       hasImage: Boolean(m.imageType),
+      ...(m.voiceType ? { voice: { duration: m.voiceDuration ?? 0 } } : {}),
       ...(m.fileName ? { file: { name: m.fileName, type: m.fileType ?? "", size: m.fileSize ?? 0, sizeLabel: formatChatFileSize(m.fileSize ?? 0) } } : {}),
       // Quote carries author name/excerpt only — never the
       // original author's id or email for normal students.
@@ -160,6 +161,7 @@ export async function POST(request: Request) {
   let replyToRaw: unknown = null;
   let image: { bytes: Uint8Array<ArrayBuffer>; type: string } | null = null;
   let attachment: { bytes: Uint8Array<ArrayBuffer>; name: string; type: string } | null = null;
+  let voice: { bytes: Uint8Array<ArrayBuffer>; type: string; duration: number } | null = null;
   if ((request.headers.get("content-type") ?? "").includes("multipart/form-data")) {
     const form = await request.formData().catch(() => null);
     if (!form) return NextResponse.json({ error: "Could not read that upload." }, { status: 400 });
@@ -172,6 +174,17 @@ export async function POST(request: Request) {
       if (!check.ok) return NextResponse.json({ error: check.error }, { status: 400 });
       image = { bytes: Uint8Array.from(bytes), type: check.type };
     }
+    // Voice note (public + private rooms): recorded audio,
+    // max 2 minutes / 5 MB, magic bytes checked server-side.
+    const voiceUpload = form.get("voice");
+    if (voiceUpload instanceof File && voiceUpload.size > 0) {
+      if (image)
+        return NextResponse.json({ error: "Send one attachment per message." }, { status: 400 });
+      const bytes = new Uint8Array(await voiceUpload.arrayBuffer());
+      const check = validateChatVoice(bytes, form.get("voiceDuration"));
+      if (!check.ok) return NextResponse.json({ error: check.error }, { status: 400 });
+      voice = { bytes: Uint8Array.from(bytes), type: check.type, duration: check.duration };
+    }
     // Private rooms only: one file of any type except APK
     // (max 10 MB). The public chatroom stays image-only, so
     // a file field there is refused, never stored.
@@ -181,7 +194,7 @@ export async function POST(request: Request) {
         return NextResponse.json(
           { error: "Files are only allowed in private rooms. The public chatroom is image-only." },
           { status: 400 });
-      if (image)
+      if (image || voice)
         return NextResponse.json({ error: "Send one attachment per message." }, { status: 400 });
       const bytes = new Uint8Array(await upload.arrayBuffer());
       const check = validateChatRoomFile({ fileName: upload.name, bytes });
@@ -199,7 +212,7 @@ export async function POST(request: Request) {
   }
   const replyTarget = validateChatReplyTarget(replyToRaw);
   if (!replyTarget.ok) return NextResponse.json({ error: replyTarget.error }, { status: 400 });
-  const parsed = validateChatCaption(captionRaw, Boolean(image || attachment), {
+  const parsed = validateChatCaption(captionRaw, Boolean(image || attachment || voice), {
     allowLinksAndPhones: Boolean(membership),
   });
   if (!parsed.ok) return NextResponse.json({ error: parsed.error }, { status: 400 });
@@ -223,7 +236,7 @@ export async function POST(request: Request) {
       const retryAfterSeconds = chatCooldownRetryAfterSeconds(last?.createdAt);
       if (retryAfterSeconds > 0) return { kind: "cooldown" as const, retryAfterSeconds };
     }
-    if (parsed.body) {
+    if (parsed.body && !voice) {
       const duplicate = await tx.chatMessage.findFirst({
         where: { userId: user.id, roomId: roomId ?? null, body: parsed.body, createdAt: { gt: new Date(Date.now() - 60_000) } },
         select: { id: true },
@@ -245,6 +258,8 @@ export async function POST(request: Request) {
       file: attachment?.bytes ?? null, fileName: attachment?.name ?? null,
       fileType: attachment?.type ?? null,
       fileSize: attachment ? attachment.bytes.length : null,
+      voice: voice?.bytes ?? null, voiceType: voice?.type ?? null,
+      voiceDuration: voice?.duration ?? null,
       replyToId: replyTarget.replyToId,
     } });
     return { kind: "sent" as const, id: row.id };
@@ -288,7 +303,7 @@ export async function POST(request: Request) {
       ...(recipientUserIds ? { recipientUserIds } : {}),
       payload: chatPushPreview({
         senderName: user.name, body: parsed.body,
-        hasImage: Boolean(image), hasFile: Boolean(attachment),
+        hasImage: Boolean(image), hasFile: Boolean(attachment), hasVoice: Boolean(voice),
         ...(membership ? {
           roomName: membership.room.name,
           url: `/chatroom?roomId=${membership.roomId}`,
