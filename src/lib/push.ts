@@ -62,15 +62,55 @@ export function bufferToBase64Url(b: Buffer): string {
   return b.toString("base64").replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
 }
 
-/** Installed-app (standalone) detection inputs, kept pure for tests. */
+/** Installed-app detection inputs, kept pure for tests. Chrome
+ * Android reports "standalone" for a full WebAPK install, but a
+ * home-screen install can surface as "minimal-ui" (and some
+ * shells as "fullscreen"), so all installed display modes count.
+ * Plain browser tabs report "browser" and never prompt. */
 export function isStandaloneDisplay(input: {
   displayModeStandalone: boolean;
+  displayModeMinimalUi?: boolean;
+  displayModeFullscreen?: boolean;
   navigatorStandalone?: boolean;
+  androidAppReferrer?: boolean;
 }): boolean {
-  return input.displayModeStandalone || input.navigatorStandalone === true;
+  return input.displayModeStandalone || input.displayModeMinimalUi === true ||
+    input.displayModeFullscreen === true || input.navigatorStandalone === true ||
+    input.androidAppReferrer === true;
 }
 
 export type NotificationPermissionState = "default" | "granted" | "denied";
+
+/**
+ * Attempt-flag versioning. The v1 flag was recorded even when
+ * Chrome never presented the prompt (a request made on page
+ * load, or on pointerdown before transient activation, is
+ * silently ignored), leaving phones stuck with no prompt ever.
+ * Only the v2 flag counts now, and it is written only once
+ * permission is actually decided (granted). A legacy v1 flag
+ * is ignored/cleared so stuck phones prompt again after update.
+ */
+export const NOTIFICATION_PROMPT_ATTEMPT_KEY = "tg-notification-prompt-attempted-v2";
+export const LEGACY_NOTIFICATION_PROMPT_ATTEMPT_KEY = "tg-notification-prompt-attempted";
+
+export function promptAttemptRecorded(stored: string | null): boolean {
+  return stored === "1";
+}
+
+/** Record the attempt only when permission was decided as
+ * granted. "default" means the prompt was dismissed or never
+ * presented, so the first-tap fallback must stay armed for the
+ * next open. "denied" is gated by the permission state itself
+ * and must not be recorded, so resetting notifications in
+ * Chrome site settings re-arms the prompt. */
+export function shouldRecordPromptAttempt(permission: NotificationPermissionState): boolean {
+  return permission === "granted";
+}
+
+/** Gesture events that carry transient activation in Chrome.
+ * pointerdown does NOT reliably count, which is why the old
+ * first-tap fallback could fire without ever showing a prompt. */
+export const NOTIFICATION_PROMPT_GESTURE_EVENTS = ["click", "touchend", "keydown"] as const;
 
 /**
  * When to trigger the phone's own native permission prompt:

@@ -57,7 +57,7 @@ export default async function RootLayout({ children }: { children: ReactNode }) 
         <AttributionCapture />
         <ServiceWorkerRegister />
         {user !== null && <OfflineAutoSync />}
-        {user !== null && <NotificationPrompt />}
+        <NotificationPrompt signedIn={user !== null} />
         <JsonLd data={organizationJsonLd()} />
         <JsonLd data={webSiteJsonLd()} />
         <SiteHeader signedIn={user !== null} />
