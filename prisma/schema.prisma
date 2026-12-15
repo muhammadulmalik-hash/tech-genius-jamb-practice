@@ -97,6 +97,8 @@ model User {
   ownedChatRooms       ChatRoom[] @relation("ChatRoomOwner")
   chatRoomMemberships  ChatRoomMember[]
   chatRoomJoinRequests ChatRoomJoinRequest[]
+  startedChatCalls     ChatCall[]            @relation("ChatCallStarter")
+  chatCallParticipants ChatCallParticipant[]
 }
 
 /// One signed-in session: the token itself lives only in the
@@ -971,6 +973,7 @@ model ChatRoom {
   members  ChatRoomMember[]
   requests ChatRoomJoinRequest[]
   messages ChatMessage[]
+  calls    ChatCall[]
 
   @@index([ownerId])
 }
@@ -1008,4 +1011,63 @@ model ChatRoomJoinRequest {
 
   @@unique([roomId, userId])
   @@index([roomId, status])
+}
+
+/// Group audio/video call in a private room. WebRTC mesh:
+/// media flows browser-to-browser, the server keeps state
+/// and relays signaling only. No recording. One active call
+/// per room (endedAt null); history line posts on end.
+model ChatCall {
+  id          String    @id @default(cuid())
+  roomId      String
+  startedById String
+  /// "audio" | "video"
+  kind        String
+  startedAt   DateTime  @default(now())
+  endedAt     DateTime?
+  endedById   String?
+
+  room         ChatRoom              @relation(fields: [roomId], references: [id], onDelete: Cascade)
+  startedBy    User                  @relation("ChatCallStarter", fields: [startedById], references: [id], onDelete: Cascade)
+  participants ChatCallParticipant[]
+  signals      ChatCallSignal[]
+
+  @@index([roomId, endedAt])
+}
+
+/// One student's seat in a call. lastSeenAt is the heartbeat;
+/// stale seats are closed so a dead phone cannot hold a call
+/// open forever.
+model ChatCallParticipant {
+  id         String    @id @default(cuid())
+  callId     String
+  userId     String
+  joinedAt   DateTime  @default(now())
+  leftAt     DateTime?
+  lastSeenAt DateTime  @default(now())
+  muted      Boolean   @default(false)
+  cameraOn   Boolean   @default(false)
+
+  call ChatCall @relation(fields: [callId], references: [id], onDelete: Cascade)
+  user User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([callId, userId])
+  @@index([callId, leftAt])
+}
+
+/// WebRTC signaling relay row (offer/answer/ICE), scoped to
+/// one call and one recipient. Polled by the recipient during
+/// the call; cascades away with the call/room.
+model ChatCallSignal {
+  id         Int      @id @default(autoincrement())
+  callId     String
+  fromUserId String
+  toUserId   String
+  kind       String
+  payload    String
+  createdAt  DateTime @default(now())
+
+  call ChatCall @relation(fields: [callId], references: [id], onDelete: Cascade)
+
+  @@index([callId, toUserId, id])
 }
