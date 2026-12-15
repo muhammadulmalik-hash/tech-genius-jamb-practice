@@ -948,11 +948,12 @@ model ChatWelcome {
   welcomedAt DateTime @default(now())
 }
 
-/// Private chat room: found only by join code / invite link,
-/// never publicly listed. Creator is owner; owner/admins run
-/// the room. Deactivated rooms keep readable history but take
-/// no new messages or joins until reactivated. Deleting the
-/// room cascades members, requests and messages.
+/// Private chat room: found only by join code, never
+/// publicly listed. Creator is owner; owner/admins run the
+/// room. Locked group (active=false): only room admins post,
+/// members read; joining/requesting still works. Rooms
+/// deactivated under the old rule become locked. Deleting
+/// the room cascades members, requests and messages.
 model ChatRoom {
   id          String   @id @default(cuid())
   name        String

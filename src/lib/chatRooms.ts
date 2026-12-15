@@ -89,10 +89,17 @@ export function canManageRoomMember(input: {
   return false;
 }
 
-/** Deactivate/delete/settings/request decisions: room
+/** Lock/delete/settings/request decisions: room
  * owner and admins. Plain members and non-members cannot. */
 export function canAdministerRoom(role: string | null | undefined): boolean {
   return isChatRoomAdmin(role);
+}
+
+/** Locked group (active=false): only room admins post;
+ * plain members read. Joining/requesting still works.
+ * Platform ban is checked separately and overrides. */
+export function canPostInRoom(active: boolean, role: string | null | undefined): boolean {
+  return active || isChatRoomAdmin(role);
 }
 
 /** When the owner leaves, ownership passes to the oldest

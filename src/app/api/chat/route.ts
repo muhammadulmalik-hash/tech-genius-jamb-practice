@@ -7,7 +7,7 @@ import { CHAT_IP_RULE, chatIpKey, clientIp, isBlocked, recordHit, retryAfterMess
 import { chatPushPreview } from "@/lib/push";
 import { sendChatPush } from "@/lib/push.server";
 import { getBotStatus, maybeRunChatBot, noteStudentMessage } from "@/lib/chatBot.server";
-import { formatChatFileSize, validateChatRoomFile } from "@/lib/chatRooms";
+import { canPostInRoom, formatChatFileSize, validateChatRoomFile } from "@/lib/chatRooms";
 import { getRoomMembership, roomView } from "@/lib/chatRooms.server";
 
 /** Student chatroom: every signed-in user reads and posts.
@@ -131,15 +131,17 @@ export async function POST(request: Request) {
       { error: ban?.reason ? `${CHAT_BANNED_MESSAGE} Reason: ${ban.reason}` : CHAT_BANNED_MESSAGE, banned: true },
       { status: 403 },
     );
-  // Private room posting: members only, room must be active.
-  // The platform ban above applies to public + private alike.
+  // Private room posting: members only. Locked group
+  // (active=false): only room admins post, members read.
+  // The platform ban above applies to public + private alike
+  // and overrides room-admin posting in a locked group.
   const roomId = new URL(request.url).searchParams.get("room");
   const membership = roomId ? await getRoomMembership(roomId, user.id) : null;
   if (roomId && !membership)
     return NextResponse.json({ error: "You are not a member of this room." }, { status: 403 });
-  if (membership && !membership.room.active)
+  if (membership && !canPostInRoom(membership.room.active, membership.role))
     return NextResponse.json(
-      { error: "This room is deactivated by its admin. You can read past messages." },
+      { error: "This group is locked. Only admins can send messages." },
       { status: 403 });
   const ipKey = chatIpKey(clientIp(request));
   const blocked = await isBlocked(ipKey);

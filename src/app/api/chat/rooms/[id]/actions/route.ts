@@ -63,8 +63,7 @@ export async function POST(request: Request, { params }: { params: Promise<{ id:
       });
       return NextResponse.json({ ok: true, rejected: true });
     }
-    if (!membership.room.active)
-      return NextResponse.json({ error: "Reactivate the room before accepting members." }, { status: 403 });
+    // Locked group: admins can still accept join requests.
     const [memberCount, joined] = await Promise.all([
       db.chatRoomMember.count({ where: { roomId: id } }),
       db.chatRoomMember.count({ where: { userId: targetId } }),

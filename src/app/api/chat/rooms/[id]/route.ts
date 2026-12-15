@@ -39,7 +39,7 @@ export async function GET(_request: Request, { params }: { params: Promise<{ id:
 }
 
 /** Room settings, owner/admins only: name, description,
- * joining rule, deactivate/reactivate, reset join code.
+ * joining rule, lock/unlock group, reset join code.
  * Changing free -> request never removes existing members. */
 export async function PATCH(request: Request, { params }: { params: Promise<{ id: string }> }) {
   if (!prisma) return NextResponse.json({ error: "Chat is not set up yet." }, { status: 503 });

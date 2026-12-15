@@ -255,7 +255,7 @@ export default function ChatRoom({ initialRoomId = null }: {
   }
 
   function startReply(m: Message) {
-    if (banned || roomDeactivated) return;
+    if (banned || lockedMember) return;
     setReplyTo(m); setError("");
     inputRef.current?.focus();
   }
@@ -263,7 +263,7 @@ export default function ChatRoom({ initialRoomId = null }: {
   // only; mouse and keyboard users get the Reply button.
   // touch-action pan-y keeps vertical scrolling working.
   function onSwipeStart(m: Message, e: React.PointerEvent) {
-    if (banned || roomDeactivated || e.pointerType === "mouse") return;
+    if (banned || lockedMember || e.pointerType === "mouse") return;
     swipeStartRef.current = { id: m.id, x: e.clientX, y: e.clientY };
   }
   function onSwipeMove(m: Message, e: React.PointerEvent) {
@@ -317,7 +317,8 @@ export default function ChatRoom({ initialRoomId = null }: {
 
   const inPrivateRoom = section === "private" && Boolean(activeRoomId);
   const roomAdmin = roomInfo?.myRole === "owner" || roomInfo?.myRole === "admin";
-  const roomDeactivated = inPrivateRoom && roomInfo?.active === false;
+  const roomLocked = inPrivateRoom && roomInfo?.active === false;
+  const lockedMember = roomLocked && !roomAdmin;
 
   function resetChatView() {
     setMessages([]); setLoadedOnce(false); setHasMoreOlder(false);
@@ -599,7 +600,7 @@ export default function ChatRoom({ initialRoomId = null }: {
                   <span className="min-w-0 flex-1">
                     <span className="block truncate text-sm font-bold text-slate-900">{r.name}</span>
                     <span className="block text-[11px] text-slate-500">
-                      {r.memberCount} member{r.memberCount === 1 ? "" : "s"} · {r.myRole}{r.active ? "" : " · deactivated"}
+                      {r.memberCount} member{r.memberCount === 1 ? "" : "s"} · {r.myRole}{r.active ? "" : " · locked"}
                     </span>
                   </span>
                   {r.unread > 0 && (
@@ -621,9 +622,9 @@ export default function ChatRoom({ initialRoomId = null }: {
             </button>
           </div>
           {roomInfo.description && <p className="mt-1 text-xs text-slate-600">{roomInfo.description}</p>}
-          {roomDeactivated && (
-            <p className="mt-2 rounded-xl bg-red-50 px-3 py-2 text-xs font-semibold text-red-700 ring-1 ring-red-200">
-              This room is deactivated by its admin. Past messages can be read; nobody can post or join until it is reactivated.
+          {roomLocked && (
+            <p className="mt-2 rounded-xl bg-amber-50 px-3 py-2 text-xs font-semibold text-amber-800 ring-1 ring-amber-200">
+              This group is locked. Only admins can send messages. Members can read, and people can still join or request to join.
             </p>
           )}
           {showRoomSettings && (
@@ -643,10 +644,10 @@ export default function ChatRoom({ initialRoomId = null }: {
                   <button onClick={() => patchRoom({ joinRule: "request" }, "New people must now request; a room admin accepts them.")}
                     className={roomInfo.joinRule === "request" ? "btn btn-primary btn-sm" : "btn btn-sm bg-slate-100 text-tg-blue-deep ring-1 ring-slate-200"}>I accept join requests</button>
                   {roomInfo.active
-                    ? <button onClick={() => patchRoom({ active: false }, "Room deactivated. Members can read past messages; nobody can post or join.")}
-                        className="btn btn-sm bg-amber-600 text-white">Deactivate group</button>
-                    : <button onClick={() => patchRoom({ active: true }, "Room reactivated. Members can post and join again.")}
-                        className="btn btn-sm bg-emerald-600 text-white">Reactivate group</button>}
+                    ? <button onClick={() => patchRoom({ active: false }, "Group locked. Only admins can send messages; members can read and people can still join or request.")}
+                        className="btn btn-sm bg-amber-600 text-white">Lock group</button>
+                    : <button onClick={() => patchRoom({ active: true }, "Group unlocked. All members can send messages again.")}
+                        className="btn btn-sm bg-emerald-600 text-white">Unlock group</button>}
                   <button onClick={deleteRoom} className="btn btn-sm bg-red-600 text-white">Delete group</button>
                 </div>
               )}
@@ -793,7 +794,7 @@ export default function ChatRoom({ initialRoomId = null }: {
               </p>
             </div>
             <div className={m.mine ? "mt-0.5 text-right" : "mt-0.5"}>
-              {!banned && !roomDeactivated && <button onClick={() => startReply(m)} className="text-[11px] font-semibold text-tg-blue-deep">Reply</button>}
+              {!banned && !lockedMember && <button onClick={() => startReply(m)} className="text-[11px] font-semibold text-tg-blue-deep">Reply</button>}
               {(m.mine || isAdmin || roomAdmin) && <button onClick={() => act(m.id, "delete")} className="ml-2 text-[11px] font-semibold text-red-600">Delete</button>}
               {!m.mine && <button onClick={() => act(m.id, "report")} className="ml-2 text-[11px] font-semibold text-slate-500">Report</button>}
               {isAdmin && !m.mine && !m.isBot && m.authorId && <button onClick={() => banUser(m.authorId!, m.name)} className="ml-2 text-[11px] font-semibold text-red-700">Ban</button>}
@@ -804,11 +805,10 @@ export default function ChatRoom({ initialRoomId = null }: {
       </div>
       {error && <p className="mt-2 shrink-0 text-sm font-semibold text-red-600">{error}</p>}
       {notice && <p className="mt-2 shrink-0 text-sm font-semibold text-emerald-700">{notice}</p>}
-      {roomDeactivated ? (
-        <div className="mt-3 shrink-0 rounded-2xl bg-red-50 p-4 ring-1 ring-red-200">
-          <p className="text-sm font-semibold text-red-700">
-            This room is deactivated by its admin. You can read past messages.
-            {roomAdmin ? " Reactivate it from Room settings to post again." : ""}
+      {lockedMember && !banned ? (
+        <div className="mt-3 shrink-0 rounded-2xl bg-amber-50 p-4 ring-1 ring-amber-200">
+          <p className="text-sm font-semibold text-amber-800">
+            This group is locked. Only admins can send messages.
           </p>
         </div>
       ) : banned ? (

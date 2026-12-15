@@ -27,8 +27,8 @@ export async function POST(request: Request) {
   });
   if (existing)
     return NextResponse.json({ ok: true, status: "member", roomId: room.id, roomName: room.name });
-  if (!room.active)
-    return NextResponse.json({ error: "This room is deactivated by its admin." }, { status: 403 });
+  // Locked group: joining/requesting with the code still works;
+  // new plain members can read, only admins post until unlocked.
   const joined = await db.chatRoomMember.count({ where: { userId: user.id } });
   if (joined >= CHAT_ROOM_JOIN_LIMIT)
     return NextResponse.json(

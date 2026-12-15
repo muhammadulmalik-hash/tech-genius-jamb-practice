@@ -3,6 +3,7 @@ import {
   CHAT_ROOM_FILE_MAX_BYTES,
   canAdministerRoom,
   canManageRoomMember,
+  canPostInRoom,
   chatRoomRequestCooldownLeftMs,
   countRoomUnread,
   looksLikeApk,
@@ -63,11 +64,18 @@ describe("room admin powers", () => {
     expect(canManageRoomMember({ ...base, actorRole: "member", targetRole: "member", action: "remove" })).toBe(false);
     expect(canManageRoomMember({ actorRole: "owner", actorId: "a", targetRole: "owner", targetId: "a", action: "remove" })).toBe(false);
   });
-  it("only owner/admin administer (deactivate/delete/settings)", () => {
+  it("only owner/admin administer (lock/delete/settings)", () => {
     expect(canAdministerRoom("owner")).toBe(true);
     expect(canAdministerRoom("admin")).toBe(true);
     expect(canAdministerRoom("member")).toBe(false);
     expect(canAdministerRoom(null)).toBe(false);
+  });
+  it("locked group: only admins post, members read; unlock restores", () => {
+    expect(canPostInRoom(false, "member")).toBe(false);
+    expect(canPostInRoom(false, "admin")).toBe(true);
+    expect(canPostInRoom(false, "owner")).toBe(true);
+    expect(canPostInRoom(false, null)).toBe(false);
+    expect(canPostInRoom(true, "member")).toBe(true);
   });
   it("owner leaving passes to oldest admin, else oldest member", () => {
     const t = (d: number) => new Date(2026, 11, d);
