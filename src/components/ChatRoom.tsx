@@ -1,6 +1,7 @@
 "use client";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { mergeChatMessages, type ChatMessageView } from "@/lib/chat";
+import { linkifyChatText } from "@/lib/chatRooms";
 
 type Message = ChatMessageView;
 
@@ -779,7 +780,18 @@ export default function ChatRoom({ initialRoomId = null, initialJoinCode = null 
                   </span>
                 </a>
               )}
-              {m.body && <p className="whitespace-pre-wrap break-words text-sm">{m.body}</p>}
+              {m.body && (
+                <p className="whitespace-pre-wrap break-words text-sm">
+                  {inPrivateRoom
+                    ? linkifyChatText(m.body).map((seg, i) =>
+                        seg.kind === "text"
+                          ? <span key={i}>{seg.text}</span>
+                          : <a key={i} href={seg.href}
+                              {...(seg.kind === "link" ? { target: "_blank", rel: "noopener noreferrer" } : {})}
+                              className={m.mine ? "font-semibold text-white underline" : "font-semibold text-tg-blue-deep underline"}>{seg.text}</a>)
+                    : m.body}
+                </p>
+              )}
               <p className={m.mine ? "mt-0.5 text-right text-[11px] text-white/70" : "mt-0.5 text-[11px] text-slate-400"}>
                 {new Date(m.createdAt).toLocaleTimeString("en-NG", { hour: "numeric", minute: "2-digit" })}
               </p>

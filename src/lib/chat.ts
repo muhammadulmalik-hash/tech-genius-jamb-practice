@@ -111,18 +111,25 @@ export function mergeChatMessages(
       : (a.createdAt < b.createdAt ? -1 : 1));
 }
 
-export function validateChatMessage(input: unknown): ChatValidation {
+export function validateChatMessage(
+  input: unknown,
+  options: { allowLinksAndPhones?: boolean } = {},
+): ChatValidation {
   const raw = (input as { body?: unknown } | null)?.body;
   if (typeof raw !== "string") return { ok: false, error: "Write a message first." };
   const body = raw.replace(/\s+/g, " ").trim();
   if (!body) return { ok: false, error: "Write a message first." };
   if (body.length > CHAT_MAX_LENGTH)
     return { ok: false, error: `Keep it under ${CHAT_MAX_LENGTH} characters.` };
-  // Link spam / scam bait: no web addresses or phone-number runs.
-  if (/https?:\/\/|www\.|\b[a-z0-9-]+\.(com|net|org|io|xyz|top|click|link)\b/i.test(body))
-    return { ok: false, error: "Links are not allowed in the chatroom." };
-  if (/(?:\+?\d[\s-]?){10,}/.test(body))
-    return { ok: false, error: "Phone numbers are not allowed in the chatroom." };
+  // Link spam / scam bait: no web addresses or phone-number
+  // runs in the PUBLIC chatroom. Private rooms allow both
+  // (owner's rule) — members chose to be there.
+  if (!options.allowLinksAndPhones) {
+    if (/https?:\/\/|www\.|\b[a-z0-9-]+\.(com|net|org|io|xyz|top|click|link)\b/i.test(body))
+      return { ok: false, error: "Links are not allowed in the chatroom." };
+    if (/(?:\+?\d[\s-]?){10,}/.test(body))
+      return { ok: false, error: "Phone numbers are not allowed in the chatroom." };
+  }
   return { ok: true, body };
 }
 
@@ -140,11 +147,14 @@ export function validateChatImage(bytes: Uint8Array): { ok: true; type: ProfileP
 }
 
 /** Caption may be empty only when an image is attached. */
-export function validateChatCaption(raw: unknown, hasImage: boolean): ChatValidation {
+export function validateChatCaption(
+  raw: unknown, hasImage: boolean,
+  options: { allowLinksAndPhones?: boolean } = {},
+): ChatValidation {
   if (typeof raw !== "string" || !raw.trim()) {
     return hasImage ? { ok: true, body: "" } : { ok: false, error: "Write a message first." };
   }
-  return validateChatMessage({ body: raw });
+  return validateChatMessage({ body: raw }, options);
 }
 
 /** Admin announcement: plain text, length-limited, exempt from

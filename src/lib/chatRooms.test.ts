@@ -128,3 +128,33 @@ describe("private room files: all types except APK", () => {
     expect(safeChatFileName("")).toBe("file");
   });
 });
+
+import { linkifyChatText } from "./chatRooms";
+import { validateChatCaption, validateChatMessage } from "./chat";
+
+describe("links and phone numbers: private allowed, public blocked", () => {
+  it("private accepts links and phone numbers", () => {
+    expect(validateChatMessage(
+      { body: "Notes at https://example.com/notes or call 08012345678" },
+      { allowLinksAndPhones: true }).ok).toBe(true);
+    expect(validateChatCaption("see www.example.com", false,
+      { allowLinksAndPhones: true }).ok).toBe(true);
+  });
+  it("public still rejects links and phone numbers", () => {
+    expect(validateChatMessage({ body: "see https://example.com" }).ok).toBe(false);
+    expect(validateChatMessage({ body: "call 08012345678" }).ok).toBe(false);
+    expect(validateChatCaption("www.example.com", false).ok).toBe(false);
+  });
+  it("linkifies links and phones, keeps the rest as text", () => {
+    const segments = linkifyChatText("Go to https://example.com/a, or call +234 801 234 5678 now");
+    expect(segments).toContainEqual({ kind: "link", text: "https://example.com/a", href: "https://example.com/a" });
+    expect(segments.some((s) => s.kind === "phone" && s.href === "tel:+2348012345678")).toBe(true);
+    expect(segments[0]).toEqual({ kind: "text", text: "Go to " });
+  });
+  it("bare domains get https href; plain text stays one segment", () => {
+    expect(linkifyChatText("example.com")).toEqual([
+      { kind: "link", text: "example.com", href: "https://example.com" },
+    ]);
+    expect(linkifyChatText("hello everyone")).toEqual([{ kind: "text", text: "hello everyone" }]);
+  });
+});

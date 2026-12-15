@@ -196,3 +196,34 @@ export function formatChatFileSize(bytes: number): string {
   if (bytes < 1024 * 1024) return `${(bytes / 1024).toFixed(1)} KB`;
   return `${(bytes / (1024 * 1024)).toFixed(1)} MB`;
 }
+
+export type ChatTextSegment =
+  | { kind: "text"; text: string }
+  | { kind: "link"; text: string; href: string }
+  | { kind: "phone"; text: string; href: string };
+
+/** Split a private-room message into plain text, clickable
+ * links and tappable phone numbers. Rendering stays React
+ * text nodes + anchors (rel noopener noreferrer), so no
+ * HTML injection is possible. Only http/https links are
+ * made clickable; bare domains get an https:// href. */
+export function linkifyChatText(body: string): ChatTextSegment[] {
+  const pattern = /(https?:\/\/[^\s<]+|www\.[^\s<]+|\b[a-z0-9-]+\.(?:com|net|org|io|xyz|top|click|link)(?:\/[^\s<]*)?|\+?\d[\d\s-]{8,}\d)/gi;
+  const segments: ChatTextSegment[] = [];
+  let last = 0;
+  for (const match of body.matchAll(pattern)) {
+    const text = match[0].replace(/[.,;:!?)]+$/, "");
+    const start = match.index ?? 0;
+    if (start > last) segments.push({ kind: "text", text: body.slice(last, start) });
+    const digits = text.replace(/\D/g, "");
+    if (/^\d+$/.test(text.replace(/[\s+-]/g, "")) && digits.length >= 10 && digits.length <= 15) {
+      segments.push({ kind: "phone", text, href: `tel:${text.startsWith("+") ? "+" : ""}${digits}` });
+    } else {
+      const href = /^https?:\/\//i.test(text) ? text : `https://${text}`;
+      segments.push({ kind: "link", text, href });
+    }
+    last = start + text.length;
+  }
+  if (last < body.length) segments.push({ kind: "text", text: body.slice(last) });
+  return segments.length ? segments : [{ kind: "text", text: body }];
+}
