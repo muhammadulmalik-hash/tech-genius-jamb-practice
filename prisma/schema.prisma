@@ -833,6 +833,12 @@ model ChatMessage {
   fileName  String?
   fileType  String?
   fileSize  Int?
+  /// Voice note (public + private rooms, max 2 minutes /
+  /// 5 MB, stored like chat images). Replaced group calls
+  /// on 2026-12-15 at the owner's direction.
+  voice         Bytes?
+  voiceType     String?
+  voiceDuration Int?
   /// Tech Genius Bot message: clearly labelled BOT in the UI,
   /// never a fake student. Author is the dedicated bot account.
   isBot     Boolean   @default(false)

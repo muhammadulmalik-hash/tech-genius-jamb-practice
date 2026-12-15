@@ -2,7 +2,6 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { mergeChatMessages, type ChatMessageView } from "@/lib/chat";
 import { linkifyChatText } from "@/lib/chatRooms";
-import RoomCall from "@/components/RoomCall";
 
 type Message = ChatMessageView;
 
@@ -12,6 +11,56 @@ type RoomSummary = {
   joinCode?: string;
 };
 type RoomMember = { userId: string; name: string; role: string; mine: boolean };
+
+function formatVoiceTime(seconds: number) {
+  const s = Math.max(0, Math.round(seconds));
+  return `${Math.floor(s / 60)}:${String(s % 60).padStart(2, "0")}`;
+}
+
+/** Voice-note bubble player: play/pause, progress, duration,
+ * decorative waveform bars. */
+function VoiceNotePlayer({ messageId, duration, mine }: {
+  messageId: string; duration: number; mine: boolean;
+}) {
+  const audioRef = useRef<HTMLAudioElement>(null);
+  const [playing, setPlaying] = useState(false);
+  const [elapsed, setElapsed] = useState(0);
+  const [total, setTotal] = useState(duration);
+  const bars = Array.from({ length: 24 }, (_, i) =>
+    6 + ((messageId.charCodeAt(i % messageId.length) * (i + 3)) % 16));
+  const shownTotal = total > 0 && Number.isFinite(total) ? total : duration;
+  const progress = shownTotal > 0 ? Math.min(1, elapsed / shownTotal) : 0;
+  return (
+    <div className="mb-1 flex min-w-[220px] items-center gap-2">
+      <audio ref={audioRef} src={`/api/chat/${messageId}/voice`} preload="metadata"
+        onPlay={() => setPlaying(true)} onPause={() => setPlaying(false)}
+        onEnded={() => { setPlaying(false); setElapsed(0); }}
+        onTimeUpdate={(e) => setElapsed(e.currentTarget.currentTime)}
+        onLoadedMetadata={(e) => { if (Number.isFinite(e.currentTarget.duration)) setTotal(e.currentTarget.duration); }} />
+      <button type="button" aria-label={playing ? "Pause voice note" : "Play voice note"}
+        onClick={() => { const a = audioRef.current; if (!a) return; if (a.paused) void a.play().catch(() => {}); else a.pause(); }}
+        className={mine
+          ? "flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-white text-sm font-extrabold text-tg-blue-deep"
+          : "flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-tg-blue text-sm font-extrabold text-white"}>
+        {playing ? "❚❚" : "▶"}
+      </button>
+      <span className="min-w-0 flex-1">
+        <span className="flex h-6 items-end gap-[2px]" aria-hidden>
+          {bars.map((h, i) => (
+            <span key={i} style={{ height: `${h}px` }}
+              className={`w-[3px] rounded ${i / bars.length <= progress
+                ? (mine ? "bg-white" : "bg-tg-blue")
+                : (mine ? "bg-white/40" : "bg-slate-300")}`} />
+          ))}
+        </span>
+        <span className={mine ? "block text-[11px] text-white/80" : "block text-[11px] text-slate-500"}>
+          🎙 Voice note · {formatVoiceTime(playing || elapsed > 0 ? elapsed : shownTotal)}
+          {elapsed > 0 ? ` / ${formatVoiceTime(shownTotal)}` : ""}
+        </span>
+      </span>
+    </div>
+  );
+}
 
 export default function ChatRoom({ initialRoomId = null }: {
   initialRoomId?: string | null;
@@ -37,6 +86,19 @@ export default function ChatRoom({ initialRoomId = null }: {
   const [joinCode, setJoinCode] = useState("");
   const [roomBusy, setRoomBusy] = useState(false);
   const [attachFile, setAttachFile] = useState<File | null>(null);
+  // Voice note recording: tap mic to start, tap stop to
+  // preview, then send or discard. Max 2 minutes.
+  const [recording, setRecording] = useState(false);
+  const [recordSeconds, setRecordSeconds] = useState(0);
+  const [voiceFile, setVoiceFile] = useState<File | null>(null);
+  const [voiceDuration, setVoiceDuration] = useState(0);
+  const [voicePreview, setVoicePreview] = useState<string | null>(null);
+  const recorderRef = useRef<MediaRecorder | null>(null);
+  const recordChunksRef = useRef<Blob[]>([]);
+  const recordStreamRef = useRef<MediaStream | null>(null);
+  const recordTimerRef = useRef<ReturnType<typeof setInterval> | null>(null);
+  const recordStartedRef = useRef(0);
+  const recordCancelledRef = useRef(false);
   const attachRef = useRef<HTMLInputElement>(null);
   const [messages, setMessages] = useState<Message[]>([]);
   const [isAdmin, setIsAdmin] = useState(false);
@@ -349,7 +411,7 @@ export default function ChatRoom({ initialRoomId = null }: {
     setMessages([]); setLoadedOnce(false); setHasMoreOlder(false);
     loadedOlderRef.current = false; newestIdRef.current = null;
     setReplyTo(null); setAnnouncement(null); setAnnouncementUpdatedAt(null);
-    setError(""); setNotice(""); clearImage(); setAttachFile(null);
+    setError(""); setNotice(""); clearImage(); setAttachFile(null); clearVoice(); if (recording) cancelRecording();
   }
   async function loadRooms() {
     try {
@@ -513,23 +575,87 @@ export default function ChatRoom({ initialRoomId = null }: {
     setAttachFile(file);
   }
 
+  function clearVoice() {
+    if (voicePreview) URL.revokeObjectURL(voicePreview);
+    setVoiceFile(null); setVoiceDuration(0); setVoicePreview(null);
+  }
+  function stopRecordStream() {
+    if (recordTimerRef.current) clearInterval(recordTimerRef.current);
+    recordTimerRef.current = null;
+    recordStreamRef.current?.getTracks().forEach((track) => track.stop());
+    recordStreamRef.current = null;
+    setRecording(false);
+  }
+  async function startRecording() {
+    setError(""); setNotice("");
+    if (typeof MediaRecorder === "undefined" || !navigator.mediaDevices?.getUserMedia) {
+      setError("Voice notes are not supported on this browser. Try Chrome on your phone.");
+      return;
+    }
+    let stream: MediaStream;
+    try {
+      stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+    } catch {
+      setError("Microphone permission was denied. Allow microphone access for this site in your browser settings, then try again.");
+      return;
+    }
+    clearImage(); setAttachFile(null); clearVoice();
+    recordStreamRef.current = stream;
+    recordChunksRef.current = [];
+    recordCancelledRef.current = false;
+    const mimeType = ["audio/webm;codecs=opus", "audio/webm", "audio/mp4", "audio/ogg;codecs=opus"]
+      .find((type) => MediaRecorder.isTypeSupported(type));
+    const recorder = new MediaRecorder(stream, mimeType ? { mimeType } : undefined);
+    recorderRef.current = recorder;
+    recorder.ondataavailable = (e) => { if (e.data.size > 0) recordChunksRef.current.push(e.data); };
+    recorder.onstop = () => {
+      const seconds = Math.max(1, Math.round((Date.now() - recordStartedRef.current) / 1000));
+      stopRecordStream();
+      if (recordCancelledRef.current) { recordChunksRef.current = []; return; }
+      const type = (recorder.mimeType || "audio/webm").split(";")[0];
+      const ext = type.includes("mp4") ? "m4a" : type.includes("ogg") ? "ogg" : "webm";
+      const file = new File(recordChunksRef.current, `voice-note.${ext}`, { type });
+      recordChunksRef.current = [];
+      if (file.size === 0) { setError("That recording was empty. Record again."); return; }
+      if (file.size > 5 * 1024 * 1024) { setError("Voice note is too large — keep it under 5 MB."); return; }
+      setVoiceFile(file);
+      setVoiceDuration(Math.min(120, seconds));
+      setVoicePreview(URL.createObjectURL(file));
+    };
+    recordStartedRef.current = Date.now();
+    setRecordSeconds(0);
+    setRecording(true);
+    recorder.start();
+    recordTimerRef.current = setInterval(() => {
+      const seconds = Math.floor((Date.now() - recordStartedRef.current) / 1000);
+      setRecordSeconds(seconds);
+      if (seconds >= 120) recorderRef.current?.stop();
+    }, 500);
+  }
+  function stopRecording() { recorderRef.current?.stop(); }
+  function cancelRecording() {
+    recordCancelledRef.current = true;
+    if (recorderRef.current && recorderRef.current.state !== "inactive") recorderRef.current.stop();
+    else stopRecordStream();
+  }
+
   async function send() {
     const body = draft.trim();
-    if ((!body && !imageFile && !attachFile) || sending) return;
+    if ((!body && !imageFile && !attachFile && !voiceFile) || sending) return;
     // No message countdown in private rooms; public keeps 10s.
     if (!inPrivateRoom && waitSeconds > 0) return;
     setSending(true); setError(""); setNotice("");
     try {
       const endpoint = inPrivateRoom && activeRoomId
         ? `/api/chat?room=${encodeURIComponent(activeRoomId)}` : "/api/chat";
-      const res = imageFile || attachFile
-        ? await fetch(endpoint, { method: "POST", body: (() => { const f = new FormData(); f.set("body", body); if (imageFile) f.set("image", imageFile); if (attachFile) f.set("file", attachFile); if (replyTo) f.set("replyToId", replyTo.id); return f; })() })
+      const res = imageFile || attachFile || voiceFile
+        ? await fetch(endpoint, { method: "POST", body: (() => { const f = new FormData(); f.set("body", body); if (imageFile) f.set("image", imageFile); if (attachFile) f.set("file", attachFile); if (voiceFile) { f.set("voice", voiceFile); f.set("voiceDuration", String(voiceDuration)); } if (replyTo) f.set("replyToId", replyTo.id); return f; })() })
         : await fetch(endpoint, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ body, ...(replyTo ? { replyToId: replyTo.id } : {}) }) });
       const data = await res.json();
       if (!res.ok) {
         setError(data.error ?? "Could not send. Try again.");
         if (typeof data.retryAfterSeconds === "number") setWaitSeconds(data.retryAfterSeconds);
-      } else { setDraft(""); clearImage(); setAttachFile(null); setReplyTo(null); if (!inPrivateRoom) setWaitSeconds(10); await load(); }
+      } else { setDraft(""); clearImage(); setAttachFile(null); clearVoice(); setReplyTo(null); if (!inPrivateRoom) setWaitSeconds(10); await load(); }
     } catch { setError("Could not send. Check your connection."); }
     setSending(false);
   }
@@ -651,8 +777,6 @@ export default function ChatRoom({ initialRoomId = null }: {
             </button>
           </div>
           {roomInfo.description && <p className="mt-1 text-xs text-slate-600">{roomInfo.description}</p>}
-          <RoomCall key={roomInfo.id} roomId={roomInfo.id} roomAdmin={roomAdmin} roomLocked={roomLocked}
-            banned={Boolean(banned)} onNotice={(text) => { setNotice(text); setError(""); }} />
           {roomLocked && (
             <p className="mt-2 rounded-xl bg-amber-50 px-3 py-2 text-xs font-semibold text-amber-800 ring-1 ring-amber-200">
               This group is locked. Only admins can send messages. Members can read, and people can still join or request to join.
@@ -796,6 +920,7 @@ export default function ChatRoom({ initialRoomId = null }: {
                   <img src={`/api/chat/${m.id}/image`} alt="Shared image" className="mb-1 max-h-72 w-full rounded-xl object-cover" loading="lazy" />
                 </a>
               )}
+              {m.voice && <VoiceNotePlayer messageId={m.id} duration={m.voice.duration} mine={m.mine} />}
               {m.file && (
                 <a href={`/api/chat/${m.id}/file`} download={m.file.name}
                   className={m.mine ? "mb-1 flex items-center gap-2 rounded-xl bg-white/15 px-3 py-2" : "mb-1 flex items-center gap-2 rounded-xl bg-white px-3 py-2 ring-1 ring-slate-200"}>
@@ -858,7 +983,7 @@ export default function ChatRoom({ initialRoomId = null }: {
           )}
           <div className="min-w-0 flex-1">
             <p className="text-[11px] font-bold text-tg-blue-deep">Replying to {replyTo.mine ? "yourself" : replyTo.name}</p>
-            <p className="line-clamp-2 text-xs text-slate-600">{replyTo.body || "Image"}</p>
+            <p className="line-clamp-2 text-xs text-slate-600">{replyTo.body || (replyTo.voice ? "🎙 Voice note" : "Image")}</p>
           </div>
           <button onClick={() => setReplyTo(null)} aria-label="Cancel reply" className="shrink-0 rounded-full bg-slate-200 px-2 py-0.5 text-sm font-bold text-slate-600">×</button>
         </div>
@@ -877,6 +1002,23 @@ export default function ChatRoom({ initialRoomId = null }: {
           <button onClick={() => setAttachFile(null)} className="text-xs font-semibold text-red-600">Remove file</button>
         </div>
       )}
+      {recording && (
+        <div className="mt-3 flex shrink-0 items-center gap-3 rounded-2xl bg-red-50 px-3 py-2 ring-1 ring-red-200">
+          <span className="h-3 w-3 shrink-0 animate-pulse rounded-full bg-red-600" aria-hidden />
+          <span className="min-w-0 flex-1 text-sm font-bold text-red-700">
+            Recording voice note… {formatVoiceTime(recordSeconds)} / 2:00
+          </span>
+          <button onClick={cancelRecording} className="text-xs font-bold text-slate-600">Cancel</button>
+          <button onClick={stopRecording} className="btn btn-primary btn-sm">Stop</button>
+        </div>
+      )}
+      {voiceFile && voicePreview && !recording && (
+        <div className="mt-3 flex shrink-0 flex-wrap items-center gap-3 rounded-2xl bg-slate-50 px-3 py-2 ring-1 ring-slate-200">
+          <span className="text-xs font-bold text-slate-900">🎙 Voice note · {formatVoiceTime(voiceDuration)}</span>
+          <audio src={voicePreview} controls className="h-9 min-w-0 flex-1" />
+          <button onClick={clearVoice} className="text-xs font-semibold text-red-600">Discard</button>
+        </div>
+      )}
       <div className="mt-3 flex shrink-0 gap-2">
         <input ref={fileRef} type="file" accept="image/jpeg,image/png,image/webp" className="hidden"
           onChange={(e) => pickImage(e.target.files?.[0] ?? null)} />
@@ -887,9 +1029,12 @@ export default function ChatRoom({ initialRoomId = null }: {
               className="rounded-full bg-slate-100 px-3 py-2.5 text-sm font-semibold text-tg-blue-deep ring-1 ring-slate-200 disabled:opacity-60">Attach</button>
           : <button onClick={() => fileRef.current?.click()} disabled={sending} aria-label="Attach image"
               className="rounded-full bg-slate-100 px-3 py-2.5 text-sm font-semibold text-tg-blue-deep ring-1 ring-slate-200 disabled:opacity-60">Image</button>}
+        <button onClick={() => { if (!recording) void startRecording(); }} disabled={sending || recording}
+          aria-label="Record a voice note" title="Record a voice note"
+          className="rounded-full bg-slate-100 px-3 py-2.5 text-sm font-semibold text-tg-blue-deep ring-1 ring-slate-200 disabled:opacity-60">🎙</button>
         <input ref={inputRef} value={draft} onChange={(e) => setDraft(e.target.value)} onKeyDown={(e) => { if (e.key === "Enter") send(); }}
-          maxLength={500} placeholder={replyTo ? "Write your reply…" : imageFile || attachFile ? "Add a caption (optional)…" : "Write a message…"} className="min-w-0 flex-1 rounded-full border border-slate-300 bg-white px-4 py-2.5 text-sm" />
-        <button onClick={send} disabled={sending || (!inPrivateRoom && waitSeconds > 0) || (!draft.trim() && !imageFile && !attachFile)} className="btn btn-primary btn-sm">{sending ? "Sending…" : !inPrivateRoom && waitSeconds > 0 ? `Wait ${waitSeconds}s` : "Send"}</button>
+          maxLength={500} placeholder={replyTo ? "Write your reply…" : imageFile || attachFile || voiceFile ? "Add a caption (optional)…" : "Write a message…"} className="min-w-0 flex-1 rounded-full border border-slate-300 bg-white px-4 py-2.5 text-sm" />
+        <button onClick={send} disabled={sending || recording || (!inPrivateRoom && waitSeconds > 0) || (!draft.trim() && !imageFile && !attachFile && !voiceFile)} className="btn btn-primary btn-sm">{sending ? "Sending…" : !inPrivateRoom && waitSeconds > 0 ? `Wait ${waitSeconds}s` : "Send"}</button>
       </div>
       </>)}
       </>)}

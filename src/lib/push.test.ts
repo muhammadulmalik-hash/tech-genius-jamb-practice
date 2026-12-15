@@ -98,6 +98,8 @@ describe("chatroom push", () => {
   it("formats text, image and announcement previews without emails", () => {
     expect(chatPushPreview({ senderName: "Ada", body: "Who is revising Physics?", hasImage: false }))
       .toEqual({ title: "Tech Genius Chatroom", body: "Ada: Who is revising Physics?", url: "/chatroom", tag: "tg-chatroom" });
+    expect(chatPushPreview({ senderName: "Ada", body: "", hasImage: false, hasVoice: true }).body)
+      .toBe("Ada sent a voice note");
     expect(chatPushPreview({ senderName: "Ada", body: "", hasImage: true }).body)
       .toBe("Ada sent an image");
     expect(chatPushPreview({ senderName: "Ada", body: "see this diagram", hasImage: true }).body)

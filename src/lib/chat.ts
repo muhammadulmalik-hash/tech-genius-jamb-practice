@@ -26,6 +26,8 @@ export type ChatValidation = { ok: true; body: string } | { ok: false; error: st
 /** Quoted original shown inside a reply (swipe-to-reply). */
 export type ChatQuoteView = {
   id: string; name: string; excerpt: string; hasImage: boolean; deleted: boolean;
+  /** Quoted original was a voice note. */
+  hasVoice?: boolean;
   /** Quoted original was a Tech Genius Bot message. */
   isBot?: boolean;
 };
@@ -38,6 +40,8 @@ export type ChatMessageView = {
    * this so a late poll response from one view can never
    * sync another view's messages into the open one. */
   roomId?: string | null;
+  /** Voice note attachment (public + private rooms). */
+  voice?: { duration: number };
   /** Private-room file attachment (download, never inline). */
   file?: { name: string; type: string; size: number; sizeLabel: string };
   /** Author id, sent only to admins so they can ban from a message. */
@@ -57,15 +61,15 @@ export const CHAT_QUOTE_EXCERPT_MAX = 140;
  * deleted note, so replies never leak removed content.
  */
 export function chatQuoteView(original: {
-  id: string; body: string; imageType: string | null; deletedAt: Date | null; name: string; isBot?: boolean;
+  id: string; body: string; imageType: string | null; voiceType?: string | null; deletedAt: Date | null; name: string; isBot?: boolean;
 } | null | undefined): ChatQuoteView {
   if (!original || original.deletedAt)
     return { id: original?.id ?? "", name: "", excerpt: CHAT_DELETED_QUOTE, hasImage: false, deleted: true };
   const text = original.body.replace(/\s+/g, " ").trim();
   const excerpt = text
     ? (text.length > CHAT_QUOTE_EXCERPT_MAX ? `${text.slice(0, CHAT_QUOTE_EXCERPT_MAX)}…` : text)
-    : "Image";
-  return { id: original.id, name: original.name, excerpt, hasImage: Boolean(original.imageType), deleted: false, ...(original.isBot ? { isBot: true } : {}) };
+    : original.voiceType ? "Voice note" : "Image";
+  return { id: original.id, name: original.name, excerpt, hasImage: Boolean(original.imageType), ...(original.voiceType ? { hasVoice: true } : {}), deleted: false, ...(original.isBot ? { isBot: true } : {}) };
 }
 
 /** Shape-check the reply target id sent by the composer. */
@@ -158,6 +162,50 @@ export function validateChatImage(bytes: Uint8Array): { ok: true; type: ProfileP
   const type = sniffProfilePictureType(bytes);
   if (!type) return { ok: false, error: "Only JPG, PNG or WebP images are allowed." };
   return { ok: true, type };
+}
+
+export const CHAT_MAX_VOICE_BYTES = 5 * 1024 * 1024;
+export const CHAT_MAX_VOICE_SECONDS = 120;
+
+/** Sniff a recorded voice note by magic bytes. MediaRecorder
+ * produces WebM/Opus (Chrome/Android) or MP4/M4A (Safari);
+ * Ogg/Opus and MP3 are accepted too. Anything else — a renamed
+ * image, APK, HTML — is refused, whatever the client claims. */
+export function sniffChatVoiceType(bytes: Uint8Array): string | null {
+  if (bytes.length < 12) return null;
+  const ascii = (from: number, to: number) =>
+    String.fromCharCode(...bytes.slice(from, to));
+  // WebM/Matroska EBML header.
+  if (bytes[0] === 0x1a && bytes[1] === 0x45 && bytes[2] === 0xdf && bytes[3] === 0xa3)
+    return "audio/webm";
+  if (ascii(0, 4) === "OggS") return "audio/ogg";
+  // MP4/M4A: size + "ftyp" box.
+  if (ascii(4, 8) === "ftyp") return "audio/mp4";
+  if (ascii(0, 3) === "ID3" || (bytes[0] === 0xff && (bytes[1] & 0xe0) === 0xe0))
+    return "audio/mpeg";
+  return null;
+}
+
+/** Voice note: max 2 minutes, max 5 MB, real audio bytes. */
+export function validateChatVoice(
+  bytes: Uint8Array, durationSeconds: unknown,
+): { ok: true; type: string; duration: number } | { ok: false; error: string } {
+  if (bytes.length === 0) return { ok: false, error: "Record a voice note first." };
+  if (bytes.length > CHAT_MAX_VOICE_BYTES)
+    return { ok: false, error: "Voice note is too large — keep it under 5 MB." };
+  const duration = typeof durationSeconds === "string" ? Number(durationSeconds) : durationSeconds;
+  if (typeof duration !== "number" || !Number.isFinite(duration) || duration < 1)
+    return { ok: false, error: "That voice note was too short. Record again." };
+  if (duration > CHAT_MAX_VOICE_SECONDS)
+    return { ok: false, error: "Voice notes can be up to 2 minutes." };
+  const type = sniffChatVoiceType(bytes);
+  if (!type) return { ok: false, error: "That recording is not a supported voice note." };
+  return { ok: true, type, duration: Math.round(duration) };
+}
+
+/** Deleted (or voiceless) messages serve no voice note. */
+export function chatVoiceAccessible(message: { deletedAt: Date | null; voiceType: string | null } | null): boolean {
+  return Boolean(message && !message.deletedAt && message.voiceType);
 }
 
 /** Caption may be empty only when an image is attached. */
