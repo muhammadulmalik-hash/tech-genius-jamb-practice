@@ -35,6 +35,8 @@ export async function DELETE(_request: Request, { params }: { params: Promise<{ 
   if (!roomAdmin && !canDeleteChatMessage(user.id, isAdminEmail(user.email), message.userId))
     return NextResponse.json({ error: "You can only delete your own messages." }, { status: 403 });
   await prisma.chatMessage.update({ where: { id }, data: { deletedAt: new Date() } });
+  // A deleted message cannot stay pinned.
+  await prisma.chatPin.deleteMany({ where: { messageId: id } }).catch(() => {});
   await prisma.chatReport.updateMany({ where: { messageId: id, status: "open" }, data: { status: "reviewed" } });
   return NextResponse.json({ ok: true });
 }

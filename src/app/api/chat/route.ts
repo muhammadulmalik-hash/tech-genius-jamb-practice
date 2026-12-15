@@ -11,6 +11,8 @@ import { canPostInRoom, formatChatFileSize, validateChatRoomFile } from "@/lib/c
 import { getRoomMembership, roomView } from "@/lib/chatRooms.server";
 import { dmReadState, isTypingFresh } from "@/lib/chatFriends";
 import { canDirectChat, dmOtherMember, personView } from "@/lib/chatFriends.server";
+import { canPinChatMessage } from "@/lib/chatPin";
+import { getChatPinned } from "@/lib/chatPin.server";
 
 /** Student chatroom: every signed-in user reads and posts.
  * GET latest messages (oldest first for display), or with
@@ -99,6 +101,17 @@ export async function GET(request: Request) {
       where: { id: membership.id },
       data: { lastReadAt: new Date(), lastSeenAt: new Date() },
     }).catch(() => {});
+  // Pinned message for this scope (one per public/room/DM).
+  // Membership/friendship already enforced above, so the pin
+  // is only ever read by students entitled to the scope.
+  // Older-batch reads skip it; the latest poll keeps it fresh.
+  const pinned = olderThan ? undefined : await getChatPinned(roomId ?? null);
+  const canPin = canPinChatMessage({
+    scopeKind: !membership ? "public" : isDm ? "dm" : "group",
+    isPlatformAdmin: admin,
+    roomRole: membership?.role,
+    banned: Boolean(ban),
+  });
   const roomMemberCount = membership
     ? await prisma.chatRoomMember.count({ where: { roomId: membership.roomId } }).catch(() => 0)
     : 0;
@@ -115,6 +128,7 @@ export async function GET(request: Request) {
     banned: ban ? { reason: ban.reason } : null,
     hasMore,
     deletedIds,
+    ...(pinned !== undefined ? { pinned, canPin } : {}),
     announcement: announcement ? { body: announcement.body, updatedAt: announcement.updatedAt.toISOString() } : null,
     // Bot On/Off status is admin-only control data.
     ...(admin && !roomId ? { bot: await getBotStatus() } : {}),

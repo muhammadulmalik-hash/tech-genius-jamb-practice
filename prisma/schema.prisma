@@ -103,6 +103,7 @@ model User {
   friendRequestsReceived ChatFriendship[] @relation("FriendAddressee")
   chatBlocksMade         ChatBlock[]      @relation("ChatBlocker")
   chatBlocksReceived     ChatBlock[]      @relation("ChatBlocked")
+  chatPins               ChatPin[]
 }
 
 /// One signed-in session: the token itself lives only in the
@@ -852,6 +853,7 @@ model ChatMessage {
   reports ChatReport[]
   replyTo ChatMessage?  @relation("ChatReplies", fields: [replyToId], references: [id], onDelete: SetNull)
   replies ChatMessage[] @relation("ChatReplies")
+  pins    ChatPin[]
 
   @@index([createdAt])
   @@index([userId, createdAt])
@@ -991,6 +993,7 @@ model ChatRoom {
   requests ChatRoomJoinRequest[]
   messages ChatMessage[]
   calls    ChatCall[]
+  pins     ChatPin[]
 
   @@index([ownerId])
 }
@@ -1128,4 +1131,28 @@ model ChatBlock {
 
   @@unique([blockerId, blockedId])
   @@index([blockedId])
+}
+
+/// One pinned message per chat scope (owner request
+/// 2026-12-15): scopeKey "public" for the public chatroom
+/// or "room:<id>" for a private room / DM thread, unique so
+/// pinning another message replaces the previous pin.
+/// Public pins: platform admin only. Private rooms: room
+/// owner/admin. DM threads: either friend. Deleting the
+/// pinned message (or the room) cascades the pin away.
+model ChatPin {
+  id         String   @id @default(cuid())
+  scopeKey   String   @unique
+  roomId     String?
+  messageId  String
+  pinnedById String
+  createdAt  DateTime @default(now())
+  updatedAt  DateTime @updatedAt
+
+  room     ChatRoom?   @relation(fields: [roomId], references: [id], onDelete: Cascade)
+  message  ChatMessage @relation(fields: [messageId], references: [id], onDelete: Cascade)
+  pinnedBy User        @relation(fields: [pinnedById], references: [id], onDelete: Cascade)
+
+  @@index([roomId])
+  @@index([messageId])
 }
