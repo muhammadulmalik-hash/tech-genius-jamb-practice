@@ -251,8 +251,13 @@ export async function POST(request: Request) {
   }
   const replyTarget = validateChatReplyTarget(replyToRaw);
   if (!replyTarget.ok) return NextResponse.json({ error: replyTarget.error }, { status: 400 });
+  const admin = isAdminEmail(user.email);
   const parsed = validateChatCaption(captionRaw, Boolean(image || attachment || voice), {
-    allowLinksAndPhones: Boolean(membership),
+    // Private rooms/DM allow links+phones; platform admin is
+    // exempt in public too and may drop lengthy messages
+    // (10,000-char sanity cap). Students stay at 500.
+    allowLinksAndPhones: Boolean(membership) || admin,
+    isAdmin: admin,
   });
   if (!parsed.ok) return NextResponse.json({ error: parsed.error }, { status: 400 });
   // Cooldown, duplicate check and insert in ONE transaction
