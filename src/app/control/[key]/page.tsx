@@ -135,8 +135,8 @@ export default async function AdminPage({ params, searchParams }: { params: Prom
     db.payment.findMany({ orderBy: { createdAt: "desc" }, take: 50, select: { id: true, amountKobo: true, status: true, reference: true, paidAt: true, createdAt: true, user: { select: { name: true, email: true } } } }),
     db.subscription.findMany({ orderBy: { endsAt: "desc" }, take: 50, include: { user: { select: { name: true, email: true } } } }),
     db.questionReport.findMany({ orderBy: [{ status: "asc" }, { createdAt: "desc" }], take: 100, include: { user: { select: { name: true, email: true } } } }),
-    db.chatReport.findMany({ where: { status: "open" }, orderBy: { createdAt: "desc" }, take: 100, select: { id: true, messageId: true, createdAt: true, reporter: { select: { name: true, email: true } }, message: { select: { body: true, imageType: true, createdAt: true, user: { select: { id: true, name: true, email: true } } } } } }).catch(() => []),
-    db.chatMessage.findMany({ where: { deletedAt: null }, orderBy: { createdAt: "desc" }, take: 50, select: { id: true, body: true, imageType: true, isBot: true, createdAt: true, user: { select: { id: true, name: true, email: true } } } }).catch(() => []),
+    db.chatReport.findMany({ where: { status: "open" }, orderBy: { createdAt: "desc" }, take: 100, select: { id: true, messageId: true, createdAt: true, reporter: { select: { name: true, email: true } }, message: { select: { body: true, imageType: true, fileName: true, createdAt: true, room: { select: { name: true } }, user: { select: { id: true, name: true, email: true } } } } } }).catch(() => []),
+    db.chatMessage.findMany({ where: { deletedAt: null }, orderBy: { createdAt: "desc" }, take: 50, select: { id: true, body: true, imageType: true, fileName: true, isBot: true, createdAt: true, room: { select: { name: true } }, user: { select: { id: true, name: true, email: true } } } }).catch(() => []),
     db.chatAnnouncement.findUnique({ where: { id: "chatroom" } }).catch(() => null),
     db.chatBan.findMany({ orderBy: { createdAt: "desc" }, take: 100, select: { userId: true, reason: true, createdAt: true, user: { select: { name: true, email: true } } } }).catch(() => []),
     getBotStatus(),
@@ -234,6 +234,8 @@ export default async function AdminPage({ params, searchParams }: { params: Prom
           <article key={r.id} className={styles.row}>
             <div>
               <strong>{r.message.user.name}</strong><span className={styles.badgeOpen}>reported</span>
+              <span className={styles.badgeOpen}>{r.message.room ? `Private room: ${r.message.room.name}` : "Public chatroom"}</span>
+              {r.message.fileName && <p>File: {r.message.fileName}</p>}
               {r.message.body && <p>“{r.message.body}”</p>}
               {r.message.imageType && <p><a href={`/api/chat/${r.messageId}/image`} target="_blank" rel="noreferrer"><img src={`/api/chat/${r.messageId}/image`} alt="Reported chat image" style={{ maxWidth: 220, borderRadius: 12 }} /></a></p>}
               <p className={styles.muted}>By {r.message.user.email} · {fmtDate(r.message.createdAt)} · reported by {r.reporter.name} ({r.reporter.email})</p>
@@ -257,6 +259,8 @@ export default async function AdminPage({ params, searchParams }: { params: Prom
           <article key={m.id} className={styles.row}>
             <div>
               <strong>{m.user.name}</strong>{m.isBot && <span className={styles.badgeOpen}>BOT</span>}
+              <span className={styles.badgeOpen}>{m.room ? `Private room: ${m.room.name}` : "Public"}</span>
+              {m.fileName && <p>File: {m.fileName}</p>}
               {m.body && <p>“{m.body}”</p>}
               {m.imageType && <p><a href={`/api/chat/${m.id}/image`} target="_blank" rel="noreferrer"><img src={`/api/chat/${m.id}/image`} alt="Chat image" style={{ maxWidth: 220, borderRadius: 12 }} /></a></p>}
               <p className={styles.muted}>{m.user.email} · {fmtDate(m.createdAt)}</p>
