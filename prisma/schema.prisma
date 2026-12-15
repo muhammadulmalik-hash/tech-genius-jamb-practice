@@ -895,13 +895,13 @@ model ChatReadState {
   user User @relation(fields: [userId], references: [id], onDelete: Cascade)
 }
 
-/// Tech Genius Bot chatroom session (singleton row id
-/// "chatroom"), started/stopped by an admin for a set period.
-/// Prompts and helpful replies are posted by the dedicated bot
-/// account from chatroom polls, atomically under an advisory
-/// lock so concurrent polls never double-post.
+/// Tech Genius Bot settings (singleton row id "chatroom").
+/// Welcome-only bot: welcomeEnabled is the admin On/Off
+/// switch (default On). Session/prompt columns are legacy
+/// from the removed discussion sessions and stay unused.
 model ChatBotSession {
   id                  String    @id
+  welcomeEnabled      Boolean   @default(true)
   active              Boolean   @default(false)
   startedById         String?
   startedAt           DateTime?
@@ -914,10 +914,8 @@ model ChatBotSession {
   updatedAt           DateTime  @updatedAt
 }
 
-/// Queued Tech Genius Bot messages (helpful replies and
-/// first-message welcomes), posted one at a time at most
-/// every 10 seconds by chatroom polls. Welcomes run whether
-/// or not a discussion session is active.
+/// Queued Tech Genius Bot first-message welcomes, posted
+/// one at a time at most every 10 seconds by chatroom polls.
 model ChatBotQueue {
   id        String   @id @default(cuid())
   kind      String

@@ -36,8 +36,8 @@ export async function GET(request: Request) {
     if (!cursor) return NextResponse.json({ error: "Could not load older messages." }, { status: 400 });
     olderThan = cursor;
   }
-  // Tech Genius Bot: a due prompt/reply/closing posts before
-  // the latest batch is read, so it appears in this poll.
+  // Tech Genius Bot: a due first-message welcome posts
+  // before the latest batch is read, so it appears here.
   if (!olderThan) await maybeRunChatBot();
   const fetched = await prisma.chatMessage.findMany({
     where: {
@@ -78,7 +78,7 @@ export async function GET(request: Request) {
     hasMore,
     deletedIds,
     announcement: announcement ? { body: announcement.body, updatedAt: announcement.updatedAt.toISOString() } : null,
-    // Bot session status is admin-only control data.
+    // Bot On/Off status is admin-only control data.
     ...(admin ? { bot: await getBotStatus() } : {}),
     messages: rows.reverse().map((m) => ({
       id: m.id, body: m.body, name: m.user.name, mine: m.userId === user.id, isBot: m.isBot,
@@ -158,20 +158,18 @@ export async function POST(request: Request) {
     }
     // Reply target must be a live chatroom message; replying
     // to a deleted or nonexistent message is refused.
-    let replyToIsBot = false;
     if (replyTarget.replyToId) {
       const original = await tx.chatMessage.findUnique({
-        where: { id: replyTarget.replyToId }, select: { deletedAt: true, isBot: true },
+        where: { id: replyTarget.replyToId }, select: { deletedAt: true },
       });
       if (!original || original.deletedAt) return { kind: "invalidReply" as const };
-      replyToIsBot = original.isBot;
     }
     const row = await tx.chatMessage.create({ data: {
       userId: user.id, body: parsed.body,
       image: image?.bytes ?? null, imageType: image?.type ?? null,
       replyToId: replyTarget.replyToId,
     } });
-    return { kind: "sent" as const, id: row.id, replyToIsBot };
+    return { kind: "sent" as const, id: row.id };
   });
   if (result.kind === "cooldown")
     return NextResponse.json(
@@ -186,11 +184,11 @@ export async function POST(request: Request) {
   if (result.kind === "invalidReply")
     return NextResponse.json({ error: "That message is no longer available to reply to." }, { status: 400 });
   await recordHit(ipKey, CHAT_IP_RULE);
-  // Bot: student activity resumes prompts; replying to or
-  // mentioning the bot queues one helpful reply. Best-effort.
+  // Bot: welcome only — a first-ever chatroom message
+  // queues a one-time welcome. Best-effort.
   await noteStudentMessage({
     userId: user.id, userName: user.name,
-    body: parsed.body, messageId: result.id, replyToIsBot: result.replyToIsBot,
+    messageId: result.id,
     isAdmin: isAdminEmail(user.email),
   });
   // Live push to opted-in installed-app devices of other

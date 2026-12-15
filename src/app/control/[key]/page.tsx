@@ -8,8 +8,7 @@ import { loadAllBanks } from "@/lib/questions";
 import { syncAllContactsToResend } from "@/lib/resendAudience";
 import { listWaecPapers } from "@/lib/waec";
 import { PRACTICE_SUBJECTS } from "@/lib/jamb";
-import { validateBotDuration } from "@/lib/chatBot";
-import { getBotStatus, startBotSession, stopBotSession } from "@/lib/chatBot.server";
+import { getBotStatus, setWelcomeEnabled } from "@/lib/chatBot.server";
 import styles from "./page.module.css";
 
 export const metadata: Metadata = { title: "Control", robots: { index: false, follow: false } };
@@ -106,11 +105,8 @@ export default async function AdminPage({ params, searchParams }: { params: Prom
     const me = await getCurrentUser();
     if (!me || !isAdminEmail(me.email) || !prisma) return;
     const action = String(formData.get("action") ?? "");
-    if (action === "stop") await stopBotSession();
-    else if (action === "start") {
-      const duration = validateBotDuration(String(formData.get("duration") ?? "60"));
-      if (duration.ok) await startBotSession(me.id, duration.minutes);
-    }
+    if (action === "on") await setWelcomeEnabled(true);
+    else if (action === "off") await setWelcomeEnabled(false);
     revalidatePath(`/control/${key}`);
   }
 
@@ -212,22 +208,13 @@ export default async function AdminPage({ params, searchParams }: { params: Prom
         </form>
         <h3>Tech Genius Bot</h3>
         <p className={styles.muted}>
-          Clearly-labelled bot discussion sessions. Status: {botStatus.active
-            ? botStatus.endsAt ? `running until ${fmtDate(new Date(botStatus.endsAt))}` : "running until stopped"
-            : "stopped"}. Prompts every 5 minutes; welcomes and tagged replies work always.
+          Welcome-only bot: it welcomes a member who drops their first-ever
+          chatroom message, once per user. Status: {botStatus.welcomeEnabled ? "On" : "Off"}.
         </p>
         <form action={controlBot} className={styles.actions}>
-          {!botStatus.active && (
-            <select name="duration" defaultValue="60" aria-label="Bot session duration">
-              <option value="30">30 minutes</option>
-              <option value="60">1 hour</option>
-              <option value="120">2 hours</option>
-              <option value="until-stopped">Until stopped</option>
-            </select>
-          )}
-          {botStatus.active
-            ? <button name="action" value="stop">Stop bot</button>
-            : <button name="action" value="start">Start bot session</button>}
+          {botStatus.welcomeEnabled
+            ? <button name="action" value="off">Turn off</button>
+            : <button name="action" value="on">Turn on</button>}
         </form>
         <h3>Banned from posting ({chatBans.length})</h3>
         <p className={styles.muted}>Banned students can still read the chatroom and report messages, but cannot post or upload images. Banning does not delete their past messages.</p>

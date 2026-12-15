@@ -38,9 +38,8 @@ export default function ChatRoom() {
   const replyToRef = useRef<Message | null>(null);
   replyToRef.current = replyTo;
   const [announcementDraft, setAnnouncementDraft] = useState("");
-  // Tech Genius Bot session (admin controls only).
-  const [bot, setBot] = useState<{ active: boolean; endsAt: string | null } | null>(null);
-  const [botDuration, setBotDuration] = useState("60");
+  // Tech Genius Bot welcome On/Off (admin controls only).
+  const [bot, setBot] = useState<{ welcomeEnabled: boolean } | null>(null);
   const [imageFile, setImageFile] = useState<File | null>(null);
   const [imagePreview, setImagePreview] = useState<string | null>(null);
   const fileRef = useRef<HTMLInputElement>(null);
@@ -294,19 +293,19 @@ export default function ChatRoom() {
     setSending(false);
   }
 
-  async function controlBot(action: "start" | "stop") {
+  async function controlBot(action: "on" | "off") {
     setError(""); setNotice("");
     const res = await fetch("/api/chat/bot", {
       method: "POST", headers: { "Content-Type": "application/json" },
-      body: JSON.stringify(action === "start"
-        ? { action, durationMinutes: botDuration === "until-stopped" ? null : Number(botDuration) }
-        : { action }),
+      body: JSON.stringify({ action }),
     });
     const data = await res.json().catch(() => ({}));
     if (!res.ok) setError(data.error ?? "Could not control the bot.");
     else {
       setBot(data.bot);
-      setNotice(action === "start" ? "Tech Genius Bot session started." : "Tech Genius Bot stopped.");
+      setNotice(action === "on"
+        ? "Tech Genius Bot is on — it will welcome first-time chatroom messengers."
+        : "Tech Genius Bot is off — no welcomes will be posted.");
       await load();
     }
   }
@@ -354,21 +353,11 @@ export default function ChatRoom() {
         <div className="mt-3 flex shrink-0 flex-wrap items-center gap-2 rounded-2xl bg-emerald-50 px-3 py-2 ring-1 ring-emerald-200">
           <span className="text-xs font-extrabold uppercase tracking-wide text-emerald-700">Tech Genius Bot</span>
           <span className="text-xs font-semibold text-slate-700">
-            {bot?.active
-              ? bot.endsAt ? `Running until ${new Date(bot.endsAt).toLocaleTimeString("en-NG", { hour: "numeric", minute: "2-digit" })}` : "Running until stopped"
-              : "Stopped"}
+            Welcome bot: {bot?.welcomeEnabled === false ? "Off" : "On"}
           </span>
-          {!bot?.active && (<>
-            <select value={botDuration} onChange={(e) => setBotDuration(e.target.value)} aria-label="Bot session duration"
-              className="rounded-full border border-emerald-300 bg-white px-2 py-1 text-xs font-semibold">
-              <option value="30">30 minutes</option>
-              <option value="60">1 hour</option>
-              <option value="120">2 hours</option>
-              <option value="until-stopped">Until stopped</option>
-            </select>
-            <button onClick={() => controlBot("start")} className="btn btn-primary btn-sm">Start bot</button>
-          </>)}
-          {bot?.active && <button onClick={() => controlBot("stop")} className="btn btn-sm bg-red-600 text-white">Stop bot</button>}
+          {bot?.welcomeEnabled === false
+            ? <button onClick={() => controlBot("on")} className="btn btn-primary btn-sm">Turn on</button>
+            : <button onClick={() => controlBot("off")} className="btn btn-sm bg-red-600 text-white">Turn off</button>}
         </div>
       )}
       <div ref={listRef} onScroll={(e) => { const el = e.currentTarget; nearBottomRef.current = el.scrollHeight - el.scrollTop - el.clientHeight < 160; }}

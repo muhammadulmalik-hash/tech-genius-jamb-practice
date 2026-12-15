@@ -2,11 +2,11 @@ import { NextResponse } from "next/server";
 import { prisma } from "@/lib/prisma";
 import { getCurrentUser } from "@/lib/auth";
 import { isAdminEmail } from "@/lib/admin";
-import { validateBotDuration } from "@/lib/chatBot";
-import { getBotStatus, startBotSession, stopBotSession } from "@/lib/chatBot.server";
+import { validateBotToggle } from "@/lib/chatBot";
+import { getBotStatus, setWelcomeEnabled } from "@/lib/chatBot.server";
 
-/** Admin-only Tech Genius Bot session controls. Students never
- * see these controls and the server refuses non-admins. */
+/** Admin-only Tech Genius Bot On/Off switch for first-message
+ * welcomes. Students never see it; non-admins get 403. */
 export async function GET() {
   const me = await getCurrentUser();
   if (!me) return NextResponse.json({ error: "Sign in first." }, { status: 401 });
@@ -25,12 +25,7 @@ export async function POST(request: Request) {
   try { input = await request.json(); } catch {
     return NextResponse.json({ error: "Invalid JSON." }, { status: 400 });
   }
-  const action = (input as { action?: unknown } | null)?.action;
-  if (action === "stop") return NextResponse.json({ ok: true, bot: await stopBotSession() });
-  if (action === "start") {
-    const duration = validateBotDuration((input as { durationMinutes?: unknown }).durationMinutes);
-    if (!duration.ok) return NextResponse.json({ error: duration.error }, { status: 400 });
-    return NextResponse.json({ ok: true, bot: await startBotSession(me.id, duration.minutes) });
-  }
-  return NextResponse.json({ error: "Choose start or stop." }, { status: 400 });
+  const toggle = validateBotToggle(input);
+  if (!toggle.ok) return NextResponse.json({ error: toggle.error }, { status: 400 });
+  return NextResponse.json({ ok: true, bot: await setWelcomeEnabled(toggle.welcomeEnabled) });
 }
