@@ -92,6 +92,34 @@ describe("NewUserTips", () => {
     expect(container.textContent).toBe("");
   });
 
+  it("renders the premium card: brand header, icon, segmented progress, wrapping buttons", async () => {
+    window.localStorage.setItem(
+      platformTipsStorageKey("user-1"),
+      JSON.stringify({ done: false, step: 2 }),
+    );
+    await render();
+    // Brand header + per-tip icon medallion.
+    expect(container.textContent).toContain("Tech Genius guide");
+    expect(container.querySelector("svg")).not.toBeNull();
+    // One progress segment per tip, filled up to the current step.
+    const segments = container.querySelectorAll("[data-tip-segment]");
+    expect(segments).toHaveLength(PLATFORM_TIPS.length);
+    expect(
+      container.querySelectorAll('[data-tip-segment="filled"]'),
+    ).toHaveLength(3);
+    // Nothing can spill past the card edge: the card clips its
+    // header art, text columns can shrink, buttons wrap.
+    const section = container.querySelector("section")!;
+    expect(section.className).toContain("overflow-hidden");
+    const heading = container.querySelector("h2")!;
+    expect(heading.className).toContain("break-words");
+    const buttons = [...container.querySelectorAll("button, a")];
+    expect(buttons.length).toBeGreaterThan(0);
+    for (const b of buttons) {
+      expect(b.className).toContain("whitespace-normal");
+    }
+  });
+
   it("My Account keeps a reopen card after dismissal and reopens from step 1", async () => {
     window.localStorage.setItem(
       platformTipsStorageKey("user-1"),
