@@ -296,7 +296,8 @@ describe("voice notes (replacing group calls, 2026-12-15)", () => {
     const { validateChatVoice, CHAT_MAX_VOICE_BYTES } = await import("./chat");
     const png = new Uint8Array([0x89, 0x50, 0x4e, 0x47, 0, 0, 0, 0, 0, 0, 0, 0, 1]);
     expect(validateChatVoice(png, 10).ok).toBe(false);
-    expect(validateChatVoice(webm, 121).ok).toBe(false);
+    expect(validateChatVoice(webm, 600).ok).toBe(true);
+    expect(validateChatVoice(webm, 601).ok).toBe(false);
     expect(validateChatVoice(webm, 0).ok).toBe(false);
     expect(validateChatVoice(new Uint8Array(CHAT_MAX_VOICE_BYTES + 1), 10).ok).toBe(false);
   });

@@ -87,7 +87,7 @@ export default function ChatRoom({ initialRoomId = null }: {
   const [roomBusy, setRoomBusy] = useState(false);
   const [attachFile, setAttachFile] = useState<File | null>(null);
   // Voice note recording: tap mic to start, tap stop to
-  // preview, then send or discard. Max 2 minutes.
+  // preview, then send or discard. Max 10 minutes.
   const [recording, setRecording] = useState(false);
   const [recordSeconds, setRecordSeconds] = useState(0);
   const [voiceFile, setVoiceFile] = useState<File | null>(null);
@@ -605,7 +605,7 @@ export default function ChatRoom({ initialRoomId = null }: {
     recordCancelledRef.current = false;
     const mimeType = ["audio/webm;codecs=opus", "audio/webm", "audio/mp4", "audio/ogg;codecs=opus"]
       .find((type) => MediaRecorder.isTypeSupported(type));
-    const recorder = new MediaRecorder(stream, mimeType ? { mimeType } : undefined);
+    const recorder = new MediaRecorder(stream, { ...(mimeType ? { mimeType } : {}), audioBitsPerSecond: 48000 });
     recorderRef.current = recorder;
     recorder.ondataavailable = (e) => { if (e.data.size > 0) recordChunksRef.current.push(e.data); };
     recorder.onstop = () => {
@@ -617,9 +617,9 @@ export default function ChatRoom({ initialRoomId = null }: {
       const file = new File(recordChunksRef.current, `voice-note.${ext}`, { type });
       recordChunksRef.current = [];
       if (file.size === 0) { setError("That recording was empty. Record again."); return; }
-      if (file.size > 5 * 1024 * 1024) { setError("Voice note is too large — keep it under 5 MB."); return; }
+      if (file.size > 25 * 1024 * 1024) { setError("Voice note is too large — keep it under 25 MB."); return; }
       setVoiceFile(file);
-      setVoiceDuration(Math.min(120, seconds));
+      setVoiceDuration(Math.min(600, seconds));
       setVoicePreview(URL.createObjectURL(file));
     };
     recordStartedRef.current = Date.now();
@@ -629,7 +629,7 @@ export default function ChatRoom({ initialRoomId = null }: {
     recordTimerRef.current = setInterval(() => {
       const seconds = Math.floor((Date.now() - recordStartedRef.current) / 1000);
       setRecordSeconds(seconds);
-      if (seconds >= 120) recorderRef.current?.stop();
+      if (seconds >= 600) recorderRef.current?.stop();
     }, 500);
   }
   function stopRecording() { recorderRef.current?.stop(); }
@@ -1006,7 +1006,7 @@ export default function ChatRoom({ initialRoomId = null }: {
         <div className="mt-3 flex shrink-0 items-center gap-3 rounded-2xl bg-red-50 px-3 py-2 ring-1 ring-red-200">
           <span className="h-3 w-3 shrink-0 animate-pulse rounded-full bg-red-600" aria-hidden />
           <span className="min-w-0 flex-1 text-sm font-bold text-red-700">
-            Recording voice note… {formatVoiceTime(recordSeconds)} / 2:00
+            Recording voice note… {formatVoiceTime(recordSeconds)} / 10:00
           </span>
           <button onClick={cancelRecording} className="text-xs font-bold text-slate-600">Cancel</button>
           <button onClick={stopRecording} className="btn btn-primary btn-sm">Stop</button>
