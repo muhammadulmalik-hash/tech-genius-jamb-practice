@@ -7,10 +7,56 @@ type Message = ChatMessageView;
 
 type RoomSummary = {
   id: string; name: string; description: string; joinRule: string;
-  active: boolean; myRole: string; memberCount: number; unread: number;
+  active: boolean; kind?: string; myRole: string; memberCount: number; unread: number;
   joinCode?: string;
 };
 type RoomMember = { userId: string; name: string; role: string; mine: boolean };
+type Person = {
+  userId: string; name: string; course: string | null;
+  hasPicture: boolean; pictureUpdatedAt: string | null;
+};
+type InboxChat = Person & { roomId: string | null; preview: string; lastAt: string; unread: number };
+type InboxData = {
+  incoming: (Person & { requestedAt: string })[];
+  outgoing: (Person & { requestedAt: string })[];
+  chats: InboxChat[];
+  people: (Person & { status: string })[];
+  blocked: Person[];
+  unread: number;
+};
+type Section = "public" | "private" | "inbox";
+
+function initials(name: string) {
+  return name.split(/\s+/).filter(Boolean).slice(0, 2).map((w) => w[0]?.toUpperCase()).join("") || "?";
+}
+function Avatar({ person, size = 40 }: { person: Person; size?: number }) {
+  return person.hasPicture ? (
+    // eslint-disable-next-line @next/next/no-img-element
+    <img src={`/api/chat/people/${person.userId}/picture?v=${encodeURIComponent(person.pictureUpdatedAt ?? "")}`}
+      alt="" width={size} height={size}
+      className="shrink-0 rounded-full object-cover ring-1 ring-slate-200"
+      style={{ width: size, height: size }} loading="lazy" />
+  ) : (
+    <span aria-hidden className="flex shrink-0 items-center justify-center rounded-full bg-gradient-to-br from-tg-blue to-emerald-500 font-extrabold text-white"
+      style={{ width: size, height: size, fontSize: Math.max(11, size * 0.36) }}>
+      {initials(person.name)}
+    </span>
+  );
+}
+function dayLabel(iso: string) {
+  const d = new Date(iso); const today = new Date();
+  const same = (a: Date, b: Date) => a.getFullYear() === b.getFullYear() && a.getMonth() === b.getMonth() && a.getDate() === b.getDate();
+  if (same(d, today)) return "Today";
+  const yesterday = new Date(today); yesterday.setDate(today.getDate() - 1);
+  if (same(d, yesterday)) return "Yesterday";
+  return d.toLocaleDateString("en-NG", { day: "numeric", month: "short", year: "numeric" });
+}
+function listTime(iso: string) {
+  const d = new Date(iso);
+  return dayLabel(iso) === "Today"
+    ? d.toLocaleTimeString("en-NG", { hour: "numeric", minute: "2-digit" })
+    : dayLabel(iso);
+}
 
 function formatVoiceTime(seconds: number) {
   const s = Math.max(0, Math.round(seconds));
@@ -62,14 +108,15 @@ function VoiceNotePlayer({ messageId, duration, mine }: {
   );
 }
 
-export default function ChatRoom({ initialRoomId = null }: {
+export default function ChatRoom({ initialRoomId = null, initialSection = null }: {
   initialRoomId?: string | null;
+  initialSection?: Section | null;
 } = {}) {
-  // Public opens by default; Private is the second section.
-  // Private rooms join by room CODE only — no invite link.
-  // Push taps land inside the room itself.
-  const [section, setSection] = useState<"public" | "private">(
-    initialRoomId ? "private" : "public");
+  // Public opens by default; Private and Inbox are the other
+  // sections. Private rooms join by room CODE only — no
+  // invite link. Push taps land inside the room/DM itself.
+  const [section, setSection] = useState<Section>(
+    initialSection ?? (initialRoomId ? "private" : "public"));
   const [activeRoomId, setActiveRoomId] = useState<string | null>(initialRoomId);
   const activeRoomRef = useRef<string | null>(initialRoomId);
   const sectionRef = useRef(section);
@@ -135,6 +182,15 @@ export default function ChatRoom({ initialRoomId = null }: {
   const [announcementDraft, setAnnouncementDraft] = useState("");
   // Tech Genius Bot welcome On/Off (admin controls only).
   const [bot, setBot] = useState<{ welcomeEnabled: boolean } | null>(null);
+  // Inbox: friend requests, friend chats, find people.
+  const [inbox, setInbox] = useState<InboxData | null>(null);
+  const [peopleQuery, setPeopleQuery] = useState("");
+  const [showPeople, setShowPeople] = useState(false);
+  const [inboxBusy, setInboxBusy] = useState(false);
+  const [dmFriend, setDmFriend] = useState<Person | null>(null);
+  const [dmTyping, setDmTyping] = useState(false);
+  const [tabUnread, setTabUnread] = useState({ public: 0, private: 0, inbox: 0 });
+  const lastTypingRef = useRef(0);
   const [imageFile, setImageFile] = useState<File | null>(null);
   const [imagePreview, setImagePreview] = useState<string | null>(null);
   const fileRef = useRef<HTMLInputElement>(null);
@@ -158,9 +214,11 @@ export default function ChatRoom({ initialRoomId = null }: {
   // (2026-12-15 leak), nor private into public.
   const viewGenRef = useRef(0);
   const currentScope = () =>
-    sectionRef.current === "private"
-      ? (activeRoomRef.current ? `room:${activeRoomRef.current}` : "private-list")
-      : "public";
+    sectionRef.current === "public"
+      ? "public"
+      : activeRoomRef.current
+        ? `room:${activeRoomRef.current}`
+        : `${sectionRef.current}-list`;
 
   useEffect(() => {
     if (waitSeconds <= 0) return;
@@ -169,8 +227,8 @@ export default function ChatRoom({ initialRoomId = null }: {
   }, [waitSeconds]);
 
   const load = useCallback(async () => {
-    const roomId = sectionRef.current === "private" ? activeRoomRef.current : null;
-    if (sectionRef.current === "private" && !roomId) return;
+    const roomId = sectionRef.current === "public" ? null : activeRoomRef.current;
+    if (sectionRef.current !== "public" && !roomId) return;
     const scope = roomId ? `room:${roomId}` : "public";
     const gen = viewGenRef.current;
     try {
@@ -190,6 +248,7 @@ export default function ChatRoom({ initialRoomId = null }: {
         if (replyToRef.current && (data.deletedIds ?? []).includes(replyToRef.current.id)) setReplyTo(null);
         setIsAdmin(Boolean(data.isAdmin));
         if (data.room) setRoomInfo(data.room);
+        if (data.dm) { setDmFriend(data.dm.friend); setDmTyping(Boolean(data.dm.typing)); }
         if (roomId) window.dispatchEvent(new Event("tg-chat-read"));
         if (data.bot) setBot(data.bot);
         setBanned(data.banned ?? null);
@@ -212,7 +271,7 @@ export default function ChatRoom({ initialRoomId = null }: {
     const prevTop = list?.scrollTop ?? 0;
     const gen = viewGenRef.current;
     try {
-      const roomId = sectionRef.current === "private" ? activeRoomRef.current : null;
+      const roomId = sectionRef.current === "public" ? null : activeRoomRef.current;
       const scope = roomId ? `room:${roomId}` : "public";
       const res = await fetch(`/api/chat?before=${encodeURIComponent(oldest.id)}${roomId ? `&room=${encodeURIComponent(roomId)}` : ""}`, { cache: "no-store" });
       const data = await res.json().catch(() => ({}));
@@ -381,7 +440,7 @@ export default function ChatRoom({ initialRoomId = null }: {
     const gen = viewGenRef.current;
     for (let i = 0; i < 10 && more && current.length > 0; i++) {
       try {
-        const roomId = sectionRef.current === "private" ? activeRoomRef.current : null;
+        const roomId = sectionRef.current === "public" ? null : activeRoomRef.current;
         const scope = roomId ? `room:${roomId}` : "public";
         const res = await fetch(`/api/chat?before=${encodeURIComponent(current[0].id)}${roomId ? `&room=${encodeURIComponent(roomId)}` : ""}`, { cache: "no-store" });
         const data = await res.json().catch(() => ({}));
@@ -402,8 +461,10 @@ export default function ChatRoom({ initialRoomId = null }: {
 
 
   const inPrivateRoom = section === "private" && Boolean(activeRoomId);
+  const inDm = section === "inbox" && Boolean(activeRoomId);
+  const inRoom = inPrivateRoom || inDm;
   const roomAdmin = roomInfo?.myRole === "owner" || roomInfo?.myRole === "admin";
-  const roomLocked = inPrivateRoom && roomInfo?.active === false;
+  const roomLocked = inPrivateRoom && roomInfo?.kind !== "dm" && roomInfo?.active === false;
   const lockedMember = roomLocked && !roomAdmin;
 
   function resetChatView() {
@@ -411,6 +472,7 @@ export default function ChatRoom({ initialRoomId = null }: {
     setMessages([]); setLoadedOnce(false); setHasMoreOlder(false);
     loadedOlderRef.current = false; newestIdRef.current = null;
     setReplyTo(null); setAnnouncement(null); setAnnouncementUpdatedAt(null);
+    setDmTyping(false);
     setError(""); setNotice(""); clearImage(); setAttachFile(null); clearVoice(); if (recording) cancelRecording();
   }
   async function loadRooms() {
@@ -437,12 +499,12 @@ export default function ChatRoom({ initialRoomId = null }: {
       }
     } catch { /* poll retries */ }
   }
-  function openRoom(roomId: string) {
+  function openRoom(roomId: string, target: Section = "private") {
     resetChatView();
     activeRoomRef.current = roomId; setActiveRoomId(roomId);
-    setSection("private"); sectionRef.current = "private";
+    setSection(target); sectionRef.current = target;
     setShowRoomSettings(false);
-    void loadRoomDetail(roomId);
+    if (target === "private") void loadRoomDetail(roomId);
     setTimeout(() => void load(), 0);
   }
   function backToRooms() {
@@ -452,20 +514,80 @@ export default function ChatRoom({ initialRoomId = null }: {
     setSection("private"); sectionRef.current = "private";
     void loadRooms();
   }
-  function switchSection(next: "public" | "private") {
+  function switchSection(next: Section) {
     if (next === section) return;
     resetChatView();
+    activeRoomRef.current = null; setActiveRoomId(null); setRoomInfo(null); setDmFriend(null);
     setSection(next); sectionRef.current = next;
-    if (next === "private") {
-      activeRoomRef.current = null; setActiveRoomId(null); setRoomInfo(null);
-      void loadRooms();
-    } else {
-      setTimeout(() => void load(), 0);
-    }
+    if (next === "private") void loadRooms();
+    else if (next === "inbox") void loadInbox();
+    else setTimeout(() => void load(), 0);
   }
+  async function loadInbox(query = peopleQuery) {
+    try {
+      const res = await fetch(`/api/chat/inbox${query.trim() ? `?q=${encodeURIComponent(query.trim())}` : ""}`, { cache: "no-store" });
+      const data = await res.json().catch(() => ({}));
+      if (sectionRef.current !== "inbox") return;
+      if (res.ok) setInbox(data);
+    } catch { /* next poll retries */ }
+  }
+  async function inboxAction(action: string, userId: string, confirmText?: string) {
+    if (inboxBusy) return;
+    if (confirmText && !window.confirm(confirmText)) return;
+    setInboxBusy(true); setError(""); setNotice("");
+    try {
+      const res = await fetch("/api/chat/inbox", {
+        method: "POST", headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ action, userId }),
+      });
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok) setError(data.error ?? "Something went wrong.");
+      else if ((action === "accept" || action === "open") && data.roomId) {
+        if (data.friend) setDmFriend(data.friend);
+        openRoom(data.roomId, "inbox");
+      } else {
+        setNotice(
+          action === "request" ? "Friend request sent."
+          : action === "decline" ? "Request declined."
+          : action === "cancel" ? "Request cancelled."
+          : action === "unfriend" ? "Removed from your friends."
+          : action === "block" ? "Student blocked. They cannot request or message you."
+          : action === "unblock" ? "Student unblocked."
+          : "Done.");
+        if ((action === "unfriend" || action === "block") && inDm) {
+          resetChatView();
+          activeRoomRef.current = null; setActiveRoomId(null); setDmFriend(null);
+        }
+        await loadInbox();
+      }
+    } catch { setError("Something went wrong. Check your connection."); }
+    setInboxBusy(false);
+  }
+  function backToInbox() {
+    resetChatView();
+    activeRoomRef.current = null; setActiveRoomId(null); setDmFriend(null);
+    setSection("inbox"); sectionRef.current = "inbox";
+    void loadInbox();
+  }
+  // Tab unread badges + inbox refresh.
+  useEffect(() => {
+    const poll = async () => {
+      try {
+        const res = await fetch("/api/chat/unread", { cache: "no-store" });
+        const data = await res.json().catch(() => ({}));
+        if (res.ok) setTabUnread({ public: data.public ?? 0, private: data.private ?? 0, inbox: data.inbox ?? 0 });
+      } catch { /* header badge retries */ }
+      if (sectionRef.current === "inbox" && !activeRoomRef.current) void loadInbox();
+    };
+    void poll();
+    const t = setInterval(() => { if (!document.hidden) void poll(); }, 10000);
+    return () => clearInterval(t);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
   useEffect(() => {
     if (section === "private" && !activeRoomId) void loadRooms();
-    if (activeRoomId) void loadRoomDetail(activeRoomId);
+    if (section === "inbox" && !activeRoomId) void loadInbox();
+    if (section === "private" && activeRoomId) void loadRoomDetail(activeRoomId);
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
   // Keep room members/requests fresh while inside a room.
@@ -566,7 +688,7 @@ export default function ChatRoom({ initialRoomId = null }: {
   function pickAttach(file: File | null) {
     setError("");
     if (!file) return;
-    if (/\.apk$/i.test(file.name)) { setError("APK files are not allowed in private rooms."); return; }
+    if (/\.apk$/i.test(file.name)) { setError("APK files are not allowed here."); return; }
     if (file.size > 10 * 1024 * 1024) { setError("File is too large — choose one under 10 MB."); return; }
     // Pictures still show inline; everything else is a
     // downloadable file attachment.
@@ -643,10 +765,10 @@ export default function ChatRoom({ initialRoomId = null }: {
     const body = draft.trim();
     if ((!body && !imageFile && !attachFile && !voiceFile) || sending) return;
     // No message countdown in private rooms; public keeps 10s.
-    if (!inPrivateRoom && waitSeconds > 0) return;
+    if (!inRoom && waitSeconds > 0) return;
     setSending(true); setError(""); setNotice("");
     try {
-      const endpoint = inPrivateRoom && activeRoomId
+      const endpoint = inRoom && activeRoomId
         ? `/api/chat?room=${encodeURIComponent(activeRoomId)}` : "/api/chat";
       const res = imageFile || attachFile || voiceFile
         ? await fetch(endpoint, { method: "POST", body: (() => { const f = new FormData(); f.set("body", body); if (imageFile) f.set("image", imageFile); if (attachFile) f.set("file", attachFile); if (voiceFile) { f.set("voice", voiceFile); f.set("voiceDuration", String(voiceDuration)); } if (replyTo) f.set("replyToId", replyTo.id); return f; })() })
@@ -655,7 +777,7 @@ export default function ChatRoom({ initialRoomId = null }: {
       if (!res.ok) {
         setError(data.error ?? "Could not send. Try again.");
         if (typeof data.retryAfterSeconds === "number") setWaitSeconds(data.retryAfterSeconds);
-      } else { setDraft(""); clearImage(); setAttachFile(null); clearVoice(); setReplyTo(null); if (!inPrivateRoom) setWaitSeconds(10); await load(); }
+      } else { setDraft(""); clearImage(); setAttachFile(null); clearVoice(); setReplyTo(null); if (!inRoom) setWaitSeconds(10); await load(); }
     } catch { setError("Could not send. Check your connection."); }
     setSending(false);
   }
@@ -700,15 +822,129 @@ export default function ChatRoom({ initialRoomId = null }: {
 
   return (
     <div className="flex min-h-0 w-full flex-1 flex-col">
-      <h1 className="shrink-0 text-2xl font-extrabold text-tg-blue-deep">Student chatroom</h1>
-      <p className="mt-1 shrink-0 text-sm text-slate-600">Talk with other Tech Genius students. Be kind — no links, no phone numbers, no spam.</p>
-
-      <div className="mt-3 flex shrink-0 gap-2" role="tablist" aria-label="Chatroom sections">
-        <button onClick={() => switchSection("public")} role="tab" aria-selected={section === "public"}
-          className={section === "public" ? "btn btn-primary btn-sm" : "btn btn-sm bg-slate-100 text-tg-blue-deep ring-1 ring-slate-200"}>Public</button>
-        <button onClick={() => switchSection("private")} role="tab" aria-selected={section === "private"}
-          className={section === "private" ? "btn btn-primary btn-sm" : "btn btn-sm bg-slate-100 text-tg-blue-deep ring-1 ring-slate-200"}>Private</button>
+      <div className="shrink-0">
+        <h1 className="text-2xl font-extrabold tracking-tight text-tg-blue-deep">Student chatroom</h1>
+        <p className="mt-0.5 text-sm text-slate-600">Talk with other Tech Genius students. Be kind — no links, no phone numbers, no spam in Public.</p>
       </div>
+
+      <div className="mt-3 grid shrink-0 grid-cols-3 gap-1 rounded-2xl bg-slate-100 p-1 ring-1 ring-slate-200" role="tablist" aria-label="Chatroom sections">
+        {([["public", "Public"], ["private", "Private"], ["inbox", "Inbox"]] as [Section, string][]).map(([key, label]) => (
+          <button key={key} onClick={() => switchSection(key)} role="tab" aria-selected={section === key}
+            className={`relative flex items-center justify-center gap-1.5 rounded-xl px-2 py-2 text-sm font-extrabold transition ${section === key ? "bg-white text-tg-blue-deep shadow-sm ring-1 ring-slate-200" : "text-slate-500"}`}>
+            {label}
+            {tabUnread[key] > 0 && section !== key && (
+              <span className="rounded-full bg-red-600 px-1.5 py-px text-[10px] font-extrabold text-white">{tabUnread[key] > 99 ? "99+" : tabUnread[key]}</span>
+            )}
+          </button>
+        ))}
+      </div>
+      {section === "inbox" && !activeRoomId && (
+        <div className="mt-3 flex min-h-0 flex-1 flex-col gap-3 overflow-y-auto pb-2">
+          {error && <p className="text-sm font-semibold text-red-600">{error}</p>}
+          {notice && <p className="text-sm font-semibold text-emerald-700">{notice}</p>}
+          {!inbox ? (
+            <div className="rounded-2xl bg-white p-6 text-center shadow-sm ring-1 ring-slate-200">
+              <p className="text-sm font-semibold text-slate-500">Loading your inbox…</p>
+            </div>
+          ) : (<>
+          {(inbox.incoming.length > 0 || inbox.outgoing.length > 0) && (
+            <div className="rounded-2xl bg-white p-4 shadow-sm ring-1 ring-slate-200">
+              <h2 className="text-sm font-extrabold text-tg-blue-deep">Friend requests</h2>
+              {inbox.incoming.map((person) => (
+                <div key={person.userId} className="mt-3 flex items-center gap-3">
+                  <Avatar person={person} />
+                  <span className="min-w-0 flex-1">
+                    <span className="block truncate text-sm font-bold text-slate-900">{person.name}</span>
+                    <span className="block truncate text-[11px] text-slate-500">{person.course ?? "Tech Genius student"} · wants to be friends</span>
+                  </span>
+                  <button disabled={inboxBusy} onClick={() => inboxAction("accept", person.userId)} className="btn btn-primary btn-sm">Accept</button>
+                  <button disabled={inboxBusy} onClick={() => inboxAction("decline", person.userId)} className="btn btn-sm bg-slate-100 text-red-600 ring-1 ring-slate-200">Decline</button>
+                </div>
+              ))}
+              {inbox.outgoing.map((person) => (
+                <div key={person.userId} className="mt-3 flex items-center gap-3">
+                  <Avatar person={person} />
+                  <span className="min-w-0 flex-1">
+                    <span className="block truncate text-sm font-bold text-slate-900">{person.name}</span>
+                    <span className="block truncate text-[11px] text-slate-500">Request pending</span>
+                  </span>
+                  <button disabled={inboxBusy} onClick={() => inboxAction("cancel", person.userId)} className="btn btn-sm bg-slate-100 text-slate-600 ring-1 ring-slate-200">Cancel</button>
+                </div>
+              ))}
+            </div>
+          )}
+          <div className="rounded-2xl bg-white p-4 shadow-sm ring-1 ring-slate-200">
+            <div className="flex items-center gap-2">
+              <h2 className="flex-1 text-sm font-extrabold text-tg-blue-deep">Chats with friends</h2>
+              <button onClick={() => setShowPeople((v) => !v)} className="btn btn-primary btn-sm">
+                {showPeople ? "Close" : "Find people"}
+              </button>
+            </div>
+            {inbox.chats.length === 0 ? (
+              <p className="mt-3 text-sm text-slate-500">No chats yet. Tap Find people, send a friend request, and chat once they accept.</p>
+            ) : inbox.chats.map((chat) => (
+              <button key={chat.userId} disabled={inboxBusy}
+                onClick={() => { setDmFriend(chat); void inboxAction("open", chat.userId); }}
+                className="mt-2 flex w-full items-center gap-3 rounded-2xl px-2 py-2.5 text-left transition hover:bg-slate-50">
+                <Avatar person={chat} size={46} />
+                <span className="min-w-0 flex-1">
+                  <span className="flex items-baseline gap-2">
+                    <span className="min-w-0 flex-1 truncate text-sm font-bold text-slate-900">{chat.name}</span>
+                    <span className="shrink-0 text-[11px] font-semibold text-slate-400">{listTime(chat.lastAt)}</span>
+                  </span>
+                  <span className={`block truncate text-xs ${chat.unread > 0 ? "font-bold text-slate-800" : "text-slate-500"}`}>{chat.preview}</span>
+                </span>
+                {chat.unread > 0 && (
+                  <span className="flex h-5 min-w-5 shrink-0 items-center justify-center rounded-full bg-red-600 px-1 text-[11px] font-extrabold text-white">{chat.unread > 99 ? "99+" : chat.unread}</span>
+                )}
+              </button>
+            ))}
+          </div>
+          {showPeople && (
+            <div className="rounded-2xl bg-white p-4 shadow-sm ring-1 ring-slate-200">
+              <h2 className="text-sm font-extrabold text-tg-blue-deep">Find people</h2>
+              <p className="mt-0.5 text-[11px] text-slate-500">Students on Tech Genius. Emails and phone numbers are never shown.</p>
+              <input value={peopleQuery}
+                onChange={(e) => { setPeopleQuery(e.target.value); void loadInbox(e.target.value); }}
+                placeholder="Search by name or course…" maxLength={60}
+                className="mt-2 w-full rounded-full border border-slate-300 px-4 py-2.5 text-sm" />
+              {inbox.people.length === 0 ? (
+                <p className="mt-3 text-sm text-slate-500">No students found. Try another name or course.</p>
+              ) : inbox.people.map((person) => (
+                <div key={person.userId} className="mt-3 flex items-center gap-3">
+                  <Avatar person={person} />
+                  <span className="min-w-0 flex-1">
+                    <span className="block truncate text-sm font-bold text-slate-900">{person.name}</span>
+                    <span className="block truncate text-[11px] text-slate-500">{person.course ?? "Tech Genius student"}</span>
+                  </span>
+                  {person.status === "friends" ? (
+                    <button disabled={inboxBusy} onClick={() => { setDmFriend(person); void inboxAction("open", person.userId); }} className="btn btn-primary btn-sm">Message</button>
+                  ) : person.status === "pending-outgoing" ? (
+                    <span className="rounded-full bg-slate-100 px-3 py-1.5 text-xs font-bold text-slate-500">Pending</span>
+                  ) : person.status === "pending-incoming" ? (
+                    <button disabled={inboxBusy} onClick={() => inboxAction("accept", person.userId)} className="btn btn-primary btn-sm">Accept</button>
+                  ) : (
+                    <button disabled={inboxBusy} onClick={() => inboxAction("request", person.userId)} className="btn btn-primary btn-sm">Add friend</button>
+                  )}
+                </div>
+              ))}
+            </div>
+          )}
+          {inbox.blocked.length > 0 && (
+            <div className="rounded-2xl bg-white p-4 shadow-sm ring-1 ring-slate-200">
+              <h2 className="text-sm font-extrabold text-tg-blue-deep">Blocked students</h2>
+              {inbox.blocked.map((person) => (
+                <div key={person.userId} className="mt-3 flex items-center gap-3">
+                  <Avatar person={person} />
+                  <span className="min-w-0 flex-1 truncate text-sm font-bold text-slate-900">{person.name}</span>
+                  <button disabled={inboxBusy} onClick={() => inboxAction("unblock", person.userId)} className="btn btn-sm bg-slate-100 text-tg-blue-deep ring-1 ring-slate-200">Unblock</button>
+                </div>
+              ))}
+            </div>
+          )}
+          </>)}
+        </div>
+      )}
       {section === "private" && !activeRoomId && (
         <div className="mt-3 flex min-h-0 flex-1 flex-col gap-3 overflow-y-auto">
           <p className="text-sm text-slate-600">Private rooms are joined by room code only. Create your own room, or enter a code to join one.</p>
@@ -845,6 +1081,26 @@ export default function ChatRoom({ initialRoomId = null }: {
           )}
         </div>
       )}
+      {inDm && (
+        <div className="mt-3 shrink-0 rounded-2xl bg-white p-3 shadow-sm ring-1 ring-slate-200">
+          <div className="flex items-center gap-3">
+            <button onClick={backToInbox} className="text-xs font-bold text-tg-blue-deep">← Inbox</button>
+            {dmFriend && <Avatar person={dmFriend} size={38} />}
+            <span className="min-w-0 flex-1">
+              <span className="block truncate text-sm font-extrabold text-slate-900">{dmFriend?.name ?? "Friend"}</span>
+              <span className="block truncate text-[11px] font-semibold text-slate-500">
+                {dmTyping ? "typing…" : dmFriend?.course ?? "Direct message"}
+              </span>
+            </span>
+            {dmFriend && (
+              <span className="flex shrink-0 gap-2 text-[11px] font-bold">
+                <button disabled={inboxBusy} onClick={() => inboxAction("unfriend", dmFriend.userId, `Remove ${dmFriend.name} from your friends? You will no longer be able to message each other.`)} className="text-slate-500">Unfriend</button>
+                <button disabled={inboxBusy} onClick={() => inboxAction("block", dmFriend.userId, `Block ${dmFriend.name}? They cannot request or message you.`)} className="text-red-600">Block</button>
+              </span>
+            )}
+          </div>
+        </div>
+      )}
       {section === "public" && announcement && (
         <div className="mt-3 shrink-0 rounded-2xl bg-amber-50 p-4 ring-1 ring-amber-200">
           <p className="text-xs font-extrabold uppercase tracking-wide text-amber-700">Announcement</p>
@@ -872,15 +1128,31 @@ export default function ChatRoom({ initialRoomId = null }: {
       )}
       {(section === "public" || inPrivateRoom) && (<>
       <div ref={listRef} onScroll={(e) => { const el = e.currentTarget; nearBottomRef.current = el.scrollHeight - el.scrollTop - el.clientHeight < 160; }}
-        className="mt-3 flex min-h-0 flex-1 flex-col gap-2 overflow-y-auto rounded-2xl bg-white p-3 shadow-sm ring-1 ring-slate-200 sm:p-4">
+        className="mt-3 flex min-h-0 flex-1 flex-col gap-2 overflow-y-auto rounded-3xl bg-gradient-to-b from-white to-slate-50 p-3 shadow-sm ring-1 ring-slate-200 sm:p-4">
         {hasMoreOlder && messages.length > 0 && (
           <button onClick={loadOlder} disabled={loadingOlder}
             className="self-center rounded-full bg-slate-100 px-4 py-1.5 text-xs font-semibold text-tg-blue-deep ring-1 ring-slate-200 disabled:opacity-60">
             {loadingOlder ? "Loading older messages…" : "Load older messages"}
           </button>
         )}
-        {messages.length === 0 ? <p className="text-sm text-slate-500">No messages yet. Start the conversation.</p> : messages.map((m) => (
-          <div key={m.id} id={`chat-msg-${m.id}`} className={`relative max-w-[85%] sm:max-w-[75%] ${m.mine ? "self-end" : "self-start"}`}
+        {messages.length === 0 ? (
+          <div className="flex flex-1 flex-col items-center justify-center px-6 text-center">
+            <p className="text-3xl" aria-hidden>💬</p>
+            <p className="mt-2 text-sm font-bold text-slate-700">No messages yet</p>
+            <p className="mt-0.5 text-xs text-slate-500">Start the conversation below.</p>
+          </div>
+        ) : messages.map((m, idx) => {
+          const prev = messages[idx - 1];
+          const newDay = !prev || dayLabel(prev.createdAt) !== dayLabel(m.createdAt);
+          const grouped = Boolean(prev && !newDay && prev.name === m.name && prev.mine === m.mine && !prev.isBot === !m.isBot
+            && new Date(m.createdAt).getTime() - new Date(prev.createdAt).getTime() < 5 * 60_000);
+          return (<>
+          {newDay && (
+            <div key={`day-${m.id}`} className="self-center rounded-full bg-slate-100 px-3 py-1 text-[11px] font-extrabold text-slate-500 ring-1 ring-slate-200">
+              {dayLabel(m.createdAt)}
+            </div>
+          )}
+          <div key={m.id} id={`chat-msg-${m.id}`} className={`relative flex max-w-[92%] items-end gap-2 sm:max-w-[80%] ${m.mine ? "self-end flex-row-reverse" : "self-start"} ${grouped ? "-mt-1" : ""}`}
             style={{ touchAction: "pan-y", transform: swipe?.id === m.id ? `translateX(${swipe.dx}px)` : undefined, transition: swipe?.id === m.id ? "none" : "transform 150ms ease" }}
             onPointerDown={(e) => onSwipeStart(m, e)} onPointerMove={(e) => onSwipeMove(m, e)}
             onPointerUp={() => onSwipeEnd(m)} onPointerCancel={() => onSwipeEnd(m)}
@@ -889,10 +1161,12 @@ export default function ChatRoom({ initialRoomId = null }: {
               <span aria-hidden className="absolute -left-9 top-2 flex h-7 w-7 items-center justify-center rounded-full bg-tg-blue text-sm font-bold text-white"
                 style={{ opacity: Math.min(1, swipe.dx / 56) }}>↩</span>
             )}
-            <div className={`${m.mine ? "rounded-2xl rounded-br-sm bg-tg-blue px-3.5 py-2 text-white" : m.isBot ? "rounded-2xl rounded-bl-sm bg-emerald-50 px-3.5 py-2 text-slate-900 ring-1 ring-emerald-200" : "rounded-2xl rounded-bl-sm bg-slate-100 px-3.5 py-2 text-slate-900"}${highlightedId === m.id || (swipe?.id === m.id && swipe.dx >= 56) ? " ring-2 ring-amber-400" : ""}`}>
-              {!m.mine && (
+            {!m.mine && (grouped
+              ? <span aria-hidden className="w-7 shrink-0" />
+              : <span aria-hidden className={`flex h-7 w-7 shrink-0 items-center justify-center rounded-full text-[10px] font-extrabold text-white ${m.isBot ? "bg-emerald-600" : "bg-gradient-to-br from-tg-blue to-emerald-500"}`}>{m.isBot ? "TG" : initials(m.name)}</span>)}
+            <div className={`min-w-0 ${m.mine ? "rounded-2xl rounded-br-sm bg-tg-blue px-3.5 py-2 text-white shadow-sm" : m.isBot ? "rounded-2xl rounded-bl-sm bg-emerald-50 px-3.5 py-2 text-slate-900 ring-1 ring-emerald-200" : "rounded-2xl rounded-bl-sm bg-slate-100 px-3.5 py-2 text-slate-900"}${highlightedId === m.id || (swipe?.id === m.id && swipe.dx >= 56) ? " ring-2 ring-amber-400" : ""}`}>
+              {!m.mine && !grouped && !inDm && (
                 <p className="flex items-center gap-1.5 text-xs font-bold text-tg-blue-deep">
-                  {m.isBot && <span aria-hidden className="flex h-5 w-5 items-center justify-center rounded-full bg-emerald-600 text-[9px] font-extrabold text-white">TG</span>}
                   {m.name}
                   {m.isBot && <span className="rounded bg-emerald-600 px-1 py-px text-[9px] font-extrabold uppercase tracking-wide text-white">Bot</span>}
                 </p>
@@ -935,7 +1209,7 @@ export default function ChatRoom({ initialRoomId = null }: {
               )}
               {m.body && (
                 <p className="whitespace-pre-wrap break-words text-sm">
-                  {inPrivateRoom
+                  {inRoom
                     ? linkifyChatText(m.body).map((seg, i) =>
                         seg.kind === "text"
                           ? <span key={i}>{seg.text}</span>
@@ -947,16 +1221,27 @@ export default function ChatRoom({ initialRoomId = null }: {
               )}
               <p className={m.mine ? "mt-0.5 text-right text-[11px] text-white/70" : "mt-0.5 text-[11px] text-slate-400"}>
                 {new Date(m.createdAt).toLocaleTimeString("en-NG", { hour: "numeric", minute: "2-digit" })}
+                {inDm && m.mine && m.readState && (
+                  <span className={m.readState === "read" ? "ml-1 font-extrabold text-sky-200" : "ml-1"} aria-label={m.readState}>
+                    {m.readState === "sent" ? "✓" : "✓✓"}
+                  </span>
+                )}
               </p>
             </div>
-            <div className={m.mine ? "mt-0.5 text-right" : "mt-0.5"}>
+            <div className={m.mine ? "mt-0.5 pr-1 text-right" : "mt-0.5 pl-9"}>
               {!banned && !lockedMember && <button onClick={() => startReply(m)} className="text-[11px] font-semibold text-tg-blue-deep">Reply</button>}
-              {(m.mine || isAdmin || roomAdmin) && <button onClick={() => act(m.id, "delete")} className="ml-2 text-[11px] font-semibold text-red-600">Delete</button>}
+              {(m.mine || isAdmin || (inPrivateRoom && roomAdmin)) && <button onClick={() => act(m.id, "delete")} className="ml-2 text-[11px] font-semibold text-red-600">Delete</button>}
               {!m.mine && <button onClick={() => act(m.id, "report")} className="ml-2 text-[11px] font-semibold text-slate-500">Report</button>}
               {isAdmin && !m.mine && !m.isBot && m.authorId && <button onClick={() => banUser(m.authorId!, m.name)} className="ml-2 text-[11px] font-semibold text-red-700">Ban</button>}
             </div>
           </div>
-        ))}
+          </>);
+        })}
+        {inDm && dmTyping && (
+          <p className="self-start rounded-2xl rounded-bl-sm bg-slate-100 px-3.5 py-2 text-xs font-semibold italic text-slate-500">
+            {dmFriend?.name ?? "Friend"} is typing…
+          </p>
+        )}
         <div ref={bottomRef} />
       </div>
       {error && <p className="mt-2 shrink-0 text-sm font-semibold text-red-600">{error}</p>}
@@ -1024,7 +1309,7 @@ export default function ChatRoom({ initialRoomId = null }: {
           onChange={(e) => pickImage(e.target.files?.[0] ?? null)} />
         <input ref={attachRef} type="file" className="hidden"
           onChange={(e) => { pickAttach(e.target.files?.[0] ?? null); e.target.value = ""; }} />
-        {inPrivateRoom
+        {inRoom
           ? <button onClick={() => attachRef.current?.click()} disabled={sending} aria-label="Attach file"
               className="rounded-full bg-slate-100 px-3 py-2.5 text-sm font-semibold text-tg-blue-deep ring-1 ring-slate-200 disabled:opacity-60">Attach</button>
           : <button onClick={() => fileRef.current?.click()} disabled={sending} aria-label="Attach image"
@@ -1032,9 +1317,15 @@ export default function ChatRoom({ initialRoomId = null }: {
         <button onClick={() => { if (!recording) void startRecording(); }} disabled={sending || recording}
           aria-label="Record a voice note" title="Record a voice note"
           className="rounded-full bg-slate-100 px-3 py-2.5 text-sm font-semibold text-tg-blue-deep ring-1 ring-slate-200 disabled:opacity-60">🎙</button>
-        <input ref={inputRef} value={draft} onChange={(e) => setDraft(e.target.value)} onKeyDown={(e) => { if (e.key === "Enter") send(); }}
-          maxLength={500} placeholder={replyTo ? "Write your reply…" : imageFile || attachFile || voiceFile ? "Add a caption (optional)…" : "Write a message…"} className="min-w-0 flex-1 rounded-full border border-slate-300 bg-white px-4 py-2.5 text-sm" />
-        <button onClick={send} disabled={sending || recording || (!inPrivateRoom && waitSeconds > 0) || (!draft.trim() && !imageFile && !attachFile && !voiceFile)} className="btn btn-primary btn-sm">{sending ? "Sending…" : !inPrivateRoom && waitSeconds > 0 ? `Wait ${waitSeconds}s` : "Send"}</button>
+        <input ref={inputRef} value={draft} onChange={(e) => {
+            setDraft(e.target.value);
+            if (inDm && activeRoomId && Date.now() - lastTypingRef.current > 3000) {
+              lastTypingRef.current = Date.now();
+              void fetch("/api/chat/typing", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ roomId: activeRoomId }) }).catch(() => {});
+            }
+          }} onKeyDown={(e) => { if (e.key === "Enter") send(); }}
+          maxLength={500} placeholder={replyTo ? "Write your reply…" : imageFile || attachFile || voiceFile ? "Add a caption (optional)…" : "Write a message…"} className="min-w-0 flex-1 rounded-full border border-slate-300 bg-white px-4 py-2.5 text-sm shadow-sm outline-none focus:border-tg-blue focus:ring-2 focus:ring-tg-blue/20" />
+        <button onClick={send} disabled={sending || recording || (!inRoom && waitSeconds > 0) || (!draft.trim() && !imageFile && !attachFile && !voiceFile)} className="btn btn-primary btn-sm">{sending ? "Sending…" : !inRoom && waitSeconds > 0 ? `Wait ${waitSeconds}s` : "Send"}</button>
       </div>
       </>)}
       </>)}
