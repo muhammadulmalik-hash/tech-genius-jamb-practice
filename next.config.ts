@@ -44,8 +44,11 @@ const nextConfig: NextConfig = {
    * - X-Frame-Options DENY + frame-ancestors 'none': the site
    *   can never be framed, so no clickjacking.
    * - Referrer-Policy same-origin: no full URL leaks to other
-   *   sites. Permissions-Policy: no camera, microphone or
-   *   geolocation anywhere on the site.
+   *   sites. Permissions-Policy: no camera or geolocation
+   *   anywhere; microphone only for this site itself
+   *   (microphone=(self)) so chatroom voice notes can record —
+   *   microphone=() made Chrome deny recording silently with
+   *   no Allow prompt for every student.
    * After deploying, check Paystack checkout and Google sign-in
    * live: both are top-level redirects (not frames or scripts),
    * so the policy should not touch them — but verify, don't
@@ -79,7 +82,7 @@ const nextConfig: NextConfig = {
           { key: "Referrer-Policy", value: "same-origin" },
           {
             key: "Permissions-Policy",
-            value: "camera=(), microphone=(), geolocation=()",
+            value: "camera=(), microphone=(self), geolocation=()",
           },
         ],
       },
