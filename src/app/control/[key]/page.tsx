@@ -51,6 +51,8 @@ export default async function AdminPage({ params, searchParams }: { params: Prom
     if (!messageId) return;
     if (action === "delete") {
       await prisma.chatMessage.update({ where: { id: messageId }, data: { deletedAt: new Date() } });
+      // A deleted message cannot stay pinned.
+      await prisma.chatPin.deleteMany({ where: { messageId } }).catch(() => {});
       await prisma.chatReport.updateMany({ where: { messageId, status: "open" }, data: { status: "reviewed" } });
     } else if (action === "dismiss") {
       await prisma.chatReport.updateMany({ where: { messageId, status: "open" }, data: { status: "dismissed" } });
