@@ -4,7 +4,7 @@
  * a member who drops their first-ever chatroom message, once
  * per user ever. No discussion prompts, no sessions, no
  * tagged/mention replies, no FAQ answers. Admin control is a
- * plain On/Off switch. Every bot message carries the BOT
+ * plain On/Off switch (default On). Every bot message carries the BOT
  * label; the bot is never a fake student.
  */
 export const BOT_NAME = "Tech Genius Bot";
