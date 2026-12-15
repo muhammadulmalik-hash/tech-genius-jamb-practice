@@ -1,13 +1,11 @@
 "use client";
 
-import { useEffect } from "react";
+import { useEffect, useRef } from "react";
 import {
   isStandaloneDisplay,
-  LEGACY_NOTIFICATION_PROMPT_ATTEMPT_KEY,
-  NOTIFICATION_PROMPT_ATTEMPT_KEY,
+  LEGACY_NOTIFICATION_PROMPT_ATTEMPT_KEYS,
   NOTIFICATION_PROMPT_GESTURE_EVENTS,
-  promptAttemptRecorded,
-  shouldRecordPromptAttempt,
+  promptRequestCooledDown,
   shouldRequestNotificationPermission,
   shouldSubscribeSilently,
 } from "@/lib/push";
@@ -21,40 +19,60 @@ import {
  * plain website in a normal browser never prompts. Turning off
  * later is via the phone's app notification settings only.
  *
- * Why the prompt waits for the first tap: Chrome silently
- * ignores Notification.requestPermission() made without a user
- * gesture (page load, and pointerdown before transient
- * activation), so the old on-load + pointerdown requests could
- * resolve undecided without ever presenting a prompt — and the
- * old attempt flag then blocked every later try. Now the
- * request is made inside a real activation gesture (click /
- * touchend / keydown), and no attempt is recorded unless
- * permission is actually granted, so an undecided result keeps
- * the fallback armed for the next open. The legacy attempt
- * flag is cleared so phones already stuck prompt again.
+ * Robustness (the prompt still did not appear for the owner
+ * after the first fix, so every one-shot assumption is gone):
+ * - Gesture handlers are armed immediately on mount, in the
+ *   capture phase, before sign-in state is known — a tap can
+ *   never be missed because evaluation had not run yet, or
+ *   because the tapped element stopped propagation.
+ * - Installed-app detection and permission are re-read fresh
+ *   on EVERY tap, not captured once at mount: display mode can
+ *   settle after first paint, and a home-screen launch can
+ *   start in a browser surface before switching.
+ * - No stored attempt flag gates anything (v1/v2 keys are
+ *   cleared): while permission is "default", every tap
+ *   requests the native prompt until the student decides.
+ *   Chrome itself suppresses the prompt after a deny, and a
+ *   short cooldown folds touchend+click into one request.
+ * - Signed-in state is tracked continuously: the server prop,
+ *   plus a session recheck in the installed app until signed
+ *   in (signing in inside the app may not reload the layout).
+ * - requestPermission() is invoked synchronously inside the
+ *   gesture handler — no await before it — so Chrome's
+ *   transient activation is intact.
+ * - Permission changes made in Chrome/Android settings are
+ *   picked up via the Permissions API and on focus/pageshow,
+ *   so resetting a denied permission re-arms the next tap and
+ *   a grant subscribes silently.
  */
 export default function NotificationPrompt({ signedIn }: { signedIn: boolean }) {
+  const signedInRef = useRef(signedIn);
+  signedInRef.current = signedIn;
+
   useEffect(() => {
     let cancelled = false;
-    let gestureCleanup: (() => void) | null = null;
-    let sessionTimer: ReturnType<typeof setInterval> | null = null;
     let requesting = false;
-    let armed = false;
+    let lastRequestAt: number | null = null;
+    let sessionTimer: ReturnType<typeof setInterval> | null = null;
+    let permissionStatus: PermissionStatus | null = null;
 
     const supported =
       "serviceWorker" in navigator && "PushManager" in window && "Notification" in window;
-    const standalone = isStandaloneDisplay({
-      displayModeStandalone: window.matchMedia("(display-mode: standalone)").matches,
-      displayModeMinimalUi: window.matchMedia("(display-mode: minimal-ui)").matches,
-      displayModeFullscreen: window.matchMedia("(display-mode: fullscreen)").matches,
-      navigatorStandalone: (navigator as { standalone?: boolean }).standalone,
-      androidAppReferrer: document.referrer.startsWith("android-app://"),
-    });
-    if (!supported || !standalone) return;
+    if (!supported) return;
 
-    // Clear the v1 flag that could be set without a prompt ever
-    // being presented; only the v2 flag (granted) counts.
-    try { localStorage.removeItem(LEGACY_NOTIFICATION_PROMPT_ATTEMPT_KEY); } catch { /* ignore */ }
+    for (const key of LEGACY_NOTIFICATION_PROMPT_ATTEMPT_KEYS) {
+      try { localStorage.removeItem(key); } catch { /* ignore */ }
+    }
+
+    function standaloneNow(): boolean {
+      return isStandaloneDisplay({
+        displayModeStandalone: window.matchMedia("(display-mode: standalone)").matches,
+        displayModeMinimalUi: window.matchMedia("(display-mode: minimal-ui)").matches,
+        displayModeFullscreen: window.matchMedia("(display-mode: fullscreen)").matches,
+        navigatorStandalone: (navigator as { standalone?: boolean }).standalone,
+        androidAppReferrer: document.referrer.startsWith("android-app://"),
+      });
+    }
 
     async function subscribeDevice() {
       try {
@@ -82,73 +100,95 @@ export default function NotificationPrompt({ signedIn }: { signedIn: boolean }) 
       } catch { /* best-effort; next installed-app open retries silently */ }
     }
 
-    async function requestNativePrompt() {
-      if (requesting || cancelled) return;
-      requesting = true;
-      let permission: NotificationPermission = "default";
-      try {
-        permission = await Notification.requestPermission();
-      } catch {
-        permission = Notification.permission;
-      }
-      requesting = false;
+    function evaluateSilentSubscribe() {
       if (cancelled) return;
-      if (shouldRecordPromptAttempt(permission)) {
-        try { localStorage.setItem(NOTIFICATION_PROMPT_ATTEMPT_KEY, "1"); } catch { /* ignore */ }
-      }
-      if (permission === "granted") {
-        gestureCleanup?.();
-        await subscribeDevice();
-      }
-      // "default" (dismissed or never presented) and "denied"
-      // record nothing: default stays armed for the next open's
-      // first tap; denied is gated by Chrome itself and re-arms
-      // if the student resets notifications in site settings.
-    }
-
-    function armGestureFallback() {
-      if (armed || cancelled) return;
-      armed = true;
-      const onGesture = () => { void requestNativePrompt(); };
-      gestureCleanup = () => {
-        for (const event of NOTIFICATION_PROMPT_GESTURE_EVENTS) {
-          window.removeEventListener(event, onGesture);
-        }
-        armed = false;
-      };
-      for (const event of NOTIFICATION_PROMPT_GESTURE_EVENTS) {
-        window.addEventListener(event, onGesture, { passive: true });
-      }
-    }
-
-    function evaluate(isSignedIn: boolean) {
-      if (cancelled || !isSignedIn) return;
-      let attempted = false;
-      try {
-        attempted = promptAttemptRecorded(localStorage.getItem(NOTIFICATION_PROMPT_ATTEMPT_KEY));
-      } catch { /* ignore */ }
-      const base = { standalone, signedIn: isSignedIn, supported, permission: Notification.permission };
-      if (shouldSubscribeSilently(base)) {
+      if (shouldSubscribeSilently({
+        standalone: standaloneNow(),
+        signedIn: signedInRef.current,
+        supported,
+        permission: Notification.permission,
+      })) {
         void subscribeDevice();
-      } else if (shouldRequestNotificationPermission({ ...base, attempted })) {
-        armGestureFallback();
       }
     }
 
-    if (signedIn) {
-      evaluate(true);
-    } else {
-      // Signed-in race: the installed app may first open signed
-      // out and sign in without a full reload, so the server
-      // layout never mounts this with signedIn. Recheck the
-      // session (standalone only) until signed in, then arm.
+    function onGesture() {
+      if (cancelled || requesting) return;
+      if (!promptRequestCooledDown(lastRequestAt, Date.now())) return;
+      if (!shouldRequestNotificationPermission({
+        standalone: standaloneNow(),
+        signedIn: signedInRef.current,
+        supported,
+        permission: Notification.permission,
+      })) return;
+      requesting = true;
+      lastRequestAt = Date.now();
+      // Synchronous invocation inside the gesture: transient
+      // activation must still be live when Chrome sees this.
+      let result: Promise<NotificationPermission> | undefined;
+      try {
+        result = Notification.requestPermission();
+      } catch {
+        requesting = false;
+        return;
+      }
+      Promise.resolve(result)
+        .catch(() => Notification.permission)
+        .then(async (permission) => {
+          requesting = false;
+          if (!cancelled && permission === "granted") await subscribeDevice();
+          // "default" (dismissed / quiet UI / never presented):
+          // nothing recorded — the next tap requests again.
+          // "denied": Chrome blocks the prompt until the student
+          // resets notifications in Chrome/Android settings;
+          // the permission-change listener below re-arms us.
+        });
+    }
+
+    for (const event of NOTIFICATION_PROMPT_GESTURE_EVENTS) {
+      window.addEventListener(event, onGesture, { capture: true, passive: true });
+    }
+
+    const onVisible = () => {
+      if (document.visibilityState === "visible") evaluateSilentSubscribe();
+    };
+    document.addEventListener("visibilitychange", onVisible);
+    window.addEventListener("pageshow", evaluateSilentSubscribe);
+    window.addEventListener("focus", evaluateSilentSubscribe);
+
+    // Permission flipped in settings while the app was open.
+    try {
+      navigator.permissions
+        ?.query({ name: "notifications" as PermissionName })
+        .then((status) => {
+          if (cancelled) return;
+          permissionStatus = status;
+          status.onchange = evaluateSilentSubscribe;
+        })
+        .catch(() => {});
+    } catch { /* Permissions API unavailable; focus checks cover it */ }
+
+    evaluateSilentSubscribe();
+
+    if (!signedInRef.current) {
+      // Installed app may open signed out and sign in without a
+      // full reload, so the layout prop stays false. Recheck
+      // the session (installed app only) until signed in; the
+      // gesture handlers above are already armed meanwhile.
       const checkSession = async () => {
+        if (cancelled || signedInRef.current) {
+          if (sessionTimer) clearInterval(sessionTimer);
+          sessionTimer = null;
+          return;
+        }
+        if (!standaloneNow()) return;
         try {
           const res = await fetch("/api/chat/unread", { cache: "no-store" });
           if (res.ok && !cancelled) {
+            signedInRef.current = true;
             if (sessionTimer) clearInterval(sessionTimer);
             sessionTimer = null;
-            evaluate(true);
+            evaluateSilentSubscribe();
           }
         } catch { /* offline; next tick retries */ }
       };
@@ -158,10 +198,16 @@ export default function NotificationPrompt({ signedIn }: { signedIn: boolean }) 
 
     return () => {
       cancelled = true;
-      gestureCleanup?.();
+      for (const event of NOTIFICATION_PROMPT_GESTURE_EVENTS) {
+        window.removeEventListener(event, onGesture, { capture: true });
+      }
+      document.removeEventListener("visibilitychange", onVisible);
+      window.removeEventListener("pageshow", evaluateSilentSubscribe);
+      window.removeEventListener("focus", evaluateSilentSubscribe);
+      if (permissionStatus) permissionStatus.onchange = null;
       if (sessionTimer) clearInterval(sessionTimer);
     };
-  }, [signedIn]);
+  }, []);
 
   return null;
 }
