@@ -6,7 +6,7 @@ import {
   chatRoomRequestCooldownLeftMs, normalizeChatRoomCode,
 } from "@/lib/chatRooms";
 
-/** Join a private room by its code (the invite link carries
+/** Join a private room by its code only (no invite link;
  * the same code). Free rooms join at once; request rooms
  * record a pending request for a room admin to accept.
  * A wrong code reveals nothing about any room. */

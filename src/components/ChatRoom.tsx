@@ -12,15 +12,14 @@ type RoomSummary = {
 };
 type RoomMember = { userId: string; name: string; role: string; mine: boolean };
 
-export default function ChatRoom({ initialRoomId = null, initialJoinCode = null }: {
+export default function ChatRoom({ initialRoomId = null }: {
   initialRoomId?: string | null;
-  initialJoinCode?: string | null;
 } = {}) {
   // Public opens by default; Private is the second section.
-  // Invite links land on Private with the code filled in;
-  // push taps land inside the room itself.
+  // Private rooms join by room CODE only — no invite link.
+  // Push taps land inside the room itself.
   const [section, setSection] = useState<"public" | "private">(
-    initialRoomId || initialJoinCode ? "private" : "public");
+    initialRoomId ? "private" : "public");
   const [activeRoomId, setActiveRoomId] = useState<string | null>(initialRoomId);
   const activeRoomRef = useRef<string | null>(initialRoomId);
   const sectionRef = useRef(section);
@@ -34,7 +33,7 @@ export default function ChatRoom({ initialRoomId = null, initialJoinCode = null 
   const [createName, setCreateName] = useState("");
   const [createDescription, setCreateDescription] = useState("");
   const [createRule, setCreateRule] = useState<"free" | "request">("free");
-  const [joinCode, setJoinCode] = useState(initialJoinCode ?? "");
+  const [joinCode, setJoinCode] = useState("");
   const [roomBusy, setRoomBusy] = useState(false);
   const [attachFile, setAttachFile] = useState<File | null>(null);
   const attachRef = useRef<HTMLInputElement>(null);
@@ -397,7 +396,7 @@ export default function ChatRoom({ initialRoomId = null, initialJoinCode = null 
       if (!res.ok) setError(data.error ?? "Could not create the room.");
       else {
         setCreateName(""); setCreateDescription("");
-        setNotice(`Room created. Share code ${data.room.joinCode} or the invite link from room settings.`);
+        setNotice(`Room created. Share the room code ${data.room.joinCode} with students you want to join.`);
         openRoom(data.room.id);
       }
     } catch { setError("Could not create the room. Check your connection."); }
@@ -466,14 +465,11 @@ export default function ChatRoom({ initialRoomId = null, initialJoinCode = null 
     } catch { setError("Could not delete the room. Check your connection."); }
     setRoomBusy(false);
   }
-  function inviteLink(code: string) {
-    return `${window.location.origin}/chatroom?join=${code}`;
-  }
-  async function copyInvite(code: string) {
+  async function copyCode(code: string) {
     try {
-      await navigator.clipboard.writeText(inviteLink(code));
-      setNotice("Invite link copied. Share it with students you want in this room.");
-    } catch { setNotice(`Invite link: ${inviteLink(code)}`); }
+      await navigator.clipboard.writeText(code);
+      setNotice("Room code copied. Share the code with students you want in this room.");
+    } catch { setNotice(`Room code: ${code}`); }
   }
   function pickAttach(file: File | null) {
     setError("");
@@ -559,7 +555,7 @@ export default function ChatRoom({ initialRoomId = null, initialJoinCode = null 
       </div>
       {section === "private" && !activeRoomId && (
         <div className="mt-3 flex min-h-0 flex-1 flex-col gap-3 overflow-y-auto">
-          <p className="text-sm text-slate-600">Private rooms are found only by code or invite link. Create your own room, or join one with its code.</p>
+          <p className="text-sm text-slate-600">Private rooms are joined by room code only. Create your own room, or enter a code to join one.</p>
           {error && <p className="text-sm font-semibold text-red-600">{error}</p>}
           {notice && <p className="text-sm font-semibold text-emerald-700">{notice}</p>}
           <div className="rounded-2xl bg-white p-4 shadow-sm ring-1 ring-slate-200">
@@ -635,8 +631,8 @@ export default function ChatRoom({ initialRoomId = null, initialJoinCode = null 
               {roomAdmin && roomInfo.joinCode && (
                 <div className="flex flex-wrap items-center gap-2 text-xs">
                   <span className="font-bold text-slate-700">Join code: {roomInfo.joinCode}</span>
-                  <button onClick={() => copyInvite(roomInfo.joinCode!)} className="btn btn-sm bg-slate-100 text-tg-blue-deep ring-1 ring-slate-200">Copy invite link</button>
-                  <button onClick={() => patchRoom({ resetCode: true }, "Join code reset. The old code and link no longer work.")}
+                  <button onClick={() => copyCode(roomInfo.joinCode!)} className="btn btn-sm bg-slate-100 text-tg-blue-deep ring-1 ring-slate-200">Copy code</button>
+                  <button onClick={() => patchRoom({ resetCode: true }, "Room code reset. The old code no longer works.")}
                     className="btn btn-sm bg-slate-100 text-red-600 ring-1 ring-slate-200">Reset code</button>
                 </div>
               )}

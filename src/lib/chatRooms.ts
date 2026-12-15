@@ -1,5 +1,5 @@
 /** Private chat room rules shared by the API and its tests.
- * Rooms are found only by join code / invite link, never
+ * Rooms are joined by room code only (no invite link), never
  * publicly listed. The creator is the room owner-admin. */
 
 export const CHAT_ROOM_CREATE_LIMIT = 3;
