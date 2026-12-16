@@ -1,7 +1,8 @@
 "use client";
 import { useCallback, useEffect, useRef, useState } from "react";
-import { mergeChatMessages, type ChatMessageView } from "@/lib/chat";
+import { CHAT_ADMIN_MAX_LENGTH, CHAT_ANNOUNCEMENT_MAX_LENGTH, CHAT_MAX_LENGTH, mergeChatMessages, type ChatMessageView } from "@/lib/chat";
 import { linkifyChatText } from "@/lib/chatRooms";
+import type { ChatPinnedView } from "@/lib/chatPin";
 
 type Message = ChatMessageView;
 
@@ -174,7 +175,15 @@ export default function ChatRoom({ initialRoomId = null, initialSection = null }
   const [replyTo, setReplyTo] = useState<Message | null>(null);
   const [swipe, setSwipe] = useState<{ id: string; dx: number } | null>(null);
   const [highlightedId, setHighlightedId] = useState<string | null>(null);
-  const inputRef = useRef<HTMLInputElement>(null);
+  // One pinned message per scope (public/room/DM) + whether
+  // this student may pin/unpin here (server-decided).
+  const [pinned, setPinned] = useState<ChatPinnedView | null>(null);
+  const [canPin, setCanPin] = useState(false);
+  const [pinBusy, setPinBusy] = useState(false);
+  // Long-press / right-click / hover-button action popup.
+  const [menuMessage, setMenuMessage] = useState<Message | null>(null);
+  const longPressTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const inputRef = useRef<HTMLTextAreaElement>(null);
   const swipeStartRef = useRef<{ id: string; x: number; y: number } | null>(null);
   const suppressClickRef = useRef(0);
   const replyToRef = useRef<Message | null>(null);
@@ -252,6 +261,7 @@ export default function ChatRoom({ initialRoomId = null, initialSection = null }
         if (roomId) window.dispatchEvent(new Event("tg-chat-read"));
         if (data.bot) setBot(data.bot);
         setBanned(data.banned ?? null);
+        if ("pinned" in data) { setPinned(data.pinned ?? null); setCanPin(Boolean(data.canPin)); }
         if ("announcement" in data) {
           setAnnouncement(data.announcement?.body ?? null);
           setAnnouncementUpdatedAt(data.announcement?.updatedAt ?? null);
@@ -404,19 +414,37 @@ export default function ChatRoom({ initialRoomId = null, initialSection = null }
   // Slide a message right to reply (WhatsApp-style). Touch/pen
   // only; mouse and keyboard users get the Reply button.
   // touch-action pan-y keeps vertical scrolling working.
+  function clearLongPress() {
+    if (longPressTimerRef.current) clearTimeout(longPressTimerRef.current);
+    longPressTimerRef.current = null;
+  }
+  function openMessageMenu(m: Message) {
+    clearLongPress();
+    swipeStartRef.current = null; setSwipe(null);
+    suppressClickRef.current = Date.now();
+    navigator.vibrate?.(10);
+    setMenuMessage(m);
+  }
   function onSwipeStart(m: Message, e: React.PointerEvent) {
-    if (banned || lockedMember || e.pointerType === "mouse") return;
     swipeStartRef.current = { id: m.id, x: e.clientX, y: e.clientY };
+    // Hold ~550ms opens the action popup (Reply/Pin/Delete/
+    // Report/Ban, permission-aware). Moving, scrolling or
+    // swiping cancels it, so swipe-to-reply and scrolling
+    // are unchanged; a normal tap (e.g. image) still works.
+    clearLongPress();
+    longPressTimerRef.current = setTimeout(() => openMessageMenu(m), 550);
   }
   function onSwipeMove(m: Message, e: React.PointerEvent) {
     const start = swipeStartRef.current;
     if (!start || start.id !== m.id) return;
     const dx = e.clientX - start.x;
     const dy = e.clientY - start.y;
+    if (Math.abs(dx) > 10 || Math.abs(dy) > 10) clearLongPress();
     if (Math.abs(dy) > Math.abs(dx) && Math.abs(dy) > 12) { swipeStartRef.current = null; setSwipe(null); return; }
-    if (dx > 4) setSwipe({ id: m.id, dx: Math.min(dx, 84) });
+    if (!banned && !lockedMember && dx > 4) setSwipe({ id: m.id, dx: Math.min(dx, 84) });
   }
   function onSwipeEnd(m: Message) {
+    clearLongPress();
     const dx = swipe?.id === m.id ? swipe.dx : 0;
     swipeStartRef.current = null; setSwipe(null);
     if (dx >= 56) { suppressClickRef.current = Date.now(); startReply(m); }
@@ -472,6 +500,7 @@ export default function ChatRoom({ initialRoomId = null, initialSection = null }
     setMessages([]); setLoadedOnce(false); setHasMoreOlder(false);
     loadedOlderRef.current = false; newestIdRef.current = null;
     setReplyTo(null); setAnnouncement(null); setAnnouncementUpdatedAt(null);
+    setPinned(null); setCanPin(false); setMenuMessage(null); clearLongPress();
     setDmTyping(false);
     setError(""); setNotice(""); clearImage(); setAttachFile(null); clearVoice(); if (recording) cancelRecording();
   }
@@ -817,8 +846,51 @@ export default function ChatRoom({ initialRoomId = null, initialSection = null }
     const res = await fetch(kind === "delete" ? `/api/chat/${id}` : `/api/chat/${id}/report`, { method: kind === "delete" ? "DELETE" : "POST" });
     const data = await res.json().catch(() => ({}));
     if (!res.ok) setError(data.error ?? "Something went wrong.");
-    else { setNotice(kind === "delete" ? "Message deleted." : "Reported. An admin will review it."); await load(); }
+    else {
+      if (kind === "delete" && pinned?.id === id) setPinned(null);
+      setNotice(kind === "delete" ? "Message deleted." : "Reported. An admin will review it.");
+      await load();
+    }
   }
+
+  async function togglePin(m: Message) {
+    if (pinBusy) return;
+    setMenuMessage(null);
+    setPinBusy(true); setError(""); setNotice("");
+    const roomId = sectionRef.current === "public" ? null : activeRoomRef.current;
+    try {
+      const res = pinned?.id === m.id
+        ? await fetch(`/api/chat/pin${roomId ? `?room=${encodeURIComponent(roomId)}` : ""}`, { method: "DELETE" })
+        : await fetch("/api/chat/pin", {
+            method: "POST", headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ messageId: m.id, roomId }),
+          });
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok) setError(data.error ?? "Could not update the pinned message.");
+      else {
+        setPinned(data.pinned ?? null);
+        setNotice(pinned?.id === m.id
+          ? "Message unpinned."
+          : data.replaced
+            ? "Message pinned. It replaced the previous pinned message."
+            : "Message pinned at the top of this chat.");
+        await load();
+      }
+    } catch { setError("Could not update the pinned message. Check your connection."); }
+    setPinBusy(false);
+  }
+  async function unpinCurrent() {
+    if (!pinned || pinBusy) return;
+    const target = messages.find((m) => m.id === pinned.id)
+      ?? ({ id: pinned.id } as Message);
+    await togglePin(target);
+  }
+  useEffect(() => {
+    if (!menuMessage) return;
+    const onKey = (e: KeyboardEvent) => { if (e.key === "Escape") setMenuMessage(null); };
+    document.addEventListener("keydown", onKey);
+    return () => document.removeEventListener("keydown", onKey);
+  }, [menuMessage]);
 
   return (
     <div className="flex min-h-0 w-full flex-1 flex-col">
@@ -1104,14 +1176,15 @@ export default function ChatRoom({ initialRoomId = null, initialSection = null }
       {section === "public" && announcement && (
         <div className="mt-3 shrink-0 rounded-2xl bg-amber-50 p-4 ring-1 ring-amber-200">
           <p className="text-xs font-extrabold uppercase tracking-wide text-amber-700">Announcement</p>
-          <p className="mt-1 whitespace-pre-wrap break-words text-sm font-semibold text-slate-900">{announcement}</p>
+          <p className="mt-1 whitespace-pre-wrap break-words [overflow-wrap:anywhere] text-sm font-semibold text-slate-900">{announcement}</p>
           {isAdmin && <button onClick={removeAnnouncement} className="mt-2 text-[11px] font-semibold text-red-600">Remove announcement</button>}
         </div>
       )}
       {section === "public" && isAdmin && (
         <div className="mt-3 flex shrink-0 gap-2">
-          <input value={announcementDraft} onChange={(e) => setAnnouncementDraft(e.target.value)} maxLength={500}
-            placeholder="Admin: write a chatroom announcement…" className="min-w-0 flex-1 rounded-full border border-amber-300 bg-white px-4 py-2 text-sm" />
+          <textarea value={announcementDraft} onChange={(e) => setAnnouncementDraft(e.target.value)} maxLength={CHAT_ANNOUNCEMENT_MAX_LENGTH}
+            rows={Math.min(5, Math.max(1, announcementDraft.split("\n").length))}
+            placeholder="Admin: write a chatroom announcement… (lengthy is fine, up to 5,000 characters)" className="min-w-0 flex-1 resize-none overflow-y-auto rounded-2xl border border-amber-300 bg-white px-4 py-2 text-sm" />
           <button onClick={saveAnnouncement} disabled={!announcementDraft.trim()} className="btn btn-primary btn-sm">Publish</button>
         </div>
       )}
@@ -1126,7 +1199,27 @@ export default function ChatRoom({ initialRoomId = null, initialSection = null }
             : <button onClick={() => controlBot("off")} className="btn btn-sm bg-red-600 text-white">Turn off</button>}
         </div>
       )}
-      {(section === "public" || inPrivateRoom) && (<>
+      {(section === "public" || inRoom) && pinned && (
+        <div className="mt-3 flex shrink-0 items-center gap-2 rounded-2xl bg-tg-blue/5 px-3 py-2 ring-1 ring-tg-blue/20">
+          <span aria-hidden className="text-sm">📌</span>
+          <button type="button" onClick={() => jumpToOriginal(pinned.id)}
+            className="min-w-0 flex-1 text-left" aria-label="Jump to pinned message">
+            <span className="block text-[10px] font-extrabold uppercase tracking-wide text-tg-blue-deep">
+              Pinned message{pinned.pinnedByName ? ` · pinned by ${pinned.pinnedByName}` : ""}
+            </span>
+            <span className="block truncate text-xs font-semibold text-slate-800">
+              {pinned.name}{pinned.isBot ? " · BOT" : ""}: {pinned.preview}
+            </span>
+          </button>
+          {canPin && (
+            <button type="button" onClick={unpinCurrent} disabled={pinBusy}
+              className="shrink-0 rounded-full bg-white px-2.5 py-1 text-[11px] font-bold text-red-600 ring-1 ring-slate-200 disabled:opacity-60">
+              Unpin
+            </button>
+          )}
+        </div>
+      )}
+      {(section === "public" || inRoom) && (<>
       <div ref={listRef} onScroll={(e) => { const el = e.currentTarget; nearBottomRef.current = el.scrollHeight - el.scrollTop - el.clientHeight < 160; }}
         className="mt-3 flex min-h-0 flex-1 flex-col gap-2 overflow-y-auto rounded-3xl bg-gradient-to-b from-white to-slate-50 p-3 shadow-sm ring-1 ring-slate-200 sm:p-4">
         {hasMoreOlder && messages.length > 0 && (
@@ -1152,10 +1245,11 @@ export default function ChatRoom({ initialRoomId = null, initialSection = null }
               {dayLabel(m.createdAt)}
             </div>
           )}
-          <div key={m.id} id={`chat-msg-${m.id}`} className={`relative flex max-w-[92%] items-end gap-2 sm:max-w-[80%] ${m.mine ? "self-end flex-row-reverse" : "self-start"} ${grouped ? "-mt-1" : ""}`}
+          <div key={m.id} id={`chat-msg-${m.id}`} className={`group relative flex max-w-[92%] items-end gap-2 sm:max-w-[80%] ${m.mine ? "self-end flex-row-reverse" : "self-start"} ${grouped ? "-mt-1" : ""}`}
             style={{ touchAction: "pan-y", transform: swipe?.id === m.id ? `translateX(${swipe.dx}px)` : undefined, transition: swipe?.id === m.id ? "none" : "transform 150ms ease" }}
             onPointerDown={(e) => onSwipeStart(m, e)} onPointerMove={(e) => onSwipeMove(m, e)}
             onPointerUp={() => onSwipeEnd(m)} onPointerCancel={() => onSwipeEnd(m)}
+            onContextMenu={(e) => { e.preventDefault(); openMessageMenu(m); }}
             onClickCapture={(e) => { if (Date.now() - suppressClickRef.current < 400) { e.preventDefault(); e.stopPropagation(); } }}>
             {swipe?.id === m.id && swipe.dx > 8 && (
               <span aria-hidden className="absolute -left-9 top-2 flex h-7 w-7 items-center justify-center rounded-full bg-tg-blue text-sm font-bold text-white"
@@ -1165,6 +1259,9 @@ export default function ChatRoom({ initialRoomId = null, initialSection = null }
               ? <span aria-hidden className="w-7 shrink-0" />
               : <span aria-hidden className={`flex h-7 w-7 shrink-0 items-center justify-center rounded-full text-[10px] font-extrabold text-white ${m.isBot ? "bg-emerald-600" : "bg-gradient-to-br from-tg-blue to-emerald-500"}`}>{m.isBot ? "TG" : initials(m.name)}</span>)}
             <div className={`min-w-0 ${m.mine ? "rounded-2xl rounded-br-sm bg-tg-blue px-3.5 py-2 text-white shadow-sm" : m.isBot ? "rounded-2xl rounded-bl-sm bg-emerald-50 px-3.5 py-2 text-slate-900 ring-1 ring-emerald-200" : "rounded-2xl rounded-bl-sm bg-slate-100 px-3.5 py-2 text-slate-900"}${highlightedId === m.id || (swipe?.id === m.id && swipe.dx >= 56) ? " ring-2 ring-amber-400" : ""}`}>
+              {pinned?.id === m.id && (
+                <p className={m.mine ? "mb-0.5 text-[10px] font-extrabold uppercase tracking-wide text-white/80" : "mb-0.5 text-[10px] font-extrabold uppercase tracking-wide text-tg-blue-deep"}>📌 Pinned</p>
+              )}
               {!m.mine && !grouped && !inDm && (
                 <p className="flex items-center gap-1.5 text-xs font-bold text-tg-blue-deep">
                   {m.name}
@@ -1208,7 +1305,7 @@ export default function ChatRoom({ initialRoomId = null, initialSection = null }
                 </a>
               )}
               {m.body && (
-                <p className="whitespace-pre-wrap break-words text-sm">
+                <p className="whitespace-pre-wrap break-words [overflow-wrap:anywhere] text-sm">
                   {inRoom
                     ? linkifyChatText(m.body).map((seg, i) =>
                         seg.kind === "text"
@@ -1228,11 +1325,16 @@ export default function ChatRoom({ initialRoomId = null, initialSection = null }
                 )}
               </p>
             </div>
+            {/* No visible action text on bubbles (owner rule):
+                Reply/Pin/Delete/Report/Ban live only in the
+                long-press popup. Desktop fallback is this
+                hover/focus-only button; right-click also works. */}
             <div className={m.mine ? "mt-0.5 pr-1 text-right" : "mt-0.5 pl-9"}>
-              {!banned && !lockedMember && <button onClick={() => startReply(m)} className="text-[11px] font-semibold text-tg-blue-deep">Reply</button>}
-              {(m.mine || isAdmin || (inPrivateRoom && roomAdmin)) && <button onClick={() => act(m.id, "delete")} className="ml-2 text-[11px] font-semibold text-red-600">Delete</button>}
-              {!m.mine && <button onClick={() => act(m.id, "report")} className="ml-2 text-[11px] font-semibold text-slate-500">Report</button>}
-              {isAdmin && !m.mine && !m.isBot && m.authorId && <button onClick={() => banUser(m.authorId!, m.name)} className="ml-2 text-[11px] font-semibold text-red-700">Ban</button>}
+              <button onClick={() => setMenuMessage(m)} aria-label="Message actions"
+                title="Message actions (or long-press / right-click the message)"
+                className="rounded-full px-1.5 text-[13px] font-extrabold leading-none text-slate-500 opacity-0 ring-1 ring-slate-200 transition hover:bg-white hover:text-tg-blue-deep focus:bg-white focus:opacity-100 group-hover:opacity-100">
+                ⋯
+              </button>
             </div>
           </div>
           </>);
@@ -1317,18 +1419,66 @@ export default function ChatRoom({ initialRoomId = null, initialSection = null }
         <button onClick={() => { if (!recording) void startRecording(); }} disabled={sending || recording}
           aria-label="Record a voice note" title="Record a voice note"
           className="rounded-full bg-slate-100 px-3 py-2.5 text-sm font-semibold text-tg-blue-deep ring-1 ring-slate-200 disabled:opacity-60">🎙</button>
-        <input ref={inputRef} value={draft} onChange={(e) => {
+        <textarea ref={inputRef} value={draft} onChange={(e) => {
             setDraft(e.target.value);
             if (inDm && activeRoomId && Date.now() - lastTypingRef.current > 3000) {
               lastTypingRef.current = Date.now();
               void fetch("/api/chat/typing", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ roomId: activeRoomId }) }).catch(() => {});
             }
-          }} onKeyDown={(e) => { if (e.key === "Enter") send(); }}
-          maxLength={500} placeholder={replyTo ? "Write your reply…" : imageFile || attachFile || voiceFile ? "Add a caption (optional)…" : "Write a message…"} className="min-w-0 flex-1 rounded-full border border-slate-300 bg-white px-4 py-2.5 text-sm shadow-sm outline-none focus:border-tg-blue focus:ring-2 focus:ring-tg-blue/20" />
+          }} onKeyDown={(e) => { if (e.key === "Enter" && !e.shiftKey) { e.preventDefault(); send(); } }}
+          rows={Math.min(6, Math.max(1, draft.split("\n").length))}
+          maxLength={isAdmin ? CHAT_ADMIN_MAX_LENGTH : CHAT_MAX_LENGTH} placeholder={replyTo ? "Write your reply…" : imageFile || attachFile || voiceFile ? "Add a caption (optional)…" : isAdmin ? "Write a message… (admin: lengthy is fine)" : "Write a message…"} className="min-w-0 flex-1 resize-none overflow-y-auto rounded-3xl border border-slate-300 bg-white px-4 py-2.5 text-sm shadow-sm outline-none focus:border-tg-blue focus:ring-2 focus:ring-tg-blue/20" />
         <button onClick={send} disabled={sending || recording || (!inRoom && waitSeconds > 0) || (!draft.trim() && !imageFile && !attachFile && !voiceFile)} className="btn btn-primary btn-sm">{sending ? "Sending…" : !inRoom && waitSeconds > 0 ? `Wait ${waitSeconds}s` : "Send"}</button>
       </div>
       </>)}
       </>)}
+
+      {menuMessage && (
+        <div className="fixed inset-0 z-50 flex items-end justify-center bg-slate-900/50 p-3 sm:items-center"
+          role="dialog" aria-modal="true" aria-label="Message actions"
+          onClick={() => setMenuMessage(null)}>
+          <div className="w-full max-w-sm rounded-3xl bg-white p-4 shadow-xl"
+            onClick={(e) => e.stopPropagation()}>
+            <p className="text-xs font-extrabold uppercase tracking-wide text-tg-blue-deep">
+              {menuMessage.mine ? "Your message" : `Message from ${menuMessage.name}`}
+              {pinned?.id === menuMessage.id ? " · 📌 Pinned" : ""}
+            </p>
+            <p className="mt-1 line-clamp-3 break-words text-sm text-slate-700">
+              {menuMessage.body || (menuMessage.voice ? "🎙 Voice note" : menuMessage.file ? `📎 ${menuMessage.file.name}` : "🖼 Image")}
+            </p>
+            <div className="mt-3 grid gap-1">
+              {!banned && !lockedMember && (
+                <button className="rounded-xl px-3 py-2.5 text-left text-sm font-bold text-slate-800 hover:bg-slate-100"
+                  onClick={() => { const m = menuMessage; setMenuMessage(null); startReply(m); }}>↩ Reply</button>
+              )}
+              {canPin && (
+                <button disabled={pinBusy} className="rounded-xl px-3 py-2.5 text-left text-sm font-bold text-slate-800 hover:bg-slate-100 disabled:opacity-60"
+                  onClick={() => togglePin(menuMessage)}>
+                  {pinned?.id === menuMessage.id
+                    ? "📌 Unpin message"
+                    : pinned
+                      ? "📌 Pin message (replaces current pin)"
+                      : "📌 Pin message"}
+                </button>
+              )}
+              {(menuMessage.mine || isAdmin || (inPrivateRoom && roomAdmin)) && (
+                <button className="rounded-xl px-3 py-2.5 text-left text-sm font-bold text-red-600 hover:bg-red-50"
+                  onClick={() => { const id = menuMessage.id; setMenuMessage(null); act(id, "delete"); }}>🗑 Delete</button>
+              )}
+              {!menuMessage.mine && (
+                <button className="rounded-xl px-3 py-2.5 text-left text-sm font-bold text-slate-800 hover:bg-slate-100"
+                  onClick={() => { const id = menuMessage.id; setMenuMessage(null); act(id, "report"); }}>⚑ Report</button>
+              )}
+              {isAdmin && !menuMessage.mine && !menuMessage.isBot && menuMessage.authorId && (
+                <button className="rounded-xl px-3 py-2.5 text-left text-sm font-bold text-red-700 hover:bg-red-50"
+                  onClick={() => { const m = menuMessage; setMenuMessage(null); banUser(m.authorId!, m.name); }}>⛔ Ban {menuMessage.name}</button>
+              )}
+              <button className="rounded-xl px-3 py-2.5 text-left text-sm font-bold text-slate-500 hover:bg-slate-100"
+                onClick={() => setMenuMessage(null)}>Cancel</button>
+            </div>
+          </div>
+        </div>
+      )}
     </div>
   );
 }

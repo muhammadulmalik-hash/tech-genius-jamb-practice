@@ -11,6 +11,8 @@ import { canPostInRoom, formatChatFileSize, validateChatRoomFile } from "@/lib/c
 import { getRoomMembership, roomView } from "@/lib/chatRooms.server";
 import { dmReadState, isTypingFresh } from "@/lib/chatFriends";
 import { canDirectChat, dmOtherMember, personView } from "@/lib/chatFriends.server";
+import { canPinChatMessage } from "@/lib/chatPin";
+import { getChatPinned } from "@/lib/chatPin.server";
 
 /** Student chatroom: every signed-in user reads and posts.
  * GET latest messages (oldest first for display), or with
@@ -103,6 +105,17 @@ export async function GET(request: Request) {
       where: { id: membership.id },
       data: { lastReadAt: new Date(), lastSeenAt: new Date() },
     }).catch(() => {});
+  // Pinned message for this scope (one per public/room/DM).
+  // Membership/friendship already enforced above, so the pin
+  // is only ever read by students entitled to the scope.
+  // Older-batch reads skip it; the latest poll keeps it fresh.
+  const pinned = olderThan ? undefined : await getChatPinned(roomId ?? null);
+  const canPin = canPinChatMessage({
+    scopeKind: !membership ? "public" : isDm ? "dm" : "group",
+    isPlatformAdmin: admin,
+    roomRole: membership?.role,
+    banned: Boolean(ban),
+  });
   const roomMemberCount = membership
     ? await prisma.chatRoomMember.count({ where: { roomId: membership.roomId } }).catch(() => 0)
     : 0;
@@ -119,6 +132,7 @@ export async function GET(request: Request) {
     banned: ban ? { reason: ban.reason } : null,
     hasMore,
     deletedIds,
+    ...(pinned !== undefined ? { pinned, canPin } : {}),
     announcement: announcement ? { body: announcement.body, updatedAt: announcement.updatedAt.toISOString() } : null,
     // Bot On/Off status is admin-only control data.
     ...(admin && !roomId ? { bot: await getBotStatus() } : {}),
@@ -241,8 +255,13 @@ export async function POST(request: Request) {
   }
   const replyTarget = validateChatReplyTarget(replyToRaw);
   if (!replyTarget.ok) return NextResponse.json({ error: replyTarget.error }, { status: 400 });
+  const admin = isAdminEmail(user.email);
   const parsed = validateChatCaption(captionRaw, Boolean(image || attachment || voice), {
-    allowLinksAndPhones: Boolean(membership),
+    // Private rooms/DM allow links+phones; platform admin is
+    // exempt in public too and may drop lengthy messages
+    // (10,000-char sanity cap). Students stay at 500.
+    allowLinksAndPhones: Boolean(membership) || admin,
+    isAdmin: admin,
   });
   if (!parsed.ok) return NextResponse.json({ error: parsed.error }, { status: 400 });
   // Cooldown, duplicate check and insert in ONE transaction
