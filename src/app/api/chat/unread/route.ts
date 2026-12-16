@@ -65,20 +65,30 @@ export async function GET() {
     }).catch(() => [])).map((f) => f.pairKey));
     let privateUnread = 0;
     let inboxUnread = 0;
-    for (const m of memberships) {
-      const isDm = m.room.kind === "dm";
-      if (isDm && !(m.room.dmPairKey && acceptedPairs.has(m.room.dmPairKey))) continue;
-      const bucket = isDm ? inboxUnread : privateUnread;
-      if (bucket > CHAT_UNREAD_BADGE_MAX) continue;
-      const rows = await prisma.chatMessage.findMany({
+    // One grouped count for every room/DM instead of one
+    // query per membership (N+1 on a header poll). Each
+    // room keeps its own read point in the OR conditions;
+    // DM threads count only while the friendship stands.
+    const counted = memberships.filter((m) =>
+      m.room.kind !== "dm" || (m.room.dmPairKey && acceptedPairs.has(m.room.dmPairKey)));
+    if (counted.length > 0) {
+      const grouped = await prisma.chatMessage.groupBy({
+        by: ["roomId"],
         where: {
-          roomId: m.roomId, deletedAt: null,
-          userId: { not: user.id }, createdAt: { gt: m.lastReadAt },
+          deletedAt: null,
+          userId: { not: user.id },
+          OR: counted.map((m) => ({
+            roomId: m.roomId, createdAt: { gt: m.lastReadAt },
+          })),
         },
-        select: { id: true },
-        take: CHAT_UNREAD_BADGE_MAX + 1 - bucket,
+        _count: { _all: true },
       }).catch(() => []);
-      if (isDm) inboxUnread += rows.length; else privateUnread += rows.length;
+      const kindByRoom = new Map(counted.map((m) => [m.roomId, m.room.kind]));
+      for (const g of grouped) {
+        if (!g.roomId) continue;
+        if (kindByRoom.get(g.roomId) === "dm") inboxUnread += g._count._all;
+        else privateUnread += g._count._all;
+      }
     }
     // Pending incoming friend requests badge the Inbox tab.
     const incomingRequests = await prisma.chatFriendship.count({

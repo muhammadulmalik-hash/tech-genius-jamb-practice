@@ -1,9 +1,6 @@
 /** Chatroom rules shared by the API and its tests. */
 import { sniffProfilePictureType, type ProfilePictureType } from "./profilePicture";
 export const CHAT_MAX_LENGTH = 500;
-/** Platform admin may drop lengthy messages (owner's rule):
- * 10,000 characters sanity cap in public/private/DM. */
-export const CHAT_ADMIN_MAX_LENGTH = 10_000;
 export const CHAT_PAGE_SIZE = 100;
 /** One message per user every 10 seconds (owner's rule). */
 export const CHAT_COOLDOWN_MS = 10_000;
@@ -134,30 +131,16 @@ export function mergeChatMessages(
       : (a.createdAt < b.createdAt ? -1 : 1));
 }
 
-/** Tidy a chat body: collapse runs of spaces/tabs and excess
- * blank lines, but PRESERVE line breaks so a lengthy admin
- * message keeps its paragraphs. */
-export function normalizeChatBody(raw: string): string {
-  return raw
-    .replace(/\r\n?/g, "\n")
-    .split("\n")
-    .map((line) => line.replace(/[ \t]+/g, " ").trim())
-    .join("\n")
-    .replace(/\n{3,}/g, "\n\n")
-    .trim();
-}
-
 export function validateChatMessage(
   input: unknown,
-  options: { allowLinksAndPhones?: boolean; isAdmin?: boolean } = {},
+  options: { allowLinksAndPhones?: boolean } = {},
 ): ChatValidation {
   const raw = (input as { body?: unknown } | null)?.body;
   if (typeof raw !== "string") return { ok: false, error: "Write a message first." };
-  const body = normalizeChatBody(raw);
+  const body = raw.replace(/\s+/g, " ").trim();
   if (!body) return { ok: false, error: "Write a message first." };
-  const maxLength = options.isAdmin ? CHAT_ADMIN_MAX_LENGTH : CHAT_MAX_LENGTH;
-  if (body.length > maxLength)
-    return { ok: false, error: `Keep it under ${maxLength.toLocaleString("en-NG")} characters.` };
+  if (body.length > CHAT_MAX_LENGTH)
+    return { ok: false, error: `Keep it under ${CHAT_MAX_LENGTH} characters.` };
   // Link spam / scam bait: no web addresses or phone-number
   // runs in the PUBLIC chatroom. Private rooms allow both
   // (owner's rule) — members chose to be there.
@@ -171,8 +154,7 @@ export function validateChatMessage(
 }
 
 export const CHAT_MAX_IMAGE_BYTES = 2 * 1024 * 1024;
-/** Admin announcement sanity cap (was 500): lengthy allowed. */
-export const CHAT_ANNOUNCEMENT_MAX_LENGTH = 5_000;
+export const CHAT_ANNOUNCEMENT_MAX_LENGTH = 500;
 export const CHAT_ANNOUNCEMENT_ID = "chatroom";
 
 /** Images only (JPG/PNG/WebP), max 2MB, magic bytes checked. */
@@ -231,7 +213,7 @@ export function chatVoiceAccessible(message: { deletedAt: Date | null; voiceType
 /** Caption may be empty only when an image is attached. */
 export function validateChatCaption(
   raw: unknown, hasImage: boolean,
-  options: { allowLinksAndPhones?: boolean; isAdmin?: boolean } = {},
+  options: { allowLinksAndPhones?: boolean } = {},
 ): ChatValidation {
   if (typeof raw !== "string" || !raw.trim()) {
     return hasImage ? { ok: true, body: "" } : { ok: false, error: "Write a message first." };
@@ -244,10 +226,10 @@ export function validateChatCaption(
 export function validateChatAnnouncement(input: unknown): ChatValidation {
   const raw = (input as { body?: unknown } | null)?.body;
   if (typeof raw !== "string") return { ok: false, error: "Write the announcement first." };
-  const body = normalizeChatBody(raw);
+  const body = raw.replace(/\s+/g, " ").trim();
   if (!body) return { ok: false, error: "Write the announcement first." };
   if (body.length > CHAT_ANNOUNCEMENT_MAX_LENGTH)
-    return { ok: false, error: `Keep the announcement under ${CHAT_ANNOUNCEMENT_MAX_LENGTH.toLocaleString("en-NG")} characters.` };
+    return { ok: false, error: `Keep the announcement under ${CHAT_ANNOUNCEMENT_MAX_LENGTH} characters.` };
   return { ok: true, body };
 }
 
@@ -295,7 +277,7 @@ export function validateChatBanReason(raw: unknown): { ok: true; reason: string 
 }
 
 /** Header badge poll: light enough to run on every page. */
-export const CHAT_UNREAD_POLL_MS = 20_000;
+export const CHAT_UNREAD_POLL_MS = 60_000;
 /** Badge display cap: counts above this show as "99+". */
 export const CHAT_UNREAD_BADGE_MAX = 99;
 
