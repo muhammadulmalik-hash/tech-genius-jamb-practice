@@ -232,3 +232,34 @@ body {
     radial-gradient(28rem 18rem at -10% 115%, rgb(218 73 31 / 0.35), transparent 60%),
     linear-gradient(135deg, #063d63 0%, #0b5ea8 52%, #1287e4 100%);
 }
+
+/* Flashcard 3D flip — the deck card physically turns over.
+   Both faces share one grid cell, so the card is as tall as the
+   taller face: a long answer/explanation grows the card instead
+   of overflowing it, and nothing scrolls sideways on mobile. */
+.flashcard-scene {
+  perspective: 1200px;
+}
+.flashcard-inner {
+  display: grid;
+  transform-style: preserve-3d;
+  transition: transform 0.6s cubic-bezier(0.2, 0.7, 0.3, 1);
+}
+.flashcard-inner-flipped {
+  transform: rotateY(180deg);
+}
+.flashcard-face {
+  grid-area: 1 / 1;
+  min-width: 0;
+  overflow-wrap: break-word;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+.flashcard-face-back {
+  transform: rotateY(180deg);
+}
+@media (prefers-reduced-motion: reduce) {
+  .flashcard-inner {
+    transition: none;
+  }
+}
