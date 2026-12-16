@@ -20,19 +20,27 @@ export async function GET() {
     include: { room: true },
     orderBy: { joinedAt: "asc" },
   }).catch(() => []);
-  const rooms = await Promise.all(memberships.map(async (m) => {
-    const [memberCount, unreadRows] = await Promise.all([
-      db.chatRoomMember.count({ where: { roomId: m.roomId } }).catch(() => 0),
-      db.chatMessage.findMany({
-        where: {
-          roomId: m.roomId, deletedAt: null,
-          userId: { not: user.id }, createdAt: { gt: m.lastReadAt },
-        },
-        select: { id: true }, take: 100,
-      }).catch(() => []),
-    ]);
-    return roomView(m, memberCount, unreadRows.length);
-  }));
+  // Grouped counts: two queries total instead of two per room.
+  const roomIds = memberships.map((m) => m.roomId);
+  const [memberGroups, unreadGroups] = roomIds.length === 0 ? [[], []] : await Promise.all([
+    db.chatRoomMember.groupBy({
+      by: ["roomId"], where: { roomId: { in: roomIds } }, _count: { _all: true },
+    }).catch(() => []),
+    db.chatMessage.groupBy({
+      by: ["roomId"],
+      where: {
+        deletedAt: null, userId: { not: user.id },
+        OR: memberships.map((m) => ({
+          roomId: m.roomId, createdAt: { gt: m.lastReadAt },
+        })),
+      },
+      _count: { _all: true },
+    }).catch(() => []),
+  ]);
+  const memberCountByRoom = new Map(memberGroups.map((g) => [g.roomId, g._count._all]));
+  const unreadByRoom = new Map(unreadGroups.map((g) => [g.roomId, Math.min(g._count._all, 100)]));
+  const rooms = memberships.map((m) =>
+    roomView(m, memberCountByRoom.get(m.roomId) ?? 0, unreadByRoom.get(m.roomId) ?? 0));
   const requests = await db.chatRoomJoinRequest.findMany({
     where: { userId: user.id, status: "pending" },
     include: { room: { select: { id: true, name: true } } },

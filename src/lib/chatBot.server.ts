@@ -104,6 +104,17 @@ export async function noteStudentMessage(input: {
 export async function maybeRunChatBot() {
   if (!prisma) return;
   const now = new Date();
+  // Cheap due-check first: public chat polls every 2 seconds,
+  // and almost always no welcome is due. One indexed lookup
+  // replaces a transaction (lock + legacy cleanup + session +
+  // queue reads) on every poll. When a welcome IS due the
+  // transaction below re-checks under the lock, so posting,
+  // timing and once-only behaviour are unchanged.
+  const dueCheck = await prisma.chatBotQueue.findFirst({
+    where: { kind: "welcome", dueAt: { lte: now } },
+    select: { id: true },
+  }).catch(() => null);
+  if (!dueCheck) return;
   await prisma.$transaction(async (tx) => {
     await tx.$executeRaw`SELECT pg_advisory_xact_lock(hashtext('chat:bot'))`;
     await tx.chatBotQueue.deleteMany({ where: { kind: { not: "welcome" } } });
