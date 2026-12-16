@@ -136,6 +136,8 @@ describe("NewUserTips", () => {
     );
     await render("account");
     expect(container.textContent).toContain("How this platform works");
+    // Compact row only: no long explanatory paragraph.
+    expect(container.textContent).not.toContain("A short guide to mock exams");
     // The reopen card carries the actual logo too.
     expect(
       container.querySelector('img[alt="Tech Genius logo"]'),

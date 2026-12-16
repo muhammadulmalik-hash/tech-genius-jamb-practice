@@ -26,8 +26,7 @@ import {
  *
  * Presentation: a premium brand-gradient header carrying the
  * actual Tech Genius logo (the same logo file the site header
- * uses via LOGO_URL, so the tips always match the site
- * header branding), one clean line icon per tip in a soft medallion,
+ * uses), one clean line icon per tip in a soft medallion,
  * segmented progress, and
  * buttons that always wrap inside the card on small phones —
  * nothing is ever cut off at the right edge.
@@ -164,31 +163,23 @@ export default function NewUserTips({
     if (variant === "home") return null;
     return (
       <section
-        className="mt-6 overflow-hidden rounded-[1.75rem] border border-blue-100 bg-white shadow-[var(--shadow-card)]"
+        className="mt-4 overflow-hidden rounded-2xl border border-blue-100 bg-white shadow-[var(--shadow-card)]"
         aria-label="Platform tips"
       >
-        <div className="flex flex-wrap items-center gap-4 px-5 py-5 sm:px-7">
+        <div className="flex items-center gap-3 px-4 py-3">
           <Image
             src={LOGO_URL}
             alt="Tech Genius logo"
-            width={56}
-            height={56}
-            className="h-14 w-14 shrink-0 rounded-2xl bg-white object-contain shadow-sm ring-1 ring-blue-100"
+            width={36}
+            height={36}
+            className="h-9 w-9 shrink-0 rounded-lg bg-white object-contain shadow-sm ring-1 ring-blue-100"
           />
-          <div className="min-w-0 flex-1 basis-56">
-            <p className="eyebrow">Help</p>
-            <h2 className="mt-1 text-lg font-black tracking-[-0.02em] text-tg-ink">
-              How this platform works
-            </h2>
-            <p className="mt-1 text-sm leading-relaxed text-slate-600">
-              A short guide to mock exams, practice, WAEC / GCE, flashcards,
-              offline packs, chatroom and more — open it any time you need a
-              reminder.
-            </p>
-          </div>
+          <h2 className="min-w-0 flex-1 text-base font-black tracking-[-0.02em] text-tg-ink">
+            How this platform works
+          </h2>
           <button
             type="button"
-            className="btn btn-secondary w-full shrink-0 whitespace-normal text-center min-[480px]:w-auto"
+            className="btn btn-secondary shrink-0 whitespace-normal px-3 py-2 text-center text-sm"
             onClick={() => {
               setReopened(true);
               save({ done: true, step: 0 });
