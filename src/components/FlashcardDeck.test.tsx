@@ -54,6 +54,14 @@ describe("FlashcardDeck flip", () => {
     expect(flipEl?.className).not.toContain("flashcard-inner-flipped");
     expect(container.textContent).toContain("First question?");
     expect(container.textContent).not.toContain("Because beta.");
+    // Colourful platform-palette faces: blue question front,
+    // green answer back, letter medallions, progress accent.
+    expect(container.querySelector(".flashcard-face-front")).not.toBeNull();
+    expect(container.querySelector(".flashcard-chip-question")?.textContent).toBe(
+      "Question",
+    );
+    expect(container.querySelectorAll(".flashcard-option-letter")).toHaveLength(2);
+    expect(container.querySelector(".flashcard-progress-fill")).not.toBeNull();
 
     await act(async () => {
       button("Flip card").dispatchEvent(new MouseEvent("click", { bubbles: true }));
@@ -66,6 +74,11 @@ describe("FlashcardDeck flip", () => {
     expect(flipped?.className).toContain("flashcard-inner-flipped");
     expect(container.textContent).toContain("Answer: B. Beta");
     expect(container.textContent).toContain("Because beta.");
+    expect(container.querySelector(".flashcard-chip-answer")?.textContent).toBe(
+      "Answer",
+    );
+    expect(container.querySelectorAll(".flashcard-option-correct")).toHaveLength(1);
+    expect(container.querySelector(".flashcard-answer-box")).not.toBeNull();
     // Mark buttons live outside the flipping element.
     expect(flipped?.contains(button("I knew it"))).toBe(false);
     expect(flipped?.contains(button("Still learning"))).toBe(false);
