@@ -99,22 +99,68 @@ export default function FlashcardDeck({
         </button>
       </div>
 
-      <p className="mt-4 font-semibold">{card.question}</p>
-      <QuestionImage image={card.image} />
-      <ol className="mt-3 space-y-2">
-        {card.options.map((opt, i) => (
-          <li
-            key={i}
-            className={`rounded-lg border px-3 py-2 text-sm ${
-              back && i === back.answer
-                ? "border-green-600 bg-green-50 font-bold"
-                : "border-slate-200"
-            }`}
+      {/*
+        A real card flip: the front face carries the question and
+        options, the back face the highlighted options, answer and
+        explanation. The back content only exists after the server
+        reveal, so a locked card still cannot be read from the page.
+        Keying the flipping element by card id means moving to the
+        next card starts face-up instead of rotating back. The
+        Flip / mark buttons sit outside the flipping element, so
+        they never trigger or ride the animation.
+      */}
+      <div className="flashcard-scene mt-4">
+        <div
+          key={card.id}
+          data-testid="flashcard-flip"
+          data-flipped={back ? "true" : "false"}
+          className={`flashcard-inner ${back ? "flashcard-inner-flipped" : ""}`}
+        >
+          <div className="flashcard-face" aria-hidden={back ? true : undefined}>
+            <p className="font-semibold">{card.question}</p>
+            <QuestionImage image={card.image} />
+            <ol className="mt-3 space-y-2">
+              {card.options.map((opt, i) => (
+                <li key={i} className="rounded-lg border border-slate-200 px-3 py-2 text-sm">
+                  {String.fromCharCode(65 + i)}. {opt}
+                </li>
+              ))}
+            </ol>
+          </div>
+          <div
+            className="flashcard-face flashcard-face-back"
+            aria-hidden={back ? undefined : true}
           >
-            {String.fromCharCode(65 + i)}. {opt}
-          </li>
-        ))}
-      </ol>
+            {back && (
+              <>
+                <p className="font-semibold">{card.question}</p>
+                <ol className="mt-3 space-y-2">
+                  {card.options.map((opt, i) => (
+                    <li
+                      key={i}
+                      className={`rounded-lg border px-3 py-2 text-sm ${
+                        i === back.answer
+                          ? "border-green-600 bg-green-50 font-bold"
+                          : "border-slate-200"
+                      }`}
+                    >
+                      {String.fromCharCode(65 + i)}. {opt}
+                    </li>
+                  ))}
+                </ol>
+                <div className="mt-4 text-sm">
+                  <p className="font-semibold">
+                    Answer: {String.fromCharCode(65 + back.answer)}. {back.answerText}
+                  </p>
+                  {back.explanation && (
+                    <p className="mt-1 text-slate-700">{back.explanation}</p>
+                  )}
+                </div>
+              </>
+            )}
+          </div>
+        </div>
+      </div>
 
       {!back ? (
         <button
@@ -126,23 +172,17 @@ export default function FlashcardDeck({
           {busy ? "Flipping…" : "Flip card"}
         </button>
       ) : (
-        <div className="mt-4 text-sm">
-          <p className="font-semibold">
-            Answer: {String.fromCharCode(65 + back.answer)}. {back.answerText}
-          </p>
-          {back.explanation && <p className="mt-1 text-slate-700">{back.explanation}</p>}
-          <div className="mt-3 flex flex-wrap gap-2">
-            <button type="button" className="btn btn-primary btn-sm" onClick={() => mark("known")}>
-              I knew it
-            </button>
-            <button
-              type="button"
-              className="btn btn-secondary btn-sm"
-              onClick={() => mark("learning")}
-            >
-              Still learning
-            </button>
-          </div>
+        <div className="mt-4 flex flex-wrap gap-2">
+          <button type="button" className="btn btn-primary btn-sm" onClick={() => mark("known")}>
+            I knew it
+          </button>
+          <button
+            type="button"
+            className="btn btn-secondary btn-sm"
+            onClick={() => mark("learning")}
+          >
+            Still learning
+          </button>
         </div>
       )}
 
