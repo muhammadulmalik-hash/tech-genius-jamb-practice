@@ -254,12 +254,144 @@ body {
   overflow-wrap: break-word;
   backface-visibility: hidden;
   -webkit-backface-visibility: hidden;
+  position: relative;
+  overflow: hidden;
+  border-radius: 1.6rem;
+  padding: 1.35rem 1.25rem 1.5rem;
+  color: var(--tg-ink);
+}
+/* Colourful faces using only existing platform tokens: brand
+   blue/deep blue, orange accent, cream and mist tints — the same
+   palette as the header, buttons and tips. Front leans blue
+   (question), back leans cream/orange (answer); green is kept
+   only for the correct-option highlight, as before. */
+.flashcard-face-front {
+  background:
+    radial-gradient(22rem 14rem at 110% -10%, rgb(218 73 31 / 0.22), transparent 60%),
+    radial-gradient(18rem 12rem at -10% 110%, rgb(18 135 228 / 0.2), transparent 60%),
+    linear-gradient(155deg, #ffffff 0%, var(--tg-mist) 55%, var(--tg-cream) 130%);
+  border: 1.5px solid #b9dcf8;
+  box-shadow:
+    inset 0 4px 0 0 var(--tg-blue),
+    0 20px 45px rgb(11 94 168 / 0.16);
 }
 .flashcard-face-back {
   transform: rotateY(180deg);
+  background:
+    radial-gradient(22rem 14rem at 110% -10%, rgb(218 73 31 / 0.2), transparent 60%),
+    radial-gradient(18rem 12rem at -10% 110%, rgb(18 135 228 / 0.16), transparent 60%),
+    linear-gradient(155deg, #ffffff 0%, var(--tg-cream) 55%, var(--tg-mist) 130%);
+  border: 1.5px solid #f3c6a5;
+  box-shadow:
+    inset 0 4px 0 0 var(--tg-orange),
+    0 20px 45px rgb(218 73 31 / 0.14);
+}
+.flashcard-face-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  margin-bottom: 0.9rem;
+}
+.flashcard-chip {
+  display: inline-flex;
+  align-items: center;
+  border-radius: 999px;
+  padding: 0.3rem 0.8rem;
+  font-size: 0.7rem;
+  font-weight: 900;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #ffffff;
+}
+.flashcard-chip-question {
+  background: linear-gradient(120deg, var(--tg-blue-deep), var(--tg-blue));
+  box-shadow: 0 6px 16px rgb(18 135 228 / 0.35);
+}
+.flashcard-chip-answer {
+  background: linear-gradient(120deg, var(--tg-orange-deep), var(--tg-orange));
+  box-shadow: 0 6px 16px rgb(218 73 31 / 0.35);
+}
+.flashcard-chip-count {
+  background: rgb(255 255 255 / 0.75);
+  color: var(--tg-blue-deep);
+  box-shadow: inset 0 0 0 1px #b9dcf8;
+}
+.flashcard-question {
+  font-size: 1.08rem;
+  font-weight: 800;
+  line-height: 1.45;
+  color: var(--tg-ink);
+}
+.flashcard-option {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  border-radius: 1rem;
+  border: 1px solid rgb(185 220 248 / 0.9);
+  background: rgb(255 255 255 / 0.82);
+  padding: 0.65rem 0.85rem;
+  font-size: 0.92rem;
+  line-height: 1.4;
+  color: #24344d;
+}
+.flashcard-option-letter {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 1.7rem;
+  height: 1.7rem;
+  border-radius: 999px;
+  background: linear-gradient(140deg, var(--tg-blue), var(--tg-blue-deep));
+  color: #ffffff;
+  font-size: 0.8rem;
+  font-weight: 900;
+  box-shadow: 0 5px 12px rgb(18 135 228 / 0.35);
+}
+.flashcard-option-correct {
+  border-color: #16a34a;
+  background: linear-gradient(120deg, #dcfce7, var(--tg-cream));
+  font-weight: 800;
+  color: #14532d;
+  box-shadow: 0 10px 24px rgb(22 163 74 / 0.18);
+}
+.flashcard-option-correct .flashcard-option-letter {
+  background: linear-gradient(140deg, #16a34a, #15803d);
+  box-shadow: 0 5px 12px rgb(22 163 74 / 0.4);
+}
+.flashcard-option-tick {
+  margin-left: auto;
+  flex: none;
+  color: #15803d;
+  font-weight: 900;
+}
+.flashcard-answer-box {
+  margin-top: 1rem;
+  border-radius: 1rem;
+  border: 1px solid rgb(218 73 31 / 0.35);
+  background: linear-gradient(140deg, rgb(255 247 237 / 0.95), rgb(255 255 255 / 0.85));
+  padding: 0.9rem 1rem;
+  font-size: 0.92rem;
+  box-shadow: inset 4px 0 0 0 var(--tg-orange);
+}
+.flashcard-progress {
+  margin-top: 0.85rem;
+  height: 0.5rem;
+  border-radius: 999px;
+  background: var(--tg-mist);
+  overflow: hidden;
+}
+.flashcard-progress-fill {
+  height: 100%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, var(--tg-blue-deep), var(--tg-blue) 55%, var(--tg-orange));
+  transition: width 0.35s ease;
 }
 @media (prefers-reduced-motion: reduce) {
-  .flashcard-inner {
+  .flashcard-inner,
+  .flashcard-progress-fill {
     transition: none;
   }
 }

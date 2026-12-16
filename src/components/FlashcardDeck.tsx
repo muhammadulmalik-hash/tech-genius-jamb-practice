@@ -98,6 +98,12 @@ export default function FlashcardDeck({
           Shuffle deck
         </button>
       </div>
+      <div className="flashcard-progress" aria-hidden="true">
+        <div
+          className="flashcard-progress-fill"
+          style={{ width: `${((pos + 1) / fronts.length) * 100}%` }}
+        />
+      </div>
 
       {/*
         A real card flip: the front face carries the question and
@@ -116,13 +122,22 @@ export default function FlashcardDeck({
           data-flipped={back ? "true" : "false"}
           className={`flashcard-inner ${back ? "flashcard-inner-flipped" : ""}`}
         >
-          <div className="flashcard-face" aria-hidden={back ? true : undefined}>
-            <p className="font-semibold">{card.question}</p>
+          <div className="flashcard-face flashcard-face-front" aria-hidden={back ? true : undefined}>
+            <div className="flashcard-face-head">
+              <span className="flashcard-chip flashcard-chip-question">Question</span>
+              <span className="flashcard-chip flashcard-chip-count">
+                {pos + 1} / {fronts.length}
+              </span>
+            </div>
+            <p className="flashcard-question">{card.question}</p>
             <QuestionImage image={card.image} />
-            <ol className="mt-3 space-y-2">
+            <ol className="mt-4 space-y-2.5">
               {card.options.map((opt, i) => (
-                <li key={i} className="rounded-lg border border-slate-200 px-3 py-2 text-sm">
-                  {String.fromCharCode(65 + i)}. {opt}
+                <li key={i} className="flashcard-option">
+                  <span className="flashcard-option-letter">
+                    {String.fromCharCode(65 + i)}
+                  </span>
+                  <span>{opt}</span>
                 </li>
               ))}
             </ol>
@@ -133,27 +148,41 @@ export default function FlashcardDeck({
           >
             {back && (
               <>
-                <p className="font-semibold">{card.question}</p>
-                <ol className="mt-3 space-y-2">
+                <div className="flashcard-face-head">
+                  <span className="flashcard-chip flashcard-chip-answer">Answer</span>
+                  <span className="flashcard-chip flashcard-chip-count">
+                    {pos + 1} / {fronts.length}
+                  </span>
+                </div>
+                <p className="flashcard-question">{card.question}</p>
+                <ol className="mt-4 space-y-2.5">
                   {card.options.map((opt, i) => (
                     <li
                       key={i}
-                      className={`rounded-lg border px-3 py-2 text-sm ${
-                        i === back.answer
-                          ? "border-green-600 bg-green-50 font-bold"
-                          : "border-slate-200"
+                      className={`flashcard-option ${
+                        i === back.answer ? "flashcard-option-correct" : ""
                       }`}
                     >
-                      {String.fromCharCode(65 + i)}. {opt}
+                      <span className="flashcard-option-letter">
+                        {String.fromCharCode(65 + i)}
+                      </span>
+                      <span>{opt}</span>
+                      {i === back.answer && (
+                        <span className="flashcard-option-tick" aria-hidden="true">
+                          ✓
+                        </span>
+                      )}
                     </li>
                   ))}
                 </ol>
-                <div className="mt-4 text-sm">
-                  <p className="font-semibold">
+                <div className="flashcard-answer-box">
+                  <p className="font-extrabold text-tg-ink">
                     Answer: {String.fromCharCode(65 + back.answer)}. {back.answerText}
                   </p>
                   {back.explanation && (
-                    <p className="mt-1 text-slate-700">{back.explanation}</p>
+                    <p className="mt-1.5 leading-relaxed text-slate-700">
+                      {back.explanation}
+                    </p>
                   )}
                 </div>
               </>
