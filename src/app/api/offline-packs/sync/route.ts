@@ -60,17 +60,37 @@ export async function POST(request: Request) {
   }
   const total = manifest.questionIds.length;
 
-  await prisma.offlinePackAttempt.create({
-    data: {
-      userId: user.id,
-      packDownloadId: manifest.packId,
-      clientAttemptId: parsed.clientAttemptId,
-      answers: parsed.answers as unknown as object,
-      correct,
-      total,
-      answeredAt: parsed.answeredAt,
-    },
-  });
+  try {
+    await prisma.offlinePackAttempt.create({
+      data: {
+        userId: user.id,
+        packDownloadId: manifest.packId,
+        clientAttemptId: parsed.clientAttemptId,
+        answers: parsed.answers as unknown as object,
+        correct,
+        total,
+        answeredAt: parsed.answeredAt,
+      },
+    });
+  } catch (error) {
+    // Two syncs of the same queued attempt can race (auto-sync
+    // plus a manual retry): both pass the check above, one
+    // insert wins, the other hits the (userId, clientAttemptId)
+    // unique constraint (Prisma P2002). That loser is not an
+    // error — the attempt is already synced, so return the
+    // stored result exactly like the duplicate check above.
+    if ((error as { code?: unknown })?.code !== "P2002") throw error;
+    const stored = await prisma.offlinePackAttempt.findUnique({
+      where: { userId_clientAttemptId: { userId: user.id, clientAttemptId: parsed.clientAttemptId } },
+    });
+    if (!stored) throw error;
+    return NextResponse.json({
+      synced: true,
+      duplicate: true,
+      correct: stored.correct,
+      total: stored.total,
+    });
+  }
 
   return NextResponse.json({ synced: true, duplicate: false, correct, total });
 }
