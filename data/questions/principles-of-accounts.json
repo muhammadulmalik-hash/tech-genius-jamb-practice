@@ -663,12 +663,12 @@
   "question": "The imprest of a petty cashier is ₦2450. Expenses on Printing 420; Cleaning 250; Stamp and postage 175. How much was received to maintain the imprest at the end of the month?",
   "options": [
    "₦1,605",
-   "₦875",
+   "₦845",
    "₦2,450",
    "₦1,300"
   ],
   "answer": 1,
-  "explanation": "Total petty cash expenses = ₦420 + ₦250 + ₦175 = ₦845 (printed as ₦875 among the choices). Under the imprest system, this amount spent is reimbursed to restore the float to ₦2,450.",
+  "explanation": "Total petty cash expenses = ₦420 + ₦250 + ₦175 = ₦845. Under the imprest system the amount spent is reimbursed to restore the float to ₦2,450, so ₦845 was received.",
   "group": 2
  },
  {
@@ -1461,12 +1461,12 @@
   "question": "Item | 1/1/2010 | 31/12/2010: Creditors ₦9,000 | ₦9,800; Rent owing ₦3,800 | ₦2,500; Rates prepaid ₦2,000 | ₦3,500; Motor van ₦8,000 | ₦8,000; Premises ₦10,000 | ₦10,500. Find the opening capital",
   "options": [
    "₦5,700",
-   "₦7,700",
+   "₦7,200",
    "₦9,800",
    "₦14,900"
   ],
   "answer": 1,
-  "explanation": "Opening Assets (1/1/2010) = Rates prepaid (₦2,000) + Motor van (₦8,000) + Premises (₦10,000) = ₦20,000. Opening Liabilities (1/1/2010) = Creditors (₦9,000) + Rent owing (₦3,800) = ₦12,800. Opening Capital = ₦20,000 − ₦12,800 = ₦7,200; ₦7,700 is the closest intended choice, the source paper containing a typographical figure.",
+  "explanation": "Opening assets = rates prepaid ₦2,000 + motor van ₦8,000 + premises ₦10,000 = ₦20,000. Opening liabilities = creditors ₦9,000 + rent owing ₦3,800 = ₦12,800. Opening capital = ₦20,000 - ₦12,800 = ₦7,200.",
   "group": 3
  },
  {
@@ -2540,11 +2540,11 @@
   "options": [
    "₦52,000",
    "₦68,300",
-   "₦68,800",
+   "₦69,700",
    "₦69,300"
   ],
   "answer": 2,
-  "explanation": "For Department Y: Cost of Goods Sold = ₦800 + ₦100,000 − ₦1,500 = ₦99,300. Gross Profit = ₦200,000 − ₦99,300 = ₦100,700. Expenses = Salaries (₦30,000) + Share of Rates (2/3 x ₦1,500 = ₦1,000) = ₦31,000. Exact Net Profit = ₦100,700 − ₦31,000 = ₦69,700; due to a source-paper discrepancy, ₦69,700 does not appear among the choices and ₦68,800 is the official key.",
+  "explanation": "For Department Y: cost of goods sold = ₦800 + ₦100,000 - ₦1,500 = ₦99,300, so gross profit = ₦200,000 - ₦99,300 = ₦100,700. Expenses are salaries ₦30,000 plus Y's share of rates, 2/3 x ₦1,500 = ₦1,000, totalling ₦31,000. Net profit = ₦100,700 - ₦31,000 = ₦69,700.",
   "group": 5
  },
  {
@@ -3040,15 +3040,15 @@
  {
   "id": "poa-280",
   "topic": "Bad Debts and Provisions",
-  "question": "A provision for bad debt account had ₦33,800 at the beginning of the year and ₦4,220 at the close of the year. If bad debts are calculated at the rate of 1/20% of annual credit sales, what was the credit sales for the period?",
+  "question": "A provision for bad debts account had ₦3,800 at the beginning of the year and ₦4,220 at the close of the year. If the provision is kept at 1/2% of annual credit sales, what was the credit sales for the period?",
   "options": [
    "₦210,000",
-   "₦844,400",
+   "₦844,000",
    "₦840,000",
    "₦500,000"
   ],
   "answer": 1,
-  "explanation": "Using the closing provision of ₦4,220 and the intended rate of 0.5% (1/2%, printed as 1/20% in the source): Credit Sales = ₦4,220 ÷ 0.005 = ₦844,000 (closest to the ₦844,400 choice).",
+  "explanation": "The closing provision is worked out on the current year's credit sales: 1/2% of credit sales = ₦4,220, so credit sales = ₦4,220/0.005 = ₦844,000. The opening provision was set from the previous year's sales and is not used.",
   "group": 6
  },
  {

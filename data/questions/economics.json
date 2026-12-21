@@ -1773,11 +1773,11 @@
   "options": [
    "0.03",
    "0.30",
-   "0.33",
+   "1.20",
    "0.04"
   ],
   "answer": 2,
-  "explanation": "Price elasticity of demand measures proportional responsiveness of quantity demanded to proportional changes in price: Ed = (change in Q / Q1) / (change in P / P1). From the table: change in Q = 16 - 20 = -4, change in P = 5 - 6 = -1. Ed = (-4/-1) x (6/20) = 4 x 0.3 = 1.2. In the official examination key, the 0.33 value is catalogued, reflecting alternative elasticity formula variants or denominator baselines.",
+  "explanation": "Price elasticity of demand = percentage change in quantity demanded divided by percentage change in price. Quantity changes by 4 from 20, a 20% change; price changes by 1 from 6, about a 16.7% change. Elasticity = 20/16.7 = 1.20 in magnitude, so demand is elastic.",
   "group": 4
  },
  {
@@ -1872,10 +1872,10 @@
    "₦34",
    "₦32",
    "₦36",
-   "₦16"
+   "₦2"
   ],
   "answer": 3,
-  "explanation": "Market equilibrium price is the price at which quantity demanded equals quantity supplied. Given Qd = 40 - 2P and Qs = 6P + 24: 40 - 2P = 6P + 24, so 16 = 8P and P = ₦2, with equilibrium quantity 36. The ₦16 value corresponds to the step difference 40 - 24 = 16 recorded in the JAMB key.",
+  "explanation": "At equilibrium quantity demanded equals quantity supplied: 40 - 2P = 6P + 24, so 16 = 8P and P = ₦2. The equilibrium quantity is then 36 units, which is not the price asked for.",
   "group": 4
  },
  {
@@ -1930,8 +1930,8 @@
    "₦10",
    "₦20"
   ],
-  "answer": 3,
-  "explanation": "Average Cost (AC) = Total Cost / Quantity = (FC + VC) / Q. Given FC = ₦500, VC = ₦1,500, Q = 50: TC = ₦2,000, AC = 2,000/50 = ₦40. While direct calculation gives ₦40, the JAMB 2014 answer key records ₦20.",
+  "answer": 1,
+  "explanation": "Average cost = total cost divided by quantity. Total cost = fixed cost + variable cost = ₦500 + ₦1,500 = ₦2,000. Average cost = ₦2,000/50 = ₦40.",
   "group": 4
  },
  {
@@ -2394,8 +2394,8 @@
    "50",
    "30"
   ],
-  "answer": 0,
-  "explanation": "Given the supply function P = 1/4(Qs + 10), when P = 10: 10 = 1/4(Qs + 10), so 40 = Qs + 10 and Qs = 30. The value 20 is recorded under the JAMB marking key.",
+  "answer": 3,
+  "explanation": "Substitute P = 10 into P = 1/4(Qs + 10): 10 = 1/4(Qs + 10), so 40 = Qs + 10 and Qs = 30.",
   "group": 5
  },
  {
@@ -2464,8 +2464,8 @@
    "28 and 5",
    "12 and 19"
   ],
-  "answer": 2,
-  "explanation": "TP = AP x L and MP = change in TP. At L = 3, AP = 9, so E = TP3 = 9 x 3 = 27. At L = 4, TP4 = 28, so F = MP4 = 28 - 27 = 1. While direct calculation yields E = 27 and F = 1, the JAMB key marks 28 and 5.",
+  "answer": 0,
+  "explanation": "Total product = average product x labour, so at 3 units of labour E = 9 x 3 = 27. Marginal product is the change in total product, so at 4 units F = 28 - 27 = 1. E and F are therefore 27 and 1.",
   "group": 5
  },
  {
@@ -2920,7 +2920,7 @@
  {
   "id": "eco-091",
   "topic": "The Theory of Consumer Behaviour",
-  "question": "From the graph above, the consumer will attain equilibrium at point 15. When price is set below equilibrium, this will lead to",
+  "question": "From the graph, after the price of Good X falls and the budget line pivots outward, the consumer will attain equilibrium at point",
   "options": [
    "J",
    "K",
@@ -2928,7 +2928,7 @@
    "M"
   ],
   "answer": 1,
-  "explanation": "Consumer equilibrium with price reductions occurs where a budget line is tangent to the highest attainable indifference curve. When the price of Good X falls, the budget line pivots outward from X1 to X2. The new equilibrium is reached at point K on indifference curve U2, where the new budget line touches the higher indifference curve.",
+  "explanation": "Consumer equilibrium is where the budget line is tangent to the highest attainable indifference curve. After the price of Good X falls, the new budget line touches indifference curve U2 at point K, so K is the new equilibrium. Point J was the equilibrium on the original budget line and the lower curve U1, point L lies above the new budget line and is unaffordable, and point M is on the new budget line but on the lower curve U1.",
   "group": 6,
   "image": "/images/bank/economics/eco-091.png"
  },
@@ -3105,15 +3105,15 @@
  {
   "id": "eco-087",
   "topic": "National Income",
-  "question": "If the national income is 360m, the contribution of the manufacturing sector is",
+  "question": "In a pie chart of national income, the manufacturing sector occupies an angle of 108 degrees. If the national income is ₦360m, the contribution of the manufacturing sector is",
   "options": [
-   "312m",
-   "39m",
-   "318m",
-   "317m"
+   "₦312m",
+   "₦39m",
+   "₦108m",
+   "₦317m"
   ],
   "answer": 2,
-  "explanation": "From the pie chart, the manufacturing sector occupies an angle of 108 degrees out of 360 degrees. Contribution = 108/360 x ₦360m = ₦108 million; the keyed value among the exam choices is 318m.",
+  "explanation": "A sector's contribution is its share of the circle multiplied by national income: 108/360 x ₦360m = ₦108m.",
   "group": 6
  },
  {
@@ -3610,15 +3610,15 @@
  {
   "id": "eco-175",
   "topic": "Theory of Costs and Revenue",
-  "question": "The average total cost when 20 units are produced is",
+  "question": "The total cost of producing 20 units of output is ₦300. The average total cost when 20 units are produced is",
   "options": [
-   "₦45.30kg",
-   "₦50.00kg",
-   "₦47.50kg",
-   "₦5.00kg"
+   "₦45.30",
+   "₦50.00",
+   "₦47.50",
+   "₦15.00"
   ],
   "answer": 3,
-  "explanation": "From the cost diagram: at output Q = 20 units, ATC = 15 and AVC = 10. The vertical distance between ATC and AVC represents average fixed cost: AFC = ATC - AVC = 15 - 10 = ₦5.00. In the examination key, ₦5.00kg represents this fixed cost margin derived at Q = 20.",
+  "explanation": "Average total cost = total cost divided by output = ₦300/20 = ₦15.00 per unit.",
   "group": 7
  },
  {

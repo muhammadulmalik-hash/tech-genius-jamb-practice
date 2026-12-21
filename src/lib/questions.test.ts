@@ -219,3 +219,49 @@ describe("all-bank explanation sweep (positional/letter references, 21 Dec 2026)
     }
   });
 });
+
+describe("doubtful-question review fixes (21 Dec 2026)", () => {
+  // Each entry: [slug, batch, id, question match, correct option text].
+  // These were surfaced by the explanation sweep: wrong keys,
+  // correct answers missing from the options, duplicated options,
+  // and dual-answer distractors. Pinning the correct option text
+  // (not its index) survives option shuffling.
+  const fixed: Array<[string, 1 | 2, string, string, string]> = [
+    ["islamic-studies", 2, "irs-060", "Suhuf is to", "Ibrahim(A.S)"],
+    ["economics", 1, "eco-226", "elasticity of demand", "1.20"],
+    ["economics", 1, "eco-089", "equilibrium price", "₦2"],
+    ["economics", 1, "eco-098", "average cost", "₦40"],
+    ["economics", 1, "eco-093", "supply function", "30"],
+    ["economics", 1, "eco-096", "values of E and F", "27 and 1"],
+    ["economics", 1, "eco-087", "manufacturing sector", "₦108m"],
+    ["economics", 1, "eco-175", "average total cost", "₦15.00"],
+    ["economics", 1, "eco-091", "consumer will attain equilibrium", "K"],
+    ["principles-of-accounts", 1, "poa-156", "imprest", "₦845"],
+    ["principles-of-accounts", 1, "poa-055", "opening capital", "₦7,200"],
+    ["principles-of-accounts", 1, "poa-070", "net profit of Y", "₦69,700"],
+    ["principles-of-accounts", 1, "poa-280", "provision for bad debts", "₦844,000"],
+    ["history", 1, "his-077", "federal ministers", "Alhaji Muhammadu Ribadu and Chief Festus Okotie-Eboh."],
+    ["commerce", 2, "com-094", "compulsory in International trade", "Marine Insurance"],
+    ["english", 1, "eng-nr-008", "defined ......", "onomatopoeia"],
+    ["english", 1, "eng-top-038", "Local governments", "bye-laws"],
+    ["english", 1, "eng-top-026", "lots of ......", "fast-moving luxury buses"],
+    ["biology", 1, "bio-080", "biodegradable is", "sewage"],
+    ["biology", 1, "bio-050", "characteristic of arthropods", "the body is covered by chitin"],
+    ["biology", 1, "bio-064", "immune response", "lymphocytes"],
+    ["biology", 1, "bio-105", "Alternation of generations", "mosses"],
+    ["biology", 1, "bio-140", "montane vegetation", "Plateau"],
+    ["biology", 1, "bio-153", "gular fold", "frighten enemies"],
+    ["biology", 1, "bio-121", "noise pollution", "by siting industries away from residential areas"],
+    ["biology", 1, "bio-139", "sex-limited trait", "possession of facial hair in adult humans"],
+  ];
+
+  it("keys every reviewed question to its verified correct option, with no duplicate options", async () => {
+    for (const [slug, batch, id, match, correct] of fixed) {
+      const bank = await loadQuestionBank(slug as never, batch);
+      const q = bank.find((item) => item.id === id && item.question.includes(match));
+      expect(q, `${slug} batch ${batch} ${id}`).toBeDefined();
+      expect(q?.options[q.answer], `${slug} ${id}`).toBe(correct);
+      expect(new Set(q?.options).size, `${slug} ${id} duplicate options`).toBe(q?.options.length);
+    }
+  });
+});
