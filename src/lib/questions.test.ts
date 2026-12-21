@@ -174,3 +174,48 @@ describe("English generated summary explanations (positional-reference sweep, 21
     }
   });
 });
+
+describe("all-bank explanation sweep (positional/letter references, 21 Dec 2026)", () => {
+  // Options shuffle per student, so an explanation that points at
+  // an option by position ("the third option") or letter ("option
+  // B", "Paramecium (A)") can describe the wrong option on a
+  // student's screen. Every served bank explains by content.
+  const positionalOrLetter =
+    /\b(first|second|third|fourth|fifth|last)(\s+and\s+(first|second|third|fourth|fifth))?\s+(two\s+)?(options?|choices?|answers?)\b|\boptions?\s*\(?[A-E](\s+and\s+[A-E])?\)?\b|\b(choice|answer)\s+\(?[A-E]\)\b|\([A-E]\)|\bthe\s+(second|third|fourth|fifth|last)\s+(is|contradicts|covers|states|overstates)\b|\boptions?\s*\([a-e]\)(\s+and\s+\([a-e]\))?|\boption\s+[a-e]\b/;
+  // Genuine content letters, judged case by case in the sweep:
+  // pre-emptive "first option to buy", rhyme-scheme (A)/(B),
+  // set/probability notation n(A)/P(A), alto (C) clef, unit
+  // symbols (C)/(A) and temperature T(C).
+  const allowlist = new Set([
+    "commerce:2:com-181",
+    "literature:1:lit-040",
+    "literature:1:lit-202",
+    "mathematics:2:mat-b2-043",
+    "mathematics:2:mat-b2-277",
+    "music:1:mus-021",
+    "physics:2:phy-b2-193",
+    "physics:2:phy-b2-001",
+    "physics:2:phy-b2-077",
+    "physics:1:phy-topup-032",
+  ]);
+
+  it("no explanation references an option by position or letter, in any bank or batch", async () => {
+    for (const batch of [1, 2] as const) {
+      const banks = await loadAllBanks(batch);
+      for (const [slug, bank] of Object.entries(banks)) {
+        for (const q of bank) {
+          if (allowlist.has(`${slug}:${batch}:${q.id}`)) continue;
+          expect(q.explanation, `${slug} batch ${batch} ${q.id}`).not.toMatch(
+            positionalOrLetter,
+          );
+        }
+      }
+      const wounds = await loadQuestionBank("wounds-to-wings", batch);
+      for (const q of wounds) {
+        expect(q.explanation, `wounds-to-wings batch ${batch} ${q.id}`).not.toMatch(
+          positionalOrLetter,
+        );
+      }
+    }
+  });
+});
