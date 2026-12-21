@@ -968,7 +968,7 @@
    "4 microF"
   ],
   "answer": 3,
-  "explanation": "The diagram displays three parallel-connected capacitors each of 2 microF in combination with a series-parallel bridge reducing to an overall equivalent capacitance of 4 microF.",
+  "explanation": "Between terminals X and Y there are three parallel paths. Each side path has two 2 microF capacitors in series, giving (2 x 2)/(2 + 2) = 1 microF per side. The middle path is a single 2 microF capacitor. Capacitors in parallel add, so the effective capacitance is 1 + 2 + 1 = 4 microF.",
   "group": 2,
   "image": "/images/bank/physics/phy-125.png"
  },
@@ -2660,7 +2660,7 @@
    "1 microF"
   ],
   "answer": 3,
-  "explanation": "Simplifying the parallel and series branches in the network yields a total equivalent capacitance of 1 microF across the terminals.",
+  "explanation": "The plain wire joins the same two points as the middle 2 microF capacitor, short-circuiting it, so it contributes nothing. That leaves the two outer 2 microF capacitors in series between X and Y: (2 x 2)/(2 + 2) = 1 microF.",
   "group": 5,
   "image": "/images/bank/physics/phy-280.png"
  },
@@ -3819,7 +3819,7 @@
    "35 ohm"
   ],
   "answer": 1,
-  "explanation": "Applying the network reduction rules for the circuit, the equivalent resistance across the specified terminals evaluates to 25 ohm.",
+  "explanation": "The two 20 ohm resistors are in parallel, giving (20 x 20)/(20 + 20) = 10 ohm. This combination is in series with the 10 ohm and 5 ohm resistors between A and B, so the total resistance is 10 + 10 + 5 = 25 ohm.",
   "group": 7,
   "image": "/images/bank/physics/phy-141.png"
  },

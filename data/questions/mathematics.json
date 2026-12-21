@@ -2808,10 +2808,10 @@
    "3/5",
    "4/9",
    "7/20",
-   "-1/5"
+   "2/5"
   ],
   "answer": 0,
-  "explanation": "Probability of passing = (number scoring at least 5)/(total number of students) = 3/5.",
+  "explanation": "From the table, the total number of students is 3 + 4 + 1 + 0 + 4 + 5 + 2 + 1 = 20. Those scoring at least the pass mark of 5 number 0 + 4 + 5 + 2 + 1 = 12. So the probability of passing is 12/20 = 3/5.",
   "group": 5,
   "image": "/images/bank/mathematics/mat-193.png"
  },

@@ -265,3 +265,30 @@ describe("doubtful-question review fixes (21 Dec 2026)", () => {
     }
   });
 });
+
+describe("remaining known-defect review fixes (21 Dec 2026)", () => {
+  const fixed: Array<[string, 1 | 2, string, string, string]> = [
+    ["islamic-studies", 1, "irs-138", "earliest contact of Islam with Africa", "the Prophet Muhammad"],
+    ["mathematics", 1, "mat-193", "probability of passing", "3/5"],
+    ["physics", 1, "phy-125", "effective capacitance of the capacitor network", "4 microF"],
+    ["physics", 1, "phy-141", "total resistance", "25 ohm"],
+    ["physics", 1, "phy-280", "effective capacitance of the circuit", "1 microF"],
+    ["arabic", 1, "ara-279", "الافتخار", "محمدُ الأمينُ سامبوا غساما"],
+  ];
+
+  it("keys every reviewed question to its verified correct option, with no duplicate options", async () => {
+    for (const [slug, batch, id, match, correct] of fixed) {
+      const bank = await loadQuestionBank(slug as never, batch);
+      const q = bank.find((item) => item.id === id && item.question.includes(match));
+      expect(q, `${slug} batch ${batch} ${id}`).toBeDefined();
+      expect(q?.options[q.answer], `${slug} ${id}`).toBe(correct);
+      expect(new Set(q?.options).size, `${slug} ${id} duplicate options`).toBe(q?.options.length);
+    }
+    const wounds = await loadQuestionBank("wounds-to-wings", 2);
+    const team = wounds.find((item) => item.id === "ww-b2-068");
+    expect(team?.options[team.answer]).toBe(
+      "Dr Eze, Dr Ahmad, Dr Amaka and Dr John Kayode",
+    );
+    expect(new Set(team?.options).size).toBe(team?.options.length);
+  });
+});
