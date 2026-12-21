@@ -157,3 +157,20 @@ describe("eng-gen-003 flagged explanation (wrong-explanation flag, 12 Dec 2026)"
     expect(explanation).not.toMatch(/\b(first|second|third|fourth) option\b/i);
   });
 });
+
+describe("English generated summary explanations (positional-reference sweep, 21 Dec 2026)", () => {
+  it("explains by option content, not position, so shuffling cannot break them", async () => {
+    const english = await loadQuestionBank("english", 1);
+    const generated = english.filter((item) => /^eng-gen-0(0[1-9]|[12][0-9]|3[0-5])$/.test(item.id));
+    expect(generated).toHaveLength(35);
+    for (const q of generated) {
+      expect(q.explanation, q.id).not.toMatch(
+        /\b(first|second|third|fourth|fifth) option\b|\boption [A-D]\b/i,
+      );
+    }
+    // The ordinal form is gone from the whole batch-1 English bank.
+    for (const q of english) {
+      expect(q.explanation, q.id).not.toMatch(/\b(first|second|third|fourth|fifth) option\b/i);
+    }
+  });
+});
