@@ -139,3 +139,21 @@ describe("question sets (batches)", () => {
     expect(topics2).toEqual(topics1);
   });
 });
+
+describe("eng-gen-003 flagged explanation (wrong-explanation flag, 12 Dec 2026)", () => {
+  it("keeps the verified key and explains by option content, not position", async () => {
+    const english = await loadQuestionBank("english", 1);
+    const q = english.find((item) => item.id === "eng-gen-003");
+    expect(q).toBeDefined();
+    // Key unchanged: the summary combining the unsafe-water
+    // problem with treating water AND protecting sources.
+    expect(q?.options[q.answer]).toContain("water must be treated and sources protected");
+    const explanation = q?.explanation ?? "";
+    // Content-based reasoning that survives option shuffling
+    // (e.g. league delivery shuffles options per student).
+    expect(explanation).toContain("cholera, typhoid and dysentery");
+    expect(explanation).toContain("only some of it is");
+    expect(explanation).toContain("too close to soakaway pits");
+    expect(explanation).not.toMatch(/\b(first|second|third|fourth) option\b/i);
+  });
+});
