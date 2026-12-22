@@ -132,7 +132,7 @@ describe("the real course table", () => {
     // universities.
     const pol = findCourse(courses, "Political Science");
     expect(pol?.jambSubjects).toEqual(["english", "government", "economics", "geography"]);
-    expect(pol?.alternatives).toEqual({ geography: ["literature"] });
+    expect(pol?.alternatives).toEqual({ geography: ["literature", "history"] });
     expect(pol?.variants?.[0].jambSubjects).toEqual([
       "english",
       "government",
@@ -159,7 +159,7 @@ describe("the real course table", () => {
     }
   });
 
-  it("Accounting uses Principles of Accounts, never Commerce", async () => {
+  it("Accounting defaults to Principles of Accounts, with Commerce an accepted alternative", async () => {
     const courses = await loadCourses();
     for (const name of ["Accountancy", "Accounting"]) {
       const entry = findCourse(courses, name);
@@ -170,7 +170,7 @@ describe("the real course table", () => {
         "principles-of-accounts",
       ]);
       expect(entry?.alternatives).toEqual({
-        "principles-of-accounts": ["government", "geography"],
+        "principles-of-accounts": ["government", "geography", "commerce"],
       });
       expect(entry?.olevel).toEqual([
         "English Language",
@@ -193,7 +193,7 @@ describe("the real course table", () => {
         }
       }
     }
-    expect(courses.filter((c) => c.alternatives)).toHaveLength(35);
+    expect(courses.filter((c) => c.alternatives)).toHaveLength(47);
   });
 
   it("24 courses record genuinely different subject combinations", async () => {
@@ -258,7 +258,7 @@ describe("subject slots and alternatives", () => {
   });
 
   it("rejects a choice that is not a listed alternative for the slot", () => {
-    // Commerce is banked, but it is not an alternative for Accounting.
+    // Commerce is banked, but this fixture does not list it as an alternative.
     expect(
       validateChosenSubjects(accounting, ["english", "mathematics", "economics", "commerce"]),
     ).toMatch(/available to practise|JAMB-accepted/);
@@ -374,5 +374,63 @@ describe("suggestCourses", () => {
   it("returns nothing when no course matches, and respects the limit", () => {
     expect(suggestCourses(table, "astrophysics")).toEqual([]);
     expect(suggestCourses(table, "s", 2)).toHaveLength(2);
+  });
+});
+
+describe("course combination audit (2026-12-22)", () => {
+  it("Business Administration captures Commerce as a relevant subject", async () => {
+    const courses = await loadCourses();
+    const entry = findCourse(courses, "Business Administration");
+    expect(entry?.jambSubjects).toEqual([
+      "english",
+      "mathematics",
+      "economics",
+      "government",
+    ]);
+    const offered = courseSubjectSlots(entry!).flatMap((slot) => slot.options);
+    expect(offered).toContain("commerce");
+    expect(
+      validateChosenSubjects(entry, ["english", "mathematics", "economics", "commerce"]),
+    ).toBeNull();
+  });
+
+  it("every course has a valid English + 3 set from the banked subjects", async () => {
+    const courses = await loadCourses();
+    expect(courses).toHaveLength(281);
+    const knownUnbanked = new Set(["german", "portuguese", "sociology"]);
+    for (const c of courses) {
+      expect(c.jambSubjects).toHaveLength(4);
+      expect(c.jambSubjects[0]).toBe("english");
+      expect(new Set(c.jambSubjects).size).toBe(4);
+      for (const slug of c.jambSubjects) {
+        expect(hasQuestionBank(slug) || knownUnbanked.has(slug)).toBe(true);
+      }
+      for (const [slot, alts] of Object.entries(c.alternatives ?? {})) {
+        expect(c.jambSubjects).toContain(slot);
+        expect(slot).not.toBe("english");
+        expect(new Set(alts).size).toBe(alts.length);
+        for (const alt of alts) {
+          expect(hasQuestionBank(alt)).toBe(true);
+          expect(c.jambSubjects).not.toContain(alt);
+        }
+      }
+      // The standard combination itself always validates when
+      // every subject in it has a question bank.
+      if (c.jambSubjects.every((slug) => hasQuestionBank(slug))) {
+        expect(validateChosenSubjects(c, [...c.jambSubjects])).toBeNull();
+      }
+    }
+  });
+
+  it("manual selection without a course is unchanged: any 3 banked subjects", () => {
+    expect(
+      validateChosenSubjects(undefined, ["english", "commerce", "history", "crs"]),
+    ).toBeNull();
+    expect(
+      validateChosenSubjects(undefined, ["english", "commerce", "history"]),
+    ).toMatch(/3 other/);
+    expect(
+      validateChosenSubjects(undefined, ["commerce", "history", "crs", "geography"]),
+    ).toMatch(/English/);
   });
 });
