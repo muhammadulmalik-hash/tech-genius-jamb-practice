@@ -64,6 +64,7 @@ model User {
 
   sessions          Session[]
   subscriptions     Subscription[]
+  renewalReminders  SubscriptionRenewalReminder[]
   payments          Payment[]
   attempts          Attempt[]
   examSessions      ExamSession[]
@@ -131,8 +132,35 @@ model Subscription {
   createdAt DateTime @default(now())
 
   user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+  renewalReminders SubscriptionRenewalReminder[]
 
   @@index([userId, endsAt])
+  @@index([endsAt])
+}
+
+/// One subscription-expiry renewal reminder claim: a student,
+/// the period end it was for, and the stage ("two-days" two
+/// days out, "expiry" within a day / just ended). The unique
+/// constraint is the dedupe: a reminder is claimed by creating
+/// this row before sending, so concurrent cron runs cannot
+/// send twice; a failed send deletes the claim for retry, and
+/// sentAt marks the one successful send (see
+/// src/lib/renewalReminder.ts).
+model SubscriptionRenewalReminder {
+  id             String    @id @default(cuid())
+  userId         String
+  subscriptionId String?
+  endsAt         DateTime
+  stage          String
+  claimedAt      DateTime  @default(now())
+  sentAt         DateTime?
+  createdAt      DateTime  @default(now())
+
+  user         User          @relation(fields: [userId], references: [id], onDelete: Cascade)
+  subscription Subscription? @relation(fields: [subscriptionId], references: [id], onDelete: SetNull)
+
+  @@unique([userId, endsAt, stage])
+  @@index([endsAt])
 }
 
 /// One Paystack payment. `reference` is unique, so the same payment
