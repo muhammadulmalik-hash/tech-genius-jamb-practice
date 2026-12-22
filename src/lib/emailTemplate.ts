@@ -38,6 +38,8 @@ export type BrandedEmailInput = {
   bodyHtml: string;
   /** Optional gold button. */
   cta?: { label: string; url: string };
+  /** Optional small print under the button (e.g. unsubscribe). */
+  footerNoteHtml?: string;
 };
 
 /** Wraps body HTML in the branded Tech Genius email design. */
@@ -65,6 +67,7 @@ export function renderBrandedEmail(input: BrandedEmailInput): string {
 <h1 style="margin:0 0 16px 0;font-size:26px;line-height:1.25;color:#075985;">${escapeEmailHtml(input.heading)}</h1>
 <div style="font-size:16px;line-height:1.65;">${input.bodyHtml}</div>
 ${cta}
+${input.footerNoteHtml ? `<p style="margin:18px 0 0 0;font-size:12px;line-height:1.6;color:#7d9bb3;">${input.footerNoteHtml}</p>` : ""}
 </td></tr>
 <tr><td style="padding:24px 36px 30px 36px;font-family:Arial,Helvetica,sans-serif;">
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="border-top:2px solid #e0eef9;"><tr><td style="padding-top:18px;font-size:13px;line-height:1.6;color:#5b7a90;">
