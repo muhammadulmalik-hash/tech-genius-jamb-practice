@@ -65,6 +65,7 @@ model User {
   sessions          Session[]
   subscriptions     Subscription[]
   renewalReminders  SubscriptionRenewalReminder[]
+  benefitEmailState BenefitEmailState?
   payments          Payment[]
   attempts          Attempt[]
   examSessions      ExamSession[]
@@ -161,6 +162,29 @@ model SubscriptionRenewalReminder {
 
   @@unique([userId, endsAt, stage])
   @@index([endsAt])
+}
+
+/// Benefit-email state for a student without an active
+/// subscription: one row per student carrying the 48-hour
+/// cadence (lastSentAt), the template rotation
+/// (lastTemplateIndex), the in-flight claim (claimedAt /
+/// claimedTemplateIndex, claimed atomically before sending so
+/// concurrent cron runs cannot send twice) and the permanent
+/// opt-out (optedOutAt). See src/lib/benefitEmail.ts.
+model BenefitEmailState {
+  id                   String    @id @default(cuid())
+  userId               String    @unique
+  lastSentAt           DateTime?
+  lastTemplateIndex    Int?
+  claimedAt            DateTime?
+  claimedTemplateIndex Int?
+  optedOutAt           DateTime?
+  createdAt            DateTime  @default(now())
+  updatedAt            DateTime  @updatedAt
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([lastSentAt])
 }
 
 /// One Paystack payment. `reference` is unique, so the same payment
