@@ -280,17 +280,17 @@ describe("isAuthorizedCronRequest", () => {
   });
 
   it("rejects plain unauthenticated calls", () => {
-    expect(isAuthorizedCronRequest(headers({}), {})).toBe(false);
+    expect(isAuthorizedCronRequest(headers({}), { NODE_ENV: "test" })).toBe(false);
   });
 
   it("accepts Vercel Cron's schedule header when no secret is set", () => {
     expect(
-      isAuthorizedCronRequest(headers({ "x-vercel-cron-schedule": "0 8 * * *" }), {}),
+      isAuthorizedCronRequest(headers({ "x-vercel-cron-schedule": "0 8 * * *" }), { NODE_ENV: "test" }),
     ).toBe(true);
   });
 
   it("requires the Bearer secret once CRON_SECRET is set", () => {
-    const env = { CRON_SECRET: "s3cret" } as NodeJS.ProcessEnv;
+    const env = { NODE_ENV: "test" as const, CRON_SECRET: "s3cret" } as NodeJS.ProcessEnv;
     expect(
       isAuthorizedCronRequest(headers({ "x-vercel-cron-schedule": "0 8 * * *" }), env),
     ).toBe(false);
