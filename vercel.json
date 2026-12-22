@@ -1,1 +1,1 @@
-{"framework":"nextjs","outputDirectory":".next","buildCommand":"prisma generate && prisma migrate deploy && next build"}
+{"framework": "nextjs", "outputDirectory": ".next", "buildCommand": "prisma generate && prisma migrate deploy && next build", "crons": [{"path": "/api/subscribe/renewal-reminders", "schedule": "0 8 * * *"}]}
