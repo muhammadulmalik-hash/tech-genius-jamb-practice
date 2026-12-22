@@ -1,13 +1,13 @@
 /**
  * Subscription-expiry renewal reminders — SERVER ONLY.
  *
- * A student whose paid access is about to end gets two emails:
- * - "two-days": when the subscription ends in more than 24 hours
- *   and at most 48 hours (the daily cron run two days out).
- * - "expiry": when it ends within the next 24 hours, with a
- *   two-day catch-up after expiry so one missed cron run does
- *   not lose the reminder. Long-expired subscriptions get
- *   nothing.
+ * A student whose paid access is about to end gets exactly
+ * ONE email per subscription period, about a day before
+ * expiry: due when the subscription ends within the next
+ * 36 hours, so the daily 09:00 WAT cron lands roughly a day
+ * before expiry whatever time of day it ends. If a run was
+ * missed, the reminder still sends once while the period is
+ * still active — but never after expiry, and never twice.
  *
  * Only the student's LATEST subscription row counts. Renewing
  * early stacks a new row starting where the old one ends, so an
@@ -20,9 +20,11 @@
  * The claim loser sees the unique violation and skips. A failed
  * send deletes its claim, so the next run retries; a claim left
  * unsent for over 30 minutes (crashed run) can be reclaimed.
- * Once sentAt is set, that stage for that period never resends.
- * Renewing creates a new endsAt, so the new period gets its own
- * reminders.
+ * Once sentAt is set, that period never resends. Any existing
+ * reminder row for the period — including one recorded under
+ * an older stage name — counts as already reminded. Renewing
+ * creates a new endsAt, so the new period gets its own single
+ * reminder.
  *
  * Owner/admin accounts and example.com test addresses are
  * excluded. Mail goes through ./mailTransport (Resend when
@@ -47,23 +49,26 @@ export const RENEWAL_EMAIL_FROM =
 export const RENEWAL_URL =
   "https://techgeniusjambpractice.com/subscribe?utm_source=email&utm_medium=renewal-reminder&utm_campaign=subscription-expiry";
 
-const DAY_MS = 24 * 60 * 60 * 1000;
+const HOUR_MS = 60 * 60 * 1000;
+/** Due window: ends within the next 36 hours, still active. */
+export const RENEWAL_DUE_WINDOW_MS = 36 * HOUR_MS;
 /** An unsent claim older than this belongs to a crashed run. */
 export const STALE_CLAIM_MS = 30 * 60 * 1000;
 
-export type RenewalStage = "two-days" | "expiry";
+/** The one and only reminder stage per subscription period. */
+export const RENEWAL_STAGE = "one-day-before";
+export type RenewalStage = typeof RENEWAL_STAGE;
 
 /**
- * Which reminder (if any) is due for a subscription ending at
- * `endsAt`, judged at `now`. Windows are 24 hours wide so the
- * once-daily cron always lands inside one; the expiry stage
- * keeps a two-day catch-up after endsAt.
+ * Whether the single reminder is due for a subscription ending
+ * at `endsAt`, judged at `now`: still active and ending within
+ * 36 hours. The daily 09:00 WAT cron therefore lands roughly a
+ * day before expiry; a missed run still catches it before
+ * expiry, and nothing is ever sent after expiry.
  */
-export function renewalStageFor(endsAt: Date, now: Date): RenewalStage | null {
+export function isRenewalDue(endsAt: Date, now: Date): boolean {
   const diff = endsAt.getTime() - now.getTime();
-  if (diff > DAY_MS && diff <= 2 * DAY_MS) return "two-days";
-  if (diff <= DAY_MS && diff > -2 * DAY_MS) return "expiry";
-  return null;
+  return diff > 0 && diff <= RENEWAL_DUE_WINDOW_MS;
 }
 
 /** Owner/test addresses never get renewal reminders. */
@@ -95,7 +100,6 @@ export function formatExpiryDate(endsAt: Date): string {
 
 export type RenewalEmailInput = {
   studentName: string;
-  stage: RenewalStage;
   endsAt: Date;
   now: Date;
 };
@@ -110,25 +114,30 @@ export function buildRenewalEmail(input: RenewalEmailInput): {
   html: string;
 } {
   const date = formatExpiryDate(input.endsAt);
-  const ended = input.endsAt.getTime() <= input.now.getTime();
+  // Calendar-day distance in Nigerian time, so "tomorrow" is
+  // only said when expiry really is the next calendar day.
+  const lagosDay = (d: Date) =>
+    new Intl.DateTimeFormat("en-CA", { timeZone: "Africa/Lagos" }).format(d);
+  const dayDiff = Math.round(
+    (Date.parse(lagosDay(input.endsAt)) - Date.parse(lagosDay(input.now))) /
+      (24 * HOUR_MS),
+  );
+  const when =
+    dayDiff === 1 ? "tomorrow" : dayDiff === 0 ? "later today" : "in about a day";
   const firstName = input.studentName.trim().split(/\s+/)[0] ?? "";
   const greeting = firstName ? `Hello ${firstName},` : "Hello,";
 
-  const subject = ended
-    ? "Your Tech Genius subscription has ended — renew to keep practising"
-    : input.stage === "two-days"
-      ? `Your Tech Genius subscription ends on ${date}`
-      : `Your Tech Genius subscription ends soon — ${date}`;
+  const subject =
+    dayDiff === 1
+      ? `Your Tech Genius subscription ends tomorrow — ${date}`
+      : dayDiff === 0
+        ? `Your Tech Genius subscription ends today — ${date}`
+        : `Your Tech Genius subscription ends on ${date}`;
 
-  const lead = ended
-    ? `Your Tech Genius JAMB Practice subscription ended on ${date}. Renew now and your full access starts again straight away.`
-    : input.stage === "two-days"
-      ? `Your Tech Genius JAMB Practice subscription ends on ${date} — about two days from now.`
-      : `Your Tech Genius JAMB Practice subscription ends on ${date} — within the next day.`;
+  const lead = `Your Tech Genius JAMB Practice subscription ends ${when}, ${date}.`;
 
-  const stacking = ended
-    ? "Renewing restarts your access immediately, for the full length of the plan you choose."
-    : "Renewing early loses nothing: the new days are added on top of the days you still have left, so your access simply continues.";
+  const stacking =
+    "Renewing early loses nothing: the new days are added on top of the days you still have left, so your access simply continues.";
 
   const text = `${greeting}
 
@@ -149,10 +158,8 @@ If you ever need help, write to us at techgenius872@gmail.com.
 techgenius872@gmail.com`;
 
   const html = renderBrandedEmail({
-    preheader: ended
-      ? "Renew to restart your full mocks, practice and offline packs."
-      : `Your access ends on ${date}. Renewing early stacks days — you lose nothing.`,
-    heading: ended ? "Your subscription has ended" : "Your subscription is ending soon",
+    preheader: `Your access ends on ${date}. Renewing early stacks days — you lose nothing.`,
+    heading: "Your subscription is ending soon",
     bodyHtml: `<p style="margin:0;">${escapeEmailHtml(greeting)}</p><p style="margin:12px 0 18px 0;">${escapeEmailHtml(lead)}</p><p style="margin:0 0 18px 0;"><strong>${escapeEmailHtml(stacking)}</strong></p>${emailFeatureRow("⏱️", "Full mock exams", "The real JAMB format — 180 questions, 2 hours, scored out of 400.")}${emailFeatureRow("📚", "Practice by subject and topic", "26 subjects with instant results after every set.")}${emailFeatureRow("📥", "WAEC/GCE papers and offline packs", "Keep practising anywhere, even without internet.")}<p style="margin:16px 0 0 0;color:#5b7a90;">If you ever need help, write to us at <a href="mailto:techgenius872@gmail.com" style="color:#0284c7;">techgenius872@gmail.com</a>.</p>`,
     cta: { label: "Renew my subscription →", url: RENEWAL_URL },
   });
@@ -201,7 +208,7 @@ export interface RenewalReminderStore {
       };
     }): Promise<ReminderRow>;
     findFirst(args: {
-      where: { userId: string; endsAt: Date; stage: string };
+      where: { userId: string; endsAt: Date };
     }): Promise<ReminderRow | null>;
     updateMany(args: {
       where: { id: string; sentAt: null; claimedAt: { lt: Date } };
@@ -233,12 +240,10 @@ function isUniqueViolation(err: unknown): boolean {
 async function sendOne(
   mail: { transporter: Transporter; from: string },
   candidate: RenewalCandidate,
-  stage: RenewalStage,
   now: Date,
 ): Promise<void> {
   const { subject, text, html } = buildRenewalEmail({
     studentName: candidate.user.name,
-    stage,
     endsAt: candidate.endsAt,
     now,
   });
@@ -252,11 +257,12 @@ async function sendOne(
 }
 
 /**
- * One reminder run: find subscriptions in a reminder window,
- * keep only each student's latest period, claim and send.
- * Safe to run concurrently and to re-run — claims and sentAt
- * make every (student, period, stage) send at most once, and
- * failures release their claim for the next run.
+ * One reminder run: find subscriptions ending within 36 hours,
+ * keep only each student's latest period, claim and send the
+ * single reminder. Safe to run concurrently and to re-run —
+ * claims and sentAt make every (student, period) send at most
+ * once, and failures release their claim for the next run
+ * while the period is still active.
  */
 export async function runRenewalReminders(
   db: RenewalReminderStore,
@@ -276,10 +282,9 @@ export async function runRenewalReminders(
     failed: 0,
   };
 
-  const windowStart = new Date(now.getTime() - 2 * DAY_MS);
-  const windowEnd = new Date(now.getTime() + 2 * DAY_MS);
+  const windowEnd = new Date(now.getTime() + RENEWAL_DUE_WINDOW_MS);
   const candidates = await db.subscription.findMany({
-    where: { endsAt: { gt: windowStart, lte: windowEnd } },
+    where: { endsAt: { gt: now, lte: windowEnd } },
     select: {
       id: true,
       userId: true,
@@ -293,7 +298,7 @@ export async function runRenewalReminders(
   // period: a later endsAt means they already renewed (stacked).
   const userIds = [...new Set(candidates.map((c) => c.userId))];
   const allRows = await db.subscription.findMany({
-    where: { endsAt: { gt: windowStart }, userId: { in: userIds } },
+    where: { endsAt: { gt: now }, userId: { in: userIds } },
     select: {
       id: true,
       userId: true,
@@ -314,8 +319,7 @@ export async function runRenewalReminders(
     : createMailTransport(RENEWAL_EMAIL_FROM);
 
   for (const candidate of latestByUser.values()) {
-    const stage = renewalStageFor(candidate.endsAt, now);
-    if (!stage) continue;
+    if (!isRenewalDue(candidate.endsAt, now)) continue;
     result.checked++;
 
     if (isExcludedFromRenewal(candidate.user.email, options.excludedEmails)) {
@@ -329,14 +333,21 @@ export async function runRenewalReminders(
       continue;
     }
 
+    // Any existing row for this period — whatever stage name
+    // it was recorded under — means this period's one reminder
+    // is already sent or in progress. Never send a second.
+    const prior = await db.subscriptionRenewalReminder.findFirst({
+      where: { userId: candidate.userId, endsAt: candidate.endsAt },
+    });
     let claim: ReminderRow;
     try {
+      if (prior) throw Object.assign(new Error("already claimed"), { code: "P2002" });
       claim = await db.subscriptionRenewalReminder.create({
         data: {
           userId: candidate.userId,
           subscriptionId: candidate.id,
           endsAt: candidate.endsAt,
-          stage,
+          stage: RENEWAL_STAGE,
           claimedAt: now,
         },
       });
@@ -345,9 +356,11 @@ export async function runRenewalReminders(
         result.failed++;
         continue;
       }
-      const existing = await db.subscriptionRenewalReminder.findFirst({
-        where: { userId: candidate.userId, endsAt: candidate.endsAt, stage },
-      });
+      const existing =
+        prior ??
+        (await db.subscriptionRenewalReminder.findFirst({
+          where: { userId: candidate.userId, endsAt: candidate.endsAt },
+        }));
       if (!existing) {
         result.failed++;
         continue;
@@ -374,7 +387,7 @@ export async function runRenewalReminders(
     }
 
     try {
-      await sendOne(mail, candidate, stage, now);
+      await sendOne(mail, candidate, now);
     } catch (err) {
       // Release the claim so the next run retries. Never log
       // the student's email address.
@@ -403,7 +416,7 @@ export async function runRenewalReminders(
  * Vercel Cron's schedule header are accepted, so a plain
  * unauthenticated call is rejected; dedupe and the reminder
  * windows bound what a spoofed header could ever trigger
- * (the same email, once, inside its window). Setting
+ * (the same single email, once, inside its window). Setting
  * CRON_SECRET removes even that.
  */
 export function isAuthorizedCronRequest(

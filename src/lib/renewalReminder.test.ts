@@ -4,7 +4,8 @@ import {
   buildRenewalEmail,
   isAuthorizedCronRequest,
   isExcludedFromRenewal,
-  renewalStageFor,
+  isRenewalDue,
+  RENEWAL_STAGE,
   runRenewalReminders,
   RENEWAL_URL,
   type RenewalCandidate,
@@ -21,7 +22,7 @@ function candidate(
   return {
     id: "sub-1",
     userId: "user-1",
-    endsAt: inDays(2),
+    endsAt: inDays(1),
     user: { name: "Ade Temi", email: "ade@student.ng" },
     ...overrides,
   };
@@ -76,8 +77,7 @@ function fakeStore(subscriptions: RenewalCandidate[]) {
         reminders.find(
           (r) =>
             r.userId === where.userId &&
-            r.endsAt.getTime() === where.endsAt.getTime() &&
-            r.stage === where.stage,
+            r.endsAt.getTime() === where.endsAt.getTime(),
         ) ?? null,
       updateMany: async ({ where, data }) => {
         let count = 0;
@@ -108,19 +108,23 @@ function mockTransporter() {
   return { transporter: { sendMail } as unknown as Transporter, sendMail };
 }
 
-describe("renewalStageFor", () => {
-  it("selects two-days between 24 and 48 hours out", () => {
-    expect(renewalStageFor(inDays(2), NOW)).toBe("two-days");
-    expect(renewalStageFor(inDays(1.5), NOW)).toBe("two-days");
-    expect(renewalStageFor(inDays(2.1), NOW)).toBeNull();
+describe("isRenewalDue", () => {
+  it("is due about a day before expiry, within 36 hours", () => {
+    expect(isRenewalDue(inDays(1), NOW)).toBe(true);
+    expect(isRenewalDue(inDays(1.5), NOW)).toBe(true); // exactly 36h
+    expect(isRenewalDue(inDays(0.1), NOW)).toBe(true);
   });
 
-  it("selects expiry within a day, with a two-day catch-up", () => {
-    expect(renewalStageFor(inDays(1), NOW)).toBe("expiry");
-    expect(renewalStageFor(inDays(0.1), NOW)).toBe("expiry");
-    expect(renewalStageFor(inDays(-1), NOW)).toBe("expiry");
-    expect(renewalStageFor(inDays(-2), NOW)).toBeNull();
-    expect(renewalStageFor(inDays(-30), NOW)).toBeNull();
+  it("is not due more than 36 hours out", () => {
+    expect(isRenewalDue(new Date(NOW.getTime() + 36 * 60 * 60 * 1000 + 60 * 1000), NOW)).toBe(false);
+    expect(isRenewalDue(inDays(2), NOW)).toBe(false);
+    expect(isRenewalDue(inDays(30), NOW)).toBe(false);
+  });
+
+  it("is never due at or after expiry", () => {
+    expect(isRenewalDue(NOW, NOW)).toBe(false);
+    expect(isRenewalDue(inDays(-0.1), NOW)).toBe(false);
+    expect(isRenewalDue(inDays(-30), NOW)).toBe(false);
   });
 });
 
@@ -128,11 +132,12 @@ describe("buildRenewalEmail", () => {
   it("states stacking, the expiry date and the UTM subscribe link, with no prices", () => {
     const { subject, text, html } = buildRenewalEmail({
       studentName: "Ade Temi",
-      stage: "two-days",
-      endsAt: inDays(2),
+      endsAt: inDays(1),
       now: NOW,
     });
-    expect(subject).toContain("24 December 2026");
+    expect(subject).toContain("ends tomorrow");
+    expect(subject).toContain("23 December 2026");
+    expect(text).toContain("ends tomorrow");
     for (const body of [text, html]) {
       expect(body).toContain("Hello Ade,");
       expect(body).toContain("added on top of the days you still have left");
@@ -145,15 +150,15 @@ describe("buildRenewalEmail", () => {
     expect(RENEWAL_URL).toContain("utm_medium=renewal-reminder");
   });
 
-  it("uses ended wording after expiry", () => {
+  it("uses later-today wording for a same-day expiry (missed run)", () => {
     const { subject, text } = buildRenewalEmail({
       studentName: "Ade Temi",
-      stage: "expiry",
-      endsAt: inDays(-1),
+      endsAt: new Date(NOW.getTime() + 3 * 60 * 60 * 1000),
       now: NOW,
     });
-    expect(subject).toContain("has ended");
-    expect(text).toContain("starts again straight away");
+    expect(subject).toContain("ends today");
+    expect(text).toContain("later today");
+    expect(text).not.toContain("has ended");
   });
 });
 
@@ -166,7 +171,7 @@ describe("isExcludedFromRenewal", () => {
 });
 
 describe("runRenewalReminders", () => {
-  it("sends once per stage and never duplicates on re-run", async () => {
+  it("sends exactly once per period and never duplicates on re-run", async () => {
     const { db, reminders } = fakeStore([candidate()]);
     const { transporter, sendMail } = mockTransporter();
 
@@ -175,6 +180,7 @@ describe("runRenewalReminders", () => {
     expect(sendMail).toHaveBeenCalledTimes(1);
     expect(sendMail.mock.calls[0][0].to).toBe("ade@student.ng");
     expect(reminders[0].sentAt).not.toBeNull();
+    expect(reminders[0].stage).toBe(RENEWAL_STAGE);
 
     const second = await runRenewalReminders(db, { now: NOW, transporter });
     expect(second.sent).toBe(0);
@@ -182,16 +188,53 @@ describe("runRenewalReminders", () => {
     expect(sendMail).toHaveBeenCalledTimes(1);
   });
 
-  it("sends the expiry stage separately from the two-days stage", async () => {
+  it("never sends a second reminder later in the same period", async () => {
     const { db } = fakeStore([candidate()]);
     const { transporter, sendMail } = mockTransporter();
     await runRenewalReminders(db, { now: NOW, transporter });
-    const expiryRun = await runRenewalReminders(db, {
-      now: inDays(1.5),
-      transporter,
+    // Later runs the same day and on expiry day: still one total.
+    const later = await runRenewalReminders(db, { now: inDays(0.5), transporter });
+    const expiryDay = await runRenewalReminders(db, { now: inDays(0.95), transporter });
+    expect(later.sent).toBe(0);
+    expect(expiryDay.sent).toBe(0);
+    expect(sendMail).toHaveBeenCalledTimes(1);
+  });
+
+  it("still sends once before expiry if the day-before run was missed", async () => {
+    const { db } = fakeStore([
+      candidate({ endsAt: new Date(NOW.getTime() + 3 * 60 * 60 * 1000) }),
+    ]);
+    const { transporter, sendMail } = mockTransporter();
+    const result = await runRenewalReminders(db, { now: NOW, transporter });
+    expect(result.sent).toBe(1);
+    expect(sendMail).toHaveBeenCalledTimes(1);
+  });
+
+  it("sends nothing after expiry", async () => {
+    const { db } = fakeStore([candidate({ endsAt: inDays(-0.1) })]);
+    const { transporter, sendMail } = mockTransporter();
+    const result = await runRenewalReminders(db, { now: NOW, transporter });
+    expect(result.sent).toBe(0);
+    expect(result.checked).toBe(0);
+    expect(sendMail).not.toHaveBeenCalled();
+  });
+
+  it("treats a prior reminder under an old stage name as already reminded", async () => {
+    const { db, reminders } = fakeStore([candidate()]);
+    const { transporter, sendMail } = mockTransporter();
+    reminders.push({
+      id: "rem-old",
+      userId: "user-1",
+      subscriptionId: "sub-1",
+      endsAt: inDays(1),
+      stage: "expiry",
+      claimedAt: NOW,
+      sentAt: NOW,
     });
-    expect(expiryRun.sent).toBe(1);
-    expect(sendMail).toHaveBeenCalledTimes(2);
+    const result = await runRenewalReminders(db, { now: NOW, transporter });
+    expect(result.sent).toBe(0);
+    expect(result.skippedAlreadySent).toBe(1);
+    expect(sendMail).not.toHaveBeenCalled();
   });
 
   it("does not remind a student who already renewed (stacked later period)", async () => {
@@ -247,8 +290,8 @@ describe("runRenewalReminders", () => {
       id: "rem-existing",
       userId: "user-1",
       subscriptionId: "sub-1",
-      endsAt: inDays(2),
-      stage: "two-days",
+      endsAt: inDays(1),
+      stage: RENEWAL_STAGE,
       claimedAt: NOW,
       sentAt: null,
     });
@@ -262,9 +305,9 @@ describe("runRenewalReminders", () => {
     expect(sendMail).toHaveBeenCalledTimes(1);
   });
 
-  it("ignores subscriptions outside the windows", async () => {
+  it("ignores subscriptions outside the due window", async () => {
     const { db } = fakeStore([
-      candidate({ endsAt: inDays(30) }),
+      candidate({ endsAt: inDays(2) }),
       candidate({ id: "sub-2", userId: "user-2", endsAt: inDays(-30) }),
     ]);
     const { transporter, sendMail } = mockTransporter();
